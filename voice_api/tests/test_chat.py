@@ -1,3 +1,4 @@
+import json
 import os
 import unittest
 from unittest.mock import MagicMock, patch
@@ -11,19 +12,23 @@ class ChatEndpointTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
 
-    def test_chat_returns_503_without_server_key(self):
-        with patch.dict(os.environ, {}, clear=True):
+    @staticmethod
+    def groq_response(content="Réponse prudente."):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = json.dumps({
+            "choices": [{"message": {"content": content}}]
+        }).encode("utf-8")
+        return response
+
+    def test_chat_returns_503_without_groq_key_even_if_openai_key_exists(self):
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-be-used"}, clear=True):
             response = self.client.post("/api/chat", json={"message": "Bonjour"})
         self.assertEqual(response.status_code, 503)
 
-    def test_chat_passes_corpus_context_and_mode_to_model(self):
-        mock_client = MagicMock()
-        mock_client.chat.completions.create.return_value.choices = [
-            MagicMock(message=MagicMock(content="Réponse prudente."))
-        ]
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}), patch(
-            "main.OpenAI", return_value=mock_client
-        ):
+    def test_chat_uses_groq_and_passes_corpus_context(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
             response = self.client.post(
                 "/api/chat",
                 json={
@@ -36,19 +41,30 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         payload = response.json()
         self.assertEqual(payload["answer"], "Réponse prudente.")
+        self.assertEqual(payload["provider_used"], "groq")
         self.assertTrue(payload["corpus_context_used"])
         self.assertEqual(payload["sources"][0]["id"], "entry-1")
-        call = mock_client.chat.completions.create.call_args.kwargs
-        self.assertIn("statut=validé par le référent", call["messages"][0]["content"])
-        self.assertIn("Ne fabrique jamais une forme soninkée", call["messages"][0]["content"])
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.groq.com/openai/v1/chat/completions")
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-groq-key")
+        body = json.loads(request.data.decode("utf-8"))
+        self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
+        self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
+
+    def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
+        with patch.dict(
+            os.environ,
+            {"GROQ_API_KEY": "test-groq-key", "OPENAI_API_KEY": "must-not-be-used"},
+            clear=True,
+        ), patch("main.urllib.request.urlopen", side_effect=RuntimeError("Groq unavailable")) as urlopen:
+            response = self.client.post("/api/chat", json={"message": "Bonjour"})
+        self.assertEqual(response.status_code, 503)
+        self.assertEqual(urlopen.call_count, 1)
 
     def test_chat_without_context_warns_about_unverified_forms(self):
-        mock_client = MagicMock()
-        mock_client.chat.completions.create.return_value.choices = [
-            MagicMock(message=MagicMock(content="Je ne peux pas confirmer la forme."))
-        ]
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-key"}), patch(
-            "main.OpenAI", return_value=mock_client
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response("Je ne peux pas confirmer la forme."),
         ):
             response = self.client.post("/api/chat", json={"message": "Traduis-moi ceci"})
         self.assertEqual(response.status_code, 200)
@@ -56,14 +72,43 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIsNotNone(response.json()["warning"])
 
     def test_chat_rejects_unknown_mode_and_oversized_message(self):
-        bad_mode = self.client.post(
-            "/api/chat", json={"message": "Test", "mode": "magic"}
-        )
-        long_message = self.client.post(
-            "/api/chat", json={"message": "x" * 4001}
-        )
+        bad_mode = self.client.post("/api/chat", json={"message": "Test", "mode": "magic"})
+        long_message = self.client.post("/api/chat", json={"message": "x" * 4001})
         self.assertEqual(bad_mode.status_code, 422)
         self.assertEqual(long_message.status_code, 422)
+
+
+class VoiceEndpointTests(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+
+    def test_transcription_requires_groq_key_not_openai_key(self):
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-be-used"}, clear=True):
+            response = self.client.post(
+                "/api/process-voice",
+                files={"file": ("sample.wav", b"audio-data", "audio/wav")},
+            )
+        self.assertEqual(response.status_code, 503)
+
+    def test_transcription_uses_groq_whisper_model(self):
+        mock_client = MagicMock()
+        mock_client.audio.transcriptions.create.return_value.text = "Nawari"
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.OpenAI", return_value=mock_client
+        ) as openai_client:
+            response = self.client.post(
+                "/api/process-voice",
+                files={"file": ("sample.wav", b"audio-data", "audio/wav")},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["text"], "Nawari")
+        openai_client.assert_called_once_with(
+            api_key="test-groq-key", base_url="https://api.groq.com/openai/v1"
+        )
+        self.assertEqual(
+            mock_client.audio.transcriptions.create.call_args.kwargs["model"],
+            "whisper-large-v3-turbo",
+        )
 
 
 if __name__ == "__main__":
