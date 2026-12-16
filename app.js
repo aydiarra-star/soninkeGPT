@@ -3301,45 +3301,70 @@ function inferConversationalMode(message) {
 function buildLocalCorpusContext(query) {
   const rawQuery = String(query || "").trim();
   const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
-  const tokens = [...new Set(chatTokens(rawQuery).map((t) => normalizeWord(t)).filter((t) => t.length > 1))];
+  if (!normalizedQuery) return { context: "", sources: [] };
+
+  // Keep short grammatical forms (a, i, n, o, xa...) instead of silently
+  // discarding them as stop words. They are meaningful in Soninke.
+  const shortSoninkeForms = new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]);
+  const splitWords = (value) => normalizeWord(value || "")
+    .split(/[^\p{L}\p{M}\d]+/u).filter(Boolean);
+  const rawTokens = splitWords(rawQuery);
+  const tokens = [...new Set(rawTokens.filter((token) =>
+    token.length > 1 || shortSoninkeForms.has(token)
+  ))];
+  const orthoTokens = [...new Set(tokens.map((token) => normalizeSoninkeOrtho(token)).filter(Boolean))];
   if (!tokens.length) return { context: "", sources: [] };
 
-  // Recherche corpus-first : la phrase entière prime, puis la couverture des mots,
-  // et non une simple sous-chaîne qui survalorise les faux rapprochements.
-  const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const fieldsOf = (values) => values.filter((value) => value != null && String(value).trim())
+    .map((value) => String(value));
   const scoreText = (value) => {
-    const text = normalizeWord(value || "");
-    const words = wordSet(text);
+    const words = splitWords(value);
+    const wordSet = new Set(words);
+    const orthoWords = new Set(words.map((word) => normalizeSoninkeOrtho(word)));
     let score = 0;
-    for (const token of tokens) {
-      if (words.has(token)) score += 3;
-      else if ([...words].some((word) => word.startsWith(token) || token.startsWith(word))) score += 1;
+    for (let index = 0; index < tokens.length; index++) {
+      const token = tokens[index];
+      const ortho = orthoTokens[index];
+      if (wordSet.has(token)) score += token.length === 1 ? 5 : 4;
+      else if (ortho && orthoWords.has(ortho)) score += 3;
+      else if (token.length > 2 && [...wordSet].some((word) =>
+        word.length > 2 && (word.startsWith(token) || token.startsWith(word))
+      )) score += 1;
     }
+    // A phrase-level match is stronger than scattered token overlap.
+    const normalizedText = normalizeWord(value || "").replace(/[?.!…]+$/, "").trim();
+    if (normalizedText && normalizedText === normalizedQuery) score += 30;
     return score;
   };
-  const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
-  const phraseMatches = PHRASEBOOK.map((phrase) => ({
-    phrase,
-    score: (exactFrench(phrase.fr) || (phrase.alt || []).some(exactFrench) ? 1000 : 0) +
-      scoreText([phrase.fr, phrase.snk, ...(phrase.alt || []), phrase.note].join(" "))
-  })).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 8);
+  const exactFrench = (value) =>
+    normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
 
-  const sampleMatches = state.samples.map((sample) => ({
-    sample,
-    score: (exactFrench(sample.french) ? 1200 : 0) +
-      scoreText([sample.soninke, sample.french, sample.source, sample.project_status].join(" "))
-  })).filter((item) => item.score > 0)
+  const phraseMatches = PHRASEBOOK.map((phrase) => {
+    const fields = fieldsOf([phrase.fr, phrase.snk, ...(phrase.alt || []), phrase.note]);
+    const exact = [phrase.fr, ...(phrase.alt || [])].some(exactFrench);
+    return { phrase, score: (exact ? 1000 : 0) + scoreText(fields.join(" ")) };
+  }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 10);
 
-  const entryMatches = state.entries.map((entry) => ({
-    entry,
-    score: scoreText([
+  const sampleMatches = state.samples.map((sample) => {
+    const fields = fieldsOf([
+      sample.soninke, sample.french, sample.source, sample.project_status,
+      sample.variant, sample.notes
+    ]);
+    return { sample, score: (exactFrench(sample.french) ? 1200 : 0) + scoreText(fields.join(" ")) };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score).slice(0, 12);
+
+  const entryMatches = state.entries.map((entry) => {
+    // Include alternate schema fields when present; never promote candidate files here.
+    const fields = fieldsOf([
       entry.francais, entry.soninke, entry.variantes, entry.categorie,
-      entry.definition, entry.exemple_original
-    ].join(" "))
-  })).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 24);
+      entry.definition, entry.exemple_original, entry.synonymes, entry.aliases,
+      entry.forme, entry.mot, entry.notes
+    ]);
+    return { entry, score: scoreText(fields.join(" ")) };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score).slice(0, 30);
 
   const lines = [];
   const sources = [];
@@ -3356,11 +3381,11 @@ function buildLocalCorpusContext(query) {
       " | Note/provenance: " + (phrase.note || "non renseignée"));
     sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
   }
-  // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
-  // déduire sa traduction ni à valider automatiquement la phrase entière.
+
+  // Audio is pronunciation evidence only, never proof of meaning or grammar.
   const audioMatches = (state.audioList || []).map((audio) => ({
     audio,
-    score: scoreText([audio.text, audio.francais].join(" "))
+    score: scoreText(fieldsOf([audio.text, audio.francais, audio.variant]).join(" "))
   })).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 8);
   for (const { audio, score } of audioMatches) {
@@ -3384,9 +3409,8 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 16) };
+  return { context: lines.join("\n").slice(0, 14500), sources: sources.slice(0, 20) };
 }
-
 
 function getConversationalApiBase() {
   // GitHub Pages does not inject server environment variables into browser JS.
