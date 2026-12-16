@@ -215,7 +215,7 @@ def chat(request: ChatRequest):
         "provider_used": provider_used,
         "corpus_context_used": bool(context_block),
         "degraded": bool(failures or search_warning),
-        "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning, "Un fournisseur de secours a été utilisé après une erreur du fournisseur principal." if failures else None] if part),
+        "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning] if part),
     }
 
 
