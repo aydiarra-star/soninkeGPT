@@ -10,6 +10,8 @@ services:
     envVars:
       - key: GROQ_API_KEY
         sync: false
+      - key: ENABLE_WEB_SEARCH
+        value: "false"
       - key: FRONTEND_ORIGINS
         value: https://aydiarra-star.github.io,http://localhost:8000,http://127.0.0.1:8000
       - key: GROQ_TRANSCRIPTION_MODEL
