@@ -194,7 +194,7 @@ def chat(request: ChatRequest):
                     "model": os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
                     "messages": messages,
                     "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4,
-                    "max_tokens": 900,
+                    "max_completion_tokens": 900,
                 },
                 {"Authorization": "Bearer " + groq_key},
             )
