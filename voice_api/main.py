@@ -64,9 +64,10 @@ def health():
     return {
         "service": APP_NAME,
         "status": "ok",
-        "transcription_configured": bool(os.getenv("OPENAI_API_KEY")),
-        "chat_configured": any(bool(os.getenv(key)) for key in ("OPENAI_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY")),
-        "note": "Le chat accepte OpenAI, Groq ou OpenRouter ; le contexte lexical doit être transmis explicitement par le client.",
+        "transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "chat_configured": bool(os.getenv("GROQ_API_KEY")),
+        "provider": "groq",
+        "note": "Groq est le fournisseur unique du chat et de la transcription ; le contexte lexical doit être transmis explicitement par le client.",
     }
 
 
@@ -132,6 +133,9 @@ def chat(request: ChatRequest):
 
     web_sources: list[dict[str, str]] = []
     search_warning = None
+    web_search_enabled = request.web_search and os.getenv("ENABLE_WEB_SEARCH", "false").strip().lower() in ("1", "true", "yes")
+    if request.web_search and not web_search_enabled:
+        search_warning = "Recherche Web désactivée pendant la phase gratuite."
     provider_used = None
     def post_json(url: str, payload: dict, headers: dict[str, str], timeout: int = 25) -> dict:
         data = json.dumps(payload).encode("utf-8")
@@ -149,7 +153,7 @@ def chat(request: ChatRequest):
             safe_body = " ".join(body.split())[:600]
             return f"{type(exc).__name__} status={exc.code} body={safe_body}"
         return type(exc).__name__
-    if request.web_search:
+    if web_search_enabled:
         try:
             tavily_key = os.getenv("TAVILY_API_KEY")
             brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
@@ -181,33 +185,27 @@ def chat(request: ChatRequest):
     failures = []
     provider_used = None
     answer = ""
-    openai_key = os.getenv("OPENAI_API_KEY")
     groq_key = os.getenv("GROQ_API_KEY")
-    openrouter_key = os.getenv("OPENROUTER_API_KEY")
-    if openai_key:
+    if groq_key:
         try:
-            client = OpenAI(api_key=openai_key)
-            result = client.chat.completions.create(model=os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini"), messages=messages, temperature=0.2 if request.mode == "translation_vocabulary" else 0.4, max_tokens=900)
-            answer = (result.choices[0].message.content or "").strip()
-            if answer: provider_used = "openai"
-        except Exception as exc:
-            failures.append(type(exc).__name__); print(f"Primary chat provider error: {provider_error_summary(exc)}")
-    if not answer and groq_key:
-        try:
-            result = post_json("https://api.groq.com/openai/v1/chat/completions", {"model": os.getenv("GROQ_CHAT_MODEL", "llama-3.3-70b-versatile"), "messages": messages, "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4, "max_tokens": 900}, {"Authorization": "Bearer " + groq_key})
+            result = post_json(
+                "https://api.groq.com/openai/v1/chat/completions",
+                {
+                    "model": os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
+                    "messages": messages,
+                    "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4,
+                    "max_completion_tokens": 900,
+                },
+                {"Authorization": "Bearer " + groq_key},
+            )
             answer = str(result["choices"][0]["message"].get("content") or "").strip()
-            if answer: provider_used = "groq"
+            if answer:
+                provider_used = "groq"
         except Exception as exc:
-            failures.append(type(exc).__name__); print(f"Groq fallback error: {provider_error_summary(exc)}")
-    if not answer and openrouter_key:
-        try:
-            result = post_json("https://openrouter.ai/api/v1/chat/completions", {"model": os.getenv("OPENROUTER_CHAT_MODEL", "meta-llama/llama-3.3-70b-instruct:free"), "messages": messages, "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4, "max_tokens": 900}, {"Authorization": "Bearer " + openrouter_key, "HTTP-Referer": "https://aydiarra-star.github.io/soninkeGPT/", "X-Title": "SoninkeGPT"})
-            answer = str(result["choices"][0]["message"].get("content") or "").strip()
-            if answer: provider_used = "openrouter"
-        except Exception as exc:
-            failures.append(type(exc).__name__); print(f"OpenRouter fallback error: {provider_error_summary(exc)}")
+            failures.append(type(exc).__name__)
+            print(f"Groq chat provider error: {provider_error_summary(exc)}")
     if not answer:
-        if not (openai_key or groq_key or openrouter_key): raise HTTPException(status_code=503, detail="Aucune clé API configurée. Ajoutez OPENAI_API_KEY, GROQ_API_KEY ou OPENROUTER_API_KEY dans Render.")
+        if not groq_key: raise HTTPException(status_code=503, detail="Aucune clé Groq configurée. Ajoutez GROQ_API_KEY dans Render.")
         raise HTTPException(status_code=503, detail="Aucun fournisseur n’a pu répondre. Vérifiez les clés API et quotas dans Render.")
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune source Web récupérée ; les faits doivent être vérifiés."
 
@@ -217,10 +215,11 @@ def chat(request: ChatRequest):
         "sources": request.sources,
         "web_sources": web_sources,
         "web_search_requested": request.web_search,
+        "web_search_enabled": web_search_enabled,
         "provider_used": provider_used,
         "corpus_context_used": bool(context_block),
         "degraded": bool(failures or search_warning),
-        "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning, "Un fournisseur de secours a été utilisé après une erreur du fournisseur principal." if failures else None] if part),
+        "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning] if part),
     }
 
 
@@ -231,11 +230,11 @@ async def process_voice(
     vocabulary: Optional[str] = Form(None),
 ):
     """Transcribe one recorded utterance; does not invent or translate its meaning."""
-    api_key = os.getenv("OPENAI_API_KEY")
+    api_key = os.getenv("GROQ_API_KEY")
     if not api_key:
         raise HTTPException(
             status_code=503,
-            detail="La reconnaissance vocale n'est pas configurée : clé API serveur absente.",
+            detail="La reconnaissance vocale Groq n'est pas configurée : ajoutez GROQ_API_KEY dans Render.",
         )
 
     content_type = (file.content_type or "").lower()
@@ -288,9 +287,9 @@ async def process_voice(
             prompt += " Formes du lexique Soninké à privilégier seulement si les sons correspondent : " + vocabulary_hint[:900]
 
     try:
-        client = OpenAI(api_key=api_key)
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
         kwargs = {
-            "model": os.getenv("OPENAI_TRANSCRIPTION_MODEL", "whisper-1"),
+            "model": os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo"),
             "file": (filename, BytesIO(data), content_type or "application/octet-stream"),
             "prompt": prompt,
             "response_format": "json",
@@ -301,7 +300,7 @@ async def process_voice(
         result = client.audio.transcriptions.create(**kwargs)
         transcript = (getattr(result, "text", "") or "").strip()
     except Exception as exc:
-        print(f"Transcription provider error: {type(exc).__name__}")
+        print(f"Groq transcription provider error: {type(exc).__name__}")
         raise HTTPException(
             status_code=502,
             detail="La transcription a échoué. Réessayez ou saisissez votre phrase au clavier.",
