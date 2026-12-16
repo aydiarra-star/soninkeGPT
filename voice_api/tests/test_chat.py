@@ -48,6 +48,7 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(request.full_url, "https://api.groq.com/openai/v1/chat/completions")
         self.assertEqual(request.get_header("Authorization"), "Bearer test-groq-key")
         body = json.loads(request.data.decode("utf-8"))
+        self.assertEqual(body["model"], "openai/gpt-oss-120b")
         self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
         self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
 
