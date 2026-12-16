@@ -191,7 +191,7 @@ def chat(request: ChatRequest):
             result = post_json(
                 "https://api.groq.com/openai/v1/chat/completions",
                 {
-                    "model": os.getenv("GROQ_CHAT_MODEL", "llama-3.3-70b-versatile"),
+                    "model": os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
                     "messages": messages,
                     "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4,
                     "max_tokens": 900,
