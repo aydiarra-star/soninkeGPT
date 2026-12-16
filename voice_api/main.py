@@ -133,6 +133,9 @@ def chat(request: ChatRequest):
 
     web_sources: list[dict[str, str]] = []
     search_warning = None
+    web_search_enabled = request.web_search and os.getenv("ENABLE_WEB_SEARCH", "false").strip().lower() in ("1", "true", "yes")
+    if request.web_search and not web_search_enabled:
+        search_warning = "Recherche Web désactivée pendant la phase gratuite."
     provider_used = None
     def post_json(url: str, payload: dict, headers: dict[str, str], timeout: int = 25) -> dict:
         data = json.dumps(payload).encode("utf-8")
@@ -150,7 +153,7 @@ def chat(request: ChatRequest):
             safe_body = " ".join(body.split())[:600]
             return f"{type(exc).__name__} status={exc.code} body={safe_body}"
         return type(exc).__name__
-    if request.web_search:
+    if web_search_enabled:
         try:
             tavily_key = os.getenv("TAVILY_API_KEY")
             brave_key = os.getenv("BRAVE_SEARCH_API_KEY")
@@ -212,6 +215,7 @@ def chat(request: ChatRequest):
         "sources": request.sources,
         "web_sources": web_sources,
         "web_search_requested": request.web_search,
+        "web_search_enabled": web_search_enabled,
         "provider_used": provider_used,
         "corpus_context_used": bool(context_block),
         "degraded": bool(failures or search_warning),
