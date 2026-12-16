@@ -61,6 +61,22 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(response.status_code, 503)
         self.assertEqual(urlopen.call_count, 1)
 
+    def test_web_search_stays_disabled_during_free_phase_even_with_tavily_key(self):
+        with patch.dict(
+            os.environ,
+            {"GROQ_API_KEY": "test-groq-key", "TAVILY_API_KEY": "must-not-be-used"},
+            clear=True,
+        ), patch("main.urllib.request.urlopen", return_value=self.groq_response()) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "Histoire du Soninké", "mode": "culture_history", "web_search": True},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertFalse(response.json()["web_search_enabled"])
+        self.assertIn("désactivée", response.json()["warning"])
+        self.assertEqual(urlopen.call_count, 1)
+        self.assertIn("api.groq.com", urlopen.call_args.args[0].full_url)
+
     def test_chat_without_context_warns_about_unverified_forms(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen",
