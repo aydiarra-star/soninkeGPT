@@ -15,8 +15,7 @@ le patrimoine linguistique déjà constitué dans
 - **Niveaux d'apprentissage** : débutant, intermédiaire, avancé.
 - **Favoris** : enregistrer un mot, une phrase ou une expression et le
   réécouter plus tard.
-- **Lexique et audios** : 5 990 entrées lexicales et 1 635 audios indexés (état vérifié sur main le 26 octobre 2026) (enregistrements historiques et audios
-  générés, avec leurs statuts de validation), filtrables par soninké, français ou audio.
+- **Lexique et audios** : 5 990 entrées chargées par l'application et 1 635 audios indexés (état de main vérifié le 26 octobre 2026), avec des statuts distincts pour les enregistrements historiques, les voix générées validées et les voix générées non revues ; filtrables par soninké, français ou audio.
 - **Contrôle linguistique** : aucune forme bambara, malinké, peul, wolof,
   dioula ou arabe présentée comme du soninké ; les formes non vérifiées sont
   signalées au lieu d'être inventées.
