@@ -79,3 +79,11 @@ Ne pas créer une entrée lexicale avant d'avoir déterminé si la forme est un 
 ## Étape suivante
 
 Présenter d'abord au référent les formes de priorité 1, avec leurs deux contextes exacts depuis le CSV source. Pour chaque réponse, enregistrer séparément : forme entendue, graphie préférée, glose, catégorie grammaticale, variante/région, exemple validé et niveau de validation. Tant que ces champs ne sont pas confirmés, la forme reste dans les candidats et n'alimente ni le lexique actif ni le moteur de traduction.
+
+## Contre-vérification du 17 décembre
+
+Les 37 formes ont maintenant été rapprochées de la page complète du vocabulaire publié de `snk_engine` et comparées au lexique principal ainsi qu'au registre d'homonymes de SoninkeGPT. Voir `docs/SNK-37-CANDIDATES-VOCABULARY-CROSSCHECK-2026-12-17.md` pour le tableau détaillé, les lignes sources et les conflits à préserver.
+
+Cette revue identifie des correspondances fortes (notamment `dimma`, `dji`, `yeli`, `kamu`, `kawu`, `ma-ma`, `mina`, `muma`, `niani`, `yerexate`, `teh`, `yoku-ni`) et des formes proches qui peuvent être flexionnelles ou régionales. Elle ne promeut aucune entrée automatiquement.
+
+Points de vigilance : `Ma-ma` (grand-mère) ne doit pas être fusionné avec `mama` (entrée SIL/IPS à vérifier, autre sens) ; `yokuni` (choses) ne doit pas être fusionné avec `yokkuni` (entrée existante à sens différent) ; `kawu` peut recouper `kaawu` déjà validé ; `dji` peut être une variante de `ji` ; `dimma` et `dinma` doivent rester distincts jusqu'à arbitrage.
