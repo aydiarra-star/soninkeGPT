@@ -6,8 +6,8 @@ Contrôle exécuté sur les 781 lignes de `data/source/snk-engine-corpus-cc-by-4
 
 - 781/781 lignes ont un identifiant, les deux langues, le fichier source, l'URL source, l'identifiant de phrase, la licence CC BY 4.0 et l'attribution.
 - 781/781 ont un statut de projet explicite.
-- 134 lignes sont des textes du locuteur (`origin=locuteur`, `orthography=origine)).
-- 600 lignes sont des exemples synthétiques générés par le moteur puis relus par le locuteur (`origin=moteur`, statut explicite `relue_par_le_locuteur; origine=moteur; phrase_synthetique)).
+- 134 lignes sont des textes du locuteur (`origin=locuteur`, `orthography=origine`).
+- 600 lignes sont des exemples synthétiques générés par le moteur puis relus par le locuteur (`origin=moteur`, statut explicite `relue_par_le_locuteur; origine=moteur; phrase_synthetique`).
 - 40 lignes sont des exercices grammaticaux (`project_status=corpus_valide; exercice_grammatical`). Leur champ `origin` et leur champ `orthography` sont vides dans la source ; ils ne sont pas reclassés artificiellement comme textes spontanés ou phrases moteur.
 - 7 phrases du fichier `vocabulaire_01.jsonl` sont marquées `moteur; valide_par_le_locuteur_2026-10-29` et leur champ `level` indique `phrase`.
 - 40 lignes n'ont pas de champ `orthography` renseigné ; 762 n'ont pas de champ `original_spelling`. Ces champs restent facultatifs selon les enregistrements source et ne sont pas reconstruits.
@@ -15,21 +15,21 @@ Contrôle exécuté sur les 781 lignes de `data/source/snk-engine-corpus-cc-by-4
 
 ## Répartition par fichier source
 
-| Fichier | Lignes | Textes du locuteur | Exemples moteur relus | Exercices grammaticaux | Orthographe d'origine | Orthographe projet |
+| Fichier | Lignes | Textes du locuteur | Phrases moteur synthétiques relues | Exercices grammaticaux | Phrases validées (vocabulaire_01) | Orthographe d'origine | Orthographe projet |
 |---|---:|---:|---:|---:|---:|---:|
-| `corpus/valide/serie_02.jsonl` | 21 | 0 | 0 | 21 | 0 | 0 |
-| `corpus/valide/serie_03.jsonl` | 19 | 0 | 0 | 19 | 0 | 0 |
-| `corpus/valide/texte_journee.jsonl` | 8 | 8 | 0 | 0 | 8 | 0 |
-| `corpus/valide/texte_marche.jsonl` | 26 | 26 | 0 | 0 | 26 | 0 |
-| `corpus/valide/texte_pluies.jsonl` | 27 | 27 | 0 | 0 | 27 | 0 |
-| `corpus/valide/texte_repas.jsonl` | 22 | 22 | 0 | 0 | 22 | 0 |
-| `corpus/valide/texte_travail.jsonl` | 24 | 24 | 0 | 0 | 24 | 0 |
-| `corpus/valide/texte_village.jsonl` | 27 | 27 | 0 | 0 | 27 | 0 |
-| `corpus/valide/validation_01.jsonl` | 200 | 0 | 200 | 0 | 0 | 200 |
-| `corpus/valide/validation_02.jsonl` | 200 | 0 | 200 | 0 | 0 | 200 |
-| `corpus/valide/validation_03.jsonl` | 200 | 0 | 200 | 0 | 0 | 200 |
-| `corpus/valide/vocabulaire_01.jsonl` | 7 | 0 | 0 | 0 | 0 | 7 |
-| **Total** | **781** | **134** | **600** | **40** | **134** | **607** |
+| `corpus/valide/serie_02.jsonl` | 21 | 0 | 0 | 21 | 0 | 0 | 0 |
+| `corpus/valide/serie_03.jsonl` | 19 | 0 | 0 | 19 | 0 | 0 | 0 |
+| `corpus/valide/texte_journee.jsonl` | 8 | 8 | 0 | 0 | 0 | 8 | 0 |
+| `corpus/valide/texte_marche.jsonl` | 26 | 26 | 0 | 0 | 0 | 26 | 0 |
+| `corpus/valide/texte_pluies.jsonl` | 27 | 27 | 0 | 0 | 0 | 27 | 0 |
+| `corpus/valide/texte_repas.jsonl` | 22 | 22 | 0 | 0 | 0 | 22 | 0 |
+| `corpus/valide/texte_travail.jsonl` | 24 | 24 | 0 | 0 | 0 | 24 | 0 |
+| `corpus/valide/texte_village.jsonl` | 27 | 27 | 0 | 0 | 0 | 27 | 0 |
+| `corpus/valide/validation_01.jsonl` | 200 | 0 | 200 | 0 | 0 | 0 | 200 |
+| `corpus/valide/validation_02.jsonl` | 200 | 0 | 200 | 0 | 0 | 0 | 200 |
+| `corpus/valide/validation_03.jsonl` | 200 | 0 | 200 | 0 | 0 | 0 | 200 |
+| `corpus/valide/vocabulaire_01.jsonl` | 7 | 0 | 0 | 0 | 7 | 0 | 7 |
+| **Total** | **781** | **134** | **600** | **40** | **7** | **134** | **607** |
 
 Les 7 phrases du fichier `vocabulaire_01.jsonl` sont des exemples issus du moteur validés par le locuteur ; elles ne sont pas comptées comme textes spontanés ni comme lemmes isolés.
 
