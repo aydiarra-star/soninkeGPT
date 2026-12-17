@@ -69,7 +69,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Documented ou/u orthographic variants must match");
   assert(evaluate("scoreCorpusFields(['ñ'], ['gn'], [], '')") > 0,
     "Documented ñ/gn/ny orthographic variants must match");
-  assert(evaluate("scoreCorpusFields(['tu', 'as', 'mangé', 'le', 'riz'], [], ['tu as mangé le riz'], 'tu as mangé le riz')") >= 30,
+  assert(evaluate("scoreCorpusFields(['tu', 'as', 'mange', 'le', 'riz'], [], ['tu as mangé le riz'], 'tu as mange le riz')") >= 30,
     "An exact French phrase must receive a strong phrase-level score");
 
   assert(entries.length > 1300, `Expected >1300 lexicon entries, got ${entries.length}`);
