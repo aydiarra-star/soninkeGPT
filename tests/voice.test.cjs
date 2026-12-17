@@ -238,6 +238,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const intrans3 = evaluate("generateResponse('Traduis « il est parti au marché hier » en soninké')");
   assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
+  // Le pronom court i est en conflit entre le YAML (3pl) et le lexique/audio validés (2pl).
+  assert.equal(evaluate("hasUnresolvedPronounConflict(SONINKE_PRONOUNS.find(p => p.person === '3p'))"), true,
+    "La troisième personne du pluriel doit rester bloquée tant que i n'est pas arbitré");
+  assert.equal(evaluate("hasUnresolvedPronounConflict(SONINKE_PRONOUNS.find(p => p.person === '2p'))"), false,
+    "Le conflit sur i ne doit pas bloquer la deuxième personne du pluriel");
+  const uncertainPlural = evaluate("grammarAnswer('ils mangent le riz chaque jour')");
+  assert(/traduction de cette phrase est suspendue/i.test(uncertainPlural),
+    "Une phrase française à la troisième personne du pluriel doit afficher le conflit de i");
+  assert(!/\{\{pair:/i.test(uncertainPlural),
+    "Aucune forme soninkée composée avec le pronom incertain i ne doit être publiée");
+
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
   assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
