@@ -61,7 +61,6 @@ Cette source est une **contre-vérification indépendante**, pas une validation 
 
 | Candidate | Contextes du corpus | Action |
 |---|---|---|
-| `yéréxaté` | repas préparé / apporté au champ | Déjà rapproché de `yerexate` en A ; conserver la graphie source en attendant arbitrage. |
 | `locolou` | aller à l'école / revenir de l'école | Aucun équivalent suffisamment probant dans la liste publiée ; examiner comme emprunt ou terme régional. |
 | `baka` | avant le lever du soleil | Pas de correspondance probante ; garder les deux contextes. |
 | `sangana` | enfants qui jouent | Pas de correspondance probante ; catégorie verbale possible, non validée. |
