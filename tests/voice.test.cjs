@@ -63,6 +63,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
         "Short-form result must contain the Soninke token, not a French-only match: " + form + " => " + soninkeLabel);
     }
   }
+  const ambiguousI = evaluate("buildLocalCorpusContext('i').context");
+  assert(/AMBIGUÏTÉ LINGUISTIQUE À NE PAS TRANCHER AUTOMATIQUEMENT/.test(ambiguousI),
+    "The short form i must surface its conflicting project attestations");
+  assert(/tu/.test(ambiguousI) && /vous/.test(ambiguousI) && /ils \/ elles/.test(ambiguousI),
+    "The i ambiguity must preserve phrasebook, validated lexicon/audio and grammar-engine glosses");
+
   assert(evaluate("scoreCorpusFields(['bonjour'], [], ['bonjour'], '')") > 0,
     "Long French vocabulary queries must still retrieve French fields");
   assert(evaluate("scoreCorpusFields(['kh'], ['x'], [], '')") > 0,
