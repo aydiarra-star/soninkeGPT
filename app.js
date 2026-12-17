@@ -3432,6 +3432,33 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + ([entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).length ? " (formes associées: " + [entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).join("; ") + ")" : "") + " — " + entry.francais, status });
   }
 
+  // A short pronoun may have conflicting attestations across project sources.
+  // Keep the evidence visible instead of selecting a single gloss silently.
+  if (normalizedQuery.length <= 2 && shortSoninkeForms.has(normalizedQuery)) {
+    const mappings = [];
+    const enginePronoun = SONINKE_PRONOUNS.find((pronoun) => pronoun.short === normalizedQuery);
+    if (enginePronoun) {
+      mappings.push({ gloss: enginePronoun.fr.join(" / "), source: "moteur grammatical JS" });
+    }
+    for (const phrase of PHRASEBOOK.filter((item) =>
+      [item.snk, ...(item.alt || [])].some((form) => normalizeWord(form) === normalizedQuery)
+    )) {
+      mappings.push({ gloss: phrase.fr, source: "phrasebook" });
+    }
+    for (const entry of state.entries.filter((item) =>
+      normalizeWord(item.soninke) === normalizedQuery && /pronom/i.test(item.categorie || "")
+    )) {
+      mappings.push({ gloss: entry.francais, source: "lexique (" + (entry.statut || "statut non renseigné") + ")" });
+    }
+    const uniqueGlosses = [...new Set(mappings.map((item) => normalizeWord(item.gloss)))];
+    if (uniqueGlosses.length > 1) {
+      lines.unshift("AMBIGUÏTÉ LINGUISTIQUE À NE PAS TRANCHER AUTOMATIQUEMENT | Forme: " +
+        normalizedQuery + " | Sens/gloses trouvés: " +
+        mappings.map((item) => item.gloss + " [" + item.source + "]").join(" ; ") +
+        " | Consigne: présenter les sources contradictoires et demander le contexte ou la validation du référent ; ne pas choisir une traduction unique.");
+    }
+  }
+
   return { context: lines.join("\n").slice(0, 14500), sources: sources.slice(0, 20) };
 }
 
