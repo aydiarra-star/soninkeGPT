@@ -436,6 +436,12 @@ function normalizeLexicalKey(value) {
 }
 
 // Normalisation orthographique & phonétique du soninké (relie kh↔x, ou↔u, ñ/gn/ny↔ɲ, dj↔j, tch↔c)
+// Clé de déduplication d'une paire : les tons/diacritiques soninkés sont
+// conservés, tandis que les accents français sont neutralisés côté traduction.
+function corpusSamplePairKey(sample) {
+  return normalizeLexicalKey(sample?.soninke) + "|" + normalizeWord(sample?.french);
+}
+
 function normalizeSoninkeOrtho(value) {
   return normalizeWord(value)
     .replace(/kh/g, "x")
@@ -4339,7 +4345,7 @@ async function loadAllData() {
         try {
           const obj = JSON.parse(line);
           if (!obj.soninke || !obj.french) continue;
-          const key = normalizeWord(obj.soninke) + "|" + normalizeWord(obj.french);
+          const key = corpusSamplePairKey(obj);
           if (seenSamplePairs.has(key)) continue;
           seenSamplePairs.add(key);
           parsedSamples.push(obj);
