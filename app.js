@@ -3334,7 +3334,7 @@ function scoreCorpusFields(queryTokens, soninkeValues, frenchValues, normalizedQ
     const exactSoninke = soninkeValues.some((value) =>
       normalizeWord(String(value || "")).replace(/[?.!…]+$/, "").trim() === normalizedQuery
     );
-    const exactFrench = frenchValues.some((value) =>
+    const exactFrench = !shortSoninkeForms.has(normalizedQuery) && frenchValues.some((value) =>
       normalizeWord(String(value || "")).replace(/[?.!…]+$/, "").trim() === normalizedQuery
     );
     if (exactSoninke || exactFrench) score += 30;
