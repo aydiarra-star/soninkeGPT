@@ -65,7 +65,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "texte_du_locuteur; corpus_valide": 134,
     "relue_par_le_locuteur; origine=moteur; phrase_synthetique": 600,
     "moteur; valide_par_le_locuteur_2026-10-29": 7
-  }, "The imported corpus must preserve the distinction between speaker texts, synthetic reviewed phrases, grammar exercises and validated vocabulary");
+  }, "The imported corpus must preserve the distinction between speaker texts, synthetic reviewed phrases, grammar exercises and validated phrase examples");
   assert.equal(licensedCorpus.filter(sample => sample.origin === "locuteur" &&
     sample.orthography === "origine").length, 134,
     "Speaker-authored texts must retain their original-source labels");
@@ -78,15 +78,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(licensedCorpus.filter(sample => sample.source_file.endsWith("vocabulaire_01.jsonl") &&
     sample.level === "phrase" && sample.project_status === "moteur; valide_par_le_locuteur_2026-10-29").length, 7,
     "The seven validated records from vocabulaire_01 must remain identified as phrases, not isolated vocabulary entries");
-  const samplePairKeys = state.samples.map(sample =>
-    normalizeWord(sample.soninke) + "|" + normalizeWord(sample.french));
-  assert.equal(new Set(samplePairKeys).size, state.samples.length,
+  const samplePairKeys = evaluate("state.samples.map(sample => normalizeWord(sample.soninke) + '|' + normalizeWord(sample.french))");
+  assert.equal(new Set(samplePairKeys).size, evaluate("state.samples.length"),
     "Corpus merge must deduplicate exact normalized Soninke–French pairs");
-  assert.equal(state.samples.filter(sample => normalizeWord(sample.soninke) ===
-    normalizeWord("anke n'ti rini wuru")).length, 2,
+  assert.equal(evaluate("state.samples.filter(sample => normalizeWord(sample.soninke) === normalizeWord(\"anke n'ti rini wuru\")).length"), 2,
     "Same Soninke form with distinct French translations must remain available as separate examples");
-  assert.equal(state.samples.filter(sample => normalizeWord(sample.soninke) ===
-    normalizeWord("xa baano")).length, 2,
+  assert.equal(evaluate("state.samples.filter(sample => normalizeWord(sample.soninke) === normalizeWord('xa baano')).length"), 2,
     "Repeated Soninke phrase with distinct grammatical translations must not be collapsed");
   const lexicalReviewCsv = fs.readFileSync(
     "data/candidates/snk-engine-lexical-review-2026-12-17.csv", "utf8");
