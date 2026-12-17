@@ -5,13 +5,14 @@ Date : 2026-12-17
 ## Résultat
 
 Sur les 83 candidates historiques, 37 n'apparaissent pas dans les 781 phrases du corpus importé, ni en graphie exacte ni après neutralisation des diacritiques.
-- 17 de ces formes ont déjà une forme principale ou une variante dans le lexique actuel : ne pas les réintroduire comme nouvelles entrées.
-- 20 n'ont aucune correspondance exacte/variante dans le lexique courant : elles méritent une revue documentaire ou une validation ciblée, mais leur absence du corpus n'est pas une preuve d'invalidité.
+- 16 de ces formes ont déjà une forme principale ou une variante dans le lexique actuel : ne pas les réintroduire comme nouvelles entrées.
+- 21 n'ont aucune correspondance exacte/variante dans le lexique courant, dont `ñí` qui reste distinct de `ni` : elles méritent une revue documentaire ou une validation ciblée, mais leur absence du corpus n'est pas une preuve d'invalidité.
 
 ## Les candidates sans correspondance lexicale actuelle
 
 | ID | Forme | Sens candidat (à vérifier) | Catégorie | Rapprochement proche | Décision d'audit |
 |---|---|---|---|---|---|
+| GRM2-0034 | `ñí` | marqueur d'inaccompli passé | marqueur_predicatif | — | Conserver `ñ` distinct de `n` ; ne pas assimiler à `ni` sans validation. |
 | GRM2-0035 | `má ñì` | marqueur d'inaccompli passé négatif (« je n'étais pas ») | marqueur_predicatif | — | Aucune forme principale ou variante normalisée identifiée dans le lexique actuel. Ne pas promouvoir automatiquement : conserver la source, la catégorie et le statut, puis vérifier avec le référent. |
 | GRM2-0053 | `ni a ni` | il y a (variante du dialecte du projet) | construction_existentielle | — | Aucune forme principale ou variante normalisée identifiée dans le lexique actuel. Ne pas promouvoir automatiquement : conserver la source, la catégorie et le statut, puis vérifier avec le référent. |
 | GRM2-0060 | `xale` | à (appartenance) | postposition | — | Aucune forme principale ou variante normalisée identifiée dans le lexique actuel. Ne pas promouvoir automatiquement : conserver la source, la catégorie et le statut, puis vérifier avec le référent. |
@@ -35,7 +36,7 @@ Sur les 83 candidates historiques, 37 n'apparaissent pas dans les 781 phrases du
 
 ## Ordre de traitement conseillé
 
-1. **Ne pas réimporter les formes déjà représentées** : `in`, `inke`, `feti`, `kita`, `kitta`, `xaranŋundi`, `yo`, `nàn máxà`, `kanma`, `saado`, `xunbane`, `saasa`, `xoyi`, `lella`, `sunka` et les formes signalées dans le CSV comme déjà couvertes. Le CSV `pr32-83-candidates-crosscheck-2026-12-17.csv` reste la source de vérité pour les IDs et entrées précises.
+1. **Ne pas réimporter les formes déjà représentées** : `in`, `inke`, `feti`, `kita`, `kitta`, `xaranŋundi`, `yo`, `nàn máxà`, `kanma`, `sababu`, `saado`, `xunbane`, `saasa`, `xoyi`, `lella`, `sunka` et les formes signalées dans le CSV comme déjà couvertes. Le CSV `pr32-83-candidates-crosscheck-2026-12-17.csv` reste la source de vérité pour les IDs et entrées précises.
 2. **Priorité grammaire** : `ñí`, `má ñì`, `ni a ni`, `háyí`, `haxa`, `xawa`. Les faire valider en phrases minimales positives/négatives et avec audio ; conserver `ñ` distinct de `n`.
 3. **Priorité lexicale** : `xale`, `kun`, `doke`, `konpen`, `walla`, `kuuñi`. Comparer les sens avec les formes proches sans fusion automatique.
 4. **Priorité expressions et salutations** : `an wujomu`, `kira jomu`, `anbaa`, `yaawurii`, `an xibaare ?`, `xori baasi me na ?`, `kaadunkon moxo ?`. Les valider comme expressions complètes, avec variantes selon interlocuteur/contexte, pas comme mots isolés.
