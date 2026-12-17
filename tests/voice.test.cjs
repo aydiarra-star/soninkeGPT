@@ -38,6 +38,107 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
 (async () => {
   await evaluate('loadAllData()');
+  const licensedCorpus = evaluate("state.samples.filter(sample => sample.source_file && sample.source_file.startsWith('corpus/valide/'))");
+  assert.equal(licensedCorpus.length, 781,
+    `Expected 781 newly imported snk_engine examples, got ${licensedCorpus.length}`);
+  assert(licensedCorpus.every(sample => sample.license === "CC BY 4.0" &&
+    /noah-medra/.test(sample.attribution || "")),
+    "Every imported snk_engine example must retain its CC BY 4.0 license and attribution");
+  assert.equal(new Set(licensedCorpus.map(sample => sample.id)).size, licensedCorpus.length,
+    "Every imported source record must keep a unique source ID");
+  assert(licensedCorpus.every(sample => sample.source_url.startsWith(
+    "https://github.com/oscarmedra/snk_engine/blob/main/") &&
+    sample.source_url.endsWith(sample.source_file) &&
+    sample.id.endsWith(":" + sample.source_phrase_id)),
+    "Each source URL, source file and phrase ID must remain traceable to the original record");
+  assert(licensedCorpus.every(sample => sample.soninke.trim() && sample.french.trim()),
+    "No imported source record may have an empty Soninke or French side");
+  assert(licensedCorpus.some(sample => sample.source_phrase_id === "02-02" &&
+    sample.soninke.includes("watia")),
+    "The newly imported progressive example must be available in the corpus");
+  const sourceStatusCounts = licensedCorpus.reduce((counts, sample) => {
+    counts[sample.project_status] = (counts[sample.project_status] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepEqual(sourceStatusCounts, {
+    "corpus_valide; exercice_grammatical": 40,
+    "texte_du_locuteur; corpus_valide": 134,
+    "relue_par_le_locuteur; origine=moteur; phrase_synthetique": 600,
+    "moteur; valide_par_le_locuteur_2026-10-29": 7
+  }, "The imported corpus must preserve the distinction between speaker texts, synthetic reviewed phrases, grammar exercises and validated phrase examples");
+  assert.equal(licensedCorpus.filter(sample => sample.origin === "locuteur" &&
+    sample.orthography === "origine").length, 134,
+    "Speaker-authored texts must retain their original-source labels");
+  assert.equal(licensedCorpus.filter(sample => sample.origin === "moteur" &&
+    /phrase_synthetique/.test(sample.project_status)).length, 600,
+    "Synthetic examples reviewed by the speaker must never be relabelled as spontaneous speech");
+  assert.equal(licensedCorpus.filter(sample => sample.project_status.includes("exercice_grammatical") &&
+    !sample.origin && !sample.orthography).length, 40,
+    "Unclassified source metadata on grammar exercises must remain explicitly unfilled");
+  assert.equal(licensedCorpus.filter(sample => sample.source_file.endsWith("vocabulaire_01.jsonl") &&
+    sample.level === "phrase" && sample.project_status === "moteur; valide_par_le_locuteur_2026-10-29").length, 7,
+    "The seven validated records from vocabulaire_01 must remain identified as phrases, not isolated vocabulary entries");
+  const samplePairKeys = evaluate("state.samples.map(sample => corpusSamplePairKey(sample))");
+  const tonalPairHigh = evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'forme de test' })");
+  const tonalPairLow = evaluate("corpusSamplePairKey({ soninke: 'kàri', french: 'forme de test' })");
+  assert.notEqual(tonalPairHigh, tonalPairLow,
+    "Corpus pair deduplication must preserve Soninke tone distinctions");
+  assert.equal(
+    evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'École' })"),
+    evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'ecole' })"),
+    "Corpus pair deduplication should still normalize French accents"
+  );
+  assert.equal(new Set(samplePairKeys).size, evaluate("state.samples.length"),
+    "Corpus merge must deduplicate exact normalized Soninke–French pairs");
+  assert.equal(evaluate("state.samples.filter(sample => normalizeWord(sample.soninke) === normalizeWord(\"anke n'ti rini wuru\")).length"), 2,
+    "Same Soninke form with distinct French translations must remain available as separate examples");
+  assert.equal(evaluate("state.samples.filter(sample => normalizeWord(sample.soninke) === normalizeWord('xa baano')).length"), 2,
+    "Repeated Soninke phrase with distinct grammatical translations must not be collapsed");
+  const lexicalReviewCsv = fs.readFileSync(
+    "data/candidates/snk-engine-lexical-review-2026-12-17.csv", "utf8");
+  const lexicalReviewRows = evaluate(`parseCSV(${JSON.stringify(lexicalReviewCsv)}, ";")`);
+  assert.equal(lexicalReviewRows.length, 37,
+    `Expected 37 repeated source-backed forms for referent review, got ${lexicalReviewRows.length}`);
+  assert(lexicalReviewRows.every(row => row.statut_validation === "a_classifier" &&
+    row.licence === "CC BY 4.0" && /noah-medra/.test(row.attribution || "")),
+    "Every lexical candidate must retain its review status, license and attribution");
+  assert(lexicalReviewRows.every(row => !row.traduction_francaise && !row.francais_propose),
+    "No word-level translation may be invented from sentence context");
+  assert(lexicalReviewRows.some(row => row.forme_soninke === "yigué" &&
+    row.frequence_phrases === "6"),
+    "Repeated lexical forms must retain their corpus frequency");
+  const lexicalCrosscheckCsv = fs.readFileSync(
+    "data/candidates/snk-engine-lexical-crosscheck-2026-12-17.csv", "utf8");
+  const lexicalCrosscheckRows = evaluate(`parseCSV(${JSON.stringify(lexicalCrosscheckCsv)}, ";")`);
+  assert.equal(lexicalCrosscheckRows.length, 37,
+    `Expected 37 cross-checked lexical candidates, got ${lexicalCrosscheckRows.length}`);
+  const auditCounts = lexicalCrosscheckRows.reduce((counts, row) => {
+    counts[row.audit_status] = (counts[row.audit_status] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepEqual(auditCounts, {
+    CORRESPONDANCE_FORTE: 11,
+    PROCHE_MORPHOLOGIE: 2,
+    PROCHE_FORME: 8,
+    AUCUNE_CORRESPONDANCE_PROBANTE: 6,
+    GRAMMAIRE_SEGMENTATION: 9,
+    CONFLIT_SEMANTIQUE: 1
+  }, "The candidate cross-check must preserve its reviewed classification totals");
+  const teaConflict = lexicalCrosscheckRows.find(row => row.forme_soninke === "téh");
+  assert(teaConflict && teaConflict.audit_status === "CONFLIT_SEMANTIQUE" &&
+    /huile/.test(teaConflict.snk_engine_correspondance || "") &&
+    /thé/.test(teaConflict.decision_provisoire || ""),
+    "The teh/tea versus teh/oil conflict must never be merged automatically");
+  const yokuniConflict = lexicalCrosscheckRows.find(row => row.forme_soninke === "yokuni");
+  assert(yokuniConflict && /yokkuni/.test(yokuniConflict.comparaison_lexique_soninkegpt || "") &&
+    /ne pas fusionner/i.test(yokuniConflict.decision_provisoire || ""),
+    "The yokuni/yokkuni meaning conflict must remain explicit");
+  const expandedCorpusContext = evaluate("buildLocalCorpusContext('Tu pars (en ce moment).')");
+  assert(expandedCorpusContext.context.includes("watia"),
+    "Corpus retrieval must expose the newly imported speaker-validated example");
+  const syntheticCorpusContext = evaluate("buildLocalCorpusContext('tu ne vas pas courir')");
+  assert(syntheticCorpusContext.context.includes("relue_par_le_locuteur; origine=moteur; phrase_synthetique"),
+    "Retrieved synthetic phrases must retain their reviewed-by-speaker and engine-origin status in model context");
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);

@@ -20,6 +20,7 @@ const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
+const SNK_ENGINE_SAMPLES_URL = "data/source/snk-engine-corpus-cc-by-4.0-2026-12-17.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
 const FICHE_VAL_4_URL = "data/source/reports/fiche-validation-referent-soninke-04.csv";
 const REVUE_DICT_URL = "data/source/reports/revue-enrichissement-dictionnaire-soninke.csv";
@@ -435,6 +436,12 @@ function normalizeLexicalKey(value) {
 }
 
 // Normalisation orthographique & phonétique du soninké (relie kh↔x, ou↔u, ñ/gn/ny↔ɲ, dj↔j, tch↔c)
+// Clé de déduplication d'une paire : les tons/diacritiques soninkés sont
+// conservés, tandis que les accents français sont neutralisés côté traduction.
+function corpusSamplePairKey(sample) {
+  return normalizeLexicalKey(sample?.soninke) + "|" + normalizeWord(sample?.french);
+}
+
 function normalizeSoninkeOrtho(value) {
   return normalizeWord(value)
     .replace(/kh/g, "x")
@@ -4044,6 +4051,7 @@ async function loadAllData() {
     candidatesCsv,
     headFaceCsv,
     samplesJsonl,
+    snkEngineSamplesJsonl,
     fiche1Csv,
     fiche4Csv,
     revueCsv,
@@ -4059,6 +4067,7 @@ async function loadAllData() {
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
+    fetchTextSafe(SNK_ENGINE_SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
     fetchTextSafe(FICHE_VAL_4_URL),
     fetchTextSafe(REVUE_DICT_URL),
@@ -4325,16 +4334,26 @@ async function loadAllData() {
 
   state.entries = entries;
 
-  // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
-  if (samplesJsonl) {
+  // 6. Phrases parallèles soninké–français : corpus local + corpus externe CC BY 4.0.
+  // La déduplication par paire normalisée protège les corpus de leurs recouvrements.
+  {
     const parsedSamples = [];
-    for (const line of samplesJsonl.split(/\r?\n/)) {
-      if (!line.trim()) continue;
-      try {
-        const obj = JSON.parse(line);
-        if (obj.soninke && obj.french) parsedSamples.push(obj);
-      } catch {}
-    }
+    const seenSamplePairs = new Set();
+    const appendSamples = (jsonl) => {
+      for (const line of String(jsonl || "").split(/\r?\n/)) {
+        if (!line.trim()) continue;
+        try {
+          const obj = JSON.parse(line);
+          if (!obj.soninke || !obj.french) continue;
+          const key = corpusSamplePairKey(obj);
+          if (seenSamplePairs.has(key)) continue;
+          seenSamplePairs.add(key);
+          parsedSamples.push(obj);
+        } catch {}
+      }
+    };
+    appendSamples(samplesJsonl);
+    appendSamples(snkEngineSamplesJsonl);
     state.samples = parsedSamples;
   }
 
