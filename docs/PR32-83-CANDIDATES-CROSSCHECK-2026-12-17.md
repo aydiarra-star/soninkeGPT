@@ -34,6 +34,24 @@ Le fichier contient **83 lignes candidates**, pas seulement des mots isolés : p
 5. **Conflits sémantiques conservés** : `kati`, `guida`, `siri` portent des analyses ou traductions divergentes. Les lignes `CONTRADICTOIRE_ENTRE_SOURCES` restent bloquées pour toute promotion automatique.
 6. **Sources externes non équivalentes** : une forme issue de Creissels (parler du Kingi), du livret de Dakar ou de cours mauritaniens ne prouve pas qu'elle appartient à la variété de référence du projet. Les statuts d'origine restent inchangés.
 
+
+## Rapprochements prioritaires à vérifier (pas des fusions automatiques)
+
+Le contrôle des formes proches dans le lexique a révélé plusieurs entrées qui méritent une vérification humaine parce que leur glose concorde. Elles sont ajoutées au CSV comme **suggestions de rapprochement**, distinctes des correspondances exactes :
+
+| Candidate PR #32 | Entrée déjà dans le lexique | Glose actuelle | Décision prudente |
+|---|---|---|---|
+| `xenxe` | `qenqe` — SNK-LEX-0782 | dormir | Rapprochement déjà signalé dans la PR #32; confirmer l'alternance de forme. |
+| `doke` | `dooke` — SNK-LEX-1710 | là-bas | Variante probable; faire confirmer la graphie. |
+| `xumbene` | `kumbene` — SNK-LEX-1116 | demain | Variante probable; vérifier x/k. |
+| `konpen` | `konpe` — SNK-LEX-3197 | case, chambre | Rapprochement probable; vérifier la segmentation et la graphie. |
+| `fene` | `fane` — SNK-LEX-1938 | tôt, de bonne heure | Même glose; vérifier si variante de prononciation/graphie. |
+| `filli` | `fillo` — SNK-LEX-0800 | deux | Même sens cardinal; vérifier la graphie. |
+| `siki` | `sikko` — SNK-LEX-0696 | trois | Rapprochement déjà documenté; ne pas créer un doublon sans avis. |
+| `yaawurii` | `yawuri` — SNK-LEX-5447 | réponse féminine à une salutation | Même fonction décrite; vérifier la variante et le contexte d'usage. |
+
+Ces suggestions ne changent pas les comptes de correspondances exactes : elles sont des pistes à examiner, pas des validations. Le CSV distingue désormais les rapprochements exacts des rapprochements formels proposés.
+
 ## Conclusion opérationnelle
 
 - Ne pas importer les 83 lignes en bloc dans le lexique de production.
