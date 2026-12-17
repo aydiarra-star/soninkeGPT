@@ -118,6 +118,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const expandedCorpusContext = evaluate("buildLocalCorpusContext('Tu pars (en ce moment).')");
   assert(expandedCorpusContext.context.includes("watia"),
     "Corpus retrieval must expose the newly imported speaker-validated example");
+  const syntheticCorpusContext = evaluate("buildLocalCorpusContext('tu ne vas pas courir')");
+  assert(syntheticCorpusContext.context.includes("relue_par_le_locuteur; origine=moteur; phrase_synthetique"),
+    "Retrieved synthetic phrases must retain their reviewed-by-speaker and engine-origin status in model context");
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
