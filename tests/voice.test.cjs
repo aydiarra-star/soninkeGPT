@@ -47,6 +47,19 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(licensedCorpus.some(sample => sample.source_phrase_id === "02-02" &&
     sample.soninke.includes("watia")),
     "The newly imported progressive example must be available in the corpus");
+  const lexicalReviewCsv = fs.readFileSync(
+    "data/candidates/snk-engine-lexical-review-2026-12-17.csv", "utf8");
+  const lexicalReviewRows = evaluate(`parseCSV(${JSON.stringify(lexicalReviewCsv)}, ";")`);
+  assert.equal(lexicalReviewRows.length, 37,
+    `Expected 37 repeated source-backed forms for referent review, got ${lexicalReviewRows.length}`);
+  assert(lexicalReviewRows.every(row => row.statut_validation === "a_classifier" &&
+    row.licence === "CC BY 4.0" && /noah-medra/.test(row.attribution || "")),
+    "Every lexical candidate must retain its review status, license and attribution");
+  assert(lexicalReviewRows.every(row => !row.traduction_francaise && !row.francais_propose),
+    "No word-level translation may be invented from sentence context");
+  assert(lexicalReviewRows.some(row => row.forme_soninke === "yigué" &&
+    row.frequence_phrases === "6"),
+    "Repeated lexical forms must retain their corpus frequency");
   const expandedCorpusContext = evaluate("buildLocalCorpusContext('Tu pars (en ce moment).')");
   assert(expandedCorpusContext.context.includes("watia"),
     "Corpus retrieval must expose the newly imported speaker-validated example");
