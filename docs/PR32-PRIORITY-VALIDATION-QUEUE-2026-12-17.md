@@ -39,13 +39,13 @@ Cette file isole les candidates **absentes du lexique courant sous forme princip
 - `kempale` (8 après normalisation ; corpus `kémpalé`)
 - `lele` (6 après normalisation ; corpus `lélé`)
 - `fene` (4 après normalisation ; lexique `fane`, sens « tôt »)
-- `xumbene` (3 après normalisation ; corpus `xumbéné`, lexique `kumbene`
+- `xumbene` (3 après normalisation ; corpus `xumbéné`, lexique `kumbene`)
 - `mane` (3 après normalisation ; corpus `mané`)
-- `xenxe` (2 exactes ; lexique `qenqe`,  « dormir »)
+- `xenxe` (2 exactes ; lexique `qenqe`, « dormir »)
 - `n'gana` (2 exactes ; conditionnel « si »)
-- `siki` (2 exactes ; lexique `sikko`,  « trois »)
+- `siki` (2 exactes ; lexique `sikko`, « trois »)
 - `yogo` (2 exactes ; « un certain/quelque »)
-- `filli` (1 exacte ; lexique `fillo`,  « deux »)
+- `filli` (1 exacte ; lexique `fillo`, « deux »)
 
 ### Priorité 3 — recueillir des exemples supplémentaires
 
