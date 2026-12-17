@@ -21,9 +21,9 @@ Une occurrence dans une phrase ne prouve pas à elle seule le sens, la catégori
 
 Le corpus contient de nombreux exemples de `ni ya` et de `n'ti`, mais la séquence seule ne suffit pas à valider l'analyse grammaticale proposée dans la candidate. La littérature comparative décrit, pour le soninké, une copule nominale positive `ni` et négative `heti`, ainsi qu'une copule adverbiale positive `wa` et négative `nta` (Creissels, Mandenkan 68). Cette description doit rester une comparaison typologique, et non une règle importée automatiquement dans la variété du projet.
 
-Point décisif retrouvé dans les notes de recherche du corpus : elles rapportent une **confirmation du locuteur du projet** selon laquelle `yi` = « est » et `ti` = « n'est pas », employés comme auxiliaires de la conjugaison et suivis d'une forme verbale en `-ni). Elles donnent notamment `n'ti ri-ni daga` comme décomposition du futur négatif. La candidate `n'ti` ne doit donc pas être réduite à une négation locative : elle est cohérente avec l'auxiliaire négatif confirmé dans les notes du projet. Les occurrences `anké n'ti dagana` et `ikou n'ti rini` du corpus sont compatibles avec cette analyse.
+Point décisif retrouvé dans les notes de recherche du corpus : elles rapportent une **confirmation du locuteur du projet** selon laquelle `yi` = « est » et `ti` = « n'est pas », employés comme auxiliaires de la conjugaison et suivis d'une forme verbale en `-ni`. Elles donnent notamment `n'ti ri-ni daga` comme décomposition du futur négatif. La candidate `n'ti` ne doit donc pas être réduite à une négation locative : elle est cohérente avec l'auxiliaire négatif confirmé dans les notes du projet. Les occurrences `anké n'ti dagana` et `ikou n'ti rini` du corpus sont compatibles avec cette analyse.
 
-La candidate `ni ya` mérite un autre contrôle : les notes du projet rapportent aussi `ni` comme auxiliaire dans une construction d'inaccompli passé (`nke ni tere-ne), tandis que la littérature décrit `ni` comme copule nominale dans une variété étudiée. La séquence `ni ya` ne doit pas être enregistrée comme une copule indivisible avant d'avoir vérifié si `ni` et `ya` ont des fonctions distinctes dans chaque contexte.
+La candidate `ni ya` mérite un autre contrôle : les notes du projet rapportent aussi `ni` comme auxiliaire dans une construction d'inaccompli passé (`nke ni tere-ne`, tandis que la littérature décrit `ni` comme copule nominale dans une variété étudiée. La séquence `ni ya` ne doit pas être enregistrée comme une copule indivisible avant d'avoir vérifié si `ni` et `ya` ont des fonctions distinctes dans chaque contexte.
 
 ### 2. `siri` / `sìrì` : tons non notés, sens à arbitrer
 
@@ -31,7 +31,7 @@ La candidate `sìrì` est glosée « devoir (verbe statif) », alors que plusieu
 
 ### 3. `qawa` / `qáwà`
 
-Les deux candidates sont rapprochées après neutralisation tonale, et le corpus ne fournit qu'une phrase écrite `qawa), dans un contexte traduit par « nous devons acheter plusieurs choses ». Comme les tons ne sont pas notés dans l'orthographe courante du projet, cette occurrence ne permet pas de choisir entre `qawa` et `qáwà), ni de confirmer leur catégorie grammaticale respective. Il s'agit d'une seule attestation orthographique non tonalisée, pas de deux validations indépendantes. Garder les deux traces séparées jusqu'à arbitrage.
+Les deux candidates sont rapprochées après neutralisation tonale, et le corpus ne fournit qu'une phrase écrite `qawa`, dans un contexte traduit par « nous devons acheter plusieurs choses ». Comme les tons ne sont pas notés dans l'orthographe courante du projet, cette occurrence ne permet pas de choisir entre `qawa` et `qáwà`, ni de confirmer leur catégorie grammaticale respective. Il s'agit d'une seule attestation orthographique non tonalisée, pas de deux validations indépendantes. Garder les deux traces séparées jusqu'à arbitrage.
 
 ### 4. `xenxe` et `qenqe`
 
@@ -45,7 +45,7 @@ Pour `xenxe` / `qenqe`, Creissels décrit `q` et `x` comme réalisations d'un m�
 
 ### 6. Formes grammaticales et constructions
 
-Les formes courtes `me`, `ra`, `ni), `du), `ado), `n'ga), `n'gana), ainsi que les constructions `ni a ni`, `sere su), `dinan-ti`, doivent être évaluées dans leur phrase complète. Le décompte de tokens ne sépare pas toujours homonymie, particule, morphème lié, variation d'orthographe ou segmentation. En particulier, `ra) est observé dans `nké ra nti watia) (« Je ne peux pas maintenant ») : l'exemple ne permet pas de valider isolément le sens de `ra) sans analyser la séquence entière.
+Les formes courtes `me`, `ra`, `ni`, `du`, `ado`, `n'ga`, `n'gana`, ainsi que les constructions `ni a ni`, `sere su`, `dinan-ti`, doivent être évaluées dans leur phrase complète. Le décompte de tokens ne sépare pas toujours homonymie, particule, morphème lié, variation d'orthographe ou segmentation. En particulier, `ra` est observé dans `nké ra nti watia) (« Je ne peux pas maintenant ») : l'exemple ne permet pas de valider isolément le sens de `ra` sans analyser la séquence entière.
 
 ## Sources de référence consultées
 
@@ -57,6 +57,6 @@ Les formes courtes `me`, `ra`, `ni), `du), `ado), `n'ga), `n'gana), ainsi que le
 
 ## Conclusion
 
-Ne pas importer les candidates en bloc. Prioriser pour validation orale les rapprochements lexicaux avec occurrence corpus, et séparer les fonctions grammaticales des lemmes. Les conflits `siri/sìrì`, `qawa/qáwà`, les analyses de `ni ya) et `n'ti), ainsi que les rapprochements inter-dialectaux `xenxe/qenqe), restent bloqués pour toute fusion automatique.
+Ne pas importer les candidates en bloc. Prioriser pour validation orale les rapprochements lexicaux avec occurrence corpus, et séparer les fonctions grammaticales des lemmes. Les points à arbitrer (`siri/sìrì`, `qawa/qáwà`, les analyses de `ni ya` et `n'ti`, ainsi que le rapprochement inter-dialectal `xenxe/qenqe`) restent bloqués pour toute fusion automatique.
 
 Le détail complet des 83 lignes, des occurrences et des exemples est dans `data/candidates/pr32-83-corpus-context-2026-12-17.csv`.
