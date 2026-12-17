@@ -9,7 +9,7 @@ Contrôle exécuté sur les 781 lignes de `data/source/snk-engine-corpus-cc-by-4
 - 134 lignes sont des textes du locuteur (`origin=locuteur`, `orthography=origine)).
 - 600 lignes sont des exemples synthétiques générés par le moteur puis relus par le locuteur (`origin=moteur`, statut explicite `relue_par_le_locuteur; origine=moteur; phrase_synthetique)).
 - 40 lignes sont des exercices grammaticaux (`project_status=corpus_valide; exercice_grammatical`). Leur champ `origin` et leur champ `orthography` sont vides dans la source ; ils ne sont pas reclassés artificiellement comme textes spontanés ou phrases moteur.
-- 7 lignes du vocabulaire sont marquées `moteur; valide_par_le_locuteur_2026-10-29`.
+- 7 phrases du fichier `vocabulaire_01.jsonl` sont marquées `moteur; valide_par_le_locuteur_2026-10-29` et leur champ `level` indique `phrase`.
 - 40 lignes n'ont pas de champ `orthography` renseigné ; 762 n'ont pas de champ `original_spelling`. Ces champs restent facultatifs selon les enregistrements source et ne sont pas reconstruits.
 - Aucun doublon de paire Soninké–français n'a été détecté dans la fusion normalisée des 573 exemples locaux et des 781 exemples importés : 1 354 paires distinctes.
 
@@ -31,7 +31,7 @@ Contrôle exécuté sur les 781 lignes de `data/source/snk-engine-corpus-cc-by-4
 | `corpus/valide/vocabulaire_01.jsonl` | 7 | 0 | 0 | 0 | 0 | 7 |
 | **Total** | **781** | **134** | **600** | **40** | **134** | **607** |
 
-Les 7 entrées de vocabulaire validées par le locuteur sont distinctes de ces trois groupes et ne sont pas comptées comme phrases spontanées.
+Les 7 phrases du fichier `vocabulaire_01.jsonl` sont des exemples issus du moteur validés par le locuteur ; elles ne sont pas comptées comme textes spontanés ni comme lemmes isolés.
 
 ## Contrôle des répétitions
 
