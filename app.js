@@ -3402,7 +3402,7 @@ function buildLocalCorpusContext(query) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
       " | Note/provenance: " + (phrase.note || "non renseignée"));
-    sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
+    sources.push({ type: "phrasebook", label: phrase.snk + ((phrase.alt || []).length ? " (variantes: " + phrase.alt.join(", ") + ")" : "") + " — " + phrase.fr, status: "source locale; statut selon note" });
   }
 
   // Audio is pronunciation evidence only, never proof of meaning or grammar.
