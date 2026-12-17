@@ -16,7 +16,7 @@ La licence des données est distincte de celle du code du projet source. Elle au
 
 Le fichier `data/source/snk-engine-corpus-cc-by-4.0-2026-12-17.jsonl` contient **781 paires soninké–français** nouvelles par rapport au corpus local existant.
 
-- Les 5 paires déjà présentes dans `soninke-samples.jsonl` ont été écartées après comparaison normalisée.
+- Les 5 paires déjà présentes dans `soninke-samples.jsonl` ont été écartées après comparaison normalisée ; la clé de déduplication conserve désormais les diacritiques/tons côté soninké et neutralise les accents côté français.
 - Les fichiers `validation_01/02/03` conservent explicitement `origin=moteur` et le statut « relue par le locuteur » : elles ne sont pas présentées comme des phrases spontanées.
 - Les textes du locuteur, les exercices grammaticaux et les exemples issus du moteur gardent leur fichier et identifiant d'origine.
 - Chaque ligne conserve la licence, l'attribution, l'URL source, le fichier, l'identifiant de phrase et les métadonnées disponibles.
