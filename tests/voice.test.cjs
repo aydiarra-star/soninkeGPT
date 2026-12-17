@@ -47,6 +47,35 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(licensedCorpus.some(sample => sample.source_phrase_id === "02-02" &&
     sample.soninke.includes("watia")),
     "The newly imported progressive example must be available in the corpus");
+  const sourceStatusCounts = licensedCorpus.reduce((counts, sample) => {
+    counts[sample.project_status] = (counts[sample.project_status] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepEqual(sourceStatusCounts, {
+    "corpus_valide; exercice_grammatical": 40,
+    "texte_du_locuteur; corpus_valide": 134,
+    "relue_par_le_locuteur; origine=moteur; phrase_synthetique": 600,
+    "moteur; valide_par_le_locuteur_2026-10-29": 7
+  }, "The imported corpus must preserve the distinction between speaker texts, synthetic reviewed phrases, grammar exercises and validated vocabulary");
+  assert.equal(licensedCorpus.filter(sample => sample.origin === "locuteur" &&
+    sample.orthography === "origine").length, 134,
+    "Speaker-authored texts must retain their original-source labels");
+  assert.equal(licensedCorpus.filter(sample => sample.origin === "moteur" &&
+    /phrase_synthetique/.test(sample.project_status)).length, 600,
+    "Synthetic examples reviewed by the speaker must never be relabelled as spontaneous speech");
+  assert.equal(licensedCorpus.filter(sample => sample.project_status.includes("exercice_grammatical") &&
+    !sample.origin && !sample.orthography).length, 40,
+    "Unclassified source metadata on grammar exercises must remain explicitly unfilled");
+  const samplePairKeys = state.samples.map(sample =>
+    normalizeWord(sample.soninke) + "|" + normalizeWord(sample.french));
+  assert.equal(new Set(samplePairKeys).size, state.samples.length,
+    "Corpus merge must deduplicate exact normalized Soninke–French pairs");
+  assert.equal(state.samples.filter(sample => normalizeWord(sample.soninke) ===
+    normalizeWord("anke n'ti rini wuru")).length, 2,
+    "Same Soninke form with distinct French translations must remain available as separate examples");
+  assert.equal(state.samples.filter(sample => normalizeWord(sample.soninke) ===
+    normalizeWord("xa baano")).length, 2,
+    "Repeated Soninke phrase with distinct grammatical translations must not be collapsed");
   const lexicalReviewCsv = fs.readFileSync(
     "data/candidates/snk-engine-lexical-review-2026-12-17.csv", "utf8");
   const lexicalReviewRows = evaluate(`parseCSV(${JSON.stringify(lexicalReviewCsv)}, ";")`);
