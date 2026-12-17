@@ -90,3 +90,7 @@ Cette source est une **contre-vérification indépendante**, pas une validation 
 noah-medra (ORCID 0009-0003-6018-9802), *snk_engine — Soninké : structure de la langue, moteur de conjugaison et corpus parallèle*, page « Le vocabulaire », 2026, CC BY 4.0 : https://oscarmedra.github.io/snk_engine/langue/vocabulaire/ et dépôt https://github.com/oscarmedra/snk_engine.
 
 La page indique 1 790 mots, 428 attestés par au moins deux sources indépendantes, et détaille les limites régionales des sources SIL 2016, guide 2020 et glossaire. Conserver cette attribution si des extraits de la page ou de ses données sont réutilisés.
+
+## Fichier d'audit exploitable
+
+Le rapprochement des 37 formes est aussi conservé en CSV dans `data/candidates/snk-engine-lexical-crosscheck-2026-12-17.csv`. Ce fichier reprend sans les altérer les 15 colonnes du CSV source et ajoute le statut d'audit, la correspondance éventuelle dans `snk_engine`, la ligne de source, les rapprochements locaux SoninkeGPT et une décision provisoire. Comptage : 11 correspondances fortes, 10 rapprochements proches, 9 dossiers de grammaire/segmentation, 6 sans correspondance probante et 1 conflit sémantique (`téh`/`teh`).
