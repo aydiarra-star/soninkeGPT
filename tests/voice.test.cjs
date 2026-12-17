@@ -66,6 +66,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(licensedCorpus.filter(sample => sample.project_status.includes("exercice_grammatical") &&
     !sample.origin && !sample.orthography).length, 40,
     "Unclassified source metadata on grammar exercises must remain explicitly unfilled");
+  assert.equal(licensedCorpus.filter(sample => sample.source_file.endsWith("vocabulaire_01.jsonl") &&
+    sample.level === "phrase" && sample.project_status === "moteur; valide_par_le_locuteur_2026-10-29").length, 7,
+    "The seven validated records from vocabulaire_01 must remain identified as phrases, not isolated vocabulary entries");
   const samplePairKeys = state.samples.map(sample =>
     normalizeWord(sample.soninke) + "|" + normalizeWord(sample.french));
   assert.equal(new Set(samplePairKeys).size, state.samples.length,
