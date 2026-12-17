@@ -66,6 +66,7 @@ Ne pas créer une entrée lexicale avant d'avoir déterminé si la forme est un 
 | ASJP — liste Soninké | Liste comparative d'environ 40 concepts | Base ASJP CC BY 4.0 ; la fiche Soninké cite comme source sous-jacente une liste Asawan consultée en mars 2009 | Source de comparaison et de repérage seulement. Ne pas promouvoir automatiquement : liste ancienne, transcription comparative et variété à vérifier. L'attribution ASJP doit accompagner tout extrait éventuel. |
 | Open-Data-Mauritania | Dictionnaire soninké–français annoncé à 708 entrées | Le README annonce CC BY 4.0 pour les données produites par le dépôt, mais précise que les jeux externes gardent leur licence d'origine. La licence spécifique et la provenance du fichier dictionnaire ne sont pas établies par les éléments consultés | **Pas d'import** tant que la licence et la provenance de ce fichier précis ne sont pas confirmées. |
 | MauriCorpus — arabe ↔ soninké | Environ 2 000 paires ; côté arabe annoncé comme traduit automatiquement | CC BY-NC-SA 4.0 | Ne pas intégrer au corpus général ou à un entraînement commercial sans autorisation distincte. Ne pas traiter les traductions automatiques comme lexique validé. |
+| Mayoiga / Soninke-dataset | 1 306 paires soninké–français (contes, devinettes, phrases courantes, magazine) | CC BY-NC-SA 4.0 ; compilation de sources comprenant notamment SIL, Soninkara et un ouvrage publié | Pas d'intégration dans un produit commercial ni de redistribution dans le corpus principal. Les droits des œuvres sources doivent rester respectés ; usage de recherche non commerciale seulement après vérification des conditions applicables. |
 
 ## Sources et attributions à conserver
 
@@ -73,6 +74,7 @@ Ne pas créer une entrée lexicale avant d'avoir déterminé si la forme est un 
 - Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.), *The ASJP Database*, version 21, 2025, DOI: https://doi.org/10.5281/zenodo.16736409, CC BY 4.0.
 - Open-Data-Mauritania, README et dépôt : https://github.com/mwimlmauritania-byte/Open-Data-Mauritania — licence de chaque fichier à vérifier séparément.
 - MauriCorpus, dépôt et fiche de données dans Open-Data-Mauritania — CC BY-NC-SA 4.0 selon le README du dépôt.
+- Mayoiga, *Corpus Parallèle Soninké-Français*, Hugging Face : https://huggingface.co/datasets/Mayoiga/Soninke-dataset — CC BY-NC-SA 4.0 ; 1 306 paires compilées depuis plusieurs sources.
 
 ## Étape suivante
 
