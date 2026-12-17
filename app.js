@@ -3384,7 +3384,7 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 16) };
+  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
 }
 
 
