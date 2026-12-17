@@ -102,6 +102,8 @@ assert(css.includes('--primary-ink: #5E4517') && css.includes('--primary-deep: #
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 const jsIds = [...new Set([...js.matchAll(/["']#([a-zA-Z0-9_-]+)["']/g)].map(m => m[1]))];
 const missingIds = jsIds.filter(id => !htmlIds.has(id) && !['audio-notice', 'typing-indicator'].includes(id));
+assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
+  'Le navigateur doit respecter la limite de 10 sources acceptée par l’API');
 assert.deepEqual(missingIds, [], `Aucun ID manquant entre app.js et index.html (manquants : ${missingIds.join(', ')})`);
 
 // 4. Exécution JS des filtres de favoris, niveaux et init() complet sur DOM simulé
