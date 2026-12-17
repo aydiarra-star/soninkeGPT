@@ -53,6 +53,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       "Short Soninke form should match its Soninke field: " + form);
     assert.equal(evaluate("scoreCorpusFields([" + JSON.stringify(form) + "], [], [" + JSON.stringify(form) + "], '')"), 0,
       "Short Soninke form must not match a French field: " + form);
+    assert.equal(evaluate("scoreCorpusFields([" + JSON.stringify(form) + "], [], [" + JSON.stringify(form) + "], " + JSON.stringify(form) + ")"), 0,
+      "A one-word French homograph must not win via exact-phrase scoring: " + form);
     const shortResult = evaluate("buildLocalCorpusContext(" + JSON.stringify(form) + ")");
     assert(shortResult.sources.length > 0, "The corpus should retrieve the validated short form: " + form);
     for (const source of shortResult.sources) {
