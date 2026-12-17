@@ -3360,9 +3360,9 @@ function buildLocalCorpusContext(query) {
     normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
 
   const phraseMatches = PHRASEBOOK.map((phrase) => {
-    const soninke = [phrase.snk];
-    const french = [phrase.fr, ...(phrase.alt || [])];
-    const exact = french.some(exactFrench);
+    const soninke = [phrase.snk, ...(phrase.alt || [])];
+    const french = [phrase.fr];
+    const exact = exactFrench(phrase.fr);
     return { phrase, score: (exact ? 1000 : 0) +
       scoreCorpusFields(tokens, soninke, french, normalizedQuery) };
   }).filter((item) => item.score > 0)
@@ -3370,7 +3370,7 @@ function buildLocalCorpusContext(query) {
 
   const sampleMatches = state.samples.map((sample) => {
     const soninke = [sample.soninke, sample.variant];
-    const french = [sample.french, sample.source, sample.project_status, sample.notes];
+    const french = [sample.french];
     return { sample, score: (exactFrench(sample.french) ? 1200 : 0) +
       scoreCorpusFields(tokens, soninke, french, normalizedQuery) };
   }).filter((item) => item.score > 0)
@@ -3393,10 +3393,10 @@ function buildLocalCorpusContext(query) {
   const sources = [];
   for (const { sample, score } of sampleMatches) {
     lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
-      " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
+      " | Français: " + (sample.french || "") + " | Variantes soninkées: " + (sample.variant || "aucune") + " | Score de recherche: " + score +
       " | Statut source: " + (sample.project_status || "non renseigné") +
       " | Provenance: " + (sample.source || "non renseignée"));
-    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
+    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + (sample.variant ? " (variante: " + sample.variant + ")" : "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
@@ -3413,12 +3413,12 @@ function buildLocalCorpusContext(query) {
     .sort((a, b) => b.score - a.score).slice(0, 8);
   for (const { audio, score } of audioMatches) {
     lines.push("AUDIO LIÉ À UNE FORME | Soninké: " + audio.text +
-      " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
+      " | Variantes soninkées: " + (audio.variant || "aucune") + " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
       " | URL: " + audio.url + " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
       " | Statut de prononciation: " + (audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné") +
       " | Score de recherche: " + score +
       " | Règle: l'audio atteste seulement la prononciation, pas la traduction.");
-    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
+    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.variant ? " (variante: " + audio.variant + ")" : "") + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
   }
   for (const { entry, score } of entryMatches) {
     const status = String(entry.statut || "statut non renseigné");
@@ -3429,7 +3429,7 @@ function buildLocalCorpusContext(query) {
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition: " + entry.definition : "") +
       (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
-    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
+    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + ([entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).length ? " (formes associées: " + [entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).join("; ") + ")" : "") + " — " + entry.francais, status });
   }
 
   return { context: lines.join("\n").slice(0, 14500), sources: sources.slice(0, 20) };
