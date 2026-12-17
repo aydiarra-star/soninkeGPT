@@ -26,3 +26,10 @@ Le fichier `data/source/snk-engine-corpus-cc-by-4.0-2026-12-17.jsonl` contient *
 Le chargeur fusionne ce corpus avec les exemples déjà présents et dédoublonne les paires Soninké–français. Les exemples deviennent accessibles à la recherche corpus-first et au contexte envoyé au moteur conversationnel.
 
 **Limite importante :** ces 781 exemples enrichissent la mémoire de phrases et les contextes lexicaux. Ils ne sont pas comptés comme 781 nouveaux lemmes et aucune traduction mot à mot n'est déduite automatiquement. Les formes lexicales absentes doivent être examinées séparément et confirmées avant promotion dans le lexique principal.
+
+
+## File de formes à examiner par le référent
+
+Le fichier `data/candidates/snk-engine-lexical-review-2026-12-17.csv` contient **37 formes** rencontrées dans au moins deux phrases distinctes et absentes des inventaires lexicaux/candidats consultés ainsi que des travaux grammaticaux en attente. Chaque ligne donne la fréquence et jusqu'à deux contextes bilingues avec leurs identifiants source.
+
+Ces formes restent au statut `a_classifier`. La liste peut contenir des lemmes, des variantes, des flexions ou des éléments grammaticaux : aucune glose mot à mot n'est ajoutée. Le référent doit d'abord classer chaque forme et confirmer son sens avant une éventuelle intégration au lexique principal.
