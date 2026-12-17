@@ -23,7 +23,7 @@ Le corpus contient de nombreux exemples de `ni ya` et de `n'ti`, mais la séquen
 
 Point décisif retrouvé dans les notes de recherche du corpus : elles rapportent une **confirmation du locuteur du projet** selon laquelle `yi` = « est » et `ti` = « n'est pas », employés comme auxiliaires de la conjugaison et suivis d'une forme verbale en `-ni`. Elles donnent notamment `n'ti ri-ni daga` comme décomposition du futur négatif. La candidate `n'ti` ne doit donc pas être réduite à une négation locative : elle est cohérente avec l'auxiliaire négatif confirmé dans les notes du projet. Les occurrences `anké n'ti dagana` et `ikou n'ti rini` du corpus sont compatibles avec cette analyse.
 
-La candidate `ni ya` mérite un autre contrôle : les notes du projet rapportent aussi `ni` comme auxiliaire dans une construction d'inaccompli passé (`nke ni tere-ne`, tandis que la littérature décrit `ni` comme copule nominale dans une variété étudiée. La séquence `ni ya` ne doit pas être enregistrée comme une copule indivisible avant d'avoir vérifié si `ni` et `ya` ont des fonctions distinctes dans chaque contexte.
+La candidate `ni ya` mérite un autre contrôle : les notes du projet rapportent aussi `ni` comme auxiliaire dans une construction d'inaccompli passé (`nke ni tere-ne`), tandis que la littérature décrit `ni` comme copule nominale dans une variété étudiée. La séquence `ni ya` ne doit pas être enregistrée comme une copule indivisible avant d'avoir vérifié si `ni` et `ya` ont des fonctions distinctes dans chaque contexte.
 
 ### 2. `siri` / `sìrì` : tons non notés, sens à arbitrer
 
@@ -45,7 +45,7 @@ Pour `xenxe` / `qenqe`, Creissels décrit `q` et `x` comme réalisations d'un m�
 
 ### 6. Formes grammaticales et constructions
 
-Les formes courtes `me`, `ra`, `ni`, `du`, `ado`, `n'ga`, `n'gana`, ainsi que les constructions `ni a ni`, `sere su`, `dinan-ti`, doivent être évaluées dans leur phrase complète. Le décompte de tokens ne sépare pas toujours homonymie, particule, morphème lié, variation d'orthographe ou segmentation. En particulier, `ra` est observé dans `nké ra nti watia) (« Je ne peux pas maintenant ») : l'exemple ne permet pas de valider isolément le sens de `ra` sans analyser la séquence entière.
+Les formes courtes `me`, `ra`, `ni`, `du`, `ado`, `n'ga`, `n'gana`, ainsi que les constructions `ni a ni`, `sere su`, `dinan-ti`, doivent être évaluées dans leur phrase complète. Le décompte de tokens ne sépare pas toujours homonymie, particule, morphème lié, variation d'orthographe ou segmentation. En particulier, `ra` est observé dans `nké ra nti watia` (« Je ne peux pas maintenant ») : l'exemple ne permet pas de valider isolément le sens de `ra` sans analyser la séquence entière.
 
 ## Sources de référence consultées
 
