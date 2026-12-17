@@ -46,6 +46,34 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     'La recherche corpus-first doit inclure les phrases ou exemples pertinents');
   assert(/AUDIO LIÉ À UNE FORME/.test(corpusContext.context),
     'La recherche corpus-first doit inclure les audios associés aux formes retrouvées');
+
+  // Short grammatical forms must match Soninke fields, never incidental French words.
+  for (const form of ["a", "i", "n", "o", "xa"]) {
+    assert.equal(evaluate("scoreCorpusFields([" + JSON.stringify(form) + "], [" + JSON.stringify(form) + "], [], '')"), 5,
+      "Short Soninke form should match its Soninke field: " + form);
+    assert.equal(evaluate("scoreCorpusFields([" + JSON.stringify(form) + "], [], [" + JSON.stringify(form) + "], '')"), 0,
+      "Short Soninke form must not match a French field: " + form);
+    assert.equal(evaluate("scoreCorpusFields([" + JSON.stringify(form) + "], [], [" + JSON.stringify(form) + "], " + JSON.stringify(form) + ")"), 0,
+      "A one-word French homograph must not win via exact-phrase scoring: " + form);
+    const shortResult = evaluate("buildLocalCorpusContext(" + JSON.stringify(form) + ")");
+    assert(shortResult.sources.length > 0, "The corpus should retrieve the validated short form: " + form);
+    for (const source of shortResult.sources) {
+      const soninkeLabel = String(source.label || "").split(" — ")[0];
+      assert(new RegExp("(^|[^\\p{L}\\p{M}])" + form + "($|[^\\p{L}\\p{M}])", "iu").test(soninkeLabel),
+        "Short-form result must contain the Soninke token, not a French-only match: " + form + " => " + soninkeLabel);
+    }
+  }
+  assert(evaluate("scoreCorpusFields(['bonjour'], [], ['bonjour'], '')") > 0,
+    "Long French vocabulary queries must still retrieve French fields");
+  assert(evaluate("scoreCorpusFields(['kh'], ['x'], [], '')") > 0,
+    "Documented kh/x orthographic variants must match");
+  assert(evaluate("scoreCorpusFields(['ou'], ['u'], [], '')") > 0,
+    "Documented ou/u orthographic variants must match");
+  assert(evaluate("scoreCorpusFields(['ñ'], ['gn'], [], '')") > 0,
+    "Documented ñ/gn/ny orthographic variants must match");
+  assert(evaluate("scoreCorpusFields(['tu', 'as', 'mange', 'le', 'riz'], [], ['tu as mangé le riz'], 'tu as mange le riz')") >= 30,
+    "An exact French phrase must receive a strong phrase-level score");
+
   assert(entries.length > 1300, `Expected >1300 lexicon entries, got ${entries.length}`);
   const seenIds = new Set();
   const seenWords = new Map();
