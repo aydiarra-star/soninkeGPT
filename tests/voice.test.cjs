@@ -60,6 +60,32 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(lexicalReviewRows.some(row => row.forme_soninke === "yigué" &&
     row.frequence_phrases === "6"),
     "Repeated lexical forms must retain their corpus frequency");
+  const lexicalCrosscheckCsv = fs.readFileSync(
+    "data/candidates/snk-engine-lexical-crosscheck-2026-12-17.csv", "utf8");
+  const lexicalCrosscheckRows = evaluate(`parseCSV(${JSON.stringify(lexicalCrosscheckCsv)}, ";")`);
+  assert.equal(lexicalCrosscheckRows.length, 37,
+    `Expected 37 cross-checked lexical candidates, got ${lexicalCrosscheckRows.length}`);
+  const auditCounts = lexicalCrosscheckRows.reduce((counts, row) => {
+    counts[row.audit_status] = (counts[row.audit_status] || 0) + 1;
+    return counts;
+  }, {});
+  assert.deepEqual(auditCounts, {
+    CORRESPONDANCE_FORTE: 11,
+    PROCHE_MORPHOLOGIE: 2,
+    PROCHE_FORME: 8,
+    AUCUNE_CORRESPONDANCE_PROBANTE: 6,
+    GRAMMAIRE_SEGMENTATION: 9,
+    CONFLIT_SEMANTIQUE: 1
+  }, "The candidate cross-check must preserve its reviewed classification totals");
+  const teaConflict = lexicalCrosscheckRows.find(row => row.forme_soninke === "téh");
+  assert(teaConflict && teaConflict.audit_status === "CONFLIT_SEMANTIQUE" &&
+    /huile/.test(teaConflict.snk_engine_correspondance || "") &&
+    /thé/.test(teaConflict.decision_provisoire || ""),
+    "The teh/tea versus teh/oil conflict must never be merged automatically");
+  const yokuniConflict = lexicalCrosscheckRows.find(row => row.forme_soninke === "yokuni");
+  assert(yokuniConflict && /yokkuni/.test(yokuniConflict.comparaison_lexique_soninkegpt || "") &&
+    /ne pas fusionner/i.test(yokuniConflict.decision_provisoire || ""),
+    "The yokuni/yokkuni meaning conflict must remain explicit");
   const expandedCorpusContext = evaluate("buildLocalCorpusContext('Tu pars (en ce moment).')");
   assert(expandedCorpusContext.context.includes("watia"),
     "Corpus retrieval must expose the newly imported speaker-validated example");
