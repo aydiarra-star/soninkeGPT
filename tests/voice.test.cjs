@@ -78,7 +78,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(licensedCorpus.filter(sample => sample.source_file.endsWith("vocabulaire_01.jsonl") &&
     sample.level === "phrase" && sample.project_status === "moteur; valide_par_le_locuteur_2026-10-29").length, 7,
     "The seven validated records from vocabulaire_01 must remain identified as phrases, not isolated vocabulary entries");
-  const samplePairKeys = evaluate("state.samples.map(sample => normalizeWord(sample.soninke) + '|' + normalizeWord(sample.french))");
+  const samplePairKeys = evaluate("state.samples.map(sample => corpusSamplePairKey(sample))");
+  const tonalPairHigh = evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'forme de test' })");
+  const tonalPairLow = evaluate("corpusSamplePairKey({ soninke: 'kàri', french: 'forme de test' })");
+  assert.notEqual(tonalPairHigh, tonalPairLow,
+    "Corpus pair deduplication must preserve Soninke tone distinctions");
+  assert.equal(
+    evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'École' })"),
+    evaluate("corpusSamplePairKey({ soninke: 'kári', french: 'ecole' })"),
+    "Corpus pair deduplication should still normalize French accents"
+  );
   assert.equal(new Set(samplePairKeys).size, evaluate("state.samples.length"),
     "Corpus merge must deduplicate exact normalized Soninke–French pairs");
   assert.equal(evaluate("state.samples.filter(sample => normalizeWord(sample.soninke) === normalizeWord(\"anke n'ti rini wuru\")).length"), 2,
