@@ -44,6 +44,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(licensedCorpus.every(sample => sample.license === "CC BY 4.0" &&
     /noah-medra/.test(sample.attribution || "")),
     "Every imported snk_engine example must retain its CC BY 4.0 license and attribution");
+  assert.equal(new Set(licensedCorpus.map(sample => sample.id)).size, licensedCorpus.length,
+    "Every imported source record must keep a unique source ID");
+  assert(licensedCorpus.every(sample => sample.source_url.startsWith(
+    "https://github.com/oscarmedra/snk_engine/blob/main/") &&
+    sample.source_url.endsWith(sample.source_file) &&
+    sample.id.endsWith(":" + sample.source_phrase_id)),
+    "Each source URL, source file and phrase ID must remain traceable to the original record");
+  assert(licensedCorpus.every(sample => sample.soninke.trim() && sample.french.trim()),
+    "No imported source record may have an empty Soninke or French side");
   assert(licensedCorpus.some(sample => sample.source_phrase_id === "02-02" &&
     sample.soninke.includes("watia")),
     "The newly imported progressive example must be available in the corpus");
