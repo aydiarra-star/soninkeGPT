@@ -7,7 +7,7 @@ Périmètre : `data/candidates/snk-engine-lexical-review-2026-12-17.csv`, lexiqu
 
 La page de vocabulaire de `snk_engine` annonce 1 790 formes, dont 428 appuyées par au moins deux sources indépendantes. Elle distingue explicitement les formes du locuteur du projet, le SIL 2016, le guide d'écriture 2020 et le glossaire. Le projet précise que les parlers diffèrent selon les régions et que seules les formes du locuteur entrent dans son moteur de conjugaison.
 
-Cette source est une **contre-vérification indépendante**, pas une validation automatique de la variété de référence de SoninkeGPT. Les rapprochements ci-dessous servent à mieux classer les candidats et à éviter les doublons. Ils ne changent pas le lexique actif.
+Cette source est une **contre-vérification indépendante**, pas une validation automatique de la variété de référence de SoninkeGPT. Les rapprochements ci-dessous servent à mieux classer les candidats et à éviter les doublons. Ils ne changent pas le lexique actif. Une égalité après suppression des accents ne suffit pas à établir une identité de sens : le cas `téh/teh` est documenté séparément comme conflit.
 
 ## A. Correspondances fortes dans le vocabulaire publié
 
@@ -23,7 +23,6 @@ Cette source est une **contre-vérification indépendante**, pas une validation 
 | `muma` | `muma` | tout, entier | locuteur, L1330 |
 | `niani` | `ni a ni / niani` | construction existentielle « il y a » | locuteur, L1368 |
 | `yéréxaté` | `yerexate` | repas | locuteur, L1873 ; différence d'accentuation |
-| `téh` | `teh` | huile | locuteur, L1611 ; différence d'accentuation |
 | `yokuni` | `yoku-ni` | choses | locuteur, L1897 ; différence de segmentation graphique |
 
 **Décision :** conserver les graphies du corpus et les correspondances comme références de revue. Les formes `niani` et `yeli` doivent notamment être analysées dans leur fonction grammaticale/constructionnelle avant d'être comptées comme nouveaux lemmes.
@@ -70,13 +69,13 @@ Cette source est une **contre-vérification indépendante**, pas une validation 
 
 ## E. Conflits et protections contre les faux doublons dans SoninkeGPT
 
-1. **`Ma-ma` ≠ fusion automatique avec `mama`.** Le lexique SoninkeGPT contient `mama` (`SNK-LEX-3567`) avec le sens « faire mal, choquer », source SIL/IPS à vérifier. La source `snk_engine` donne `ma-ma` « grand-mère » (locuteur). Il s'agit d'un possible homonyme ou d'une différence de segmentation ; préserver les deux dossiers.
-2. **`kawu` / `kaawu`.** SoninkeGPT possède déjà `kaawu` (`SNK-LEX-2950`), validé par le référent. La source externe donne `kawu · kaawu`. Ne pas créer un doublon ; soumettre l'alias `kawu` au contrôle de graphie.
-3. **`dji` / `ji`.** SoninkeGPT possède `ji` (`SNK-LEX-0765`), encore marqué source externe à vérifier. La source externe associe explicitement `ji` et `dji` à « eau ». Prioriser l'arbitrage de cette variante plutôt que créer une entrée indépendante.
-4. **`dimma` / `dinma`.** SoninkeGPT possède `dinma` (`SNK-LEX-1671`) au statut de candidat dictionnaire à vérifier. La page externe distingue `dimma` (locuteur) et `Dinma` (glossaire). Ne pas fusionner sans arbitrage régional/phonologique.
-5. **`yokuni` / `yokkuni`.** SoninkeGPT possède `yokkuni` (`SNK-LEX-5530`) avec une glose différente (« parties sexuelles », terme poli), tandis que la source externe donne `yoku-ni` « choses ». Ne surtout pas fusionner sur la seule proximité orthographique ; vérifier homonymie et graphie.
-6. **`mina` / `minna`.** Le registre d'homonymes contient déjà `minna` (`SNK-HOM-LY-2026-0039), validé comme pronom interrogatif « où ? ». La source externe associe `mina · minna`. Examiner comme variante potentielle, pas comme nouveau sens.
-7. **`yigane` / `yige`.** SoninkeGPT a déjà `yige`, `yigene` et `yigaye` avec des statuts validés. La candidate semble relever de la morphologie du verbe « manger » ; garder dans la file grammaticale.
+1. **`téh` ≠ `teh` sans arbitrage.** La forme du corpus est traduite « thé » dans ses deux contextes, tandis que la page de vocabulaire publie `teh` « huile » (locuteur, L1611). L'identité graphique après normalisation des accents masque donc un conflit sémantique possible : homonymie, variante régionale ou traduction source à vérifier. Garder deux sens séparés jusqu'à validation.\n2. **`Ma-ma` ≠ fusion automatique avec `mama`.** Le lexique SoninkeGPT contient `mama` (`SNK-LEX-3567`) avec le sens « faire mal, choquer », source SIL/IPS à vérifier. La source `snk_engine` donne `ma-ma` « grand-mère » (locuteur). Il s'agit d'un possible homonyme ou d'une différence de segmentation ; préserver les deux dossiers.
+3. **`kawu` / `kaawu`.** SoninkeGPT possède déjà `kaawu` (`SNK-LEX-2950`), validé par le référent. La source externe donne `kawu · kaawu`. Ne pas créer un doublon ; soumettre l'alias `kawu` au contrôle de graphie.
+4. **`dji` / `ji`.** SoninkeGPT possède `ji` (`SNK-LEX-0765`), encore marqué source externe à vérifier. La source externe associe explicitement `ji` et `dji` à « eau ». Prioriser l'arbitrage de cette variante plutôt que créer une entrée indépendante.
+5. **`dimma` / `dinma`.** SoninkeGPT possède `dinma` (`SNK-LEX-1671`) au statut de candidat dictionnaire à vérifier. La page externe distingue `dimma` (locuteur) et `Dinma` (glossaire). Ne pas fusionner sans arbitrage régional/phonologique.
+6. **`yokuni` / `yokkuni`.** SoninkeGPT possède `yokkuni` (`SNK-LEX-5530`) avec une glose différente (« parties sexuelles », terme poli), tandis que la source externe donne `yoku-ni` « choses ». Ne surtout pas fusionner sur la seule proximité orthographique ; vérifier homonymie et graphie.
+7. **`mina` / `minna`.** Le registre d'homonymes contient déjà `minna` (`SNK-HOM-LY-2026-0039), validé comme pronom interrogatif « où ? ». La source externe associe `mina · minna`. Examiner comme variante potentielle, pas comme nouveau sens.
+8. **`yigane` / `yige`.** SoninkeGPT a déjà `yige`, `yigene` et `yigaye` avec des statuts validés. La candidate semble relever de la morphologie du verbe « manger » ; garder dans la file grammaticale.
 
 ## Décisions d'intégration
 
