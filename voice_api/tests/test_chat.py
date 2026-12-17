@@ -25,6 +25,11 @@ class ChatEndpointTests(unittest.TestCase):
             response = self.client.post("/api/chat", json={"message": "Bonjour"})
         self.assertEqual(response.status_code, 503)
 
+    def test_health_endpoint_returns_ok(self):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
+
     def test_chat_uses_groq_and_passes_corpus_context(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()
