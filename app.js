@@ -3302,7 +3302,7 @@ function inferConversationalMode(message) {
 // are meaningful only in Soninke fields; French articles must not create hits.
 function scoreCorpusFields(queryTokens, soninkeValues, frenchValues, normalizedQuery = "") {
   const splitWords = (values) => values.filter((value) => value != null && String(value).trim())
-    .flatMap((value) => normalizeWord(String(value)).split(/[^\\p{L}\\p{M}\\d]+/u).filter(Boolean));
+    .flatMap((value) => normalizeWord(String(value)).split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
   const soninkeWords = splitWords(soninkeValues);
   const frenchWords = splitWords(frenchValues);
   const soninkeSet = new Set(soninkeWords);
@@ -3350,7 +3350,7 @@ function buildLocalCorpusContext(query) {
   // Keep short grammatical forms (a, i, n, o, xa...) instead of silently
   // discarding them as stop words. Their matching is restricted to Soninke fields.
   const shortSoninkeForms = new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]);
-  const rawTokens = normalizedQuery.split(/[^\\p{L}\\p{M}\\d]+/u).filter(Boolean);
+  const rawTokens = normalizedQuery.split(/[^\p{L}\p{M}\d]+/u).filter(Boolean);
   const tokens = [...new Set(rawTokens.filter((token) =>
     token.length > 1 || shortSoninkeForms.has(token)
   ))];
