@@ -38,6 +38,18 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
 (async () => {
   await evaluate('loadAllData()');
+  const licensedCorpus = evaluate("state.samples.filter(sample => sample.source_file && sample.source_file.startsWith('corpus/valide/'))");
+  assert.equal(licensedCorpus.length, 781,
+    `Expected 781 newly imported snk_engine examples, got ${licensedCorpus.length}`);
+  assert(licensedCorpus.every(sample => sample.license === "CC BY 4.0" &&
+    /noah-medra/.test(sample.attribution || "")),
+    "Every imported snk_engine example must retain its CC BY 4.0 license and attribution");
+  assert(licensedCorpus.some(sample => sample.source_phrase_id === "02-02" &&
+    sample.soninke.includes("watia")),
+    "The newly imported progressive example must be available in the corpus");
+  const expandedCorpusContext = evaluate("buildLocalCorpusContext('Tu pars (en ce moment).')");
+  assert(expandedCorpusContext.context.includes("watia"),
+    "Corpus retrieval must expose the newly imported speaker-validated example");
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
