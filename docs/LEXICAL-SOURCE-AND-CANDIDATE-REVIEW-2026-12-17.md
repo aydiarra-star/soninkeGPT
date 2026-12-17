@@ -1,0 +1,79 @@
+# Revue des sources et priorisation lexicale — 17 décembre 2026
+
+## Décision générale
+
+Cette revue prépare le prochain passage avec le référent linguistique. Elle **n'ajoute aucun lemme au lexique actif** et ne transforme aucune traduction de phrase en glose mot à mot. Les 37 formes ci-dessous restent des candidates extraites du corpus CC BY 4.0 de `snk_engine`, avec leurs contextes et identifiants conservés dans `data/candidates/snk-engine-lexical-review-2026-12-17.csv`.
+
+Une fréquence mesure le nombre de phrases où la forme apparaît dans le corpus analysé ; elle ne prouve ni le statut de lemme, ni une définition, ni l'appartenance à toutes les variétés soninkées.
+
+## Ordre de revue proposé
+
+### Priorité 1 — candidats lexicaux avec contextes concrets
+
+Ces formes méritent d'être présentées en premier au référent, car leurs deux contextes donnent des indices convergents sur un domaine d'usage. Les indices ne sont pas des traductions validées.
+
+| Forme | Fréquence | Indice contextuel à vérifier |
+|---|---:|---|
+| `dji` | 4 | Eau / contexte de jeu dans l'eau et de versement dans un récipient |
+| `locolou` | 4 | Lieu d'apprentissage / école, dans deux scènes après ou avant les cours |
+| `yité` | 3 | Arbre / végétation, dans deux contextes de lieu |
+| `guné` | 2 | Lieu de culture / champ, dans deux scènes de déplacement |
+| `lomunu` | 2 | Enfants, dans deux scènes familiales |
+| `kawu` | 2 | Parenté, dans deux contextes parlant d'un oncle |
+| `kamu` | 2 | Ciel / météo, dans deux phrases sur le ciel et les nuages |
+| `sorékompé` | 2 | Espace de préparation des repas / cuisine |
+| `wetiéti` | 2 | Monnaie rendue / changement, dans deux scènes de paiement |
+| `xobono` | 2 | Cadre familial ou domestique ; sens exact à préciser |
+| `yokuni` | 2 | Objets ou produits dans une scène d'achat ; catégorie à confirmer |
+| `niani` | 2 | Quantité / nombre dans deux phrases contenant une indication de pluralité |
+
+### Priorité 2 — formes à analyser comme morphologie, syntaxe ou variantes possibles
+
+Ne pas créer une entrée lexicale avant d'avoir déterminé si la forme est un lemme, une flexion, une particule, un mot composé ou une variante.
+
+- `yigane` (6) et `yigué` (6) : les contextes concernent l'action de manger ; comparer d'abord au lemme déjà présent `yige` et aux constructions nominales/verbales du corpus.
+- `yeli` (4) : apparaît dans un contexte impératif de déplacement ; comparer aux formes déjà connues pour « venir » avant toute création.
+- `daŋa-ni` (2) : forme segmentée avec suffixe apparent ; vérifier la construction grammaticale et la forme de base.
+- `adi` (3) et `odi` (2) : vérifier si ce sont des séquences fusionnées par la tokenisation (par exemple pronom + élément grammatical), plutôt que des lemmes.
+- `gui` (2) : contexte interrogatif et séquence de déplacement ; déterminer sa fonction grammaticale.
+- `kou` (3), `okou` (4) et `ikou` (2) : comparer aux inventaires de pronoms, déterminants et marqueurs de nombre déjà présents.
+- `gaaga-na` (2) : vérifier la segmentation et la fonction dans les enchaînements temporels.
+- `riya` (2) : vérifier si la forme est un marqueur temporel ou un lexème autonome.
+- `Ma-ma` (2) : vérifier la convention d'écriture du terme de parenté et sa relation avec les entrées existantes.
+
+### Priorité 3 — contexte insuffisant ou sens potentiellement polysémique
+
+À garder dans la file, sans proposer de glose tant que le référent n'a pas clarifié les occurrences.
+
+- `yéréxaté` (6) : fréquence élevée, mais les contextes ne suffisent pas à isoler le sens du mot.
+- `dimma` (5) : apparaît dans des constructions temporelles différentes ; vérifier la segmentation et les sens.
+- `guiri` (4) : scènes de réveil et d'instruction ; fonction exacte à déterminer.
+- `téh` (4) : scènes d'achat et de repas ; vérifier la graphie, le sens et les variantes.
+- `baka` (2) : contextes liés au moment du jour ; ne pas conclure à une glose.
+- `diomou` (2) : prédication sur l'état d'un membre de la famille ; sens exact à confirmer.
+- `kiyi` (2) : les deux contextes ne suffisent pas à déterminer si la forme est temporelle, directionnelle ou autre.
+- `lamané` (2) et `lémané` (2) : formes proches ; vérifier si variantes, homonymes ou mots distincts.
+- `mina` (2) : deux contextes interrogatifs/spatiaux ; déterminer la fonction.
+- `muma` (2) : contextes de durée et d'étendue ; vérifier la valeur exacte.
+- `sangana` (2) : contextes de jeu ; vérifier la forme de base et sa catégorie.
+- `yokuni` est également conservé en priorité 1 pour sa récurrence en contexte d'achat, mais sa glose reste ouverte.
+
+## Audit des sources lexicales externes
+
+| Source | Données annoncées | Licence / provenance trouvée | Décision |
+|---|---|---|---|
+| `snk_engine` | 1 790 formes dans le vocabulaire publié ; 428 données comme attestées par au moins deux sources indépendantes | Données, corpus et documentation CC BY 4.0 ; provenance par entrée (`locuteur`, SIL 2016, guide 2020, glossaire) | Continuer à exploiter uniquement les données explicitement couvertes par la licence et conserver les étiquettes de provenance. Une forme issue de SIL ou d'un glossaire n'est pas automatiquement validée par le référent de la variété cible. |
+| ASJP — liste Soninké | Liste comparative d'environ 40 concepts | Base ASJP CC BY 4.0 ; la fiche Soninké cite comme source sous-jacente une liste Asawan consultée en mars 2009 | Source de comparaison et de repérage seulement. Ne pas promouvoir automatiquement : liste ancienne, transcription comparative et variété à vérifier. L'attribution ASJP doit accompagner tout extrait éventuel. |
+| Open-Data-Mauritania | Dictionnaire soninké–français annoncé à 708 entrées | Le README annonce CC BY 4.0 pour les données produites par le dépôt, mais précise que les jeux externes gardent leur licence d'origine. La licence spécifique et la provenance du fichier dictionnaire ne sont pas établies par les éléments consultés | **Pas d'import** tant que la licence et la provenance de ce fichier précis ne sont pas confirmées. |
+| MauriCorpus — arabe ↔ soninké | Environ 2 000 paires ; côté arabe annoncé comme traduit automatiquement | CC BY-NC-SA 4.0 | Ne pas intégrer au corpus général ou à un entraînement commercial sans autorisation distincte. Ne pas traiter les traductions automatiques comme lexique validé. |
+
+## Sources et attributions à conserver
+
+- noah-medra (ORCID 0009-0003-6018-9802), *snk_engine — soninké : structure de la langue, moteur de conjugaison et corpus parallèle*, 2026, CC BY 4.0 : https://github.com/oscarmedra/snk_engine
+- Wichmann, Søren, Eric W. Holman, Cecil H. Brown, Matthew S. Dryer, and Qibin Ran (eds.), *The ASJP Database*, version 21, 2025, DOI: https://doi.org/10.5281/zenodo.16736409, CC BY 4.0.
+- Open-Data-Mauritania, README et dépôt : https://github.com/mwimlmauritania-byte/Open-Data-Mauritania — licence de chaque fichier à vérifier séparément.
+- MauriCorpus, dépôt et fiche de données dans Open-Data-Mauritania — CC BY-NC-SA 4.0 selon le README du dépôt.
+
+## Étape suivante
+
+Présenter d'abord au référent les formes de priorité 1, avec leurs deux contextes exacts depuis le CSV source. Pour chaque réponse, enregistrer séparément : forme entendue, graphie préférée, glose, catégorie grammaticale, variante/région, exemple validé et niveau de validation. Tant que ces champs ne sont pas confirmés, la forme reste dans les candidats et n'alimente ni le lexique actif ni le moteur de traduction.
