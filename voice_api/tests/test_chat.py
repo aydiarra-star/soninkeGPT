@@ -54,6 +54,25 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
         self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
 
+    def test_chat_accepts_ten_sources_and_rejects_eleven(self):
+        ten_sources = [{"type": "lexique", "id": str(index)} for index in range(10)]
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ):
+            accepted = self.client.post(
+                "/api/chat",
+                json={"message": "Bonjour", "sources": ten_sources},
+            )
+        self.assertEqual(accepted.status_code, 200)
+        self.assertEqual(len(accepted.json()["sources"]), 10)
+
+        eleven_sources = [{"type": "lexique", "id": str(index)} for index in range(11)]
+        rejected = self.client.post(
+            "/api/chat",
+            json={"message": "Bonjour", "sources": eleven_sources},
+        )
+        self.assertEqual(rejected.status_code, 422)
+
     def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
         with patch.dict(
             os.environ,
