@@ -6,6 +6,7 @@ Contrôle exécuté sur les 781 lignes de `data/source/snk-engine-corpus-cc-by-4
 
 - 781/781 lignes ont un identifiant, les deux langues, le fichier source, l'URL source, l'identifiant de phrase, la licence CC BY 4.0 et l'attribution.
 - 781/781 ont un statut de projet explicite.
+- Contrôle des identifiants : 781 IDs uniques, 781 URLs qui correspondent au fichier source et à l'identifiant de phrase ; aucune ligne sans texte soninké/français, aucune licence différente et aucun caractère de remplacement Unicode.
 - 134 lignes sont des textes du locuteur (`origin=locuteur`, `orthography=origine`).
 - 600 lignes sont des exemples synthétiques générés par le moteur puis relus par le locuteur (`origin=moteur`, statut explicite `relue_par_le_locuteur; origine=moteur; phrase_synthetique`).
 - 40 lignes sont des exercices grammaticaux (`project_status=corpus_valide; exercice_grammatical`). Leur champ `origin` et leur champ `orthography` sont vides dans la source ; ils ne sont pas reclassés artificiellement comme textes spontanés ou phrases moteur.
