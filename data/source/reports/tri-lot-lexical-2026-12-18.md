@@ -313,3 +313,20 @@ Ce document est un relevé de tri, pas une validation linguistique générale. L
 4. maintenir les homonymes et les catégories grammaticales distincts ;
 5. ajouter des tests de recherche pour les formes nouvelles et leurs variantes ;
 6. ne modifier les règles de conjugaison que lorsque les quatre marqueurs grammaticaux sont documentés par des exemples complets.
+
+
+## 18. Contrôle ciblé complémentaire : animaux, homonymes et formes déjà actives
+
+Un nouveau passage exact sur les 5 570 lignes de données du lexique actif (CSV relu avec séparateur « ; » et gestion des champs cités) apporte les correspondances suivantes :
+
+- `malla` existe déjà comme nom « serpent » (`SNK-LEX-3564`). Si le lot lui attribue un autre animal ou un autre sens, il faut créer/étudier un homonyme distinct plutôt que remplacer cette fiche.
+- `buure` existe déjà comme « criquet, sauterelle » (`SNK-LEX-0648`). Ne pas créer un doublon pour cette même acception ; un sens différent éventuel doit rester séparé.
+- `ceero` existe déjà avec deux gloses dans la même fiche (`SNK-LEX-0272)) : « youyou, perruche sénégalaise » et « scie ». Cette polysémie doit être conservée ; le contexte d'emploi permettra de choisir le sens.
+- `ciloone` existe déjà comme « bergeronnette » (`SNK-LEX-0675`). La forme ne doit pas être ajoutée une seconde fois pour cette acception.
+- `xuude` existe déjà comme « ver, chenille » (`SNK-LEX-5381)), avec la variante enregistrée `xuudo`. La graphie et le sens doivent être comparés au lot avant toute nouvelle fiche.
+- `na` existe comme marqueur grammatical (`SNK-GRM-0017), « demande / qu'il »), pas comme nom animal. Le sens « vache » signalé dans le lot reste un homonyme nominal potentiel.
+- `baano` existe comme verbe « ressembler » (`SNK-LEX-0099)). Le sens religieux/festif « Tabaski / Aïd » indiqué dans le lot doit rester une proposition homonyme distincte.
+
+Les autres formes examinées dans ce passage — notamment `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `ñogome`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`, `faaba-tugunne`, `faaba-xoore`, `maharaba` et `mba` — n'ont pas été retrouvées comme formes principales ou variantes exactes dans le lexique actif lors de ce contrôle ciblé. Elles restent candidates, sans que cette absence constitue une validation de leurs gloses.
+
+Aucune modification du lexique actif n'a été effectuée. Les rapprochements ci-dessus sont des constats de présence dans le dépôt, pas une validation linguistique nouvelle.
