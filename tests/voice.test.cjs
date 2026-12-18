@@ -225,6 +225,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!/\{\{pair:Yugon da alimaamin kuuñi\|/.test(candidatePhraseReply),
     "Une glose candidate ne doit pas être présentée comme traduction complète attestée");
 
+  // Une expression marquée comme issue d'une source externe à confirmer
+  // ne doit pas être publiée comme équivalence française-soninké validée.
+  assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
+    "Une expression externe à confirmer doit rester hors des correspondances affirmatives");
+  const externalPhraseReply = evaluate("generateResponse('comment allez-vous')");
+  assert(!/\\{\\{pair:qa moxo\\|comment allez-vous\\|/.test(externalPhraseReply),
+    "La forme externe non confirmée ne doit pas être présentée comme traduction validée");
+
   // ── Voix de référence : tous les audios passent par le même index ──
   const refAudio = evaluate("findAudioInfo('baano-ye')");
   assert(refAudio && refAudio.url === 'audio/snk-00006.wav', 'Audio de référence attendu pour baano-ye');
