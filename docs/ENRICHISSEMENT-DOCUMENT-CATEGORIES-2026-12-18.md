@@ -1,0 +1,50 @@
+# Enrichissement du lexique depuis « Mots soninké.docx »
+
+Date : 2026-12-18
+
+## Bilan de l'extraction
+- Entrées brutes extraites : 925
+- Entrées uniques après suppression des répétitions exactes : 892
+- Déjà présentes avec glose identique : 108
+- Correspondances avec gloses/sens divergents, isolées pour arbitrage : 293
+- Nouvelles entrées candidates ajoutées au lexique : 491
+- Entrées explicitement marquées « à vérifier / à préciser » : 22
+- Entrées sans audio exact identifié dans le manifeste historique et la mémoire vocale : 490
+
+## Catégories intégrées
+- `adjectif_couleur` : 2
+- `expression` : 19
+- `expression_devinette` : 2
+- `expression_emotion` : 4
+- `expression_etat` : 28
+- `expression_famille` : 1
+- `expression_identite` : 24
+- `expression_proverbe` : 29
+- `expression_salutation` : 42
+- `mot_outil` : 1
+- `nom_agriculture` : 36
+- `nom_animal` : 24
+- `nom_commerce` : 11
+- `nom_divers` : 9
+- `nom_ecole` : 26
+- `nom_emotion` : 8
+- `nom_famille` : 10
+- `nom_institution` : 7
+- `nom_lieu_temps` : 15
+- `nom_metier` : 27
+- `nom_nature` : 7
+- `nom_objet` : 47
+- `nom_religion` : 18
+- `nom_sante` : 9
+- `nombre_temps` : 63
+- `particule_grammaticale` : 5
+- `partie_du_corps` : 7
+- `verbe` : 10
+
+## Règles de prudence
+- Les nouvelles entrées sont intégrées avec le statut `candidat_document_a_verifier` : elles sont consultables dans le lexique mais ne sont pas déclarées attestées/validées par le référent.
+- Les variantes séparées par « / » sont conservées dans le champ `variantes`.
+- Les 293 correspondances de sens/gloses différentes ne sont pas écrasées : elles sont consignées dans `data/reports/collisions-mots-document-2026-12-18.csv` pour arbitrage.
+- Les audios existants ne sont pas remplacés. Les formes sans correspondance exacte sont consignées dans `data/source/audio-queue-mots-document-2026-12-18.csv`.
+- Aucun audio n'est généré automatiquement. Les nouveaux enregistrements doivent utiliser la voix du référent et être écoutés/validés avant association.
+- Les proverbes, devinettes et phrases-témoins sont importés comme expressions distinctes, sans compléter les traductions manquantes.
