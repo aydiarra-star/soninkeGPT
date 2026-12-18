@@ -263,6 +263,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     assert(!/\\{\\{pair:(?:an moxo|qa moxo)\\|/.test(reply),
       "Une forme associée non attestée ne doit jamais devenir une traduction affirmative");
   }
+  for (const form of ["an moxo", "qa moxo"]) {
+    const reply = evaluate(`generateResponse(${JSON.stringify(form)})`);
+    assert(/à confirmer/.test(reply),
+      "Une forme associée doit être explicitement signalée comme restant à confirmer");
+  }
   const greetingReply = evaluate("generateResponse('bonjour')");
   assert(/\\{\\{pair:Xa wouy Diom\\|bonjour(?: ·|\\|)/.test(greetingReply),
     "La salutation principale doit rester la correspondance affirmative du livret");
