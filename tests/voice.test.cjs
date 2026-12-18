@@ -269,7 +269,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       "Une forme associée doit être explicitement signalée comme restant à confirmer");
   }
   const greetingReply = evaluate("generateResponse('bonjour')");
-  assert(greetingReply.includes("{{pair:Xa wouy Diom|bonjour"),
+  assert(greetingReply.includes("{{pair:Xa wouy Diom|Bonjour !"),
     "La salutation principale doit rester la correspondance affirmative du livret");
   assert(!greetingReply.includes("{{pair:an moxo|") && !greetingReply.includes("{{pair:qa moxo|"),
     "Les formes de demande de nouvelles ne doivent pas être publiées comme synonymes de bonjour");
