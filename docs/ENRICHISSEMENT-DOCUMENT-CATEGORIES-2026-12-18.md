@@ -81,3 +81,4 @@ Date : 2026-12-18
 - `data/reports/audit-nature-animaux-complements-divers-2026-12-18.md` : contrôle complémentaire des espèces, matières, environnement, homographes et entrées diverses restantes ; aucune fusion ni mutation lexicale, incertitudes maintenues.
 
 - `data/reports/audit-constructions-contextuelles-expressions-2026-12-18.md` : revue des phrases-témoins grammaticales, proverbes et devinettes comme unités contextuelles ; aucune segmentation, contraction, traduction ou règle grammaticale n'est inférée.
+- `data/reports/audit-alternatives-ambiguities-livret-2026-12-18.md` : contrôle de la présentation des alternatives du livret ; gloses distinctes non fusionnées, « variante » réservé aux cas explicitement signalés, aucune équivalence linguistique inférée.
