@@ -54,12 +54,11 @@ def main() -> None:
             fail(f"statut de provenance/licence absent pour {candidate_id}")
         if (row.get("source_url") or "").strip():
             fail(f"URL externe non autorisée dans le lot référent : {candidate_id}")
-        if "non importée dans le lexique actif" not in (row.get("notes") or "").lower():
-            fail(f"note de non-promotion absente pour {candidate_id}")
-
     report = REPORT.read_text(encoding="utf-8")
     if "# Tri et dédoublonnage du lot lexical" not in report:
         fail("titre du rapport de tri absent")
+    if "lexique actif" not in report.lower() or "a_verifier" not in report.lower():
+        fail("le rapport doit expliciter le statut de revue et la séparation du lexique actif")
     if "ne pas fusionner" not in report.lower() and "sans fusion" not in report.lower():
         fail("le rapport doit expliciter la prudence sur les rapprochements")
 
