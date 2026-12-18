@@ -230,7 +230,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
     "Une expression externe à confirmer doit rester hors des correspondances affirmatives");
   const externalPhraseReply = evaluate("generateResponse('comment allez-vous')");
-  assert(!/\\{\\{pair:qa moxo\\|comment allez-vous\\|/.test(externalPhraseReply),
+  assert(!/\{\{pair:qa moxo\|comment allez-vous\|/.test(externalPhraseReply),
     "La forme externe non confirmée ne doit pas être présentée comme traduction validée");
 
   // ── Voix de référence : tous les audios passent par le même index ──
