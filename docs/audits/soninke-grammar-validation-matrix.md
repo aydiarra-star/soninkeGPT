@@ -318,3 +318,60 @@ Conséquences possibles :
 Ce risque est indépendant du fait que les prononciations audio soient correctes. Il concerne la preuve linguistique affichée et le choix de l'entrée retournée. Le test doit donc porter séparément sur la graphie demandée, la ligne source retenue, son statut et sa glose — pas seulement sur la présence d'un audio ou sur le résultat de la normalisation.
 
 **Test de non-régression à préparer (sans l'ajouter au runtime dans cette PR) :** charger deux entrées partageant `normalizeWord` mais ayant des statuts distincts, puis vérifier que chaque graphie exacte conserve son propre statut ; si la requête ne permet pas de choisir une entrée, le résultat doit exposer l'ambiguïté au lieu de reprendre le premier statut. Ajouter le même scénario pour les gloses audio et les variantes multi-lemmes.
+
+
+
+## 13. Vérification du chemin réel de chargement et des priorités d'index
+
+Cette section complète l'audit par une lecture des fonctions exactes de `app.js` sur `main`. Elle distingue les trois normalisations : elles ne sont pas interchangeables et n'ont pas le même niveau de perte d'information.
+
+### 13.1. Trois clés, trois comportements
+
+| Fonction | Transformations observées | Risque principal |
+|---|---|---|
+| `normalizeLexicalKey` | Unicode NFC, `ñ/Ñ → ɲ`, apostrophes typographiques normalisées, tiret remplacé par espace, espaces compactés, minuscules ; les marques combinatoires de ton ne sont pas supprimées | Fusionne notamment `ñ/ɲ`, casse et tiret/espace, mais conserve les diacritiques tonals |
+| `normalizeWord` | `ñ/Ñ → ɲ`, Unicode NFD, suppression des marques combinatoires U+0300–U+036F, apostrophes typographiques normalisées, minuscules | Perd les marques diacritiques et rapproche des formes distinctes dans l'index audio et l'attestation |
+| `normalizeSoninkeOrtho` | Part de `normalizeWord`, puis rapproche notamment `kh/x`, `ɲ/ny`, `ŋ/ng`, `gn/ny`, `tch/c`, `dj/j`, `ou/u`, certaines séquences `gu`, apostrophes et tirets supprimés | Clé de recherche très permissive : elle doit servir à retrouver des candidats, pas à prouver l'identité d'une forme |
+
+**Correction de portée importante :** les 12 groupes décrits en 12.1 sont des collisions selon `normalizeWord`. Ils ne sont pas tous fusionnés par `normalizeLexicalKey`, qui conserve les marques tonales. Le cas `fengeñe / fengeɲe` est particulier : `ñ` est explicitement converti en `ɲ`, donc ces deux graphies partagent également la clé lexicale stricte. Ne pas généraliser ce comportement à tous les groupes diacritiques.
+
+### 13.2. Ordre de priorité confirmé dans `loadAllData`
+
+La lecture du code confirme le chemin suivant :
+
+1. Le lexique principal est parcouru dans l'ordre CSV. `pushEntry` calcule `normalizeLexicalKey` et ignore une entrée si la clé est déjà dans `seenHeadwords`. Pour les entrées de base, `checkVariants: false`, mais le doublon de forme principale reste éliminé. La première ligne gagne.
+2. Les variantes des entrées conservées alimentent `seenVariants` avec `normalizeLexicalKey`. Des lots ultérieurs peuvent être écartés si leur forme principale est déjà connue comme variante.
+3. `entryBySnk` est ensuite construit avec `normalizeWord` ; il conserve la première entrée par clé normalisée.
+4. Chaque ligne audio du manifeste récupère sa glose française depuis `entryBySnk.get(key)`. L'index `audioByWord` et l'index orthographique `audioByOrtho` ne sont alimentés que si la clé n'existe pas déjà : le premier enregistrement rencontré gagne.
+5. Les audios de `voice-memory.json` sont ignorés lorsqu'une clé `audioByWord` existe déjà. Sinon, leur glose peut être obtenue depuis la première entrée lexicale dont `normalizeWord` correspond.
+6. L'index des variantes audio parcourt les entrées et n'ajoute une variante que si ni `audioByWord` ni `audioByVariant` ne possède déjà cette clé. Là encore, le premier lien rencontré gagne.
+
+Ce mécanisme rend les résultats reproductibles, mais il transforme l'ordre des fichiers en règle implicite de résolution. Il n'existe pas, dans ce chemin, de décision explicite fondée sur variété, sens, statut de glose, identifiant de source ou validation indépendante.
+
+### 13.3. Deux fonctions d'affichage héritent de la première correspondance
+
+- `findAudioInfo(word)` consulte successivement `audioByWord`, `audioByVariant`, puis `audioByOrtho`, avant d'essayer les alias. Elle retourne un seul objet, même si plusieurs enregistrements candidats partagent la clé.
+- `attestationOf(form)` utilise `state.entries.find(e => normalizeWord(e.soninke) === key)`. Le niveau affiché est donc dérivé du premier résultat lexical correspondant à la clé avec perte de diacritiques. L'audio est ensuite recherché séparément avec `findAudioInfo`.
+
+Ainsi, le badge d'attestation et la glose audio peuvent tous deux être déterminés par des premières correspondances, sans garantie que l'entrée lexicale, la forme affichée et l'identifiant audio représentent le même couple forme–sens.
+
+### 13.4. Scénarios de test précis à préparer
+
+Ces scénarios sont des spécifications de test, pas des assertions ajoutées au moteur dans cette PR :
+
+| ID | Montage minimal | Résultat sûr attendu |
+|---|---|---|
+| PROV-01 | Deux entrées avec graphies tonales distinctes, même `normalizeWord`, statuts différents | Chaque graphie exacte conserve son statut ; une requête qui ne distingue pas les graphies retourne plusieurs candidats ou une ambiguïté |
+| PROV-02 | Deux entrées distinctes partageant `normalizeLexicalKey` (ex. variante `ñ/ɲ`) et gloses différentes | Le chargeur ne supprime pas silencieusement le second sens ; la collision est exposée et traçable |
+| PROV-03 | Deux enregistrements du manifeste partageant `normalizeWord` mais ayant des identifiants distincts | Les deux identifiants restent consultables ; la recherche ambiguë ne prétend pas avoir identifié un seul audio |
+| PROV-04 | Une entrée lexicale et une ligne de manifeste avec même clé normalisée mais source/glose non alignées | La glose de l'audio n'est pas déclarée validée par simple héritage de la première entrée |
+| PROV-05 | Deux lemmes déclarant la même variante | La recherche renvoie les deux liens candidats, sauf arbitrage explicite enregistré |
+| PROV-06 | Deux variantes distinctes partageant seulement `normalizeSoninkeOrtho` | La normalisation orthographique retourne des candidats ; elle ne fusionne ni sens, ni attestation, ni identité audio |
+| PROV-07 | Inversion contrôlée de l'ordre de deux lignes CSV candidates | Les résultats sémantiques et les statuts ne changent pas ; si l'ordre change le résultat, le test doit échouer |
+| PROV-08 | Entrée audio présente dans le manifeste et entrée correspondante dans `voice-memory.json` | La priorité de source est explicite et testée ; aucune glose n'est empruntée sans lien de provenance |
+
+### 13.5. Décision de mise en œuvre
+
+Le correctif futur devra séparer au minimum : graphie source, clé de recherche, identifiant de sens, identifiant d'attestation, identifiant audio et relation explicite entre ces objets. Les normalisations permissives pourront générer des candidats, mais ne devront plus décider seules d'une glose, d'un statut d'attestation ou d'un audio unique.
+
+**Aucun changement runtime n'est inclus ici.** Cette section ne modifie ni les données, ni les fonctions, ni les tests applicatifs. Elle précise les conditions d'un correctif isolé qui pourra être testé sans modifier globalement la grammaire.
