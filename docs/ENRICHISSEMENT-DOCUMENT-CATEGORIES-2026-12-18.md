@@ -10,6 +10,8 @@ Date : 2026-12-18
 - Nouvelles entrées candidates ajoutées au lexique après fusion des répétitions internes : 486
 - Entrées explicitement marquées « à vérifier / à préciser » : 22
 - Formes uniques sans audio exact identifié dans le manifeste historique et la mémoire vocale : 485
+- Premier lot de génération préparé dans la file existante : 100 formes (workflow OmniVoice avec voix de référence, après fusion de cette PR).
+- Formes restant à traiter après ce premier lot : 385.
 
 ## Catégories intégrées
 - `adjectif_couleur` : 2
