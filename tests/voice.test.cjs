@@ -262,6 +262,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une variante explicitement documentée doit rester recherchable");
   assert.equal(evaluate("attestationOf('nawaari').level"), "review",
     "Une entrée lexicale déjà classée à vérifier doit garder priorité sur le livret");
+  const greetingForms = evaluate("lookupPhrasebook('Xa wouy Diom').map(p => p.fr).sort().join('|')");
+  assert.equal(greetingForms, "bonjour|salut",
+    "Une salutation commune doit conserver les deux gloses documentées sans les fusionner");
+  assert.equal(evaluate("lookupPhrasebook('an moxo').length"), 0,
+    "Une forme associée à une salutation ne doit pas devenir une traduction autonome sans attestation");
+  assert.equal(evaluate("lookupPhrasebook('haabe').map(p => p.fr).join('|')"), "père",
+    "La forme haabe ne doit pas absorber automatiquement le sens papa");
+  assert.equal(evaluate("lookupPhrasebook('baaba').map(p => p.fr).join('|')"), "papa",
+    "La forme baaba ne doit pas absorber automatiquement le sens père");
+  assert.equal(evaluate("lookupPhrasebook('comment vas-tu').map(p => p.snk).join('|')"), "i kera di",
+    "La question comment vas-tu doit conserver sa formulation principale documentée");
   const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
   assert.equal(dagaMeanings, "aller|partir",
     "Les gloses « aller » et « partir » doivent rester deux correspondances distinctes");
