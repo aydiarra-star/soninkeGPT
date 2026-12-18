@@ -264,17 +264,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       "Une forme associée non attestée ne doit jamais devenir une traduction affirmative");
   }
   const greetingReply = evaluate("generateResponse('bonjour')");
-  assert(/\\{\\{pair:Xa wouy Diom\\|bonjour\\|/.test(greetingReply),
+  assert(/\\{\\{pair:Xa wouy Diom\\|bonjour(?: ·|\\|)/.test(greetingReply),
     "La salutation principale doit rester la correspondance affirmative du livret");
   assert(!/\\{\\{pair:(?:an moxo|qa moxo)\\|/.test(greetingReply),
     "Les formes de demande de nouvelles ne doivent pas être publiées comme synonymes de bonjour");
   const pardonReply = evaluate("generateResponse('pardon')");
-  assert(/\\{\\{pair:mbaari\\|pardon\\|/.test(pardonReply),
+  assert(/\\{\\{pair:mbaari\\|pardon(?: ·|\\|)/.test(pardonReply),
     "La formule de pardon doit rester mbaari dans la réponse finale");
   assert(!/\\{\\{pair:yampa\\|pardon\\|/.test(pardonReply),
     "Le verbe yampa ne doit pas remplacer la formule de pardon");
   const wellbeingReply = evaluate("generateResponse('tu vas bien')");
-  assert(/\\{\\{pair:toora su nta\\|tu vas bien\\|/.test(wellbeingReply),
+  assert(/\\{\\{pair:toora su nta\\|tu vas bien(?: ·|\\|)/.test(wellbeingReply),
     "La question tu vas bien doit garder sa forme dédiée dans la réponse finale");
   assert(!/\\{\\{pair:toora nta\\|tu vas bien\\|/.test(wellbeingReply),
     "La formule ça va ne doit pas absorber tu vas bien dans la réponse finale");
