@@ -64,3 +64,5 @@ Date : 2026-12-18
 - `data/reports/audit-statuts-sociaux-metiers-pouvoir-2026-12-18.md` : revue des collisions relatives aux statuts sociaux, métiers, fonctions politiques et institutions ; distinctions et nuances conservées sans fusion automatique.
 
 - `data/reports/audit-vocabulaire-religieux-rites-2026-12-18.md` : revue des termes de prière, invocation, bénédiction, mosquée et interdit religieux ; nuances de sens et de catégorie conservées sans fusion automatique.
+
+- `data/reports/audit-particules-document-vs-grammaire-2026-12-18.md` : comparaison des marqueurs du document avec le YAML grammatical confirmé ; divergences de portée documentées sans modifier les règles.
