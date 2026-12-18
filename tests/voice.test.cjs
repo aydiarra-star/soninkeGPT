@@ -78,6 +78,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   }
   assert.equal(evaluate("findAudioInfo('i').francais"), "vous",
     "La glose audio de I doit suivre la validation du référent");
+  const lowercasePronounAudio = evaluate("findAudioInfo('i')");
+  const lowercasePronounSource = JSON.parse(fs.readFileSync('data/voice-memory.json', 'utf8'))
+    .audio.find(item => String(item.text || '').trim() === 'i');
+  assert.equal(lowercasePronounAudio.id, 'snk-00177',
+    "L'audio de référence de la forme exacte i doit rester identifiable");
+  assert(lowercasePronounSource && lowercasePronounSource.francais === 'ils / elles',
+    "La mémoire audio source conserve la glose propre à la forme exacte i");
+  assert.notEqual(lowercasePronounAudio.francais, lowercasePronounSource.francais,
+    "Caractérisation du défaut : le chargeur hérite actuellement la glose de I pour l'audio i");
   assert.equal(evaluate("findAudioInfo('iku').francais"), "ils / elles",
     "La glose audio de Iku doit rester ils / elles");
 
