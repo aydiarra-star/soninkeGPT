@@ -183,6 +183,139 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('Xa wouy Diom').level"), 'referent');
   assert.equal(evaluate("attestationOf('an moxo').level"), 'review');
   assert.equal(evaluate("attestationOf('forme totalement inconnue').level"), 'unknown');
+  // ── Import documentaire du 18/12 : préserver les 485 lignes candidates ──
+  const importedRows = evaluate(`parseCSV(${JSON.stringify(fs.readFileSync(
+    'data/source/lexique-soninke-fr-base.csv', 'utf8'
+  ))}, ';')`).filter(row =>
+    String(row.source || "").startsWith("Mots soninké.docx — ")
+  );
+  assert.equal(importedRows.length, 485,
+    "Les 485 lignes du document doivent rester dans le lexique source");
+  const documentCandidates = entries.filter(e =>
+    String(e.source || "").startsWith("Mots soninké.docx — ")
+  );
+  const runtimeKeys = new Set(entries.map(e =>
+    evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`)
+  ));
+  for (const row of importedRows) {
+    const key = evaluate(`normalizeLexicalKey(${JSON.stringify(row.soninke)})`);
+    assert(runtimeKeys.has(key),
+      `La forme documentaire doit rester résoluble dans l'application : ${row.id} (${row.soninke})`);
+    assert.match(row.statut || "", /a_verifier/i,
+      `Statut candidat perdu dans le CSV pour ${row.id}`);
+    assert(!/valide_par_referent|fourni_par_referent/i.test(row.statut || ""),
+      `Une entrée documentaire ne doit pas être déclarée validée : ${row.id}`);
+  }
+  for (const entry of documentCandidates) {
+    assert.match(entry.statut || "", /a_verifier/i,
+      `Statut candidat perdu pour ${entry.id} (${entry.soninke})`);
+    assert.equal(entry.isCandidate, true,
+      `L'entrée documentaire doit rester candidate : ${entry.id}`);
+    assert.equal(evaluate(`attestationOf(${JSON.stringify(entry.soninke)}).level`), "review",
+      `Une entrée documentaire ne doit pas devenir attestée : ${entry.soninke}`);
+  }
+
+  // Les phrases documentaires candidates ne doivent jamais être promues par
+  // la segmentation de phrases ni par la recherche exacte d'une glose française.
+  assert.equal(evaluate("isAttestedSoninkeSpan('Yugon')"), false,
+    "Un segment issu d'une entrée documentaire candidate ne doit pas compter comme attesté");
+  assert.equal(evaluate("attestationOf('Yugon da alimaamin kuuñi').level"), "review",
+    "La phrase documentaire complète doit conserver son statut à vérifier");
+  const candidatePhraseReply = evaluate("generateResponse('Yugon a fait saluer l’imam')");
+  assert(!/\{\{pair:Yugon da alimaamin kuuñi\|/.test(candidatePhraseReply),
+    "Une glose candidate ne doit pas être présentée comme traduction complète attestée");
+
+  // Une expression marquée comme issue d'une source externe à confirmer
+  // ne doit pas être publiée comme équivalence française-soninké validée.
+  assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
+    "Une expression externe à confirmer doit rester hors des correspondances affirmatives");
+  const externalPhraseReply = evaluate("generateResponse('comment allez-vous')");
+  assert(!/\{\{pair:qa moxo\|comment allez-vous\|/.test(externalPhraseReply),
+    "La forme externe non confirmée ne doit pas être présentée comme traduction validée");
+
+  // Les formes alternatives du livret ne sont pas toutes des synonymes.
+  const fatherLookup = evaluate("lookupPhrasebook('père')");
+  assert(fatherLookup.length === 1 && fatherLookup[0].alt.includes("baaba"),
+    "Les formes associées au terme « père » doivent rester visibles sans fusion de sens");
+  const fatherDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('père')[0])");
+  assert(/formes associées à distinguer/.test(fatherDisplay) && /baaba/.test(fatherDisplay),
+    "Père/papa ne doivent pas être présentés comme des variantes interchangeables");
+  const eatingDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('manger')[0])");
+  assert(/formes associées à distinguer/.test(eatingDisplay) && /yiga/.test(eatingDisplay),
+    "yige/yiga doivent rester des formes associées à vérifier, pas des variantes validées");
+  const thanksDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('merci')[0])");
+  assert(/variante explicitement signalée/.test(thanksDisplay),
+    "Une variante ne doit être qualifiée ainsi que lorsque la note source le précise");
+  assert.equal(evaluate("attestationOf('yiga').level"), "review",
+    "Une forme alternative non qualifiée de variante ne doit pas recevoir le statut attesté");
+  assert.equal(evaluate("isAttestedSoninkeSpan('yiga')"), false,
+    "Une forme alternative incertaine ne doit pas servir de segment attesté dans une phrase composée");
+  assert.equal(evaluate("lookupPhrasebook('yiga').length"), 0,
+    "Une alternative incertaine ne doit pas déclencher une réponse affirmative du livret");
+  assert.equal(evaluate("lookupPhrasebook('qa moxo').length"), 0,
+    "Une forme citée comme usage associé ne doit pas devenir une traduction attestée");
+  // Vérifier aussi la réponse finale : une forme associée ne doit pas être
+  // réintroduite comme traduction autonome par une autre branche du moteur.
+  const associatedGreetingReplies = ["an moxo", "qa moxo"].map(form =>
+    evaluate(`generateResponse(${JSON.stringify(form)})`)
+  );
+  for (const reply of associatedGreetingReplies) {
+    assert(!reply.includes("{{pair:an moxo|") && !reply.includes("{{pair:qa moxo|"),
+      "Une forme associée non attestée ne doit jamais devenir une traduction affirmative");
+  }
+  for (const form of ["an moxo", "qa moxo"]) {
+    const reply = evaluate(`generateResponse(${JSON.stringify(form)})`);
+    assert(/à confirmer/.test(reply),
+      "Une forme associée doit être explicitement signalée comme restant à confirmer");
+  }
+  const greetingReply = evaluate("generateResponse('bonjour')");
+  assert(greetingReply.includes("{{pair:Xa wouy Diom|Bonjour !"),
+    "La salutation principale doit rester la correspondance affirmative du livret");
+  assert(!greetingReply.includes("{{pair:an moxo|") && !greetingReply.includes("{{pair:qa moxo|"),
+    "Les formes de demande de nouvelles ne doivent pas être publiées comme synonymes de bonjour");
+  const pardonReply = evaluate("generateResponse('pardon')");
+  assert(pardonReply.includes("{{pair:mbaari|pardon"),
+    "La formule de pardon doit rester mbaari dans la réponse finale");
+  assert(!pardonReply.includes("{{pair:yampa|pardon|"),
+    "Le verbe yampa ne doit pas remplacer la formule de pardon");
+  const wellbeingReply = evaluate("generateResponse('tu vas bien')");
+  assert(wellbeingReply.includes("{{pair:toora su nta|tu vas bien"),
+    "La question tu vas bien doit garder sa forme dédiée dans la réponse finale");
+  assert(!wellbeingReply.includes("{{pair:toora nta|tu vas bien|"),
+    "La formule ça va ne doit pas absorber tu vas bien dans la réponse finale");
+  assert.equal(evaluate("attestationOf('qa moxo').level"), "review",
+    "Une forme associée mais non explicitement attestée doit rester à vérifier");
+  assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
+    "Une expression issue d'une source externe à confirmer ne doit pas être publiée comme réponse");
+  assert.equal(evaluate("lookupPhrasebook('yampa').length"), 0,
+    "Le verbe associé yampa ne doit pas être assimilé automatiquement à la formule mbaari");
+  assert.equal(evaluate("lookupPhrasebook('pardon').map(p => p.snk).join('|')"), "mbaari",
+    "La formule de pardon doit conserver sa forme principale documentée");
+  assert.equal(evaluate("lookupPhrasebook('ça va').map(p => p.snk).join('|')"), "toora nta",
+    "Ça va doit conserver sa formulation principale sans absorber tu vas bien");
+  assert.equal(evaluate("lookupPhrasebook('tu vas bien').map(p => p.snk).join('|')"), "toora su nta",
+    "Tu vas bien doit conserver la formulation propre donnée par le référent");
+  assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
+    "Une variante explicitement documentée doit rester recherchable");
+  assert.equal(evaluate("attestationOf('nawaari').level"), "review",
+    "Une entrée lexicale déjà classée à vérifier doit garder priorité sur le livret");
+  const greetingForms = evaluate("lookupPhrasebook('Xa wouy Diom').map(p => p.fr).sort().join('|')");
+  assert.equal(greetingForms, "bonjour|salut",
+    "Une salutation commune doit conserver les deux gloses documentées sans les fusionner");
+  assert.equal(evaluate("lookupPhrasebook('an moxo').length"), 0,
+    "Une forme associée à une salutation ne doit pas devenir une traduction autonome sans attestation");
+  assert.equal(evaluate("lookupPhrasebook('haabe').map(p => p.fr).join('|')"), "père",
+    "La forme haabe ne doit pas absorber automatiquement le sens papa");
+  assert.equal(evaluate("lookupPhrasebook('baaba').map(p => p.fr).join('|')"), "papa",
+    "La forme baaba ne doit pas absorber automatiquement le sens père");
+  assert.equal(evaluate("lookupPhrasebook('comment vas-tu').map(p => p.snk).join('|')"), "i kera di",
+    "La question comment vas-tu doit conserver sa formulation principale documentée");
+  const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
+  assert.equal(dagaMeanings, "aller|partir",
+    "Les gloses « aller » et « partir » doivent rester deux correspondances distinctes");
+  const dagaReply = evaluate("generateResponse('daga')");
+  assert(/emplois à distinguer/.test(dagaReply),
+    "La réponse sur daga doit signaler les emplois distincts au lieu de les fusionner");
 
   // ── Voix de référence : tous les audios passent par le même index ──
   const refAudio = evaluate("findAudioInfo('baano-ye')");
@@ -210,7 +343,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(lexicalFallback && lexicalFallback.sentence, 'Une phrase multi-mots doit être composée avec les mots disponibles');
   assert(/n|maro|yige|koota/i.test(lexicalFallback.sentence), `Les mots disponibles doivent être réutilisés : ${lexicalFallback.sentence}`);
   const repeatedFallback = evaluate("composeLexicalPhraseFallback('je mange le riz et je mange')");
-  assert(repeatedFallback && repeatedFallback.mapped.filter(x => x.token === 'je').length >= 2,
+  assert(repeatedFallback && repeatedFallback.mapped.filter(x => /^(je|je mange)$/i.test(x.token || '')).length >= 2,
     'La composition ne doit pas supprimer les répétitions de mots');
   const partialFallback = evaluate("composeLexicalPhraseFallback('je mange un zorbax')");
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
@@ -269,6 +402,25 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // Une phrase composée est reconnue comme « Composé · lexique attesté »
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
+
+  // ── Import documentaire du 18 décembre : candidat ≠ attestation ──
+  const candidateLookupEntries = entries.filter(e =>
+    String(e.source || "").startsWith("Mots soninké.docx —") &&
+    /2026-12-18/.test(String(e.source || ""))
+  );
+  // 485 lignes candidates sont conservées dans le CSV source ; le moteur
+  // ne charge ici que 476 formes distinctes après son dédoublonnage prudent.
+  assert.equal(candidateLookupEntries.length, 476,
+    `Expected 476 distinct runtime entries from 485 document records, got ${candidateLookupEntries.length}`);
+  assert(candidateLookupEntries.every(e => e.isCandidate && /candidat_document_a_verifier/.test(e.statut || "")),
+    "Every imported document entry must retain its explicit candidate status");
+  assert.equal(evaluate("attestationOf('Salaamu aleykum').level"), "review",
+    "A document-only expression must remain under review, not become corpus-attested");
+  const candidateLookup = evaluate("lookupTerm('Salaamu aleykum')");
+  assert(candidateLookup.exact.some(e => e.soninke === "Salaamu aleykum" && e.isCandidate),
+    "The candidate must remain searchable without losing its candidate flag");
+  assert(/à vérifier/.test(evaluate("formatEntryBullet(lookupTerm('Salaamu aleykum').exact[0])")),
+    "The user-facing lexical result must visibly retain the review warning");
 
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();

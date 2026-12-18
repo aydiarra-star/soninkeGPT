@@ -221,11 +221,35 @@ function isExcludedForm(form) {
   return tokens.length > 1 && tokens.every((t) => state.guard.has(t));
 }
 
+function isPhrasebookEntryReview(phrase) {
+  // Les formes explicitement signalées comme provenant d'une source externe
+  // à confirmer ne sont pas des correspondances affirmatives du corpus.
+  return /source externe.{0,30}à confirmer|à confirmer.{0,30}source externe/i.test(String(phrase?.note || ""));
+}
+
+// Une forme secondaire n'est attestée que si la note la qualifie explicitement
+// de variante. Une simple présence dans alt signale une piste, pas une équivalence.
+function isPhrasebookFormAttested(phrase, form) {
+  if (!phrase || isPhrasebookEntryReview(phrase)) return false;
+  const key = normalizeWord(form);
+  if (!key) return false;
+  if (normalizeWord(phrase.snk) === key) return true;
+  const isListedAlternative = Array.isArray(phrase.alt) &&
+    phrase.alt.some((alternative) => normalizeWord(alternative) === key);
+  return isListedAlternative &&
+    /\bvariantes?\b/i.test(String(phrase.note || "")) &&
+    normalizeWord(phrase.note).includes(key);
+}
+
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
-  if (state.entries.some((e) => normalizeWord(e.soninke) === key)) return true;
-  if (PHRASEBOOK.some((p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))) return true;
+  if (state.entries.some((e) => {
+    if (normalizeWord(e.soninke) !== key) return false;
+    const status = String(e.statut || "");
+    return !e.isCandidate && !/a_verifier|externe|candidat_document/i.test(status);
+  })) return true;
+  if (PHRASEBOOK.some((p) => isPhrasebookFormAttested(p, span))) return true;
   if (state.samples.some((s) => normalizeWord(s.soninke) === key)) return true;
   if (findAudioInfo(span)) return true;
   // Forme inaccomplie régulière (-na/-ne/-ni/-no/-nu) d'un verbe attesté du corpus
@@ -260,10 +284,19 @@ function attestationOf(form) {
   }
 
   // 2. Livret d'expressions
-  const phrase = PHRASEBOOK.find(
-    (p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key)
-  );
+  const phrase = PHRASEBOOK.find((p) => isPhrasebookFormAttested(p, form));
   if (phrase) return { level: "corpus", ...ATTESTATION.corpus, phrase, audio: findAudioInfo(form) };
+
+  // Une forme présente uniquement dans alt reste consultable, mais ne reçoit
+  // pas le statut « attesté » sans mention explicite de variante dans la note.
+  const unconfirmedAlternative = PHRASEBOOK.find((p) =>
+    !isPhrasebookEntryReview(p) &&
+    Array.isArray(p.alt) &&
+    p.alt.some((alternative) => normalizeWord(alternative) === key)
+  );
+  if (unconfirmedAlternative) {
+    return { level: "review", ...ATTESTATION.review, phrase: unconfirmedAlternative, audio: findAudioInfo(form) };
+  }
 
   // 3. Phrases parallèles du corpus
   const sample = state.samples.find((s) => normalizeWord(s.soninke) === key);
@@ -1498,29 +1531,35 @@ function lookupPhrasebook(term) {
   const forms = candidateWordForms(term);
   const ortho = normalizeSoninkeOrtho(term);
   const matched = PHRASEBOOK.filter((p) => {
+    if (isPhrasebookEntryReview(p)) return false;
     const frN = normalizeWord(p.fr);
     const snkN = normalizeWord(p.snk);
     const snkO = normalizeSoninkeOrtho(p.snk);
     return (
-      forms.some((f) => frN === f || snkN === f || p.alt.some((a) => normalizeWord(a) === f)) ||
-      (ortho.length >= 3 && (snkO === ortho || p.alt.some((a) => normalizeSoninkeOrtho(a) === ortho)))
+      forms.some((f) => frN === f || snkN === f ||
+        p.alt.some((alternative) => normalizeWord(alternative) === f && isPhrasebookFormAttested(p, alternative))) ||
+      (ortho.length >= 3 && (snkO === ortho ||
+        p.alt.some((alternative) => normalizeSoninkeOrtho(alternative) === ortho && isPhrasebookFormAttested(p, alternative))))
     );
   });
-  const bySnk = new Map();
+  // Ne pas fusionner deux gloses françaises distinctes sous une même forme
+  // soninké : « aller/partir » ou « père/papa » doivent rester consultables séparément.
+  const byMeaning = new Map();
   for (const p of matched) {
-    const k = normalizeWord(p.snk);
-    if (!bySnk.has(k)) {
-      bySnk.set(k, { snk: p.snk, fr: p.fr, alt: [...p.alt], note: p.note });
+    const k = `${normalizeWord(p.snk)}|${normalizeWord(p.fr)}`;
+    if (!byMeaning.has(k)) {
+      byMeaning.set(k, { snk: p.snk, fr: p.fr, alt: [...p.alt], note: p.note });
     } else {
-      const existing = bySnk.get(k);
-      const frSet = new Set(existing.fr.split(",").map((s) => normalizeWord(s)));
-      if (!frSet.has(normalizeWord(p.fr))) existing.fr += `, ${p.fr}`;
+      const existing = byMeaning.get(k);
       for (const a of p.alt) {
         if (!existing.alt.some((x) => normalizeWord(x) === normalizeWord(a))) existing.alt.push(a);
       }
+      if (p.note && !String(existing.note || "").includes(p.note)) {
+        existing.note = [existing.note, p.note].filter(Boolean).join(" · ");
+      }
     }
   }
-  return [...bySnk.values()];
+  return [...byMeaning.values()];
 }
 
 // ════════════════════════════════════════════════════════════
@@ -2331,14 +2370,20 @@ function formatEntryBullet(e, includeExample = false) {
   return out;
 }
 
+function phrasebookAlternativeDescription(p) {
+  if (!p || !Array.isArray(p.alt) || !p.alt.length) return "";
+  // Le mot « variante » n'est utilisé que si la note source le précise explicitement.
+  const label = /\bvariantes?\b/i.test(String(p.note || ""))
+    ? "variante explicitement signalée"
+    : "formes associées à distinguer (équivalence non établie)";
+  return `${label} : ${p.alt.join(", ")}`;
+}
+
 function formatPhrasebookBullet(p) {
   if (!p || isExcludedForm(p.snk)) return "";
-  const details = [];
-  if (p.alt.length) details.push(`variantes : ${p.alt.join(", ")}`);
-  const fr = p.fr + (details.length ? ` · ${details.join(" · ")}` : "");
-  let out = soninkeBlock(p.snk, fr, "expression");
-  // Les notes de provenance restent dans les données internes, pas dans les réponses publiques.
-  return out;
+  const alternative = phrasebookAlternativeDescription(p);
+  const fr = p.fr + (alternative ? ` · ${alternative}` : "");
+  return soninkeBlock(p.snk, fr, "expression");
 }
 
 const STOP_WORDS = new Set([
@@ -2516,8 +2561,11 @@ function formatRichTermResponse(term, lk, pb, direction) {
   }
 
   if (visiblePb.length > 1) {
-    response += "**Formes usuelles attestées**\n";
+    response += "**Correspondances du livret (emplois à distinguer)**\\n";
     for (const p of visiblePb.slice(0, level.maxEntries)) response += formatPhrasebookBullet(p);
+  } else if (visiblePb.length === 1 && visiblePb[0].alt.length) {
+    const alternative = phrasebookAlternativeDescription(visiblePb[0]);
+    if (alternative) response += `\\n${alternative}.\\n\\n`;
   }
 
   if (results.length > 0) {
@@ -2582,6 +2630,7 @@ function generateResponse(message) {
       exactExpressions.push({ snk, fr: fr || trimmed, note });
     };
     for (const p of PHRASEBOOK) {
+      if (isPhrasebookEntryReview(p)) continue;
       if (normalizeWord(p.fr).replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
         addExactExpression(p.snk, p.fr, p.note);
       }
@@ -2597,6 +2646,10 @@ function generateResponse(message) {
       }
     }
     for (const entry of state.entries) {
+      // Les entrées documentaires ou externes en revue ne peuvent pas devenir
+      // une traduction complète affirmative, même si leur glose correspond exactement.
+      const status = String(entry.statut || "");
+      if (entry.isCandidate || /a_verifier|externe|candidat_document/i.test(status)) continue;
       if (normalizeWord(entry.francais || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
         addExactExpression(entry.soninke, entry.francais, "");
       }
@@ -2631,19 +2684,23 @@ function generateResponse(message) {
     return `SoninkeGPT vous salue en soninké.\n` +
       soninkeBlock("Xa wouy Diom", "Bonjour ! Salutation respectueuse (pluriel).", "expression") +
       soninkeBlock("an wouydiom", "Bonjour à une personne.", "expression") +
-      soninkeBlock("an moxo", "Bonjour, comment ça va ? (singulier).", "expression") +
-      soninkeBlock("qa moxo", "Bonjour, comment ça va ? (pluriel).", "expression") +
       soninkeBlock("bisimilla", "Bienvenue, bonne arrivée.", "expression") +
       `Écrivez votre question ou utilisez le micro. Chaque forme est lue avec la voix de référence lorsqu'un enregistrement existe.\n\n` +
       levelNote();
   }
 
+  // Les formes an moxo / qa moxo sont présentes comme formes associées
+  // à confirmer : ne pas les transformer en traductions autonomes.
+  if (/^(an moxo|qa moxo)[?!.\s]*$/i.test(trimmed)) {
+    return `La forme « ${trimmed.replace(/[?!.]+$/g, "")} » figure parmi des formes associées dont l'équivalence exacte reste à confirmer. Je ne la présente donc pas comme une traduction validée. Un locuteur référent doit en préciser le sens et l'emploi.\n\n` +
+      levelNote();
+  }
+
   // 2. Comment ça va ?
-  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|an moxo|qa moxo|toora)\b/i.test(lower) && trimmed.length < 56) {
+  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|toora)\b/i.test(lower) && trimmed.length < 56) {
     return `**La conversation de tous les jours**\n` +
       soninkeBlock("Toora nta", "Tout va bien.", "expression") +
       soninkeBlock("i kera di ?", "Comment vas-tu ?", "expression") +
-      soninkeBlock("qa moxo ?", "Comment allez-vous ? (pluriel)", "expression") +
       soninkeBlock("toora su nta", "Tout va bien (variante).", "expression") +
       `Réponse possible : **Toora nta** (tout va bien).\n\n` +
       levelNote();
