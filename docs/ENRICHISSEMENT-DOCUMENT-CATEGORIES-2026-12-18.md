@@ -7,8 +7,8 @@ Date : 2026-12-18
 - Entrées uniques après suppression des répétitions exactes : 892
 - Déjà présentes avec glose identique : 108
 - Correspondances avec gloses/sens divergents, isolées pour arbitrage : 293
-- Nouvelles entrées candidates ajoutées au lexique après fusion des répétitions internes : 486
-- Entrées explicitement marquées « à vérifier / à préciser » : 22
+- Nouvelles entrées candidates actuellement présentes dans le lexique après retrait d'un artefact éditorial : 485
+- Entrées explicitement marquées « à vérifier / à préciser » : 22 (à recompter après revue complète du document)
 - Formes uniques sans audio exact identifié dans le manifeste historique et la mémoire vocale : 485
 - Premier lot de génération préparé dans la file existante : 100 formes (workflow OmniVoice avec voix de référence, après fusion de cette PR).
 - Formes restant à traiter après ce premier lot : 385.
@@ -25,9 +25,9 @@ Date : 2026-12-18
 - `expression_salutation` : 42
 - `mot_outil` : 1
 - `nom_agriculture` : 36
-- `nom_animal` : 24
+- `nom_animal` : 25
 - `nom_commerce` : 11
-- `nom_divers` : 8
+- `nom_divers` : 10
 - `nom_ecole` : 26
 - `nom_emotion` : 8
 - `nom_famille` : 9
@@ -35,13 +35,15 @@ Date : 2026-12-18
 - `nom_lieu_temps` : 15
 - `nom_metier` : 25
 - `nom_nature` : 6
-- `nom_objet` : 47
+- `nom_objet` : 40
 - `nom_religion` : 18
 - `nom_sante` : 9
+- `nom_vetement` : 1
 - `nombre_temps` : 63
 - `particule_grammaticale` : 5
 - `partie_du_corps` : 7
-- `verbe` : 10
+- `verbe` : 12
+
 ## Règles de prudence
 - Les nouvelles entrées sont intégrées avec le statut `candidat_document_a_verifier` : elles sont consultables dans le lexique mais ne sont pas déclarées attestées/validées par le référent.
 - Les variantes séparées par « / » sont conservées dans le champ `variantes`.
