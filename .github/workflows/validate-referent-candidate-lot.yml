@@ -12,6 +12,7 @@ on:
       - "data/source/reports/audit-thematique-verbes-lot-69-2026-12-18.md"
       - "data/source/reports/audit-thematique-animaux-lot-69-2026-12-18.md"
       - "data/source/reports/audit-thematique-anatomie-expressions-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-temps-nature-lot-69-2026-12-18.md"
       - "scripts/validate_referent_candidate_lot.py"
       - ".github/workflows/validate-referent-candidate-lot.yml"
 
