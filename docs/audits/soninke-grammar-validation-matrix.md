@@ -533,3 +533,30 @@ Ce patch ne modifie pas, dans le diff examiné, `normalizeWord`, `attestationOf`
 3. liaison indépendante de l'audio, de la forme exacte et de la glose (non couverte par ce patch).
 
 **État consulté :** PR #81 ouverte, non fusionnée ; PR #77 et PR #82 également ouvertes et non fusionnées. Cette section est documentaire ; aucun changement n'est apporté à ces PR.
+
+
+## 18. Confrontation des trois sources pour la forme exacte `i`
+
+Une confrontation directe des fichiers versionnés de `main` apporte un cas concret, au-delà des fixtures synthétiques :
+
+1. `data/source/pronoms-personnels-valides-2026-10-25.csv` contient la forme exacte `I` avec la glose `vous`, statut `valide_par_referent_linguistique`.
+2. `data/source/manifest-577-review.csv` contient l'enregistrement `snk-00177`, texte exact `i`, dont la prononciation est marquée `validee_100_par_referent`. Cette ligne documente la validation de prononciation, pas une traduction française.
+3. `data/voice-memory.json` contient l'objet audio exact `text: "i"`, `url: "audio/snk-00177.wav"`, avec la glose propre `francais: "ils / elles"`.
+4. Le lexique grammatical source `SNK-GRM-0012` décrit également `i` comme pronom personnel de troisième personne du pluriel, « ils, elles, leur ».
+
+### Effet exact du chargeur observé
+
+Lors du chargement du manifeste, `normalizeWord("i")` et `normalizeWord("I")` produisent la même clé. `entryBySnk` retient la première entrée lexicale pour cette clé et le manifeste construit alors l'objet audio avec la glose de cette entrée. L'enregistrement manifeste est indexé dans `audioByWord`. Plus tard, la ligne `voice-memory.json` ayant la même clé est ignorée par la condition `state.audioByWord.has(key)`.
+
+Le test historique `findAudioInfo('i').francais === "vous"` reflète donc la glose héritée de l'entrée `I`, tandis que la source audio exacte `i` dans `voice-memory.json` conserve `ils / elles`. Ce n'est pas une validation indépendante de la glose « vous ».
+
+### Conclusion de provenance
+
+- `I` → `vous` est une validation lexicale explicite du référent.
+- `i` → `ils / elles` est présent dans la mémoire audio et dans le fichier grammatical ; l'enregistrement `snk-00177` a une prononciation validée.
+- La validation de prononciation de `snk-00177` ne doit pas être interprétée comme arbitrage de la traduction du pronom.
+- La normalisation qui fusionne les deux graphies explique le conflit logiciel, mais ne permet pas de trancher la règle linguistique dans tous les contextes.
+
+**Correctif sûr à préparer :** préserver la graphie exacte et l'identifiant de chaque enregistrement ; ne pas recopier une glose d'une entrée homographe par normalisation seule ; lorsque le moteur ne peut pas établir une relation forme–sens sans ambiguïté, omettre la glose ou présenter les candidats avec leur provenance. Ne pas supprimer le WAV, la ligne manifeste, la mémoire audio ni les attestations grammaticales.
+
+**Périmètre :** comparaison des fichiers versionnés de `main` et du chemin de chargement dans `app.js`. Aucun fichier source de données ni code applicatif n'a été modifié dans cette section.
