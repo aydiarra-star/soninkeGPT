@@ -2349,7 +2349,7 @@ function formatEntryBullet(e, includeExample = false) {
 function phrasebookAlternativeDescription(p) {
   if (!p || !Array.isArray(p.alt) || !p.alt.length) return "";
   // Le mot « variante » n'est utilisé que si la note source le précise explicitement.
-  const label = /\\bvariantes?\\b/i.test(String(p.note || ""))
+  const label = /\bvariantes?\b/i.test(String(p.note || ""))
     ? "variante explicitement signalée"
     : "formes associées à distinguer (équivalence non établie)";
   return `${label} : ${p.alt.join(", ")}`;
