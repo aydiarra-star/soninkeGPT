@@ -10,7 +10,7 @@ Nature : revue de cohérence ; les gloses du document restent des candidates et 
 | Forme | Glose documentaire | Glose lexicale rapprochée | Analyse prudente |
 |---|---|---|---|
 | `butte` | Colère (≠ `butte` « foie ») | SNK-LEX-0268 : foie ; émotion, colère ; fidélité, fiabilité, courage | Le lexique contient déjà les deux domaines. Préserver la polysémie et les distinctions de contexte ; ne pas choisir un sens unique à partir de la requête isolée. |
-| `butu / butt u` | Se fâcher | SNK-LEX-0269 : se fâcher ; percer un abcès ; fâcher quelqu'un | Les emplois intransitif, transitif et médical sont différents. Conserver les trois sens et demander des phrases qui montrent la valence et la construction. |
+| `butu / buttu` | Se fâcher | SNK-LEX-0269 : se fâcher ; percer un abcès ; fâcher quelqu'un | Les emplois intransitif, transitif et médical sont différents. Conserver les trois sens et demander des phrases qui montrent la valence et la construction. |
 | `baxabaxa` | Intimider, faire peur | SNK-LEX-0418 : faire peur, intimider, effrayer, menacer | Recouvrement fort. La définition lexicale est plus étendue ; ne pas réduire « menacer » ou « effrayer » à une seule nuance sans exemples. |
 | `buttumureye / buttunmureye` | Satisfaction, contentement | SNK-LEX-0637 : vengeance, satisfaction | La glose documentaire peut désigner un état émotionnel positif, tandis que l'entrée existante associe satisfaction et vengeance. Vérifier si le sens est « satisfaction » simple, satisfaction après revanche, ou deux emplois distincts. |
 | `yaage` | Honte, humiliation | SNK-LEX-0700 : honte | Recouvrement proche, mais « humiliation » peut être un événement subi ou un état ressenti. Garder la nuance documentaire comme candidat sans modifier l'entrée. |
