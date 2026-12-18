@@ -9,6 +9,7 @@ on:
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
       - "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv"
       - "data/reports/audit-fidelite-proverbes-phrases-2026-12-18.md"
+      - "data/reports/audit-verbes-complements-2026-12-18.md"
       - "data/source/audio-retry-queue-next-100.csv"
       - "scripts/validate_document_category_import.py"
       - ".github/workflows/validate-lexicon-import.yml"
