@@ -78,8 +78,8 @@ Les douze formes sont suivies séparément. La colonne « particule YAML » refl
 | Construction YAML | Forme/marqueur indiqué par YAML | Chemin JS identifié | Verdict audit |
 |---|---|---|---|
 | Passé intransitif | marqueur nul, particule selon règle | `past`, branche intransitive | DIVERGENCE de placement/personnes à arbitrer |
-| Passé avec objet | `di` + objet + particule sur verbe | branche transitif générique choisit `n'di` ou `da` | DIVERGENCE de paradigme à arbitrer |
-| Passé avec objet `da` | `da` + objet + particule sur verbe | branche transitif choisit `da` pour 3sg/3pl et sujets nominaux | À CONFIRMER : règle plus générale que le cas de test |
+| Passé avec objet | `di` + objet + particule sur verbe ; `da` est documenté comme variante de `di` | branche transitif choisit `n'di` pour 1sg/2sg/1pl/2pl, sinon `da`, puis nasalise aussi le verbe | DIVERGENCE de placement/personnes à arbitrer : le code ne reproduit pas simplement la règle générale YAML |
+| Passé avec objet `da` | `da` + objet + particule sur verbe ; YAML indique que `da` et `di` s'emploient l'un pour l'autre | branche transitif choisit `da` hors 1sg/2sg/1pl/2pl et nasalise le verbe | À CONFIRMER : distribution du marqueur et particule du verbe à vérifier personne par personne |
 | Futur proche | `yi rini`, particule sur marqueur | `future` ajoute `yi rini` brut | DIVERGENT |
 | Futur lointain | `rini`, particule sur marqueur | `futureFar` ajoute `rini` brut | DIVERGENT |
 | Imminent | `fayi rini`, particule | aucune branche dédiée identifiée | NON GÉRÉ |
@@ -138,3 +138,28 @@ Aucune sortie attendue n'est préremplie dans ce tableau. Chaque ligne doit êtr
 - `data/grammaire/soninke.yaml` : `pronoms`, `temps`, `particules`, `classes.regulier.conjugaison`, règles de négation.
 - `tests/voice.test.cjs` : tests de phrases exactes, génération, négation et garde-fou pronominal.
 - PR #77, #81 et #82 : travaux candidats, à maintenir distincts de `main` jusqu'à décision explicite de fusion.
+
+
+## 9. Phrases présentes dans les tests automatisés : statut exact
+
+Les lignes ci-dessous sont des **fixtures d'attente du moteur** dans `tests/voice.test.cjs`. Elles permettent de repérer ce que la suite protège aujourd'hui. Elles ne constituent pas, à elles seules, un oracle linguistique indépendant : le test vérifie que le code produit une chaîne attendue, pas que cette chaîne a été validée par le référent.
+
+| Ligne de test | Déclencheur français | Sortie Soninké attendue par le test | Nature de l'assertion | À ne pas conclure |
+|---:|---|---|---|---|
+| 228–229 | « je mange le riz chaque jour » | `N wa maro ke yigene koota su` | Composition inaccomplie transitive | Ne valide pas à elle seule la particule ou la variante dialectale |
+| 231–232 | « l'enfant a mangé le riz » | `Lemine ke da maro ke n'yige` | Composition passée avec sujet nominal | Ne démontre pas la règle complète des pronoms |
+| 233–234 | « tu as bu le lait » | `Anké n'di xati ke m'mini` | Composition passée transitive 2sg | Le test protège une sortie existante ; il ne valide pas toutes les personnes |
+| 236–237 | « je suis parti au marché hier » | `N daga saxa daru` | Composition passée intransitive 1sg | Ne couvre pas les autres formes 1sg ni les autres personnes |
+| 238–239 | « il est parti au marché hier » | `Aké n'daga saxa daru` | Composition passée intransitive 3sg | Ne valide pas la particule pour les six personnes |
+| 241–243 | « tu as mangé le riz » | `anké n'di maro n'yiga` | Correspondance exacte prioritaire dans le corpus | L'assertion vérifie aussi le chemin de récupération ; ne prouve pas l'origine ni la validation indépendante de la donnée |
+| 245–246 | « nous ne travaillons pas aujourd'hui » | `O nta golini lenki` | Négation de l'inaccompli | Ne couvre pas les autres marqueurs ni les autres personnes |
+| 248–249 | « elle n'a pas bu le lait » | `A ma xati ke mini` | Négation du passé | Ne résout pas la divergence `ma/maxa` |
+
+### Autres observations sur les tests
+
+- Les commentaires des tests qualifient certaines constructions d'« attestées », mais les assertions seules ne donnent pas la fiche de provenance, le locuteur, la variété ni la validation indépendante. Ces métadonnées doivent être reliées à une source avant de promouvoir ces exemples au verdict **ATTESTE**.
+- Le test de pronom/audio (lignes 70–82) attend `I` = « vous » et `Iku` = « ils / elles », avec un statut lexical `valide_par_referent_linguistique`. C'est une validation de données lexicales/audio telle que déclarée dans le dépôt ; elle ne résout pas automatiquement l'analyse grammaticale du pronom court `i` dans le YAML et dans `SONINKE_PRONOUNS`.
+- Les tests ne couvrent pas actuellement, dans ce fichier, une matrice complète de 12 formes × constructions, ni les constructions imminente, progressive `watia`, demande, `do … me`, futur lointain négatif et variante `n'taxa`.
+- La sortie « prière » des lignes 261–267 est explicitement une composition indicative à partir du lexique ; elle ne doit pas être enregistrée comme phrase de référence sans validation distincte.
+
+**Conséquence pour la suite :** conserver ces fixtures comme non-régression du comportement logiciel, mais créer une colonne distincte « référence linguistique indépendante » avant de les utiliser pour modifier ou certifier le paradigme.
