@@ -7,9 +7,9 @@ Date : 2026-12-18
 - Entrées uniques après suppression des répétitions exactes : 892
 - Déjà présentes avec glose identique : 108
 - Correspondances avec gloses/sens divergents, isolées pour arbitrage : 293
-- Nouvelles entrées candidates ajoutées au lexique : 491
+- Nouvelles entrées candidates ajoutées au lexique après fusion des répétitions internes : 486
 - Entrées explicitement marquées « à vérifier / à préciser » : 22
-- Entrées sans audio exact identifié dans le manifeste historique et la mémoire vocale : 490
+- Formes uniques sans audio exact identifié dans le manifeste historique et la mémoire vocale : 485
 
 ## Catégories intégrées
 - `adjectif_couleur` : 2
@@ -44,6 +44,7 @@ Date : 2026-12-18
 ## Règles de prudence
 - Les nouvelles entrées sont intégrées avec le statut `candidat_document_a_verifier` : elles sont consultables dans le lexique mais ne sont pas déclarées attestées/validées par le référent.
 - Les variantes séparées par « / » sont conservées dans le champ `variantes`.
+- Les répétitions internes d'une même forme sont fusionnées en conservant les sens. Le proverbe contenant « tanmu do karago » est conservé comme phrase complète, distincte du nombre « quinze ».
 - Les 293 correspondances de sens/gloses différentes ne sont pas écrasées : elles sont consignées dans `data/reports/collisions-mots-document-2026-12-18.csv` pour arbitrage.
 - Les audios existants ne sont pas remplacés. Les formes sans correspondance exacte sont consignées dans `data/source/audio-queue-mots-document-2026-12-18.csv`.
 - Aucun audio n'est généré automatiquement. Les nouveaux enregistrements doivent utiliser la voix du référent et être écoutés/validés avant association.
