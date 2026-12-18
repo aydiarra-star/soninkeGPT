@@ -59,3 +59,4 @@ Date : 2026-12-18
 - `data/reports/audit-verbes-complements-2026-12-18.md` : comparaison des compléments verbaux avec les entrées existantes et collisions 285–290, sans écrasement.
 - `data/reports/audit-collisions-homographie-document-2026-12-18.md` : audit de sept collisions de forme (dont `na`, `xaabila`, `kanda` et `daara`) pour éviter les rapprochements sémantiques automatiques.
 - `data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv` : registre prudent des 45 collisions grammaticales/polysémiques.
+- `data/reports/audit-faux-positifs-triage-collisions-2026-12-18.md` : contrôle de la classe `repere_temporel_ou_calendrier`, avec trois faux positifs manifestes et cinq cas laissés à arbitrer.
