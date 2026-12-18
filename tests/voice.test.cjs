@@ -246,6 +246,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const thanksDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('merci')[0])");
   assert(/variante explicitement signalée/.test(thanksDisplay),
     "Une variante ne doit être qualifiée ainsi que lorsque la note source le précise");
+  assert.equal(evaluate("attestationOf('yiga').level"), "review",
+    "Une forme alternative non qualifiée de variante ne doit pas recevoir le statut attesté");
+  assert.equal(evaluate("isAttestedSoninkeSpan('yiga')"), false,
+    "Une forme alternative incertaine ne doit pas servir de segment attesté dans une phrase composée");
+  assert.equal(evaluate("attestationOf('nawaari').level"), "corpus",
+    "Une variante explicitement signalée dans la note du livret peut conserver son statut corpus");
   const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
   assert.equal(dagaMeanings, "aller|partir",
     "Les gloses « aller » et « partir » doivent rester deux correspondances distinctes");
