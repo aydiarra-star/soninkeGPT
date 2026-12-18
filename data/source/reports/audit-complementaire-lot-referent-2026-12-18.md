@@ -6,11 +6,29 @@ Contrôle documentaire du registre `data/candidates/lot-referent-2026-12-18.csv`
 
 Aucune ligne du registre n'a été promue dans `data/source/lexique-soninke-fr-base.csv`. Aucune forme proche n'est déclarée variante validée sur la seule base de sa ressemblance graphique ou sémantique.
 
-## Classement thématique et limite du registre
+## Répartition thématique proposée des 69 fiches
 
-Le CSV conserve les 69 candidats et leurs gloses, mais la catégorie n'est pas une colonne structurée : certaines lignes portent une mention « Catégorie proposée » dans les notes, tandis que d'autres notes ont été enrichies par des rapprochements documentaires sans répéter cette étiquette. Il serait donc trompeur de publier un décompte par catégorie comme s'il était calculé de façon exhaustive et reproductible à partir du registre actuel.
+La colonne structurée `categorie_proposee` a été ajoutée au CSV et renseignée pour les 69 fiches. Le validateur contrôle désormais que chaque ligne possède une catégorie autorisée. Ces étiquettes sont des classements de travail, non des validations grammaticales ou linguistiques.
 
-Le classement thématique détaillé est conservé dans le rapport principal de tri, sections 1 à 11. Pour rendre les statistiques futures fiables, il faudra ajouter une colonne dédiée `categorie_proposee`, renseigner les 69 lignes, puis adapter le validateur pour contrôler les valeurs autorisées et la présence de chaque catégorie. D'ici là, aucune catégorie grammaticale ou sémantique définitive n'est considérée comme validée.
+| Catégorie proposée | Nombre |
+|---|---:|
+| Animal | 14 |
+| Anatomie | 13 |
+| Religion | 11 |
+| Verbe | 5 |
+| Temps | 5 |
+| Expression anatomique | 4 |
+| Objet / échange | 4 |
+| Nature | 3 |
+| Orientation | 2 |
+| Personne / fonction | 2 |
+| Famille | 2 |
+| Salutations | 2 |
+| Métier | 1 |
+| Alimentation | 1 |
+| **Total** | **69** |
+
+Le reclassement de `manjare` (« cauri ») explique le passage de la catégorie animal à objet / échange : il ne s'agit pas d'une modification de sa glose ni d'une validation linguistique.
 
 ## Cas à arbitrer en priorité
 
