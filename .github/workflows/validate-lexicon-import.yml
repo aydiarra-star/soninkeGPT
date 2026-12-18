@@ -7,6 +7,7 @@ on:
       - "data/source/audio-queue-mots-document-2026-12-18.csv"
       - "data/reports/collisions-mots-document-2026-12-18.csv"
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv"
       - "data/source/audio-retry-queue-next-100.csv"
       - "scripts/validate_document_category_import.py"
       - ".github/workflows/validate-lexicon-import.yml"
@@ -16,6 +17,8 @@ on:
       - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/audio-queue-mots-document-2026-12-18.csv"
       - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv"
       - "scripts/validate_document_category_import.py"
       - ".github/workflows/validate-lexicon-import.yml"
 
