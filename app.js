@@ -2697,7 +2697,7 @@ function generateResponse(message) {
   }
 
   // 2. Comment ça va ?
-  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|toora)\\b/i.test(lower) && trimmed.length < 56) {
+  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|toora)\b/i.test(lower) && trimmed.length < 56) {
     return `**La conversation de tous les jours**\n` +
       soninkeBlock("Toora nta", "Tout va bien.", "expression") +
       soninkeBlock("i kera di ?", "Comment vas-tu ?", "expression") +
