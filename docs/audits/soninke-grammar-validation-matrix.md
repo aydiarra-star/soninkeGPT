@@ -48,7 +48,18 @@ Le moteur JS définit six personnes, chacune avec une forme courte et une forme 
 
 ### Conflit particulier : `i`
 
-Le fichier YAML et le mapping JS associent actuellement `i` à 3pl. Des éléments du lexique/audio précédemment audités associent toutefois `I` à 2pl (« vous ») et `Iku` à 3pl. Le corpus contient également une autre occurrence de `i`. Ce conflit ne peut pas être arbitré par une recherche de chaîne ou par un test de code.
+Le YAML et `SONINKE_PRONOUNS` associent `i` à 3pl. Le dépôt contient aussi une validation explicite datée du 25-10-2026 qui associe `I` à 2pl (« vous »), et `Iku` à 3pl. La même forme normalisée `i` est donc revendiquée pour deux personnes.
+
+**Traçage technique effectué sur `main` :**
+- `data/source/lexique-soninke-fr-base.csv`, ligne 195 : `i` = « ils / elles », série brève 3pl ; statut source `fourni_par_referent`, mais `definition_statut=redigee_a_valider`.
+- `data/source/pronoms-personnels-valides-2026-10-25.csv`, ligne 6 : `I` = « vous », avec statut `valide_par_referent_linguistique`. Le chargeur `loadAllData` met à jour l'entrée existante en comparant les clés avec `normalizeLexicalKey`, qui met la casse en minuscules : `I` et `i` deviennent donc la même clé.
+- `data/source/manifest-577-review.csv`, ligne 178 : l'enregistrement `snk-00177` porte le texte `i`, une source de grammaire externe et un statut de prononciation `validee_100_par_referent`. Ce statut valide l'audio/la prononciation, pas l'attribution de la glose « vous » ou « ils / elles ».
+- `data/voice-memory.json`, entrée audio `i` : glose enregistrée « ils / elles ». Dans `loadAllData`, l'audio du manifeste est indexé avant la mémoire audio ; sa glose française est prise dans l'entrée lexicale déjà écrasée par la validation `I` = « vous ». L'entrée mémoire `i` est ensuite ignorée car la clé existe déjà.
+- `tests/voice.test.cjs`, lignes 70–82 : le test vérifie l'entrée lexicale `I` = « vous » et `findAudioInfo('i').francais === 'vous'`. Cette dernière assertion observe donc une glose héritée du lexique fusionné, et non une validation sémantique indépendante de l'audio.
+
+Le fichier d'échantillons contient par ailleurs plusieurs phrases SIL/IPS où `i` est aligné sur « ils/elles » (par exemple les identifiants `sil-ips-l-y-0004`, `-0005`, `-0098`, `-0123`). Ces paires ont une licence de redistribution à vérifier et ne doivent pas être confondues avec une validation directe du référent pour le pronom isolé.
+
+Ce traçage renforce le constat de collision, mais ne permet pas de décider si la forme doit être distinguée par la variété, la série pronominale, la prosodie ou une autre propriété. Ne pas arbitrer par la casse : la normalisation actuelle l'efface.
 
 **Mesure conservatoire :** ne pas produire de nouvelle phrase 3pl à partir de la seule composition grammaticale tant que le référent n'a pas arbitré la valeur de `i`. Les phrases complètes exactes déjà retrouvées dans le corpus gardent leur priorité. La protection correspondante est portée par la PR #81 ; vérifier sa présence dans `main` avant toute affirmation sur le comportement déployé.
 
@@ -163,3 +174,23 @@ Les lignes ci-dessous sont des **fixtures d'attente du moteur** dans `tests/voic
 - La sortie « prière » des lignes 261–267 est explicitement une composition indicative à partir du lexique ; elle ne doit pas être enregistrée comme phrase de référence sans validation distincte.
 
 **Conséquence pour la suite :** conserver ces fixtures comme non-régression du comportement logiciel, mais créer une colonne distincte « référence linguistique indépendante » avant de les utiliser pour modifier ou certifier le paradigme.
+
+
+## 10. Traçabilité approfondie du conflit `i`
+
+Le test `findAudioInfo('i').francais === 'vous'` ne prouve pas que l'enregistrement audio porte indépendamment cette traduction. Le chargement actuel fusionne plusieurs sources et l'ordre de priorité a un effet direct :
+
+1. le CSV de pronoms validés met à jour l'entrée lexicale normalisée `i` avec la glose « vous » ;
+2. le manifeste audio est indexé en utilisant cette entrée lexicale comme glose française associée ;
+3. l'enregistrement de la mémoire vocale pour `i`, dont la glose est « ils / elles », n'écrase pas l'entrée existante, car le code conserve la première clé audio indexée ;
+4. le test lit ensuite la glose fusionnée via `findAudioInfo`.
+
+| Source | Forme | Glose | Ce que le statut prouve |
+|---|---|---|---|
+| Lexique principal, ligne 195 | `i` | ils / elles | Glose fournie dans la source lexicale ; définition encore à rédiger/valider |
+| Fichier de pronoms validés, ligne 6 | `I` | vous | Validation explicite du référent, mais clé normalisée identique à `i` |
+| Manifeste audio, ligne 178 | `i` | pas de glose autonome dans le manifeste | Prononciation déclarée écoutée et validée ; pas l'arbitrage du sens |
+| Mémoire vocale | `i` | ils / elles | Glose conservée dans cette source audio, non prioritaire dans l'index final si la clé est déjà chargée |
+| Échantillons SIL/IPS | `i` | ils / elles dans plusieurs phrases | Attestations contextuelles issues d'une source dont la licence reste à vérifier |
+
+**Conclusion technique :** le test actuel valide le résultat de la fusion des données, pas la cohérence entre les sources. Il ne faut ni supprimer le test sans remplacement, ni considérer son passage comme la résolution du conflit. Une correction future devra préserver la provenance de chaque glose, empêcher l'écrasement silencieux d'une forme homographe et faire arbitrer explicitement la collision avant toute génération grammaticale.
