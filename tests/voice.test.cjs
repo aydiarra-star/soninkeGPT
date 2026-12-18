@@ -252,10 +252,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une forme alternative incertaine ne doit pas servir de segment attesté dans une phrase composée");
   assert.equal(evaluate("lookupPhrasebook('yiga').length"), 0,
     "Une alternative incertaine ne doit pas déclencher une réponse affirmative du livret");
+  assert.equal(evaluate("lookupPhrasebook('qa moxo').length"), 0,
+    "Une forme citée comme usage associé ne doit pas devenir une traduction attestée");
+  assert.equal(evaluate("attestationOf('qa moxo').level"), "review",
+    "Une forme associée mais non explicitement attestée doit rester à vérifier");
+  assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
+    "Une expression issue d'une source externe à confirmer ne doit pas être publiée comme réponse");
   assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
     "Une variante explicitement documentée doit rester recherchable");
-  assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
-    "Une variante explicitement documentée doit rester recherchable dans le livret");
   assert.equal(evaluate("attestationOf('nawaari').level"), "review",
     "Une entrée lexicale déjà classée à vérifier doit garder priorité sur le livret");
   const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
