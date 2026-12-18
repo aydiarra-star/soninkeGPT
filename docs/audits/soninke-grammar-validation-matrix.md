@@ -304,3 +304,17 @@ Le registre dédié contient 380 lignes d'homonymes réparties en 161 groupes de
 6. Pour `xenne-ne / xennene`, faire confirmer si les deux enregistrements représentent une seule forme, deux réalisations ou deux entrées distinctes.
 
 **Limite de cette section :** audit statique du contenu et des règles de chargement, sans exécution du navigateur ni mesure de comportement en production. Aucun lexique, manifeste, audio, normalisateur, index runtime ou règle grammaticale n'est modifié par cette section.
+
+
+### 12.6. Le statut d'attestation peut lui aussi être hérité d'une forme voisine
+
+La fonction `attestationOf(form)` recherche sa première entrée avec `state.entries.find(e => normalizeWord(e.soninke) === key)`. Elle utilise donc la même clé sans diacritiques que l'index audio, au lieu de distinguer la graphie exacte et le sens. Le statut retourné (`referent`, `review` ou `corpus`) est celui de cette première entrée.
+
+Conséquences possibles :
+- une forme accentuée validée peut être classée `review` si la forme non accentuée candidate apparaît avant elle ;
+- inversement, une forme candidate peut hériter d'un statut `referent` si une forme voisine validée apparaît avant elle ;
+- une recherche de glose par forme normalisée peut afficher le premier sens disponible même si la graphie source demandée est différente.
+
+Ce risque est indépendant du fait que les prononciations audio soient correctes. Il concerne la preuve linguistique affichée et le choix de l'entrée retournée. Le test doit donc porter séparément sur la graphie demandée, la ligne source retenue, son statut et sa glose — pas seulement sur la présence d'un audio ou sur le résultat de la normalisation.
+
+**Test de non-régression à préparer (sans l'ajouter au runtime dans cette PR) :** charger deux entrées partageant `normalizeWord` mais ayant des statuts distincts, puis vérifier que chaque graphie exacte conserve son propre statut ; si la requête ne permet pas de choisir une entrée, le résultat doit exposer l'ambiguïté au lieu de reprendre le premier statut. Ajouter le même scénario pour les gloses audio et les variantes multi-lemmes.
