@@ -258,6 +258,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une forme associée mais non explicitement attestée doit rester à vérifier");
   assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length"), 0,
     "Une expression issue d'une source externe à confirmer ne doit pas être publiée comme réponse");
+  assert.equal(evaluate("lookupPhrasebook('yampa').length"), 0,
+    "Le verbe associé yampa ne doit pas être assimilé automatiquement à la formule mbaari");
+  assert.equal(evaluate("lookupPhrasebook('pardon').map(p => p.snk).join('|')"), "mbaari",
+    "La formule de pardon doit conserver sa forme principale documentée");
+  assert.equal(evaluate("lookupPhrasebook('ça va').map(p => p.snk).join('|')"), "toora nta",
+    "Ça va doit conserver sa formulation principale sans absorber tu vas bien");
+  assert.equal(evaluate("lookupPhrasebook('tu vas bien').map(p => p.snk).join('|')"), "toora su nta",
+    "Tu vas bien doit conserver la formulation propre donnée par le référent");
   assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
     "Une variante explicitement documentée doit rester recherchable");
   assert.equal(evaluate("attestationOf('nawaari').level"), "review",
