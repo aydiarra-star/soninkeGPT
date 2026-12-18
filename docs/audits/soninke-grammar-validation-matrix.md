@@ -54,18 +54,24 @@ Le fichier YAML et le mapping JS associent actuellement `i` à 3pl. Des élémen
 
 ## 3. Matrice personne × construction
 
-Les douze formes doivent être testées séparément. La colonne « particule YAML » indique uniquement ce que dit la règle générale `particules.personnes`; elle ne préjuge pas du paradigme complet de chaque temps.
+Les douze formes sont suivies séparément. La colonne « particule YAML » reflète seulement la liste générale `particules.personnes`. Les colonnes JS décrivent le code observé et non la grammaire correcte.
 
-| Personne | Forme | Particule selon règle générale YAML | Passé intransitif JS | Passé transitif JS | Futur / futur lointain JS | Statut linguistique |
+| Personne | Forme | Particule générale YAML | Passé intransitif JS | Passé transitif JS | Futur / lointain JS | Verdict linguistique |
 |---|---|---|---|---|---|---|
-| 1sg | `n / nke` | non | pas de particule pour pronom court 1sg ; longue 1sg reçoit actuellement la particule | particule appliquée au verbe | marqueur ajouté sans particule | À CONFIRMER |
-| 2sg | `an / anke` | oui pour `anke` seulement | particule appliquée | `n'di` puis particule au verbe | marqueur ajouté sans particule | À CONFIRMER |
-| 3sg | `a / ake` | oui pour `ake` seulement | particule appliquée sauf cas 1sg | `da` puis particule au verbe | marqueur ajouté sans particule | À CONFIRMER |
-| 1pl | `o / oku` | non | particule appliquée actuellement | `da` puis particule au verbe | marqueur ajouté sans particule | À CONFIRMER |
-| 2pl | `xa / xaku` | oui pour `xaku` seulement | particule appliquée | `n'di` puis particule au verbe | marqueur ajouté sans particule | À CONFIRMER |
-| 3pl | `i / iku` | oui pour `iku` seulement | particule appliquée actuellement | `da` puis particule au verbe | marqueur ajouté sans particule | À CONFIRMER — conflit `i` |
+| 1sg | `n` | non | aucune particule | particule appliquée au verbe | marqueur sans particule | À CONFIRMER |
+| 1sg | `nke` | non | aucune particule | particule appliquée au verbe | marqueur sans particule | À CONFIRMER |
+| 2sg | `an` | non | particule appliquée | `n'di` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 2sg | `anke` | oui | particule appliquée | `n'di` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 3sg | `a` | non | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 3sg | `ake` | oui | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 1pl | `o` | non | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 1pl | `oku` | non | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 2pl | `xa` | non | particule appliquée | `n'di` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 2pl | `xaku` | oui | particule appliquée | `n'di` puis particule au verbe | marqueur sans particule | À CONFIRMER |
+| 3pl | `i` | non — conflit | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER — conflit pronominal |
+| 3pl | `iku` | oui | particule appliquée | `da` puis particule au verbe | marqueur sans particule | À CONFIRMER |
 
-**Lecture technique :** le compositeur actuel applique `combineNasalParticle(verbBare)` sans filtrage de personne dans le passé transitif ; dans le passé intransitif, il l'applique à toute personne sauf 1sg. Pour les futurs, il ajoute `yi rini` ou `rini` sans particule au marqueur. Ces constats décrivent le code, pas la grammaire correcte.
+**Lecture technique :** le compositeur applique `combineNasalParticle(verbBare)` sans filtrage de personne dans le passé transitif. Dans le passé intransitif, il l'applique à toute personne sauf 1sg (les deux formes 1sg partagent le même attribut `person`). Pour les futurs, il ajoute `yi rini` ou `rini` sans particule au marqueur. Ces constats décrivent le code, pas la grammaire correcte.
 
 ## 4. Matrice des constructions
 
