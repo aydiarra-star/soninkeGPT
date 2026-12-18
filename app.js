@@ -224,7 +224,11 @@ function isExcludedForm(form) {
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
-  if (state.entries.some((e) => normalizeWord(e.soninke) === key)) return true;
+  if (state.entries.some((e) => {
+    if (normalizeWord(e.soninke) !== key) return false;
+    const status = String(e.statut || "");
+    return !e.isCandidate && !/a_verifier|externe|candidat_document/i.test(status);
+  })) return true;
   if (PHRASEBOOK.some((p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))) return true;
   if (state.samples.some((s) => normalizeWord(s.soninke) === key)) return true;
   if (findAudioInfo(span)) return true;
@@ -2597,6 +2601,10 @@ function generateResponse(message) {
       }
     }
     for (const entry of state.entries) {
+      // Les entrées documentaires ou externes en revue ne peuvent pas devenir
+      // une traduction complète affirmative, même si leur glose correspond exactement.
+      const status = String(entry.statut || "");
+      if (entry.isCandidate || /a_verifier|externe|candidat_document/i.test(status)) continue;
       if (normalizeWord(entry.francais || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
         addExactExpression(entry.soninke, entry.francais, "");
       }
