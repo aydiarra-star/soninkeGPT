@@ -234,3 +234,73 @@ Cette section est une proposition de conception, pas une spécification de gramm
 - Étape E — activation ciblée : n'activer la désambiguïsation que pour les formes disposant de métadonnées suffisantes et de tests basés sur des exemples indépendamment validés.
 
 **Décision pour cette PR :** ne pas modifier `normalizeWord`, `normalizeLexicalKey`, `findAudioInfo`, les CSV de production ni les règles grammaticales dans le cadre de cet audit documentaire. Le problème est identifié, mais une correction logicielle sans modèle de provenance et sans arbitrage pourrait casser des homonymes déjà validés ou donner une fausse certitude.
+
+
+## 12. Audit statique des collisions de normalisation et des variantes
+
+**Périmètre et méthode.** Contrôle en lecture seule du lexique principal `data/source/lexique-soninke-fr-base.csv`, du manifeste `data/source/manifest-577-review.csv`, du registre d'homonymes validés et de la mémoire audio. Les clés ont été recalculées selon les fonctions actuellement présentes dans `app.js` : `normalizeWord`, `normalizeLexicalKey` et `normalizeSoninkeOrtho`. Les résultats ci-dessous décrivent des collisions techniques, pas des homonymes linguistiques nouvellement validés.
+
+### 12.1. Formes distinctes ramenées à la même clé audio
+
+Sur 5 570 lignes du lexique principal, 12 groupes distincts partagent une même clé `normalizeWord`. Cette fonction retire les marques diacritiques ; elle peut donc rapprocher une forme non marquée et une forme marquée, même lorsque leurs graphies et leurs statuts documentaires diffèrent.
+
+| Clé après `normalizeWord` | Formes présentes dans le lexique | Traductions/statuts observés |
+|---|---|---|
+| `nke` | `nke` ; `ńké` | « je » / « moi » ; fourni par référent / validé par référent |
+| `anke` | `anke` ; `ánkè` | « tu » / « toi » ; fourni par référent / validé par référent |
+| `ake` | `ake` ; `àkê` | « il / elle » / « lui, elle, cela » ; fourni par référent / validé par référent |
+| `oku` | `oku` ; `ókú` | « nous » / « nous » ; fourni par référent / validé par référent |
+| `iku` | `iku` ; `ìkû` | « ils / elles » / « eux, elles » ; fourni par référent / validé par référent |
+| `axaku` | `axaku` ; `áxákù` | « vous » / « vous » ; source externe à vérifier / validé par référent |
+| `no` | `no` ; `nó` | « là » / « là » ; source externe à vérifier / validé par référent |
+| `ken` | `ken` ; `kên` | « cela, celui-là » / « cela, celui-là, celle-là » ; source externe à vérifier / validé par référent |
+| `ke` | `ke` ; `ké` | « ceci, celui-ci » / « ceci, celui-ci, celle-ci » ; source externe à vérifier / validé par référent |
+| `kame` | `kame` ; `kàmé` | « cent » / « cent » ; source externe à vérifier / validé par référent |
+| `wujine` | `wujine` ; `wújìné` | « mille » / « mille » ; source externe à vérifier / validé par référent |
+| `fengeɲe` | `fengeñe` ; `fengeɲe` | « hanche » / « hanche, croupe » ; validé par référent / candidat dictionnaire à vérifier |
+
+Le dernier groupe est également fusionné par `normalizeLexicalKey`, qui convertit `ñ` en `ɲ`. Dans `loadAllData`, le dédoublonnage du lexique principal conserve la première ligne rencontrée pour une même clé lexicale. La seconde ligne candidate `fengeɲe` n'est donc pas ajoutée comme entrée distincte dans le tableau chargé.
+
+**Risque de propagation vers l'audio.** L'index de référence construit `entryBySnk` avec `normalizeWord` et conserve la première entrée rencontrée pour chaque clé. La glose associée à un enregistrement peut ainsi être héritée de la première entrée dont la forme est rabattue sur cette clé, sans lien explicite entre l'identifiant de l'enregistrement, la graphie exacte et le sens. L'index audio conserve également le premier enregistrement rencontré pour une clé déjà occupée. Ce comportement est déterministe, mais ne constitue pas une désambiguïsation linguistique.
+
+### 12.2. Collision de clé orthographique dans le manifeste audio
+
+Sur les 577 lignes du manifeste, un groupe distinct est fusionné par `normalizeSoninkeOrtho` :
+
+- `xenne-ne` — identifiant `snk-00531` ;
+- `xennene` — identifiant `snk-00532`.
+
+La fonction retire notamment les tirets ; les deux graphies aboutissent donc à la même clé orthographique. L'index `audioByOrtho` ne conserve que la première entrée pour cette clé. Une recherche par variante orthographique peut donc récupérer le premier enregistrement même si l'utilisateur visait l'autre forme. Les deux identifiants restent distincts dans le manifeste ; aucune conclusion linguistique sur leur équivalence n'est tirée ici.
+
+### 12.3. Variantes lexicales rattachées à plusieurs lemmes
+
+Le contrôle des champs `variantes` du lexique principal révèle neuf clés de variantes associées à plusieurs lemmes distincts :
+
+| Variante normalisée | Lemm es associés | État observé |
+|---|---|---|
+| `bajo` | `bado` ; `bajjo` | deux entrées validées, gloses différentes |
+| `yinkolla` | `yime` ; `yinme` | deux entrées de source externe à vérifier |
+| `toro` | `torro` ; `taro` | deux entrées de source externe à vérifier |
+| `gomme` | `noxo` ; `gonme` | gloses « ventre » / « estomac », statuts à concilier |
+| `bolonŋe` | `bolontonŋe` ; `borinŋe` ; `bulunŋe` | trois entrées validées, gloses proches |
+| `bagandi` | `bugandi` ; `bugundi` | deux entrées validées, gloses proches |
+| `bogu` | `bugu` ; `bukku` | « sortir » / « fermenter » |
+| `biyi` | `buya` ; `buyi` | deux entrées validées, glose « brûler » |
+| `suuni` | `suuɲe` ; `suuɲi` | « morve » / « se moucher », sources externes à vérifier |
+
+Le chargeur des variantes audio parcourt les entrées dans leur ordre courant et n'ajoute une variante que si sa clé n'est encore présente ni dans `audioByWord` ni dans `audioByVariant`. En présence de plusieurs lemmes, le premier lien rencontré gagne donc silencieusement. Les neuf cas doivent être conservés comme correspondances candidates multiples jusqu'à arbitrage ; il ne faut ni supprimer une variante ni choisir un lemme sur la seule base de l'ordre CSV.
+
+### 12.4. Distinction avec les homonymes déjà arbitrés
+
+Le registre dédié contient 380 lignes d'homonymes réparties en 161 groupes de formes. Ces groupes sont explicitement marqués comme arbitrés par le référent et le chargeur les conserve avec `allowHomonyms: true`. Ils ne doivent pas être confondus avec les collisions de normalisation ou de variantes ci-dessus : une clé identique n'est pas, à elle seule, une preuve d'homonymie, et une collision de variante n'est pas une validation d'équivalence.
+
+### 12.5. Mesures conservatoires et tests à préparer
+
+1. Ne pas modifier les normalisateurs globaux ni l'ordre de chargement dans le cadre de cet audit.
+2. Préparer des tests qui vérifient la conservation des graphies source, des sens, des statuts et des identifiants audio avant et après normalisation.
+3. Pour chaque index audio, tester explicitement les collisions de clé et exiger une relation forme–sens–audio traçable ; ne pas laisser une glose être présentée comme validée si elle est seulement héritée d'une entrée voisine.
+4. Pour les variantes multiples, retourner plusieurs candidats ou une ambiguïté explicite tant qu'un lien unique n'a pas été validé.
+5. Pour `fengeñe / fengeɲe`, demander une décision sur la ligne candidate et sa glose avant toute suppression ou fusion.
+6. Pour `xenne-ne / xennene`, faire confirmer si les deux enregistrements représentent une seule forme, deux réalisations ou deux entrées distinctes.
+
+**Limite de cette section :** audit statique du contenu et des règles de chargement, sans exécution du navigateur ni mesure de comportement en production. Aucun lexique, manifeste, audio, normalisateur, index runtime ou règle grammaticale n'est modifié par cette section.
