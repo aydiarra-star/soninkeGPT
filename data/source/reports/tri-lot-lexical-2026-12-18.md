@@ -298,7 +298,13 @@ Le contrôle confirme notamment des variantes ou graphies proches enregistrées 
 
 Le second passage sur les fiches exactes a corrigé plusieurs rapprochements trop rapides : `duwa`, `bida`, `juura`, `suna`, `sunke`, `tewoye`, `si`, `karankare`, `konbo`, `falle`, `dara`, `golle` et les marqueurs grammaticaux. Les identifiants de fiches cités ci-dessus sont des repères internes ; ils ne valent pas validation linguistique nouvelle. Les formes non confirmées restent hors du lexique actif.
 
-## 16. Suite d'intégration
+## 16. Registre candidat créé
+
+Le contrôle a été suivi d'un registre distinct : `data/candidates/lot-referent-2026-12-18.csv`. Il contient 69 lignes candidates uniques, identifiées `LOT18-SNK-001` à `LOT18-SNK-069`, avec les gloses du lot, une catégorie proposée, la provenance « lot référent du 18-12-2026 » et le statut `a_verifier`. Les variantes possibles sont signalées dans les notes plutôt que fusionnées automatiquement.
+
+Ce registre est volontairement séparé du lexique principal : il conserve les propositions et leur provenance sans les rendre disponibles comme traductions validées dans l'application. Les formes proches d'entrées existantes (par exemple `saayeli/saaheli`, `muusuune/muusine`, `tineeni/tenenŋe`, `soxuba/suxuba`, `lelle/nelle`, `huturo/futuro`) restent des cas d'arbitrage.
+
+## 17. Suite d'intégration
 
 Ce document est un relevé de tri, pas une validation linguistique générale. La prochaine modification du lexique actif devra :
 1. rattacher les nouveaux sens aux fiches existantes ;
