@@ -7,6 +7,7 @@ on:
       - "data/source/reports/tri-lot-lexical-2026-12-18.md"
       - "data/source/reports/audit-second-pass-collisions-glosses-lot-69-2026-12-18.md"
       - "data/source/reports/audit-troisieme-passe-candidats-sans-equivalent-direct-2026-12-18.md"
+      - "data/source/reports/audit-complementaire-lot-referent-2026-12-18.md"
       - "scripts/validate_referent_candidate_lot.py"
       - ".github/workflows/validate-referent-candidate-lot.yml"
 
