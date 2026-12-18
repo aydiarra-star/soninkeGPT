@@ -125,7 +125,6 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - denba — tisserand (oiseau ; homonyme potentiel). La fiche SNK-LEX-5471 est le nom propre Yera (« troisième garçon ») et porte Denba dans ses variantes ; ce lien de champ ne valide pas le sens ornithologique.
 - xuude — ver de terre
 - malla — serpent
-- manjare — cauri
 - buure — criquet
 - ceero — perroquet (à distinguer des sens/lectures voisins du dictionnaire)
 - ciloone — petits oiseaux
@@ -209,6 +208,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - danga — porte-monnaie
 - gondome — pilon
 - golle — mortier, canon / travail (fiche existante SNK-LEX-2407, validée par le référent ; conserver les sens distincts).
+- manjare — cauri (catégorie proposée : objet / échange, et non animal).
 - dara — drap selon le lot ; la fiche exacte existante SNK-LEX-1576 signifie « respecté ». Ne pas fusionner : homonymie à examiner, sens « drap » à confirmer.
 - kufune — bonnet ; calotte
 - cakka — collier
@@ -277,7 +277,7 @@ Ces formes restent des candidates à examiner, pas des entrées à importer auto
 - **Religion et rites :** `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `halaki`, `junuubu`.
 - **Anatomie :** `toru`, `soomon-fate`, `gegeeme`, `yinxotte`, `yaaxan-yinte`, `kittindoron-yugo`, `nuxunbote`, `nuxun-yintu`, `sellinñelle`, `saxabanŋe`, `ñuriye`.
 - **Orientation :** `saayeli`, `banboxu`.
-- **Animaux :** `ñogome`, `muusuune`, `seliŋe`, `nallenme`, `nanlemme`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`.
+- **Animaux :** `ñogome`, `muusuune`, `seliŋe`, `nallenme`, `nanlemme`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `deemu`, `bappoore`, `caakuto`, `ñaala`.
 - **Temps :** `tineeni`, `arijuma`, `soxuba`, `lelle`, `huturo`.
 - **Nature, verbes et objets :** `nagije`, `jaaranda`, `dangini`, `ŋuñi`, `ñaaña`, `tebulle`, `xemecu`, `xodoone`, `haccitaare`, `taafiya`, `gondome`, `debere`, `mange`, `taalibe`, `guube`.
 - **Expressions et famille :** `kitti nooge`, `kittin nooge`, `kitti teye`, `kittin teye`, `minnaano`, `tansolle`, `segenxotte`, `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
@@ -327,7 +327,7 @@ Un nouveau passage exact sur les 5 570 lignes de données du lexique actif (CSV 
 - `na` existe comme marqueur grammatical (`SNK-GRM-0017`), « demande / qu'il »), pas comme nom animal. Le sens « vache » signalé dans le lot reste un homonyme nominal potentiel.
 - `baano` existe comme verbe « ressembler » (`SNK-LEX-0099`). Le sens religieux/festif « Tabaski / Aïd » indiqué dans le lot doit rester une proposition homonyme distincte.
 
-Les autres formes examinées dans ce passage — notamment `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `ñogome`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`, `faaba-tugunne`, `faaba-xoore`, `maharaba` et `mba` — n'ont pas été retrouvées comme formes principales ou variantes exactes dans le lexique actif lors de ce contrôle ciblé. Elles restent candidates, sans que cette absence constitue une validation de leurs gloses.
+Les autres formes examinées dans ce passage — notamment `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `ñogome`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `deemu`, `bappoore`, `caakuto`, `ñaala`, `faaba-tugunne`, `faaba-xoore`, `maharaba` et `mba` — n'ont pas été retrouvées comme formes principales ou variantes exactes dans le lexique actif lors de ce contrôle ciblé. Elles restent candidates, sans que cette absence constitue une validation de leurs gloses.
 
 Aucune modification du lexique actif n'a été effectuée. Les rapprochements ci-dessus sont des constats de présence dans le dépôt, pas une validation linguistique nouvelle.
 
