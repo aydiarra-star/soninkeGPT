@@ -259,9 +259,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const associatedGreetingReplies = ["an moxo", "qa moxo"].map(form =>
     evaluate(`generateResponse(${JSON.stringify(form)})`)
   );
-  console.log("ASSOCIATED_GREETING_DEBUG", JSON.stringify(associatedGreetingReplies));
   for (const reply of associatedGreetingReplies) {
-    assert(!/\\{\\{pair:(?:an moxo|qa moxo)\\|/.test(reply),
+    assert(!reply.includes("{{pair:an moxo|") && !reply.includes("{{pair:qa moxo|"),
       "Une forme associée non attestée ne doit jamais devenir une traduction affirmative");
   }
   for (const form of ["an moxo", "qa moxo"]) {
@@ -270,17 +269,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       "Une forme associée doit être explicitement signalée comme restant à confirmer");
   }
   const greetingReply = evaluate("generateResponse('bonjour')");
-  assert(/\\{\\{pair:Xa wouy Diom\\|bonjour(?: ·|\\|)/.test(greetingReply),
+  assert(greetingReply.includes("{{pair:Xa wouy Diom|bonjour"),
     "La salutation principale doit rester la correspondance affirmative du livret");
-  assert(!/\\{\\{pair:(?:an moxo|qa moxo)\\|/.test(greetingReply),
+  assert(!greetingReply.includes("{{pair:an moxo|") && !greetingReply.includes("{{pair:qa moxo|"),
     "Les formes de demande de nouvelles ne doivent pas être publiées comme synonymes de bonjour");
   const pardonReply = evaluate("generateResponse('pardon')");
-  assert(/\\{\\{pair:mbaari\\|pardon(?: ·|\\|)/.test(pardonReply),
+  assert(pardonReply.includes("{{pair:mbaari|pardon"),
     "La formule de pardon doit rester mbaari dans la réponse finale");
-  assert(!/\\{\\{pair:yampa\\|pardon\\|/.test(pardonReply),
+  assert(!pardonReply.includes("{{pair:yampa|pardon|"),
     "Le verbe yampa ne doit pas remplacer la formule de pardon");
   const wellbeingReply = evaluate("generateResponse('tu vas bien')");
-  assert(/\\{\\{pair:toora su nta\\|tu vas bien(?: ·|\\|)/.test(wellbeingReply),
+  assert(wellbeingReply.includes("{{pair:toora su nta|tu vas bien"),
     "La question tu vas bien doit garder sa forme dédiée dans la réponse finale");
   assert(!/\\{\\{pair:toora nta\\|tu vas bien\\|/.test(wellbeingReply),
     "La formule ça va ne doit pas absorber tu vas bien dans la réponse finale");
