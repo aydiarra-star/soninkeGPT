@@ -71,3 +71,6 @@ Date : 2026-12-18
 - `data/reports/audit-emotions-morale-document-2026-12-18.md` : revue des émotions et nuances morales ; polysémie et différences de valence conservées.
 
 - `data/reports/audit-commerce-echanges-document-2026-12-18.md` : revue des termes de commerce, crédit, dette et transactions ; divergences de rôles et d'homonymie conservées.
+
+- `data/reports/audit-corps-sante-collisions-document-2026-12-18.md` : revue des collisions anatomiques et des noms de maladies ; variantes, niveaux de précision et diagnostics populaires conservés sans fusion.
+- `data/reports/audit-agriculture-vetements-objets-collisions-document-2026-12-18.md` : revue des outils agricoles, terroirs, tissus, vêtements et objets ; homographies et divergences documentées sans mutation du lexique.
