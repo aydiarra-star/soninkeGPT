@@ -514,3 +514,22 @@ Le fichier de mémoire audio contient ses propres champs `text`, `url`, `kind` e
 Pour le conflit `I` / `i`, conserver les graphies exactes et les identifiants sources. Ne pas corriger le résultat en remplaçant globalement « vous » par « ils / elles », ni l'inverse, sans arbitrage du référent. La solution applicative devra séparer l'identité audio, la forme exacte, le sens, la glose, le statut de prononciation et leur relation explicite.
 
 **Périmètre :** audit statique du chargeur et des fichiers consultés. Aucun code applicatif, fichier de données, test ou configuration n'a été modifié. Aucun test runtime n'est revendiqué par cette section.
+
+
+## 17. Portée exacte du garde-fou de la PR #81
+
+La lecture du patch courant de la PR #81 (`1d5198e619f3b77d1aa869f28b6a0c2e5bb90344`) confirme un garde-fou utile mais circonscrit :
+
+- `hasUnresolvedPronounConflict` reconnaît le pronom de 3e personne du pluriel court `i` comme conflit non résolu ;
+- `composeSoninkeTranslation` refuse de composer une phrase avec ce pronom ;
+- `grammarAnswer` suspend également la traduction grammaticale française concernée ;
+- les tests ajoutés vérifient le blocage de la 3e personne du pluriel et l'absence de blocage de la 2e personne du pluriel.
+
+Ce patch ne modifie pas, dans le diff examiné, `normalizeWord`, `attestationOf`, `findAudioInfo`, `entryBySnk`, ni les index audio. Il ne résout donc pas le conflit dans la recherche directe d'un mot isolé, dans l'attribution d'une glose audio ou dans l'affichage d'une entrée lexicale. Il protège la composition grammaticale, pas l'ensemble du pipeline lexical/audio.
+
+**Conséquence de revue :** la PR #81 est une mesure de réduction du risque pour les phrases composées, mais elle ne doit pas être présentée comme une résolution générale du cas `i/I`. Les scénarios LOAD-02, LOAD-03 et LOAD-05 restent nécessaires. Conserver la distinction entre :
+1. blocage de la composition 3pl (couvert par le patch #81) ;
+2. désambiguïsation lexicale du mot isolé (non couverte par ce patch) ;
+3. liaison indépendante de l'audio, de la forme exacte et de la glose (non couverte par ce patch).
+
+**État consulté :** PR #81 ouverte, non fusionnée ; PR #77 et PR #82 également ouvertes et non fusionnées. Cette section est documentaire ; aucun changement n'est apporté à ces PR.
