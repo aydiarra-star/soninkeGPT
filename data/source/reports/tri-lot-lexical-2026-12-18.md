@@ -30,11 +30,11 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - alimaami / almaami — imam
 - amiina — amen
 - haraame — interdit religieux ; péché
-- bida — innovation/croyance religieuse non fondée selon la glose existante ; ne pas réduire automatiquement à « tabou »
+- bida — ensemble des croyances qui ne se fondent pas dans l’islam ; la fiche source le décrit aussi comme superstition, magie et science occulte (SNK-LEX-0487, candidat dictionnaire à vérifier). Ne pas le réduire à « interdit/tabou ».
 - halaki — détruire par intervention divine
-- suna — deuil (à distinguer de suno « être triste / chagriné »)
+- suna — deuil (sens fourni dans le lot ; aucune fiche exacte « suna » n’a été retrouvée dans le lexique contrôlé. Ne pas ajouter la comparaison avec « suno » sans source).
 - junuubu — péché
-- duwa — bénir ; faire des vœux / invoquer une bénédiction
+- duwa — bénir ; faire des vœux (verbe intransitif, fiche SNK-LEX-1844, candidat dictionnaire à vérifier ; exemple source de bénédiction et de condoléances).
 
 ## 2. Corps et anatomie
 
@@ -57,16 +57,16 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - kittinsolle — bras
 - doronme — doigt ; orteil (polysémie à documenter)
 - segeñe — ongle
-- konbo — sein ; mamelle
+- konbo — sein, mamelle, tétine, grappe (fiche existante SNK-LEX-3191 ; variante enregistrée : konbe).
 - noxo — ventre
 - gonme / kuuse — estomac (ne pas fusionner : kuuse est aussi documenté comme panse/estomac des ruminants)
-- sondонme — cœur
-- furutu — poumon (yoohe apparaît comme variante dans la base, mais reste à confirmer)
+- sondonme — cœur (forme exacte déjà présente, SNK-LEX-0697).
+- furutu — poumon ; la fiche existante SNK-LEX-1423 enregistre « yoohe » dans le champ des variantes. Conserver cette relation de source sans créer une seconde entrée ; le statut linguistique reste à confirmer.
 - faradinlenme — rein
 - tinkanbe — fesses
 - toge — cuisse
 - ta — pied ; jambe (homonyme du verbe « aller »)
-- karankare / tansolle — jambe (karankare est aussi documenté « tibia » : sens à préciser)
+- karankare — tibia (fiche existante SNK-LEX-3052, valide_par_referent_linguistique). La glose « jambe » et la forme « tansolle » du lot doivent rester distinctes jusqu’à clarification.
 - xurungo — genou
 - tandoronme — orteil
 - futte — sueur
@@ -89,7 +89,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - nuxun-yintu / minnaano — moustache
 - sellinñelle — cheville
 - gijinme — poitrine
-- xoodo / falle — dos (falle est homonyme d'autres formes de la base)
+- xoodo — dos selon le lot. « falle » est déjà une entrée verbale liée au fait d’être conduite chez son époux lors du mariage (SNK-LEX-1927) : ne pas l’enregistrer comme variante de « xoodo » sans preuve.
 - saxabanŋe — côte (anatomie)
 - ñuriye — ride
 - laxanji — salive
@@ -110,7 +110,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - na — vache
 - sugo — chèvre
 - jaxe / jexe — mouton
-- si — cheval (homonyme du verbe « raser » dans la base)
+- si — cheval (sens fourni dans le lot) ; homonyme exact du verbe « si » = raser (SNK-LEX-0091). Garder les deux catégories/sens séparés.
 - ñogome — chameau
 - wulle — chien
 - muusine / muusuune — chat
@@ -145,12 +145,12 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - sibiti — samedi
 - soxuba / suxuba — matin
 - beetaye — matinée (intervalle horaire proposé ; la base indique 9 h–10 h)
-- kiye — soleil ; midi selon la proposition (homonymie à maintenir)
+- kiye — soleil dans la fiche existante SNK-LEX-0762 ; « midi » est le sens proposé dans le lot. Conserver les deux sens séparés en attendant arbitrage.
 - kinsiga / kira — midi selon la proposition ; kira est déjà un verbe « passer la journée »
 - lelle / nelle — après-midi
 - futuro / huturo — crépuscule
 - wuro — soir ; nuit
-- sunke — soir (la base donne aussi « aube » : sens à arbitrer)
+- sunke — aube (fiche existante SNK-LEX-4552, source externe à vérifier). Le sens « soir » fourni dans le lot est contradictoire : ne pas fusionner les deux sans arbitrage.
 - koota — jour
 - koye — semaine ; foire hebdomadaire
 - daaru — hier
@@ -163,7 +163,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 
 - nagije — rosée
 - dundo — tempête / tornade / grand vent avant la pluie
-- tewoye / jabare — chaleur (tewoye est également associé à fièvre/paludisme dans la base)
+- tewoye — fièvre, paludisme, chaleur (fiche existante SNK-LEX-4743, source externe à vérifier). La forme « jabare » est fournie comme variante dans le lot, mais son équivalence reste à vérifier. Distinguer aussi tewo « avoir chaud/être chaud » et tewoyi « être malade/avoir de la fièvre ».
 - kanme / kanŋe — pluie / forme voisine à ne pas confondre : kanŋe est « or »
 - tebulle — nuage (homonymie possible avec plafond/toit)
 - kiilu — esprit surnaturel (à distinguer de kiile « esprit/intelligence » dans la base)
@@ -208,8 +208,8 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - alikeebu — étrier
 - danga — porte-monnaie
 - gondome — pilon
-- golle — mortier ; travail (homonymes à distinguer)
-- dara — drap (entrée à rapprocher de la fiche existante avant création)
+- golle — mortier, canon / travail (fiche existante SNK-LEX-2407, validée par le référent ; conserver les sens distincts).
+- dara — drap selon le lot ; la fiche exacte existante SNK-LEX-1576 signifie « respecté ». Ne pas fusionner : homonymie à examiner, sens « drap » à confirmer.
 - kufune — bonnet ; calotte
 - cakka — collier
 - dobbe — boucles d'oreilles
@@ -240,10 +240,10 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 
 ## 11. Grammaire : particules et marqueurs
 
-- ma — prédicatif du parfait négatif pour les verbes intransitifs (la base contient déjà un marqueur de négation ; vérifier la portée exacte)
-- maxa — prédicatif de l'impératif négatif (déjà présent dans les règles grammaticales)
-- ga — prédicatif des propositions temporelles et potentielles (la base décrit déjà plusieurs fonctions de subordination/focalisation)
-- gan — prédicatif des irréelles (entrée distincte à documenter)
+- ma — fonction de prédicatif du parfait négatif des verbes intransitifs proposée dans le lot ; non documentée comme telle dans soninke.yaml. Ne pas l’ajouter aux règles actives sur cette seule glose.
+- maxa — marqueur de l’impératif négatif déjà présent dans soninke.yaml (ex. « maxa daga »). La fiche le décrit aussi dans une règle de négation passée, à ne pas confondre avec l’analyse du lot.
+- ga — fonction de prédicatif temporel/potentiel proposée dans le lot ; aucune règle correspondante n’a été retrouvée dans soninke.yaml. À documenter par exemples avant intégration.
+- gan — prédicatif des irréelles proposé dans le lot ; aucune règle correspondante n’a été retrouvée dans soninke.yaml. À documenter par exemples avant intégration.
 
 ## 12. Formes à ne pas intégrer au lexique actif à ce stade
 
@@ -266,7 +266,11 @@ Le contrôle porte sur les formes du lot comparées au lexique principal et à l
 
 La liste validée séparée contient déjà notamment Ala, Anniye, Annebi, Arijanna, Araba, Talaata, Alimaami, Orege, Alikeebu et Ñaaye : ne pas les recréer.
 
-## 14. Suite d'intégration
+## 14. Corrections de contrôle du dépôt
+
+Le second passage sur les fiches exactes a corrigé plusieurs rapprochements trop rapides : `duwa`, `bida`, `juura`, `suna`, `sunke`, `tewoye`, `si`, `karankare`, `konbo`, `falle`, `dara`, `golle` et les marqueurs grammaticaux. Les identifiants de fiches cités ci-dessus sont des repères internes ; ils ne valent pas validation linguistique nouvelle. Les formes non confirmées restent hors du lexique actif.
+
+## 15. Suite d'intégration
 
 Ce document est un relevé de tri, pas une validation linguistique générale. La prochaine modification du lexique actif devra :
 1. rattacher les nouveaux sens aux fiches existantes ;
