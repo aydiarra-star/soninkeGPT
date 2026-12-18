@@ -431,3 +431,26 @@ Un contrôle exact complémentaire a été effectué sur les 5 570 lignes du lex
 ### Décision
 
 Aucun candidat n'est promu et aucune fiche du lexique actif n'est modifiée. Les expressions composées restent dans le registre candidat avec le statut `a_verifier`. Une validation ultérieure devra inclure la prononciation, une phrase naturelle, la traduction littérale et la variété de soninké concernée.
+
+## 25. Audit complémentaire des animaux et homonymies religieuses
+
+Contrôle exact effectué sur les formes principales et variantes du lexique actif, après normalisation Unicode NFC et neutralisation de la casse. Les correspondances de sens ne valent pas validation d'une graphie nouvelle.
+
+### Animaux : recouvrements et homonymies
+
+- `malla` est déjà une entrée sous `SNK-LEX-3564`, avec le sens « serpent ». Si le lot vise un autre animal, il s'agit d'un homonyme potentiel, pas d'une variante à fusionner.
+- `ceero` (`SNK-LEX-0272`) porte déjà deux sens dans la même fiche : « youyou / perruche sénégalaise » et « scie ». Le sens ornithologique transmis doit rester distinct du sens d'outil ; ne pas créer une seconde entrée sans examiner la politique de polysémie/homonymie du lexique.
+- `xuude` (`SNK-LEX-5381`) est « ver, chenille », avec `xuudo` comme variante. Cela n'établit pas d'équivalence avec d'autres noms d'animaux du lot.
+- `buure` (`SNK-LEX-0648`) est « criquet, sauterelle » ; `ciloone` (`SNK-LEX-0675`) est « bergeronnette ». Ces fiches ne justifient pas de rapprochement avec les autres oiseaux ou insectes candidats.
+- Les formes `deemu`, `ñaala`, `jaxallenbexela`, `sellin-yaxare`, `boxonaane`, `nallenme` et `nanlemme` n'ont pas de correspondance exacte trouvée dans les champs de forme principale ou de variantes. Pour `nallenme/nanlemme`, garder les deux graphies candidates liées comme alternatives à vérifier, pas comme doublons déjà résolus.
+
+### Religion : homonymes et sens à préserver
+
+- `suna` apparaît comme variante de `suno` (`SNK-LEX-4557)), « être triste, chagriné, en deuil ». Ne pas le rattacher automatiquement à une notion religieuse sur la seule identité de forme.
+- `juura` (`SNK-LEX-2918)) signifie « prier sur/à la tombe », avec `juule` comme variante ; le sens ne prouve pas une notion plus générale d'intercession.
+- `bida` (`SNK-LEX-0487)) décrit des croyances/pratiques non fondées sur l'islam, avec une portée plus large que « tabou ».
+- `duwa` (`SNK-LEX-1844)) est glossé « bénir, faire des vœux ». Conserver cette formulation sans extrapoler une équivalence rituelle plus précise.
+
+### Décision
+
+Aucun candidat n'est promu et aucune fiche active n'est modifiée. Les sens concurrents ou homonymes potentiels restent explicitement séparés. Les formes sans correspondance exacte restent des candidates, avec validation orale et exemples contextualisés requis avant intégration.
