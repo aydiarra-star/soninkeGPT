@@ -1,0 +1,32 @@
+name: Validate categorized Soninke lexicon import
+
+on:
+  pull_request:
+    paths:
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/source/audio-queue-mots-document-2026-12-18.csv"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "scripts/validate_document_category_import.py"
+      - ".github/workflows/validate-lexicon-import.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/source/audio-queue-mots-document-2026-12-18.csv"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "scripts/validate_document_category_import.py"
+      - ".github/workflows/validate-lexicon-import.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-lexicon:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate imported entries and audio queue
+        run: python scripts/validate_document_category_import.py
