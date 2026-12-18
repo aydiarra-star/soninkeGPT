@@ -344,3 +344,14 @@ Les 18 formes suivantes ont été comparées, sans approximation, aux formes pri
 Ce constat signifie uniquement que les graphies exactes n'ont pas été retrouvées dans les champs vérifiés ; il ne valide ni les gloses ni l'absence de formes phonologiquement proches. En particulier, les paires `saxufo/suxufo`, `annabi/annebi`, `aljanna/arijanna`, `almaami/alimaami` et `amiina/Anmiina` restent des comparaisons à arbitrer, pas des variantes établies. Les deux expressions de parenté doivent rester distinctes : le lot différencie le petit frère et le grand frère du père. Les salutations `maharaba` et `mba` sont conservées séparément, sans inférer une équivalence ou une règle de genre au-delà des gloses fournies.
 
 Aucun candidat de cette section n'est passé au statut validé et aucune entrée n'a été ajoutée au lexique actif. Le contrôle automatique de structure du registre reste distinct de la validation par un locuteur/référent.
+
+
+## 20. Balayage exhaustif des 69 candidats contre le lexique actif
+
+Le contrôle a été étendu à l'intégralité des 69 formes du registre, avec comparaison NFC/casse neutralisée des champs `soninke` et `variantes` du lexique actif (5 570 lignes de données). Résultat :
+
+- Une seule correspondance exacte de chaîne a été détectée : `denba`, présent dans le champ variantes de `Yera` (`SNK-LEX-5471`). Cette présence ne valide pas le sens « tisserand (oiseau) » ; le candidat doit rester séparé comme homonyme potentiel.
+- Les 68 autres formes candidates ne correspondent exactement ni à une forme principale ni à une variante du lexique actif.
+- Les rapprochements non exacts déjà identifiés (par exemple `muusuune/muusine`, `saayeli/saaheli`, `banboxu/banboxo`, `tineeni/tenenŋe`, `soxuba/suxuba`, `huturo/futuro`, `jaaranda/jaarandaana`) restent des pistes à faire confirmer, et non des variantes automatiquement enregistrées.
+
+Ce balayage mesure uniquement l'absence ou la présence de chaînes identiques. Il ne prouve pas qu'une forme est nouvelle dans la langue, qu'une glose est correcte, ni qu'une proximité phonétique constitue une variante. Les 69 lignes conservent donc leur statut `a_verifier`. Le lexique actif n'a pas été modifié.
