@@ -215,6 +215,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       `Une entrée documentaire ne doit pas devenir attestée : ${entry.soninke}`);
   }
 
+  // Les phrases documentaires candidates ne doivent jamais être promues par
+  // la segmentation de phrases ni par la recherche exacte d'une glose française.
+  assert.equal(evaluate("isAttestedSoninkeSpan('Yugon')"), false,
+    "Un segment issu d'une entrée documentaire candidate ne doit pas compter comme attesté");
+  assert.equal(evaluate("attestationOf('Yugon da alimaamin kuuñi').level"), "review",
+    "La phrase documentaire complète doit conserver son statut à vérifier");
+  const candidatePhraseReply = evaluate("generateResponse('Yugon a fait saluer l’imam')");
+  assert(!/\{\{pair:Yugon da alimaamin kuuñi\|/.test(candidatePhraseReply),
+    "Une glose candidate ne doit pas être présentée comme traduction complète attestée");
+
   // ── Voix de référence : tous les audios passent par le même index ──
   const refAudio = evaluate("findAudioInfo('baano-ye')");
   assert(refAudio && refAudio.url === 'audio/snk-00006.wav', 'Audio de référence attendu pour baano-ye');
