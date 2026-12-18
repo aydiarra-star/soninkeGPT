@@ -259,6 +259,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const associatedGreetingReplies = ["an moxo", "qa moxo"].map(form =>
     evaluate(`generateResponse(${JSON.stringify(form)})`)
   );
+  console.log("ASSOCIATED_GREETING_DEBUG", JSON.stringify(associatedGreetingReplies));
   for (const reply of associatedGreetingReplies) {
     assert(!/\\{\\{pair:(?:an moxo|qa moxo)\\|/.test(reply),
       "Une forme associée non attestée ne doit jamais devenir une traduction affirmative");
