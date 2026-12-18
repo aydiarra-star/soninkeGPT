@@ -60,3 +60,5 @@ Date : 2026-12-18
 - `data/reports/audit-collisions-homographie-document-2026-12-18.md` : audit de sept collisions de forme (dont `na`, `xaabila`, `kanda` et `daara`) pour éviter les rapprochements sémantiques automatiques.
 - `data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv` : registre prudent des 45 collisions grammaticales/polysémiques.
 - `data/reports/audit-faux-positifs-triage-collisions-2026-12-18.md` : contrôle de la classe `repere_temporel_ou_calendrier`, avec trois faux positifs manifestes et cinq cas laissés à arbitrer.
+
+- `data/reports/audit-statuts-sociaux-metiers-pouvoir-2026-12-18.md` : revue des collisions relatives aux statuts sociaux, métiers, fonctions politiques et institutions ; distinctions et nuances conservées sans fusion automatique.
