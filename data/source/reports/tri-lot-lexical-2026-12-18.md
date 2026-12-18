@@ -472,10 +472,12 @@ Aucune de ces graphies candidates n'a été retrouvée à l'identique comme form
 Les gloses du registre restent des propositions du référent, et non des définitions linguistiquement validées. Aucun candidat n'a été promu, aucune variante n'a été créée, et ni le lexique actif ni le fichier de grammaire n'ont été modifiés. Les prochaines décisions doivent s'appuyer sur des phrases naturelles, la prononciation et la variété du locuteur.
 
 
-## 27. Audit thématique des objets, de l'alimentation, des fonctions et des salutations
+## 27. Audits thématiques des objets, de l'alimentation, des fonctions et des salutations
 
-Le rapport spécialisé `audit-thematique-objets-alimentation-fonctions-salutations-lot-69-2026-12-18.md` complète les audits du lot. Il couvre les objets et moyens d'échange (`manjare`, `xemecu`, `taafiya`, `gondome`), l'alimentation (`haccitaare`), les personnes et métiers (`mange`, `taalibe`, `jaaranda`), les termes de parenté (`faaba-tugunne`, `faaba-xoore`) et les salutations (`maharaba`, `mba`).
+Deux rapports spécialisés complètent les audits précédents :
+- `audit-thematique-objets-alimentation-lot-69-2026-12-18.md` : objets et alimentation.
+- `audit-thematique-famille-salutations-fonctions-lot-69-2026-12-18.md` : parenté, salutations, fonctions sociales et métier.
 
-Le contrôle exact ne trouve aucune de ces graphies candidates comme forme principale ou variante. Plusieurs rapprochements sémantiques sont toutefois solides : `manjare/manjaare`, `xemecu/xemece`, `taafiya/tafiya`, `gondome/gondanme`, `haccitaare/hacitaade/acitaare`, `taalibe/talibe`, `jaaranda/jaarandaana`, `mba/nba`, ainsi que les graphies segmentées des deux termes de parenté. Les statuts des fiches de rapprochement diffèrent ; même une fiche existante validée par le référent ne valide pas automatiquement une nouvelle graphie candidate.
+Les rapprochements utiles incluent notamment `manjare/manjaare`, `xemecu/xemece`, `taafiya/tafiya`, `gondome/gondanme`, `haccitaare/hacitaade/acitaare`, `taalibe/talibe`, `jaaranda/jaarandaana`, `mba/nba`, ainsi que les graphies segmentées des deux termes de parenté. Les statuts des fiches de rapprochement sont hétérogènes ; même une fiche existante validée par le référent ne valide pas automatiquement une nouvelle graphie candidate.
 
-Les 69 candidats restent au statut `a_verifier`. Aucune variante n'est créée et le lexique actif reste inchangé.
+Aucun candidat n'est promu et aucune entrée active n'est modifiée. Les 69 lignes restent au statut `a_verifier`.
