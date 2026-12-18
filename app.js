@@ -2691,13 +2691,13 @@ function generateResponse(message) {
 
   // Les formes an moxo / qa moxo sont présentes comme formes associées
   // à confirmer : ne pas les transformer en traductions autonomes.
-  if (/^(an moxo|qa moxo)[?!.\\s]*$/i.test(trimmed)) {
-    return `La forme « ${trimmed.replace(/[?!.]+$/g, "")} » figure parmi des formes associées dont l'équivalence exacte reste à confirmer. Je ne la présente donc pas comme une traduction validée. Un locuteur référent doit en préciser le sens et l'emploi.\\n\\n` +
+  if (/^(an moxo|qa moxo)[?!.\s]*$/i.test(trimmed)) {
+    return `La forme « ${trimmed.replace(/[?!.]+$/g, "")} » figure parmi des formes associées dont l'équivalence exacte reste à confirmer. Je ne la présente donc pas comme une traduction validée. Un locuteur référent doit en préciser le sens et l'emploi.\n\n` +
       levelNote();
   }
 
   // 2. Comment ça va ?
-  if (!/tradui|comment\\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|toora)\\b/i.test(lower) && trimmed.length < 56) {
+  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|toora)\\b/i.test(lower) && trimmed.length < 56) {
     return `**La conversation de tous les jours**\n` +
       soninkeBlock("Toora nta", "Tout va bien.", "expression") +
       soninkeBlock("i kera di ?", "Comment vas-tu ?", "expression") +
