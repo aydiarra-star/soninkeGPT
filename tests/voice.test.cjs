@@ -194,7 +194,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
       `Statut candidat perdu pour ${entry.id} (${entry.soninke})`);
     assert.equal(entry.isCandidate, true,
       `L'entrée documentaire doit rester candidate : ${entry.id}`);
-    assert.equal(attestationOf(entry.soninke).level, "review",
+    assert.equal(evaluate(`attestationOf(${JSON.stringify(entry.soninke)}).level`), "review",
       `Une entrée documentaire ne doit pas devenir attestée : ${entry.soninke}`);
   }
 
