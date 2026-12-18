@@ -62,3 +62,5 @@ Date : 2026-12-18
 - `data/reports/audit-faux-positifs-triage-collisions-2026-12-18.md` : contrôle de la classe `repere_temporel_ou_calendrier`, avec trois faux positifs manifestes et cinq cas laissés à arbitrer.
 
 - `data/reports/audit-statuts-sociaux-metiers-pouvoir-2026-12-18.md` : revue des collisions relatives aux statuts sociaux, métiers, fonctions politiques et institutions ; distinctions et nuances conservées sans fusion automatique.
+
+- `data/reports/audit-vocabulaire-religieux-rites-2026-12-18.md` : revue des termes de prière, invocation, bénédiction, mosquée et interdit religieux ; nuances de sens et de catégorie conservées sans fusion automatique.
