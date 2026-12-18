@@ -57,4 +57,5 @@ Date : 2026-12-18
 ## Audits complémentaires
 - `data/reports/audit-fidelite-proverbes-phrases-2026-12-18.md` : restauration des proverbes, phrases et devinettes tronqués depuis le document source.
 - `data/reports/audit-verbes-complements-2026-12-18.md` : comparaison des compléments verbaux avec les entrées existantes et collisions 285–290, sans écrasement.
+- `data/reports/audit-collisions-homographie-document-2026-12-18.md` : audit de sept collisions de forme (dont `na`, `xaabila`, `kanda` et `daara`) pour éviter les rapprochements sémantiques automatiques.
 - `data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv` : registre prudent des 45 collisions grammaticales/polysémiques.
