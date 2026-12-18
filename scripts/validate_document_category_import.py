@@ -11,6 +11,7 @@ LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 AUDIO_QUEUE = Path("data/source/audio-queue-mots-document-2026-12-18.csv")
 COLLISIONS = Path("data/reports/collisions-mots-document-2026-12-18.csv")
 TRIAGE = Path("data/reports/triage-collisions-mots-document-2026-12-18.csv")
+ARBITRATION = Path("data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv")
 RETRY_QUEUE = Path("data/source/audio-retry-queue-next-100.csv")
 SOURCE_PREFIX = "Mots soninké.docx — "
 
@@ -31,7 +32,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 def main() -> None:
-    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, RETRY_QUEUE):
+    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, ARBITRATION, RETRY_QUEUE):
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"fichier absent ou vide : {path}")
 
@@ -85,6 +86,22 @@ def main() -> None:
     if any(not row.get("action_recommandee", "").strip() for row in triage):
         fail("action recommandée absente du prétri")
 
+    arbitration = read_csv(ARBITRATION)
+    sensitive = [row for row in triage if row.get("classe_triage") in {
+        "fonction_grammaticale_a_verifier", "polysemie_ou_homonymie_possible"
+    }]
+    if len(arbitration) != len(sensitive):
+        fail(f"registre d'arbitrage incomplet : {len(arbitration)} / {len(sensitive)}")
+    expected = {(row.get("soninke"), row.get("id_lexique"), row.get("classe_triage")) for row in sensitive}
+    actual = {(row.get("soninke"), row.get("id_lexique"), row.get("classe_triage")) for row in arbitration}
+    if actual != expected:
+        fail("le registre ne correspond pas exactement aux collisions ciblees")
+    required_arbitration = ("decision", "motif_provisoire", "preuve_requise", "traitement_suggere", "risque_si_fusion")
+    if any(not row.get(field, "").strip() for row in arbitration for field in required_arbitration):
+        fail("champ d'arbitrage manquant")
+    if any(row.get("decision") != "a_arbitrer" for row in arbitration):
+        fail("une collision a ete tranchee sans validation explicite")
+
     retry = read_csv(RETRY_QUEUE, ",")
     doc_batch = [row for row in retry if row.get("batch_cible") == "DOC-2026-12-18-LOT-001"]
     retry_keys = [key(row.get("soninke", "")) for row in doc_batch]
@@ -98,6 +115,7 @@ def main() -> None:
     print(f"Lexique : {len(lexicon)} entrées, {len(imported)} issues du document.")
     print(f"File audio : {len(queue)} formes à associer/enregistrer.")
     print(f"Collisions : {len(collisions)} sens/gloses à arbitrer ({len(triage)} prétriées).")
+    print(f"Registre d’arbitrage : {len(arbitration)} collisions sensibles documentées, toutes laissées à arbitrer.")
     print(f"Premier lot audio : {len(doc_batch)} formes prêtes pour génération/revue.")
     print("Validation structurelle réussie.")
 
