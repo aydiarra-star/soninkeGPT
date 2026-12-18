@@ -339,7 +339,7 @@ Les 18 formes suivantes ont été comparées, sans approximation, aux formes pri
 - Religion : `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `junuubu`, `debere`.
 - Parenté et salutations : `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
 - Fonctions/personnes : `mange`, `taalibe`.
-- Métier : `jaaranda`, forme proche de `jaarandaana` (`SNK-LEX-2637)), mais non enregistrée comme variante.
+- Métier : `jaaranda`, forme proche de `jaarandaana` (`SNK-LEX-2637`), mais non enregistrée comme variante.
 
 Ce constat signifie uniquement que les graphies exactes n'ont pas été retrouvées dans les champs vérifiés ; il ne valide ni les gloses ni l'absence de formes phonologiquement proches. En particulier, les paires `saxufo/suxufo`, `annabi/annebi`, `aljanna/arijanna`, `almaami/alimaami` et `amiina/Anmiina` restent des comparaisons à arbitrer, pas des variantes établies. Les deux expressions de parenté doivent rester distinctes : le lot différencie le petit frère et le grand frère du père. Les salutations `maharaba` et `mba` sont conservées séparément, sans inférer une équivalence ou une règle de genre au-delà des gloses fournies.
 
