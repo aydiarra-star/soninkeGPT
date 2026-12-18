@@ -306,8 +306,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     String(e.source || "").startsWith("Mots soninké.docx —") &&
     /2026-12-18/.test(String(e.source || ""))
   );
-  assert.equal(candidateLookupEntries.length, 485,
-    `Expected 485 document-derived candidates, got ${candidateLookupEntries.length}`);
+  // 485 lignes candidates sont conservées dans le CSV source ; le moteur
+  // ne charge ici que 476 formes distinctes après son dédoublonnage prudent.
+  assert.equal(candidateLookupEntries.length, 476,
+    `Expected 476 distinct runtime entries from 485 document records, got ${candidateLookupEntries.length}`);
   assert(candidateLookupEntries.every(e => e.isCandidate && /candidat_document_a_verifier/.test(e.statut || "")),
     "Every imported document entry must retain its explicit candidate status");
   assert.equal(evaluate("attestationOf('Salaamu aleykum').level"), "review",
