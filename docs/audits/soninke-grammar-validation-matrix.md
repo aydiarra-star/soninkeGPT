@@ -464,3 +464,53 @@ Ne pas remplacer les tests actuels par des attentes plus permissives. Conserver 
 Le test doit comparer les identifiants et les provenances attendus, pas uniquement la glose finale.
 
 **Périmètre :** inventaire statique de la suite actuelle ; aucun test n'a été exécuté ni modifié par cette section. Le futur correctif devra être réalisé dans une PR applicative distincte, afin que le workflow CI soit déclenché par les chemins qu'il surveille.
+
+
+## 16. Vérification du chemin réel de chargement des entrées et des audios
+
+Cette section complète les sections 13 à 15 à partir d'une lecture du `app.js` de `main` et de `tests/voice.test.cjs`. Elle décrit le comportement du code observé ; elle ne constitue pas une validation linguistique.
+
+### 16.1. Première entrée gagnante dans le lexique
+
+La fonction locale `pushEntry` calcule `normalizeLexicalKey(snk)` et refuse une entrée lorsque cette clé figure déjà dans `seenHeadwords`, sauf si `allowHomonyms: true`. Le lexique de base est parcouru en premier, puis les lots complémentaires. Les homonymes explicitement arbitrés sont chargés ensuite avec `allowHomonyms: true`.
+
+Conséquences vérifiables :
+
+- l'ordre des sources est une priorité technique implicite pour les entrées ordinaires ;
+- les homonymes du fichier dédié sont une exception explicite à cette déduplication ;
+- les mises à jour ultérieures des pronoms, de la liste lexicale validée et de la numération recherchent une seule entrée avec `entries.find(...normalizeLexicalKey...)` et modifient cette première entrée ;
+- ces mises à jour ne sélectionnent pas un sens à partir d'un identifiant d'attestation ou d'un lien forme–sens.
+
+Le code ne doit donc pas traiter « première entrée trouvée » comme un arbitrage linguistique général.
+
+### 16.2. Construction de l'index audio du manifeste
+
+Le chargeur construit `entryBySnk` à partir de `state.entries` avec `normalizeWord`. Il conserve la première entrée rencontrée pour chaque clé. Pour chaque ligne de manifeste retenue par le registre d'audit, il crée un objet audio contenant l'identifiant, le texte exact, l'URL et une glose calculée depuis cette entrée, si elle existe.
+
+Les index `audioByWord` et `audioByOrtho` sont eux aussi alimentés seulement si la clé n'existe pas déjà. Le manifeste peut donc conserver plusieurs lignes dans `audioList`, tandis que la recherche par clé normalisée retourne un seul objet.
+
+### 16.3. Priorité et fusion de voice-memory
+
+Le fichier `data/voice-memory.json` est ensuite parcouru. Une entrée est ignorée si `audioByWord` possède déjà sa clé normalisée. Sinon, le chargeur reprend l'objet de mémoire et sa glose, avec une exception : si la première entrée lexicale correspondante est un pronom personnel marqué comme validé par le référent, la glose lexicale remplace la glose fournie dans la mémoire audio.
+
+Ce mécanisme peut produire un résultat techniquement cohérent avec la priorité du lexique tout en masquant une collision de graphie. Il ne prouve pas que le texte exact, le sens et l'identifiant audio sont liés par une attestation indépendante. Les variantes lexicales sont ensuite indexées à partir de l'audio trouvé pour leur entrée ; la première clé de variante disponible gagne.
+
+### 16.4. Scénarios de test runtime à dériver de ce chemin
+
+| ID | Montage contrôlé | Propriété à vérifier |
+|---|---|---|
+| LOAD-01 | Deux entrées avec même `normalizeLexicalKey`, identifiants et gloses différents | La déduplication ne doit pas faire passer une priorité de fichier pour une validation linguistique |
+| LOAD-02 | Deux entrées avec même `normalizeWord`, mais graphies exactes différentes (notamment `I` / `i`) | La recherche doit signaler la collision ou préserver les candidats ; elle ne doit pas attribuer silencieusement le sens de l'une à l'autre |
+| LOAD-03 | Deux lignes du manifeste avec même clé normalisée et IDs distincts | Les IDs restent inspectables ; la recherche ambiguë n'est pas assimilée à un audio unique certain |
+| LOAD-04 | Même forme présente dans manifeste et voice-memory, avec gloses différentes | La priorité de source et la raison de la glose retenue sont explicites et testées |
+| LOAD-05 | Pronom validé et forme audio partageant une clé normalisée | La validation du pronom ne doit pas être interprétée comme validation de la traduction de chaque audio homographe |
+| LOAD-06 | Deux variantes lexicales reliées à des lemmes différents | Les candidats concurrents ne sont pas supprimés sans arbitrage explicite |
+| LOAD-07 | Inversion de l'ordre des entrées ordinaires | Les résultats sémantiques ne changent pas ; si l'ordre change une glose ou un statut, le test doit révéler cette dépendance |
+
+### 16.5. Limite de la preuve et décision
+
+Le fichier de mémoire audio contient ses propres champs `text`, `url`, `kind` et parfois `francais`. Le manifeste contient notamment `id`, `text`, `source`, `license`, `human_pronunciation_validation` et `human_notes`. Ces deux sources documentent des aspects différents : la présence et la validation de prononciation d'un audio ne suffisent pas à certifier automatiquement sa glose lexicale.
+
+Pour le conflit `I` / `i`, conserver les graphies exactes et les identifiants sources. Ne pas corriger le résultat en remplaçant globalement « vous » par « ils / elles », ni l'inverse, sans arbitrage du référent. La solution applicative devra séparer l'identité audio, la forme exacte, le sens, la glose, le statut de prononciation et leur relation explicite.
+
+**Périmètre :** audit statique du chargeur et des fichiers consultés. Aucun code applicatif, fichier de données, test ou configuration n'a été modifié. Aucun test runtime n'est revendiqué par cette section.
