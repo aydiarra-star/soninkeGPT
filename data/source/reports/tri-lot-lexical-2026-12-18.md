@@ -321,12 +321,26 @@ Un nouveau passage exact sur les 5 570 lignes de données du lexique actif (CSV 
 
 - `malla` existe déjà comme nom « serpent » (`SNK-LEX-3564`). Si le lot lui attribue un autre animal ou un autre sens, il faut créer/étudier un homonyme distinct plutôt que remplacer cette fiche.
 - `buure` existe déjà comme « criquet, sauterelle » (`SNK-LEX-0648`). Ne pas créer un doublon pour cette même acception ; un sens différent éventuel doit rester séparé.
-- `ceero` existe déjà avec deux gloses dans la même fiche (`SNK-LEX-0272)) : « youyou, perruche sénégalaise » et « scie ». Cette polysémie doit être conservée ; le contexte d'emploi permettra de choisir le sens.
+- `ceero` existe déjà avec deux gloses dans la même fiche (`SNK-LEX-0272`) : « youyou, perruche sénégalaise » et « scie ». Cette polysémie doit être conservée ; le contexte d'emploi permettra de choisir le sens.
 - `ciloone` existe déjà comme « bergeronnette » (`SNK-LEX-0675`). La forme ne doit pas être ajoutée une seconde fois pour cette acception.
-- `xuude` existe déjà comme « ver, chenille » (`SNK-LEX-5381)), avec la variante enregistrée `xuudo`. La graphie et le sens doivent être comparés au lot avant toute nouvelle fiche.
-- `na` existe comme marqueur grammatical (`SNK-GRM-0017), « demande / qu'il »), pas comme nom animal. Le sens « vache » signalé dans le lot reste un homonyme nominal potentiel.
-- `baano` existe comme verbe « ressembler » (`SNK-LEX-0099)). Le sens religieux/festif « Tabaski / Aïd » indiqué dans le lot doit rester une proposition homonyme distincte.
+- `xuude` existe déjà comme « ver, chenille » (`SNK-LEX-5381`), avec la variante enregistrée `xuudo`. La graphie et le sens doivent être comparés au lot avant toute nouvelle fiche.
+- `na` existe comme marqueur grammatical (`SNK-GRM-0017`), « demande / qu'il »), pas comme nom animal. Le sens « vache » signalé dans le lot reste un homonyme nominal potentiel.
+- `baano` existe comme verbe « ressembler » (`SNK-LEX-0099`). Le sens religieux/festif « Tabaski / Aïd » indiqué dans le lot doit rester une proposition homonyme distincte.
 
 Les autres formes examinées dans ce passage — notamment `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `ñogome`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`, `faaba-tugunne`, `faaba-xoore`, `maharaba` et `mba` — n'ont pas été retrouvées comme formes principales ou variantes exactes dans le lexique actif lors de ce contrôle ciblé. Elles restent candidates, sans que cette absence constitue une validation de leurs gloses.
 
 Aucune modification du lexique actif n'a été effectuée. Les rapprochements ci-dessus sont des constats de présence dans le dépôt, pas une validation linguistique nouvelle.
+
+
+## 19. Contrôle exact complémentaire : religion, parenté, salutations et fonctions
+
+Les 18 formes suivantes ont été comparées, sans approximation, aux formes principales et aux variantes enregistrées dans les 5 570 lignes du lexique actif. Aucune correspondance exacte n'a été trouvée pour :
+
+- Religion : `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `junuubu`, `debere`.
+- Parenté et salutations : `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
+- Fonctions/personnes : `mange`, `taalibe`.
+- Métier : `jaaranda`, forme proche de `jaarandaana` (`SNK-LEX-2637)), mais non enregistrée comme variante.
+
+Ce constat signifie uniquement que les graphies exactes n'ont pas été retrouvées dans les champs vérifiés ; il ne valide ni les gloses ni l'absence de formes phonologiquement proches. En particulier, les paires `saxufo/suxufo`, `annabi/annebi`, `aljanna/arijanna`, `almaami/alimaami` et `amiina/Anmiina` restent des comparaisons à arbitrer, pas des variantes établies. Les deux expressions de parenté doivent rester distinctes : le lot différencie le petit frère et le grand frère du père. Les salutations `maharaba` et `mba` sont conservées séparément, sans inférer une équivalence ou une règle de genre au-delà des gloses fournies.
+
+Aucun candidat de cette section n'est passé au statut validé et aucune entrée n'a été ajoutée au lexique actif. Le contrôle automatique de structure du registre reste distinct de la validation par un locuteur/référent.
