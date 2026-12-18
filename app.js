@@ -221,6 +221,12 @@ function isExcludedForm(form) {
   return tokens.length > 1 && tokens.every((t) => state.guard.has(t));
 }
 
+function isPhrasebookEntryReview(phrase) {
+  // Les formes explicitement signalées comme provenant d'une source externe
+  // à confirmer ne sont pas des correspondances affirmatives du corpus.
+  return /source externe.{0,30}à confirmer|à confirmer.{0,30}source externe/i.test(String(phrase?.note || ""));
+}
+
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
@@ -229,7 +235,7 @@ function isAttestedSoninkeSpan(span) {
     const status = String(e.statut || "");
     return !e.isCandidate && !/a_verifier|externe|candidat_document/i.test(status);
   })) return true;
-  if (PHRASEBOOK.some((p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))) return true;
+  if (PHRASEBOOK.some((p) => !isPhrasebookEntryReview(p) && (normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key)))) return true;
   if (state.samples.some((s) => normalizeWord(s.soninke) === key)) return true;
   if (findAudioInfo(span)) return true;
   // Forme inaccomplie régulière (-na/-ne/-ni/-no/-nu) d'un verbe attesté du corpus
@@ -265,7 +271,8 @@ function attestationOf(form) {
 
   // 2. Livret d'expressions
   const phrase = PHRASEBOOK.find(
-    (p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key)
+    (p) => !isPhrasebookEntryReview(p) &&
+      (normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))
   );
   if (phrase) return { level: "corpus", ...ATTESTATION.corpus, phrase, audio: findAudioInfo(form) };
 
@@ -1502,6 +1509,7 @@ function lookupPhrasebook(term) {
   const forms = candidateWordForms(term);
   const ortho = normalizeSoninkeOrtho(term);
   const matched = PHRASEBOOK.filter((p) => {
+    if (isPhrasebookEntryReview(p)) return false;
     const frN = normalizeWord(p.fr);
     const snkN = normalizeWord(p.snk);
     const snkO = normalizeSoninkeOrtho(p.snk);
@@ -2586,6 +2594,7 @@ function generateResponse(message) {
       exactExpressions.push({ snk, fr: fr || trimmed, note });
     };
     for (const p of PHRASEBOOK) {
+      if (isPhrasebookEntryReview(p)) continue;
       if (normalizeWord(p.fr).replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
         addExactExpression(p.snk, p.fr, p.note);
       }
