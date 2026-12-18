@@ -407,3 +407,27 @@ Cet audit distingue les données déjà présentes dans le lexique ou dans le fi
 
 ### Décision
 Aucune règle de conjugaison ou de syntaxe n'est ajoutée à ce stade. Le YAML reste inchangé. Pour avancer, recueillir pour chaque forme plusieurs phrases attestées, la traduction littérale, le contexte (affirmatif/négatif, temps, type de proposition) et la variété du locuteur. Les données actuelles permettent de signaler les zones à vérifier, pas de générer de nouvelles règles.
+
+## 24. Audit des expressions anatomiques composées et des formes de parenté
+
+Un contrôle exact complémentaire a été effectué sur les 5 570 lignes du lexique actif, en comparant les champs de forme principale et de variantes (normalisation Unicode NFC et casse neutralisée). Les rapprochements ci-dessous sont des constats de dépôt ; ils ne valent pas validation linguistique.
+
+### Expressions de la main
+
+- `kitte` est enregistré sous `SNK-LEX-0756`, avec la définition « main, avant-bras » ; `nooge` est enregistré sous `SNK-LEX-0945`, « gauche ». Les deux composants sont donc présents séparément.
+- Les locutions exactes `kitti nooge` et `kittin nooge` n'ont pas été retrouvées comme forme principale ou variante. La différence `kitti/kittin` ne peut pas être tranchée par la seule présence de `kitte`.
+- Les formes `kitti teye` et `kittin teye` n'ont pas été retrouvées non plus ; aucune fiche exacte `teye` n'a été identifiée dans ce contrôle. Le sens « droite » et la forme de liaison restent à documenter.
+
+### Jambe et colonne vertébrale
+
+- `tanxare` existe sous `SNK-LEX-1414`, avec le sens « jambe ». `tansolle` n'a pas été retrouvé exactement comme forme principale ou variante. La proximité ne suffit pas à en faire une variante : conserver les deux formes séparées en attente d'attestation.
+- `segeñe` existe sous `SNK-LEX-0753`, « ongle » ; `xotte` existe sous `SNK-LEX-1421`, « os du squelette ». Le composé `segenxotte` n'a pas été retrouvé exactement. La présence de ces composants ne démontre ni sa segmentation ni le sens « colonne vertébrale » ; demander une phrase d'exemple et une confirmation orale.
+
+### Parenté : segmentation graphique
+
+- `faabatugunne` (`SNK-LEX-1867), « frère cadet du père » et `faabaxoore` (`SNK-LEX-1868), « frère aîné du père » sont déjà des formes principales distinctes.
+- Les graphies avec trait d'union `faaba-tugunne` et `faaba-xoore` ne sont pas enregistrées comme variantes dans ces fiches. Le sens transmis concorde avec les fiches, mais le choix entre segmentation avec ou sans trait d'union doit suivre l'usage écrit validé, sans créer de doublons.
+
+### Décision
+
+Aucun candidat n'est promu et aucune fiche du lexique actif n'est modifiée. Les expressions composées restent dans le registre candidat avec le statut `a_verifier`. Une validation ultérieure devra inclure la prononciation, une phrase naturelle, la traduction littérale et la variété de soninké concernée.
