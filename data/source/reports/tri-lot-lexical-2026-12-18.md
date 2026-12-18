@@ -381,3 +381,16 @@ Un second passage a comparé les 69 formes candidates aux 5 570 entrées du lexi
 
 ### Décision de registre
 Les notes de candidats ont été enrichies pour les rapprochements sémantiques pertinents. Tous les candidats restent a_verifier. Aucun statut n'a été promu, aucune variante n'a été créée et le lexique actif reste inchangé. Les prochaines validations doivent s'appuyer sur des exemples en phrase, une prononciation/variété identifiée et, si possible, une seconde attestation indépendante.
+
+
+## 22. Vérification ciblée de rapprochements supplémentaires
+
+Un troisième passage a utilisé les distances orthographiques comme outil de repérage, puis a relu les définitions du lexique actif pour écarter les faux amis. Les rapprochements ci-dessous sont consignés comme pistes et ne constituent pas une validation dialectale ou linguistique.
+
+- `halaki` / `falaki` (SNK-LEX-1914, « détruire ») : concordance de sens verbal ; l'alternance initiale h-/f- et la nuance « par intervention divine » restent à confirmer.
+- `nuxunbote` / `nuxunta` (SNK-LEX-3930, « une narine (de la paire) ») : proximité sémantique anatomique ; la différence de forme et la portée exacte du mot candidat doivent être éclaircies.
+- `sellinñelle` / `selinyelle` (SNK-LEX-4353) : la fiche existante comprend bien le sens « cheville du pied », mais aussi « œuf de poule » ; vérifier ñ/ny et la variété de prononciation.
+- `dangini` / `dangi` (SNK-LEX-1542), avec `danginte` et `dangira` (SNK-LEX-1543/1544) : famille formelle et proximité de sens « passer » à examiner ; la forme verbale précise et l'intransitivité ne sont pas établies.
+- `mba` / `nba` (SNK-LEX-3869) : correspondance de sens particulièrement forte, la fiche existante indiquant déjà une réponse masculine à une salutation. L'initiale m-/n- et le statut abrégé restent à confirmer.
+
+Ces annotations n'autorisent aucune fusion automatique. Les cinq lignes concernées restent au statut `a_verifier`; le lexique actif demeure inchangé. Les distances orthographiques peuvent aussi produire des rapprochements trompeurs : seul le recoupement entre forme, sens, contexte en phrase et validation par un locuteur permet de décider.
