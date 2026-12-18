@@ -394,3 +394,16 @@ Un troisième passage a utilisé les distances orthographiques comme outil de re
 - `mba` / `nba` (SNK-LEX-3869) : correspondance de sens particulièrement forte, la fiche existante indiquant déjà une réponse masculine à une salutation. L'initiale m-/n- et le statut abrégé restent à confirmer.
 
 Ces annotations n'autorisent aucune fusion automatique. Les cinq lignes concernées restent au statut `a_verifier`; le lexique actif demeure inchangé. Les distances orthographiques peuvent aussi produire des rapprochements trompeurs : seul le recoupement entre forme, sens, contexte en phrase et validation par un locuteur permet de décider.
+
+
+## 23. Audit grammatical : ma, maxa, ga et gan
+
+Cet audit distingue les données déjà présentes dans le lexique ou dans le fichier de conjugaison des règles réellement implémentées. Il ne modifie pas `data/grammaire/soninke.yaml`.
+
+- `ma` : la fiche grammaticale `SNK-GRM-0033` documente la négation de l'accompli/passé. Le fichier YAML de conjugaison consulté ne contient pas de règle dédiée explicitement nommée `ma` ; il comporte en revanche `maxa` pour l'impératif négatif et une entrée `past_negative` dont le marqueur est également `maxa`. Il ne faut donc pas remplacer ces marqueurs par `ma` sans exemples validés et vérification de leur distribution.
+- `maxa` : la fiche `SNK-GRM-0024` et le YAML concordent pour l'impératif négatif (`maxa daga`). Le YAML réutilise aussi `maxa` dans `past_negative`, avec un commentaire indiquant que la négation du passé emploie la même forme. Cette réutilisation doit rester distinguée de la fiche grammaticale dédiée à l'impératif négatif : ne pas extrapoler une règle unique à tous les contextes.
+- `ga` : la fiche lexicale `SNK-LEX-2255` décrit plusieurs emplois (relateur de dépendance, temporel/conditionnel, désidératif, focalisation et relative). Le fichier YAML ne présente pas de règle autonome `ga` dans les temps ou les particules consultés. La présence d'une entrée lexicale riche ne suffit pas à définir une règle syntaxique généralisable ; il faut des exemples contrastifs en contexte.
+- `gan` : aucune fiche lexicale dédiée ni règle grammaticale YAML n'a été retrouvée dans les contrôles antérieurs. Son sens, sa catégorie et sa distribution restent inconnus dans ce corpus ; ne pas lui attribuer une fonction par analogie avec `ga`.
+
+### Décision
+Aucune règle de conjugaison ou de syntaxe n'est ajoutée à ce stade. Le YAML reste inchangé. Pour avancer, recueillir pour chaque forme plusieurs phrases attestées, la traduction littérale, le contexte (affirmatif/négatif, temps, type de proposition) et la variété du locuteur. Les données actuelles permettent de signaler les zones à vérifier, pas de générer de nouvelles règles.
