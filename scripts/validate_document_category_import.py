@@ -10,6 +10,7 @@ from pathlib import Path
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 AUDIO_QUEUE = Path("data/source/audio-queue-mots-document-2026-12-18.csv")
 COLLISIONS = Path("data/reports/collisions-mots-document-2026-12-18.csv")
+RETRY_QUEUE = Path("data/source/audio-retry-queue-next-100.csv")
 SOURCE_PREFIX = "Mots soninké.docx — "
 
 def key(value: str) -> str:
@@ -29,7 +30,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 def main() -> None:
-    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS):
+    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, RETRY_QUEUE):
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"fichier absent ou vide : {path}")
 
@@ -69,9 +70,20 @@ def main() -> None:
         if not row.get("soninke") or not row.get("francais_document") or not row.get("id_lexique"):
             fail("ligne de collision incomplète")
 
+    retry = read_csv(RETRY_QUEUE, ",")
+    doc_batch = [row for row in retry if row.get("batch_cible") == "DOC-2026-12-18-LOT-001"]
+    retry_keys = [key(row.get("soninke", "")) for row in doc_batch]
+    if len(doc_batch) != 100:
+        fail(f"le premier lot audio doit contenir 100 formes, trouvé {len(doc_batch)}")
+    if len(retry_keys) != len(set(retry_keys)):
+        fail("forme dupliquée dans le premier lot audio")
+    if any(row.get("statut") != "a_regenerer_lot_suivant" for row in doc_batch):
+        fail("statut inattendu dans le premier lot audio")
+
     print(f"Lexique : {len(lexicon)} entrées, {len(imported)} issues du document.")
     print(f"File audio : {len(queue)} formes à associer/enregistrer.")
     print(f"Collisions : {len(collisions)} sens/gloses à arbitrer.")
+    print(f"Premier lot audio : {len(doc_batch)} formes prêtes pour génération/revue.")
     print("Validation structurelle réussie.")
 
 if __name__ == "__main__":
