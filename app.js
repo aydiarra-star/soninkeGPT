@@ -227,6 +227,20 @@ function isPhrasebookEntryReview(phrase) {
   return /source externe.{0,30}à confirmer|à confirmer.{0,30}source externe/i.test(String(phrase?.note || ""));
 }
 
+// Une forme secondaire n'est attestée que si la note la qualifie explicitement
+// de variante. Une simple présence dans alt signale une piste, pas une équivalence.
+function isPhrasebookFormAttested(phrase, form) {
+  if (!phrase || isPhrasebookEntryReview(phrase)) return false;
+  const key = normalizeWord(form);
+  if (!key) return false;
+  if (normalizeWord(phrase.snk) === key) return true;
+  const isListedAlternative = Array.isArray(phrase.alt) &&
+    phrase.alt.some((alternative) => normalizeWord(alternative) === key);
+  return isListedAlternative &&
+    /\\bvariantes?\\b/i.test(String(phrase.note || "")) &&
+    normalizeWord(phrase.note).includes(key);
+}
+
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
@@ -235,7 +249,7 @@ function isAttestedSoninkeSpan(span) {
     const status = String(e.statut || "");
     return !e.isCandidate && !/a_verifier|externe|candidat_document/i.test(status);
   })) return true;
-  if (PHRASEBOOK.some((p) => !isPhrasebookEntryReview(p) && (normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key)))) return true;
+  if (PHRASEBOOK.some((p) => isPhrasebookFormAttested(p, span))) return true;
   if (state.samples.some((s) => normalizeWord(s.soninke) === key)) return true;
   if (findAudioInfo(span)) return true;
   // Forme inaccomplie régulière (-na/-ne/-ni/-no/-nu) d'un verbe attesté du corpus
@@ -270,11 +284,19 @@ function attestationOf(form) {
   }
 
   // 2. Livret d'expressions
-  const phrase = PHRASEBOOK.find(
-    (p) => !isPhrasebookEntryReview(p) &&
-      (normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))
-  );
+  const phrase = PHRASEBOOK.find((p) => isPhrasebookFormAttested(p, form));
   if (phrase) return { level: "corpus", ...ATTESTATION.corpus, phrase, audio: findAudioInfo(form) };
+
+  // Une forme présente uniquement dans alt reste consultable, mais ne reçoit
+  // pas le statut « attesté » sans mention explicite de variante dans la note.
+  const unconfirmedAlternative = PHRASEBOOK.find((p) =>
+    !isPhrasebookEntryReview(p) &&
+    Array.isArray(p.alt) &&
+    p.alt.some((alternative) => normalizeWord(alternative) === key)
+  );
+  if (unconfirmedAlternative) {
+    return { level: "review", ...ATTESTATION.review, phrase: unconfirmedAlternative, audio: findAudioInfo(form) };
+  }
 
   // 3. Phrases parallèles du corpus
   const sample = state.samples.find((s) => normalizeWord(s.soninke) === key);
