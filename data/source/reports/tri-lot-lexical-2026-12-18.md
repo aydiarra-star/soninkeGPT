@@ -23,7 +23,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - juma — grande mosquée du vendredi ; vendredi (sens distincts)
 - sun-xaso — Ramadan
 - suumi — jeûner
-- juura — prier sur une tombe / rechercher une intercession (sens exact à préciser)
+- juura — prier sur une tombe (fiche SNK-LEX-2918 ; variante juule). Ne pas ajouter le sens « rechercher une intercession » sans attestation distincte.
 - anniye — souhait ; intention
 - annebi / annabi — prophète Mahomet
 - arijanna / aljanna — paradis
@@ -101,7 +101,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 ## 3. Orientation et points cardinaux
 
 - saayeli / saaheli — nord
-- banboxu — sud
+- banboxu — sud ; comparer à banboxo / variante banbuxu (SNK-LEX-0225), sans normaliser automatiquement la voyelle finale.
 - kinbakka — est
 - kinxenna — ouest
 
@@ -122,7 +122,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - sellin-yaxare — poule femelle
 - sagalamme — porc-épic
 - boxonaane — moineau
-- denba — tisserand (oiseau ; homonyme/variante de nom propre dans la base)
+- denba — tisserand (oiseau ; homonyme potentiel). La fiche SNK-LEX-5471 est le nom propre Yera (« troisième garçon ») et porte Denba dans ses variantes ; ce lien de champ ne valide pas le sens ornithologique.
 - xuude — ver de terre
 - malla — serpent
 - manjare — cauri
@@ -130,7 +130,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - ceero — perroquet (à distinguer des sens/lectures voisins du dictionnaire)
 - ciloone — petits oiseaux
 - deemu — chimpanzé
-- bappoore — capitaine (poisson)
+- bappoore — capitaine (poisson) ; comparer à bapore / variante bapoore (SNK-LEX-0249), mais conserver la différence de gémination jusqu’à confirmation.
 - caakuto — geai
 - ñaala — écrevisse
 
@@ -284,7 +284,7 @@ Ces formes restent des candidates à examiner, pas des entrées à importer auto
 
 ### Rapprochements par variante à ne pas confondre avec des entrées nouvelles
 
-Le contrôle confirme notamment des variantes ou graphies proches enregistrées dans les champs dédiés : `yinkolla` autour de `yinme/yime`, `toro` autour de `taro/torro`, `raqe/laqe` autour de `rakke`, `xume` autour de `xoume`, `suna` dans les variantes de `suno`, `kiilu` autour de `kiile`, `jexe` autour de `jaxe`, `denba` dans le champ des variantes d'une fiche dont la forme principale est `Yera`, et `kittinsolle` dans le champ des variantes de la fiche hypothétique `Kit-soro`. Ces rapprochements de champ ne valident pas à eux seuls l'équivalence sémantique ou phonologique. Ces rapprochements doivent conserver les statuts et les sens des fiches d'origine.
+Le contrôle confirme notamment des variantes ou graphies proches enregistrées dans les champs dédiés : `yinkolla` autour de `yinme/yime`, `toro` autour de `taro/torro`, `raqe/laqe` autour de `rakke`, `xume` autour de `xoume`, `suna` dans les variantes de `suno`, `kiilu` autour de `kiile`, `jexe` autour de `jaxe`, `denba` dans le champ des variantes du nom propre `Yera` (SNK-LEX-5471, « troisième garçon ») et `kittinsolle` dans le champ des variantes de la fiche hypothétique `Kit-soro` (SNK-LEX-1426, bras non attesté directement). Ces deux rattachements de champ ne prouvent pas que les mots partagent le sens candidat ; ils ne doivent pas empêcher l'examen d'un homonyme ornithologique pour `denba` ni valider `kittinsolle` comme entrée publiée.
 
 ### Ambiguïtés confirmées par les fiches
 
@@ -300,9 +300,9 @@ Le second passage sur les fiches exactes a corrigé plusieurs rapprochements tro
 
 ## 16. Registre candidat créé
 
-Le contrôle a été suivi d'un registre distinct : `data/candidates/lot-referent-2026-12-18.csv`. Il contient 69 lignes candidates uniques, identifiées `LOT18-SNK-001` à `LOT18-SNK-069`, avec les gloses du lot, une catégorie proposée, la provenance « lot référent du 18-12-2026 » et le statut `a_verifier`. Les variantes possibles sont signalées dans les notes plutôt que fusionnées automatiquement.
+Le contrôle a été suivi d'un registre distinct : `data/candidates/lot-referent-2026-12-18.csv`. Il contient 69 lignes candidates uniques, identifiées `LOT18-SNK-001` à `LOT18-SNK-069`, avec les gloses du lot, une catégorie proposée et la provenance « lot référent du 18-12-2026 ». Les statuts restent `a_verifier` : les notes ont été enrichies avec les identifiants des fiches retrouvées, les différences de graphie et les risques d'homonymie. Aucune forme proche n'est convertie automatiquement en variante.
 
-Ce registre est volontairement séparé du lexique principal : il conserve les propositions et leur provenance sans les rendre disponibles comme traductions validées dans l'application. Les formes proches d'entrées existantes (par exemple `saayeli/saaheli`, `muusuune/muusine`, `tineeni/tenenŋe`, `soxuba/suxuba`, `lelle/nelle`, `huturo/futuro`) restent des cas d'arbitrage.
+Ce registre est volontairement séparé du lexique principal : il conserve les propositions et leur provenance sans les rendre disponibles comme traductions validées dans l'application. Le contrôle ciblé a précisé plusieurs cas : `muusine` (SNK-LEX-3799), `saaheli` (SNK-LEX-4176), `tenenŋe` (SNK-LEX-4726, variante `tinenŋe`), `suxuba` (SNK-LEX-0872) et `futuro` (SNK-LEX-2217) sont bien des formes principales existantes, mais les graphies candidates `muusuune`, `saayeli`, `tineeni`, `soxuba` et `huturo` ne sont pas leurs variantes enregistrées. `lelle/nelle` n'a pas été confirmé par le contrôle ciblé. `jaaranda` est proche de `jaarandaana` (SNK-LEX-2637), sans variante enregistrée. Ces rapprochements restent à arbitrer linguistiquement.
 
 ## 17. Suite d'intégration
 
