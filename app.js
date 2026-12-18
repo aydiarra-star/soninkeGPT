@@ -237,7 +237,7 @@ function isPhrasebookFormAttested(phrase, form) {
   const isListedAlternative = Array.isArray(phrase.alt) &&
     phrase.alt.some((alternative) => normalizeWord(alternative) === key);
   return isListedAlternative &&
-    /\\bvariantes?\\b/i.test(String(phrase.note || "")) &&
+    /\bvariantes?\b/i.test(String(phrase.note || "")) &&
     normalizeWord(phrase.note).includes(key);
 }
 
