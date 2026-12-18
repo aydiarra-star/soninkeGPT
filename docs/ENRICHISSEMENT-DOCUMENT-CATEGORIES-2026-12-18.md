@@ -75,3 +75,5 @@ Date : 2026-12-18
 - `data/reports/audit-corps-sante-collisions-document-2026-12-18.md` : revue des collisions anatomiques et des noms de maladies ; variantes, niveaux de précision et diagnostics populaires conservés sans fusion.
 - `data/reports/audit-agriculture-vetements-objets-collisions-document-2026-12-18.md` : revue des outils agricoles, terroirs, tissus, vêtements et objets ; homographies et divergences documentées sans mutation du lexique.
 - `data/reports/audit-ecole-ecriture-apprentissage-collisions-document-2026-12-18.md` : revue des termes d'école, rôles pédagogiques, valence des verbes d'écriture et supports ; distinctions conservées sans fusion.
+- `data/reports/audit-salutations-famille-identite-collisions-document-2026-12-18.md` : salutations, termes de parenté, statuts sociaux et questions d'identité ; formes interrogatives et sens concurrents conservés.
+- `data/reports/audit-nombres-temps-mois-collisions-document-2026-12-18.md` : nombres cardinaux/ordinaux, moments de journée, saisons et mois grégoriens/lunaires ; écarts de calendrier et homonymies documentés sans normalisation.
