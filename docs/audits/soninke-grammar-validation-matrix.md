@@ -546,9 +546,11 @@ Une confrontation directe des fichiers versionnés de `main` apporte un cas conc
 
 ### Effet exact du chargeur observé
 
-Lors du chargement du manifeste, `normalizeWord("i")` et `normalizeWord("I")` produisent la même clé. `entryBySnk` retient la première entrée lexicale pour cette clé et le manifeste construit alors l'objet audio avec la glose de cette entrée. L'enregistrement manifeste est indexé dans `audioByWord`. Plus tard, la ligne `voice-memory.json` ayant la même clé est ignorée par la condition `state.audioByWord.has(key)`.
+Le chemin de chargement révèle une étape supplémentaire importante. Le lexique de base contient une entrée dont la graphie stockée est exactement `i`, avec la glose « ils / elles ». Ensuite, la boucle qui importe `pronoms-personnels-valides-2026-10-25.csv` cherche une entrée existante avec `normalizeLexicalKey(entry.soninke) === normalizeLexicalKey(row.soninke)`. Pour la ligne source `I` → « vous », elle trouve donc l'entrée `i` déjà présente et exécute `Object.assign(existing, validated, { francais })` sans remplacer `existing.soninke`. La forme stockée reste `i`, mais sa glose, sa catégorie, sa source et son statut sont écrasés par la validation de la ligne `I`.
 
-Le test historique `findAudioInfo('i').francais === "vous"` reflète donc la glose héritée de l'entrée `I`, tandis que la source audio exacte `i` dans `voice-memory.json` conserve `ils / elles`. Ce n'est pas une validation indépendante de la glose « vous ».
+Au chargement du manifeste, `entryBySnk` retient ensuite cette entrée désormais stockée comme `i`, avec la glose « vous ». L'objet audio `snk-00177` hérite ainsi de « vous », puis la ligne `voice-memory.json` de même clé est ignorée par `state.audioByWord.has(key)`.
+
+Le test historique `findAudioInfo('i').francais === "vous"` reflète donc une chaîne de fusion logicielle : une validation fournie pour la graphie source `I` a été appliquée à l'entrée de base `i` parce que la clé normalisée est identique. Ce test ne prouve pas que la glose « vous » appartient à l'enregistrement exact `i`.
 
 ### Conclusion de provenance
 
@@ -560,3 +562,26 @@ Le test historique `findAudioInfo('i').francais === "vous"` reflète donc la glo
 **Correctif sûr à préparer :** préserver la graphie exacte et l'identifiant de chaque enregistrement ; ne pas recopier une glose d'une entrée homographe par normalisation seule ; lorsque le moteur ne peut pas établir une relation forme–sens sans ambiguïté, omettre la glose ou présenter les candidats avec leur provenance. Ne pas supprimer le WAV, la ligne manifeste, la mémoire audio ni les attestations grammaticales.
 
 **Périmètre :** comparaison des fichiers versionnés de `main` et du chemin de chargement dans `app.js`. Aucun fichier source de données ni code applicatif n'a été modifié dans cette section.
+
+
+## 19. Perte de la graphie source lors de l'import des pronoms validés
+
+L'inspection du chargeur complet (app.js, étape 7 de l'import lexical) confirme le mécanisme de fusion :
+
+- La source lexicale de base contient `SNK-GRM-0012;i;ils / elles;...`.
+- La source de pronoms validés contient `SNK-PRON-2026-0005;I;vous;...`.
+- La boucle d'import des pronoms calcule une clé avec `normalizeLexicalKey`, puis recherche une entrée existante avec la même clé normalisée.
+- Si une entrée existe, le code applique `Object.assign(existing, validated, { francais })`. Il ne remplace ni `existing.soninke` ni son identifiant.
+- Comme la clé normalisée de `i` et `I` est identique, la ligne validée `I` modifie l'entrée préexistante `i`. Le moteur ne conserve alors plus, dans cette entrée runtime, la distinction entre la graphie source et la ligne de validation qui a fourni la glose.
+
+Ce point est distinct de la collision de l'index audio : même avant la construction de `entryBySnk`, l'identité de la forme lexicale a déjà été perdue lors de la fusion des deux sources. La suite du pipeline propage ensuite cette glose vers l'audio manifeste.
+
+### Implications techniques
+
+1. La provenance doit être conservée au niveau de chaque assertion (forme, sens, statut, source), pas uniquement au niveau de l'objet lexical fusionné.
+2. Une ligne validée ne doit pas écraser une entrée homographe sur la seule égalité d'une clé qui supprime la casse ou d'autres distinctions de surface.
+3. Il faut préserver les deux enregistrements sources et signaler le conflit ; ne pas décider automatiquement que la casse est une distinction linguistique, ni qu'elle est insignifiante.
+4. Le test doit vérifier la provenance de la glose finale et la conservation des identifiants/graphies sources, et non uniquement la valeur renvoyée par `findAudioInfo`.
+5. Le correctif runtime devra couvrir à la fois l'import lexical des pronoms et la liaison audio. Corriger seulement `entryBySnk` ou `findAudioInfo` ne suffit pas.
+
+**Validation de cette section :** lecture des deux CSV versionnés, du code exact d'import des pronoms (lignes 4218–4243), du code de construction de `entryBySnk` et du chargement des deux sources audio. Analyse documentaire uniquement ; aucun code applicatif, lexique, YAML ou audio modifié.
