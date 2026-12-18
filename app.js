@@ -1518,21 +1518,24 @@ function lookupPhrasebook(term) {
       (ortho.length >= 3 && (snkO === ortho || p.alt.some((a) => normalizeSoninkeOrtho(a) === ortho)))
     );
   });
-  const bySnk = new Map();
+  // Ne pas fusionner deux gloses françaises distinctes sous une même forme
+  // soninké : « aller/partir » ou « père/papa » doivent rester consultables séparément.
+  const byMeaning = new Map();
   for (const p of matched) {
-    const k = normalizeWord(p.snk);
-    if (!bySnk.has(k)) {
-      bySnk.set(k, { snk: p.snk, fr: p.fr, alt: [...p.alt], note: p.note });
+    const k = `${normalizeWord(p.snk)}|${normalizeWord(p.fr)}`;
+    if (!byMeaning.has(k)) {
+      byMeaning.set(k, { snk: p.snk, fr: p.fr, alt: [...p.alt], note: p.note });
     } else {
-      const existing = bySnk.get(k);
-      const frSet = new Set(existing.fr.split(",").map((s) => normalizeWord(s)));
-      if (!frSet.has(normalizeWord(p.fr))) existing.fr += `, ${p.fr}`;
+      const existing = byMeaning.get(k);
       for (const a of p.alt) {
         if (!existing.alt.some((x) => normalizeWord(x) === normalizeWord(a))) existing.alt.push(a);
       }
+      if (p.note && !String(existing.note || "").includes(p.note)) {
+        existing.note = [existing.note, p.note].filter(Boolean).join(" · ");
+      }
     }
   }
-  return [...bySnk.values()];
+  return [...byMeaning.values()];
 }
 
 // ════════════════════════════════════════════════════════════
@@ -2343,14 +2346,20 @@ function formatEntryBullet(e, includeExample = false) {
   return out;
 }
 
+function phrasebookAlternativeDescription(p) {
+  if (!p || !Array.isArray(p.alt) || !p.alt.length) return "";
+  // Le mot « variante » n'est utilisé que si la note source le précise explicitement.
+  const label = /\\bvariantes?\\b/i.test(String(p.note || ""))
+    ? "variante explicitement signalée"
+    : "formes associées à distinguer (équivalence non établie)";
+  return `${label} : ${p.alt.join(", ")}`;
+}
+
 function formatPhrasebookBullet(p) {
   if (!p || isExcludedForm(p.snk)) return "";
-  const details = [];
-  if (p.alt.length) details.push(`variantes : ${p.alt.join(", ")}`);
-  const fr = p.fr + (details.length ? ` · ${details.join(" · ")}` : "");
-  let out = soninkeBlock(p.snk, fr, "expression");
-  // Les notes de provenance restent dans les données internes, pas dans les réponses publiques.
-  return out;
+  const alternative = phrasebookAlternativeDescription(p);
+  const fr = p.fr + (alternative ? ` · ${alternative}` : "");
+  return soninkeBlock(p.snk, fr, "expression");
 }
 
 const STOP_WORDS = new Set([
@@ -2528,8 +2537,11 @@ function formatRichTermResponse(term, lk, pb, direction) {
   }
 
   if (visiblePb.length > 1) {
-    response += "**Formes usuelles attestées**\n";
+    response += "**Correspondances du livret (emplois à distinguer)**\\n";
     for (const p of visiblePb.slice(0, level.maxEntries)) response += formatPhrasebookBullet(p);
+  } else if (visiblePb.length === 1 && visiblePb[0].alt.length) {
+    const alternative = phrasebookAlternativeDescription(visiblePb[0]);
+    if (alternative) response += `\\n${alternative}.\\n\\n`;
   }
 
   if (results.length > 0) {
