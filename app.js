@@ -1536,8 +1536,10 @@ function lookupPhrasebook(term) {
     const snkN = normalizeWord(p.snk);
     const snkO = normalizeSoninkeOrtho(p.snk);
     return (
-      forms.some((f) => frN === f || snkN === f || p.alt.some((a) => normalizeWord(a) === f)) ||
-      (ortho.length >= 3 && (snkO === ortho || p.alt.some((a) => normalizeSoninkeOrtho(a) === ortho)))
+      forms.some((f) => frN === f || snkN === f ||
+        p.alt.some((alternative) => normalizeWord(alternative) === f && isPhrasebookFormAttested(p, alternative))) ||
+      (ortho.length >= 3 && (snkO === ortho ||
+        p.alt.some((alternative) => normalizeSoninkeOrtho(alternative) === ortho && isPhrasebookFormAttested(p, alternative))))
     );
   });
   // Ne pas fusionner deux gloses françaises distinctes sous une même forme
