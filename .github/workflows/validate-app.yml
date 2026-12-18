@@ -10,6 +10,7 @@ on:
       - "voice-config.js"
       - "tests/voice.test.cjs"
       - "tests/ui.test.cjs"
+      - "tests/provenance-collision.test.cjs"
       - ".github/workflows/validate-app.yml"
   pull_request:
     paths:
@@ -41,6 +42,7 @@ jobs:
         run: |
           node tests/voice.test.cjs
           node tests/ui.test.cjs
+          node tests/provenance-collision.test.cjs
       - name: Check HTML references and whitespace
         run: |
           test -s index.html
