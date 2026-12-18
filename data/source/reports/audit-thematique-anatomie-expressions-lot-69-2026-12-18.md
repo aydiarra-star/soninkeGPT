@@ -4,7 +4,7 @@
 
 Audit des candidats classés provisoirement `anatomie` ou `expression_anatomique` dans `data/candidates/lot-referent-2026-12-18.csv`. Les rapprochements ci-dessous reprennent les contrôles du lexique actif consignés dans les notes du registre et les audits précédents. Une ressemblance graphique, la présence de composants ou une proximité de glose ne prouvent pas une identité lexicale.
 
-Les 15 lignes concernées restent au statut `a_verifier`. Cet audit ne modifie ni le lexique actif, ni les variantes, ni la grammaire, ni les fichiers audio.
+Les 17 lignes concernées restent au statut `a_verifier`. Cet audit ne modifie ni le lexique actif, ni les variantes, ni la grammaire, ni les fichiers audio.
 
 ## Résultats par candidat
 
@@ -42,4 +42,4 @@ Pour chaque candidat, demander au minimum une phrase soninké complète, sa trad
 
 ## Décision
 
-Aucune promotion automatique. Les 15 candidats restent `a_verifier`. Aucune fiche active, variante, règle grammaticale ou ressource audio n'est modifiée par cet audit.
+Aucune promotion automatique. Les 17 candidats restent `a_verifier`. Aucune fiche active, variante, règle grammaticale ou ressource audio n'est modifiée par cet audit.
