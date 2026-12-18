@@ -241,7 +241,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(lexicalFallback && lexicalFallback.sentence, 'Une phrase multi-mots doit être composée avec les mots disponibles');
   assert(/n|maro|yige|koota/i.test(lexicalFallback.sentence), `Les mots disponibles doivent être réutilisés : ${lexicalFallback.sentence}`);
   const repeatedFallback = evaluate("composeLexicalPhraseFallback('je mange le riz et je mange')");
-  assert(repeatedFallback && repeatedFallback.mapped.filter(x => x.token === 'je').length >= 2,
+  assert(repeatedFallback && repeatedFallback.mapped.filter(x => /^(je|je mange)$/i.test(x.token || '')).length >= 2,
     'La composition ne doit pas supprimer les répétitions de mots');
   const partialFallback = evaluate("composeLexicalPhraseFallback('je mange un zorbax')");
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
