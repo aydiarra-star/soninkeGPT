@@ -32,7 +32,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 - haraame — interdit religieux ; péché
 - bida — ensemble des croyances qui ne se fondent pas dans l’islam ; la fiche source le décrit aussi comme superstition, magie et science occulte (SNK-LEX-0487, candidat dictionnaire à vérifier). Ne pas le réduire à « interdit/tabou ».
 - halaki — détruire par intervention divine
-- suna — deuil (sens fourni dans le lot ; aucune fiche exacte « suna » n’a été retrouvée dans le lexique contrôlé. Ne pas ajouter la comparaison avec « suno » sans source).
+- suna — deuil (forme présente dans le champ des variantes de la fiche `suno` SNK-LEX-4557, dont les sens enregistrés sont « être triste, chagriné, en deuil / tristesse, chagrin ». Ne pas créer une fiche séparée sans confirmer la distinction de sens et de catégorie).
 - junuubu — péché
 - duwa — bénir ; faire des vœux (verbe intransitif, fiche SNK-LEX-1844, candidat dictionnaire à vérifier ; exemple source de bénédiction et de condoléances).
 
@@ -266,11 +266,39 @@ Le premier repérage a identifié des formes candidates à rapprocher du lexique
 
 La liste validée séparée contient déjà notamment Ala, Anniye, Annebi, Arijanna, Araba, Talaata, Alimaami, Orege, Alikeebu et Ñaaye : ne pas les recréer.
 
-## 14. Corrections de contrôle du dépôt
+## 14. Second contrôle exact des graphies et variantes
+
+Le contrôle a été repris avec un véritable lecteur CSV respectant les champs entre guillemets, sur les deux fichiers lexicaux. Le lot comporte des graphies présentes comme formes principales, des variantes inscrites dans les fiches et des formes non retrouvées. Une correspondance par variante n'est pas une validation automatique de l'équivalence : elle doit être relue avec le sens et la catégorie grammaticale de la fiche.
+
+### Graphies du lot non retrouvées à l'identique comme forme principale ou variante
+
+Ces formes restent des candidates à examiner, pas des entrées à importer automatiquement.
+
+- **Religion et rites :** `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `halaki`, `junuubu`.
+- **Anatomie :** `toru`, `soomon-fate`, `gegeeme`, `yinxotte`, `yaaxan-yinte`, `kittindoron-yugo`, `nuxunbote`, `nuxun-yintu`, `sellinñelle`, `saxabanŋe`, `ñuriye`.
+- **Orientation :** `saayeli`, `banboxu`.
+- **Animaux :** `ñogome`, `muusuune`, `seliŋe`, `nallenme`, `nanlemme`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `denba`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`.
+- **Temps :** `tineeni`, `arijuma`, `soxuba`, `lelle`, `huturo`.
+- **Nature, verbes et objets :** `nagije`, `jaaranda`, `dangini`, `ŋuñi`, `ñaaña`, `tebulle`, `xemecu`, `xodoone`, `haccitaare`, `taafiya`, `gondome`, `debere`, `mange`, `taalibe`, `guube`.
+- **Expressions et famille :** `kittin nooge`, `kittin teye`, `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
+
+### Rapprochements par variante à ne pas confondre avec des entrées nouvelles
+
+Le contrôle confirme notamment des variantes ou graphies proches enregistrées dans les champs dédiés : `yinkolla` autour de `yinme/yime`, `toro` autour de `taro/torro`, `raqe/laqe` autour de `rakke`, `xume` autour de `xoume`, `suna` dans les variantes de `suno`, `kiilu` autour de `kiile`, et `jexe` autour de `jaxe`. Ces rapprochements doivent conserver les statuts et les sens des fiches d'origine.
+
+### Ambiguïtés confirmées par les fiches
+
+- `na` existe déjà comme marqueur grammatical dans `SNK-GRM-0017` ; le sens « vache » du lot nécessite une fiche nominale distincte.
+- `si` existe déjà comme verbe « raser » (`SNK-LEX-0091)) ; « cheval » doit rester un sens nominal distinct.
+- `baano` existe dans le lexique comme verbe « ressembler » (`SNK-LEX-0099)) ; le sens « Tabaski/Aïd » doit être traité comme homonyme à documenter.
+- `dara` existe avec le sens « respecté » (`SNK-LEX-1576)) ; le sens « drap » n'est pas à fusionner.
+- `suna` est une variante enregistrée de `suno` (`SNK-LEX-4557)) ; ne pas créer une fiche séparée avant arbitrage.
+
+## 15. Corrections de contrôle du dépôt
 
 Le second passage sur les fiches exactes a corrigé plusieurs rapprochements trop rapides : `duwa`, `bida`, `juura`, `suna`, `sunke`, `tewoye`, `si`, `karankare`, `konbo`, `falle`, `dara`, `golle` et les marqueurs grammaticaux. Les identifiants de fiches cités ci-dessus sont des repères internes ; ils ne valent pas validation linguistique nouvelle. Les formes non confirmées restent hors du lexique actif.
 
-## 15. Suite d'intégration
+## 16. Suite d'intégration
 
 Ce document est un relevé de tri, pas une validation linguistique générale. La prochaine modification du lexique actif devra :
 1. rattacher les nouveaux sens aux fiches existantes ;
