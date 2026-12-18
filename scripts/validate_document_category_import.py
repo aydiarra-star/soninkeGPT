@@ -12,6 +12,7 @@ AUDIO_QUEUE = Path("data/source/audio-queue-mots-document-2026-12-18.csv")
 COLLISIONS = Path("data/reports/collisions-mots-document-2026-12-18.csv")
 TRIAGE = Path("data/reports/triage-collisions-mots-document-2026-12-18.csv")
 ARBITRATION = Path("data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv")
+SOURCE_FIDELITY_REPORT = Path("data/reports/audit-fidelite-proverbes-phrases-2026-12-18.md")
 RETRY_QUEUE = Path("data/source/audio-retry-queue-next-100.csv")
 SOURCE_PREFIX = "Mots soninké.docx — "
 
@@ -32,7 +33,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 def main() -> None:
-    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, ARBITRATION, RETRY_QUEUE):
+    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, ARBITRATION, SOURCE_FIDELITY_REPORT, RETRY_QUEUE):
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"fichier absent ou vide : {path}")
 
@@ -54,6 +55,30 @@ def main() -> None:
             fail(f"statut non prudent pour {row.get('id')}: {row.get('statut')}")
         if re.search(r"valide_par_referent|fourni_par_referent", row.get("statut", "")):
             fail(f"entrée candidate présentée comme validée : {row.get('id')}")
+
+    by_id = {row.get("id", ""): row for row in lexicon}
+    if "SNK-LEX-6028" in by_id:
+        fail("artefact éditorial questionnaires) encore présent dans le lexique")
+    required_complete = {
+        "SNK-LEX-5979": "Pourquoi deux personnes se disputent-elles le partage de cent francs",
+        "SNK-LEX-6029": "Tant que Dieu demeurera au ciel",
+        "SNK-LEX-6038": "Récit-proverbe sur l'amitié",
+        "SNK-LEX-6048": "Les sourcils de l'œil",
+    }
+    for entry_id, expected_text in required_complete.items():
+        row = by_id.get(entry_id)
+        if not row or expected_text not in row.get("francais", ""):
+            fail(f"entrée source restaurée absente ou tronquée : {entry_id}")
+    expected_categories = {
+        "SNK-LEX-6050": "verbe", "SNK-LEX-6051": "nom_animal",
+        "SNK-LEX-6052": "nom_vetement", "SNK-LEX-6053": "verbe",
+        "SNK-LEX-6055": "nom_divers", "SNK-LEX-6056": "nom_divers",
+        "SNK-LEX-6057": "nom_divers",
+    }
+    for entry_id, expected_category in expected_categories.items():
+        row = by_id.get(entry_id)
+        if not row or row.get("categorie") != expected_category:
+            fail(f"catégorie source manifestement incohérente : {entry_id}")
 
     queue = read_csv(AUDIO_QUEUE)
     queue_keys = [key(row.get("soninke", "")) for row in queue]
