@@ -25,14 +25,14 @@ Date : 2026-12-18
 - `nom_agriculture` : 36
 - `nom_animal` : 24
 - `nom_commerce` : 11
-- `nom_divers` : 9
+- `nom_divers` : 8
 - `nom_ecole` : 26
 - `nom_emotion` : 8
-- `nom_famille` : 10
+- `nom_famille` : 9
 - `nom_institution` : 7
 - `nom_lieu_temps` : 15
-- `nom_metier` : 27
-- `nom_nature` : 7
+- `nom_metier` : 25
+- `nom_nature` : 6
 - `nom_objet` : 47
 - `nom_religion` : 18
 - `nom_sante` : 9
@@ -40,7 +40,6 @@ Date : 2026-12-18
 - `particule_grammaticale` : 5
 - `partie_du_corps` : 7
 - `verbe` : 10
-
 ## Règles de prudence
 - Les nouvelles entrées sont intégrées avec le statut `candidat_document_a_verifier` : elles sont consultables dans le lexique mais ne sont pas déclarées attestées/validées par le référent.
 - Les variantes séparées par « / » sont conservées dans le champ `variantes`.
