@@ -262,7 +262,7 @@ Inventaire organisé du lot complémentaire transmis le 18 décembre 2026. Ce do
 
 ## 13. Résultat du premier contrôle du dépôt
 
-Le contrôle porte sur les formes du lot comparées au lexique principal et à la liste de validation séparée. Il révèle de nombreux recouvrements exacts ou par variantes, notamment : diina, salle, juma, suumi, juura, haraame, yinme/yime, yinte, yaaxe, nuxunne, taro, xume, kanbe, neene, sinqe, xanne, kitte, segeñe, konbo, noxo, gonme, sondonme, furutu, faradinlenme, tinkanbe, toge, ta, xurungo, tandoronme, fate, saaheli, kinbakka, kinxenna, sugo, jaxe/jexe, wulle, muusine, ganma, gunbo, xuude, alahadi, tenenŋe, tarata, alaxamisa, alijuma, sibiti, suxuba, beetaye, kiye, kinsiga, nelle, futuro, wuro, koota, koye, daaru, lenki, xobo, cucufu, kanme, kufune, cakka, dobbe, xolle, biire, kuuse, karankare, maaro, makka, maxafo, booto, alimeeti, danga, golle, alikaati, taage, gide, hanmi, malla, buure, ciloone, dabari, deela, deele, deema, deni, duguta, giri, goro, gooli, gori, guuji, buusi, bara/balla, ma, maxa, ga et gida.
+Le premier repérage a identifié des formes candidates à rapprocher du lexique principal et de la liste de validation séparée. Cette liste est un index de vérification, pas un décompte de doublons confirmés : certaines graphies ne sont présentes que dans un champ de variante, d’autres ont des sens différents ou des statuts encore à vérifier. Chaque rapprochement doit donc être contrôlé sur la fiche complète avant toute fusion ou ajout au lexique actif.
 
 La liste validée séparée contient déjà notamment Ala, Anniye, Annebi, Arijanna, Araba, Talaata, Alimaami, Orege, Alikeebu et Ñaaye : ne pas les recréer.
 
