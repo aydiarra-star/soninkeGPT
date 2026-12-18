@@ -31,14 +31,20 @@ Ne jamais conclure **ATTESTE** à partir du seul fait qu'un test automatisé pas
 
 Le moteur JS définit six personnes, chacune avec une forme courte et une forme longue. Le YAML déclare les mêmes six personnes en deux séries.
 
-| Personne | Français | Forme courte moteur | Forme longue moteur | Série YAML |
+| Personne | Français | Forme | Série YAML | Particule selon règle générale YAML |
 |---|---|---:|---|---|
-| 1sg | je | `n` | `nke` | diminutif / longue |
-| 2sg | tu | `an` | `anke` | diminutif / longue |
-| 3sg | il / elle / on | `a` | `ake` | diminutif / longue |
-| 1pl | nous | `o` | `oku` | diminutif / longue |
-| 2pl | vous | `xa` | `xaku` | diminutif / longue |
-| 3pl | ils / elles | `i` | `iku` | diminutif / longue |
+| 1sg | je | `n` | diminutif | non |
+| 1sg | je | `nke` | longue | non |
+| 2sg | tu | `an` | diminutif | non |
+| 2sg | tu | `anke` | longue | oui |
+| 3sg | il / elle / on | `a` | diminutif | non |
+| 3sg | il / elle / on | `ake` | longue | oui |
+| 1pl | nous | `o` | diminutif | non |
+| 1pl | nous | `oku` | longue | non |
+| 2pl | vous | `xa` | diminutif | non |
+| 2pl | vous | `xaku` | longue | oui |
+| 3pl | ils / elles | `i` | diminutif | non — conflit à arbitrer |
+| 3pl | ils / elles | `iku` | longue | oui |
 
 ### Conflit particulier : `i`
 
@@ -104,7 +110,7 @@ Aucune sortie attendue n'est préremplie dans ce tableau. Chaque ligne doit êtr
 | V-009 | 3sg | passé transitif | oui | — | à définir | à collecter | — | — | NON TESTÉ |
 | V-010 | 1pl | passé transitif | oui | — | à définir | à collecter | — | — | NON TESTÉ |
 | V-011 | 2pl | passé transitif | oui | — | à définir | à collecter | — | — | NON TESTÉ |
-| V-012 | 3pl | passé transitif | oui | — | à collecter | — | — | — | NON TESTÉ |
+| V-012 | 3pl | passé transitif | oui | — | à définir | à collecter | — | — | NON TESTÉ |
 | V-013 | 1sg–3pl | futur proche | non | voyelle / b / f / m / r / w | à définir | à collecter | — | — | NON TESTÉ |
 | V-014 | 1sg–3pl | futur lointain | non | voyelle / b / f / m / r / w | à définir | à collecter | — | — | NON TESTÉ |
 | V-015 | 1sg–3pl | passé négatif | non | voyelle / b / f / m / r / w | à définir | à collecter | — | — | NON TESTÉ |
