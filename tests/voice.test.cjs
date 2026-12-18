@@ -281,7 +281,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const wellbeingReply = evaluate("generateResponse('tu vas bien')");
   assert(wellbeingReply.includes("{{pair:toora su nta|tu vas bien"),
     "La question tu vas bien doit garder sa forme dédiée dans la réponse finale");
-  assert(!/\\{\\{pair:toora nta\\|tu vas bien\\|/.test(wellbeingReply),
+  assert(!wellbeingReply.includes("{{pair:toora nta|tu vas bien|"),
     "La formule ça va ne doit pas absorber tu vas bien dans la réponse finale");
   assert.equal(evaluate("attestationOf('qa moxo').level"), "review",
     "Une forme associée mais non explicitement attestée doit rester à vérifier");
