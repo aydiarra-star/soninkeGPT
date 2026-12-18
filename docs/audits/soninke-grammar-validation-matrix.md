@@ -194,3 +194,43 @@ Le test `findAudioInfo('i').francais === 'vous'` ne prouve pas que l'enregistrem
 | Échantillons SIL/IPS | `i` | ils / elles dans plusieurs phrases | Attestations contextuelles issues d'une source dont la licence reste à vérifier |
 
 **Conclusion technique :** le test actuel valide le résultat de la fusion des données, pas la cohérence entre les sources. Il ne faut ni supprimer le test sans remplacement, ni considérer son passage comme la résolution du conflit. Une correction future devra préserver la provenance de chaque glose, empêcher l'écrasement silencieux d'une forme homographe et faire arbitrer explicitement la collision avant toute génération grammaticale.
+
+
+## 11. Proposition d'architecture pour les formes homographes
+
+Cette section est une proposition de conception, pas une spécification de grammaire et pas une modification du moteur.
+
+### Constat vérifié
+
+- Le fichier `data/source/lexique-homonymes-valides-2026-10-25.csv` ne contient pas de groupe d'homonymes dont la forme est exactement `i` ou `iku`.
+- Le dépôt a déjà un mécanisme d'homonymes validés pour d'autres formes, mais il ne faut pas y ajouter `i` sans arbitrage linguistique explicite.
+- Le registre `data/source/registre-provenance-licences.csv` classe la source SIL/IPS comme `A_CLARIFIER` : consultation publique observée, mais redistribution, extraction substantielle, intégration publique/commerciale et usage IA non établis.
+- Le registre distingue la source `snk_engine`, qui indique CC BY 4.0 sous conditions, de SIL/IPS. Ces deux provenances ne doivent pas être fusionnées dans une même étiquette générique « corpus ».
+
+### Modèle cible recommandé
+
+| Objet | Clé stable proposée | Champs à conserver | Règle |
+|---|---|---|---|
+| Forme de surface | `surface_form_id` | graphie originale, forme normalisée de recherche, graphie phonétique, casse source | La normalisation sert à retrouver des candidats, jamais à supprimer les distinctions de source |
+| Sens lexical | `sense_id` | glose, catégorie, personne/série si applicable, variété, statut, source, citation/identifiant | Plusieurs sens peuvent partager une forme normalisée ; aucune glose ne doit écraser une autre |
+| Attestation | `attestation_id` | phrase exacte, traduction, source, identifiant source, licence, variété, statut de validation | Distinguer une phrase de corpus d'un exemple validé directement par le référent |
+| Enregistrement audio | `audio_id` | texte prononcé exact, URL, source, type enregistré/synthétique, validation prononciation, licence, locuteur/modèle | Un audio prouve une réalisation sonore ; sa traduction doit avoir sa propre provenance |
+| Correspondance forme-sens | `form_sense_link_id` | `surface_form_id`, `sense_id`, contexte ou série de désambiguïsation | Le lien doit être explicite et révisable, jamais déduit de la casse |
+
+### Comportement attendu avant génération
+
+1. La recherche peut retourner plusieurs sens candidats pour une même forme normalisée.
+2. Si le contexte ou la variété ne permet pas de choisir, l'assistant expose l'ambiguïté ou demande une précision au lieu de choisir silencieusement.
+3. La génération grammaticale n'utilise qu'un sens/personne explicitement résolu et validé pour la construction demandée.
+4. L'audio peut être proposé pour la forme prononcée, mais l'interface ne doit pas présenter une traduction comme validée par l'audio si cette glose vient en réalité du lexique.
+5. Les sources dont la licence est à clarifier peuvent être utilisées dans un audit interne selon les règles du projet, mais ne doivent pas être réutilisées publiquement ou commercialement sans résolution des droits.
+
+### Migration prudente, par étapes
+
+- Étape A — inventaire en lecture seule : produire un rapport des collisions de clés normalisées et de leurs provenances ; ne pas fusionner les lignes.
+- Étape B — tests de provenance : vérifier que l'ordre de chargement ne modifie pas les gloses source et que l'audio n'hérite pas silencieusement d'une glose non liée.
+- Étape C — compatibilité : ajouter un index multi-valeurs en parallèle de l'index historique, sans changer les sorties publiques.
+- Étape D — arbitrage : faire valider les formes ambiguës par le référent, avec variété, contexte, série et exemples complets.
+- Étape E — activation ciblée : n'activer la désambiguïsation que pour les formes disposant de métadonnées suffisantes et de tests basés sur des exemples indépendamment validés.
+
+**Décision pour cette PR :** ne pas modifier `normalizeWord`, `normalizeLexicalKey`, `findAudioInfo`, les CSV de production ni les règles grammaticales dans le cadre de cet audit documentaire. Le problème est identifié, mais une correction logicielle sans modèle de provenance et sans arbitrage pourrait casser des homonymes déjà validés ou donner une fausse certitude.
