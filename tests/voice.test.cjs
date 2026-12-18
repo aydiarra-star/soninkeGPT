@@ -183,6 +183,21 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('Xa wouy Diom').level"), 'referent');
   assert.equal(evaluate("attestationOf('an moxo').level"), 'review');
   assert.equal(evaluate("attestationOf('forme totalement inconnue').level"), 'unknown');
+  // ── Import documentaire du 18/12 : les 485 entrées restent candidates ──
+  const documentCandidates = entries.filter(e =>
+    String(e.source || "").startsWith("Mots soninké.docx — ")
+  );
+  assert.equal(documentCandidates.length, 485,
+    "Les 485 entrées du document doivent être présentes sans perte");
+  for (const entry of documentCandidates) {
+    assert.match(entry.statut || "", /a_verifier/i,
+      `Statut candidat perdu pour ${entry.id} (${entry.soninke})`);
+    assert.equal(entry.isCandidate, true,
+      `L'entrée documentaire doit rester candidate : ${entry.id}`);
+    assert.equal(attestationOf(entry.soninke).level, "review",
+      `Une entrée documentaire ne doit pas devenir attestée : ${entry.soninke}`);
+  }
+
 
   // ── Voix de référence : tous les audios passent par le même index ──
   const refAudio = evaluate("findAudioInfo('baano-ye')");
