@@ -13,6 +13,7 @@ COLLISIONS = Path("data/reports/collisions-mots-document-2026-12-18.csv")
 TRIAGE = Path("data/reports/triage-collisions-mots-document-2026-12-18.csv")
 ARBITRATION = Path("data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv")
 SOURCE_FIDELITY_REPORT = Path("data/reports/audit-fidelite-proverbes-phrases-2026-12-18.md")
+VERB_AUDIT_REPORT = Path("data/reports/audit-verbes-complements-2026-12-18.md")
 RETRY_QUEUE = Path("data/source/audio-retry-queue-next-100.csv")
 SOURCE_PREFIX = "Mots soninké.docx — "
 
@@ -33,7 +34,7 @@ def fail(message: str) -> None:
     raise SystemExit(1)
 
 def main() -> None:
-    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, ARBITRATION, SOURCE_FIDELITY_REPORT, RETRY_QUEUE):
+    for path in (LEXICON, AUDIO_QUEUE, COLLISIONS, TRIAGE, ARBITRATION, SOURCE_FIDELITY_REPORT, VERB_AUDIT_REPORT, RETRY_QUEUE):
         if not path.is_file() or path.stat().st_size == 0:
             fail(f"fichier absent ou vide : {path}")
 
