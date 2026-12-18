@@ -301,5 +301,22 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
+  // ── Import documentaire du 18 décembre : candidat ≠ attestation ──
+  const documentCandidates = entries.filter(e =>
+    String(e.source || "").startsWith("Mots soninké.docx —") &&
+    /2026-12-18/.test(String(e.source || ""))
+  );
+  assert.equal(documentCandidates.length, 485,
+    `Expected 485 document-derived candidates, got ${documentCandidates.length}`);
+  assert(documentCandidates.every(e => e.isCandidate && /candidat_document_a_verifier/.test(e.statut || "")),
+    "Every imported document entry must retain its explicit candidate status");
+  assert.equal(evaluate("attestationOf('Salaamu aleykum').level"), "review",
+    "A document-only expression must remain under review, not become corpus-attested");
+  const candidateLookup = evaluate("lookupTerm('Salaamu aleykum')");
+  assert(candidateLookup.exact.some(e => e.soninke === "Salaamu aleykum" && e.isCandidate),
+    "The candidate must remain searchable without losing its candidate flag");
+  assert(/à vérifier/.test(evaluate("formatEntryBullet(lookupTerm('Salaamu aleykum').exact[0])")),
+    "The user-facing lexical result must visibly retain the review warning");
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
