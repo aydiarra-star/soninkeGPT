@@ -276,7 +276,7 @@ La fonction retire notamment les tirets ; les deux graphies aboutissent donc à 
 
 Le contrôle des champs `variantes` du lexique principal révèle neuf clés de variantes associées à plusieurs lemmes distincts :
 
-| Variante normalisée | Lemm es associés | État observé |
+| Variante normalisée | Lemmes associés | État observé |
 |---|---|---|
 | `bajo` | `bado` ; `bajjo` | deux entrées validées, gloses différentes |
 | `yinkolla` | `yime` ; `yinme` | deux entrées de source externe à vérifier |
