@@ -277,14 +277,14 @@ Ces formes restent des candidates à examiner, pas des entrées à importer auto
 - **Religion et rites :** `sallifana`, `saxufo`, `suxufo`, `faajiri`, `sun-xaso`, `annabi`, `aljanna`, `almaami`, `amiina`, `halaki`, `junuubu`.
 - **Anatomie :** `toru`, `soomon-fate`, `gegeeme`, `yinxotte`, `yaaxan-yinte`, `kittindoron-yugo`, `nuxunbote`, `nuxun-yintu`, `sellinñelle`, `saxabanŋe`, `ñuriye`.
 - **Orientation :** `saayeli`, `banboxu`.
-- **Animaux :** `ñogome`, `muusuune`, `seliŋe`, `nallenme`, `nanlemme`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `denba`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`.
+- **Animaux :** `ñogome`, `muusuune`, `seliŋe`, `nallenme`, `nanlemme`, `jaxallenbexela`, `sellin-yaxare`, `sagalamme`, `boxonaane`, `manjare`, `deemu`, `bappoore`, `caakuto`, `ñaala`.
 - **Temps :** `tineeni`, `arijuma`, `soxuba`, `lelle`, `huturo`.
 - **Nature, verbes et objets :** `nagije`, `jaaranda`, `dangini`, `ŋuñi`, `ñaaña`, `tebulle`, `xemecu`, `xodoone`, `haccitaare`, `taafiya`, `gondome`, `debere`, `mange`, `taalibe`, `guube`.
-- **Expressions et famille :** `kittin nooge`, `kittin teye`, `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
+- **Expressions et famille :** `kitti nooge`, `kittin nooge`, `kitti teye`, `kittin teye`, `minnaano`, `tansolle`, `segenxotte`, `faaba-tugunne`, `faaba-xoore`, `maharaba`, `mba`.
 
 ### Rapprochements par variante à ne pas confondre avec des entrées nouvelles
 
-Le contrôle confirme notamment des variantes ou graphies proches enregistrées dans les champs dédiés : `yinkolla` autour de `yinme/yime`, `toro` autour de `taro/torro`, `raqe/laqe` autour de `rakke`, `xume` autour de `xoume`, `suna` dans les variantes de `suno`, `kiilu` autour de `kiile`, et `jexe` autour de `jaxe`. Ces rapprochements doivent conserver les statuts et les sens des fiches d'origine.
+Le contrôle confirme notamment des variantes ou graphies proches enregistrées dans les champs dédiés : `yinkolla` autour de `yinme/yime`, `toro` autour de `taro/torro`, `raqe/laqe` autour de `rakke`, `xume` autour de `xoume`, `suna` dans les variantes de `suno`, `kiilu` autour de `kiile`, `jexe` autour de `jaxe`, `denba` dans le champ des variantes d'une fiche dont la forme principale est `Yera`, et `kittinsolle` dans le champ des variantes de la fiche hypothétique `Kit-soro`. Ces rapprochements de champ ne valident pas à eux seuls l'équivalence sémantique ou phonologique. Ces rapprochements doivent conserver les statuts et les sens des fiches d'origine.
 
 ### Ambiguïtés confirmées par les fiches
 
