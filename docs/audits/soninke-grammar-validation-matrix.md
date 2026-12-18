@@ -375,3 +375,58 @@ Ces scénarios sont des spécifications de test, pas des assertions ajoutées au
 Le correctif futur devra séparer au minimum : graphie source, clé de recherche, identifiant de sens, identifiant d'attestation, identifiant audio et relation explicite entre ces objets. Les normalisations permissives pourront générer des candidats, mais ne devront plus décider seules d'une glose, d'un statut d'attestation ou d'un audio unique.
 
 **Aucun changement runtime n'est inclus ici.** Cette section ne modifie ni les données, ni les fonctions, ni les tests applicatifs. Elle précise les conditions d'un correctif isolé qui pourra être testé sans modifier globalement la grammaire.
+
+
+
+## 14. Audit de la valeur probante des tests audio existants
+
+### 14.1. Assertion qui valide une glose héritée
+
+Dans `tests/voice.test.cjs`, le test vérifie explicitement :
+
+```js
+assert.equal(evaluate("findAudioInfo('i').francais"), "vous",
+  "La glose audio de I doit suivre la validation du référent");
+```
+
+Cette assertion vérifie le résultat final de la fusion des index, mais pas la provenance indépendante de la glose. Le chemin de chargement observé dans `app.js` explique pourquoi :
+
+1. Le manifeste audio fournit l'identifiant et le texte de l'enregistrement.
+2. La glose est attribuée depuis `entryBySnk`, indexé par `normalizeWord`.
+3. La normalisation met `I` et `i` sur la même clé.
+4. L'entrée lexicale retenue peut être celle de `I` (« vous »).
+5. `findAudioInfo('i')` retourne alors cet objet audio avec la glose héritée.
+
+Le test peut donc passer même si le manifeste source et les autres données documentaires donnent une glose différente à la forme minuscule `i`. Il démontre la cohérence du résultat du chargeur avec la priorité actuelle, pas la validité linguistique indépendante de la glose audio.
+
+### 14.2. Ce que le test établit et ce qu'il n'établit pas
+
+| Affirmation | Établie par l'assertion actuelle ? |
+|---|---|
+| `findAudioInfo('i')` retourne une information audio | Oui, indirectement si la propriété existe et que l'assertion passe |
+| La glose calculée est « vous » | Oui, pour le résultat courant du chargeur |
+| La source audio elle-même porte la glose « vous » | Non |
+| L'identifiant audio correspond sans ambiguïté au pronom validé `I` | Non |
+| Le conflit documentaire `i` / `I` est résolu | Non |
+| La validation de prononciation valide également la traduction | Non |
+
+Le test de `iku` ne suffit pas non plus à démontrer l'absence de collisions : il contrôle seulement la glose finale retournée par l'index.
+
+### 14.3. Proposition de remplacement des tests
+
+Ne pas supprimer brutalement l'assertion existante : elle protège actuellement un comportement de compatibilité et son retrait pourrait masquer une régression. La remplacer, dans une PR runtime distincte, par des assertions séparant explicitement :
+
+- l'identifiant audio et le texte exact du manifeste ;
+- la graphie lexicale exacte ;
+- la glose de la ligne lexicale ;
+- la source et le statut de cette glose ;
+- le statut de validation de prononciation de l'audio ;
+- la relation explicite entre l'audio, la forme et le sens.
+
+Pour le cas `i/I`, le test doit vérifier que le moteur ne transforme pas une glose héritée en preuve indépendante. Tant que l'arbitrage du référent n'est pas disponible, le résultat ambigu doit être signalé ou la glose audio omise, sans effacer les deux enregistrements source.
+
+### 14.4. Contrôle du périmètre CI
+
+Le workflow `.github/workflows/validate-app.yml` déclenche les validations sur les modifications de `app.js`, `index.html`, `voice-config.js`, `tests/voice.test.cjs`, `tests/ui.test.cjs` et du workflow lui-même. Il ne surveille pas le chemin documentaire `docs/audits/**`. Une modification de ce seul audit ne déclenche donc pas ce workflow.
+
+**Décision :** conserver cette constatation dans la PR documentaire ; ne pas modifier l'assertion dans cette PR. La future PR runtime devra modifier simultanément le comportement et les tests, puis déclencher la CI applicative. Aucun résultat de test n'est revendiqué pour cette analyse statique.
