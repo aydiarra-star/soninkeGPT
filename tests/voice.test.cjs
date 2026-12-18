@@ -254,8 +254,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une alternative incertaine ne doit pas déclencher une réponse affirmative du livret");
   assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
     "Une variante explicitement documentée doit rester recherchable");
-  assert.equal(evaluate("attestationOf('nawaari').level"), "corpus",
-    "Une variante explicitement signalée dans la note du livret peut conserver son statut corpus");
+  assert.equal(evaluate("lookupPhrasebook('nawaari').length"), 1,
+    "Une variante explicitement documentée doit rester recherchable dans le livret");
+  assert.equal(evaluate("attestationOf('nawaari').level"), "review",
+    "Une entrée lexicale déjà classée à vérifier doit garder priorité sur le livret");
   const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
   assert.equal(dagaMeanings, "aller|partir",
     "Les gloses « aller » et « partir » doivent rester deux correspondances distinctes");
