@@ -430,3 +430,37 @@ Pour le cas `i/I`, le test doit vérifier que le moteur ne transforme pas une gl
 Le workflow `.github/workflows/validate-app.yml` déclenche les validations sur les modifications de `app.js`, `index.html`, `voice-config.js`, `tests/voice.test.cjs`, `tests/ui.test.cjs` et du workflow lui-même. Il ne surveille pas le chemin documentaire `docs/audits/**`. Une modification de ce seul audit ne déclenche donc pas ce workflow.
 
 **Décision :** conserver cette constatation dans la PR documentaire ; ne pas modifier l'assertion dans cette PR. La future PR runtime devra modifier simultanément le comportement et les tests, puis déclencher la CI applicative. Aucun résultat de test n'est revendiqué pour cette analyse statique.
+
+
+
+## 15. Inventaire complémentaire des assertions de test sensibles à la provenance
+
+Une recherche ciblée dans `tests/voice.test.cjs` sur `findAudioInfo`, `attestationOf`, `normalizeWord` et `normalizeLexicalKey` a identifié dix assertions ou groupes d'assertions directement concernés par ces chemins.
+
+### 15.1. Assertions audio
+
+- `findAudioInfo('i').francais === "vous"` : résultat fusionné, ne prouve pas la provenance de la glose (analyse détaillée en section 14).
+- `findAudioInfo('iku').francais === "ils / elles"` : vérifie également la glose finale, sans prouver à elle seule le lien indépendant entre audio, graphie et sens.
+- La boucle des 17 traductions audio vérifie existence de l'audio, visibilité dans `audioList`, `traduction_statut` et glose française. Ces assertions sont utiles pour la non-régression des valeurs courantes, mais le test doit encore vérifier que le statut et la glose sont reliés à la bonne ligne source et au bon identifiant audio, pas uniquement à l'objet fusionné retourné par `findAudioInfo`.
+
+### 15.2. Assertions de recherche lexicale
+
+- Les assertions qui exigent une seule entrée normalisée pour `biyaade` et `bolonŋe` contrôlent une cardinalité dans les résultats courants. Elles ne doivent pas devenir une règle générale interdisant plusieurs sens : les homonymes explicitement arbitrés sont un cas séparé et doivent rester préservés.
+- Les contrôles `segeñe` et `segene` vérifient deux résultats de recherche distincts et sont des exemples utiles de non-fusion. Ils ne couvrent pas les collisions où les formes ont la même clé normalisée.
+
+### 15.3. Assertions d'attestation
+
+Les trois tests explicites `referent`, `review` et `unknown`, ainsi que les deux cas `composed`, vérifient les catégories retournées. Ils ne testent pas encore le cas où deux entrées partageant `normalizeWord` portent des statuts différents. Il faut ajouter un scénario contradictoire synthétique pour empêcher que `Array.find` transforme l'ordre des entrées en arbitrage implicite.
+
+### 15.4. Stratégie de correction des tests
+
+Ne pas remplacer les tests actuels par des attentes plus permissives. Conserver les protections de comportement qui restent pertinentes, puis ajouter des fixtures synthétiques contrôlées dans lesquelles :
+- deux formes partagent une clé de recherche mais ont des identifiants, graphies et statuts distincts ;
+- les mêmes fixtures sont chargées dans les deux ordres ;
+- deux audios possèdent des identifiants distincts et des validations de prononciation distinctes ;
+- la glose française est absente de la ligne audio tant qu'aucune relation forme–sens validée n'est fournie ;
+- un homonyme explicitement autorisé demeure multi-valeur après chargement.
+
+Le test doit comparer les identifiants et les provenances attendus, pas uniquement la glose finale.
+
+**Périmètre :** inventaire statique de la suite actuelle ; aucun test n'a été exécuté ni modifié par cette section. Le futur correctif devra être réalisé dans une PR applicative distincte, afin que le workflow CI soit déclenché par les chemins qu'il surveille.
