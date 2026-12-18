@@ -355,3 +355,29 @@ Le contrôle a été étendu à l'intégralité des 69 formes du registre, avec 
 - Les rapprochements non exacts déjà identifiés (par exemple `muusuune/muusine`, `saayeli/saaheli`, `banboxu/banboxo`, `tineeni/tenenŋe`, `soxuba/suxuba`, `huturo/futuro`, `jaaranda/jaarandaana`) restent des pistes à faire confirmer, et non des variantes automatiquement enregistrées.
 
 Ce balayage mesure uniquement l'absence ou la présence de chaînes identiques. Il ne prouve pas qu'une forme est nouvelle dans la langue, qu'une glose est correcte, ni qu'une proximité phonétique constitue une variante. Les 69 lignes conservent donc leur statut `a_verifier`. Le lexique actif n'a pas été modifié.
+
+## 21. Rapprochements phonétiques complémentaires (audit assisté, sans fusion)
+
+Un second passage a comparé les 69 formes candidates aux 5 570 entrées du lexique actif, en examinant les graphies principales et les variantes. La distance orthographique sert uniquement à repérer des pistes : elle ne prouve ni une variante, ni une identité de sens, ni une équivalence dialectale. Les accents, la longueur vocalique, la gémination, les nasales palatales et les traits d'union ne sont pas neutralisés pour décider d'une fusion.
+
+### Rapprochements avec concordance sémantique particulièrement utile
+- saxufo, suxufo → soxufo (SNK-LEX-4517) : la définition comprend la prière faite avant de se coucher la nuit ; rapprochement à valider oralement.
+- faajiri → fajiri (SNK-LEX-1910, aube) ; sun-xaso → sunxaso (SNK-LEX-4560, Ramadan) ; junuubu → junubu (SNK-LEX-2905, péché).
+- saxabanŋe → saxanbanŋe / saxabaŋe (SNK-LEX-4302, flanc/côte/côté) ; saayeli → saaheli (SNK-LEX-4176, nord) ; banboxu → banboxo / banbuxu (SNK-LEX-0225, sud).
+- Animaux : ñogome / ɲogome (SNK-LEX-4015, chameau), seliŋe / selinŋe (SNK-LEX-4348, poule), sagalamme / sagalanme (SNK-LEX-4224, porc-épic), manjare / manjaare (SNK-LEX-3584, cauris), bappoore / bapoore (SNK-LEX-0249 et SNK-LEX-1360, capitaine poisson). caakuto est proche de cakuto (SNK-LEX-0662, variété d'oiseau), mais la fiche ne valide pas le sens précis « geai ».
+- Temps et nature : arijuma / alijuma (SNK-LEX-0686, vendredi), soxuba / suxuba (SNK-LEX-0872, matin), huturo / futuro (SNK-LEX-2217, crépuscule), nagije / nigije (SNK-LEX-3895, rosée).
+- Verbes et objets : ŋuñi / ŋuɲi (SNK-LEX-4076, ouvrir), tebulle / tabulle (SNK-LEX-0896, nuage), xemecu / xemece (SNK-LEX-5195, ciseaux), haccitaare / hacitaade ou acitaare (SNK-LEX-2537, petit déjeuner), taafiya / tafiya (SNK-LEX-4626, éventail), gondome / gondanme (SNK-LEX-2419, pilon), taalibe / talibe (SNK-LEX-4643, élève coranique).
+- Parenté : faaba-tugunne / faabatugunne (SNK-LEX-1867, frère cadet du père) et faaba-xoore / faabaxoore (SNK-LEX-1868, frère aîné du père) semblent surtout différer par la segmentation écrite ; l'usage exact reste à confirmer.
+
+### Rapprochements à ne pas surinterpréter
+- yinxotte est proche de kanxotte/renxotte, mais leurs sens ne valident pas « crâne ».
+- ñuriye est proche de buriye (« entorse »), sans concordance de sens ; pas de rattachement.
+- nallenme ne rejoint pas une entrée « veau » dans ce contrôle ; la proximité de ɲollenme (« mollet ») n'est pas pertinente sémantiquement.
+- deemu est proche de formes verbales deema/demu, sans validation du sens « chimpanzé ».
+- lelle ne présente pas de rapprochement convaincant avec le sens « après-midi ».
+- jaaranda est proche de jaarande (traitement/soin) et jaarandi (soigner), mais cela ne valide pas le nom de métier « guérisseur » ni une variante de jaarandaana.
+- tansolle reste distinct de tanxare (« jambe ») et de karankare (« tibia ») ; similarité partielle seulement.
+- maharaba et mba ne trouvent pas de rapprochement lexical probant pour les gloses données ; la fiche nba (SNK-LEX-3869) « réponse à une salutation (homme) » mérite toutefois un examen séparé pour mba.
+
+### Décision de registre
+Les notes de candidats ont été enrichies pour les rapprochements sémantiques pertinents. Tous les candidats restent a_verifier. Aucun statut n'a été promu, aucune variante n'a été créée et le lexique actif reste inchangé. Les prochaines validations doivent s'appuyer sur des exemples en phrase, une prononciation/variété identifiée et, si possible, une seconde attestation indépendante.
