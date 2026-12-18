@@ -77,3 +77,4 @@ Date : 2026-12-18
 - `data/reports/audit-ecole-ecriture-apprentissage-collisions-document-2026-12-18.md` : revue des termes d'école, rôles pédagogiques, valence des verbes d'écriture et supports ; distinctions conservées sans fusion.
 - `data/reports/audit-salutations-famille-identite-collisions-document-2026-12-18.md` : salutations, termes de parenté, statuts sociaux et questions d'identité ; formes interrogatives et sens concurrents conservés.
 - `data/reports/audit-nombres-temps-mois-collisions-document-2026-12-18.md` : nombres cardinaux/ordinaux, moments de journée, saisons et mois grégoriens/lunaires ; écarts de calendrier et homonymies documentés sans normalisation.
+- `data/reports/audit-verbes-mouvement-nature-meteo-couleurs-document-2026-12-18.md` : comparaison des verbes de mouvement et d'action, valences possibles, couleurs, animaux et phénomènes naturels/météorologiques ; collisions grammaticales et polysémies conservées sans fusion.
