@@ -11,6 +11,11 @@ REPORT = Path("data/source/reports/tri-lot-lexical-2026-12-18.md")
 EXPECTED_ROWS = 69
 EXPECTED_SOURCE = "lot_referent_2026-12-18"
 EXPECTED_STATUS = "a_verifier"
+ALLOWED_CATEGORIES = {
+    "religion", "verbe", "anatomie", "orientation", "animal", "temps",
+    "nature", "objet", "alimentation", "metier", "personne_fonction",
+    "expression_anatomique", "famille", "salutations",
+}
 
 
 def fail(message: str) -> None:
@@ -27,7 +32,7 @@ def main() -> None:
         reader = csv.DictReader(stream)
         expected_columns = {
             "candidate_id", "soninke", "francais", "source_url",
-            "source_type", "license_status", "validation_status", "notes",
+            "categorie_proposee", "source_type", "license_status", "validation_status", "notes",
         }
         if set(reader.fieldnames or []) != expected_columns:
             fail("colonnes du registre candidates inattendues")
@@ -46,6 +51,9 @@ def main() -> None:
         ids.add(candidate_id)
         if not soninke or not french:
             fail(f"forme ou glose vide pour {candidate_id}")
+        category = (row.get("categorie_proposee") or "").strip()
+        if category not in ALLOWED_CATEGORIES:
+            fail(f"catégorie proposée absente ou inconnue pour {candidate_id}: {category!r}")
         if (row.get("source_type") or "").strip() != EXPECTED_SOURCE:
             fail(f"provenance inattendue pour {candidate_id}")
         if (row.get("validation_status") or "").strip() != EXPECTED_STATUS:
