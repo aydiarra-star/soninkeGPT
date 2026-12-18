@@ -52,3 +52,9 @@ Date : 2026-12-18
 - Les audios existants ne sont pas remplacés. Les formes sans correspondance exacte sont consignées dans `data/source/audio-queue-mots-document-2026-12-18.csv`.
 - Aucun audio n'est généré automatiquement. Les nouveaux enregistrements doivent utiliser la voix du référent et être écoutés/validés avant association.
 - Les proverbes, devinettes et phrases-témoins sont importés comme expressions distinctes, sans compléter les traductions manquantes.
+
+
+## Audits complémentaires
+- `data/reports/audit-fidelite-proverbes-phrases-2026-12-18.md` : restauration des proverbes, phrases et devinettes tronqués depuis le document source.
+- `data/reports/audit-verbes-complements-2026-12-18.md` : comparaison des compléments verbaux avec les entrées existantes et collisions 285–290, sans écrasement.
+- `data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv` : registre prudent des 45 collisions grammaticales/polysémiques.
