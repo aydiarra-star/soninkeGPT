@@ -69,3 +69,5 @@ Date : 2026-12-18
 
 - `data/reports/audit-animaux-homonymies-document-2026-12-18.md` : revue des espèces, variantes régionales et homonymies du bloc animalier ; aucune espèce n'est assimilée par proximité.
 - `data/reports/audit-emotions-morale-document-2026-12-18.md` : revue des émotions et nuances morales ; polysémie et différences de valence conservées.
+
+- `data/reports/audit-commerce-echanges-document-2026-12-18.md` : revue des termes de commerce, crédit, dette et transactions ; divergences de rôles et d'homonymie conservées.
