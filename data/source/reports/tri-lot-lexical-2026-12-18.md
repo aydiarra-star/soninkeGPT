@@ -470,3 +470,12 @@ Le dernier passage a comparé les candidats restants du registre aux champs `son
 Aucune de ces graphies candidates n'a été retrouvée à l'identique comme forme principale ou variante dans le contrôle effectué. Ce résultat ne signifie pas que tous ces mots sont nouveaux : plusieurs ont des rapprochements non exacts à traiter séparément. En particulier, `dangini` reste à comparer en contexte avec la famille de `dangi`; `ŋuñi` avec `ŋuɲi`; `ñaaña` et `guube` demandent des exemples; `xemecu`, `taafiya`, `gondome` et `haccitaare` ont des formes proches déjà documentées, sans identité graphique confirmée. Les expressions composées ne sont pas validées par la seule présence éventuelle de leurs composants.
 
 Les gloses du registre restent des propositions du référent, et non des définitions linguistiquement validées. Aucun candidat n'a été promu, aucune variante n'a été créée, et ni le lexique actif ni le fichier de grammaire n'ont été modifiés. Les prochaines décisions doivent s'appuyer sur des phrases naturelles, la prononciation et la variété du locuteur.
+
+
+## 27. Audit thématique des objets, de l'alimentation, des fonctions et des salutations
+
+Le rapport spécialisé `audit-thematique-objets-alimentation-fonctions-salutations-lot-69-2026-12-18.md` complète les audits du lot. Il couvre les objets et moyens d'échange (`manjare`, `xemecu`, `taafiya`, `gondome`), l'alimentation (`haccitaare`), les personnes et métiers (`mange`, `taalibe`, `jaaranda`), les termes de parenté (`faaba-tugunne`, `faaba-xoore`) et les salutations (`maharaba`, `mba`).
+
+Le contrôle exact ne trouve aucune de ces graphies candidates comme forme principale ou variante. Plusieurs rapprochements sémantiques sont toutefois solides : `manjare/manjaare`, `xemecu/xemece`, `taafiya/tafiya`, `gondome/gondanme`, `haccitaare/hacitaade/acitaare`, `taalibe/talibe`, `jaaranda/jaarandaana`, `mba/nba`, ainsi que les graphies segmentées des deux termes de parenté. Les statuts des fiches de rapprochement diffèrent ; même une fiche existante validée par le référent ne valide pas automatiquement une nouvelle graphie candidate.
+
+Les 69 candidats restent au statut `a_verifier`. Aucune variante n'est créée et le lexique actif reste inchangé.
