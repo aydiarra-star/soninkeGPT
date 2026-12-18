@@ -79,3 +79,5 @@ Date : 2026-12-18
 - `data/reports/audit-nombres-temps-mois-collisions-document-2026-12-18.md` : nombres cardinaux/ordinaux, moments de journée, saisons et mois grégoriens/lunaires ; écarts de calendrier et homonymies documentés sans normalisation.
 - `data/reports/audit-verbes-mouvement-nature-meteo-couleurs-document-2026-12-18.md` : comparaison des verbes de mouvement et d'action, valences possibles, couleurs, animaux et phénomènes naturels/météorologiques ; collisions grammaticales et polysémies conservées sans fusion.
 - `data/reports/audit-nature-animaux-complements-divers-2026-12-18.md` : contrôle complémentaire des espèces, matières, environnement, homographes et entrées diverses restantes ; aucune fusion ni mutation lexicale, incertitudes maintenues.
+
+- `data/reports/audit-constructions-contextuelles-expressions-2026-12-18.md` : revue des phrases-témoins grammaticales, proverbes et devinettes comme unités contextuelles ; aucune segmentation, contraction, traduction ou règle grammaticale n'est inférée.
