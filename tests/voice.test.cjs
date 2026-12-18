@@ -302,13 +302,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
   // ── Import documentaire du 18 décembre : candidat ≠ attestation ──
-  const documentCandidates = entries.filter(e =>
+  const candidateLookupEntries = entries.filter(e =>
     String(e.source || "").startsWith("Mots soninké.docx —") &&
     /2026-12-18/.test(String(e.source || ""))
   );
-  assert.equal(documentCandidates.length, 485,
-    `Expected 485 document-derived candidates, got ${documentCandidates.length}`);
-  assert(documentCandidates.every(e => e.isCandidate && /candidat_document_a_verifier/.test(e.statut || "")),
+  assert.equal(candidateLookupEntries.length, 485,
+    `Expected 485 document-derived candidates, got ${candidateLookupEntries.length}`);
+  assert(candidateLookupEntries.every(e => e.isCandidate && /candidat_document_a_verifier/.test(e.statut || "")),
     "Every imported document entry must retain its explicit candidate status");
   assert.equal(evaluate("attestationOf('Salaamu aleykum').level"), "review",
     "A document-only expression must remain under review, not become corpus-attested");
