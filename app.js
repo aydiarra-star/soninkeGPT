@@ -4100,7 +4100,12 @@ async function loadAllData() {
         definitionStatut: row.definition_statut || "",
         isCandidate: /a_verifier/i.test(row.statut || ""),
       },
-      { checkVariants: false }
+      {
+        checkVariants: false,
+        // Les entrées du document sont des candidats distincts : conserver
+        // aussi les homonymes et les collisions avec le lexique déjà présent.
+        allowHomonyms: String(row.source || "").startsWith("Mots soninké.docx —"),
+      }
     );
   }
   for (const e of entries) {
