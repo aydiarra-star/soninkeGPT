@@ -233,6 +233,26 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!/\{\{pair:qa moxo\|comment allez-vous\|/.test(externalPhraseReply),
     "La forme externe non confirmée ne doit pas être présentée comme traduction validée");
 
+  // Les formes alternatives du livret ne sont pas toutes des synonymes.
+  const fatherLookup = evaluate("lookupPhrasebook('père')");
+  assert(fatherLookup.length === 1 && fatherLookup[0].alt.includes("baaba"),
+    "Les formes associées au terme « père » doivent rester visibles sans fusion de sens");
+  const fatherDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('père')[0])");
+  assert(/formes associées à distinguer/.test(fatherDisplay) && /baaba/.test(fatherDisplay),
+    "Père/papa ne doivent pas être présentés comme des variantes interchangeables");
+  const eatingDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('manger')[0])");
+  assert(/formes associées à distinguer/.test(eatingDisplay) && /yiga/.test(eatingDisplay),
+    "yige/yiga doivent rester des formes associées à vérifier, pas des variantes validées");
+  const thanksDisplay = evaluate("formatPhrasebookBullet(lookupPhrasebook('merci')[0])");
+  assert(/variante explicitement signalée/.test(thanksDisplay),
+    "Une variante ne doit être qualifiée ainsi que lorsque la note source le précise");
+  const dagaMeanings = evaluate("lookupPhrasebook('daga').map(p => p.fr).sort().join('|')");
+  assert.equal(dagaMeanings, "aller|partir",
+    "Les gloses « aller » et « partir » doivent rester deux correspondances distinctes");
+  const dagaReply = evaluate("generateResponse('daga')");
+  assert(/emplois à distinguer/.test(dagaReply),
+    "La réponse sur daga doit signaler les emplois distincts au lieu de les fusionner");
+
   // ── Voix de référence : tous les audios passent par le même index ──
   const refAudio = evaluate("findAudioInfo('baano-ye')");
   assert(refAudio && refAudio.url === 'audio/snk-00006.wav', 'Audio de référence attendu pour baano-ye');
