@@ -359,14 +359,12 @@
     const button = $("#academy-btn");
     if (!button || !globalThis.SoninkeAcademyCore) return;
     readProgress();
-    // Délégation en capture : l'ouverture reste fiable même si un autre gestionnaire
-    // de clic de la barre latérale intervient ensuite.
-    document.addEventListener("click", event => {
-      const trigger = event.target instanceof Element ? event.target.closest("#academy-btn") : null;
-      if (!trigger) return;
+    // Liaison directe au bouton : l'ouverture ne dépend pas d'une délégation
+    // globale ni du type exact de cible (bouton, SVG ou libellé) du clic.
+    button.addEventListener("click", event => {
       event.preventDefault();
       openAcademy();
-    }, true);
+    });
     $("#academy-close")?.addEventListener("click", () => {
       $("#academy-modal")?.classList.remove("visible");
       $("#academy-modal")?.setAttribute("aria-hidden", "true");
