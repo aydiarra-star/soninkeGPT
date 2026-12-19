@@ -25,6 +25,9 @@ on:
       - "data/source/audio-recording-batch-01-l57-l70.csv"
       - "data/source/reports/audio-enrichment-l57-l70-2026-12-19.md"
       - "scripts/validate_l57_l70_audio_queue.py"
+      - "scripts/generate_voice.py"
+      - "app.js"
+      - "tests/voice.test.cjs"
       - ".github/workflows/validate-referent-candidate-lot.yml"
 
 permissions:
@@ -44,3 +47,10 @@ jobs:
         run: python scripts/validate_l57_l70_candidate_lot.py
       - name: Validate audio recording queue for referent-approved forms
         run: python scripts/validate_l57_l70_audio_queue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test strict audio identity and voice lookup
+        run: node tests/voice.test.cjs
+      - name: Check voice generator syntax
+        run: python -m py_compile scripts/generate_voice.py
