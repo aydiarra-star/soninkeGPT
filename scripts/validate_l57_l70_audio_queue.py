@@ -17,7 +17,11 @@ APPROVED = {
 
 
 def norm(value: str) -> str:
-    return unicodedata.normalize("NFC", value.strip()).casefold()
+    # Must stay byte-for-byte equivalent in behavior to generate_voice.key().
+    value = str(value or "").replace("ñ", "ɲ").replace("Ñ", "ɲ")
+    value = unicodedata.normalize("NFD", value)
+    value = "".join(c for c in value if unicodedata.category(c) != "Mn")
+    return " ".join(value.replace("’", "'").replace("‘", "'").lower().split())
 
 
 def audit(candidate_path: Path, manifest_path: Path, expected_rows=138,
