@@ -54,6 +54,27 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
         self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
 
+    def test_general_mode_uses_corpus_context_for_short_lexical_queries(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Nawari",
+                    "mode": "general",
+                    "corpus_context": "LEXIQUE | Soninké: Nawari | Français: Merci | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["corpus_context_used"])
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        system_prompt = body["messages"][0]["content"]
+        self.assertIn("y compris une demande très courte ou un seul mot", system_prompt)
+        self.assertIn("Nawari", system_prompt)
+        self.assertIn("Statut: validé", system_prompt)
+        self.assertIn("N'invente pas", system_prompt)
+
     def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
         with patch.dict(
             os.environ,

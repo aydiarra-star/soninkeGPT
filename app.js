@@ -3290,12 +3290,11 @@ function inferConversationalMode(message) {
   if (/\b(traduis|traduire|traduction|traduisez|comment dit-on|comment on dit|comment dire|en soninke|phrase en soninke|phrase soninke|fais une phrase|former une phrase|conjugue|conjuguer|mets en soninke)\b/.test(text)) {
     return "translation_vocabulary";
   }
-  // Route ordinary conversational requests to the remote assistant, not the local
-  // vocabulary composer. Keep single-word lookup requests on the local lexicon.
-  if (/\b(bonjour|bonsoir|salut|coucou|merci|s'il vous plait|s'il te plait|qui es-tu|qui es tu|comment vas-tu|comment vas tu|quel fournisseur|fournisseur conversationnel|reponds en francais|repond en francais|parle-moi|parle moi|peux-tu|peux tu|est-ce que|est ce que|aide-moi|aide moi)\b/.test(text)) {
-    return "general";
-  }
-  return null;
+  // Toute question non vide passe par le mode conversationnel afin que les
+  // demandes libres et les recherches d'un seul mot puissent aussi exploiter
+  // le contexte lexical récupéré ci-dessous. Les intentions explicites restent
+  // spécialisées par les règles précédentes.
+  return "general";
 }
 
 function buildLocalCorpusContext(query) {
