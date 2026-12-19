@@ -299,6 +299,6 @@ const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /document\.addEventListener\('click',[\s\S]*?closest\("#academy-btn"\)/,
   'Le bouton Académie doit être géré par délégation en capture pour fiabiliser son ouverture');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
-  'L'ouverture de l'Académie doit rendre sa modale visible');
+  "L'ouverture de l'Académie doit rendre sa modale visible");
 assert.match(js, /AbortController[\s\S]*?setTimeout\(\(\) => controller\.abort\(\), 10000\)/,
   'Le chargement d’une ressource statique ne doit pas rester bloqué indéfiniment');
