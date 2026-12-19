@@ -2,16 +2,16 @@
 
 ## Périmètre
 
-Le lot transmis contient **135 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
+Le lot transmis contient **136 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
 
 Répartition du fichier :
-- Objets, équipements et lieux : 17
-- Verbes : 49
+- Objets, équipements et lieux : 16
+- Verbes : 50
 - Corps et santé : 7
 - Animaux : 7
 - Nature, plantes et qualités : 11
 - Particules, adverbes et pronoms : 14
-- Famille et société : 8
+- Famille et société : 9
 - Commerce : 4
 - Religion : 4
 - École et apprentissage : 5
@@ -24,10 +24,10 @@ Ces catégories sont des étiquettes de classement provisoires, pas une validati
 Comparaison NFC/casse neutralisée des formes candidates avec le champ de forme principale du lexique actif :
 
 - **88 lignes** ont une forme exacte déjà présente dans le lexique actif.
-- **47 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
+- **48 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
 - Ce contrôle porte sur les formes principales et ne suffit pas à établir l'identité de sens, la catégorie, l'usage, la prononciation ou la validité de la glose.
 
-Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 47 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
+Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 48 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
 
 ## Homonymies, polysémie et sens explicitement distincts
 
@@ -45,10 +45,20 @@ Autres points à vérifier :
 - Les formes composées, les termes culturels et les gloses à plusieurs sens doivent être vérifiés en phrases naturelles.
 - Les catégories proposées pour les formes très courtes et les mots polysémiques restent provisoires.
 
+## Validations du référent consignées
+
+- `xarallenme` : correction de la glose initiale « clé » en « apprenti, élève » ; catégorie réaffectée à `famille`.
+- `tawo` : rapproché du même emploi que « avoir chaud, être chaud » ; aucune distinction lexicale artificielle n'est créée.
+- `texu` : le référent confirme le sens verbal « tousser » ; le nom « toux » reste distinct.
+- `timi` : le sens « jouer d'un instrument de musique » est confirmé comme distinct de « sentir ».
+- `toxo` : correction en « nom individuel » (nom).
+- `toxono` : ajout de la forme distincte « laisser », validée par le référent.
+- Les autres entrées 16 à 35 sont validées selon les gloses transmises, avec les correspondances et distinctions documentées dans le registre.
+
 ## Garde-fous
 
-- Les 135 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- Toutes les lignes portent le statut `a_verifier`.
+- Les 136 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
+- Les 35 premières entrées ont été validées explicitement par le référent ; les 101 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
