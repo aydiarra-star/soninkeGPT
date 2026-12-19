@@ -42,3 +42,11 @@ for row in batch:
     assert source["statut_audio"] == "a_enregistrer_par_referent", f"Audio déjà indexé ou statut inattendu: {row['soninke']}"
     assert row["audio_file_a_livrer"].startswith("audio/l57-l70/"), f"Chemin de livraison inattendu: {row['audio_file_a_livrer']}"
 print(f"OK: premier lot de {len(batch)} enregistrements relié à la file principale.")
+
+# Confirm that all indexed audio paths exist in the checked-out repository.
+for row in rows:
+    if row["statut_audio"] == "audio_exact_indexe_a_controler":
+        audio_path = ROOT / row["audio_file_exact"]
+        assert audio_path.is_file(), f"Fichier audio indexé introuvable: {row['audio_file_exact']}"
+        assert audio_path.stat().st_size > 44, f"Fichier WAV vide ou trop court: {row['audio_file_exact']}"
+print("OK: tous les chemins audio indexés existent et ont une taille supérieure à l'en-tête WAV.")
