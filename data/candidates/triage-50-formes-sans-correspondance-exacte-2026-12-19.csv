@@ -10,12 +10,12 @@ L57L70-SNK-024,texe,Fermer (≠ texe « natte »),verbe,valide_par_referent,homo
 L57L70-SNK-028,timi,Jouer d'un instrument de musique (≠ timi « sentir »),verbe,valide_par_referent,homonyme_a_preserver,,Le référent distingue jouer d'un instrument de sentir ; préserver les deux sens.
 L57L70-SNK-031,toori,Introniser,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
 L57L70-SNK-035,xamu,Traire,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
-L57L70-SNK-038,xaña,Chasser (du gibier),verbe,valide_par_referent,graphie_a_verifier,,"SNK-LEX-5129 xaɲa = chasser ; graphie très proche mais ñ/ɲ doit être vérifié, ne pas normaliser."
+L57L70-SNK-038,xaña,Chasser (du gibier),verbe,valide_par_referent,variante_regionale_confirmee,SNK-LEX-5129:xaɲa,"Le référent confirme que xaña et xaɲa ont le même sens (« chasser ») ; variation de graphie/prononciation, conserver les deux formes sans normalisation."
 L57L70-SNK-040,xayi,Envoyer,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
 L57L70-SNK-048,bori,Attacher un chameau,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
 L57L70-SNK-053,burunjaaji,Mal attacher,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement de forme proche détecté dans le contrôle ; candidate distincte.
 L57L70-SNK-060,jewo,"Se dépêcher, faire vite",verbe,valide_par_referent,variante_deja_declaree,SNK-LEX-2743:jawo,SNK-LEX-2743 jawo déclare déjà jewo comme variante ; sens compatible.
-L57L70-SNK-061,jigijappe,Bégayer,verbe,valide_par_referent,graphie_a_verifier,,SNK-LEX-2794 jigijapa = bégayer ; SNK-LEX-2796 jigijape = fait de bégayer. Vérifier la gémination pp.
+L57L70-SNK-061,jigijappe,Bégayer,verbe,valide_par_referent,variante_regionale_confirmee,SNK-LEX-2794:jigijapa,Le référent confirme jigijappe et jigijapa comme variantes du verbe « bégayer ». Conserver les deux graphies. jigijape (« fait de bégayer ») reste une forme nominale distincte.
 L57L70-SNK-063,joppa,Commencer quelque chose,verbe,valide_par_referent,graphie_a_verifier,,SNK-LEX-2873 jopa = commencer ; référent valide joppa et joppe comme formes distinctes. Ne pas fusionner.
 L57L70-SNK-064,joppe,Commencer,verbe,valide_par_referent,nouvelle_entree_candidate,,Sens commencer validé ; ne pas assimiler automatiquement à jopa/joppa.
 L57L70-SNK-067,tene,Front,anatomie,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié ; conserver comme candidate.
@@ -31,13 +31,13 @@ L57L70-SNK-101,baawo (var. bawoni),"Parce que, car",particule,valide_par_referen
 L57L70-SNK-105,bane,Chez,particule,valide_par_referent,graphie_a_verifier,,SNK-LEX-0211 banŋe = chez/vers/côté ; sens proche mais graphie n/ŋ à vérifier.
 L57L70-SNK-109,tugume,Cadet,famille,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
 L57L70-SNK-110,aliyatiime,Orphelin,famille,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent détecté ; conserver la forme fournie.
-L57L70-SNK-111,aaxi,Frères et sœurs,famille,valide_par_referent,graphie_a_verifier,,SNK-LEX-0873 waxi et SNK-LEX-4942 waaxi = frère/sœur ; initiale a/w à vérifier avec le référent.
-L57L70-SNK-112,yaxi,Marié(e),famille,valide_par_referent,graphie_a_verifier,,SNK-LEX-5457 yaxu = mariage/lien conjugal et SNK-LEX-0072 yexi = marier ; état « marié(e) » à distinguer.
+L57L70-SNK-111,aaxi,Frères et sœurs,famille,valide_par_referent,variante_regionale_confirmee,SNK-LEX-0873:waxi;SNK-LEX-4942:waaxi,"Le référent confirme aaxi, waxi et waaxi comme formes de même sens (« frères et sœurs »). Conserver les trois graphies ; aucune répartition géographique précise n'est attribuée."
+L57L70-SNK-112,yaxi,Marié(e),famille,valide_par_referent,variante_regionale_confirmee,SNK-LEX-5457:yaxu;SNK-LEX-0072:yexi,"Le référent confirme le rapprochement de yaxi, yaxu et yexi dans le même champ du mariage ; conserver les formes et leurs graphies, sans effacer les nuances grammaticales éventuelles."
 L57L70-SNK-113,bucce,Jeune,famille,valide_par_referent,graphie_a_verifier,,"SNK-LEX-0264 bucine = petit/peu/jeune ; graphie différente, sens proche. buccene reste distinct."
-L57L70-SNK-115,jonke,Prix,commerce,valide_par_referent,graphie_a_verifier,,"SNK-LEX-2855 jonko = prix/valeur ; sens identique, finale e/o à vérifier."
+L57L70-SNK-115,jonke,Prix,commerce,valide_par_referent,variante_regionale_confirmee,SNK-LEX-2855:jonko,"Le référent confirme jonke et jonko comme formes de même sens (« prix, valeur »). Conserver les deux graphies."
 L57L70-SNK-116,tone,Amende,commerce,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
 L57L70-SNK-118,baraaje,Grâce divine,religion,valide_par_referent,graphie_a_verifier,,SNK-LEX-0213 baraji = grâce divine/bénédiction ; SNK-LEX-0214 barake = bénédiction. Forme candidate à préserver.
-L57L70-SNK-120,hadama,Adam,religion,valide_par_referent,graphie_a_verifier,,SNK-LEX-2528 Haadama = Adam ; longueur vocalique à vérifier.
+L57L70-SNK-120,hadama,Adam,religion,valide_par_referent,variante_regionale_confirmee,SNK-LEX-2528:Haadama,"Le référent confirme hadama et Haadama comme désignant le même nom propre (« Adam »). Conserver les deux graphies, sans normaliser la longueur vocalique."
 L57L70-SNK-123,xaranne,"Étude, leçon",ecole,valide_par_referent,variante_regionale_confirmee,,"Variante régionale confirmée par le référent : xaranne et xaranŋe ont le même sens (« étude, leçon »). Conserver les deux graphies ; aucune région précise n'est attribuée sans preuve."
 L57L70-SNK-124,xarannaana,Étudiant,ecole,valide_par_referent,variante_regionale_confirmee,,Variante régionale confirmée par le référent : xarannaana et xaranŋaana ont le même sens (« étudiant »). Répartition indiquée par le référent : xarannaana au Sénégal ; xaranŋaana au Mali. Conserver les deux formes et documenter la variation régionale.
 L57L70-SNK-125,xarawunde,Enseignant,ecole,valide_par_referent,graphie_a_verifier,,"SNK-LEX-5145 xaranŋunde = enseignement ; le candidat signifie enseignant, catégorie/sens à ne pas confondre."
