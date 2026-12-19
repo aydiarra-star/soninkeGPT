@@ -8,6 +8,7 @@ on:
       - "app.js"
       - "index.html"
       - "voice-config.js"
+      - "data/source/lexique-soninke-fr-base.csv"
       - "tests/voice.test.cjs"
       - "tests/ui.test.cjs"
       - ".github/workflows/validate-app.yml"
@@ -16,6 +17,7 @@ on:
       - "app.js"
       - "index.html"
       - "voice-config.js"
+      - "data/source/lexique-soninke-fr-base.csv"
       - "tests/voice.test.cjs"
       - "tests/ui.test.cjs"
       - ".github/workflows/validate-app.yml"
@@ -41,6 +43,27 @@ jobs:
         run: |
           node tests/voice.test.cjs
           node tests/ui.test.cjs
+      - name: Validate referent-approved lexical distinctions
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          with Path("data/source/lexique-soninke-fr-base.csv").open(encoding="utf-8-sig", newline="") as handle:
+              rows = {row["soninke"]: row for row in csv.DictReader(handle, delimiter=";")}
+          expected = {
+              "jinme": ("oiseau échassier", "valide_par_referent_linguistique"),
+              "jin-xulle": ("cigogne", "valide_par_referent"),
+              "bucce": ("jeune", "valide_par_referent"),
+              "buccene": ("les plus jeunes", "valide_par_referent"),
+          }
+          for form, (meaning, status) in expected.items():
+              assert form in rows, f"Forme absente : {form}"
+              assert rows[form]["francais"] == meaning, f"Sens incorrect pour {form}"
+              assert rows[form]["statut"] == status, f"Statut incorrect pour {form}"
+          assert rows["bucce"]["soninke"] != rows["buccene"]["soninke"]
+          print("4 distinctions lexicales validées.")
+          PY
+
       - name: Check HTML references and whitespace
         run: |
           test -s index.html
