@@ -186,24 +186,40 @@ def build(generate=False, limit=20, device="auto"):
                 retry_words.append(key(word))
     retry_word_set = set(retry_words)
 
-    # Le manifeste de validation humaine est la source durable des validations de lots.
-    validation_manifest = ROOT / "data/source/audio-batch-100-validation-2026-10-26.csv"
-    if validation_manifest.exists():
-        validated_urls = {
-            row.get("url", "").strip()
-            for row in rows(validation_manifest)
-            if row.get("url", "").strip()
-        }
-        for item in audio.values():
-            if item.get("url") not in validated_urls or key(item.get("text", "")) in retry_word_set:
-                continue
-            item["kind"] = "voice_clone_validated"
-            item["linguistic_validation"] = "validated_by_referent"
-            item["pronunciation_validation"] = "validated_by_linguistic_referent"
-            item["validation_prononciation"] = "validee_par_referent_linguistique"
-            item["validation_batch"] = "audio-batch-100-2026-10-26"
-            item["validation_date"] = "2026-10-26"
-            item["validated_by"] = "référent linguistique SoninkeGPT"
+    # Les manifests de validation humaine sont les sources durables des validations de lots.
+    validation_manifests = [
+        (
+            ROOT / "data/source/audio-batch-100-validation-2026-10-26.csv",
+            "audio-batch-100-2026-10-26",
+            "2026-10-26",
+        ),
+        (
+            ROOT / "data/source/audio-validation-referent-2026-12-19.csv",
+            "audio-validation-referent-2026-12-19",
+            "2026-12-19",
+        ),
+    ]
+    validated_urls = {}
+    for validation_path, batch_name, validation_date in validation_manifests:
+        if not validation_path.exists():
+            continue
+        for row in rows(validation_path):
+            url = row.get("url", "").strip()
+            if url:
+                validated_urls[url] = (batch_name, validation_date)
+
+    for item in audio.values():
+        validation = validated_urls.get(item.get("url"))
+        if not validation or key(item.get("text", "")) in retry_word_set:
+            continue
+        batch_name, validation_date = validation
+        item["kind"] = "voice_clone_validated"
+        item["linguistic_validation"] = "validated_by_referent"
+        item["pronunciation_validation"] = "validated_by_linguistic_referent"
+        item["validation_prononciation"] = "validee_par_referent_linguistique"
+        item["validation_batch"] = batch_name
+        item["validation_date"] = validation_date
+        item["validated_by"] = "référent linguistique SoninkeGPT"
     for normalized, item in audio.items():
         previous = previous_audio.get(normalized)
         if not previous or key(item.get("text", "")) in retry_word_set:
