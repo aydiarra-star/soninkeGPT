@@ -4406,6 +4406,9 @@ async function loadAllData() {
     pronounsCsv,
     validatedListCsv,
     numerationCsv,
+    voiceMemoryPayload,
+    unmappedAudioPayload,
+    guardPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4421,6 +4424,9 @@ async function loadAllData() {
     fetchTextSafe(PRONOUNS_URL),
     fetchTextSafe(VALIDATED_LIST_URL),
     fetchTextSafe(NUMERATION_URL),
+    fetchJsonSafe(VOICE_MEMORY_URL),
+    fetchJsonSafe("data/unmapped-audio.json"),
+    fetchJsonSafe(GUARD_URL),
   ]);
 
   const seenHeadwords = new Set();
@@ -4735,7 +4741,7 @@ async function loadAllData() {
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
   try {
-    const memory = await fetchJsonSafe("data/voice-memory.json");
+    const memory = voiceMemoryPayload;
     if (memory) {
       for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
         if (!item || !item.text || !item.url) continue;
@@ -4766,7 +4772,7 @@ async function loadAllData() {
   // 8 bis. WAV conservés sans correspondance lexicale : les rendre écoutables
   // dans l’onglet audio sans leur attribuer artificiellement un mot soninké.
   try {
-    const unmapped = await fetchJsonSafe("data/unmapped-audio.json");
+    const unmapped = unmappedAudioPayload;
     if (unmapped) {
       for (const item of (Array.isArray(unmapped) ? unmapped : [])) {
         if (!item || !item.text || !item.url) continue;
@@ -4780,7 +4786,7 @@ async function loadAllData() {
 
   // 9. Voix de référence : source unique de tous les contenus audio
   try {
-    const memory = await fetchJsonSafe(VOICE_MEMORY_URL);
+    const memory = voiceMemoryPayload;
     if (memory) {
       state.referenceVoice = {
         model: memory.model || "",
@@ -4805,7 +4811,7 @@ async function loadAllData() {
   // 11. Contrôle linguistique : formes écartées (jamais présentées comme soninké)
   loadGuard();
   try {
-    const payload = await fetchJsonSafe(GUARD_URL);
+    const payload = guardPayload;
     if (payload) {
       applyGuard(payload);
       try { localStorage.setItem("soninkegpt_guard_cache", JSON.stringify(payload)); } catch {}
