@@ -64,11 +64,12 @@ Autres points à vérifier :
 - `juura` : le référent valide « prier un saint, rechercher son intercession » ; cette nuance est conservée sans assimilation automatique à toute prière sur une tombe.
 - `xanne` : les quatre sens « cou », « voix », « langage » et « langue » sont validés.
 - `joppa` et `joppe` : les deux formes distinctes sont validées avec le sens « commencer » ; aucune différence d'usage supplémentaire n'est inférée.
+- Sous-lot 76–95 : `jakka` « charognard » est confirmé distinct de « dîme » ; `jinme` « oiseau échassier » et `jin-xulle` « cigogne » sont conservés comme formes distinctes ; `tooxe` est confirmé pour « venin » et « poisson » ; les deux sens de `yitte` (« arbre » et « médicament ») sont validés et séparés.
 
 ## Garde-fous
 
 - Les 137 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- 77 entrées ont été validées explicitement par le référent ; les 60 autres restent `a_verifier`.
+- 97 entrées ont été validées explicitement par le référent ; les 40 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
