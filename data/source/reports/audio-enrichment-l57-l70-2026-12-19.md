@@ -46,3 +46,9 @@ Le générateur actuel parcourt les CSV sous `data/` et normalise certaines grap
 ## Périmètre modifié
 
 La file audio, son validateur et ce rapport sont des outils de préparation. Aucun fichier WAV, `data/voice-memory.json`, lexique actif, grammaire ou fichier audio historique n'a été modifié.
+
+
+## Deuxième lot d'enregistrement
+- Ajout de `data/source/audio-recording-batch-02-l57-l70.csv` : 20 formes supplémentaires sans audio exact, soit 40 formes prêtes à enregistrer au total.
+- Le deuxième lot conserve les identifiants de la file principale et les chemins WAV de livraison ; le validateur vérifie désormais les deux lots de 20.
+- Aucun clip n'a été généré ou substitué : les prises attendues restent celles du référent.
