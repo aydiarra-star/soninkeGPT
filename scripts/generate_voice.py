@@ -60,7 +60,7 @@ def valid_wav(path):
         return False
 
 
-def build(generate=False, limit=20, device="auto"):
+def build(generate=False, limit=20, device="auto", validated_queue=None):
     vocabulary = {}
     translation_columns = (
         "francais", "français", "french", "traduction_fr_confirmee",
@@ -250,6 +250,26 @@ def build(generate=False, limit=20, device="auto"):
                 0, retry_rank[key(item["text"])]
             ) if key(item["text"]) in retry_rank else (1, key(item["text"]))
         )
+    # En mode lot contrôlé, n'autoriser que les formes explicitement validées
+    # dans le fichier de lot indiqué. Les autres CSV restent des sources lexicales,
+    # jamais une autorisation implicite de génération audio.
+    if validated_queue:
+        queue_path = ROOT / validated_queue
+        if not queue_path.is_file():
+            raise FileNotFoundError(f"File de validation introuvable : {queue_path}")
+        approved = set()
+        for row in rows(queue_path):
+            status = row.get("validation_status", row.get("statut", "")).strip().casefold()
+            word = next((row.get(column, "").strip() for column in
+                         ("soninke", "text", "lemme_corrige", "lemme")
+                         if row.get(column, "").strip()), "")
+            if word and status in {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent"}:
+                approved.add(key(word))
+        if not approved:
+            raise RuntimeError(f"Aucune forme explicitement validée dans {validated_queue} ; génération annulée.")
+        pending = [item for item in pending if key(item["text"]) in approved]
+        print(f"File validée : {len(approved)} formes approuvées ; {len(pending)} sans audio exact à générer.")
+
     if generate and pending:
         import numpy as np
         import soundfile as sf
@@ -349,7 +369,7 @@ def build(generate=False, limit=20, device="auto"):
                 writer.writerow(["soninke", "erreur"])
                 writer.writerows(failures)
             print(f"{len(failures)} échec(s) consignés dans {report.relative_to(ROOT)}.")
-        return build(False, limit, device)
+        return build(False, limit, device, validated_queue)
 
     memory = {
         "model": "k2-fsa/OmniVoice",
@@ -378,5 +398,9 @@ if __name__ == "__main__":
         "--device", choices=["auto", "cpu", "cuda", "mps"], default="auto",
         help="Périphérique d’inférence ; auto choisit CUDA, puis MPS, puis CPU.",
     )
+    parser.add_argument(
+        "--validated-queue", default=None,
+        help="CSV source autorisant la génération uniquement pour les formes dont validation_status est validé par le référent.",
+    )
     args = parser.parse_args()
-    build(args.generate, args.limit, args.device)
+    build(args.generate, args.limit, args.device, args.validated_queue)
