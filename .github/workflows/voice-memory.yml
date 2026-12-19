@@ -42,6 +42,12 @@ jobs:
       - name: Vérifier et indexer le lexique sans remplacer les audios existants
         run: python scripts/generate_voice.py
 
+      - name: Auditer la file validée avant toute génération
+        run: |
+          python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
+          python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
+          python scripts/validate_l57_l70_audio_queue.py
+
       - name: Cache Hugging Face model files
         uses: actions/cache@v4
         with:
