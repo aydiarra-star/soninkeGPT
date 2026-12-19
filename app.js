@@ -717,7 +717,7 @@ function buildSoninkePhraseSegments(phrase) {
     for (let end = words.length; end > i; end--) {
       const text = words.slice(i, end).join(" ");
       const info = findAudioInfo(text);
-      if (info) { match = { type: "audio", text, url: info.url, end }; break; }
+      if (info) { match = { type: "audio", text, url: info.url, kind: info.kind || (info.generated ? "generated_unreviewed" : "recorded"), end }; break; }
     }
     if (!match) return []; // Ne jamais étiqueter une phrase incomplète comme audio intégral.
     segments.push(match);
@@ -2966,8 +2966,13 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const fr = String(rawFr || "").trim();
   if (!snk) return "";
   const att = attestationOf(snk);
+  const directAudioInfo = findAudioInfo(snk);
   const fullSegments = buildSoninkePhraseSegments(snk);
-  const hasFullAudio = Boolean(att.audio || findAudioInfo(snk) || fullSegments.length > 0);
+  const hasFullAudio = Boolean(att.audio || directAudioInfo || fullSegments.length > 0);
+  const usesProvisionalAudio = Boolean(
+    (directAudioInfo && ["voice_clone_unreviewed", "generated_unreviewed"].includes(directAudioInfo.kind)) ||
+    fullSegments.some((segment) => ["voice_clone_unreviewed", "generated_unreviewed"].includes(segment.kind))
+  );
   const partialSegments = !hasFullAudio && snk.split(/\s+/).length > 1
     ? extractAvailableAudioSegments(snk)
     : [];
@@ -2976,13 +2981,17 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
     ? rawType
     : snk.split(/\s+/).length > 1 ? "phrase" : "mot";
   const fav = isFavorite(snk, fr);
-  const audioLabel = hasFullAudio ? "Écouter" : hasPartialAudio ? "Écouter les segments" : "Audio à venir";
+  const audioLabel = usesProvisionalAudio
+    ? "Écouter · synthèse à vérifier"
+    : hasFullAudio ? "Écouter" : hasPartialAudio ? "Écouter les segments" : "Audio à venir";
   const audioCls = hasFullAudio || hasPartialAudio ? "audio-play-btn" : "audio-play-btn audio-unavailable";
-  const audioTitle = hasFullAudio
-    ? `Écouter « ${snk} » avec la voix de référence`
-    : hasPartialAudio
-      ? `Lire dans l'ordre les segments audio disponibles de « ${snk} » ; certains mots n'ont pas encore d'enregistrement`
-      : `Aucun enregistrement complet pour « ${snk} » : aucun substitut synthétique n'est utilisé`;
+  const audioTitle = usesProvisionalAudio
+    ? `Écouter « ${snk} » avec une voix synthétique provisoire ; prononciation non validée par le référent`
+    : hasFullAudio
+      ? `Écouter « ${snk} » avec la voix enregistrée de référence`
+      : hasPartialAudio
+        ? `Lire dans l'ordre les segments audio disponibles de « ${snk} » ; certains mots n'ont pas encore d'enregistrement`
+        : `Aucun enregistrement complet pour « ${snk} » : aucun substitut synthétique n'est utilisé`;
   const partialHtml = partialSegments.map((seg) => {
     const w = esc(seg.text);
     const t = `Écouter « ${w} » avec la voix de référence`;
@@ -4383,6 +4392,8 @@ async function loadAllData() {
         text: row.text,
         url,
         francais: matchedEntry ? matchedEntry.francais : (/phrase de test/i.test(row.source || "") ? "Phrase audio validée par le référent" : ""),
+        kind: "recorded",
+        pronunciation_validation: "historical_manifest_record",
       };
       audioList.push(info);
       if (!state.audioByWord.has(key)) state.audioByWord.set(key, info);
