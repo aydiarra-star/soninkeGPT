@@ -78,7 +78,9 @@
     if (!["listen", "repeat"].includes(type)) return "";
     const source = coverage === "segments-complets"
       ? "les segments audio de référence, dans l’ordre"
-      : "l’enregistrement audio de référence";
+      : coverage === "segments-partiels"
+        ? "les segments audio disponibles (lecture partielle uniquement)"
+        : "l’enregistrement audio de référence";
     return type === "listen"
       ? `Écoutez attentivement ${source}.`
       : `Écoutez ${source}, puis répétez à voix haute.`;
