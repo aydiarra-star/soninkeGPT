@@ -1,0 +1,21 @@
+queue_id,candidate_ids,soninke,francais,categorie,audio_file_a_livrer,format_attendu,statut_enregistrement
+L57L70-AUD-001,L57L70-SNK-001,taane,Enclume,objet,audio/l57-l70/L57L70-AUD-001.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-002,L57L70-SNK-002,taaxaade,"Siège, chaise",objet,audio/l57-l70/L57L70-AUD-002.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-003,L57L70-SNK-003,taballe,Grand tambour de cérémonie,objet,audio/l57-l70/L57L70-AUD-003.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-005,L57L70-SNK-005,befe,Couloir-antichambre des maisons de village,objet,audio/l57-l70/L57L70-AUD-005.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-007,L57L70-SNK-007,buki,"Livre, bouquin",objet,audio/l57-l70/L57L70-AUD-007.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-008,L57L70-SNK-008,bundanne,Arc,objet,audio/l57-l70/L57L70-AUD-008.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-011,L57L70-SNK-011,yokke,"Bagage, ustensile",objet,audio/l57-l70/L57L70-AUD-011.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-014,L57L70-SNK-014,jonge,Toit,objet,audio/l57-l70/L57L70-AUD-014.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-015,L57L70-SNK-015,jooxe,"Toilettes, WC",objet,audio/l57-l70/L57L70-AUD-015.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-016,"L57L70-SNK-016;L57L70-SNK-024",texe,Natte (≠ texe « fermer »),objet,audio/l57-l70/L57L70-AUD-016.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-017,L57L70-SNK-017,xarallenme,"Apprenti, élève",famille,audio/l57-l70/L57L70-AUD-017.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-019,L57L70-SNK-019,tangi,Pêcher,verbe,audio/l57-l70/L57L70-AUD-019.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-020,L57L70-SNK-020,tanpi,Se fatiguer,verbe,audio/l57-l70/L57L70-AUD-020.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-021,L57L70-SNK-021,tawo,"Avoir chaud, être chaud (emploi rapproché : échauffer)",verbe,audio/l57-l70/L57L70-AUD-021.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-022,L57L70-SNK-022,tere,Marcher,verbe,audio/l57-l70/L57L70-AUD-022.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-023,L57L70-SNK-023,terinka,Écouter,verbe,audio/l57-l70/L57L70-AUD-023.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-024,L57L70-SNK-025,texi,Être fermé,verbe,audio/l57-l70/L57L70-AUD-024.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-025,L57L70-SNK-026,texu,Tousser,verbe,audio/l57-l70/L57L70-AUD-025.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-026,"L57L70-SNK-027;L57L70-SNK-092",ti,Dire,verbe,audio/l57-l70/L57L70-AUD-026.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer
+L57L70-AUD-027,L57L70-SNK-028,timi,Jouer d'un instrument de musique (≠ timi « sentir »),verbe,audio/l57-l70/L57L70-AUD-027.wav,"WAV PCM mono; voix du référent; prise isolée naturelle",a_enregistrer

@@ -20,11 +20,31 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 vm.runInContext(`
-state.audioByWord.set(normalizeWord('daga'), {url:'audio/daga.wav'});
-state.audioByWord.set(normalizeWord('goli'), {url:'audio/goli.wav'});
+state.audioByWord.set(normalizeAudioKey('daga'), {url:'audio/daga.wav'});
+state.audioByWord.set(normalizeAudioKey('goli'), {url:'audio/goli.wav'});
 `, sandbox);
 const evaluate = text => vm.runInContext(text, sandbox);
-assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
+  // Identité audio stricte : les graphies ñ et ɲ ne se confondent jamais.
+  assert.notEqual(evaluate("normalizeAudioKey('xaña')"), evaluate("normalizeAudioKey('xaɲa')"));
+  assert.equal(evaluate("normalizeAudioKey('Xaña')"), evaluate("normalizeAudioKey('xaña')"));
+  evaluate("state.audioByWord.set(normalizeAudioKey('xaña'), {url:'audio/xana.wav', text:'xaña'})");
+  evaluate("state.audioByWord.set(normalizeAudioKey('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+  assert.equal(evaluate("findAudioInfo('xaña').url"), 'audio/xana.wav');
+  assert.equal(evaluate("findAudioInfo('xaɲa').url"), 'audio/xanya.wav');
+  evaluate("state.audioByWord.delete(normalizeAudioKey('xaña')); state.audioByWord.delete(normalizeAudioKey('xaɲa'))");
+  evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaña'), {url:'audio/xana.wav', text:'xaña'})");
+  evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+  assert.equal(evaluate("findAudioInfo('xaña')"), null,
+    'Un repli phonétique ambigu ne doit choisir aucun clip arbitrairement');
+  assert.equal(evaluate("findAudioInfo('xaɲa')"), null,
+    'Une seconde graphie partageant la même clé phonétique doit rester sans repli arbitraire');
+  evaluate("state.audioByWord.set(normalizeAudioKey('xanu'), {url:'audio/generated/xanu.wav', text:'xanu', kind:'voice_clone_unreviewed'})");
+  const provisionalMarkup = evaluate("renderSoninkePair('xanu', 'aimer', 'mot')");
+  assert(provisionalMarkup.includes('Écouter · synthèse à vérifier'),
+    'Une voix clonée non validée doit être signalée comme synthèse à vérifier');
+  assert(provisionalMarkup.includes('prononciation non validée par le référent'),
+    'Le bouton ne doit pas présenter une synthèse comme un enregistrement authentique');
+  assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);
 assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu goli').length"), 2,

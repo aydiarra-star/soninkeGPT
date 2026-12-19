@@ -1,0 +1,58 @@
+name: Validate Soninke referent candidate lot
+
+on:
+  pull_request:
+    paths:
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/reports/audit-initial-lot-l57-l70-2026-12-19.md"
+      - "scripts/validate_l57_l70_candidate_lot.py"
+      - "data/source/reports/tri-lot-lexical-2026-12-18.md"
+      - "data/source/reports/audit-second-pass-collisions-glosses-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-troisieme-passe-candidats-sans-equivalent-direct-2026-12-18.md"
+      - "data/source/reports/audit-complementaire-lot-referent-2026-12-18.md"
+      - "data/source/reports/audit-thematique-religion-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-verbes-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-animaux-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-anatomie-expressions-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-temps-nature-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-objets-alimentation-lot-69-2026-12-18.md"
+      - "data/source/reports/audit-thematique-famille-salutations-fonctions-lot-69-2026-12-18.md"
+      - "scripts/validate_referent_candidate_lot.py"
+      - "data/source/audio-enrichment-queue-l57-l70-2026-12-19.csv"
+      - "data/source/audio-indexed-files-audit-l57-l70-2026-12-19.csv"
+      - "data/source/reports/audio-indexed-files-audit-l57-l70-2026-12-19.md"
+      - "data/source/audio-recording-batch-01-l57-l70.csv"
+      - "data/source/audio-recording-batch-02-l57-l70.csv"
+      - "data/source/reports/audio-enrichment-l57-l70-2026-12-19.md"
+      - "scripts/validate_l57_l70_audio_queue.py"
+      - "scripts/generate_voice.py"
+      - "app.js"
+      - "tests/voice.test.cjs"
+      - ".github/workflows/validate-referent-candidate-lot.yml"
+      - ".github/workflows/voice-memory.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-candidate-lot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate historical 69-candidate register and safeguards
+        run: python scripts/validate_referent_candidate_lot.py
+      - name: Validate L57-L70 candidate intake and non-promotion safeguards
+        run: python scripts/validate_l57_l70_candidate_lot.py
+      - name: Validate audio recording queue for referent-approved forms
+        run: python scripts/validate_l57_l70_audio_queue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Test strict audio identity and voice lookup
+        run: node tests/voice.test.cjs
+      - name: Check voice generator syntax
+        run: python -m py_compile scripts/generate_voice.py

@@ -34,11 +34,40 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          # En workflow_dispatch, utiliser la branche choisie dans le sélecteur GitHub.
+          # Le lot généré reste ensuite proposé dans une PR distincte vers main.
+          ref: ${{ github.ref }}
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
+      - name: Précontrôles de sécurité avant génération
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED_REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$SELECTED_REF" = "refs/heads/main" ]; then
+            echo "::error::Lancer le lot depuis la branche de travail corrigée, pas depuis main."
+            exit 1
+          fi
+          python -m py_compile scripts/generate_voice.py
+          python - <<'PY'
+          import pathlib, wave
+          script = pathlib.Path("scripts/generate_voice.py").read_text(encoding="utf-8")
+          if 'unicodedata.normalize("NFC"' not in script or 'replace("ñ", "ɲ")' in script:
+              raise SystemExit("Identité audio stricte absente : génération interrompue.")
+          for name in ("audio/snk-00054.wav", "audio/snk-00258.wav"):
+              path = pathlib.Path(name)
+              if not path.is_file():
+                  raise SystemExit(f"Référence vocale manquante : {name}")
+              with wave.open(str(path), "rb") as wav:
+                  if wav.getnframes() < 1 or wav.getframerate() < 1 or wav.getnchannels() < 1:
+                      raise SystemExit(f"Référence vocale WAV invalide : {name}")
+                  if wav.getcomptype() != "NONE":
+                      raise SystemExit(f"Référence vocale non-PCM : {name}")
+          print("Identité audio stricte et deux références vocales présentes.")
+          PY
       - name: Vérifier et indexer le lexique sans remplacer les audios existants
         run: python scripts/generate_voice.py
 
@@ -47,6 +76,14 @@ jobs:
         with:
           path: ~/.cache/huggingface/hub
           key: omnivoice-hf-${{ runner.os }}-k2-fsa-OmniVoice-v1
+
+      - name: Tester l'identité audio et le lecteur avant génération
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Valider les correspondances audio strictes
+        run: node tests/voice.test.cjs
 
       - name: Installer OmniVoice et les dépendances audio
         run: |

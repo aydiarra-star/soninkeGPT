@@ -45,10 +45,14 @@ sans enregistrement exact. Cela ne constitue PAS une couverture vocale complète
 
 `python scripts/generate_voice.py --generate` utilise exclusivement
 `k2-fsa/OmniVoice`, la langue `soninke`, `snk-00054.wav` (« Daga goli ») et
-`snk-00258.wav` (« Li taxu »). Il exige CUDA et vérifie la langue déclarée par le
-modèle avant toute génération. Les WAV originaux ne sont jamais écrasés.
+`snk-00258.wav` (« Li taxu »). Il sélectionne CUDA, MPS ou CPU selon les capacités disponibles et vérifie la
+langue déclarée par le modèle avant toute génération. La disponibilité réelle du
+soninké dans la version du modèle doit être confirmée à l'exécution ; en cas
+d'absence de prise en charge déclarée, la génération s'arrête sans créer de WAV. Les WAV originaux ne sont jamais écrasés.
 Les nouveaux WAV sont des **clones générés, non des enregistrements authentiques** ;
-leur prononciation doit être écoutée et validée par le référent.
+leur prononciation doit être écoutée et validée par le référent. Tant que ce contrôle
+n'est pas réalisé, l'interface doit afficher explicitement « Écouter · synthèse à
+vérifier » et ne jamais les présenter comme des enregistrements du référent.
 
 Le workflow `voice-memory.yml` reconstruit automatiquement la file après un ajout
 CSV sur main. Pour activer le lot neuronal, provisionner un runner isolé
@@ -64,3 +68,17 @@ entrent ainsi automatiquement dans la mémoire, mais leur audio n'existe qu'apr�
 une génération réussie ou la fourniture d'un enregistrement validé.
 
 Tests : `node tests/voice.test.cjs` ; `python scripts/generate_voice.py`.
+
+
+## Mode provisoire sans nouvel enregistrement du référent
+
+Le projet peut préparer une voix synthétique provisoire à partir des deux références
+historiques déjà présentes, sans demander de nouvelle prise de voix. Ce mode reste
+strictement expérimental : il ne constitue pas une prononciation validée, ne doit
+pas être mélangé visuellement aux enregistrements authentiques et ne doit pas être
+utilisé pour arbitrer une variante régionale. Les clips portant
+`kind: voice_clone_unreviewed` sont désormais explicitement signalés dans
+l'interface comme « synthèse à vérifier ». Aucun traitement de masse ne doit être
+lancé tant que la prise en charge du soninké et la qualité de sortie n'ont pas été
+contrôlées sur un petit échantillon isolé. Les WAV historiques et les graphies
+régionales restent intacts.
