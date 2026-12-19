@@ -1,0 +1,51 @@
+candidate_id,soninke,francais,categorie_proposee,validation_status,triage_status,active_variant_targets,audit_note
+L57L70-SNK-005,befe,Couloir-antichambre des maisons de village,objet,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié dans le contrôle de forme ; conserver comme candidate.
+L57L70-SNK-007,buki,"Livre, bouquin",objet,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié ; conserver comme candidate.
+L57L70-SNK-008,bundanne,Arc,objet,valide_par_referent,graphie_a_verifier,,"SNK-LEX-0605 bundanŋe = arc ; glose identique, graphies distinctes. Vérifier la distinction n/ŋ."
+L57L70-SNK-014,jonge,Toit,objet,valide_par_referent,variante_deja_declaree,SNK-LEX-2850:jonga,SNK-LEX-2850 jonga déclare déjà jonge comme variante ; pas de doublon à créer.
+L57L70-SNK-016,texe,Natte (≠ texe « fermer »),objet,valide_par_referent,homonyme_a_preserver,,Deux sens validés dans le lot (natte / fermer) ; vérifier les deux usages et conserver les catégories distinctes.
+L57L70-SNK-017,xarallenme,"Apprenti, élève",famille,valide_par_referent,graphie_a_verifier,,"SNK-LEX-5139 xarallenma = étudiant, disciple ; la glose apprenti/élève est proche mais non identique."
+L57L70-SNK-021,tawo,"Avoir chaud, être chaud (emploi rapproché : échauffer)",verbe,valide_par_referent,variante_deja_declaree,SNK-LEX-4740:tewo,SNK-LEX-4740 tewo déclare tawo comme variante ; même emploi confirmé par le référent.
+L57L70-SNK-024,texe,Fermer (≠ texe « natte »),verbe,valide_par_referent,homonyme_a_preserver,,Deux sens validés dans le lot (natte / fermer) ; vérifier les deux usages et conserver les catégories distinctes.
+L57L70-SNK-028,timi,Jouer d'un instrument de musique (≠ timi « sentir »),verbe,valide_par_referent,homonyme_a_preserver,,Le référent distingue jouer d'un instrument de sentir ; préserver les deux sens.
+L57L70-SNK-031,toori,Introniser,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
+L57L70-SNK-035,xamu,Traire,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
+L57L70-SNK-038,xaña,Chasser (du gibier),verbe,valide_par_referent,graphie_a_verifier,,"SNK-LEX-5129 xaɲa = chasser ; graphie très proche mais ñ/ɲ doit être vérifié, ne pas normaliser."
+L57L70-SNK-040,xayi,Envoyer,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
+L57L70-SNK-048,bori,Attacher un chameau,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
+L57L70-SNK-053,burunjaaji,Mal attacher,verbe,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement de forme proche détecté dans le contrôle ; candidate distincte.
+L57L70-SNK-060,jewo,"Se dépêcher, faire vite",verbe,valide_par_referent,variante_deja_declaree,SNK-LEX-2743:jawo,SNK-LEX-2743 jawo déclare déjà jewo comme variante ; sens compatible.
+L57L70-SNK-061,jigijappe,Bégayer,verbe,valide_par_referent,graphie_a_verifier,,SNK-LEX-2794 jigijapa = bégayer ; SNK-LEX-2796 jigijape = fait de bégayer. Vérifier la gémination pp.
+L57L70-SNK-063,joppa,Commencer quelque chose,verbe,valide_par_referent,graphie_a_verifier,,SNK-LEX-2873 jopa = commencer ; référent valide joppa et joppe comme formes distinctes. Ne pas fusionner.
+L57L70-SNK-064,joppe,Commencer,verbe,valide_par_referent,nouvelle_entree_candidate,,Sens commencer validé ; ne pas assimiler automatiquement à jopa/joppa.
+L57L70-SNK-067,tene,Front,anatomie,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié ; conserver comme candidate.
+L57L70-SNK-069,xume,Joue,anatomie,valide_par_referent,variante_deja_declaree,SNK-LEX-0289:xoume,SNK-LEX-0289 xoume déclare xume comme variante ; sens joue identique.
+L57L70-SNK-071,xanne,Cou ; voix ; langage ; langue,anatomie,valide_par_referent,variante_deja_declaree,SNK-LEX-0293:xanné,"SNK-LEX-0293 xanné déclare xanne comme variante pour cou ; autres sens (voix, langage, langue) validés par le référent."
+L57L70-SNK-078,jin-xulle,Cigogne,animal,valide_par_referent,nouvelle_entree_candidate,,Forme et sens cigogne validés ; garder distinct de jinme (oiseau échassier).
+L57L70-SNK-088,xaye,Frais,nature,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé par la forme seule.
+L57L70-SNK-094,xanma,Dessus,particule,valide_par_referent,variante_deja_declaree,SNK-LEX-3019:kanma,SNK-LEX-3019 kanma déclare xanma comme variante ; sens dessus/sur identique.
+L57L70-SNK-095,tinne,"Derrière (d'un animal, d'une personne) ; tronc d'arbre",particule,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent confirmé ; conserver les deux sens fournis (arrière / tronc).
+L57L70-SNK-097,yo,Oui,particule,valide_par_referent,variante_deja_declaree,SNK-LEX-5527:yobo,SNK-LEX-5527 yobo déclare yo comme variante ; sens oui identique.
+L57L70-SNK-098,yogo,Un certain,particule,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
+L57L70-SNK-101,baawo (var. bawoni),"Parce que, car",particule,valide_par_referent,nouvelle_entree_candidate,,"Forme composée avec variante fournie ; préserver littéralement baawo et bawoni, sans normalisation."
+L57L70-SNK-105,bane,Chez,particule,valide_par_referent,graphie_a_verifier,,SNK-LEX-0211 banŋe = chez/vers/côté ; sens proche mais graphie n/ŋ à vérifier.
+L57L70-SNK-109,tugume,Cadet,famille,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
+L57L70-SNK-110,aliyatiime,Orphelin,famille,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent détecté ; conserver la forme fournie.
+L57L70-SNK-111,aaxi,Frères et sœurs,famille,valide_par_referent,graphie_a_verifier,,SNK-LEX-0873 waxi et SNK-LEX-4942 waaxi = frère/sœur ; initiale a/w à vérifier avec le référent.
+L57L70-SNK-112,yaxi,Marié(e),famille,valide_par_referent,graphie_a_verifier,,SNK-LEX-5457 yaxu = mariage/lien conjugal et SNK-LEX-0072 yexi = marier ; état « marié(e) » à distinguer.
+L57L70-SNK-113,bucce,Jeune,famille,valide_par_referent,graphie_a_verifier,,"SNK-LEX-0264 bucine = petit/peu/jeune ; graphie différente, sens proche. buccene reste distinct."
+L57L70-SNK-115,jonke,Prix,commerce,valide_par_referent,graphie_a_verifier,,"SNK-LEX-2855 jonko = prix/valeur ; sens identique, finale e/o à vérifier."
+L57L70-SNK-116,tone,Amende,commerce,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
+L57L70-SNK-118,baraaje,Grâce divine,religion,valide_par_referent,graphie_a_verifier,,SNK-LEX-0213 baraji = grâce divine/bénédiction ; SNK-LEX-0214 barake = bénédiction. Forme candidate à préserver.
+L57L70-SNK-120,hadama,Adam,religion,valide_par_referent,graphie_a_verifier,,SNK-LEX-2528 Haadama = Adam ; longueur vocalique à vérifier.
+L57L70-SNK-123,xaranne,"Étude, leçon",ecole,valide_par_referent,graphie_a_verifier,,SNK-LEX-5143 xaranŋe = lecture/étude/enseignement ; vérifier la graphie ŋ.
+L57L70-SNK-124,xarannaana,Étudiant,ecole,valide_par_referent,graphie_a_verifier,,SNK-LEX-5142 xaranŋaana = celui qui apprend ; vérifier la graphie ŋ et le sens étudiant.
+L57L70-SNK-125,xarawunde,Enseignant,ecole,valide_par_referent,graphie_a_verifier,,"SNK-LEX-5145 xaranŋunde = enseignement ; le candidat signifie enseignant, catégorie/sens à ne pas confondre."
+L57L70-SNK-127,teppu,Chaussure,vetement_agriculture_temps_emotion,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié ; conserver comme candidate.
+L57L70-SNK-130,jonu,La première culture,vetement_agriculture_temps_emotion,valide_par_referent,sens_a_documenter,,SNK-LEX-2885 joŋu = alliance/labour ; forme proche mais sens première culture différent. Ne pas fusionner.
+L57L70-SNK-133,gacce,Honte,vetement_agriculture_temps_emotion,valide_par_referent,graphie_a_verifier,,SNK-LEX-2282 gace = honte/déshonneur ; vérifier la gémination cc.
+L57L70-SNK-134,buga,Vanité,vetement_agriculture_temps_emotion,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement sémantique suffisamment étayé.
+L57L70-SNK-135,bexiile,Avare,vetement_agriculture_temps_emotion,valide_par_referent,nouvelle_entree_candidate,,Aucun rapprochement pertinent identifié ; conserver comme candidate.
+L57L70-SNK-136,toxono,Laisser,verbe,valide_par_referent,nouvelle_entree_candidate,,Forme distincte de toxo ; sens laisser validé par le référent.
+L57L70-SNK-137,gaga,Vendre,verbe,valide_par_referent,graphie_a_verifier,,"SNK-LEX-0179 gage = vendre ; sens identique mais forme gaga validée. Vérifier la finale, sans fusion."
+L57L70-SNK-138,buccene,Les plus jeunes,famille,valide_par_referent,graphie_a_verifier,,SNK-LEX-0264 bucine = jeune ; le référent distingue bucce (jeune) et buccene (les plus jeunes). Préserver les deux formes.
