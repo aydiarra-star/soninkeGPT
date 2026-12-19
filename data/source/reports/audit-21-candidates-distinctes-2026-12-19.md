@@ -26,7 +26,7 @@ Une proximité de traduction française permet de repérer une piste, pas de dé
 | `tugume` — « cadet » | `SNK-LEX-0850 dogo`, `SNK-LEX-5327 xoxone` — « cadet » | Même sens français, mais aucune proximité formelle convaincante. | Synonymie possible, pas doublon ; garder comme candidate distincte. |
 | `aliyatiime` — « orphelin » | `SNK-LEX-0194 baaye`, `SNK-LEX-2378 gigire` — « orphelin » | Synonymes français possibles ; formes distinctes. | Candidate distincte ; ne pas fusionner. |
 | `tone` — « amende » | `SNK-LEX-1682 diya` — « amende, alliance, prix du sang » ; `SNK-LEX-4816 tonŋe` — « amende / association » | `tonŋe` est une forme proche avec le même sens « amende » ; la relation `tone/tonŋe` mérite une vérification orthographique. | Priorité de validation ; ne pas normaliser `n` en `nŋ` ni déclarer une variante sans confirmation. |
-| `toxono` — « laisser » | `SNK-LEX-0012 diambe`, `SNK-LEX-0068 wara` — « laisser » | Sens français partagé, mais les formes et nuances sont différentes. Le référent a précisé que `toxono` est une forme distincte de `toxo`. | Conserver `toxono` comme candidate distincte ; ne pas assimiler à `wara` ou `diam​​be`. |
+| `toxono` — « laisser » | `SNK-LEX-0012 diambe`, `SNK-LEX-0068 wara` — « laisser » | Sens français partagé, mais les formes et nuances sont différentes. Le référent a précisé que `toxono` est une forme distincte de `toxo`. | Conserver `toxono` comme candidate distincte ; ne pas assimiler à `wara` ou `diambe`. |
 
 ## Candidates sans rapprochement suffisamment probant
 
