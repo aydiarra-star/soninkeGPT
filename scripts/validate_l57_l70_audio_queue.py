@@ -29,3 +29,16 @@ for row in rows:
         assert row["kind_audio"], f"Type audio absent pour {row['soninke']}"
 print(f"OK: {len(rows)} formes lexicales uniques; {counts['audio_exact_indexe_a_controler']} clips exacts à contrôler; {counts['a_enregistrer_par_referent']} enregistrements référent à réaliser.")
 print("Aucun WAV n'est généré, modifié ou validé par ce contrôle.")
+
+BATCH_PATH = ROOT / "data/source/audio-recording-batch-01-l57-l70.csv"
+with BATCH_PATH.open(encoding="utf-8-sig", newline="") as handle:
+    batch = list(csv.DictReader(handle))
+assert len(batch) == 20, f"Le premier lot doit contenir 20 formes, reçu: {len(batch)}"
+queue_by_id = {r["queue_id"]: r for r in rows}
+assert len({r["queue_id"] for r in batch}) == 20, "Identifiants dupliqués dans le premier lot"
+for row in batch:
+    source = queue_by_id.get(row["queue_id"])
+    assert source, f"Forme absente de la file principale: {row['queue_id']}"
+    assert source["statut_audio"] == "a_enregistrer_par_referent", f"Audio déjà indexé ou statut inattendu: {row['soninke']}"
+    assert row["audio_file_a_livrer"].startswith("audio/l57-l70/"), f"Chemin de livraison inattendu: {row['audio_file_a_livrer']}"
+print(f"OK: premier lot de {len(batch)} enregistrements relié à la file principale.")
