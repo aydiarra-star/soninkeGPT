@@ -5,8 +5,8 @@
 Le lot transmis contient **136 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
 
 Répartition du fichier :
-- Objets, équipements et lieux : 16
-- Verbes : 50
+- Objets, équipements et lieux : 17
+- Verbes : 49
 - Corps et santé : 7
 - Animaux : 7
 - Nature, plantes et qualités : 11
@@ -58,7 +58,7 @@ Autres points à vérifier :
 ## Garde-fous
 
 - Les 136 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- Les 35 premières entrées ont été validées explicitement par le référent ; les 101 autres restent `a_verifier`.
+- 36 entrées (les 35 premières du lot initial et l’ajout `toxono`) ont été validées explicitement par le référent ; les 100 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
