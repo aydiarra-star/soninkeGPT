@@ -224,7 +224,7 @@ function isExcludedForm(form) {
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
-  if (state.entries.some((e) => normalizeWord(e.soninke) === key)) return true;
+  if (state.entries.some((e) => normalizeAudioKey(e.soninke) === key)) return true;
   if (PHRASEBOOK.some((p) => normalizeWord(p.snk) === key || p.alt.some((a) => normalizeWord(a) === key))) return true;
   if (state.samples.some((s) => normalizeWord(s.soninke) === key)) return true;
   if (findAudioInfo(span)) return true;
@@ -232,7 +232,7 @@ function isAttestedSoninkeSpan(span) {
   const impfMatch = key.match(/^(.+?[aeiou])n([aeiou])$/);
   if (impfMatch && impfMatch[1].slice(-1) === impfMatch[2]) {
     const stem = impfMatch[1];
-    if (state.entries.some((e) => /verbe/i.test(e.categorie || "") && normalizeWord(e.soninke) === stem)) {
+    if (state.entries.some((e) => /verbe/i.test(e.categorie || "") && normalizeAudioKey(e.soninke) === stem)) {
       return true;
     }
   }
@@ -248,7 +248,7 @@ function attestationOf(form) {
   if (isExcludedForm(form)) return { level: "excluded", ...ATTESTATION.excluded };
 
   // 1. Entrée lexicale (validée par le référent, corpus, ou source externe)
-  const entry = state.entries.find((e) => normalizeWord(e.soninke) === key);
+  const entry = state.entries.find((e) => normalizeAudioKey(e.soninke) === key);
   if (entry) {
     const statut = String(entry.statut || "");
     const level = /valide_par_referent|fourni_par_referent/i.test(statut)
@@ -407,6 +407,22 @@ function esc(text) {
   return String(text || "").replace(/[&<>"']/g, (ch) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   }[ch]));
+}
+
+function normalizeAudioKey(value) {
+  return String(value || "")
+    .normalize("NFC")
+    .replace(/[’‘]/g, "'")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("fr");
+}
+
+function registerAudioOrtho(key, info) {
+  if (!key) return;
+  const existing = state.audioByOrtho.get(key) || [];
+  if (!existing.some((item) => item.url === info.url)) existing.push(info);
+  state.audioByOrtho.set(key, existing);
 }
 
 function normalizeWord(value) {
@@ -577,24 +593,28 @@ function ensureAudioUnlocked() {
 // ── Recherche d'un audio WAV intégré exact ou par mot ──
 // Toutes les lectures audio passent par cet index unique : la voix de référence.
 function findAudioInfo(word) {
-  const key = normalizeWord(word);
+  const key = normalizeAudioKey(word);
   if (!key) return null;
   if (state.audioByWord.has(key)) return state.audioByWord.get(key);
   if (state.audioByVariant.has(key)) return state.audioByVariant.get(key);
   const ortho = normalizeSoninkeOrtho(word);
-  if (ortho && state.audioByOrtho.has(ortho)) return state.audioByOrtho.get(ortho);
-  // Variantes de graphie déjà indexées (variantes lexicales, formes fléchies)
+  if (ortho) {
+    const matches = state.audioByOrtho.get(ortho) || [];
+    if (matches.length === 1) return matches[0];
+  }
+  // Les alias phonétiques ne sont utilisés que si une seule identité audio correspond.
   for (const candidate of audioAliasKeys(word)) {
     if (state.audioByWord.has(candidate)) return state.audioByWord.get(candidate);
     if (state.audioByVariant.has(candidate)) return state.audioByVariant.get(candidate);
     const o = normalizeSoninkeOrtho(candidate);
-    if (o && state.audioByOrtho.has(o)) return state.audioByOrtho.get(o);
+    const matches = o ? (state.audioByOrtho.get(o) || []) : [];
+    if (matches.length === 1) return matches[0];
   }
   return null;
 }
 
 function audioAliasKeys(word) {
-  const base = normalizeWord(word);
+  const base = normalizeAudioKey(word);
   const keys = new Set();
   if (!base) return [];
   const stem = base.replace(/[- ](ye|nde|ŋe|nke)$/, "");
@@ -801,7 +821,7 @@ function soninkeForms(markdownText) {
   return unique.filter((form) => !isExcludedForm(form) && (findAudioInfo(form) ||
     buildSoninkePhraseSegments(form).length > 0 ||
     PHRASEBOOK.some(p => [p.snk, ...p.alt].some(x => normalizeWord(x) === normalizeWord(form))) ||
-    state.entries.some(e => normalizeWord(e.soninke) === normalizeWord(form)) ||
+    state.entries.some(e => normalizeAudioKey(e.soninke) === normalizeWord(form)) ||
     (form.split(/\s+/).length > 1 && unattestedTokensOf(form).length === 0)));
 }
 
@@ -891,14 +911,14 @@ function glossSoninkeSpans(form) {
     for (let end = Math.min(words.length, i + 4); end > i; end--) {
       const span = words.slice(i, end).join(" ");
       const key = normalizeWord(span);
-      const entry = state.entries.find((e) => normalizeWord(e.soninke) === key && !isExcludedForm(e.soninke));
+      const entry = state.entries.find((e) => normalizeAudioKey(e.soninke) === key && !isExcludedForm(e.soninke));
       if (entry) { parts.push(`${span} = ${entry.francais.split(";")[0]}`); i = end; matched = true; break; }
       const pron = SONINKE_PRONOUNS.find((p) => p.short === span || p.long === span);
       if (pron) { parts.push(`${span} = ${pron.fr[0]}`); i = end; matched = true; break; }
       if (markerGloss[key] !== undefined) { parts.push(`${span} = ${markerGloss[key]}`); i = end; matched = true; break; }
       const elided = span.match(/^(n'|m'|l'|ŋ')(\S+)$/);
       if (elided) {
-        const sub = state.entries.find((e) => normalizeWord(e.soninke) === normalizeWord(elided[2]) && !isExcludedForm(e.soninke));
+        const sub = state.entries.find((e) => normalizeAudioKey(e.soninke) === normalizeWord(elided[2]) && !isExcludedForm(e.soninke));
         if (sub) { parts.push(`${span} = ${sub.francais.split(";")[0]} (avec particule ${elided[1]})`); i = end; matched = true; break; }
       }
     }
@@ -912,7 +932,7 @@ function explainFrench(text) {
   return forms.map(form => {
     const key = normalizeWord(form);
     const phrases = PHRASEBOOK.filter(p => [p.snk, ...p.alt].some(x => normalizeWord(x) === key)).map(p => p.fr);
-    const meanings = state.entries.filter(e => normalizeWord(e.soninke) === key && !isExcludedForm(e.soninke)).map(e => e.francais);
+    const meanings = state.entries.filter(e => normalizeAudioKey(e.soninke) === key && !isExcludedForm(e.soninke)).map(e => e.francais);
     const direct = [...new Set([...phrases, ...meanings])];
     if (direct.length) return `${form} → ${direct.join(" ; ")}`;
     if (form.split(/\s+/).length > 1) {
@@ -1440,7 +1460,7 @@ function lookupTerm(term) {
 
   for (const e of state.entries) {
     if (isExcludedForm(e.soninke)) continue;
-    const snk = normalizeWord(e.soninke);
+    const snk = normalizeAudioKey(e.soninke);
     const snkLexicalKey = normalizeLexicalKey(e.soninke);
     const snkOrtho = normalizeSoninkeOrtho(e.soninke);
     const frFull = normalizeWord(e.francais);
@@ -1604,7 +1624,7 @@ function isComposedTokenAttested(token) {
 function isKnownLexicalSpan(token) {
   const key = normalizeWord(token);
   if (!key) return false;
-  if (state.entries.some((e) => !isExcludedForm(e.soninke) && normalizeWord(e.soninke) === key)) return true;
+  if (state.entries.some((e) => !isExcludedForm(e.soninke) && normalizeAudioKey(e.soninke) === key)) return true;
   if (PHRASEBOOK.some((p) => [p.snk, ...(p.alt || [])].some((form) => normalizeWord(form) === key))) return true;
   return false;
 }
@@ -1996,7 +2016,7 @@ function composeSoninkeTranslation(g) {
   const sentence = capitalizeFirst(parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
   const missing = unattestedTokensOf(sentence);
   const reviewForms = [...new Set(parts.flatMap((part) => state.entries
-    .filter((e) => normalizeWord(e.soninke) === normalizeWord(part) &&
+    .filter((e) => normalizeAudioKey(e.soninke) === normalizeWord(part) &&
       /a_verifier|externe|candidat|unreviewed/i.test(String(e.statut || "")))
     .map((e) => String(e.soninke).trim() + "||" + String(e.statut || "à vérifier"))))];
   for (const item of reviewForms) {
@@ -2290,7 +2310,7 @@ function findSimilarEntries(term, limit = 5) {
   const scored = [];
   for (const e of state.entries) {
     const tokens = [
-      ...normalizeWord(e.soninke).split(/\s+/),
+      ...normalizeAudioKey(e.soninke).split(/\s+/),
       normalizeSoninkeOrtho(e.soninke),
       ...normalizeWord(e.francais).split(/[\s,;/()]+/),
       ...String(e.variantes || "").split(/[;,|]/).map(normalizeWord),
@@ -2321,7 +2341,7 @@ function formatEntryBullet(e, includeExample = false) {
   }
 
   // Formes dérivées enregistrées dans audio/snk-*.wav
-  const related = state.relatedAudioByStem.get(normalizeWord(e.soninke));
+  const related = state.relatedAudioByStem.get(normalizeAudioKey(e.soninke));
   if (related && related.length && !findAudioInfo(e.soninke)) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
   }
@@ -2855,7 +2875,7 @@ function fiveWordsAnswer() {
   };
 
   for (const form of preferred) {
-    const entry = state.entries.find((e) => normalizeWord(e.soninke) === form
+    const entry = state.entries.find((e) => normalizeAudioKey(e.soninke) === form
       && attestationOf(e.soninke).level === "referent"
       && !!findAudioInfo(e.soninke));
     if (entry) add(entry);
@@ -2889,7 +2909,7 @@ function basicsAnswer() {
 
   response += `**Verbes et noms du corpus**\n`;
   for (const w of ["daga", "sefe", "yige", "mini", "goli", "xanu", "maro", "lemine"]) {
-    const match = state.entries.find((e) => normalizeWord(e.soninke) === w && !isExcludedForm(e.soninke));
+    const match = state.entries.find((e) => normalizeAudioKey(e.soninke) === w && !isExcludedForm(e.soninke));
     if (match) response += formatEntryBullet(match);
   }
 
@@ -3779,7 +3799,7 @@ function playReferenceSample() {
     }
     return;
   }
-  const entry = state.entries.find((e) => normalizeWord(e.soninke) === normalizeWord(info.text));
+  const entry = state.entries.find((e) => normalizeAudioKey(e.soninke) === normalizeWord(info.text));
   const translation = info.francais || (entry ? entry.francais : "");
   const summary = `Voix de référence · « ${info.text} »${translation ? ` — ${translation}` : ""}`;
   showVoiceStatus(summary, 4200);
@@ -3891,7 +3911,7 @@ function renderDictResults() {
       .filter((item) => {
         if (isExcludedForm(item.text)) return false;
         if (!query) return true;
-        return normalizeWord(item.text).includes(query) || normalizeWord(item.francais || "").includes(query) || String(item.id || "").includes(query);
+        return normalizeAudioKey(item.text).includes(query) || normalizeWord(item.francais || "").includes(query) || String(item.id || "").includes(query);
       })
       // Afficher d'abord le dernier lot validé pour qu'il soit visible sans devoir parcourir tout l'historique.
       .sort((a, b) => {
@@ -4347,7 +4367,7 @@ async function loadAllData() {
     );
     const entryBySnk = new Map();
     for (const e of state.entries) {
-      const k = normalizeWord(e.soninke);
+      const k = normalizeAudioKey(e.soninke);
       if (k && !entryBySnk.has(k)) entryBySnk.set(k, e);
     }
 
@@ -4355,7 +4375,7 @@ async function loadAllData() {
     for (const row of manifest) {
       if (!successful.has(row.id) || !row.text) continue;
       const url = `audio/${encodeURIComponent(row.id)}.wav`;
-      const key = normalizeWord(row.text);
+      const key = normalizeAudioKey(row.text);
       const ortho = normalizeSoninkeOrtho(row.text);
       const matchedEntry = entryBySnk.get(key);
       const info = {
@@ -4366,7 +4386,7 @@ async function loadAllData() {
       };
       audioList.push(info);
       if (!state.audioByWord.has(key)) state.audioByWord.set(key, info);
-      if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+      registerAudioOrtho(ortho, info);
 
       // Relier les formes fléchies enregistrées (ex. diambe-ye, dugu-nde, lemine ke, maro ke) à leur racine
       const stem = key.replace(/-(nde|ye|ŋe)$/, "").split(/\s+/)[0];
@@ -4386,7 +4406,7 @@ async function loadAllData() {
       const memory = await response.json();
       for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
         if (!item || !item.text || !item.url) continue;
-        const key = normalizeWord(item.text);
+        const key = normalizeAudioKey(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
         const matchedEntry = state.entries.find((entry) => normalizeWord(entry.soninke) === key);
@@ -4399,7 +4419,7 @@ async function loadAllData() {
           generated: String(item.url).startsWith("audio/generated/"),
         };
         state.audioByWord.set(key, info);
-        if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+        registerAudioOrtho(ortho, info);
         state.audioList.push(info);
         const stem = key.replace(/-(nde|ye|ŋe)$/, "").split(/\s+/)[0];
         if (stem && stem !== key) {
@@ -4418,7 +4438,7 @@ async function loadAllData() {
       const unmapped = await response.json();
       for (const item of (Array.isArray(unmapped) ? unmapped : [])) {
         if (!item || !item.text || !item.url) continue;
-        const key = normalizeWord(item.text);
+        const key = normalizeAudioKey(item.text);
         if (!key || state.audioByWord.has(key)) continue;
         state.audioByWord.set(key, item);
         state.audioList.push(item);
@@ -4445,7 +4465,7 @@ async function loadAllData() {
     const info = findAudioInfo(entry.soninke);
     if (!info) continue;
     for (const variant of String(entry.variantes || "").split(/[;,|]/)) {
-      const key = normalizeWord(variant);
+      const key = normalizeAudioKey(variant);
       if (!key || state.audioByWord.has(key) || state.audioByVariant.has(key)) continue;
       state.audioByVariant.set(key, info);
     }
