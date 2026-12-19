@@ -20,6 +20,7 @@ on:
       - "data/source/reports/audit-thematique-famille-salutations-fonctions-lot-69-2026-12-18.md"
       - "scripts/validate_referent_candidate_lot.py"
       - "data/source/audio-enrichment-queue-l57-l70-2026-12-19.csv"
+      - "data/source/audio-recording-batch-01-l57-l70.csv"
       - "data/source/reports/audio-enrichment-l57-l70-2026-12-19.md"
       - "scripts/validate_l57_l70_audio_queue.py"
       - ".github/workflows/validate-referent-candidate-lot.yml"
