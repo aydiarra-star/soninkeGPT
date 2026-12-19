@@ -96,9 +96,9 @@ def main() -> None:
         fail(f"88 recouvrements exacts attendus, {exact} trouvés")
 
     report = REPORT.read_text(encoding="utf-8")
-    if "88 lignes" not in report or "48 lignes" not in report:
+    if "88 lignes" not in report or "49 lignes" not in report:
         fail("le rapport doit documenter les 88 recouvrements et 48 formes sans correspondance exacte")
-    print("OK : 136 lignes contrôlées ; 88 recouvrements exacts ; statuts de validation référent conservés et aucune promotion dans le lexique actif.")
+    print("OK : 137 lignes contrôlées ; 88 recouvrements exacts ; statuts de validation référent conservés et aucune promotion dans le lexique actif.")
 
 if __name__ == "__main__":
     main()
