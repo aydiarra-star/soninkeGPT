@@ -18,7 +18,7 @@ def write_wav(path):
         wav.setnchannels(1)
         wav.setsampwidth(2)
         wav.setframerate(16000)
-        wav.writeframes(b"\\x00\\x00" * 160)
+        wav.writeframes(b"\x00\x00" * 160)
 
 
 class ImportValidatedAudioTests(unittest.TestCase):
