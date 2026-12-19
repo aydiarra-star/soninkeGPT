@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Validate the audio intake queue for the referent-approved L57-L70 lexical lot."""
 import csv
+import wave
 from collections import Counter
 from pathlib import Path
 
@@ -43,10 +44,19 @@ for row in batch:
     assert row["audio_file_a_livrer"].startswith("audio/l57-l70/"), f"Chemin de livraison inattendu: {row['audio_file_a_livrer']}"
 print(f"OK: premier lot de {len(batch)} enregistrements relié à la file principale.")
 
-# Confirm that all indexed audio paths exist in the checked-out repository.
+# Confirm that all indexed audio paths exist and are valid PCM WAV files.
 for row in rows:
     if row["statut_audio"] == "audio_exact_indexe_a_controler":
         audio_path = ROOT / row["audio_file_exact"]
         assert audio_path.is_file(), f"Fichier audio indexé introuvable: {row['audio_file_exact']}"
         assert audio_path.stat().st_size > 44, f"Fichier WAV vide ou trop court: {row['audio_file_exact']}"
-print("OK: tous les chemins audio indexés existent et ont une taille supérieure à l'en-tête WAV.")
+        try:
+            with wave.open(str(audio_path), "rb") as wav:
+                assert wav.getcomptype() == "NONE", f"Codec WAV non PCM: {row['audio_file_exact']}"
+                assert wav.getnchannels() >= 1, f"Aucun canal audio: {row['audio_file_exact']}"
+                assert wav.getframerate() > 0, f"Fréquence d'échantillonnage invalide: {row['audio_file_exact']}"
+                assert wav.getsampwidth() in (1, 2, 3, 4), f"Profondeur PCM invalide: {row['audio_file_exact']}"
+                assert wav.getnframes() > 0, f"Aucune trame audio: {row['audio_file_exact']}"
+        except (wave.Error, EOFError) as exc:
+            raise AssertionError(f"WAV illisible ou en-tête invalide: {row['audio_file_exact']}: {exc}") from exc
+print("OK: les 32 WAV indexés existent, sont décodables en PCM et contiennent des trames audio.")
