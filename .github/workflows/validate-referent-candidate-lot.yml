@@ -30,6 +30,7 @@ on:
       - "app.js"
       - "tests/voice.test.cjs"
       - ".github/workflows/validate-referent-candidate-lot.yml"
+      - ".github/workflows/voice-memory.yml"
 
 permissions:
   contents: read
