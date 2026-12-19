@@ -19,6 +19,9 @@ on:
       - "data/source/reports/audit-thematique-objets-alimentation-lot-69-2026-12-18.md"
       - "data/source/reports/audit-thematique-famille-salutations-fonctions-lot-69-2026-12-18.md"
       - "scripts/validate_referent_candidate_lot.py"
+      - "data/source/audio-enrichment-queue-l57-l70-2026-12-19.csv"
+      - "data/source/reports/audio-enrichment-l57-l70-2026-12-19.md"
+      - "scripts/validate_l57_l70_audio_queue.py"
       - ".github/workflows/validate-referent-candidate-lot.yml"
 
 permissions:
@@ -36,3 +39,5 @@ jobs:
         run: python scripts/validate_referent_candidate_lot.py
       - name: Validate L57-L70 candidate intake and non-promotion safeguards
         run: python scripts/validate_l57_l70_candidate_lot.py
+      - name: Validate audio recording queue for referent-approved forms
+        run: python scripts/validate_l57_l70_audio_queue.py
