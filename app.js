@@ -602,8 +602,20 @@ function deleteConversation(id) {
 
 // ── Theme (Doré par défaut) ──
 function initTheme() {
-  const saved = localStorage.getItem(THEME_KEY) || "light";
-  applyTheme(saved);
+  // Le stockage peut être indisponible (réglages de confidentialité Safari,
+  // navigation privée ou quota). Une préférence de thème ne doit jamais
+  // interrompre l'installation des événements de l'application.
+  let saved = "light";
+  try {
+    saved = localStorage.getItem(THEME_KEY) || "light";
+  } catch {
+    saved = "light";
+  }
+  try {
+    applyTheme(saved);
+  } catch {
+    document.documentElement.setAttribute("data-theme", "light");
+  }
 }
 
 function applyTheme(theme) {
