@@ -39,6 +39,7 @@ const MAX_DISPLAY = 100;
 const state = {
   entries: [],
   samples: [],
+  attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
   audioByOrtho: new Map(),
@@ -234,6 +235,46 @@ function matchesSoninkeForm(candidate, query) {
   return normalizeWord(candidate) === normalizeWord(query);
 }
 
+function buildAttestationIndexes() {
+  const createIndex = (items, field, normalize) => {
+    const index = new Map();
+    for (const item of items || []) {
+      const key = normalize(item?.[field]);
+      if (!key) continue;
+      if (!index.has(key)) index.set(key, []);
+      index.get(key).push(item);
+    }
+    return index;
+  };
+  state.attestationIndexes = {
+    entriesByWord: createIndex(state.entries, "soninke", normalizeWord),
+    entriesByLexical: createIndex(state.entries, "soninke", normalizeLexicalKey),
+    samplesByWord: createIndex(state.samples, "soninke", normalizeWord),
+    samplesByLexical: createIndex(state.samples, "soninke", normalizeLexicalKey),
+    entriesLength: state.entries.length,
+    samplesLength: state.samples.length,
+  };
+}
+
+function indexedSoninkeMatches(kind, form) {
+  const indexes = state.attestationIndexes;
+  if (!indexes || indexes.entriesLength !== state.entries.length ||
+      indexes.samplesLength !== state.samples.length) {
+    buildAttestationIndexes();
+  }
+  const currentIndexes = state.attestationIndexes;
+  if (!indexes) {
+    const collection = kind === "entries" ? state.entries : state.samples;
+    return collection.filter(item => matchesSoninkeForm(item.soninke, form));
+  }
+  const explicitTone = hasExplicitToneMark(form);
+  const index = kind === "entries"
+    ? (explicitTone ? currentIndexes.entriesByLexical : currentIndexes.entriesByWord)
+    : (explicitTone ? currentIndexes.samplesByLexical : currentIndexes.samplesByWord);
+  const key = explicitTone ? normalizeLexicalKey(form) : normalizeWord(form);
+  return index.get(key) || [];
+}
+
 function phrasebookMatchesForm(phrase, query) {
   const forms = [phrase.snk, ...(phrase.alt || [])];
   if (forms.some((form) => matchesSoninkeForm(form, query))) return true;
@@ -277,12 +318,12 @@ function formatSampleBlock(sample) {
 function isAttestedSoninkeSpan(span) {
   const key = normalizeWord(span);
   if (!key || isExcludedForm(span)) return false;
-  if (state.entries.some((e) => matchesSoninkeForm(e.soninke, span) && !isEntryPending(e))) return true;
+  if (indexedSoninkeMatches("entries", span).some((e) => !isEntryPending(e))) return true;
   const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, span));
   if (phraseMatches.some((phrase) => !isPhrasebookPending(phrase))) return true;
   // Une relation candidate du livret ne doit pas empêcher la vérification
   // des exemples indépendants et confirmés du corpus.
-  if (state.samples.some((s) => matchesSoninkeForm(s.soninke, span) && !isSamplePending(s))) return true;
+  if (indexedSoninkeMatches("samples", span).some((s) => !isSamplePending(s))) return true;
   if (findAudioInfo(span)) return true;
   // Forme inaccomplie régulière (-na/-ne/-ni/-no/-nu) d'un verbe attesté du corpus
   const impfMatch = key.match(/^(.+?[aeiou])n([aeiou])$/);
@@ -304,7 +345,7 @@ function attestationOf(form) {
   if (isExcludedForm(form)) return { level: "excluded", ...ATTESTATION.excluded };
 
   // 1. Entrée lexicale (validée par le référent, corpus, ou source externe)
-  const entryMatches = state.entries.filter((e) => matchesSoninkeForm(e.soninke, form));
+  const entryMatches = indexedSoninkeMatches("entries", form);
   if (entryMatches.length) {
     // Une entrée candidate ne doit pas masquer une attestation confirmée distincte.
     const entry = entryMatches.find((candidate) => !isEntryPending(candidate)) || entryMatches[0];
@@ -326,7 +367,7 @@ function attestationOf(form) {
   const pendingPhrase = phraseMatches[0] || null;
 
   // 3. Phrases parallèles du corpus
-  const sampleMatches = state.samples.filter((s) => matchesSoninkeForm(s.soninke, form));
+  const sampleMatches = indexedSoninkeMatches("samples", form);
   const confirmedSample = sampleMatches.find((candidate) => !isSamplePending(candidate));
   if (confirmedSample) {
     // Une attestation indépendante confirme la forme, sans modifier le statut
@@ -4709,6 +4750,7 @@ async function loadAllData() {
     }
     state.samples = parsedSamples;
   }
+  buildAttestationIndexes();
 
   // 7. Indexation complète des 576 enregistrements WAV du référent
   if (manifestCsv && auditCsv) {
