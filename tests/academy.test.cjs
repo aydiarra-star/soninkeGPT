@@ -30,7 +30,8 @@ assert.equal(academy.audioInstruction("listen", "exact"), "Écoutez attentivemen
 assert.equal(academy.audioInstruction("repeat", "exact"), "Écoutez l’enregistrement audio de référence, puis répétez à voix haute.");
 assert.equal(academy.audioInstruction("listen", "segments-complets"), "Écoutez attentivement les segments audio de référence, dans l’ordre.");
 assert.equal(academy.audioInstruction("repeat", "segments-complets"), "Écoutez les segments audio de référence, dans l’ordre, puis répétez à voix haute.");
-assert.equal(academy.audioInstruction("listen", "segments-partiels"), "Écoutez attentivement l’enregistrement audio de référence.");
+assert.equal(academy.audioInstruction("listen", "segments-partiels"), "Écoutez attentivement les segments audio disponibles (lecture partielle uniquement).");
+assert.equal(academy.audioInstruction("repeat", "segments-partiels"), "Écoutez les segments audio disponibles (lecture partielle uniquement), puis répétez à voix haute.");
 
 assert.equal(academy.classifyEntry({ soninke: "i", categorie: "pronom_personnel" }), "debutant");
 assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "debutant");
