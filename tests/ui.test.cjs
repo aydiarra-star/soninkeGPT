@@ -148,6 +148,7 @@ const getEl = (sel) => {
 };
 
 const sandbox = {
+  assert,
   console,
   setTimeout,
   clearTimeout,
@@ -177,5 +178,87 @@ assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'histoire' }, 'histo
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'phrase' }, 'phrase')", sandbox), true);
 assert.equal(vm.runInContext("favoriteTypeLabel('proverbe')", sandbox), 'Proverbe');
 assert.equal(vm.runInContext("favoriteTypeLabel('histoire')", sandbox), 'Histoire');
+
+
+/* 5. Rappel lexical bilingue : exact Soninké, variante orthographique,
+   français exact, couverture multi-mots et conservation des statuts. */
+vm.runInContext(`
+  state.entries = [
+    { id: 'retrieval-exact', soninke: 'xari', francais: 'pierre', variantes: 'khari', statut: 'validé', categorie: 'nom', source: 'fixture-test', definition: 'pierre noire' },
+    { id: 'retrieval-candidate', soninke: 'xaraxu', francais: 'rocher', variantes: '', statut: 'candidat_a_verifier', categorie: 'nom', source: 'fixture-test', definition: '' },
+    // Formes synthétiques de test : elles vérifient le traitement technique des tons,
+    // sans prétendre fournir des traductions ou des entrées lexicales réelles.
+    { id: 'tone-high', soninke: 'kári', francais: 'forme test haute', variantes: '', statut: 'fixture', categorie: 'test', source: 'fixture-test' },
+    { id: 'tone-low', soninke: 'kàri', francais: 'forme test basse', variantes: '', statut: 'fixture', categorie: 'test', source: 'fixture-test' },
+    { id: 'short-form', soninke: 'di', francais: 'forme test courte', variantes: '', statut: 'fixture', categorie: 'test', source: 'fixture-test' },
+    { id: 'short-pronoun-a', soninke: 'A', francais: 'il / elle', variantes: '', statut: 'valide_par_referent_linguistique', categorie: 'pronom_personnel', source: 'fixture-test' },
+    { id: 'short-pronoun-i', soninke: 'I', francais: 'vous', variantes: '', statut: 'valide_par_referent_linguistique', categorie: 'pronom_personnel', source: 'fixture-test' },
+    { id: 'short-pronoun-o', soninke: 'O', francais: 'nous', variantes: '', statut: 'valide_par_referent_linguistique', categorie: 'pronom_personnel', source: 'fixture-test' },
+    { id: 'known-soninke-verb', soninke: 'yige', francais: 'manger', variantes: '', statut: 'fixture', categorie: 'verbe', source: 'fixture-test' }
+  ];
+  state.samples = [];
+  state.audioList = [];
+  // Une mention « source externe à confirmer » reste une candidate,
+  // même si la forme est présente dans le livret local.
+  const sharedForm = attestationOf('qa moxo');
+  assert.equal(sharedForm.level, 'corpus', 'Une relation à vérifier ne doit pas dégrader une autre relation de sens attestée');
+  assert.equal(isAttestedSoninkeSpan('qa moxo'), true, 'Une forme confirmée dans une relation reste attestée malgré une autre relation à vérifier');
+  const pendingRelation = lookupPhrasebook('comment allez-vous');
+  assert.equal(pendingRelation.some(p => isPhrasebookPending(p)), true, 'La relation française externe doit garder son statut à vérifier');
+  assert.match(formatPhrasebookBullet(pendingRelation[0]), /à vérifier avec le référent/i, 'Le statut de la relation à vérifier doit être visible');
+  const pendingGrammarReply = grammarAnswer('comment allez-vous');
+  assert.match(pendingGrammarReply, /à vérifier avec le référent/i, 'La réponse grammaticale doit signaler une traduction en attente');
+  assert(!pendingGrammarReply.includes('source externe à confirmer'), 'Les notes internes de provenance ne doivent pas être exposées dans la réponse');
+  assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (à vérifier avec le référent)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
+  const pendingFallback = fallbackComposedPhrase('comment allez-vous');
+  assert(pendingFallback && /correspondance à vérifier avec le référent/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
+  assert.equal(isPhrasebookPending(PHRASEBOOK.find(p => p.fr === 'comment allez-vous')), true, 'Le marqueur de provenance à confirmer doit être reconnu');
+  PHRASEBOOK.splice(0, PHRASEBOOK.length);
+`, sandbox);
+
+const orthographicMatch = vm.runInContext("buildLocalCorpusContext('khari')", sandbox);
+assert(orthographicMatch.context.includes('Soninké: xari'), 'Une variante orthographique documentée doit retrouver la forme originale');
+assert(orthographicMatch.context.includes('Statut: validé'), 'Le statut de validation doit être conservé');
+assert.equal(orthographicMatch.sources[0].id, 'retrieval-exact', 'La correspondance exacte doit remonter en premier');
+
+const frenchExactMatch = vm.runInContext("buildLocalCorpusContext('pierre')", sandbox);
+assert(frenchExactMatch.context.includes('Soninké: xari'), 'Une recherche française exacte doit retrouver son entrée soninkée');
+
+const multiWordMatch = vm.runInContext("buildLocalCorpusContext('pierre noire')", sandbox);
+assert(multiWordMatch.context.includes('Soninké: xari'), 'Une recherche française multi-mots doit exploiter la définition');
+
+const candidateMatch = vm.runInContext("buildLocalCorpusContext('xaraxu')", sandbox);
+assert(candidateMatch.context.includes('Statut: candidat_a_verifier'), 'Une entrée candidate doit garder son statut non validé');
+
+const shortPrefix = vm.runInContext("buildLocalCorpusContext('xar')", sandbox);
+assert(!shortPrefix.context.includes('Soninké: xari'), 'Un préfixe court ne doit pas créer un faux rapprochement lexical');
+
+// Les marques tonales saisies explicitement doivent être respectées.
+// Les fixtures kári/kàri sont synthétiques et ne sont pas des affirmations lexicales.
+const explicitToneMatch = vm.runInContext("buildLocalCorpusContext('kàri')", sandbox);
+assert(explicitToneMatch.context.includes('Soninké: kàri'), 'La forme portant le ton saisi doit être retrouvée');
+assert(!explicitToneMatch.context.includes('Soninké: kári'), 'Une requête avec ton explicite ne doit pas fusionner deux formes distinctes');
+
+const tonelessMatch = vm.runInContext("buildLocalCorpusContext('kari')", sandbox);
+assert(tonelessMatch.context.includes('Soninké: kàri') && tonelessMatch.context.includes('Soninké: kári'), 'Une saisie sans ton peut retrouver plusieurs formes candidates sans en imposer une');
+
+const shortSoninkeMatch = vm.runInContext("buildLocalCorpusContext('di')", sandbox);
+assert(shortSoninkeMatch.context.includes('Soninké: di'), 'Les formes soninkées courtes ne doivent pas être éliminées par le filtre de tokens français');
+
+for (const [form, id] of [['A', 'short-pronoun-a'], ['I', 'short-pronoun-i'], ['O', 'short-pronoun-o']]) {
+  const match = vm.runInContext("buildLocalCorpusContext(" + JSON.stringify(form) + ")", sandbox);
+  assert(match.context.includes("Soninké: " + form), "Le pronom soninké autonome " + form + " doit être recherché");
+  assert(match.sources.some(source => source.id === id), "La référence lexicale exacte doit accompagner le pronom " + form);
+}
+const frenchAuxiliary = vm.runInContext("buildLocalCorpusContext('a mangé')", sandbox);
+assert(!frenchAuxiliary.context.includes('Soninké: A'),
+  "L’auxiliaire français « a » ne doit pas déclencher seul le pronom soninké A");
+const soninkePronounPhrase = vm.runInContext("buildLocalCorpusContext('A xari')", sandbox);
+assert(soninkePronounPhrase.context.includes('Soninké: A'),
+  "Le pronom court A doit rester recherchable dans une séquence contenant une autre forme soninkée connue");
+assert(soninkePronounPhrase.context.includes('Soninké: xari'),
+  "La recherche d’une séquence soninkée doit conserver l’autre forme connue");
+assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
+  "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');

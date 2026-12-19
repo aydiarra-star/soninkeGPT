@@ -38,6 +38,249 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
 (async () => {
   await evaluate('loadAllData()');
+
+  // Banc de rappel sur des entrées réellement présentes dans le corpus validé.
+  const realCorpusCases = [
+    ["professeur", "Xaranmoxo"],
+    ["bicyclette", "Welo"],
+    ["mardi", "Talaata"],
+    ["Ñiine", "Ñiine"]
+  ];
+  for (const [query, expectedForm] of realCorpusCases) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(query) + ")");
+    assert(result.context.includes("Soninké: " + expectedForm),
+      "La recherche réelle « " + query + " » doit retrouver " + expectedForm);
+    assert(result.sources.length <= 10,
+      "La recherche réelle doit respecter le plafond API de 10 références");
+  }
+  // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
+  // des sens distincts ni effacer leurs statuts de validation.
+  const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");
+  assert(ambiguousVariantContext.includes("Soninké: noxo | Français: ventre"),
+    "La variante « gomme » doit conserver le sens associé à noxo");
+  assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
+    "La même variante « gomme » doit aussi conserver le sens associé à gonme");
+  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
+    "Le statut de la relation source externe doit rester visible");
+  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
+    "Le statut de la relation à concilier doit rester distinct et visible");
+
+  // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
+  // Le contexte IA doit conserver cette nuance au lieu de présenter la définition comme confirmée.
+  const provisionalDefinitionContext = evaluate("buildLocalCorpusContext('tewe').context");
+  assert(provisionalDefinitionContext.includes("Définition (a_clarifier): Assister à un événement, y être présent."),
+    "La définition réelle SNK-LEX-0026 doit transmettre son statut propre « a_clarifier » au modèle");
+  const draftedDefinitionContext = evaluate("buildLocalCorpusContext('daga').context");
+  assert(draftedDefinitionContext.includes("Définition (redigee_a_valider): Partir, quitter un lieu pour aller ailleurs."),
+    "La définition réelle SNK-LEX-0001 doit transmettre le statut redigee_a_valider");
+  const draftedDefinitionBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0001'))");
+  assert(draftedDefinitionBullet.includes("glose à vérifier"),
+    "Une définition rédigée à valider ne doit pas être présentée comme une glose confirmée");
+  const validatedDerivedBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0965'))");
+  assert(!validatedDerivedBullet.includes("glose à vérifier"),
+    "Le statut forme_derivee_du_verbe ne doit pas être confondu avec une définition non validée");
+  assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length > 0 && lookupPhrasebook('comment allez-vous').every(phrase => isPhrasebookPending(phrase))"), true,
+    "La formule « comment allez-vous » issue d'une source externe doit rester candidate après le rappel du phrasebook");
+  const externalPhraseResponse = evaluate("formatRichTermResponse('comment allez-vous', { exact: [], starts: [], contains: [] }, lookupPhrasebook('comment allez-vous'), 'auto')");
+  assert(externalPhraseResponse.includes("à vérifier avec le référent"),
+    "Une expression candidate ne doit pas être présentée comme une traduction confirmée dans la réponse");
+  const homographicVariantContext = evaluate("buildLocalCorpusContext('bogu').context");
+  assert(homographicVariantContext.includes("Soninké: bugu | Français: sortir"),
+    "La variante partagée « bogu » doit retrouver l'entrée bugu");
+  assert(homographicVariantContext.includes("Soninké: bukku | Français: fermenter"),
+    "La variante partagée « bogu » doit aussi retrouver l'entrée bukku sans fusionner les sens");
+
+  for (const pronoun of ["A", "I", "O"]) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(pronoun) + ")");
+    assert(result.context.includes("Soninké: " + pronoun),
+      "Le pronom validé du corpus " + pronoun + " doit être retrouvable seul");
+  }
+
+  // À recouvrement de mots égal, la relation dont le sens français conserve
+  // la séquence de la question doit précéder une relation aux mots dispersés.
+  evaluate(`state.entries.push(
+    { soninke: "qzáritest sequence exact", francais: "professeur de mathématiques", variantes: "", definition: "", exemple_original: "", categorie: "nom", statut: "validated corpus source" },
+    { soninke: "qzáritest sequence diffuse", francais: "professeur passionné de langues et mathématiques", variantes: "", definition: "", exemple_original: "", categorie: "nom", statut: "validated corpus source" }
+  )`);
+  const orderedPhraseContext = evaluate("buildLocalCorpusContext('professeur mathématiques').context");
+  const orderedPhraseIndex = orderedPhraseContext.indexOf("Soninké: qzáritest sequence exact");
+  const diffusePhraseIndex = orderedPhraseContext.indexOf("Soninké: qzáritest sequence diffuse");
+  assert(orderedPhraseIndex >= 0 && diffusePhraseIndex >= 0 && orderedPhraseIndex < diffusePhraseIndex,
+    "À couverture lexicale comparable, la séquence française cohérente doit être classée avant les mots dispersés");
+  evaluate("state.entries.splice(-2, 2)");
+
+  evaluate(`state.entries.push({ soninke: "qzáritest noteonly fixture", francais: "objet lexical fixture", categorie: "nom", definition: "", exemple_original: "", statut: "validated corpus source" })`);
+  assert.equal(evaluate("buildLocalCorpusContext('nom').context.includes('qzáritest noteonly fixture')"), false,
+    "Une catégorie grammaticale est une métadonnée, pas un sens lexical qui doit déclencher une recherche");
+  assert.equal(evaluate("buildLocalCorpusContext('objet lexical fixture').context.includes('qzáritest noteonly fixture')"), true,
+    "Le sens français de l’entrée doit rester recherchable sans utiliser sa catégorie");
+  evaluate("state.entries.pop()"); // Ne pas laisser la fixture influencer les tests suivants.
+
+  evaluate(`state.entries.push({ soninke: "qzáritest example-note fixture", francais: "sens lexical neutre fixture", definition: "", exemple_original: "motrare provenance import uniquement", categorie: "nom", statut: "validated corpus source" })`);
+  assert.equal(evaluate("buildLocalCorpusContext('motrare provenance import uniquement').context.includes('qzáritest example-note fixture')"), false,
+    "Une note d'import dans exemple_original ne doit pas être interprétée comme une traduction");
+  assert.equal(evaluate("buildLocalCorpusContext('sens lexical neutre fixture').context.includes('qzáritest example-note fixture')"), true,
+    "Le sens français réel reste recherchable lorsque la note d'import est exclue");
+  evaluate("state.entries.pop()");
+
+  // Fixtures synthétiques : les tons et le statut s'appliquent à chaque relation,
+  // pas à la forme agrégée ni à la première ligne rencontrée.
+  evaluate(`PHRASEBOOK.push(
+    { fr: "sens confirmé fixture", snk: "qzáritest", alt: [], note: "forme confirmée par le référent" },
+    { fr: "deuxième sens confirmé fixture", snk: "qzáritest", alt: [], note: "forme confirmée par le référent" },
+    { fr: "sens candidat fixture", snk: "qzáritest", alt: [], note: "source externe à confirmer" },
+    { fr: "autre ton fixture", snk: "qzàritest", alt: [], note: "forme confirmée par le référent" },
+    { fr: "expression sens partagé fixture", snk: "qzári test", alt: [], note: "forme confirmée par le référent" },
+    { fr: "expression sens partagé fixture", snk: "qzàri test", alt: [], note: "forme confirmée par le référent" },
+    { fr: "expression sens partagé fixture", snk: "qzári test", alt: [], note: "source externe à confirmer" },
+    { fr: "sens neutre fixture", snk: "qzáritest noteonly fixture", alt: [], note: "motrare provenance uniquement" }
+  )`);
+  assert.equal(evaluate("buildLocalCorpusContext('motrare provenance uniquement').context.includes('qzáritest noteonly fixture')"), false,
+    "Une note de provenance ne doit pas faire remonter une expression comme si elle contenait ce sens");
+  assert.equal(evaluate("buildLocalCorpusContext('sens neutre fixture').context.includes('qzáritest noteonly fixture')"), true,
+    "Le sens français réel de l'expression doit rester recherchable");
+
+  // Une marque tonale reste explicite même au milieu d'une question française.
+  // Le mot français « signifie » ne doit pas neutraliser le contraste kàri/kári.
+  evaluate(`state.entries.push(
+    { soninke: "qzáritest", francais: "sens avec ton aigu fixture", variantes: "", definition: "", exemple_original: "", categorie: "nom", statut: "validated corpus source" },
+    { soninke: "qzàritest", francais: "sens avec ton grave fixture", variantes: "", definition: "", exemple_original: "", categorie: "nom", statut: "validated corpus source" }
+  )`);
+  const tonedFrenchQuestion = evaluate("buildLocalCorpusContext('Que signifie qzàritest ?').context");
+  assert(tonedFrenchQuestion.includes("Soninké: qzàritest"),
+    "Une question française doit retrouver la forme portant le ton explicitement saisi");
+  assert(!tonedFrenchQuestion.includes("Soninké: qzáritest"),
+    "Le contexte français ne doit pas neutraliser le ton et faire remonter une forme concurrente");
+  evaluate("state.entries.splice(-2, 2)");
+  assert(evaluate("lookupPhrasebook('qzáritest').length") >= 2,
+    "Une requête tonalisée doit conserver les relations confirmée et candidate de qzáritest");
+  assert.equal(evaluate("lookupPhrasebook('qzáritest').some(p => isPhrasebookPending(p))"), true,
+    "Le statut candidat doit rester attaché à sa relation");
+  assert.equal(evaluate("lookupPhrasebook('qzáritest').some(p => !isPhrasebookPending(p))"), true,
+    "La relation confirmée de la même forme doit rester confirmée");
+  assert.equal(evaluate("lookupPhrasebook('qzáritest').some(p => p.fr === 'sens confirmé fixture')"), true,
+    "Le premier sens doit rester une relation indépendante");
+  assert.equal(evaluate("lookupPhrasebook('qzáritest').some(p => p.fr === 'deuxième sens confirmé fixture')"), true,
+    "Un deuxième sens confirmé de la même forme doit rester séparé");
+  assert.equal(evaluate("lookupPhrasebook('qzáritest').some(p => p.fr.includes('deuxième sens confirmé fixture, sens confirmé fixture'))"), false,
+    "Les sens distincts ne doivent pas être concaténés dans une seule traduction");
+  assert.equal(evaluate("lookupPhrasebook('qzàritest').some(p => p.fr.includes('autre ton fixture'))"), true,
+    "Une marque tonale explicite doit retrouver la forme correspondante");
+  assert.equal(evaluate("lookupPhrasebook('qzàritest').some(p => p.fr.includes('sens confirmé fixture'))"), false,
+    "Une marque tonale explicite ne doit pas fusionner qzàritest avec qzáritest");
+  assert.equal(evaluate("lookupPhrasebook('qzaritest').some(p => p.fr.includes('sens confirmé fixture'))"), true,
+    "Une requête sans ton peut retrouver une forme candidate sans arbitrage");
+  assert.equal(evaluate("lookupPhrasebook('qzaritest').some(p => p.snk === 'qzàritest')"), true,
+    "Une requête sans ton doit pouvoir proposer une seconde forme tonale comme candidate distincte");
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest')"), true,
+    "Une relation confirmée ne doit pas être déclassée par une relation candidate homonyme");
+  assert.equal(evaluate("attestationOf('qzáritest').level"), "corpus",
+    "L'attestation doit préférer la relation confirmée à la relation candidate");
+  assert.equal(evaluate("attestationOf('qzáritest').phrase.snk"), "qzáritest",
+    "L'attestation d'une forme tonalisée doit conserver sa graphie exacte");
+  // Une relation candidate du livret ne doit pas masquer une attestation indépendante.
+  evaluate(`PHRASEBOOK.push({ fr: "relation livret candidate cross-source fixture", snk: "qzári cross evidence fixture", alt: [], note: "source externe à confirmer" });
+    state.samples.push({ soninke: "qzári cross evidence fixture", french: "exemple corpus confirmé cross-source fixture", project_status: "validated corpus source" });`);
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzári cross evidence fixture')"), true,
+    "Une relation candidate du livret ne doit pas bloquer un exemple confirmé indépendant");
+  assert.equal(evaluate("attestationOf('qzári cross evidence fixture').level"), "corpus",
+    "Un exemple confirmé indépendant peut établir l'attestation de la forme");
+  assert.equal(evaluate("attestationOf('qzári cross evidence fixture').sample.french"), "exemple corpus confirmé cross-source fixture",
+    "L'attestation doit identifier l'exemple indépendant, sans modifier la relation candidate du livret");
+  assert.equal(evaluate("lookupPhrasebook('qzári cross evidence fixture').some(p => isPhrasebookPending(p))"), true,
+    "La relation du livret doit rester candidate même si une autre source atteste la forme");
+
+  assert.equal(evaluate("attestationOf('qzàritest').phrase.snk"), "qzàritest",
+    "Une autre forme tonale doit garder sa propre relation d'attestation");
+  assert.equal(evaluate("matchesSoninkeForm('qzáritest', 'qzàritest')"), false,
+    "Les formes lexicales portant des tons différents ne doivent pas partager une attestation exacte");
+  assert.equal(evaluate("matchesSoninkeForm('qzáritest', 'qzaritest')"), true,
+    "Une requête sans ton peut rester compatible avec une forme tonalisée");
+  assert.equal(evaluate("hasExplicitToneMark('á')"), true,
+    "Une marque tonale explicite doit être reconnue");
+  assert.equal(evaluate("hasExplicitToneMark('ñ')"), false,
+    "Le tilde de ñ est orthographique et ne doit pas être traité comme un ton");
+  assert.equal(evaluate("isSamplePending({project_status: 'source not independently revalidated; no TTS audio'})"), true,
+    "Un exemple non revalidé ne doit pas devenir une traduction confirmée par la recherche exacte");
+  assert.equal(evaluate("isEntryPending({statut: 'source_externe_a_confirmer'})"), true,
+    "Une entrée lexicale externe doit conserver son statut candidat dans les réponses");
+  assert(evaluate("formatEntryBullet({soninke:'qzáritest', francais:'glose candidate fixture', statut:'a_verifier'})").includes("à vérifier"),
+    "Une glose lexicale candidate doit être signalée dans les résultats lexicaux");
+  assert(evaluate("formatRichTermResponse('fixture', { exact: [{ id: 'candidate-fixture', soninke: 'qzáritest', francais: 'glose candidate fixture', statut: 'a_verifier' }], starts: [], contains: [] }, [], 'all')").includes("glose candidate fixture · à vérifier avec le référent"),
+    "Le résultat lexical principal doit afficher le statut candidat, pas seulement la liste secondaire");
+  evaluate(`state.entries.push({ soninke: "qzáritest lexstatus fixture", francais: "glose candidate", statut: "a_verifier" })`);
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest lexstatus fixture')"), false,
+    "Une entrée lexicale candidate ne doit pas suffire à confirmer une forme");
+  assert.equal(evaluate("attestationOf('qzáritest lexstatus fixture').level"), "review",
+    "Une forme issue uniquement d'une entrée candidate doit rester à vérifier");
+  evaluate(`state.entries.push({ soninke: "qzáritest lexstatus fixture", francais: "glose confirmée", statut: "valide_par_referent_linguistique" })`);
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest lexstatus fixture')"), true,
+    "Une entrée confirmée doit primer sur une entrée candidate de même forme");
+  assert.equal(evaluate("attestationOf('qzáritest lexstatus fixture').level"), "referent",
+    "L'attestation confirmée doit primer sur une candidate homonyme");
+  evaluate("state.entries.splice(state.entries.length - 2, 2)");
+  assert.equal(evaluate("matchesSoninkeForm('ɲa', 'ña')"), true,
+    "L'équivalence ñ/ɲ doit rester disponible sans perdre l'identité consonantique");
+  evaluate(`state.samples.push({ soninke: "qzáritest sample", french: "phrase échantillon à vérifier fixture", project_status: "source not independently revalidated; no TTS audio" })`);
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest sample')"), false,
+    "Un exemple non revalidé ne doit pas suffire à attester une forme complète");
+  assert.equal(evaluate("attestationOf('qzáritest sample').level"), "review",
+    "Une forme issue uniquement d'un exemple non revalidé doit rester à vérifier");
+  evaluate(`state.samples.push({ soninke: "qzáritest sample", french: "phrase échantillon confirmée fixture", project_status: "validated by independent referent" })`);
+  assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest sample')"), true,
+    "Une relation d'exemple confirmée doit primer sur une relation candidate distincte");
+  assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
+    "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
+  const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
+  assert(sampleStatusReply.includes("à vérifier avec le référent"),
+    "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
+  const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
+  assert(lexicalSampleReply.includes("source à vérifier avec le référent"),
+    "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
+  const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
+  assert(phraseSampleReply.includes("source à vérifier avec le référent"),
+    "Une recherche de phrase doit conserver le statut des exemples non revalidés");
+  const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
+  assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
+    "La réponse grammaticale exacte doit afficher toutes les formes concurrentes du répertoire");
+  assert(grammarPhraseReply.includes("à vérifier avec le référent"),
+    "La réponse grammaticale exacte doit conserver le statut candidat de chaque relation");
+  assert.equal(grammarPhraseReply.includes(String.fromCharCode(92) + "n"), false,
+    "Les annotations de statut doivent utiliser de vrais retours à la ligne, pas le texte littéral \\n");
+
+  evaluate(`state.samples.push(
+    { soninke: "qzári phrase fixture", french: "phrase complète multi-sens fixture", project_status: "validated corpus source" },
+    { soninke: "qzàri phrase fixture", french: "phrase complète multi-sens fixture", project_status: "source not independently revalidated" }
+  )`);
+  const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
+  assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
+    "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
+  assert(grammarSampleReply.includes("source à vérifier avec le référent"),
+    "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
+  const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
+  assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
+    "La réponse lexicale riche doit afficher toutes les formes concurrentes du livret");
+  assert(richAmbiguousReply.includes("une possibilité parmi plusieurs formes"),
+    "La première forme affichée ne doit pas sembler être l'unique traduction préférée");
+  const exactPhraseReply = evaluate("generateResponse('expression sens partagé fixture')");
+  assert(exactPhraseReply.includes("qzári test") && exactPhraseReply.includes("qzàri test"),
+    "Une traduction française exacte doit conserver deux formes soninkées tonalement distinctes");
+  assert(exactPhraseReply.includes("à vérifier avec le référent"),
+    "Une correspondance candidate doit rester signalée dans la réponse française exacte");
+  const phraseFallback = evaluate("composeLexicalPhraseFallback('expression sens partagé fixture')");
+  assert(phraseFallback.mapped.some(item => item.snk === "qzári test") &&
+    phraseFallback.mapped.some(item => item.snk === "qzàri test"),
+    "Une expression incluse dans une phrase plus longue doit conserver toutes ses formes possibles");
+  assert(phraseFallback.mapped.filter(item => item.ambiguous).length >= 2,
+    "Les alternatives lexicales doivent être explicitement signalées comme ambiguës");
+  assert.equal(phraseFallback.sentence, "",
+    "Aucune phrase ne doit être composée en concaténant des alternatives concurrentes");
+  const sentenceRecall = evaluate("buildSingleOrPhraseAnswer('', ['expression sens partagé fixture', 'bonus'], 'all')");
+  assert(sentenceRecall.includes("qzári test") && sentenceRecall.includes("qzàri test"),
+    "La recherche d'une phrase plus longue doit conserver toutes les correspondances d'expression concurrentes");
+  assert(sentenceRecall.includes("une possibilité parmi plusieurs formes"),
+    "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
+
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
@@ -72,6 +315,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(form)})`);
     const entry = entries.find(e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === key);
     assert(entry, `Missing validated personal pronoun: ${form}`);
+    assert.equal(entry.soninke, form, `Validated pronoun must preserve canonical source casing: ${form}`);
     assert.equal(entry.francais, french, `Wrong validated French gloss for ${form}`);
     assert.equal(entry.categorie, "pronom_personnel");
     assert.equal(entry.statut, "valide_par_referent_linguistique");
@@ -266,6 +510,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/daga/i.test(prayer) && /ɲaagaye|naagaye/i.test(prayer),
     `La phrase doit réutiliser le verbe « daga » et le complément lexical de prière, obtenu : ${prayer.slice(0, 360)}`);
 
+  // Une glose française pouvant correspondre à plusieurs formes soninkées ne doit jamais
+  // être résolue silencieusement en choisissant la première ligne du lexique.
+  const ambiguousFish = evaluate("composeLexicalPhraseFallback('je mange du poisson')");
+  const fishCandidates = (ambiguousFish?.mapped || []).filter((item) => item.token === 'poisson');
+  assert(fishCandidates.length >= 2 && fishCandidates.every((item) => item.ambiguous),
+    `Les correspondances concurrentes de « poisson » doivent rester visibles : ${JSON.stringify(fishCandidates)}`);
+  assert.equal(ambiguousFish.sentence, '',
+    'Une phrase ne doit pas être composée lorsqu’un mot possède plusieurs formes concurrentes');
   // Une phrase composée est reconnue comme « Composé · lexique attesté »
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
