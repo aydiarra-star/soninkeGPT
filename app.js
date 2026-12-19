@@ -4373,6 +4373,23 @@ async function fetchTextSafe(url) {
   }
 }
 
+async function fetchJsonSafe(url) {
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timeoutId = controller && typeof setTimeout === "function"
+    ? setTimeout(() => controller.abort(), 10000)
+    : null;
+  try {
+    const response = controller
+      ? await fetch(url, { signal: controller.signal })
+      : await fetch(url);
+    return response.ok ? await response.json() : null;
+  } catch {
+    return null;
+  } finally {
+    if (timeoutId !== null && typeof clearTimeout === "function") clearTimeout(timeoutId);
+  }
+}
+
 async function loadAllData() {
   const [
     baseCsv,
@@ -4718,9 +4735,8 @@ async function loadAllData() {
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
   try {
-    const response = await fetch("data/voice-memory.json");
-    if (response.ok) {
-      const memory = await response.json();
+    const memory = await fetchJsonSafe("data/voice-memory.json");
+    if (memory) {
       for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
         if (!item || !item.text || !item.url) continue;
         const key = normalizeWord(item.text);
@@ -4750,9 +4766,8 @@ async function loadAllData() {
   // 8 bis. WAV conservés sans correspondance lexicale : les rendre écoutables
   // dans l’onglet audio sans leur attribuer artificiellement un mot soninké.
   try {
-    const response = await fetch("data/unmapped-audio.json");
-    if (response.ok) {
-      const unmapped = await response.json();
+    const unmapped = await fetchJsonSafe("data/unmapped-audio.json");
+    if (unmapped) {
       for (const item of (Array.isArray(unmapped) ? unmapped : [])) {
         if (!item || !item.text || !item.url) continue;
         const key = normalizeWord(item.text);
@@ -4765,9 +4780,8 @@ async function loadAllData() {
 
   // 9. Voix de référence : source unique de tous les contenus audio
   try {
-    const response = await fetch(VOICE_MEMORY_URL);
-    if (response.ok) {
-      const memory = await response.json();
+    const memory = await fetchJsonSafe(VOICE_MEMORY_URL);
+    if (memory) {
       state.referenceVoice = {
         model: memory.model || "",
         references: Array.isArray(memory.references) ? memory.references : [],
@@ -4791,9 +4805,8 @@ async function loadAllData() {
   // 11. Contrôle linguistique : formes écartées (jamais présentées comme soninké)
   loadGuard();
   try {
-    const response = await fetch(GUARD_URL);
-    if (response.ok) {
-      const payload = await response.json();
+    const payload = await fetchJsonSafe(GUARD_URL);
+    if (payload) {
       applyGuard(payload);
       try { localStorage.setItem("soninkegpt_guard_cache", JSON.stringify(payload)); } catch {}
     }
