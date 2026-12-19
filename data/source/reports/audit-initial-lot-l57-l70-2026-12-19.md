@@ -11,7 +11,7 @@ Répartition du fichier :
 - Animaux : 7
 - Nature, plantes et qualités : 11
 - Particules, adverbes et pronoms : 14
-- Famille et société : 9
+- Famille et société : 10
 - Commerce : 4
 - Religion : 4
 - École et apprentissage : 5
@@ -25,10 +25,10 @@ Ces catégories sont des étiquettes de classement provisoires, pas une validati
 Comparaison NFC/casse neutralisée des formes candidates avec le champ de forme principale du lexique actif :
 
 - **88 lignes** ont une forme exacte déjà présente dans le lexique actif.
-- **49 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
+- **50 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
 - Ce contrôle porte sur les formes principales et ne suffit pas à établir l'identité de sens, la catégorie, l'usage, la prononciation ou la validité de la glose.
 
-Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 49 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
+Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 50 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
 
 ## Homonymies, polysémie et sens explicitement distincts
 
