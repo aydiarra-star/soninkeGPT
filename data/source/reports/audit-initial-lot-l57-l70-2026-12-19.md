@@ -24,10 +24,10 @@ Ces catégories sont des étiquettes de classement provisoires, pas une validati
 Comparaison NFC/casse neutralisée des formes candidates avec le champ de forme principale du lexique actif :
 
 - **88 lignes** ont une forme exacte déjà présente dans le lexique actif.
-- **48 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
+- **49 lignes** n'ont pas de forme principale exacte retrouvée par ce contrôle.
 - Ce contrôle porte sur les formes principales et ne suffit pas à établir l'identité de sens, la catégorie, l'usage, la prononciation ou la validité de la glose.
 
-Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 48 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
+Les 88 recouvrements exacts ne doivent pas être importés comme nouvelles entrées. Ils sont conservés dans le registre d'audit pour permettre une comparaison des gloses et des catégories avec les fiches existantes. Les 49 formes sans correspondance exacte ne sont pas pour autant validées comme mots nouveaux.
 
 ## Homonymies, polysémie et sens explicitement distincts
 
@@ -60,12 +60,15 @@ Autres points à vérifier :
 - `betu` : sens corrigé en « suivre ». Exemples : « Allah betu » = « croire en Allah » ; « Na betu » = « je te suis ».
 - `boore` : « se déshabiller » et « tourterelle, pigeon » sont deux sens à conserver séparément.
 - `buusu` : sens confirmés « tirer vers dehors » et « effeuiller, récolter les feuilles » ; le sens « reprendre » est retiré.
-- Les autres entrées 16 à 35 sont validées selon les gloses transmises, avec les correspondances et distinctions documentées dans le registre.
+- Les entrées 16 à 35 et 56 à 75 sont validées selon les gloses transmises, avec les correspondances et distinctions documentées dans le registre.
+- `juura` : le référent valide « prier un saint, rechercher son intercession » ; cette nuance est conservée sans assimilation automatique à toute prière sur une tombe.
+- `xanne` : les quatre sens « cou », « voix », « langage » et « langue » sont validés.
+- `joppa` et `joppe` : les deux formes distinctes sont validées avec le sens « commencer » ; aucune différence d'usage supplémentaire n'est inférée.
 
 ## Garde-fous
 
 - Les 137 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- 57 entrées ont été validées explicitement par le référent ; les 80 autres restent `a_verifier`.
+- 77 entrées ont été validées explicitement par le référent ; les 60 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
