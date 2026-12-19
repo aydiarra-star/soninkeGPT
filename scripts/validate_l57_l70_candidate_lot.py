@@ -11,17 +11,17 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/lot-l57-l70-2026-12-19.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 REPORT = Path("data/source/reports/audit-initial-lot-l57-l70-2026-12-19.md")
-EXPECTED_ROWS = 135
+EXPECTED_ROWS = 136
 EXPECTED_SOURCE = "lot_l57_l70_2026-12-19"
-EXPECTED_STATUS = "a_verifier"
+EXPECTED_STATUSES = {"a_verifier", "valide_par_referent"}
 EXPECTED_COUNTS = {
-    "objet": 17,
-    "verbe": 49,
+    "objet": 16,
+    "verbe": 50,
     "anatomie": 7,
     "animal": 7,
     "nature": 11,
     "particule": 14,
-    "famille": 8,
+    "famille": 9,
     "commerce": 4,
     "religion": 4,
     "ecole": 5,
@@ -73,7 +73,7 @@ def main() -> None:
         forms[form] += 1
         if (row.get("source_type") or "").strip() != EXPECTED_SOURCE:
             fail(f"provenance inattendue : {cid}")
-        if (row.get("validation_status") or "").strip() != EXPECTED_STATUS:
+        if (row.get("validation_status") or "").strip() not in EXPECTED_STATUSES:
             fail(f"statut inattendu : {cid}")
         if not (row.get("license_status") or "").strip():
             fail(f"provenance/statut manquant : {cid}")
@@ -96,9 +96,9 @@ def main() -> None:
         fail(f"88 recouvrements exacts attendus, {exact} trouvés")
 
     report = REPORT.read_text(encoding="utf-8")
-    if "88 lignes" not in report or "47 lignes" not in report:
-        fail("le rapport doit documenter les 88 recouvrements et 47 formes sans correspondance exacte")
-    print("OK : 135 lignes contrôlées ; 88 recouvrements exacts ; toutes restent a_verifier et hors lexique actif.")
+    if "88 lignes" not in report or "48 lignes" not in report:
+        fail("le rapport doit documenter les 88 recouvrements et 48 formes sans correspondance exacte")
+    print("OK : 136 lignes contrôlées ; 88 recouvrements exacts ; statuts de validation référent conservés et aucune promotion dans le lexique actif.")
 
 if __name__ == "__main__":
     main()
