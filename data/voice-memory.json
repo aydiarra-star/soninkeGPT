@@ -16563,609 +16563,709 @@
       "francais": "Accepter",
       "url": "audio/generated/9071738f145962a67ca1f1db.wav",
       "kind": "voice_clone_unreviewed"
-    }
-  ],
-  "pending": [
+    },
     {
       "text": "do",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "et, avec, par, pour / dans, à / about / with",
-      "url": "audio/generated/ac0b52a2ae6ef99999bc08fb.wav"
+      "url": "audio/generated/ac0b52a2ae6ef99999bc08fb.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "doronma",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "bague",
-      "url": "audio/generated/8d2b50d1f3e5ea80d0bad89a.wav"
+      "url": "audio/generated/8d2b50d1f3e5ea80d0bad89a.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "doronme",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "doigt, orteil / panaris",
-      "url": "audio/generated/c2a01d8bb4ecdcc92530cb63.wav"
-    },
-    {
-      "text": "duga",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "dire, déclarer",
-      "url": "audio/generated/8b2a6654cd96a775dbf36923.wav"
-    },
-    {
-      "text": "Duga bagandinde Pari mukken jewo bawo telefon wa i kan di",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "La nouvelle du refoulement de Duga de Paris est tombée vite car il ont le téléphone dans leur maison",
-      "url": "audio/generated/01df3d9de8fbbbf1017c6a02.wav"
-    },
-    {
-      "text": "dugaane",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "meule d'épis, tas de caillou",
-      "url": "audio/generated/53cc9112b6b0573135a7d7e5.wav"
-    },
-    {
-      "text": "dugaani",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "mettre en meule (des épis de grain)",
-      "url": "audio/generated/92866518bc3fe0f4336739b4.wav"
-    },
-    {
-      "text": "dugge",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "faire le marché",
-      "url": "audio/generated/b343798cfa80918a48ea5c2a.wav"
-    },
-    {
-      "text": "duggo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "reste d'un membre, queue coupée",
-      "url": "audio/generated/d559253c49d9193d57eeff96.wav"
-    },
-    {
-      "text": "dugudege",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se dandiner, marcher en se dandinant, i.e. femme en grossesse, canard, personne obèse",
-      "url": "audio/generated/4dde343383bcc9e6227ba641.wav"
-    },
-    {
-      "text": "dugunde",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "attente",
-      "url": "audio/generated/5b1c89409475abb0277f1b13.wav"
-    },
-    {
-      "text": "dugundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "attendre",
-      "url": "audio/generated/9be00dfe8aaa16f4d3974e6b.wav"
-    },
-    {
-      "text": "dugundindi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/584979cc3c4a4354d6864c70.wav"
-    },
-    {
-      "text": "dugusa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "émoussé (corne)",
-      "url": "audio/generated/8fda9939c305588154ec7836.wav"
-    },
-    {
-      "text": "dugutaama",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "dernier",
-      "url": "audio/generated/60a1c30ee7c934788c7dadc0.wav"
-    },
-    {
-      "text": "dugutande",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fin, finition",
-      "url": "audio/generated/4635d5731fb18b47b23b92be.wav"
-    },
-    {
-      "text": "dugutandi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "libérer, échapper (faire) / libérer, échapper (faire) / délivrer, sauver",
-      "url": "audio/generated/d1aae01c193c3113380ac6d3.wav"
-    },
-    {
-      "text": "dugutaye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fin, finition",
-      "url": "audio/generated/2b68cf21bce5aa3b3772e648.wav"
-    },
-    {
-      "text": "dujakki",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se flatter",
-      "url": "audio/generated/cd366797f7a31d392c7c954a.wav"
-    },
-    {
-      "text": "dukku",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "poulailler",
-      "url": "audio/generated/ce70e876510d0eeeaf2ab489.wav"
-    },
-    {
-      "text": "Dukkure",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "patronyme soninké",
-      "url": "audio/generated/d279cd20d41a2eebe3037163.wav"
-    },
-    {
-      "text": "duko",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se vanter de",
-      "url": "audio/generated/54f765e976049128cbb2e0d0.wav"
-    },
-    {
-      "text": "dukonŋaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vaniteux, vantard",
-      "url": "audio/generated/93b927c70e2f9de310133ca2.wav"
-    },
-    {
-      "text": "dukonŋe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "le fait de se vanter",
-      "url": "audio/generated/eb70d3eafc98b88f07b2ca95.wav"
+      "url": "audio/generated/c2a01d8bb4ecdcc92530cb63.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dukoyintaaxu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "se vanter",
-      "url": "audio/generated/872e335ab3941a1423cd6ae9.wav"
-    },
-    {
-      "text": "dukoyinte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fanfaron",
-      "url": "audio/generated/5103aa4abc1ec6ec02033f2e.wav"
-    },
-    {
-      "text": "dukoyiye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "orgueil",
-      "url": "audio/generated/7806d0aad85bbbf669dede54.wav"
-    },
-    {
-      "text": "duku",
-      "source": "data/reviews/questions-referent-2026-10-24.csv",
-      "francais": "repas, nourriture",
-      "url": "audio/generated/ea654d9dd0c7a869f66d5ce1.wav"
-    },
-    {
-      "text": "dulle",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "faim",
-      "url": "audio/generated/3b19a3bd4419e32ac6a926e5.wav"
-    },
-    {
-      "text": "Dulle ga nta muusinen ŋa, a na xati lexunu ya",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Quand le chat n'a pas faim, il néglige le lait",
-      "url": "audio/generated/04c109b5a345b11134e4d2d4.wav"
-    },
-    {
-      "text": "dulli",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "avoir faim",
-      "url": "audio/generated/7fadaffcf5de56985b33c13b.wav"
-    },
-    {
-      "text": "dullintaaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "affamé (être)",
-      "url": "audio/generated/a29aed3fc4673eba0fc86e5a.wav"
-    },
-    {
-      "text": "dullinte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "affamé",
-      "url": "audio/generated/930c9201b71975f01dacf05f.wav"
-    },
-    {
-      "text": "dullu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "devenir affamé / famine",
-      "url": "audio/generated/ecc1c1ea293e9d30afcbec7d.wav"
-    },
-    {
-      "text": "dumaami",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "durer, demeurer, rester longtemps",
-      "url": "audio/generated/122f7627d57b6617f0d3d6e9.wav"
-    },
-    {
-      "text": "dumaxayanqa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se rabaisser",
-      "url": "audio/generated/3dc0e508d1cb8484c43fa6f0.wav"
-    },
-    {
-      "text": "duna",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "monde, création entière, univers / vie",
-      "url": "audio/generated/773fd4b6605e38c43ace6b1c.wav"
-    },
-    {
-      "text": "dunadukutuye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "manière de vivre",
-      "url": "audio/generated/f1f68197f63f5594fad75a28.wav"
-    },
-    {
-      "text": "dunadunke",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "peuples du monde",
-      "url": "audio/generated/7a40e0db337b0efab1f25688.wav"
-    },
-    {
-      "text": "dunagille",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fin du monde",
-      "url": "audio/generated/dbf63c548a078d8c74abc028.wav"
-    },
-    {
-      "text": "dunakattaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "noceur",
-      "url": "audio/generated/4fc69c8593f65612a409ab78.wav"
-    },
-    {
-      "text": "dunarenme",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "sensuel",
-      "url": "audio/generated/5bcb6db740f3378968d5b734.wav"
-    },
-    {
-      "text": "dunbe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rouge",
-      "url": "audio/generated/1af16784ae6a73069a19e7f1.wav"
-    },
-    {
-      "text": "dunbu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rougir",
-      "url": "audio/generated/4338dbf697f9a28b239910ad.wav"
-    },
-    {
-      "text": "dunbuye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rougeur",
-      "url": "audio/generated/7d384df6076e4ee2065974e7.wav"
-    },
-    {
-      "text": "dunde",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "terre émergée, îlot de sable / île",
-      "url": "audio/generated/0e6d55830e54e3fc1c4fc750.wav"
-    },
-    {
-      "text": "dunderaaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "orgueil",
-      "url": "audio/generated/f565b2fd3c8a571932034c03.wav"
-    },
-    {
-      "text": "dundere",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "orgueilleux / orgueilleux",
-      "url": "audio/generated/868bc4e0952f7cff0eee1ef8.wav"
-    },
-    {
-      "text": "dundo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tornade, grand vent avant une pluie",
-      "url": "audio/generated/5af33ab695e7b1b1fc8fef70.wav"
-    },
-    {
-      "text": "Dundon ga na giri, soron wa mexene",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Quand la tempête de sable va se lever, les gens seront salis",
-      "url": "audio/generated/c4929fd100efa6b3b0b50f63.wav"
-    },
-    {
-      "text": "dundunŋe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "grand tambour cylindrique",
-      "url": "audio/generated/f84e65382e15ff6466d04630.wav"
-    },
-    {
-      "text": "dunduxuma",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "plat réservé / cadeau spécial",
-      "url": "audio/generated/e656768c0e9f52948bb137e2.wav"
-    },
-    {
-      "text": "dunduxumanduuxi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "cadeau inattendu, cadeau indésirable",
-      "url": "audio/generated/e1d41253762d22642c464e8b.wav"
-    },
-    {
-      "text": "dunfillo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "doubler / enceinte",
-      "url": "audio/generated/f773d77bf741af208570df6d.wav"
-    },
-    {
-      "text": "dunga",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "lourde, grand",
-      "url": "audio/generated/96de8b3051137430d343c551.wav"
-    },
-    {
-      "text": "dungelle",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tissu blanc à rayures bleues",
-      "url": "audio/generated/7f23e6882f810ef60ba43a91.wav"
-    },
-    {
-      "text": "dungume",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vaniteux, gaté",
-      "url": "audio/generated/53ea3c1d85c3a817d7de5cf0.wav"
-    },
-    {
-      "text": "dunke",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "membre, suffixe d'appartenance",
-      "url": "audio/generated/f4495dffc1169b9cdd1da7a1.wav"
-    },
-    {
-      "text": "dunloxe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "humilié",
-      "url": "audio/generated/88672f900668e103b44bf372.wav"
-    },
-    {
-      "text": "duntenŋaaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "honnêteté, confiance / honnêteté / confiance",
-      "url": "audio/generated/c6b33b51f1fc1464b054064f.wav"
-    },
-    {
-      "text": "Duntenŋaaxun wa deben alimaamin kanma baawo a ya na soron kaane",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "L'imam du village mérite la confiance car c'est lui qui dirige les gens",
-      "url": "audio/generated/4316085fb5ec41487015074c.wav"
+      "url": "audio/generated/872e335ab3941a1423cd6ae9.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duntenŋe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "personne de confiance",
-      "url": "audio/generated/72ba774bae44d27d3547805a.wav"
+      "url": "audio/generated/72ba774bae44d27d3547805a.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
-      "text": "dunun",
-      "source": "data/reviews/questions-referent-2026-10-24.csv",
-      "francais": "viande",
-      "url": "audio/generated/fe8bebd1af24b2c0e4622d31.wav"
+      "text": "duntenŋaaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "honnêteté, confiance / honnêteté / confiance",
+      "url": "audio/generated/c6b33b51f1fc1464b054064f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duga",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "dire, déclarer",
+      "url": "audio/generated/8b2a6654cd96a775dbf36923.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugaane",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "meule d'épis, tas de caillou",
+      "url": "audio/generated/53cc9112b6b0573135a7d7e5.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugaani",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "mettre en meule (des épis de grain)",
+      "url": "audio/generated/92866518bc3fe0f4336739b4.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugge",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "faire le marché",
+      "url": "audio/generated/b343798cfa80918a48ea5c2a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duggo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "reste d'un membre, queue coupée",
+      "url": "audio/generated/d559253c49d9193d57eeff96.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugudege",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se dandiner, marcher en se dandinant, i.e. femme en grossesse, canard, personne obèse",
+      "url": "audio/generated/4dde343383bcc9e6227ba641.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugunde",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "attente",
+      "url": "audio/generated/5b1c89409475abb0277f1b13.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "attendre",
+      "url": "audio/generated/9be00dfe8aaa16f4d3974e6b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugundindi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/584979cc3c4a4354d6864c70.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugusa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "émoussé (corne)",
+      "url": "audio/generated/8fda9939c305588154ec7836.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugutandi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "libérer, échapper (faire) / libérer, échapper (faire) / délivrer, sauver",
+      "url": "audio/generated/d1aae01c193c3113380ac6d3.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugutande",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fin, finition",
+      "url": "audio/generated/4635d5731fb18b47b23b92be.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugutaye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fin, finition",
+      "url": "audio/generated/2b68cf21bce5aa3b3772e648.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dujakki",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se flatter",
+      "url": "audio/generated/cd366797f7a31d392c7c954a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dukku",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "poulailler",
+      "url": "audio/generated/ce70e876510d0eeeaf2ab489.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Dukkure",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "patronyme soninké",
+      "url": "audio/generated/d279cd20d41a2eebe3037163.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duko",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se vanter de",
+      "url": "audio/generated/54f765e976049128cbb2e0d0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dukonŋaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vaniteux, vantard",
+      "url": "audio/generated/93b927c70e2f9de310133ca2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dukonŋe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "le fait de se vanter",
+      "url": "audio/generated/eb70d3eafc98b88f07b2ca95.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dukoyinte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fanfaron",
+      "url": "audio/generated/5103aa4abc1ec6ec02033f2e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dukoyiye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "orgueil",
+      "url": "audio/generated/7806d0aad85bbbf669dede54.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dulle",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "faim",
+      "url": "audio/generated/3b19a3bd4419e32ac6a926e5.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dulli",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "avoir faim",
+      "url": "audio/generated/7fadaffcf5de56985b33c13b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dullintaaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "affamé (être)",
+      "url": "audio/generated/a29aed3fc4673eba0fc86e5a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dullinte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "affamé",
+      "url": "audio/generated/930c9201b71975f01dacf05f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dullu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "devenir affamé / famine",
+      "url": "audio/generated/ecc1c1ea293e9d30afcbec7d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dumaami",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "durer, demeurer, rester longtemps",
+      "url": "audio/generated/122f7627d57b6617f0d3d6e9.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dumaxayanqa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se rabaisser",
+      "url": "audio/generated/3dc0e508d1cb8484c43fa6f0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duna",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "monde, création entière, univers / vie",
+      "url": "audio/generated/773fd4b6605e38c43ace6b1c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunadukutuye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "manière de vivre",
+      "url": "audio/generated/f1f68197f63f5594fad75a28.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunadunke",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "peuples du monde",
+      "url": "audio/generated/7a40e0db337b0efab1f25688.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunagille",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fin du monde",
+      "url": "audio/generated/dbf63c548a078d8c74abc028.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunakattaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "noceur",
+      "url": "audio/generated/4fc69c8593f65612a409ab78.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunarenme",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "sensuel",
+      "url": "audio/generated/5bcb6db740f3378968d5b734.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunbe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rouge",
+      "url": "audio/generated/1af16784ae6a73069a19e7f1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunbu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rougir",
+      "url": "audio/generated/4338dbf697f9a28b239910ad.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunbuye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rougeur",
+      "url": "audio/generated/7d384df6076e4ee2065974e7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunde",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "terre émergée, îlot de sable / île",
+      "url": "audio/generated/0e6d55830e54e3fc1c4fc750.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunderaaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "orgueil",
+      "url": "audio/generated/f565b2fd3c8a571932034c03.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dundere",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "orgueilleux / orgueilleux",
+      "url": "audio/generated/868bc4e0952f7cff0eee1ef8.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dundo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tornade, grand vent avant une pluie",
+      "url": "audio/generated/5af33ab695e7b1b1fc8fef70.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dundunŋe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "grand tambour cylindrique",
+      "url": "audio/generated/f84e65382e15ff6466d04630.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunduxuma",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "plat réservé / cadeau spécial",
+      "url": "audio/generated/e656768c0e9f52948bb137e2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunduxumanduuxi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "cadeau inattendu, cadeau indésirable",
+      "url": "audio/generated/e1d41253762d22642c464e8b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunfillo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "doubler / enceinte",
+      "url": "audio/generated/f773d77bf741af208570df6d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunga",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "lourde, grand",
+      "url": "audio/generated/96de8b3051137430d343c551.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dungelle",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tissu blanc à rayures bleues",
+      "url": "audio/generated/7f23e6882f810ef60ba43a91.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dungume",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vaniteux, gaté",
+      "url": "audio/generated/53ea3c1d85c3a817d7de5cf0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunke",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "membre, suffixe d'appartenance",
+      "url": "audio/generated/f4495dffc1169b9cdd1da7a1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunloxe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "humilié",
+      "url": "audio/generated/88672f900668e103b44bf372.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dunŋe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "morceau, reste / morceau",
-      "url": "audio/generated/5ae193969fcf47e71554f7ee.wav"
+      "url": "audio/generated/5ae193969fcf47e71554f7ee.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duquta",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "déraciner, arracher",
-      "url": "audio/generated/b641e77dfbb2fb9d01651dc3.wav"
+      "url": "audio/generated/b641e77dfbb2fb9d01651dc3.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dura",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "à part, spécial",
-      "url": "audio/generated/a6afa61a9de07ec6d1035def.wav"
+      "url": "audio/generated/a6afa61a9de07ec6d1035def.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duroxoto",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/b1afee27ecfe53505e2faa15.wav"
+      "url": "audio/generated/b1afee27ecfe53505e2faa15.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duruba",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "agiter, remuer",
-      "url": "audio/generated/a9039e724375ad5781f7beef.wav"
+      "url": "audio/generated/a9039e724375ad5781f7beef.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "durubaade",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "louche, instrument qui sert à agiter",
-      "url": "audio/generated/bffa61a671b7a19be347d1f2.wav"
+      "url": "audio/generated/bffa61a671b7a19be347d1f2.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "durubandaana",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "agitateur",
-      "url": "audio/generated/107d12fab013240ad512dc39.wav"
+      "url": "audio/generated/107d12fab013240ad512dc39.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "durubande",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "agitation, remuer (action)",
-      "url": "audio/generated/4e4d7898b44d010917accf3d.wav"
+      "url": "audio/generated/4e4d7898b44d010917accf3d.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duruxoto",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/7773b5a7c8bdaed60b9f0078.wav"
+      "url": "audio/generated/7773b5a7c8bdaed60b9f0078.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dutewu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/deb2047059286a81d6adcd5e.wav"
+      "url": "audio/generated/deb2047059286a81d6adcd5e.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dutewunte",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/a9b04fc8987c08c3c0aca38f.wav"
+      "url": "audio/generated/a9b04fc8987c08c3c0aca38f.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "dutti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "frapper quelqu'un",
-      "url": "audio/generated/e671f44a6f7fef88452ba07f.wav"
+      "url": "audio/generated/e671f44a6f7fef88452ba07f.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duubeli",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/f6d3767a64f8f5572dc99345.wav"
+      "url": "audio/generated/f6d3767a64f8f5572dc99345.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuda",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "propriété personnelle",
-      "url": "audio/generated/76bb40ee5f61e26cfe809c7b.wav"
+      "url": "audio/generated/76bb40ee5f61e26cfe809c7b.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duudo",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "déjà, aussitôt",
-      "url": "audio/generated/2aabda0198f0b6e7c2c79ab5.wav"
+      "url": "audio/generated/2aabda0198f0b6e7c2c79ab5.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duudoxoto",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
-      "url": "audio/generated/667d5a3b70abd63811876b85.wav"
+      "url": "audio/generated/667d5a3b70abd63811876b85.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duumandi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "perpétuer",
-      "url": "audio/generated/1e946e119824346990c12995.wav"
+      "url": "audio/generated/1e946e119824346990c12995.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duumante",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "éternel(le)",
-      "url": "audio/generated/133791d1eb4750f9d44a617f.wav"
+      "url": "audio/generated/133791d1eb4750f9d44a617f.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duume",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "durer, demeurer, rester longtemps, installer",
-      "url": "audio/generated/cf93982a120ca593ab3aaf06.wav"
-    },
-    {
-      "text": "duune",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "pou",
-      "url": "audio/generated/c9c88d1348a0a400916e9bb8.wav"
-    },
-    {
-      "text": "duuraaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "nu (être), vidé (être), seul (être)",
-      "url": "audio/generated/8718052a36a4dae2d24d2a52.wav"
-    },
-    {
-      "text": "duuraaxundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vider",
-      "url": "audio/generated/fb5f4355e3da3f0ee150cdbf.wav"
-    },
-    {
-      "text": "duuro",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "nu, vide, seul, simple, zéro",
-      "url": "audio/generated/53779c11233cc619af2289bc.wav"
-    },
-    {
-      "text": "duuru",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "particulier",
-      "url": "audio/generated/6dd41583fdce76eba4453f77.wav"
-    },
-    {
-      "text": "duurunbinne",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "nu",
-      "url": "audio/generated/b25ba6436d63ec41345a684d.wav"
-    },
-    {
-      "text": "duuse",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "glisser",
-      "url": "audio/generated/3ee1d6c11f7f7ac0efb55093.wav"
-    },
-    {
-      "text": "duuxi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "donner quelque chose indésirable",
-      "url": "audio/generated/61b39786369247747dc49727.wav"
-    },
-    {
-      "text": "duuxura",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "étudier, analyser, observer",
-      "url": "audio/generated/63604140107467413c30de33.wav"
+      "url": "audio/generated/cf93982a120ca593ab3aaf06.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲa",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "écarter, repousser",
-      "url": "audio/generated/d1d902e339f6c393ed07cbf9.wav"
+      "url": "audio/generated/d1d902e339f6c393ed07cbf9.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "pou",
-      "url": "audio/generated/a1439c77df2a1c7f32cfd974.wav"
+      "url": "audio/generated/a1439c77df2a1c7f32cfd974.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "ôter les poux de (quelque chose, quelqu'un, )",
-      "url": "audio/generated/b820d97004bccea232e2f7f0.wav"
+      "url": "audio/generated/b820d97004bccea232e2f7f0.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲindaana",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "celui qui enlève les poux",
-      "url": "audio/generated/0e858b1163a616bede9c8baf.wav"
+      "url": "audio/generated/0e858b1163a616bede9c8baf.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲinde",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "action d'enlever les poux",
-      "url": "audio/generated/b3e20322149cba103e2e15b1.wav"
+      "url": "audio/generated/b3e20322149cba103e2e15b1.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duuɲinte",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "celui qui a des poux",
-      "url": "audio/generated/89f2cb3d464008e74c669d8d.wav"
+      "url": "audio/generated/89f2cb3d464008e74c669d8d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuraaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "nu (être), vidé (être), seul (être)",
+      "url": "audio/generated/8718052a36a4dae2d24d2a52.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuraaxundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vider",
+      "url": "audio/generated/fb5f4355e3da3f0ee150cdbf.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuro",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "nu, vide, seul, simple, zéro",
+      "url": "audio/generated/53779c11233cc619af2289bc.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuru",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "particulier",
+      "url": "audio/generated/6dd41583fdce76eba4453f77.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duurunbinne",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "nu",
+      "url": "audio/generated/b25ba6436d63ec41345a684d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuse",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "glisser",
+      "url": "audio/generated/3ee1d6c11f7f7ac0efb55093.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuxi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "donner quelque chose indésirable",
+      "url": "audio/generated/61b39786369247747dc49727.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duuxura",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "étudier, analyser, observer",
+      "url": "audio/generated/63604140107467413c30de33.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duwa",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "bénir, faire des voeux",
-      "url": "audio/generated/fadf278c1726c50c75b84e08.wav"
+      "url": "audio/generated/fadf278c1726c50c75b84e08.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duwaawu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "bénédiction",
-      "url": "audio/generated/183a7bdf0e1e0d98d0567754.wav"
+      "url": "audio/generated/183a7bdf0e1e0d98d0567754.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "duwanla",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "lieu de condoléances",
-      "url": "audio/generated/04537fa5ef7bd47349b1630d.wav"
+      "url": "audio/generated/04537fa5ef7bd47349b1630d.wav",
+      "kind": "voice_clone_unreviewed"
     },
+    {
+      "text": "Dulle ga nta muusinen ŋa, a na xati lexunu ya",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Quand le chat n'a pas faim, il néglige le lait",
+      "url": "audio/generated/04c109b5a345b11134e4d2d4.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Dundon ga na giri, soron wa mexene",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Quand la tempête de sable va se lever, les gens seront salis",
+      "url": "audio/generated/c4929fd100efa6b3b0b50f63.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Duga bagandinde Pari mukken jewo bawo telefon wa i kan di",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "La nouvelle du refoulement de Duga de Paris est tombée vite car il ont le téléphone dans leur maison",
+      "url": "audio/generated/01df3d9de8fbbbf1017c6a02.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Duntenŋaaxun wa deben alimaamin kanma baawo a ya na soron kaane",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "L'imam du village mérite la confiance car c'est lui qui dirige les gens",
+      "url": "audio/generated/4316085fb5ec41487015074c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dugutaama",
+      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
+      "francais": "dernier",
+      "url": "audio/generated/60a1c30ee7c934788c7dadc0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duku",
+      "source": "data/reviews/questions-referent-2026-10-24.csv",
+      "francais": "repas, nourriture",
+      "url": "audio/generated/ea654d9dd0c7a869f66d5ce1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "dunun",
+      "source": "data/reviews/questions-referent-2026-10-24.csv",
+      "francais": "viande",
+      "url": "audio/generated/fe8bebd1af24b2c0e4622d31.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "duune",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "pou",
+      "url": "audio/generated/c9c88d1348a0a400916e9bb8.wav",
+      "kind": "voice_clone_unreviewed"
+    }
+  ],
+  "pending": [
     {
       "text": "duwanliŋe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
