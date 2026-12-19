@@ -6,6 +6,11 @@ concurrency:
 on:
   workflow_dispatch:
     inputs:
+      source_ref:
+        description: "Branche contenant la file audio validée à générer"
+        required: true
+        default: "audio-next/validated-l57-l70"
+        type: string
       batch_limit:
         description: "Nombre maximal de nouveaux WAV à produire"
         required: true
@@ -34,13 +39,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ inputs.source_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
       - name: Vérifier et indexer le lexique sans remplacer les audios existants
         run: python scripts/generate_voice.py
+
+      - name: Auditer la file validée avant toute génération
+        run: |
+          python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
+          python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
+          python scripts/validate_l57_l70_audio_queue.py
 
       - name: Cache Hugging Face model files
         uses: actions/cache@v4
@@ -55,7 +66,7 @@ jobs:
           python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
 
       - name: Générer les mots manquants avec les références vocales authentiques
-        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }}
+        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }} --validated-queue data/candidates/lot-l57-l70-2026-12-19.csv
 
       - name: Exclure la copie temporaire de la référence vocale
         if: always()
