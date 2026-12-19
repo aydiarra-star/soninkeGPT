@@ -300,5 +300,7 @@ assert.match(academyJs, /document\.addEventListener\('click',[\s\S]*?closest\("#
   'Le bouton Académie doit être géré par délégation en capture pour fiabiliser son ouverture');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
   "L'ouverture de l'Académie doit rendre sa modale visible");
+assert.match(academyJs, /modal\.setAttribute\("aria-hidden", "false"\)/,
+  "La modale doit être annoncée comme visible aux technologies d'assistance");
 assert.match(js, /AbortController[\s\S]*?setTimeout\(\(\) => controller\.abort\(\), 10000\)/,
   'Le chargement d’une ressource statique ne doit pas rester bloqué indéfiniment');
