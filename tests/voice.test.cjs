@@ -34,8 +34,6 @@ const evaluate = text => vm.runInContext(text, sandbox);
   evaluate("state.audioByWord.delete(normalizeAudioKey('xaña')); state.audioByWord.delete(normalizeAudioKey('xaɲa'))");
   evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaña'), {url:'audio/xana.wav', text:'xaña'})");
   evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
-  assert.equal(evaluate("findAudioInfo('xaña').url"), 'audio/xana.wav');
-  assert.equal(evaluate("findAudioInfo('xaɲa').url"), 'audio/xanya.wav');
   assert.equal(evaluate("findAudioInfo('xaña')"), null,
     'Un repli phonétique ambigu ne doit choisir aucun clip arbitrairement');
   assert.equal(evaluate("findAudioInfo('xaɲa')"), null,
