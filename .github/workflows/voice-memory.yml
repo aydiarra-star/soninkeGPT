@@ -6,6 +6,11 @@ concurrency:
 on:
   workflow_dispatch:
     inputs:
+      source_ref:
+        description: "Branche contenant la file audio validée à générer"
+        required: true
+        default: "audio-next/validated-l57-l70"
+        type: string
       batch_limit:
         description: "Nombre maximal de nouveaux WAV à produire"
         required: true
@@ -34,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.ref }}
+          ref: ${{ inputs.source_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
