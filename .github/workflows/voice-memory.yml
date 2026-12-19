@@ -55,7 +55,7 @@ jobs:
           python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
 
       - name: Générer les mots manquants avec les références vocales authentiques
-        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }}
+        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }} --validated-queue data/candidates/lot-l57-l70-2026-12-19.csv
 
       - name: Exclure la copie temporaire de la référence vocale
         if: always()
