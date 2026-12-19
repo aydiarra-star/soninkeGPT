@@ -296,7 +296,7 @@ assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
 const academyJs = fs.readFileSync('academy.js', 'utf8');
-assert.match(academyJs, /button\\.addEventListener\\(["']click["']/,
+assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
 // 7b. Test comportemental : un clic simulé doit rendre la modale visible.
