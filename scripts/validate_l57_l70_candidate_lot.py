@@ -11,7 +11,7 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/lot-l57-l70-2026-12-19.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 REPORT = Path("data/source/reports/audit-initial-lot-l57-l70-2026-12-19.md")
-EXPECTED_ROWS = 137
+EXPECTED_ROWS = 138
 EXPECTED_SOURCE = "lot_l57_l70_2026-12-19"
 EXPECTED_STATUSES = {"a_verifier", "valide_par_referent"}
 EXPECTED_COUNTS = {
@@ -21,7 +21,7 @@ EXPECTED_COUNTS = {
     "animal": 7,
     "nature": 11,
     "particule": 14,
-    "famille": 9,
+    "famille": 10,
     "commerce": 4,
     "religion": 4,
     "ecole": 5,
@@ -96,9 +96,9 @@ def main() -> None:
         fail(f"88 recouvrements exacts attendus, {exact} trouvés")
 
     report = REPORT.read_text(encoding="utf-8")
-    if "88 lignes" not in report or "49 lignes" not in report:
-        fail("le rapport doit documenter les 88 recouvrements et 48 formes sans correspondance exacte")
-    print("OK : 137 lignes contrôlées ; 88 recouvrements exacts ; statuts de validation référent conservés et aucune promotion dans le lexique actif.")
+    if "88 lignes" not in report or "50 lignes" not in report:
+        fail("le rapport doit documenter les 88 recouvrements et 50 formes sans correspondance exacte")
+    print("OK : 138 lignes contrôlées ; 88 recouvrements exacts ; statuts de validation référent conservés et aucune promotion dans le lexique actif.")
 
 if __name__ == "__main__":
     main()
