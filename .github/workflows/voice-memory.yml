@@ -38,6 +38,10 @@ jobs:
           # Le lot généré reste ensuite proposé dans une PR distincte vers main.
           ref: ${{ github.ref }}
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
       - name: Précontrôles de sécurité avant génération
         env:
           EVENT_NAME: ${{ github.event_name }}
@@ -64,10 +68,6 @@ jobs:
                       raise SystemExit(f"Référence vocale non-PCM : {name}")
           print("Identité audio stricte et deux références vocales présentes.")
           PY
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-
       - name: Vérifier et indexer le lexique sans remplacer les audios existants
         run: python scripts/generate_voice.py
 
