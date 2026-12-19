@@ -4357,15 +4357,19 @@ async function copyToClipboard(text) {
 async function fetchTextSafe(url) {
   // Une ressource statique lente ou inaccessible ne doit pas bloquer indéfiniment
   // la disponibilité du corpus et les premières interactions de l'application.
-  const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 10000);
+  const controller = typeof AbortController === "function" ? new AbortController() : null;
+  const timeoutId = controller && typeof setTimeout === "function"
+    ? setTimeout(() => controller.abort(), 10000)
+    : null;
   try {
-    const r = await fetch(url, { signal: controller.signal });
+    const r = controller
+      ? await fetch(url, { signal: controller.signal })
+      : await fetch(url);
     return r.ok ? await r.text() : "";
   } catch {
     return "";
   } finally {
-    clearTimeout(timeoutId);
+    if (timeoutId !== null && typeof clearTimeout === "function") clearTimeout(timeoutId);
   }
 }
 
