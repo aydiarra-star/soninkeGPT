@@ -23,6 +23,7 @@ on:
       - "data/source/audio-indexed-files-audit-l57-l70-2026-12-19.csv"
       - "data/source/reports/audio-indexed-files-audit-l57-l70-2026-12-19.md"
       - "data/source/audio-recording-batch-01-l57-l70.csv"
+      - "data/source/audio-recording-batch-02-l57-l70.csv"
       - "data/source/reports/audio-enrichment-l57-l70-2026-12-19.md"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "scripts/generate_voice.py"
