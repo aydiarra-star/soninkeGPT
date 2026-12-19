@@ -15,8 +15,8 @@ EXPECTED_ROWS = 136
 EXPECTED_SOURCE = "lot_l57_l70_2026-12-19"
 EXPECTED_STATUSES = {"a_verifier", "valide_par_referent"}
 EXPECTED_COUNTS = {
-    "objet": 16,
-    "verbe": 50,
+    "objet": 17,
+    "verbe": 49,
     "anatomie": 7,
     "animal": 7,
     "nature": 11,
