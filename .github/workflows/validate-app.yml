@@ -18,7 +18,7 @@ on:
       - "tests/test_l57_l70_audio_queue.py"
       - ".github/workflows/validate-app.yml"
   pull_request:
-    # Validate both the academy and the protected audio-generation pipeline.
+    # Validate the academy and preserve the validated L57-L70 audio-generation safeguards.
     paths:
       - "app.js"
       - "index.html"
