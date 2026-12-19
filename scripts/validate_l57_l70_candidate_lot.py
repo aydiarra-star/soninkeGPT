@@ -11,12 +11,12 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/lot-l57-l70-2026-12-19.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 REPORT = Path("data/source/reports/audit-initial-lot-l57-l70-2026-12-19.md")
-EXPECTED_ROWS = 136
+EXPECTED_ROWS = 137
 EXPECTED_SOURCE = "lot_l57_l70_2026-12-19"
 EXPECTED_STATUSES = {"a_verifier", "valide_par_referent"}
 EXPECTED_COUNTS = {
     "objet": 17,
-    "verbe": 49,
+    "verbe": 50,
     "anatomie": 7,
     "animal": 7,
     "nature": 11,
