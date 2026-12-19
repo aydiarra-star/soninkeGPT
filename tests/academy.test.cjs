@@ -66,6 +66,8 @@ assert.deepEqual(academy.buildActivities(activityItem, "exact", ["merci", "salut
 assert.equal(academy.buildActivities(activityItem, "exact", ["merci", "salut"])
   .find(activity => activity.type === "recognize").options.length, 3);
 assert.equal(academy.createActivity(activityItem, "recognize", ["bonjour", "merci"]).options.length, 2);
+assert.equal(academy.createActivity(activityItem, "recognize", ["bonjour", " BONJOUR "]), null,
+  "Les choix équivalents après normalisation ne doivent pas créer un faux QCM");
 assert.equal(academy.createActivity(activityItem, "recognize", ["bonjour"]), null,
   "Un QCM à choix unique ne doit pas être proposé");
 assert.equal(academy.createActivity(activityItem, "recognize", ["merci"]), null,
