@@ -83,7 +83,7 @@ def import_artifact(root: Path, artifact_dir: Path, expected_new_files: int) -> 
 
     all_urls = sorted(existing_validated | set(urls))
     with validation_csv.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=["url"], lineterminator="\\n")
+        writer = csv.DictWriter(f, fieldnames=["url"], lineterminator="\n")
         writer.writeheader()
         writer.writerows({"url": url} for url in all_urls)
 
