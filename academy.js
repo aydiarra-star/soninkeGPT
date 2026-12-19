@@ -114,7 +114,15 @@
         : "Écoutez l’enregistrement de référence, puis répétez la forme." };
     }
     if (type === "recognize") {
-      const options = Array.isArray(choices) ? [...new Set(choices.map(value => String(value || "").trim()).filter(Boolean))] : [];
+      const optionMap = new Map();
+      if (Array.isArray(choices)) {
+        for (const value of choices) {
+          const option = String(value || "").trim();
+          const normalized = key(option);
+          if (normalized && !optionMap.has(normalized)) optionMap.set(normalized, option);
+        }
+      }
+      const options = [...optionMap.values()];
       if (options.length < 2 || !options.some(value => gradeAnswer(value, item.french))) return null;
       return { ...base, options, instruction: "Choisissez la traduction correspondant à la forme soninké." };
     }
