@@ -2,11 +2,11 @@
 
 ## Périmètre
 
-Le lot transmis contient **136 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
+Le lot transmis contient **137 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
 
 Répartition du fichier :
 - Objets, équipements et lieux : 17
-- Verbes : 49
+- Verbes : 50
 - Corps et santé : 7
 - Animaux : 7
 - Nature, plantes et qualités : 11
@@ -40,7 +40,7 @@ Le lot signale quatre formes répétées avec des sens distincts :
 Ces paires restent séparées. Il faudra déterminer si chaque cas relève de l'homonymie, de la polysémie, d'une différence de catégorie ou d'une variante d'usage. La forme courte `ti` mérite une attention particulière en raison de ses emplois possibles comme particule ou marqueur grammatical.
 
 Autres points à vérifier :
-- `xanu` apparaît déjà dans le lexique actif avec le sens « aimer » ; la glose proposée « aimer, vouloir » doit être comparée à la fiche existante, sans créer de doublon.
+- `xanu` : les deux emplois « aimer » et « vouloir » sont confirmés par le référent ; rapprocher de la fiche existante sans créer de doublon.
 - `baawo (var. bawoni)` doit être contrôlé comme forme + variante, sans transformer automatiquement la parenthèse en variante officielle.
 - Les formes composées, les termes culturels et les gloses à plusieurs sens doivent être vérifiés en phrases naturelles.
 - Les catégories proposées pour les formes très courtes et les mots polysémiques restent provisoires.
@@ -53,12 +53,19 @@ Autres points à vérifier :
 - `timi` : le sens « jouer d'un instrument de musique » est confirmé comme distinct de « sentir ».
 - `toxo` : correction en « nom individuel » (nom).
 - `toxono` : ajout de la forme distincte « laisser », validée par le référent.
+- `xobo` : confirmé pour « acheter » ; `gaga` est ajouté séparément pour « vendre ».
+- `banbu` : les emplois « porter un enfant sur le dos » et « bercer » sont confirmés.
+- `bange` : « naître », « éclater » et « créer » sont confirmés.
+- `bagandi` : graphie corrigée selon le référent ; sens « engendrer/aider à mettre bas » et « sortir/faire sortir » confirmés. Exemple fourni : « A bagandi sella » = « Fais-le sortir dehors ».
+- `betu` : sens corrigé en « suivre ». Exemples : « Allah betu » = « croire en Allah » ; « Na betu » = « je te suis ».
+- `boore` : « se déshabiller » et « tourterelle, pigeon » sont deux sens à conserver séparément.
+- `buusu` : sens confirmés « tirer vers dehors » et « effeuiller, récolter les feuilles » ; le sens « reprendre » est retiré.
 - Les autres entrées 16 à 35 sont validées selon les gloses transmises, avec les correspondances et distinctions documentées dans le registre.
 
 ## Garde-fous
 
-- Les 136 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- 36 entrées (les 35 premières du lot initial et l’ajout `toxono`) ont été validées explicitement par le référent ; les 100 autres restent `a_verifier`.
+- Les 137 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
+- 57 entrées ont été validées explicitement par le référent ; les 80 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
