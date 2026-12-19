@@ -66,12 +66,13 @@ Autres points à vérifier :
 - `xanne` : les quatre sens « cou », « voix », « langage » et « langue » sont validés.
 - `joppa` et `joppe` : les deux formes distinctes sont validées avec le sens « commencer » ; aucune différence d'usage supplémentaire n'est inférée.
 - Sous-lot 96–115 : les 20 entrées sont validées par le référent. Précision complémentaire : `bucce` = « jeune » ; `buccene` = « les plus jeunes ». Les deux formes sont conservées distinctement.
+- Sous-lot 116–135 : les 20 entrées sont validées par le référent. Les recouvrements de formes (`banna`, `haawa`, `xarallenma`, `jaate`, `yiraame`, `tonge`, `yirigi`) restent des rapprochements à examiner au niveau du sens ; aucune fusion automatique n'est faite. `jaabe` (nom propre existant), `jaate` (verbe « compter » existant) et `toora` (champ sémantique de la souffrance) nécessitent une comparaison contextuelle avant toute intégration.
 - Sous-lot 76–95 : `jakka` « charognard » est confirmé distinct de « dîme » ; `jinme` « oiseau échassier » et `jin-xulle` « cigogne » sont conservés comme formes distinctes ; `tooxe` est confirmé pour « venin » et « poisson » ; les deux sens de `yitte` (« arbre » et « médicament ») sont validés et séparés.
 
 ## Garde-fous
 
 - Les 138 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- 118 entrées ont été validées explicitement par le référent ; les 20 autres restent `a_verifier`.
+- 138 entrées ont été validées explicitement par le référent ; aucune ne reste `a_verifier` dans ce lot.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
