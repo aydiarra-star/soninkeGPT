@@ -38,6 +38,12 @@ const evaluate = text => vm.runInContext(text, sandbox);
     'Un repli phonétique ambigu ne doit choisir aucun clip arbitrairement');
   assert.equal(evaluate("findAudioInfo('xaɲa')"), null,
     'Une seconde graphie partageant la même clé phonétique doit rester sans repli arbitraire');
+  evaluate("state.audioByWord.set(normalizeAudioKey('xanu'), {url:'audio/generated/xanu.wav', text:'xanu', kind:'voice_clone_unreviewed'})");
+  const provisionalMarkup = evaluate("renderSoninkePair('xanu', 'aimer', 'mot')");
+  assert(provisionalMarkup.includes('Écouter · synthèse à vérifier'),
+    'Une voix clonée non validée doit être signalée comme synthèse à vérifier');
+  assert(provisionalMarkup.includes('prononciation non validée par le référent'),
+    'Le bouton ne doit pas présenter une synthèse comme un enregistrement authentique');
   assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);
