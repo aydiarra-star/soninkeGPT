@@ -248,8 +248,15 @@
   function openAcademy() {
     const modal = $("#academy-modal");
     if (!modal) return;
-    if (typeof closeAllModals === "function") closeAllModals();
+    try {
+      if (typeof closeAllModals === "function") closeAllModals();
+      else document.querySelectorAll(".modal-overlay.visible").forEach(node => node.classList.remove("visible"));
+    } catch {
+      document.querySelectorAll(".modal-overlay.visible").forEach(node => node.classList.remove("visible"));
+    }
+    if (typeof closeSidebar === "function") closeSidebar();
     modal.classList.add("visible");
+    modal.setAttribute("aria-hidden", "false");
     $("#academy-btn")?.setAttribute("aria-expanded", "true");
     renderLessons();
   }
@@ -352,14 +359,23 @@
     const button = $("#academy-btn");
     if (!button || !globalThis.SoninkeAcademyCore) return;
     readProgress();
-    button.addEventListener("click", openAcademy);
+    // Délégation en capture : l'ouverture reste fiable même si un autre gestionnaire
+    // de clic de la barre latérale intervient ensuite.
+    document.addEventListener("click", event => {
+      const trigger = event.target instanceof Element ? event.target.closest("#academy-btn") : null;
+      if (!trigger) return;
+      event.preventDefault();
+      openAcademy();
+    }, true);
     $("#academy-close")?.addEventListener("click", () => {
       $("#academy-modal")?.classList.remove("visible");
+      $("#academy-modal")?.setAttribute("aria-hidden", "true");
       button.setAttribute("aria-expanded", "false");
     });
     $("#academy-modal")?.addEventListener("click", event => {
       if (event.target.id === "academy-modal") {
         event.currentTarget.classList.remove("visible");
+        event.currentTarget.setAttribute("aria-hidden", "true");
         button.setAttribute("aria-expanded", "false");
       }
     });
