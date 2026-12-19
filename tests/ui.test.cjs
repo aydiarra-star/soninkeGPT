@@ -296,8 +296,68 @@ assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
 const academyJs = fs.readFileSync('academy.js', 'utf8');
-assert.match(academyJs, /document\.addEventListener\(["']click["'],[\s\S]*?closest\("#academy-btn"\)/,
-  'Le bouton Académie doit être géré par délégation en capture pour fiabiliser son ouverture');
+assert.match(academyJs, /button\\.addEventListener\\(["']click["']/,
+  'Le bouton Académie doit recevoir directement son gestionnaire de clic');
+
+// 7b. Test comportemental : un clic simulé doit rendre la modale visible.
+function academyMockElement(id = '') {
+  const classes = new Set();
+  const attrs = new Map();
+  const listeners = new Map();
+  const element = {
+    id, textContent: '', innerHTML: '', disabled: false, style: {},
+    classList: {
+      add: (...values) => values.forEach(value => classes.add(value)),
+      remove: (...values) => values.forEach(value => classes.delete(value)),
+      contains: value => classes.has(value),
+      toggle: (value, force) => {
+        const enabled = force === undefined ? !classes.has(value) : !!force;
+        if (enabled) classes.add(value); else classes.delete(value);
+        return enabled;
+      }
+    },
+    setAttribute: (name, value) => attrs.set(name, String(value)),
+    getAttribute: name => attrs.get(name) ?? null,
+    addEventListener: (name, callback) => {
+      if (!listeners.has(name)) listeners.set(name, []);
+      listeners.get(name).push(callback);
+    },
+    dispatch: (name, event = {}) => {
+      for (const callback of listeners.get(name) || []) {
+        callback({ preventDefault() {}, target: element, currentTarget: element, ...event });
+      }
+    },
+    querySelector: () => null,
+    querySelectorAll: () => [],
+  };
+  return element;
+}
+const academyElements = new Map();
+const academyDocument = {
+  readyState: 'complete',
+  querySelector(selector) {
+    if (!academyElements.has(selector)) academyElements.set(selector, academyMockElement(selector.replace(/^#/, '')));
+    return academyElements.get(selector);
+  },
+  querySelectorAll: () => [],
+  addEventListener: () => {},
+};
+const academySandbox = {
+  document: academyDocument,
+  localStorage: { getItem: () => null, setItem: () => {} },
+  console,
+};
+vm.createContext(academySandbox);
+vm.runInContext(academyJs, academySandbox);
+const academyButton = academyDocument.querySelector('#academy-btn');
+const academyDialog = academyDocument.querySelector('#academy-modal');
+academyButton.dispatch('click');
+assert.equal(academyDialog.classList.contains('visible'), true,
+  'Un clic sur le bouton doit rendre la modale Académie visible');
+assert.equal(academyDialog.getAttribute('aria-hidden'), 'false',
+  'La modale doit être exposée après le clic');
+assert.equal(academyButton.getAttribute('aria-expanded'), 'true',
+  'Le bouton doit refléter l’ouverture de la modale');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
   "L'ouverture de l'Académie doit rendre sa modale visible");
 assert.match(academyJs, /modal\.setAttribute\("aria-hidden", "false"\)/,
