@@ -262,3 +262,33 @@ assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
   "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
+
+
+// 6. Contrat structurel de l'Académie Soninké (sans modifier son interface).
+const academyModal = extractElementById(html, 'academy-modal');
+assert(academyModal, 'La fenêtre Académie doit exister');
+assert.match(academyModal, /role="dialog"[^>]*aria-modal="true"/,
+  'La fenêtre Académie doit être annoncée comme dialogue modal accessible');
+assert(academyModal.includes('aria-labelledby="academy-title"'),
+  'Le dialogue doit être relié à son titre accessible');
+for (const id of [
+  'academy-title', 'academy-close', 'academy-progress-label', 'academy-progress-bar',
+  'academy-note', 'academy-lessons', 'academy-prev', 'academy-next',
+  'academy-page-label', 'academy-quiz', 'academy-quiz-step', 'academy-quiz-question',
+  'academy-quiz-options', 'academy-quiz-feedback', 'academy-quiz-next'
+]) {
+  assert(academyModal.includes('id="' + id + '"'), 'Élément Académie requis : ' + id);
+}
+for (const level of ['debutant', 'elementaire', 'intermediaire', 'avance', 'maitrise']) {
+  assert(academyModal.includes('data-academy-level="' + level + '"'),
+    'Le parcours doit conserver le niveau : ' + level);
+}
+assert.match(academyModal, /aria-live="polite"/,
+  'La progression et les retours du quiz doivent être annoncés aux technologies d’assistance');
+assert.match(css, /@media\s*\(max-width:\s*560px\)\s*\{[^}]*\.academy-levels\s*\{[^}]*repeat\(3,minmax\(0,1fr\)\)/s,
+  'Les niveaux doivent passer sur une grille adaptée aux petits écrans');
+assert(css.includes('@media (max-width:560px)') &&
+  css.includes('.academy-lesson { grid-template-columns:1fr; }'),
+  'Les cartes de leçon doivent s’empiler sur petit écran');
+assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+auto/s,
+  'La carte de leçon doit autoriser le rétrécissement du contenu sans débordement horizontal');

@@ -1,0 +1,81 @@
+const assert = require("node:assert/strict");
+const academy = require("../academy.js");
+
+const proof = form => form === "noxo" ? { rank: 4, level: "referent" }
+  : form === "mot-a-verifier" ? { rank: 2, level: "review" }
+  : { rank: 3, level: "corpus" };
+
+const lessons = academy.buildLessons([
+  { soninke: "ji", francais: "eau", categorie: "nom" },
+  { soninke: "daga", francais: "aller", categorie: "verbe" },
+  { soninke: "xarannaana", francais: "enseignant", categorie: "nom" },
+  { soninke: "mot-a-verifier", francais: "à vérifier", categorie: "nom" },
+  { soninke: "ji", francais: "eau", categorie: "nom" },
+  { soninke: "noxo", francais: "ventre", categorie: "nom" },
+], proof);
+
+assert.equal(lessons.length, 5);
+assert(lessons[0].items.some(item => item.form === "ji"), "Les formes courtes attestées sont au niveau débutant");
+assert(!lessons.flatMap(lesson => lesson.items).some(item => item.form === "mot-a-verifier"),
+  "Une forme à vérifier ne doit pas être enseignée comme acquise");
+assert.equal(lessons.flatMap(lesson => lesson.items).filter(item => item.form === "ji").length, 1,
+  "Les doublons lexicaux doivent être éliminés");
+assert.equal(academy.gradeAnswer(" Eau ", "eau"), true);
+assert.equal(academy.gradeAnswer("eaux", "eau"), false);
+assert.equal(academy.audioCoverage("mot", () => false, () => false, () => false), "indisponible");
+assert.equal(academy.audioCoverage("mot", () => true, () => false, () => false), "exact");
+assert.equal(academy.audioCoverage("expression", () => false, () => true, () => false), "segments-complets");
+assert.equal(academy.audioCoverage("expression", () => false, () => false, () => true), "segments-partiels");
+assert.equal(academy.audioInstruction("listen", "exact"), "Écoutez attentivement l’enregistrement audio de référence.");
+assert.equal(academy.audioInstruction("repeat", "exact"), "Écoutez l’enregistrement audio de référence, puis répétez à voix haute.");
+assert.equal(academy.audioInstruction("listen", "segments-complets"), "Écoutez attentivement les segments audio de référence, dans l’ordre.");
+assert.equal(academy.audioInstruction("repeat", "segments-complets"), "Écoutez les segments audio de référence, dans l’ordre, puis répétez à voix haute.");
+assert.equal(academy.audioInstruction("listen", "segments-partiels"), "Écoutez attentivement l’enregistrement audio de référence.");
+
+assert.equal(academy.classifyEntry({ soninke: "i", categorie: "pronom_personnel" }), "debutant");
+assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "debutant");
+assert.equal(academy.classifyEntry({ soninke: "xarannaana", categorie: "nom" }), "elementaire");
+assert.equal(academy.classifyEntry({ soninke: "forme", categorie: "adverbe" }), "intermediaire");
+assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "expression" }), "avance");
+assert.equal(academy.classifyEntry({ soninke: "phrase de quatre mots", categorie: "expression" }), "maitrise");
+
+
+const activityItem = { form: "an wouydiom", french: "bonjour", category: "expression" };
+assert.deepEqual(academy.availableActivities(activityItem, "indisponible"),
+  ["recognize", "translate", "write", "construct"],
+  "Sans audio, les activités écrites restent disponibles mais l'écoute et la répétition sont masquées");
+assert.deepEqual(academy.availableActivities(activityItem, "segments-partiels"),
+  ["recognize", "translate", "write", "construct"],
+  "Des segments incomplets ne doivent pas être présentés comme l’enregistrement de toute la forme");
+assert.deepEqual(academy.availableActivities(activityItem, "exact"),
+  ["listen", "repeat", "recognize", "translate", "write", "construct"]);
+assert.equal(academy.createActivity(activityItem, "listen"), null,
+  "L'écoute ne doit jamais être proposée sans couverture audio vérifiée");
+assert.equal(academy.createActivity(activityItem, "listen", [], "exact").requiresReferenceAudio, true);
+assert.equal(academy.createActivity(activityItem, "repeat", [], "segments-partiels"), null,
+  "La répétition de toute l’expression exige une couverture audio complète");
+assert.deepEqual(academy.buildActivities(activityItem, "indisponible").map(activity => activity.type),
+  ["translate", "write", "construct"],
+  "Sans deux traductions distinctes, aucun QCM de reconnaissance ne doit être généré");
+assert.deepEqual(academy.buildActivities(activityItem, "segments-partiels").map(activity => activity.type),
+  ["translate", "write", "construct"],
+  "Une couverture audio partielle ne rend pas un QCM possible sans distracteurs distincts");
+assert.deepEqual(academy.buildActivities(activityItem, "exact", ["merci", "salut"]).map(activity => activity.type),
+  ["listen", "repeat", "recognize", "translate", "write", "construct"]);
+assert.equal(academy.buildActivities(activityItem, "exact", ["merci", "salut"])
+  .find(activity => activity.type === "recognize").options.length, 3);
+assert.equal(academy.createActivity(activityItem, "recognize", ["bonjour", "merci"]).options.length, 2);
+assert.equal(academy.createActivity(activityItem, "recognize", ["bonjour"]), null,
+  "Un QCM à choix unique ne doit pas être proposé");
+assert.equal(academy.createActivity(activityItem, "recognize", ["merci"]), null,
+  "Un QCM sans réponse issue du corpus ne doit pas être créé");
+assert.equal(academy.gradeActivity("write", "an wouydiom", activityItem), true);
+assert.equal(academy.gradeActivity("translate", "bonjour", activityItem), true);
+assert.equal(academy.gradeActivity("construct", "an wouydiom", activityItem), true);
+assert.equal(academy.gradeActivity("repeat", "an wouydiom", activityItem), null,
+  "La répétition orale ne reçoit pas de validation automatique");
+assert.deepEqual(academy.availableActivities({ form: "ji", french: "eau" }, "indisponible"),
+  ["recognize", "translate", "write"],
+  "La reconstruction n'est proposée que pour une forme composée attestée");
+
+console.log("Academy tests: OK");

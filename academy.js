@@ -1,0 +1,437 @@
+/* SoninkeGPT — Académie progressive. Les contenus viennent exclusivement du corpus chargé. */
+(function (root, factory) {
+  const core = factory();
+  if (typeof module !== "undefined" && module.exports) module.exports = core;
+  if (root) globalThis.SoninkeAcademyCore = core;
+})(typeof globalThis !== "undefined" ? globalThis : this, function () {
+  "use strict";
+
+  const LEVELS = ["debutant", "elementaire", "intermediaire", "avance", "maitrise"];
+  const LEVEL_LABELS = {
+    debutant: "Débutant", elementaire: "Élémentaire",
+    intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise"
+  };
+
+  function key(value) {
+    return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr")
+      .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
+  }
+
+  function classifyEntry(entry) {
+    const form = String(entry && (entry.soninke || entry.snk) || "").trim();
+    const tokens = form.split(/[\s-]+/).filter(Boolean);
+    const category = String(entry && entry.categorie || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
+
+    // Progression structurelle : les formes attestées restent prioritaires.
+    // Les expressions longues arrivent après le vocabulaire et la grammaire.
+    if (tokens.length >= 4 || /proverbe|locution_complexe|phrase_complexe/.test(category)) return "maitrise";
+    if (tokens.length >= 2 || /expression|syntagme|forme_composee/.test(category)) return "avance";
+
+    if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
+    if (/verbe_gerondif|nom_d_action|adverbe|conjonction|postposition|particule|determinant|marqueur|quantitatif|predicatif/.test(category)) return "intermediaire";
+    if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) {
+      return form.length <= 5 ? "debutant" : "elementaire";
+    }
+    return form.length <= 5 ? "elementaire" : "intermediaire";
+  }
+
+  function buildLessons(entries, attest) {
+    const seen = new Set();
+    const eligible = [];
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      const form = String(entry && (entry.soninke || entry.snk) || "").trim();
+      const french = String(entry && (entry.francais || entry.fr) || "").trim();
+      if (!form || !french || seen.has(key(form))) continue;
+      if (typeof attest === "function") {
+        const proof = attest(form);
+        if (!proof || Number(proof.rank) < 3 || proof.level === "review" || proof.level === "unknown" || proof.level === "excluded") continue;
+      }
+      seen.add(key(form));
+      eligible.push({
+        form, french, category: String(entry.categorie || "vocabulaire"),
+        level: classifyEntry(entry), source: "corpus"
+      });
+    }
+    const order = Object.fromEntries(LEVELS.map((level, index) => [level, index]));
+    eligible.sort((a, b) => order[a.level] - order[b.level]); // ordre source conservé à difficulté égale
+    return LEVELS.map(level => ({
+      id: level,
+      label: LEVEL_LABELS[level],
+      items: eligible.filter(item => item.level === level)
+    }));
+  }
+
+  function gradeAnswer(selected, expected) {
+    return key(selected) === key(expected);
+  }
+
+  function audioCoverage(form, exactLookup, fullSegmentLookup, partialSegmentLookup) {
+    if (typeof exactLookup === "function" && exactLookup(form)) return "exact";
+    if (typeof fullSegmentLookup === "function" && fullSegmentLookup(form)) return "segments-complets";
+    if (typeof partialSegmentLookup === "function" && partialSegmentLookup(form)) return "segments-partiels";
+    return "indisponible";
+  }
+
+  function audioInstruction(type, coverage) {
+    if (!["listen", "repeat"].includes(type)) return "";
+    const source = coverage === "segments-complets"
+      ? "les segments audio de référence, dans l’ordre"
+      : "l’enregistrement audio de référence";
+    return type === "listen"
+      ? `Écoutez attentivement ${source}.`
+      : `Écoutez ${source}, puis répétez à voix haute.`;
+  }
+
+  const ACTIVITIES = ["listen", "repeat", "recognize", "translate", "write", "construct"];
+
+  function availableActivities(item, coverage) {
+    if (!item || !String(item.form || "").trim() || !String(item.french || "").trim()) return [];
+    const activities = [];
+    if (coverage === "exact" || coverage === "segments-complets") {
+      activities.push("listen", "repeat");
+    }
+    activities.push("recognize", "translate", "write");
+    // Construire une expression signifie ici reconstruire une forme composée
+    // déjà présente dans le corpus, jamais générer une phrase nouvelle.
+    if (String(item.form).trim().split(/[\s-]+/).filter(Boolean).length >= 2) {
+      activities.push("construct");
+    }
+    return activities;
+  }
+
+  function createActivity(item, type, choices, coverage = "indisponible") {
+    if (!ACTIVITIES.includes(type) || !availableActivities(item, coverage).includes(type)) {
+      return null;
+    }
+    const base = { type, form: item.form, translation: item.french };
+    if (type === "listen" || type === "repeat") {
+      return { ...base, requiresReferenceAudio: true, instruction: type === "listen"
+        ? "Écoutez l’enregistrement de référence."
+        : "Écoutez l’enregistrement de référence, puis répétez la forme." };
+    }
+    if (type === "recognize") {
+      const options = Array.isArray(choices) ? [...new Set(choices.map(value => String(value || "").trim()).filter(Boolean))] : [];
+      if (options.length < 2 || !options.some(value => gradeAnswer(value, item.french))) return null;
+      return { ...base, options, instruction: "Choisissez la traduction correspondant à la forme soninké." };
+    }
+    if (type === "translate") return { ...base, instruction: "Retrouvez la traduction française de cette forme." };
+    if (type === "write") return { ...base, instruction: "Écrivez la forme soninké correspondant à la traduction.", prompt: item.french };
+    return { ...base, instruction: "Reconstituez exactement cette expression attestée à partir de sa traduction.", prompt: item.french };
+  }
+
+  function buildActivities(item, coverage, choicePool = []) {
+    const choices = [...new Set(choicePool.map(value => String(value || "").trim()).filter(Boolean))];
+    return availableActivities(item, coverage).map(type => {
+      const distractors = type === "recognize"
+        ? [item.french, ...choices.filter(value => !gradeAnswer(value, item.french)).slice(0, 3)]
+        : [];
+      return createActivity(item, type, distractors, coverage);
+    }).filter(Boolean);
+  }
+
+  function gradeActivity(type, answer, item) {
+    if (!item || !ACTIVITIES.includes(type)) return false;
+    if (type === "listen" || type === "repeat") return null; // validation orale humaine, aucun score automatique
+    return type === "write" || type === "construct"
+      ? gradeAnswer(answer, item.form)
+      : gradeAnswer(answer, item.french);
+  }
+
+  return { LEVELS, LEVEL_LABELS, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+});
+
+/* UI : attachée après le chargement du DOM et du corpus principal. */
+(function () {
+  if (typeof document === "undefined") return;
+  const PROGRESS_KEY = "soninkegpt_academy_progress_v1";
+  let lessons = [];
+  let activeLevel = "debutant";
+  let activePage = 0;
+  let quizItems = [];
+  let quizIndex = 0;
+  let answered = false;
+  let progress = { completed: [], correct: 0, attempts: 0 };
+
+  const $ = (selector) => document.querySelector(selector);
+  const esc = (value) => String(value || "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[ch]));
+
+  function readProgress() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
+      progress = {
+        completed: Array.isArray(saved.completed) ? saved.completed : [],
+        correct: Number(saved.correct) || 0,
+        attempts: Number(saved.attempts) || 0
+      };
+    } catch { progress = { completed: [], correct: 0, attempts: 0 }; }
+  }
+
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress)); } catch {}
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = lessons.reduce((sum, lesson) => sum + lesson.items.length, 0);
+    const done = progress.completed.length;
+    const label = $("#academy-progress-label");
+    const bar = $("#academy-progress-bar");
+    if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Corpus en cours de chargement";
+    if (bar) bar.style.width = total ? `${Math.min(100, done / total * 100)}%` : "0%";
+  }
+
+  function getCurrentItems() {
+    const lesson = lessons.find(item => item.id === activeLevel);
+    return lesson ? lesson.items : [];
+  }
+
+  function audioState(form) {
+    const exact = typeof findAudioInfo === "function" && Boolean(findAudioInfo(form));
+    const full = typeof buildSoninkePhraseSegments === "function" && buildSoninkePhraseSegments(form).length > 0;
+    const partial = typeof extractAvailableAudioSegments === "function" && extractAvailableAudioSegments(form).length > 0;
+    return globalThis.SoninkeAcademyCore.audioCoverage(form, () => exact, () => full, () => partial);
+  }
+
+  function renderLessons() {
+    const host = $("#academy-lessons");
+    if (!host) return;
+    const items = getCurrentItems();
+    const pageSize = 12;
+    const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
+    activePage = Math.min(activePage, pageCount - 1);
+    if (!items.length) {
+      host.innerHTML = '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      updateProgress();
+      return;
+    }
+    host.innerHTML = items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
+      index += activePage * pageSize;
+      const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
+      const done = progress.completed.includes(id);
+      const coverage = audioState(item.form);
+      const audioLabel = coverage === "exact" ? "Écouter" :
+        coverage === "segments-complets" ? "Écouter les segments" :
+        coverage === "segments-partiels" ? "Segments partiels" : "Audio à venir";
+      const available = coverage !== "indisponible";
+      return `<article class="academy-lesson${done ? " done" : ""}">
+        <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
+        <p>${esc(item.french)} · ${esc(item.category)} · ${available ? audioLabel : "Sans enregistrement"}</p></div>
+        <div class="academy-lesson-actions">
+          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : "Audio à venir"}</button>
+          <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
+        </div>
+      </article>`;
+    }).join("");
+    const pageLabel = $("#academy-page-label");
+    const prev = $("#academy-prev");
+    const next = $("#academy-next");
+    if (pageLabel) pageLabel.textContent = `Leçon ${activePage + 1} / ${pageCount}`;
+    if (prev) prev.disabled = activePage === 0;
+    if (next) next.disabled = activePage >= pageCount - 1;
+    updateProgress();
+  }
+
+  function openAcademy() {
+    const modal = $("#academy-modal");
+    if (!modal) return;
+    if (typeof closeAllModals === "function") closeAllModals();
+    modal.classList.add("visible");
+    $("#academy-btn")?.setAttribute("aria-expanded", "true");
+    renderLessons();
+  }
+
+  function buildQuiz() {
+    const source = getCurrentItems().filter(item => item.french && item.form);
+    if (source.length < 1) {
+      $("#academy-quiz")?.setAttribute("hidden", "");
+      return;
+    }
+    quizItems = source.slice(0, Math.min(10, source.length));
+    const questions = [];
+    const canRecognize = new Set(source.map(item => globalThis.SoninkeAcademyCore.key(item.french))).size > 1;
+    for (const item of quizItems) {
+      if (canRecognize) questions.push({ item, type: "recognize" });
+      questions.push({ item, type: "translate" }, { item, type: "write" });
+      if (String(item.form).trim().split(/[\s-]+/).filter(Boolean).length >= 2) {
+        questions.push({ item, type: "construct" });
+      }
+      const coverage = audioState(item.form);
+      if (coverage === "exact" || coverage === "segments-complets") {
+        questions.push({ item, type: "listen" }, { item, type: "repeat" });
+      }
+    }
+    quizItems = questions;
+    quizIndex = 0;
+    answered = false;
+    $("#academy-quiz")?.removeAttribute("hidden");
+    renderQuizQuestion();
+  }
+
+  function renderQuizQuestion() {
+    const question = quizItems[quizIndex];
+    if (!question) return;
+    const { item, type } = question;
+    answered = false;
+    $("#academy-quiz-step").textContent = `${quizIndex + 1} / ${quizItems.length}`;
+    const labels = {
+      recognize: `Que signifie « ${item.form} » ?`,
+      translate: `Traduisez en français : « ${item.form} »`,
+      write: `Écrivez en soninké : « ${item.french} »`,
+      construct: `Reconstituez l’expression attestée : « ${item.french} »`
+    };
+    $("#academy-quiz-question").textContent = labels[type];
+    $("#academy-quiz-feedback").textContent = "";
+    $("#academy-quiz-next").disabled = true;
+    const host = $("#academy-quiz-options");
+    if (type === "listen" || type === "repeat") {
+      const coverage = audioState(item.form);
+      const segmented = coverage === "segments-complets";
+      const instruction = globalThis.SoninkeAcademyCore.audioInstruction(type, coverage);
+      $("#academy-quiz-question").textContent = instruction;
+      host.innerHTML = `<button type="button" class="btn-secondary" data-academy-audio="${esc(item.form)}">${segmented ? "Écouter les segments" : "Écouter l’enregistrement"}</button><button type="button" class="btn-secondary" data-academy-selfcomplete>J’ai ${type === "listen" ? "écouté" : "répété"}</button>`;
+      return;
+    }
+    if (type === "recognize") {
+      const pool = quizItems.filter(candidate => candidate.item !== item && candidate.type === "recognize" && candidate.item.french !== item.french)
+        .map(candidate => candidate.item.french);
+      const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form));
+      if (!activity || activity.options.length < 2) {
+        // Ne jamais transformer silencieusement un QCM en question à choix unique.
+        host.innerHTML = '<p class="setting-info">QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.</p>';
+        answered = true;
+        $("#academy-quiz-next").disabled = false;
+        return;
+      }
+      const options = activity.options.sort((a, b) => a.localeCompare(b, "fr"));
+      host.innerHTML = options.map(option =>
+        `<button type="button" data-academy-answer="${esc(option)}">${esc(option)}</button>`
+      ).join("");
+      return;
+    }
+    if (type === "translate") {
+      host.innerHTML = `<input type="text" data-academy-response autocomplete="off" aria-label="Traduction française" placeholder="Votre traduction"><button type="button" data-academy-submit>Vérifier</button>`;
+      return;
+    }
+    const label = type === "construct" ? "Expression soninké reconstituée" : "Réponse en soninké";
+    host.innerHTML = `<input type="text" data-academy-response autocomplete="off" lang="snk" aria-label="${label}" placeholder="${label}"><button type="button" data-academy-submit>Vérifier</button>`;
+  }
+
+  function answerQuiz(option) {
+    if (answered) return;
+    const question = quizItems[quizIndex];
+    if (!question) return;
+    const { item, type } = question;
+    answered = true;
+    const correct = globalThis.SoninkeAcademyCore.gradeActivity(type, option, item);
+    progress.attempts += 1;
+    if (correct) progress.correct += 1;
+    const host = $("#academy-quiz-options");
+    host.querySelectorAll("button, input").forEach(control => { control.disabled = true; });
+    $("#academy-quiz-feedback").textContent = correct
+      ? "Bonne réponse. Continue ainsi !"
+      : `Pas encore. La réponse du corpus est : ${type === "translate" ? item.french : item.form}`;
+    $("#academy-quiz-next").disabled = false;
+    saveProgress();
+  }
+
+  function init() {
+    const button = $("#academy-btn");
+    if (!button || !globalThis.SoninkeAcademyCore) return;
+    readProgress();
+    button.addEventListener("click", openAcademy);
+    $("#academy-close")?.addEventListener("click", () => {
+      $("#academy-modal")?.classList.remove("visible");
+      button.setAttribute("aria-expanded", "false");
+    });
+    $("#academy-modal")?.addEventListener("click", event => {
+      if (event.target.id === "academy-modal") {
+        event.currentTarget.classList.remove("visible");
+        button.setAttribute("aria-expanded", "false");
+      }
+    });
+    document.querySelectorAll("[data-academy-level]").forEach(levelButton => {
+      levelButton.addEventListener("click", () => {
+        activeLevel = levelButton.dataset.academyLevel;
+        activePage = 0;
+        document.querySelectorAll("[data-academy-level]").forEach(node => node.classList.toggle("active", node === levelButton));
+        renderLessons();
+        buildQuiz();
+      });
+    });
+    $("#academy-lessons")?.addEventListener("click", event => {
+      const audio = event.target.closest("[data-academy-audio]");
+      if (audio && !audio.disabled && typeof playWordAudio === "function") {
+        playWordAudio(audio.dataset.academyAudio, audio);
+        return;
+      }
+      const done = event.target.closest("[data-academy-done]");
+      if (done) {
+        const id = done.dataset.academyDone;
+        progress.completed = progress.completed.includes(id)
+          ? progress.completed.filter(value => value !== id) : [...progress.completed, id];
+        saveProgress();
+        renderLessons();
+      }
+    });
+    $("#academy-prev")?.addEventListener("click", () => { activePage = Math.max(0, activePage - 1); renderLessons(); });
+    $("#academy-next")?.addEventListener("click", () => { activePage += 1; renderLessons(); });
+    $("#academy-quiz-options")?.addEventListener("click", event => {
+      const audio = event.target.closest("[data-academy-audio]");
+      if (audio && typeof playWordAudio === "function") {
+        playWordAudio(audio.dataset.academyAudio, audio);
+        return;
+      }
+      const selfComplete = event.target.closest("[data-academy-selfcomplete]");
+      if (selfComplete) {
+        const question = quizItems[quizIndex];
+        if (!question || !["listen", "repeat"].includes(question.type)) return;
+        answered = true;
+        selfComplete.disabled = true;
+        $("#academy-quiz-feedback").textContent = question.type === "listen"
+          ? "Écoute effectuée. Passez à la suite."
+          : "Répétition déclarée par l’apprenant. Aucune note automatique n’est attribuée.";
+        $("#academy-quiz-next").disabled = false;
+        return;
+      }
+      const option = event.target.closest("[data-academy-answer]");
+      if (option) { answerQuiz(option.dataset.academyAnswer); return; }
+      const submit = event.target.closest("[data-academy-submit]");
+      if (submit) {
+        const response = $("#academy-quiz-options").querySelector("[data-academy-response]");
+        if (response) answerQuiz(response.value);
+      }
+    });
+    $("#academy-quiz-options")?.addEventListener("keydown", event => {
+      if (event.key === "Enter" && event.target.matches("[data-academy-response]")) {
+        event.preventDefault();
+        answerQuiz(event.target.value);
+      }
+    });
+    $("#academy-quiz-next")?.addEventListener("click", () => {
+      if (!answered) return;
+      quizIndex = (quizIndex + 1) % quizItems.length;
+      renderQuizQuestion();
+    });
+
+    Promise.resolve(typeof state !== "undefined" ? state.dataReady : null).catch(() => {}).then(() => {
+      if (typeof state === "undefined" || !Array.isArray(state.entries)) return;
+      const phraseEntries = typeof PHRASEBOOK !== "undefined" ? PHRASEBOOK.map(phrase => ({
+        soninke: phrase.snk, francais: phrase.fr, categorie: "expression"
+      })) : [];
+      const entries = state.entries.concat(phraseEntries);
+      lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, form =>
+        typeof attestationOf === "function" ? attestationOf(form) : null
+      );
+      renderLessons();
+      buildQuiz();
+      updateProgress();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();

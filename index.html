@@ -39,6 +39,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M18.5 11v1a6.5 6.5 0 0 1-13 0v-1M12 18.5V21M8.5 21h7"/></svg>
         <span class="sidebar-action-label">Assistant vocal</span>
       </button>
+      <button type="button" class="sidebar-action" id="academy-btn" aria-controls="academy-modal" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5.5 12 3l9 2.5v13L12 21l-9-2.5z"/><path d="M12 3v18M3 5.5l9 2.5 9-2.5"/></svg>
+        <span class="sidebar-action-label">Académie Soninké</span>
+      </button>
       <button type="button" class="sidebar-action" id="dictionary-btn" data-open-panel="dictionary-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span class="sidebar-action-label">Lexique Audio</span>
@@ -413,6 +417,50 @@
   </div>
 </div>
 
+<!-- Académie Soninké : parcours pédagogique progressif -->
+<div class="modal-overlay" id="academy-modal">
+  <div class="modal modal-wide academy-modal" role="dialog" aria-modal="true" aria-labelledby="academy-title">
+    <div class="modal-header">
+      <div>
+        <h3 id="academy-title">Académie Soninké</h3>
+        <p class="setting-info">Apprendre progressivement avec les formes et les audios du corpus.</p>
+      </div>
+      <button type="button" class="modal-close" id="academy-close" aria-label="Fermer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body academy-body">
+      <section class="academy-progress" aria-live="polite">
+        <div class="academy-progress-head"><strong>Ma progression</strong><span id="academy-progress-label">0 leçon terminée</span></div>
+        <div class="academy-progress-track"><span id="academy-progress-bar"></span></div>
+      </section>
+      <div class="academy-levels" role="group" aria-label="Niveau du parcours">
+        <button type="button" class="academy-level active" data-academy-level="debutant">Débutant</button>
+        <button type="button" class="academy-level" data-academy-level="elementaire">Élémentaire</button>
+        <button type="button" class="academy-level" data-academy-level="intermediaire">Intermédiaire</button>
+        <button type="button" class="academy-level" data-academy-level="avance">Avancé</button>
+        <button type="button" class="academy-level" data-academy-level="maitrise">Maîtrise</button>
+      </div>
+      <p class="academy-note" id="academy-note">Les étapes suivent les catégories grammaticales et la complexité des expressions attestées. La progression reste provisoire jusqu’à validation par le référent linguistique.</p>
+      <div id="academy-lessons" class="academy-lessons">
+        <p class="setting-info">Chargement du corpus…</p>
+      </div>
+      <div class="academy-pagination">
+        <button type="button" id="academy-prev" class="btn-secondary" disabled>Précédent</button>
+        <span id="academy-page-label" class="setting-info">Leçon 1</span>
+        <button type="button" id="academy-next" class="btn-secondary">Suivant</button>
+      </div>
+      <section id="academy-quiz" class="academy-quiz" hidden>
+        <div class="academy-quiz-head"><strong>Vérifier mes acquis</strong><span id="academy-quiz-step"></span></div>
+        <p id="academy-quiz-question"></p>
+        <div id="academy-quiz-options" class="academy-quiz-options"></div>
+        <p id="academy-quiz-feedback" class="academy-quiz-feedback" aria-live="polite"></p>
+        <button type="button" class="btn-secondary" id="academy-quiz-next" disabled>Question suivante</button>
+      </section>
+    </div>
+  </div>
+</div>
+
 <!-- Onglet 4 : Paramètres -->
 <div class="modal-overlay" id="settings-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Paramètres">
@@ -509,5 +557,6 @@
 
 <script src="voice-config.js?v=20261024-voice-api" defer></script>
   <script src="app.js?v=20261024-voice-api-final" defer></script>
+  <script src="academy.js?v=20261219-1" defer></script>
 </body>
 </html>
