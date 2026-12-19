@@ -2,9 +2,9 @@
 
 ## Périmètre
 
-Audit des cinq candidats liés à la parenté, aux salutations et aux fonctions/personnes, ainsi que du candidat métier. Les gloses sont celles transmises dans le lot. Les rapprochements sont des constats du lexique actif et des pistes à faire confirmer, non des validations nouvelles.
+Audit des six candidats liés à la parenté, aux salutations et aux fonctions/personnes, ainsi que du candidat métier. Les gloses sont celles transmises dans le lot. Les rapprochements sont des constats du lexique actif et des pistes à faire confirmer, non des validations nouvelles.
 
-Les six candidats restent `a_verifier`. Aucune fiche active, variante, règle grammaticale ou ressource audio n'est modifiée.
+Les sept candidats restent `a_verifier`. Aucune fiche active, variante, règle grammaticale ou ressource audio n'est modifiée.
 
 ## Parenté
 
@@ -42,4 +42,4 @@ Ne pas déduire une règle générale de genre ou de politesse à partir de ces 
 
 ## Décision
 
-Aucune promotion automatique. Les six candidats restent `a_verifier`. Les rapprochements ne créent ni variantes ni doublons ; le lexique actif, le fichier grammatical et les audios restent inchangés.
+Aucune promotion automatique. Les sept candidats restent `a_verifier`. Les rapprochements ne créent ni variantes ni doublons ; le lexique actif, le fichier grammatical et les audios restent inchangés.
