@@ -20,11 +20,22 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 vm.runInContext(`
-state.audioByWord.set(normalizeWord('daga'), {url:'audio/daga.wav'});
-state.audioByWord.set(normalizeWord('goli'), {url:'audio/goli.wav'});
+state.audioByWord.set(normalizeAudioKey('daga'), {url:'audio/daga.wav'});
+state.audioByWord.set(normalizeAudioKey('goli'), {url:'audio/goli.wav'});
 `, sandbox);
 const evaluate = text => vm.runInContext(text, sandbox);
-assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
+  // Identité audio stricte : les graphies ñ et ɲ ne se confondent jamais.
+  assert.notEqual(evaluate("normalizeAudioKey('xaña')"), evaluate("normalizeAudioKey('xaɲa')"));
+  assert.equal(evaluate("normalizeAudioKey('Xaña')"), evaluate("normalizeAudioKey('xaña')"));
+  evaluate("state.audioByWord.set(normalizeAudioKey('xaña'), {url:'audio/xana.wav', text:'xaña'})");
+  evaluate("state.audioByWord.set(normalizeAudioKey('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+  assert.equal(evaluate("findAudioInfo('xaña').url"), 'audio/xana.wav');
+  assert.equal(evaluate("findAudioInfo('xaɲa').url"), 'audio/xanya.wav');
+  evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaña'), {url:'audio/xana.wav', text:'xaña'})");
+  evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+  assert.equal(evaluate("findAudioInfo('xaña').url"), 'audio/xana.wav');
+  assert.equal(evaluate("findAudioInfo('xaɲa').url"), 'audio/xanya.wav');
+  assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);
 assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu goli').length"), 2,
