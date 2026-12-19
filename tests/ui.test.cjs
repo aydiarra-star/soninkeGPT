@@ -292,3 +292,13 @@ assert(css.includes('@media (max-width:560px)') &&
   'Les cartes de leçon doivent s’empiler sur petit écran');
 assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+auto/s,
   'La carte de leçon doit autoriser le rétrécissement du contenu sans débordement horizontal');
+
+
+// 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
+const academyJs = fs.readFileSync(path.join(__dirname, '..', 'academy.js'), 'utf8');
+assert.match(academyJs, /document\.addEventListener\('click',[\s\S]*?closest\("#academy-btn"\)/,
+  'Le bouton Académie doit être géré par délégation en capture pour fiabiliser son ouverture');
+assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
+  'L'ouverture de l'Académie doit rendre sa modale visible');
+assert.match(js, /AbortController[\s\S]*?setTimeout\(\(\) => controller\.abort\(\), 10000\)/,
+  'Le chargement d’une ressource statique ne doit pas rester bloqué indéfiniment');
