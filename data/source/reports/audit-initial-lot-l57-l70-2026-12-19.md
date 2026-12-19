@@ -2,7 +2,7 @@
 
 ## Périmètre
 
-Le lot transmis contient **137 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
+Le lot transmis contient **138 lignes candidates** réparties dans 11 catégories de travail. Les formes et gloses ont été reprises sans correction linguistique ni ajout de définition. Les graphies ñ et ŋ sont conservées.
 
 Répartition du fichier :
 - Objets, équipements et lieux : 17
@@ -16,6 +16,7 @@ Répartition du fichier :
 - Religion : 4
 - École et apprentissage : 5
 - Vêtements, agriculture, temps et émotions : 9
+- Ajout complémentaire famille : `buccene` (« les plus jeunes »), distinct de `bucce` (« jeune »).
 
 Ces catégories sont des étiquettes de classement provisoires, pas une validation de catégorie grammaticale ou de sens.
 
@@ -64,12 +65,13 @@ Autres points à vérifier :
 - `juura` : le référent valide « prier un saint, rechercher son intercession » ; cette nuance est conservée sans assimilation automatique à toute prière sur une tombe.
 - `xanne` : les quatre sens « cou », « voix », « langage » et « langue » sont validés.
 - `joppa` et `joppe` : les deux formes distinctes sont validées avec le sens « commencer » ; aucune différence d'usage supplémentaire n'est inférée.
+- Sous-lot 96–115 : les 20 entrées sont validées par le référent. Précision complémentaire : `bucce` = « jeune » ; `buccene` = « les plus jeunes ». Les deux formes sont conservées distinctement.
 - Sous-lot 76–95 : `jakka` « charognard » est confirmé distinct de « dîme » ; `jinme` « oiseau échassier » et `jin-xulle` « cigogne » sont conservés comme formes distinctes ; `tooxe` est confirmé pour « venin » et « poisson » ; les deux sens de `yitte` (« arbre » et « médicament ») sont validés et séparés.
 
 ## Garde-fous
 
-- Les 137 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
-- 97 entrées ont été validées explicitement par le référent ; les 40 autres restent `a_verifier`.
+- Les 138 lignes sont enregistrées dans un fichier candidat distinct du registre historique de 69 lignes.
+- 118 entrées ont été validées explicitement par le référent ; les 20 autres restent `a_verifier`.
 - Aucune ligne n'est promue dans le lexique actif.
 - Aucune variante n'est créée et aucune fiche existante n'est écrasée.
 - Aucune règle grammaticale n'est ajoutée.
