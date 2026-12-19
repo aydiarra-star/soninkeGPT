@@ -251,19 +251,26 @@ function buildAttestationIndexes() {
     entriesByLexical: createIndex(state.entries, "soninke", normalizeLexicalKey),
     samplesByWord: createIndex(state.samples, "soninke", normalizeWord),
     samplesByLexical: createIndex(state.samples, "soninke", normalizeLexicalKey),
+    entriesLength: state.entries.length,
+    samplesLength: state.samples.length,
   };
 }
 
 function indexedSoninkeMatches(kind, form) {
   const indexes = state.attestationIndexes;
+  if (!indexes || indexes.entriesLength !== state.entries.length ||
+      indexes.samplesLength !== state.samples.length) {
+    buildAttestationIndexes();
+  }
+  const currentIndexes = state.attestationIndexes;
   if (!indexes) {
     const collection = kind === "entries" ? state.entries : state.samples;
     return collection.filter(item => matchesSoninkeForm(item.soninke, form));
   }
   const explicitTone = hasExplicitToneMark(form);
   const index = kind === "entries"
-    ? (explicitTone ? indexes.entriesByLexical : indexes.entriesByWord)
-    : (explicitTone ? indexes.samplesByLexical : indexes.samplesByWord);
+    ? (explicitTone ? currentIndexes.entriesByLexical : currentIndexes.entriesByWord)
+    : (explicitTone ? currentIndexes.samplesByLexical : currentIndexes.samplesByWord);
   const key = explicitTone ? normalizeLexicalKey(form) : normalizeWord(form);
   return index.get(key) || [];
 }
