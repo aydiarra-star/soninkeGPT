@@ -14,11 +14,11 @@ Les champs de variantes actifs ont aussi été examinés. Les rapprochements ort
 | Statut de tri | Nombre | Sens |
 |---|---:|---|
 | `nouvelle_entree_candidate` | 21 | Aucun rapprochement assez étayé ; candidate distincte, non encore promue. |
-| `graphie_a_verifier` | 12 | Rapprochement de forme ou de sens restant à vérifier. |
+| `graphie_a_verifier` | 6 | Rapprochement de forme ou de sens restant à vérifier. |
 | `variante_deja_declaree` | 7 | Variante déjà mentionnée dans le lexique actif ; pas de doublon à créer. |
 | `homonyme_a_preserver` | 3 | Plusieurs sens validés doivent rester distincts. |
 | `sens_a_documenter` | 1 | Proximité formelle mais sens différent ; documentation nécessaire. |
-| `variante_regionale_confirmee` | 6 | Deux graphies régionales confirmées pour un même sens ; conserver les deux. |
+| `variante_regionale_confirmee` | 12 | Deux graphies régionales confirmées pour un même sens ; conserver les deux. |
 
 ## Détail par forme
 
@@ -35,12 +35,12 @@ Les champs de variantes actifs ont aussi été examinés. Les rapprochements ort
 | L57L70-SNK-028 | `timi` | Jouer d'un instrument de musique (≠ timi « sentir ») | `homonyme_a_preserver` | — | Le référent distingue jouer d'un instrument de sentir ; préserver les deux sens. |
 | L57L70-SNK-031 | `toori` | Introniser | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé par la forme seule. |
 | L57L70-SNK-035 | `xamu` | Traire | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé par la forme seule. |
-| L57L70-SNK-038 | `xaña` | Chasser (du gibier) | `graphie_a_verifier` | — | SNK-LEX-5129 xaɲa = chasser ; graphie très proche mais ñ/ɲ doit être vérifié, ne pas normaliser. |
+| L57L70-SNK-038 | `xaña` | Chasser (du gibier) | `variante_regionale_confirmee` | SNK-LEX-5129:xaɲa | Le référent confirme le même sens « chasser » ; conserver les deux graphies. |
 | L57L70-SNK-040 | `xayi` | Envoyer | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé par la forme seule. |
 | L57L70-SNK-048 | `bori` | Attacher un chameau | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé par la forme seule. |
 | L57L70-SNK-053 | `burunjaaji` | Mal attacher | `nouvelle_entree_candidate` | — | Aucun rapprochement de forme proche détecté dans le contrôle ; candidate distincte. |
 | L57L70-SNK-060 | `jewo` | Se dépêcher, faire vite | `variante_deja_declaree` | SNK-LEX-2743:jawo | SNK-LEX-2743 jawo déclare déjà jewo comme variante ; sens compatible. |
-| L57L70-SNK-061 | `jigijappe` | Bégayer | `graphie_a_verifier` | — | SNK-LEX-2794 jigijapa = bégayer ; SNK-LEX-2796 jigijape = fait de bégayer. Vérifier la gémination pp. |
+| L57L70-SNK-061 | `jigijappe` | Bégayer | `variante_regionale_confirmee` | SNK-LEX-2794:jigijapa | Le référent confirme jigijappe/jigijapa pour le verbe « bégayer » ; jigijape (« fait de bégayer ») reste nominal et distinct. |
 | L57L70-SNK-063 | `joppa` | Commencer quelque chose | `graphie_a_verifier` | — | SNK-LEX-2873 jopa = commencer ; référent valide joppa et joppe comme formes distinctes. Ne pas fusionner. |
 | L57L70-SNK-064 | `joppe` | Commencer | `nouvelle_entree_candidate` | — | Sens commencer validé ; ne pas assimiler automatiquement à jopa/joppa. |
 | L57L70-SNK-067 | `tene` | Front | `nouvelle_entree_candidate` | — | Aucun rapprochement pertinent identifié ; conserver comme candidate. |
@@ -56,13 +56,13 @@ Les champs de variantes actifs ont aussi été examinés. Les rapprochements ort
 | L57L70-SNK-105 | `bane` | Chez | `graphie_a_verifier` | — | SNK-LEX-0211 banŋe = chez/vers/côté ; sens proche mais graphie n/ŋ à vérifier. |
 | L57L70-SNK-109 | `tugume` | Cadet | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé. |
 | L57L70-SNK-110 | `aliyatiime` | Orphelin | `nouvelle_entree_candidate` | — | Aucun rapprochement pertinent détecté ; conserver la forme fournie. |
-| L57L70-SNK-111 | `aaxi` | Frères et sœurs | `graphie_a_verifier` | — | SNK-LEX-0873 waxi et SNK-LEX-4942 waaxi = frère/sœur ; initiale a/w à vérifier avec le référent. |
-| L57L70-SNK-112 | `yaxi` | Marié(e) | `graphie_a_verifier` | — | SNK-LEX-5457 yaxu = mariage/lien conjugal et SNK-LEX-0072 yexi = marier ; état « marié(e) » à distinguer. |
+| L57L70-SNK-111 | `aaxi` | Frères et sœurs | `variante_regionale_confirmee` | SNK-LEX-0873:waxi ; SNK-LEX-4942:waaxi | Le référent confirme aaxi/waxi/waaxi comme formes de même sens ; conserver les trois graphies. |
+| L57L70-SNK-112 | `yaxi` | Marié(e) | `variante_regionale_confirmee` | SNK-LEX-5457:yaxu ; SNK-LEX-0072:yexi | Le référent confirme le rapprochement de yaxi/yaxu/yexi dans le même champ du mariage ; préserver les formes et leurs nuances grammaticales éventuelles. |
 | L57L70-SNK-113 | `bucce` | Jeune | `graphie_a_verifier` | — | SNK-LEX-0264 bucine = petit/peu/jeune ; graphie différente, sens proche. buccene reste distinct. |
-| L57L70-SNK-115 | `jonke` | Prix | `graphie_a_verifier` | — | SNK-LEX-2855 jonko = prix/valeur ; sens identique, finale e/o à vérifier. |
+| L57L70-SNK-115 | `jonke` | Prix | `variante_regionale_confirmee` | SNK-LEX-2855:jonko | Le référent confirme jonke/jonko comme formes de même sens (« prix, valeur ») ; conserver les deux graphies. |
 | L57L70-SNK-116 | `tone` | Amende | `nouvelle_entree_candidate` | — | Aucun rapprochement sémantique suffisamment étayé. |
 | L57L70-SNK-118 | `baraaje` | Grâce divine | `graphie_a_verifier` | — | SNK-LEX-0213 baraji = grâce divine/bénédiction ; SNK-LEX-0214 barake = bénédiction. Forme candidate à préserver. |
-| L57L70-SNK-120 | `hadama` | Adam | `graphie_a_verifier` | — | SNK-LEX-2528 Haadama = Adam ; longueur vocalique à vérifier. |
+| L57L70-SNK-120 | `hadama` | Adam | `variante_regionale_confirmee` | SNK-LEX-2528:Haadama | Le référent confirme hadama/Haadama pour le même nom propre ; conserver les deux graphies sans normaliser la longueur vocalique. |
 | L57L70-SNK-123 | `xaranne` | Étude, leçon | `variante_regionale_confirmee` | xaranŋe | Variante régionale confirmée par le référent : même sens « étude, leçon » ; conserver les deux graphies. |
 | L57L70-SNK-124 | `xarannaana` | Étudiant | `variante_regionale_confirmee` | xaranŋaana | Répartition donnée par le référent : xarannaana au Sénégal, xaranŋaana au Mali ; même sens « étudiant ». |
 | L57L70-SNK-125 | `xarawunde` | Enseignant | `graphie_a_verifier` | — | SNK-LEX-5145 xaranŋunde = enseignement ; le candidat signifie enseignant, catégorie/sens à ne pas confondre. |
@@ -95,12 +95,18 @@ Faire valider en priorité les rapprochements orthographiques à forte proximit�
 
 Le référent précise que la prononciation et la graphie peuvent varier selon les zones géographiques sans changement de sens. Ces formes ne doivent donc pas être traitées comme des erreurs ni fusionnées en une graphie unique. Les deux formes sont conservées et reliées comme variantes régionales lorsque cette relation est confirmée.
 
-Six rapprochements sont confirmés :
+Douze rapprochements sont confirmés :
 - `bundanne` / `bundanŋe` : « arc » ;
 - `xarallenme` / `xarallenma` : « apprenti, élève » ;
 - `xaranne` / `xaranŋe` : « étude, leçon » ;
 - `xarannaana` / `xaranŋaana` : « étudiant » ; le référent situe `xarannaana` au Sénégal et `xaranŋaana` au Mali ;
 - `gacce` / `gace` : « honte » ;
-- `gaga` / `gage` : « vendre ».
+- `gaga` / `gage` : « vendre » ;
+- `xaña` / `xaɲa` : « chasser » ;
+- `jigijappe` / `jigijapa` : verbe « bégayer » ; `jigijape` reste le nom « fait de bégayer » ;
+- `aaxi` / `waxi` / `waaxi` : « frères et sœurs » ;
+- `yaxi` / `yaxu` / `yexi` : même champ du mariage, en conservant les formes et leurs nuances grammaticales éventuelles ;
+- `jonke` / `jonko` : « prix, valeur » ;
+- `hadama` / `Haadama` : « Adam ».
 
-Cette information décrit les formes fournies par le référent ; elle ne permet pas de généraliser la répartition géographique à toutes les communautés soninkées. Les autres rapprochements restent à vérifier. Aucun changement du lexique actif n'est effectué par ce triage.
+Cette information décrit les formes fournies par le référent ; elle ne permet pas de généraliser la répartition géographique à toutes les communautés soninkées. Les autres rapprochements restent à vérifier. Pour `yaxi/yaxu/yexi`, la confirmation porte sur le même champ lexical du mariage ; les éventuelles nuances grammaticales restent à préserver. Aucun changement du lexique actif n'est effectué par ce triage.
