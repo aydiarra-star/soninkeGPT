@@ -3297,79 +3297,127 @@ function inferConversationalMode(message) {
   return "general";
 }
 
+// Score Soninke and French independently. One-character grammatical forms
+// are meaningful only in Soninke fields; French articles must not create hits.
+function scoreCorpusFields(queryTokens, soninkeValues, frenchValues, normalizedQuery = "") {
+  const splitWords = (values) => values.filter((value) => value != null && String(value).trim())
+    .flatMap((value) => normalizeWord(String(value)).split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const soninkeWords = splitWords(soninkeValues);
+  const frenchWords = splitWords(frenchValues);
+  const soninkeSet = new Set(soninkeWords);
+  const frenchSet = new Set(frenchWords);
+  const soninkeOrtho = new Set(soninkeWords.map((word) => normalizeSoninkeOrtho(word)));
+  const shortSoninkeForms = new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]);
+  let score = 0;
+  for (const token of queryTokens) {
+    const short = shortSoninkeForms.has(token);
+    const ortho = normalizeSoninkeOrtho(token);
+    if (soninkeSet.has(token) || (short && soninkeOrtho.has(ortho))) {
+      score += short ? 5 : 4;
+    } else if (short) {
+      // Never match a short grammatical form against French text.
+      continue;
+    } else if (frenchSet.has(token)) {
+      score += 4;
+    } else if (ortho && soninkeOrtho.has(ortho)) {
+      score += 3;
+    } else {
+      const prefixMatch = [...soninkeSet, ...frenchSet].some((word) =>
+        word.length > 2 && token.length > 2 &&
+        (word.startsWith(token) || token.startsWith(word))
+      );
+      if (prefixMatch) score += 1;
+    }
+  }
+  if (normalizedQuery) {
+    const exactSoninke = soninkeValues.some((value) =>
+      normalizeWord(String(value || "")).replace(/[?.!…]+$/, "").trim() === normalizedQuery
+    );
+    const exactFrench = !shortSoninkeForms.has(normalizedQuery) && frenchValues.some((value) =>
+      normalizeWord(String(value || "")).replace(/[?.!…]+$/, "").trim() === normalizedQuery
+    );
+    if (exactSoninke || exactFrench) score += 30;
+  }
+  return score;
+}
+
 function buildLocalCorpusContext(query) {
   const rawQuery = String(query || "").trim();
   const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
-  const tokens = [...new Set(chatTokens(rawQuery).map((t) => normalizeWord(t)).filter((t) => t.length > 1))];
+  if (!normalizedQuery) return { context: "", sources: [] };
+
+  // Keep short grammatical forms (a, i, n, o, xa...) instead of silently
+  // discarding them as stop words. Their matching is restricted to Soninke fields.
+  const shortSoninkeForms = new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]);
+  const rawTokens = normalizedQuery.split(/[^\p{L}\p{M}\d]+/u).filter(Boolean);
+  const tokens = [...new Set(rawTokens.filter((token) =>
+    token.length > 1 || shortSoninkeForms.has(token)
+  ))];
   if (!tokens.length) return { context: "", sources: [] };
 
-  // Recherche corpus-first : la phrase entière prime, puis la couverture des mots,
-  // et non une simple sous-chaîne qui survalorise les faux rapprochements.
-  const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
-  const scoreText = (value) => {
-    const text = normalizeWord(value || "");
-    const words = wordSet(text);
-    let score = 0;
-    for (const token of tokens) {
-      if (words.has(token)) score += 3;
-      else if ([...words].some((word) => word.startsWith(token) || token.startsWith(word))) score += 1;
-    }
-    return score;
-  };
-  const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
-  const phraseMatches = PHRASEBOOK.map((phrase) => ({
-    phrase,
-    score: (exactFrench(phrase.fr) || (phrase.alt || []).some(exactFrench) ? 1000 : 0) +
-      scoreText([phrase.fr, phrase.snk, ...(phrase.alt || []), phrase.note].join(" "))
-  })).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 8);
+  const exactFrench = (value) =>
+    normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
 
-  const sampleMatches = state.samples.map((sample) => ({
-    sample,
-    score: (exactFrench(sample.french) ? 1200 : 0) +
-      scoreText([sample.soninke, sample.french, sample.source, sample.project_status].join(" "))
-  })).filter((item) => item.score > 0)
+  const phraseMatches = PHRASEBOOK.map((phrase) => {
+    const soninke = [phrase.snk, ...(phrase.alt || [])];
+    const french = [phrase.fr];
+    const exact = exactFrench(phrase.fr);
+    return { phrase, score: (exact ? 1000 : 0) +
+      scoreCorpusFields(tokens, soninke, french, normalizedQuery) };
+  }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 10);
 
-  const entryMatches = state.entries.map((entry) => ({
-    entry,
-    score: scoreText([
-      entry.francais, entry.soninke, entry.variantes, entry.categorie,
-      entry.definition, entry.exemple_original
-    ].join(" "))
-  })).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 24);
+  const sampleMatches = state.samples.map((sample) => {
+    const soninke = [sample.soninke, sample.variant];
+    const french = [sample.french];
+    return { sample, score: (exactFrench(sample.french) ? 1200 : 0) +
+      scoreCorpusFields(tokens, soninke, french, normalizedQuery) };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score).slice(0, 12);
+
+  const entryMatches = state.entries.map((entry) => {
+    // Candidate files remain excluded; fields are grouped by their language role.
+    const soninke = [
+      entry.soninke, entry.variantes, entry.synonymes, entry.aliases,
+      entry.forme, entry.mot, entry.exemple_original
+    ];
+    const french = [
+      entry.francais, entry.categorie, entry.definition, entry.notes
+    ];
+    return { entry, score: scoreCorpusFields(tokens, soninke, french, normalizedQuery) };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score).slice(0, 30);
 
   const lines = [];
   const sources = [];
   for (const { sample, score } of sampleMatches) {
     lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
-      " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
+      " | Français: " + (sample.french || "") + " | Variantes soninkées: " + (sample.variant || "aucune") + " | Score de recherche: " + score +
       " | Statut source: " + (sample.project_status || "non renseigné") +
       " | Provenance: " + (sample.source || "non renseignée"));
-    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
+    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + (sample.variant ? " (variante: " + sample.variant + ")" : "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
       " | Note/provenance: " + (phrase.note || "non renseignée"));
-    sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
+    sources.push({ type: "phrasebook", label: phrase.snk + ((phrase.alt || []).length ? " (variantes: " + phrase.alt.join(", ") + ")" : "") + " — " + phrase.fr, status: "source locale; statut selon note" });
   }
-  // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
-  // déduire sa traduction ni à valider automatiquement la phrase entière.
+
+  // Audio is pronunciation evidence only, never proof of meaning or grammar.
   const audioMatches = (state.audioList || []).map((audio) => ({
     audio,
-    score: scoreText([audio.text, audio.francais].join(" "))
+    score: scoreCorpusFields(tokens, [audio.text, audio.variant], [audio.francais], normalizedQuery)
   })).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 8);
   for (const { audio, score } of audioMatches) {
     lines.push("AUDIO LIÉ À UNE FORME | Soninké: " + audio.text +
-      " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
+      " | Variantes soninkées: " + (audio.variant || "aucune") + " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
       " | URL: " + audio.url + " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
       " | Statut de prononciation: " + (audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné") +
       " | Score de recherche: " + score +
       " | Règle: l'audio atteste seulement la prononciation, pas la traduction.");
-    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
+    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.variant ? " (variante: " + audio.variant + ")" : "") + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
   }
   for (const { entry, score } of entryMatches) {
     const status = String(entry.statut || "statut non renseigné");
@@ -3380,12 +3428,38 @@ function buildLocalCorpusContext(query) {
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition: " + entry.definition : "") +
       (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
-    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
+    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + ([entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).length ? " (formes associées: " + [entry.variantes, entry.synonymes, entry.aliases, entry.forme, entry.mot].filter(Boolean).join("; ") + ")" : "") + " — " + entry.francais, status });
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 16) };
-}
+  // A short pronoun may have conflicting attestations across project sources.
+  // Keep the evidence visible instead of selecting a single gloss silently.
+  if (normalizedQuery.length <= 2 && shortSoninkeForms.has(normalizedQuery)) {
+    const mappings = [];
+    const enginePronoun = SONINKE_PRONOUNS.find((pronoun) => pronoun.short === normalizedQuery);
+    if (enginePronoun) {
+      mappings.push({ gloss: enginePronoun.fr.join(" / "), source: "moteur grammatical JS" });
+    }
+    for (const phrase of PHRASEBOOK.filter((item) =>
+      [item.snk, ...(item.alt || [])].some((form) => normalizeWord(form) === normalizedQuery)
+    )) {
+      mappings.push({ gloss: phrase.fr, source: "phrasebook" });
+    }
+    for (const entry of state.entries.filter((item) =>
+      normalizeWord(item.soninke) === normalizedQuery && /pronom/i.test(item.categorie || "")
+    )) {
+      mappings.push({ gloss: entry.francais, source: "lexique (" + (entry.statut || "statut non renseigné") + ")" });
+    }
+    const uniqueGlosses = [...new Set(mappings.map((item) => normalizeWord(item.gloss)))];
+    if (uniqueGlosses.length > 1) {
+      lines.unshift("AMBIGUÏTÉ LINGUISTIQUE À NE PAS TRANCHER AUTOMATIQUEMENT | Forme: " +
+        normalizedQuery + " | Sens/gloses trouvés: " +
+        mappings.map((item) => item.gloss + " [" + item.source + "]").join(" ; ") +
+        " | Consigne: présenter les sources contradictoires et demander le contexte ou la validation du référent ; ne pas choisir une traduction unique.");
+    }
+  }
 
+  return { context: lines.join("\n").slice(0, 14500), sources: sources.slice(0, 20) };
+}
 
 function getConversationalApiBase() {
   // GitHub Pages does not inject server environment variables into browser JS.
