@@ -295,7 +295,7 @@ assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,
 
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync(path.join(__dirname, '..', 'academy.js'), 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /document\.addEventListener\('click',[\s\S]*?closest\("#academy-btn"\)/,
   'Le bouton Académie doit être géré par délégation en capture pour fiabiliser son ouverture');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
