@@ -184,6 +184,7 @@ const PHRASEBOOK = [
 for (const phrase of PHRASEBOOK) {
   phrase.snk = toSenegaleseSoninke(phrase.snk);
   phrase.alt = Array.isArray(phrase.alt) ? phrase.alt.map(toSenegaleseSoninke) : [];
+  phrase.note = toSenegaleseSoninke(phrase.note);
 }
 
 
@@ -4907,8 +4908,9 @@ async function loadAllData() {
         if (!item || !item.text || !item.url) continue;
         const key = normalizeWord(item.text);
         if (!key || state.audioByWord.has(key)) continue;
-        state.audioByWord.set(key, item);
-        state.audioList.push(item);
+        const publicItem = { ...item, text: toSenegaleseSoninke(item.text) };
+        state.audioByWord.set(key, publicItem);
+        state.audioList.push(publicItem);
       }
     }
   } catch { /* Les entrées lexicales déjà disponibles restent utilisables. */ }
