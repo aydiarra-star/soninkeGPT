@@ -2521,8 +2521,8 @@ function findSimilarEntries(term, limit = 5) {
 }
 
 function safePublicExample(raw) {
-  const value = String(raw || "").replace(/\\s+/g, " ").trim();
-  if (!value || /https?:\\/\\/|source|provenance|ligne source|audit|licence|dictionnaire|import|paragraphe|source_id/i.test(value)) return "";
+  const value = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!value || /https?:\/\/|source|provenance|ligne source|audit|licence|dictionnaire|import|paragraphe|source_id/i.test(value)) return "";
   return extractCleanExample(value);
 }
 
