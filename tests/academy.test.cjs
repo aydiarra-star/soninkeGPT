@@ -104,7 +104,7 @@ assert.equal(academy.BEGINNER_CURRICULUM.filter(lesson => lesson.guide).length, 
   "Les 29 leçons débutant doivent être accompagnées d'un guide pédagogique");
 const familyLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "family");
 assert.deepEqual(
-  academy.matchCurriculumItems(familyLesson, [
+  academy.matchCurriculumItems({ id: "unlisted-family", terms: ["mère"], categoryPattern: "membre famille" }, [
     { form: "x", french: "mère", category: "nom" },
     { form: "y", french: "rivière", category: "nom" },
     { form: "z", french: "kinship term", category: "membre_famille" }
@@ -140,6 +140,24 @@ assert.deepEqual(foundations.find(module => module.id === "names").vocabulary.ma
 assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
   ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
   "La progression numérique ne doit pas inventer les nombres manquants");
+
+
+const grammarLessons = academy.GRAMMAR_LESSONS;
+assert.equal(grammarLessons["sentence-order"].status, "available");
+assert(grammarLessons["sentence-order"].models.some(model => model.form === "nke yi maro yigane kootasu"));
+assert.equal(grammarLessons["action-time"].models.length, 4);
+assert(grammarLessons["action-time"].models.some(model => model.form === "nke rini daga"));
+assert(grammarLessons["action-time"].models.some(model => model.form === "nke fayi rini daga"));
+assert(grammarLessons.negation.models.some(model => model.form === "maxa daga"));
+assert(grammarLessons.negation.models.some(model => model.form === "anke n'ti rini daga"));
+assert.equal(grammarLessons.questions.status, "pending");
+assert.equal(grammarLessons.questions.models.length, 0);
+assert.equal(grammarLessons.possession.status, "pending");
+assert.equal(grammarLessons.pronouns.status, "pending",
+  "Les divergences entre séries de pronoms doivent bloquer les exercices grammaticaux.");
+assert(Object.values(grammarLessons).filter(lesson => lesson.status === "available")
+  .every(lesson => lesson.models.length > 0 && lesson.models.every(model => model.form && model.french && model.note)),
+  "Chaque leçon grammaticale ouverte doit s’appuyer sur des modèles complets et explicitement commentés.");
 
 console.log("Academy tests: OK");
 
@@ -178,3 +196,38 @@ const ambiguousLessons = academy.buildLessons([
 ], proof);
 assert(!ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "Tange-golle"));
 assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "daga"));
+
+
+// Correspondance thématique par mots entiers : « eau » ne correspond pas à « lieu ».
+const foodLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "food");
+const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", terms: ["eau"], categoryPattern: "" }, [
+  { form: "lieu-test", french: "lieu de rencontre", category: "nom" },
+  { form: "eau-test", french: "eau", category: "nom" },
+  { form: "repas-test", french: "repas d'accueil", category: "nom" }
+]);
+assert.deepEqual(boundaryMatches.map(item => item.form), ["eau-test"],
+  "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
+
+// Les fiches de vocabulaire utilisent des listes explicites de formes du corpus.
+for (const id of ["people", "family", "home", "food", "market"]) {
+  const lesson = academy.BEGINNER_CURRICULUM.find(item => item.id === id);
+  const selected = academy.matchCurriculumItems(lesson, [
+    { form: academy.CURRICULUM_FORM_SETS[id][0], french: "forme sélectionnée" },
+    { form: "forme-hors-theme", french: "traduction proche" }
+  ]);
+  assert.equal(selected.length, 1, `La fiche ${id} doit respecter sa sélection de formes.`);
+}
+assert.equal(academy.audioGlossCompatible("le riz", "le riz"), true);
+assert.equal(academy.audioGlossCompatible("boire", "boire, fumer"), true,
+  "Une traduction lexicale exacte peut être accompagnée d'autres sens dans le gloss audio.");
+assert.equal(academy.audioGlossCompatible("lait ; du lait", "le lait / le lien de parenté"), true,
+  "Une variante de gloss contenant le sens lexical exact reste compatible.");
+assert.equal(academy.audioGlossCompatible("manger", "être mangé / manger (être)"), false,
+  "Un gloss qui présente une forme passive/ambiguë doit être vérifié.");
+assert.equal(academy.audioGlossCompatible("marché", "lit, couchette"), false);
+assert.equal(academy.audioGlossCompatible("voir", "bouillir, bouillonner"), false);
+assert(academy.CURRICULUM_FORM_SETS.people.includes("lemine ke"));
+assert(["bahaade", "bahe", "bojon"].every(form => academy.CURRICULUM_FORM_SETS.home.includes(form)));
+assert(["bajungu", "xati ke"].every(form => academy.CURRICULUM_FORM_SETS.food.includes(form)));
+assert.equal(academy.audioGlossCompatible("drap, couvre-lit", "drap, couvre-lit"), true);
+assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs bouilli"), true);

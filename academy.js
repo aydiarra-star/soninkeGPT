@@ -220,9 +220,9 @@
     "L’apprenant identifie les mots de personne présents dans le corpus."
   ],
   "family": [
-    "Nommer les membres de la famille.",
-    "Regrouper les termes de parenté ; distinguer les relations ; réviser les formes attestées sans déduire une traduction manquante.",
-    "L’apprenant reconnaît les termes familiaux réellement disponibles."
+    "Nommer les membres de la famille et préciser les relations.",
+    "Étudier séparément père, famille, épouse, aîné(e) et oncle maternel ; distinguer les liens de parenté ; ne pas généraliser un terme à une relation qu’il ne désigne pas.",
+    "L’apprenant associe chaque forme à la relation familiale indiquée dans sa traduction."
   ],
   "people-description": [
     "Comprendre les mots qui décrivent une personne.",
@@ -230,14 +230,14 @@
     "L’apprenant reconnaît les adjectifs présents et leur traduction."
   ],
   "home": [
-    "Nommer les lieux et objets familiers.",
-    "Regrouper les mots de la maison ; distinguer lieu, pièce et objet ; réviser les formes attestées avec leur traduction.",
-    "L’apprenant identifie les mots domestiques proposés."
+    "Nommer la maison, les pièces et quelques éléments de l’habitation.",
+    "Distinguer le mot général pour maison, le terme désignant une pièce ou une case, la cuisine et le battant de porte ; écouter l’enregistrement uniquement lorsqu’il correspond à la traduction affichée.",
+    "L’apprenant distingue les quatre formes de la fiche et leur sens."
   ],
   "food": [
-    "Reconnaître les aliments et les actions liées aux repas.",
-    "Séparer aliments, boissons et verbes ; écouter les formes disponibles ; apprendre chaque mot avec sa traduction attestée.",
-    "L’apprenant classe les mots de repas et reconnaît leur sens."
+    "Reconnaître les aliments, les repas et les actions de manger et boire.",
+    "Étudier les verbes séparément des noms ; distinguer le riz, le lait, le colostrum, le repas d’accueil et le couscous sans sauce ; ne pas fabriquer de recette ni de dialogue.",
+    "L’apprenant reconnaît les formes de la fiche et distingue les actions des noms."
   ],
   "body-health": [
     "Nommer les parties du corps et les besoins essentiels.",
@@ -260,9 +260,9 @@
     "L’apprenant identifie les indications spatiales présentes."
   ],
   "market": [
-    "Reconnaître le vocabulaire des achats.",
-    "Identifier produits, quantités, prix et verbes lorsqu’ils sont disponibles ; distinguer les mots isolés d’un dialogue complet ; ne pas inventer de prix.",
-    "L’apprenant comprend le vocabulaire d’achat effectivement enseigné."
+    "Reconnaître les mots utiles au marché et aux échanges commerciaux.",
+    "Distinguer le lieu du marché, vendre, montrer sa marchandise, la quantité et le prix ; comparer les verbes sans construire une phrase non attestée ; aucun montant ni dialogue n’est inventé.",
+    "L’apprenant reconnaît les formes commerciales disponibles et leur traduction."
   ],
   "verbs": [
     "Reconnaître les verbes fréquents.",
@@ -323,10 +323,10 @@
     ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute", [], "alphabet"],
     ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire", [], "numbers"],
     ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation", ["prénom", "nom de famille"], "names"],
-    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], "salutation|interjection"],
-    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], "interjection"],
+    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], ""],
+    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], ""],
     ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire", [], "pronom|pronoun"],
-    ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], "nom propre"],
+    ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], ""],
     ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire", ["famille", "père", "mère", "parent", "frère", "sœur", "soeur", "fils", "fille", "mari", "épouse", "oncle", "tante", "grand-père", "grand-mère"], "membre famille|parent"],
     ["people-description", "Décrire une personne", "Comprendre les mots de base pour parler d’une personne et de ses caractéristiques.", "vocabulaire", ["grand", "petit", "jeune", "vieux", "vieil", "beau", "belle", "fort", "faible"], "adjectif"],
     ["home", "La maison et les objets du quotidien", "Nommer les lieux et objets familiers à partir du lexique disponible.", "vocabulaire", ["maison", "chambre", "porte", "fenêtre", "toit", "cour", "lit", "chaise", "table", "cuisine", "eau"], "habitation|objet"],
@@ -409,16 +409,71 @@
     }));
   }
 
+  const CURRICULUM_FORM_SETS = {
+    greetings: [],
+    courtesy: ["nawari"],
+    people: ["hoore", "joota", "joŋe", "lemine ke"],
+    "people-description": [],
+    family: ["baaba", "koré", "yaké", "gida", "kaawu"],
+    home: ["baafe", "ka", "kinŋu", "konpe", "bahaade", "bahe", "bojon"],
+    food: ["yige", "mini", "baase", "xati", "bandi", "kuca", "maro ke", "yigandé", "bajungu", "xati ke"],
+    market: ["gage", "saxa", "gaaga", "jaati", "jonko"],
+    "body-health": ["Giya", "gnougnou", "yesso", "xorré", "fengeñe", "faradinlenme"],
+    "days-time": ["koye"],
+    places: ["ka", "saxa", "jeeje", "jungo", "kunda"],
+    directions: [],
+    verbs: ["ri", "faye", "sefe", "yige", "mini", "wori", "safa", "wutu", "goli", "wuru", "dema", "xanu"],
+    questions: ["ba", "kan"],
+    negation: [],
+    possession: [],
+    "singular-plural": [],
+    reading: [],
+    dialogue: []
+  };
+
+  function phraseTokens(value) {
+    return key(value).match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || [];
+  }
+
+  function containsWholePhrase(text, phrase) {
+    const source = phraseTokens(text);
+    const target = phraseTokens(phrase);
+    if (!target.length || target.length > source.length) return false;
+    for (let start = 0; start <= source.length - target.length; start += 1) {
+      if (target.every((token, offset) => source[start + offset] === token)) return true;
+    }
+    return false;
+  }
+
   function matchCurriculumItems(lesson, items) {
     if (!lesson || !Array.isArray(items)) return [];
-    const terms = (lesson.terms || []).map(key).filter(Boolean);
+    const curated = CURRICULUM_FORM_SETS[lesson.id];
+    if (Array.isArray(curated)) {
+      const wanted = new Set(curated.map(key));
+      return items.filter(item => wanted.has(key(item && item.form)));
+    }
+    const terms = (lesson.terms || []).filter(Boolean);
     let categoryPattern = null;
     try { if (lesson.categoryPattern) categoryPattern = new RegExp(lesson.categoryPattern, "i"); } catch {}
     return items.filter(item => {
-      const french = key(item && item.french);
+      const french = item && item.french;
       const category = key(item && item.category);
-      return terms.some(term => french.includes(term)) || Boolean(categoryPattern && categoryPattern.test(category));
+      return terms.some(term => containsWholePhrase(french, term))
+        || Boolean(categoryPattern && categoryPattern.test(category));
     });
+  }
+
+  function audioGlossAlternatives(value) {
+    return String(value || "").split(/[;,|\/]/)
+      .map(part => key(part).replace(/^(?:de la|le|la|les|du|des|un|une|l')\s*/, "").trim())
+      .filter(Boolean);
+  }
+
+  function audioGlossCompatible(lexicalFrench, audioFrench) {
+    if (!String(lexicalFrench || "").trim() || !String(audioFrench || "").trim()) return true;
+    const lexical = audioGlossAlternatives(lexicalFrench);
+    const audio = new Set(audioGlossAlternatives(audioFrench));
+    return lexical.some(part => audio.has(part));
   }
 
   function gradeAnswer(selected, expected) {
@@ -507,7 +562,65 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+
+  const GRAMMAR_LESSONS = {
+    "sentence-order": {
+      status: "available",
+      title: "Construire une phrase avec un objet",
+      explanation: "Les modèles confirmés montrent le sujet, le marqueur de construction, l’objet et la forme verbale. Observe l’ordre des éléments sans déplacer les mots.",
+      models: [
+        { form: "nke yi maro yigane kootasu", french: "Je mange du riz tous les jours.", note: "Sujet + marqueur yi + objet maro + forme verbale yigane + repère kootasu." },
+        { form: "nke do maro ke yigaye ni ya me", french: "Je suis en train de manger le riz.", note: "Sujet + marqueur do + objet maro ke + forme verbale yigaye + terminaison ni ya me." }
+      ],
+      practice: "Lis les deux modèles et repère le sujet, le marqueur et l’objet. Ne crée pas une nouvelle phrase en remplaçant librement les mots : les accords et les particules doivent rester confirmés."
+    },
+    "action-time": {
+      status: "available",
+      title: "Parler d’une action en cours ou à venir",
+      explanation: "Le référentiel distingue l’action en cours, le futur lointain et l’action imminente. Les marqueurs ne sont pas interchangeables dans leur sens temporel.",
+      models: [
+        { form: "nke yi yigene", french: "Je mange.", note: "yi marque ici une action en cours." },
+        { form: "a yi terene", french: "Il marche.", note: "Même construction avec le sujet a." },
+        { form: "nke rini daga", french: "Je partirai plus tard.", note: "rini marque le futur lointain." },
+        { form: "nke fayi rini daga", french: "Je suis sur le point de partir.", note: "fayi rini exprime l’imminence." }
+      ],
+      practice: "Compare les quatre modèles. Repère yi, rini et fayi rini, puis explique la différence de sens en français. Les formes sont à apprendre telles qu’elles sont affichées."
+    },
+    negation: {
+      status: "available",
+      title: "Exprimer la négation",
+      explanation: "Le référentiel confirme plusieurs constructions négatives. La négation de l’impératif et celle du futur proche sont présentées séparément.",
+      models: [
+        { form: "maxa daga", french: "Ne pars pas.", note: "Impératif négatif : maxa précède le verbe." },
+        { form: "anke n'ti rini daga", french: "Construction négative du futur proche.", note: "Forme confirmée avec n'ti rini ; la traduction phrase par phrase reste à valider." },
+        { form: "anke n'taxa rini daga", french: "Variante négative du futur proche.", note: "Variante confirmée avec n'taxa rini ; ne pas la confondre avec la forme en n'ti." }
+      ],
+      practice: "Distingue l’interdiction maxa daga des deux constructions négatives du futur. Les deux dernières sont à reconnaître pour le moment ; aucune traduction détaillée n’est imposée."
+    },
+    questions: {
+      status: "pending",
+      title: "Poser des questions",
+      explanation: "Les formes interrogatives isolées ne suffisent pas à enseigner une question complète. Des modèles soninké-français complets doivent être confirmés avant de publier cette leçon.",
+      models: [],
+      practice: ""
+    },
+    possession: {
+      status: "pending",
+      title: "Exprimer l’appartenance",
+      explanation: "Aucune construction complète suffisamment confirmée n’est encore prête pour cette leçon. Elle reste au programme sans exercice de production.",
+      models: [],
+      practice: ""
+    },
+    pronouns: {
+      status: "pending",
+      title: "Employer les pronoms dans une phrase",
+      explanation: "Les séries de pronoms et leurs graphies présentent encore des divergences entre les ressources du projet. Les tableaux de base restent consultables, mais les exercices grammaticaux sont suspendus jusqu’à leur réconciliation.",
+      models: [],
+      practice: ""
+    }
+  };
+
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -558,11 +671,31 @@
     return lesson ? lesson.items : [];
   }
 
-  function audioState(form) {
-    const exact = typeof findAudioInfo === "function" && Boolean(findAudioInfo(form));
-    const full = typeof buildSoninkePhraseSegments === "function" && buildSoninkePhraseSegments(form).length > 0;
-    const partial = typeof extractAvailableAudioSegments === "function" && extractAvailableAudioSegments(form).length > 0;
+  function audioState(form, french) {
+    const info = typeof findAudioInfo === "function" ? findAudioInfo(form) : null;
+    if (info && info.francais && french
+      && !globalThis.SoninkeAcademyCore.audioGlossCompatible(french, info.francais)) return "a-verifier";
+    const exact = Boolean(info);
+    const full = !info && typeof buildSoninkePhraseSegments === "function" && buildSoninkePhraseSegments(form).length > 0;
+    const partial = !info && typeof extractAvailableAudioSegments === "function" && extractAvailableAudioSegments(form).length > 0;
     return globalThis.SoninkeAcademyCore.audioCoverage(form, () => exact, () => full, () => partial);
+  }
+
+  function renderGrammarLesson(lessonId) {
+    const grammar = globalThis.SoninkeAcademyCore.GRAMMAR_LESSONS[lessonId];
+    if (!grammar) return "";
+    if (grammar.status !== "available" || !grammar.models.length) {
+      return `<section class="academy-lesson-guide academy-grammar-content" aria-label="Leçon de grammaire à compléter">
+        <h5>${esc(grammar.title)}</h5><p>${esc(grammar.explanation)}</p>
+        <p class="setting-info">Leçon en préparation : aucun exercice de production n’est proposé avant validation d’exemples complets.</p>
+      </section>`;
+    }
+    const rows = grammar.models.map(model => `<tr><th lang="snk">${esc(model.form)}</th><td>${esc(model.french)}</td><td>${esc(model.note)}</td></tr>`).join("");
+    return `<section class="academy-lesson-guide academy-grammar-content" aria-label="Contenu grammatical">
+      <h5>${esc(grammar.title)}</h5><p>${esc(grammar.explanation)}</p>
+      <h5>Modèles confirmés</h5><div class="academy-grammar-table-wrap"><table><thead><tr><th>Soninké</th><th>Français</th><th>À observer</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h5>Travail guidé</h5><p>${esc(grammar.practice)}</p>
+    </section>`;
   }
 
   function renderCurriculumDetail() {
@@ -570,7 +703,9 @@
     const lesson = core.BEGINNER_CURRICULUM.find(item => item.id === activeCurriculumId);
     if (!lesson) return "";
     const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
-    const matched = core.matchCurriculumItems(lesson, beginnerItems);
+    const sourceItems = core.CURRICULUM_FORM_SETS[lesson.id]
+      ? lessons.flatMap(level => level.items) : beginnerItems;
+    const matched = core.matchCurriculumItems(lesson, sourceItems);
     const moduleId = lesson.id === "numbers" ? "numbers"
       : lesson.id === "identity" ? "names"
         : lesson.id === "pronouns" ? "pronouns"
@@ -580,10 +715,10 @@
     const rows = matched.map(item => {
       const id = `debutant:${core.key(item.form)}`;
       const done = progress.completed.includes(id);
-      const coverage = audioState(item.form);
-      const audio = coverage !== "indisponible"
+      const coverage = audioState(item.form, item.french);
+      const audio = ["exact", "segments-complets", "segments-partiels"].includes(coverage)
         ? `<button type="button" class="btn-secondary" data-academy-audio="${esc(item.form)}">Écouter</button>`
-        : '<span class="setting-info">Audio non disponible</span>';
+        : `<span class="setting-info">${coverage === "a-verifier" ? "Audio à vérifier" : "Audio non disponible"}</span>`;
       return `<li><strong lang="snk">${esc(item.form)}</strong><span> — ${esc(item.french)}</span><div class="academy-lesson-actions">${audio}<button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button></div></li>`;
     }).join("");
     const corpus = matched.length
@@ -615,7 +750,8 @@
         <h5>Étapes de la leçon</h5><ol>${lesson.guide[1].split("; ").map(step => `<li>${esc(step)}</li>`).join("")}</ol>
         <h5>À la fin de cette leçon</h5><p>${esc(lesson.guide[2])}</p>
       </section>` : "";
-    return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
+    const grammar = renderGrammarLesson(lesson.id);
+    return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${grammar}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
   }
 
   function renderFoundationModules() {
@@ -657,7 +793,9 @@
         <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
           const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
-          const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, beginnerItems).length;
+          const sourceItems = globalThis.SoninkeAcademyCore.CURRICULUM_FORM_SETS[lesson.id]
+            ? lessons.flatMap(level => level.items) : beginnerItems;
+          const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, sourceItems).length;
           return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" data-curriculum-forms="${count}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
         }).join("")}</ol>
         <div class="academy-curriculum-detail" aria-live="polite">${renderCurriculumDetail()}</div>
@@ -699,16 +837,18 @@
       index += activePage * pageSize;
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
-      const coverage = audioState(item.form);
+      const coverage = audioState(item.form, item.french);
       const audioLabel = coverage === "exact" ? "Écouter" :
         coverage === "segments-complets" ? "Écouter les segments" :
-        coverage === "segments-partiels" ? "Segments partiels" : "Audio à venir";
-      const available = coverage !== "indisponible";
+        coverage === "segments-partiels" ? "Segments partiels" :
+        coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir";
+      const available = ["exact", "segments-complets", "segments-partiels"].includes(coverage);
+      const audioStatus = available ? audioLabel : coverage === "a-verifier" ? "Audio à vérifier" : "Sans enregistrement";
       return `<article class="academy-lesson${done ? " done" : ""}">
         <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
-        <p>${esc(item.french)} · ${esc(item.category)} · ${available ? audioLabel : "Sans enregistrement"}</p></div>
+        <p>${esc(item.french)} · ${esc(item.category)} · ${audioStatus}</p></div>
         <div class="academy-lesson-actions">
-          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : "Audio à venir"}</button>
+          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
         </div>
       </article>`;
@@ -753,7 +893,7 @@
       if (String(item.form).trim().split(/[\s-]+/).filter(Boolean).length >= 2) {
         questions.push({ item, type: "construct" });
       }
-      const coverage = audioState(item.form);
+      const coverage = audioState(item.form, item.french);
       if (coverage === "exact" || coverage === "segments-complets") {
         questions.push({ item, type: "listen" }, { item, type: "repeat" });
       }
@@ -782,7 +922,7 @@
     $("#academy-quiz-next").disabled = true;
     const host = $("#academy-quiz-options");
     if (type === "listen" || type === "repeat") {
-      const coverage = audioState(item.form);
+      const coverage = audioState(item.form, item.french);
       const segmented = coverage === "segments-complets";
       const instruction = globalThis.SoninkeAcademyCore.audioInstruction(type, coverage);
       $("#academy-quiz-question").textContent = instruction;
@@ -792,7 +932,7 @@
     if (type === "recognize") {
       const pool = quizItems.filter(candidate => candidate.item !== item && candidate.type === "recognize" && candidate.item.french !== item.french)
         .map(candidate => candidate.item.french);
-      const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form));
+      const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form, item.french));
       if (!activity || activity.options.length < 2) {
         // Ne jamais transformer silencieusement un QCM en question à choix unique.
         host.innerHTML = '<p class="setting-info">QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.</p>';
