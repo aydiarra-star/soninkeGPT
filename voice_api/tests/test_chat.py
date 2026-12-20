@@ -35,7 +35,6 @@ class ChatEndpointTests(unittest.TestCase):
                     "message": "Que signifie ce mot ?",
                     "mode": "translation_vocabulary",
                     "corpus_context": "forme=borokaaxu; statut=validé par le référent",
-                    "sources": [{"title": "Corpus local", "id": "entry-1"}],
                 },
             )
         self.assertEqual(response.status_code, 200)
