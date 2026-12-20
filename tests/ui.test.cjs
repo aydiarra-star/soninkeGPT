@@ -219,7 +219,7 @@ vm.runInContext(`
 const orthographicMatch = vm.runInContext("buildLocalCorpusContext('khari')", sandbox);
 assert(orthographicMatch.context.includes('Soninké: xari'), 'Une variante orthographique documentée doit retrouver la forme originale');
 assert(orthographicMatch.context.includes('Statut: validé'), 'Le statut de validation doit être conservé');
-assert.equal(orthographicMatch.sources[0].id, 'retrieval-exact', 'La correspondance exacte doit remonter en premier');
+assert(!Object.prototype.hasOwnProperty.call(orthographicMatch, 'sources'), 'Les correspondances ne doivent pas exposer de références documentaires');
 
 const frenchExactMatch = vm.runInContext("buildLocalCorpusContext('pierre')", sandbox);
 assert(frenchExactMatch.context.includes('Soninké: xari'), 'Une recherche française exacte doit retrouver son entrée soninkée');
@@ -248,7 +248,7 @@ assert(shortSoninkeMatch.context.includes('Soninké: di'), 'Les formes soninkée
 for (const [form, id] of [['A', 'short-pronoun-a'], ['I', 'short-pronoun-i'], ['O', 'short-pronoun-o']]) {
   const match = vm.runInContext("buildLocalCorpusContext(" + JSON.stringify(form) + ")", sandbox);
   assert(match.context.includes("Soninké: " + form), "Le pronom soninké autonome " + form + " doit être recherché");
-  assert(match.sources.some(source => source.id === id), "La référence lexicale exacte doit accompagner le pronom " + form);
+  assert(!Object.prototype.hasOwnProperty.call(match, "sources"), "La recherche du pronom ne doit pas exposer de références documentaires " + form);
 }
 const frenchAuxiliary = vm.runInContext("buildLocalCorpusContext('a mangé')", sandbox);
 assert(!frenchAuxiliary.context.includes('Soninké: A'),
