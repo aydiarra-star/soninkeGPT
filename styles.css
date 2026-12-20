@@ -2461,3 +2461,6 @@ svg { display: block; flex-shrink: 0; }
 .academy-practice-feedback { color:var(--text-muted); }
 .academy-practice-stage button { justify-self:start; }
 @media (max-width:560px) { .academy-practice { padding:12px; } .academy-practice-prompt { font-size:18px; } }
+
+.academy-practice-history { margin: 8px 0 0; color: var(--text-muted); font-size: 13px; }
+.academy-practice-result { font-weight: 600; }
