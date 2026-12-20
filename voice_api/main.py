@@ -54,8 +54,6 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
     corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
-    # References must be real records returned by the caller's retrieval layer.
-    sources: list[dict[str, str]] = Field(default_factory=list, max_length=10)
     web_search: bool = False
 
 
