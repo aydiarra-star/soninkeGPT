@@ -56,8 +56,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const matches = evaluate("state.entries.filter(entry => normalizeWord(entry.soninke) === " + JSON.stringify(form) + ")");
     assert.equal(matches.length, 1, "La forme " + form + " doit être indexée une seule fois");
     assert.equal(matches[0].francais, gloss, "La glose fournie pour " + form + " doit être conservée");
-    assert.equal(matches[0].isCandidate, true, "La forme " + form + " doit rester explicitement à vérifier");
-    assert.match(matches[0].statut, /a_verifier/, "Le statut provisoire de " + form + " doit être conservé");
+    assert.equal(matches[0].isCandidate, false, "La forme " + form + " doit être reconnue comme validée par le référent");
+    assert.equal(matches[0].statut, "valide_par_referent_linguistique", "Le statut validé de " + form + " doit être conservé");
   }
   assert(evaluate("lookupTerm('faranxansi').exact.length") > 0,
     "La recherche exacte doit retrouver faranxansi sans supprimer les variantes documentées concurrentes");
