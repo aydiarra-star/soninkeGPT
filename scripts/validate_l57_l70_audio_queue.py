@@ -25,7 +25,7 @@ def norm(value: str) -> str:
 
 
 def audit(candidate_path: Path, manifest_path: Path, expected_rows=138,
-          expected_distinct=134, expected_missing=100) -> dict:
+          expected_distinct=134, expected_missing=0) -> dict:
     with candidate_path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
     if len(rows) != expected_rows:
@@ -74,7 +74,7 @@ def main():
     parser.add_argument("--manifest", type=Path, default=Path("data/voice-memory.json"))
     parser.add_argument("--expected-rows", type=int, default=138)
     parser.add_argument("--expected-distinct", type=int, default=134)
-    parser.add_argument("--expected-missing", type=int, default=100)
+    parser.add_argument("--expected-missing", type=int, default=0)
     args = parser.parse_args()
     result = audit(args.candidate, args.manifest, args.expected_rows,
                    args.expected_distinct, args.expected_missing)
