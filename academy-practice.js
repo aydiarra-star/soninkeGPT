@@ -37,7 +37,45 @@
     return Boolean(normalize(expected)) && normalize(answer) === normalize(expected);
   }
 
-  return { normalize, buildQuestions, grade };
+  const STORAGE_KEY = "soninkegpt.academy.practice.v1";
+
+  function readProgress(storage) {
+    try {
+      const raw = (storage || (typeof localStorage !== "undefined" ? localStorage : null))
+        ?.getItem(STORAGE_KEY);
+      const parsed = JSON.parse(raw || "{}");
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+    } catch { return {}; }
+  }
+
+  function recordAssessment(progress, lessonId, result) {
+    if (!lessonId || !result || !Number.isFinite(result.correct) ||
+        !Number.isFinite(result.total) || result.total < 1) return progress || {};
+    const next = { ...(progress || {}) };
+    const previous = next[lessonId] || {};
+    const score = Math.max(0, Math.min(100, Math.round(result.correct / result.total * 100)));
+    const mistakes = Array.isArray(result.mistakes) ? result.mistakes
+      .filter(item => item && item.form && item.french)
+      .map(item => ({ form: String(item.form), french: String(item.french) })) : [];
+    next[lessonId] = {
+      attempts: (Number(previous.attempts) || 0) + 1,
+      lastScore: score,
+      bestScore: Math.max(Number(previous.bestScore) || 0, score),
+      lastCompletedAt: result.completedAt || new Date().toISOString(),
+      mistakes
+    };
+    return next;
+  }
+
+  function saveProgress(progress, storage) {
+    try {
+      const target = storage || (typeof localStorage !== "undefined" ? localStorage : null);
+      target?.setItem(STORAGE_KEY, JSON.stringify(progress || {}));
+      return true;
+    } catch { return false; }
+  }
+
+  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, STORAGE_KEY };
 });
 
 (function () {
@@ -71,6 +109,9 @@
     if (!detail || detail.querySelector(".academy-practice")) return;
     const items = extractCorpusItems(detail);
     if (!items.length) return;
+    const lessonArticle = detail.closest("[data-academy-curriculum-id]");
+    const lessonId = lessonArticle && lessonArticle.dataset.academyCurriculumId;
+    if (!lessonId) return;
     const questions = core.buildQuestions(items, 10);
     if (!questions.length) return;
 
@@ -79,6 +120,11 @@
     section.append(element("h5", "", "Entraînement actif"));
     section.append(element("p", "setting-info",
       "Deux exercices par forme disponible : traduire vers le français, puis retrouver la forme soninkée. Les réponses sont comparées exactement aux entrées du corpus."));
+    const previous = core.readProgress()[lessonId];
+    const history = element("p", "academy-practice-history", previous
+      ? `Votre progression : ${previous.attempts} séance(s) · dernier résultat ${previous.lastScore}% · meilleur résultat ${previous.bestScore}%.`
+      : "Aucune évaluation enregistrée pour cette leçon. Votre progression sera conservée sur cet appareil.");
+    section.append(history);
 
     const start = element("button", "btn-secondary academy-practice-start", "Commencer les exercices");
     start.type = "button";
@@ -88,28 +134,47 @@
     section.append(stage);
     detail.append(section);
 
+    let sessionQuestions = questions;
     let index = 0;
     let correct = 0;
     let attempts = 0;
     let checked = false;
+    let mistakes = [];
 
     function renderQuestion() {
       stage.replaceChildren();
       checked = false;
-      if (index >= questions.length) {
+      if (index >= sessionQuestions.length) {
+        const saved = core.recordAssessment(core.readProgress(), lessonId, {
+          correct, total: attempts, mistakes
+        });
+        const persisted = core.saveProgress(saved);
+        const percent = attempts ? Math.round(correct / attempts * 100) : 0;
+        history.textContent = `Votre progression : ${saved[lessonId].attempts} séance(s) · dernier résultat ${percent}% · meilleur résultat ${saved[lessonId].bestScore}%.`;
         stage.append(element("p", "academy-practice-result",
-          `Séance terminée : ${correct} bonne(s) réponse(s) sur ${attempts}. Vous pouvez recommencer pour consolider vos acquis.`));
-        const restart = element("button", "btn-secondary", "Recommencer");
+          `Séance terminée : ${correct} bonne(s) réponse(s) sur ${attempts} (${percent}%). ${persisted ? "Résultat enregistré sur cet appareil." : "Enregistrement indisponible sur cet appareil."}`));
+        if (mistakes.length) {
+          const review = element("button", "btn-secondary", "Réviser mes erreurs");
+          review.type = "button";
+          review.addEventListener("click", () => {
+            sessionQuestions = core.buildQuestions(mistakes, 10);
+            index = 0; correct = 0; attempts = 0; mistakes = [];
+            renderQuestion();
+          });
+          stage.append(review);
+        }
+        const restart = element("button", "btn-secondary", "Recommencer la leçon");
         restart.type = "button";
         restart.addEventListener("click", () => {
-          index = 0; correct = 0; attempts = 0; renderQuestion();
+          sessionQuestions = questions;
+          index = 0; correct = 0; attempts = 0; mistakes = []; renderQuestion();
         });
         stage.append(restart);
         return;
       }
 
-      const question = questions[index];
-      stage.append(element("p", "academy-practice-count", `Exercice ${index + 1} / ${questions.length}`));
+      const question = sessionQuestions[index];
+      stage.append(element("p", "academy-practice-count", `Exercice ${index + 1} / ${sessionQuestions.length}`));
       stage.append(element("p", "academy-practice-label", question.label));
       const prompt = element("p", "academy-practice-prompt", question.prompt);
       if (question.type === "to-soninke") prompt.lang = "fr";
@@ -142,6 +207,8 @@
         attempts += 1;
         const isCorrect = core.grade(input.value, question.expected);
         if (isCorrect) correct += 1;
+        else mistakes.push({ form: question.type === "to-french" ? question.prompt : question.expected,
+          french: question.type === "to-french" ? question.expected : question.prompt });
         input.disabled = true;
         check.disabled = true;
         feedback.textContent = isCorrect
