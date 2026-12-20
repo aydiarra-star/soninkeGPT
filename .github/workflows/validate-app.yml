@@ -20,6 +20,7 @@ on:
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
       - ".github/workflows/validate-app.yml"
+      - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
       - "app.js"
@@ -36,6 +37,7 @@ on:
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
       - ".github/workflows/validate-app.yml"
+      - ".github/workflows/generate-next-100-audios.yml"
 
 permissions:
   contents: read
