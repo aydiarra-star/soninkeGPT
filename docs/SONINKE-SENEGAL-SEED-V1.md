@@ -2,7 +2,7 @@
 
 Ce lot structure les groupes déjà collectés pour l’intégration dans SoninkeGPT.
 
-- 162 fiches candidates : 69 entrées lexicales et 93 phrases/exemples.
+- 281 fiches candidates : 170 entrées lexicales et 111 phrases/exemples.
 - Graphie conservée : ñ et ŋ ; aucune conversion de ɲ n’est appliquée aux formes enregistrées.
 - Les variantes connues sont regroupées dans le champ variantes lorsqu’elles ont été explicitement indiquées.
 - Les deux sens de « O n katta kaane » restent deux fiches distinctes.
@@ -11,3 +11,5 @@ Ce lot structure les groupes déjà collectés pour l’intégration dans Sonink
 - Les éléments en attente restent consultables comme candidats, mais ne sont pas injectés dans les leçons certifiées de l’Académie. Ils ne deviennent éligibles qu’après validation linguistique.
 
 Les éléments sans traduction française suffisamment établie dans les groupes reçus (notamment plusieurs objets, nombres et repères temporels) ne sont pas ajoutés artificiellement. Ils restent à compléter lors du traitement des groupes suivants.
+
+Le dépouillement des leçons de nombres, objets, lieux et temps a permis de compléter les traductions françaises manquantes : nombres cardinaux de 1 à 20, objets usuels, lieux, jours de la semaine et expressions temporelles. Les formes OCR illisibles ne sont pas ajoutées. Le zéro kaaduuro reste marqué comme attribution à revérifier.
