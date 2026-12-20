@@ -52,7 +52,7 @@
       if (eligible.length >= Math.max(1, Number(limit) || 20)) break;
     }
     return eligible.flatMap(item => [
-      { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, label: "Écrivez le nombre en soninké" },
+      { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Écrivez le nombre en soninké" },
       { type: "french-to-soninke", prompt: item.french, expected: item.form, form: item.form, french: item.french, label: "Retrouvez la forme soninkée" }
     ]);
   }
@@ -355,7 +355,7 @@
         if (mistakes.length) {
           const review = element("button", "btn-secondary", "Réviser mes erreurs");
           review.type = "button";
-          review.addEventListener("click", () => { questions.splice(0, questions.length, ...core.buildNumberQuestions(mistakes, 20)); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
+          review.addEventListener("click", () => { questions.splice(0, questions.length, ...mistakes.flatMap(item => [\n            { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : écrivez le nombre en soninké" },\n            { type: "french-to-soninke", prompt: item.french, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : retrouvez la forme soninkée" }\n          ])); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
           stage.append(review);
         }
         const restart = element("button", "btn-secondary", "Recommencer");
@@ -386,7 +386,7 @@
         checked = true; attempts += 1;
         const isCorrect = core.grade(input.value, question.expected);
         if (isCorrect) correct += 1;
-        else mistakes.push({ form: question.form, french: question.french });
+        else mistakes.push({ form: question.form, french: question.french, value: question.value });
         input.disabled = true; check.disabled = true;
         feedback.textContent = isCorrect ? "Bonne réponse." : `Réponse attendue : ${question.expected}`;
         next.disabled = false;
