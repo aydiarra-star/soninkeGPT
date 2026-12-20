@@ -1,0 +1,37 @@
+# Intégration du lot lexical L57-L70 — 20 décembre 2026
+
+## Périmètre
+
+- Registre reçu : 138 formes, explicitement validées par le référent linguistique.
+- Lexique actif de référence au démarrage : 5 570 entrées.
+- Liste lexicale déjà chargée par l'application : 47 entrées.
+- Le registre original et le triage complet sont conservés dans `data/candidates/`.
+
+## Intégration dans le flux chargé par l'application
+
+- 21 formes classées comme nouvelles entrées candidates ont été ajoutées à la liste validée.
+- 10 variantes régionales confirmées ont été rattachées à leurs formes actives sans créer de nouvelles entrées.
+- `xaña` est ajoutée comme forme sénégalaise distincte, avec `xaɲa` conservée comme variante.
+- `yaxi` est conservée comme entrée distincte afin de ne pas effacer les nuances grammaticales avec `yaxu` et `yexi`.
+- 3 sens homonymiques sont ajoutés séparément : `texe` « natte », `texe` « fermer » et `timi` « jouer d'un instrument de musique ».
+- Total : 36 lignes ajoutées au flux lexical validé ; le flux passe de 47 à 83 lignes.
+
+## Éléments volontairement non promus
+
+- 7 rapprochements restent en attente : 6 graphies à vérifier et 1 sens à documenter.
+- 7 variantes déjà présentes dans le lexique ne sont pas réimportées.
+- Les 88 correspondances exactes du registre ne sont pas dupliquées. Les cas de sens supplémentaires et de catégories discordantes consignés dans le rapport de réconciliation restent à traiter séparément, sans écrasement automatique.
+- Les 69 candidats du lot antérieur du 18 décembre ne sont pas promus par cette intégration.
+
+## Règles d'affichage
+
+Les sources, références, identifiants documentaires et notes d'audit restent internes. Aucune source n'est affichée dans l'interface publique.
+
+## Validation attendue
+
+Les tests vérifient la distinction stricte entre `ñ` et `ɲ`, la présence des nouvelles formes dans le flux chargé par l'application, la conservation des homonymes et l'absence de provenance dans les fiches publiques. La fusion dans `main` reste conditionnée au succès des contrôles CI.
+
+## En attente
+
+- Six graphies à vérifier.
+- Un sens à documenter.
