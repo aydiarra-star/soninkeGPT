@@ -364,3 +364,21 @@ assert.match(academyJs, /modal\.setAttribute\("aria-hidden", "false"\)/,
   "La modale doit être annoncée comme visible aux technologies d'assistance");
 assert.match(js, /AbortController[\s\S]*?setTimeout\(\(\) => controller\.abort\(\), 10000\)/,
   'Le chargement d’une ressource statique ne doit pas rester bloqué indéfiniment');
+
+
+// 6. Le référentiel sénégalais distingue strictement ñ et ɲ ; les sources restent internes.
+assert.notEqual(
+  vm.runInContext("normalizeLexicalKey('xaña')", sandbox),
+  vm.runInContext("normalizeLexicalKey('xaɲa')", sandbox),
+  'La graphie sénégalaise ñ ne doit pas être fusionnée avec la graphie ɲ'
+);
+const approvedLexiconText = fs.readFileSync('data/source/liste-lexicale-validee-2026-10-25.csv', 'utf8');
+const approvedLexiconRows = vm.runInContext(`parseCSV(${JSON.stringify(approvedLexiconText)}, ';')`, sandbox);
+for (const form of ['befe','buki','toori','xamu','xayi','bori','burunjaaji','joppe','tene','jin-xulle','xaye','tinne','yogo','baawo','tugume','aliyatiime','tone','teppu','buga','bexiile','toxono','xaña','yaxi']) {
+  assert(approvedLexiconRows.some(row => row.soninke === form), `La forme validée ${form} doit être présente dans le flux lexical actif`);
+}
+assert(approvedLexiconRows.some(row => row.soninke === 'texe' && row.francais === 'Natte'), 'Le sens nominal de texe doit être conservé');
+assert(approvedLexiconRows.some(row => row.soninke === 'texe' && row.francais === 'Fermer'), 'Le sens verbal de texe doit être conservé');
+assert(approvedLexiconRows.some(row => row.soninke === 'timi' && row.francais === "Jouer d'un instrument de musique"), 'Le sens musical de timi doit rester distinct');
+const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
+assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
