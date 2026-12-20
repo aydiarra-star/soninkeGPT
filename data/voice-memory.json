@@ -18649,609 +18649,709 @@
       "francais": "Traduire",
       "url": "audio/generated/dcd1496e964845ad4511865e.wav",
       "kind": "voice_clone_unreviewed"
-    }
-  ],
-  "pending": [
-    {
-      "text": "duŋaare",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "miroir, glace",
-      "url": "audio/generated/8bf1651db5dc0fcfcd93ece3.wav"
-    },
-    {
-      "text": "ee",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "interjection qui montre l'étonnement",
-      "url": "audio/generated/27a84712e4b22c415fc544d5.wav"
-    },
-    {
-      "text": "fanamandaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "celui qui entoure",
-      "url": "audio/generated/d8d7262388674d490fefbb81.wav"
-    },
-    {
-      "text": "fanamande",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "action d'entourer / chasser les mauvais esprits",
-      "url": "audio/generated/d3edba1b612bb815b6433577.wav"
-    },
-    {
-      "text": "faname",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "entourer, enrouler",
-      "url": "audio/generated/68181573407e77c43fffcdbe.wav"
-    },
-    {
-      "text": "fanandi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "prier pour la protection d'un animal contre les bêtes sauvages",
-      "url": "audio/generated/a3eb03e9f3022d615f0a950a.wav"
-    },
-    {
-      "text": "fananfane",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "encercler",
-      "url": "audio/generated/859661e69fa79c96496d0401.wav"
-    },
-    {
-      "text": "fanaro",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "corde de chasseur",
-      "url": "audio/generated/8e91ead9bf20c6e3f33aa1fa.wav"
-    },
-    {
-      "text": "fane",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tôt, de bonne heure",
-      "url": "audio/generated/ad1c856b26167e87be73f8cb.wav"
-    },
-    {
-      "text": "fangi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tirer brusquement",
-      "url": "audio/generated/8844761b026b7376964c9875.wav"
-    },
-    {
-      "text": "fangu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tirer brusquement",
-      "url": "audio/generated/d7d75f9d932a4cbc9ced41df.wav"
-    },
-    {
-      "text": "fanka",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "puissance, pouvoir / part",
-      "url": "audio/generated/0f3241956e931b4e20a8397c.wav"
-    },
-    {
-      "text": "Fanka Senne",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "Holy Spirit",
-      "url": "audio/generated/a9c7645ba23c740ed4eef244.wav"
-    },
-    {
-      "text": "fankalalle",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/3f765ea754b28401bb6d091d.wav"
-    },
-    {
-      "text": "fankaleele",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/3060fdaff97c015dbd42860c.wav"
-    },
-    {
-      "text": "fankama",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "maître, souverain, puissant, fonctionnaire",
-      "url": "audio/generated/a7117f4b19f7eca05b64583d.wav"
-    },
-    {
-      "text": "fankanyugo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "tempête",
-      "url": "audio/generated/ea3d96c6ca79dab544a7a0d4.wav"
-    },
-    {
-      "text": "fankarankati",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "prendre l'air",
-      "url": "audio/generated/5828965e55bd072e9d55e980.wav"
-    },
-    {
-      "text": "fanke",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vent, air. to take his word as the wind / épidémie / enflure / méningite",
-      "url": "audio/generated/b3e269c3bbe9a9e5f00855f2.wav"
-    },
-    {
-      "text": "Fanken da tagayen yonto na a xenundi",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Le vent a poussé le mur et le fait tomber",
-      "url": "audio/generated/20c405ab9d14166e3febe575.wav"
-    },
-    {
-      "text": "Fanken da yitten ɲengendi",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Le vent a fait pencher l'arbre",
-      "url": "audio/generated/a58a9920dffe1fad801d3c76.wav"
-    },
-    {
-      "text": "fankitte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "sud",
-      "url": "audio/generated/a9d8ed9a562b78db3ae5d1a9.wav"
-    },
-    {
-      "text": "fanko",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "épidémie",
-      "url": "audio/generated/cc4520dac0544afa3b0651a2.wav"
-    },
-    {
-      "text": "Fankon ga na ri soron wa lasamene",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Quand les épidémies arrivent, les gens se font du souci",
-      "url": "audio/generated/d1335a315fb43675d9a47bb0.wav"
-    },
-    {
-      "text": "fanoro",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "cercle",
-      "url": "audio/generated/7aab3ba1779de226b21d88f2.wav"
-    },
-    {
-      "text": "fanpa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rejoindre, poursuivre",
-      "url": "audio/generated/07a0b556389d5d66bf7dcb38.wav"
-    },
-    {
-      "text": "fanpe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rencontrer / rencontrer / poursuivre",
-      "url": "audio/generated/7cb96ea9dc53e0b7cece10b3.wav"
-    },
-    {
-      "text": "fanqa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "terrasser, vaincre / wrestle",
-      "url": "audio/generated/cd0481c05b7321076d692157.wav"
-    },
-    {
-      "text": "fanqaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "lutteur",
-      "url": "audio/generated/4e80d3d3238f87a85280a4f8.wav"
-    },
-    {
-      "text": "fanqalaane",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/d508795134ec8bc54ec128da.wav"
-    },
-    {
-      "text": "fanqalelle",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "champignon de peau, maladie de peau, teigne",
-      "url": "audio/generated/08829e3248e6c76f675d83be.wav"
-    },
-    {
-      "text": "fanso",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "bouillie de farine de mil ou maïs",
-      "url": "audio/generated/851163443aa2ba88fa2386d5.wav"
-    },
-    {
-      "text": "Fanta",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "Nom propre féminin",
-      "url": "audio/generated/9b6331effe4f4eb369172a63.wav"
-    },
-    {
-      "text": "fantan korondonme",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "champignon",
-      "url": "audio/generated/a6ee482281e0b82e382a1e3e.wav"
-    },
-    {
-      "text": "fantanjalla",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "grenouille",
-      "url": "audio/generated/2e84afba3c9b9d65a5fd1705.wav"
-    },
-    {
-      "text": "fantanxude",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "chien du fusil",
-      "url": "audio/generated/d874f73fed02baeac3f2c037.wav"
-    },
-    {
-      "text": "fantanŋe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "grenouille, crapaud",
-      "url": "audio/generated/0eb6ba1053c08e0d99dd8a33.wav"
-    },
-    {
-      "text": "fanti",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "petite houe ou pioche des femmes utilisée pour semer ou couper les arbustes",
-      "url": "audio/generated/8b4c5e146c6d65f7f7eca307.wav"
-    },
-    {
-      "text": "fanto",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "plante aquatique médicinale, epomea / tacheté, grivelé",
-      "url": "audio/generated/2fba461fe5c69ec44cfb9a8f.wav"
-    },
-    {
-      "text": "fanŋe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fleuve / sillon, ligne",
-      "url": "audio/generated/4e26ca9f7ae02e8c1d6d1b00.wav"
-    },
-    {
-      "text": "Fanŋen jiinun naxasi saasa",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Les eaux du fleuve ont diminué maintenant",
-      "url": "audio/generated/c451f876c8244df33e8e350e.wav"
-    },
-    {
-      "text": "Fanŋen jin seno keeta",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "L'eau du fleuve est propre maintenant",
-      "url": "audio/generated/72f379e40f31d57527eb0646.wav"
-    },
-    {
-      "text": "faqiile",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/4b67af99cb8d9b109d192421.wav"
     },
     {
       "text": "faqilanbali",
       "source": "data/candidates/dictionnaire-b-f-extraction-2026-10-24.csv",
       "francais": "impatient",
-      "url": "audio/generated/5d6d4f9dc26c1eb32c6da8b8.wav"
+      "url": "audio/generated/5d6d4f9dc26c1eb32c6da8b8.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
-      "text": "faqilanloxe",
+      "text": "duŋaare",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "personne oublieuse",
-      "url": "audio/generated/ad64e5deb94d12240f95a97e.wav"
-    },
-    {
-      "text": "faqile",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "intelligence / conscience. idiom: sondonme",
-      "url": "audio/generated/8bb108449183f1edd5c1196a.wav"
-    },
-    {
-      "text": "faqire",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/9f4a778bb0174a645ff1e81b.wav"
-    },
-    {
-      "text": "fara",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "terrain irrigué, bas-fond, terre irriguée par la nature, terre très fertile",
-      "url": "audio/generated/0e000d00275811088d85f4f1.wav"
-    },
-    {
-      "text": "faraati",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "négliger",
-      "url": "audio/generated/c0e15ed5efc554460710c540.wav"
-    },
-    {
-      "text": "faraatiye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "négligence",
-      "url": "audio/generated/ee8311961f76ccc4e1f2e412.wav"
-    },
-    {
-      "text": "faraba",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "titre du chef, femme âgée, homme âgé / celui qui donne des conseils au couple marié, à une femme âgée ou un homme âgé",
-      "url": "audio/generated/ff21cfb7fc40154a561b5396.wav"
-    },
-    {
-      "text": "farade",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "barre de sel gemme",
-      "url": "audio/generated/7cba78901246ab81c6823468.wav"
-    },
-    {
-      "text": "faradinlenme",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "reins",
-      "url": "audio/generated/ede16d59c3f5038a5a0ec729.wav"
-    },
-    {
-      "text": "faragi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/8f6d9e85c56b6d4d8d2f0f9b.wav"
-    },
-    {
-      "text": "farala",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "règles de femmes",
-      "url": "audio/generated/8a14ff50c24ade8bcfeaa7c3.wav"
-    },
-    {
-      "text": "faramaneene",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rate",
-      "url": "audio/generated/e1a32fb2f7aa71fe585231c8.wav"
-    },
-    {
-      "text": "Farancinke yogo wasu ti i ga na kara, i na furen buyi na i xamon wutu na i jugujugu geeji di Dakkaru",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Un Français a fait testament comme quoi que s'il meure qu'on incinère son corps et disperse ses cendres aux larges Dakar",
-      "url": "audio/generated/5486aa2025dd9023db306257.wav"
-    },
-    {
-      "text": "faranfare",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "beau, magnifique",
-      "url": "audio/generated/98a9c87b97514d280beb822c.wav"
-    },
-    {
-      "text": "faranfaro",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "être beau",
-      "url": "audio/generated/e62a044b6953418fadbf4010.wav"
-    },
-    {
-      "text": "faranfarondi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "embellir",
-      "url": "audio/generated/e43a21d96b988c44cf4ecf75.wav"
-    },
-    {
-      "text": "faranfaroye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "beauté",
-      "url": "audio/generated/a62bb00445803e40c791565e.wav"
-    },
-    {
-      "text": "faranme",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "bride",
-      "url": "audio/generated/873b8fc0518875b9be6c8b20.wav"
-    },
-    {
-      "text": "Faransi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "France",
-      "url": "audio/generated/6419b7ab74b5d18046e592e8.wav"
-    },
-    {
-      "text": "faranxansi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/650bf7b783c020142ff6e5c6.wav"
-    },
-    {
-      "text": "faranxansiye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/aac37c8360e41b664edd89d4.wav"
-    },
-    {
-      "text": "farasa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "révéler, divulger",
-      "url": "audio/generated/426e5b2c4ffd76b7643415de.wav"
-    },
-    {
-      "text": "farataxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rattraper, renvoyer, pourchasser",
-      "url": "audio/generated/2fc899ae8d041202278ecef6.wav"
-    },
-    {
-      "text": "farati",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "négliger",
-      "url": "audio/generated/7e0df0d5e3005904c26cecd6.wav"
-    },
-    {
-      "text": "faraxatu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pourchasser, poursuivre, chasser",
-      "url": "audio/generated/879ffc872065cc206666421b.wav"
-    },
-    {
-      "text": "faraxunde",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vaccination",
-      "url": "audio/generated/dbc25af4445bf17194858194.wav"
-    },
-    {
-      "text": "fare",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "âne",
-      "url": "audio/generated/eaa8b6e89fcb020dc966e18f.wav"
-    },
-    {
-      "text": "Faren furen wa motini gunnen di",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Le cadavre de l'âne est en train de pourrir en brousse",
-      "url": "audio/generated/6a02c48210425f041ee8b7de.wav"
-    },
-    {
-      "text": "Faren ga ɲi yillen kanbunu, a nta a mulla fare tana ga tintono i ya; faren wa ɲuumunu",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Si l'âne croque du mil, il ne veut pas qu'un autre âne s'approche de lui; l'âne est gourmand",
-      "url": "audio/generated/c3e29b217795bc1ed13da522.wav"
-    },
-    {
-      "text": "fari",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "farine de blé",
-      "url": "audio/generated/9f32da9d68d1e163959b7581.wav"
-    },
-    {
-      "text": "fari xoore",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "mullet",
-      "url": "audio/generated/491a309dc64886bab468e2f0.wav"
-    },
-    {
-      "text": "fariganka",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "warm blooded",
-      "url": "audio/generated/0fe079b0bef7cc74218dcb33.wav"
-    },
-    {
-      "text": "farijura",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "farine de blé",
-      "url": "audio/generated/c5eb7042e3faed5434b0eea2.wav"
-    },
-    {
-      "text": "farila",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "obligation dans la religion",
-      "url": "audio/generated/a83f4eb365b354fce6714933.wav"
-    },
-    {
-      "text": "faringije",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "phacochère",
-      "url": "audio/generated/c05493329d59b07d4b887336.wav"
-    },
-    {
-      "text": "farinkille",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "veine, artère",
-      "url": "audio/generated/dbcd0f5fc72f3aa674398120.wav"
-    },
-    {
-      "text": "farisi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pharisien",
-      "url": "audio/generated/e8e5e523cba4cf16e6f273ff.wav"
-    },
-    {
-      "text": "fasa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "être mieux, être meilleur",
-      "url": "audio/generated/26d2c405d48a9230a9640a71.wav"
-    },
-    {
-      "text": "fasakke",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "écorce de l'arbre, souvent utilisé comme médicament, ou comme colorant",
-      "url": "audio/generated/8bd7cc1249dd4a178b6265a1.wav"
-    },
-    {
-      "text": "fasakku",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "enlever l'écorce, habituellement avec une hache",
-      "url": "audio/generated/3a00d50227859e41167106b2.wav"
-    },
-    {
-      "text": "fasare",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "interprétation",
-      "url": "audio/generated/69cbe6ec35fdf9b57d40e6ef.wav"
-    },
-    {
-      "text": "fasari",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "interpréter",
-      "url": "audio/generated/3c2aab3194b10b8559f7609f.wav"
-    },
-    {
-      "text": "fasarindaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "interprète",
-      "url": "audio/generated/ebf65b067b989b17464575cd.wav"
-    },
-    {
-      "text": "fase",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "mieux, meilleur",
-      "url": "audio/generated/40686fbcc2624e78f1ece379.wav"
-    },
-    {
-      "text": "fasi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "étendre pour sécher",
-      "url": "audio/generated/86e3f497418d61951572c5f1.wav"
-    },
-    {
-      "text": "fasidi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rancoeur",
-      "url": "audio/generated/3c9a6e774ed1840fdb9763e4.wav"
-    },
-    {
-      "text": "fasixi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "hypocrite",
-      "url": "audio/generated/8f35cbaec6df1ee4a5d3bb2e.wav"
-    },
-    {
-      "text": "faso",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "devenir mieux, préférer, aller mieux, valoir mieux",
-      "url": "audio/generated/2de7642ebf6e465a438084b7.wav"
-    },
-    {
-      "text": "fasu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "devenir mieux, devenir meilleur",
-      "url": "audio/generated/8fc70d1262817a7cbf634fbe.wav"
-    },
-    {
-      "text": "fata",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "couper, cueillir, séparer",
-      "url": "audio/generated/98d5f74a74d6e3f0ad615ce0.wav"
-    },
-    {
-      "text": "fata kuɲa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "torse nu",
-      "url": "audio/generated/501b0026d367d8400dba36bc.wav"
-    },
-    {
-      "text": "fataadu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "corporel",
-      "url": "audio/generated/d71bfc7bf70abb78c7077318.wav"
+      "francais": "miroir, glace",
+      "url": "audio/generated/8bf1651db5dc0fcfcd93ece3.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fatadunke",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "personne corpulente",
-      "url": "audio/generated/5141759cad8cf915606b44b6.wav"
+      "url": "audio/generated/5141759cad8cf915606b44b6.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "ee",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "interjection qui montre l'étonnement",
+      "url": "audio/generated/27a84712e4b22c415fc544d5.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanamandaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "celui qui entoure",
+      "url": "audio/generated/d8d7262388674d490fefbb81.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanamande",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "action d'entourer / chasser les mauvais esprits",
+      "url": "audio/generated/d3edba1b612bb815b6433577.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faname",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "entourer, enrouler",
+      "url": "audio/generated/68181573407e77c43fffcdbe.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanandi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "prier pour la protection d'un animal contre les bêtes sauvages",
+      "url": "audio/generated/a3eb03e9f3022d615f0a950a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fananfane",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "encercler",
+      "url": "audio/generated/859661e69fa79c96496d0401.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanaro",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "corde de chasseur",
+      "url": "audio/generated/8e91ead9bf20c6e3f33aa1fa.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fane",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tôt, de bonne heure",
+      "url": "audio/generated/ad1c856b26167e87be73f8cb.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fangi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tirer brusquement",
+      "url": "audio/generated/8844761b026b7376964c9875.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fangu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tirer brusquement",
+      "url": "audio/generated/d7d75f9d932a4cbc9ced41df.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanka",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "puissance, pouvoir / part",
+      "url": "audio/generated/0f3241956e931b4e20a8397c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanka Senne",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "Holy Spirit",
+      "url": "audio/generated/a9c7645ba23c740ed4eef244.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankalalle",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/3f765ea754b28401bb6d091d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankaleele",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/3060fdaff97c015dbd42860c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankama",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "maître, souverain, puissant, fonctionnaire",
+      "url": "audio/generated/a7117f4b19f7eca05b64583d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankarankati",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "prendre l'air",
+      "url": "audio/generated/5828965e55bd072e9d55e980.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanke",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vent, air. to take his word as the wind / épidémie / enflure / méningite",
+      "url": "audio/generated/b3e269c3bbe9a9e5f00855f2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankitte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "sud",
+      "url": "audio/generated/a9d8ed9a562b78db3ae5d1a9.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanko",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "épidémie",
+      "url": "audio/generated/cc4520dac0544afa3b0651a2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanŋe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fleuve / sillon, ligne",
+      "url": "audio/generated/4e26ca9f7ae02e8c1d6d1b00.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanoro",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "cercle",
+      "url": "audio/generated/7aab3ba1779de226b21d88f2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanpa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rejoindre, poursuivre",
+      "url": "audio/generated/07a0b556389d5d66bf7dcb38.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanpe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rencontrer / rencontrer / poursuivre",
+      "url": "audio/generated/7cb96ea9dc53e0b7cece10b3.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanqa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "terrasser, vaincre / wrestle",
+      "url": "audio/generated/cd0481c05b7321076d692157.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanqaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "lutteur",
+      "url": "audio/generated/4e80d3d3238f87a85280a4f8.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanqalaane",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/d508795134ec8bc54ec128da.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanqalelle",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "champignon de peau, maladie de peau, teigne",
+      "url": "audio/generated/08829e3248e6c76f675d83be.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanso",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "bouillie de farine de mil ou maïs",
+      "url": "audio/generated/851163443aa2ba88fa2386d5.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanta",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "Nom propre féminin",
+      "url": "audio/generated/9b6331effe4f4eb369172a63.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fantan korondonme",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "champignon",
+      "url": "audio/generated/a6ee482281e0b82e382a1e3e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fantanjalla",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "grenouille",
+      "url": "audio/generated/2e84afba3c9b9d65a5fd1705.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fantanŋe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "grenouille, crapaud",
+      "url": "audio/generated/0eb6ba1053c08e0d99dd8a33.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fantanxude",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "chien du fusil",
+      "url": "audio/generated/d874f73fed02baeac3f2c037.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanti",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "petite houe ou pioche des femmes utilisée pour semer ou couper les arbustes",
+      "url": "audio/generated/8b4c5e146c6d65f7f7eca307.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fanto",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "plante aquatique médicinale, epomea / tacheté, grivelé",
+      "url": "audio/generated/2fba461fe5c69ec44cfb9a8f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faqiile",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/4b67af99cb8d9b109d192421.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faqilanloxe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "personne oublieuse",
+      "url": "audio/generated/ad64e5deb94d12240f95a97e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faqile",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "intelligence / conscience. idiom: sondonme",
+      "url": "audio/generated/8bb108449183f1edd5c1196a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faqire",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/9f4a778bb0174a645ff1e81b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fara",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "terrain irrigué, bas-fond, terre irriguée par la nature, terre très fertile",
+      "url": "audio/generated/0e000d00275811088d85f4f1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faraati",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "négliger",
+      "url": "audio/generated/c0e15ed5efc554460710c540.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faraatiye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "négligence",
+      "url": "audio/generated/ee8311961f76ccc4e1f2e412.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faraba",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "titre du chef, femme âgée, homme âgé / celui qui donne des conseils au couple marié, à une femme âgée ou un homme âgé",
+      "url": "audio/generated/ff21cfb7fc40154a561b5396.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farade",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "barre de sel gemme",
+      "url": "audio/generated/7cba78901246ab81c6823468.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faradinlenme",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "reins",
+      "url": "audio/generated/ede16d59c3f5038a5a0ec729.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faragi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/8f6d9e85c56b6d4d8d2f0f9b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farala",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "règles de femmes",
+      "url": "audio/generated/8a14ff50c24ade8bcfeaa7c3.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faramaneene",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rate",
+      "url": "audio/generated/e1a32fb2f7aa71fe585231c8.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranfare",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "beau, magnifique",
+      "url": "audio/generated/98a9c87b97514d280beb822c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranfaro",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "être beau",
+      "url": "audio/generated/e62a044b6953418fadbf4010.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranfarondi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "embellir",
+      "url": "audio/generated/e43a21d96b988c44cf4ecf75.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranfaroye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "beauté",
+      "url": "audio/generated/a62bb00445803e40c791565e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranme",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "bride",
+      "url": "audio/generated/873b8fc0518875b9be6c8b20.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Faransi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "France",
+      "url": "audio/generated/6419b7ab74b5d18046e592e8.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranxansi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/650bf7b783c020142ff6e5c6.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faranxansiye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/aac37c8360e41b664edd89d4.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farasa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "révéler, divulger",
+      "url": "audio/generated/426e5b2c4ffd76b7643415de.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farataxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rattraper, renvoyer, pourchasser",
+      "url": "audio/generated/2fc899ae8d041202278ecef6.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farati",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "négliger",
+      "url": "audio/generated/7e0df0d5e3005904c26cecd6.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faraxatu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pourchasser, poursuivre, chasser",
+      "url": "audio/generated/879ffc872065cc206666421b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faraxunde",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vaccination",
+      "url": "audio/generated/dbc25af4445bf17194858194.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fare",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "âne",
+      "url": "audio/generated/eaa8b6e89fcb020dc966e18f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fari xoore",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "mullet",
+      "url": "audio/generated/491a309dc64886bab468e2f0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fariganka",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "warm blooded",
+      "url": "audio/generated/0fe079b0bef7cc74218dcb33.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farinkille",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "veine, artère",
+      "url": "audio/generated/dbcd0f5fc72f3aa674398120.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fari",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "farine de blé",
+      "url": "audio/generated/9f32da9d68d1e163959b7581.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farijura",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "farine de blé",
+      "url": "audio/generated/c5eb7042e3faed5434b0eea2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farila",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "obligation dans la religion",
+      "url": "audio/generated/a83f4eb365b354fce6714933.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faringije",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "phacochère",
+      "url": "audio/generated/c05493329d59b07d4b887336.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "farisi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pharisien",
+      "url": "audio/generated/e8e5e523cba4cf16e6f273ff.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "être mieux, être meilleur",
+      "url": "audio/generated/26d2c405d48a9230a9640a71.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasakke",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "écorce de l'arbre, souvent utilisé comme médicament, ou comme colorant",
+      "url": "audio/generated/8bd7cc1249dd4a178b6265a1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasakku",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "enlever l'écorce, habituellement avec une hache",
+      "url": "audio/generated/3a00d50227859e41167106b2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasare",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "interprétation",
+      "url": "audio/generated/69cbe6ec35fdf9b57d40e6ef.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasari",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "interpréter",
+      "url": "audio/generated/3c2aab3194b10b8559f7609f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasarindaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "interprète",
+      "url": "audio/generated/ebf65b067b989b17464575cd.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fase",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "mieux, meilleur",
+      "url": "audio/generated/40686fbcc2624e78f1ece379.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "étendre pour sécher",
+      "url": "audio/generated/86e3f497418d61951572c5f1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasidi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rancoeur",
+      "url": "audio/generated/3c9a6e774ed1840fdb9763e4.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasixi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "hypocrite",
+      "url": "audio/generated/8f35cbaec6df1ee4a5d3bb2e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "faso",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "devenir mieux, préférer, aller mieux, valoir mieux",
+      "url": "audio/generated/2de7642ebf6e465a438084b7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fasu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "devenir mieux, devenir meilleur",
+      "url": "audio/generated/8fc70d1262817a7cbf634fbe.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fata",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "couper, cueillir, séparer",
+      "url": "audio/generated/98d5f74a74d6e3f0ad615ce0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fata kuɲa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "torse nu",
+      "url": "audio/generated/501b0026d367d8400dba36bc.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fataadu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "corporel",
+      "url": "audio/generated/d71bfc7bf70abb78c7077318.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fatalopaade",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "ceinture en cuir",
-      "url": "audio/generated/099d62afd2c2fc7c0f463e63.wav"
+      "url": "audio/generated/099d62afd2c2fc7c0f463e63.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fatama",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "écorce",
-      "url": "audio/generated/ed2faa7770c1bd49a1549a62.wav"
+      "url": "audio/generated/ed2faa7770c1bd49a1549a62.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fatamosaana",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "cordonnier",
-      "url": "audio/generated/e29e7777f1c349234f946220.wav"
+      "url": "audio/generated/e29e7777f1c349234f946220.wav",
+      "kind": "voice_clone_unreviewed"
     },
+    {
+      "text": "Fankon ga na ri soron wa lasamene",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Quand les épidémies arrivent, les gens se font du souci",
+      "url": "audio/generated/d1335a315fb43675d9a47bb0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Faren furen wa motini gunnen di",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Le cadavre de l'âne est en train de pourrir en brousse",
+      "url": "audio/generated/6a02c48210425f041ee8b7de.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanŋen jiinun naxasi saasa",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Les eaux du fleuve ont diminué maintenant",
+      "url": "audio/generated/c451f876c8244df33e8e350e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanken da yitten ɲengendi",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Le vent a fait pencher l'arbre",
+      "url": "audio/generated/a58a9920dffe1fad801d3c76.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Faren ga ɲi yillen kanbunu, a nta a mulla fare tana ga tintono i ya; faren wa ɲuumunu",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Si l'âne croque du mil, il ne veut pas qu'un autre âne s'approche de lui; l'âne est gourmand",
+      "url": "audio/generated/c3e29b217795bc1ed13da522.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanŋen jin seno keeta",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "L'eau du fleuve est propre maintenant",
+      "url": "audio/generated/72f379e40f31d57527eb0646.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Farancinke yogo wasu ti i ga na kara, i na furen buyi na i xamon wutu na i jugujugu geeji di Dakkaru",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Un Français a fait testament comme quoi que s'il meure qu'on incinère son corps et disperse ses cendres aux larges Dakar",
+      "url": "audio/generated/5486aa2025dd9023db306257.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Fanken da tagayen yonto na a xenundi",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Le vent a poussé le mur et le fait tomber",
+      "url": "audio/generated/20c405ab9d14166e3febe575.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fankanyugo",
+      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
+      "francais": "tempête",
+      "url": "audio/generated/ea3d96c6ca79dab544a7a0d4.wav",
+      "kind": "voice_clone_unreviewed"
+    }
+  ],
+  "pending": [
     {
       "text": "fatanbinne",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
