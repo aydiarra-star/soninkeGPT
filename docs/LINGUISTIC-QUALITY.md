@@ -104,3 +104,10 @@ d'être tranchés arbitrairement.
 Les corrections sont priorisées ainsi : forme attestée par le référent >
 entrée de dictionnaire validée > source externe à vérifier. Une forme ambiguë
 est affichée avec sa réserve, jamais lissée.
+
+
+## Provenance documentaire non affichée
+
+Les champs de provenance, références documentaires, notes d'audit et identifiants de sources restent conservés dans les données internes du dépôt. Ils ne sont jamais rendus dans les réponses publiques, les fiches du lexique ou les contenus pédagogiques de l'application. Les formes lexicales, traductions, variantes et statuts utiles à l'utilisateur restent affichables sans exposer la provenance.
+
+Les clés lexicales strictes préservent les caractères distinctifs du sooninké, notamment **ñ** et **ɲ**. Les rapprochements phonétiques éventuels ne doivent pas servir à fusionner deux identités lexicales.
