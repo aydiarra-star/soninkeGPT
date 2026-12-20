@@ -181,6 +181,12 @@ const PHRASEBOOK = [
   { fr: "dieu", snk: "Ala", alt: [], note: "nom" },
 ];
 
+for (const phrase of PHRASEBOOK) {
+  phrase.snk = toSenegaleseSoninke(phrase.snk);
+  phrase.alt = Array.isArray(phrase.alt) ? phrase.alt.map(toSenegaleseSoninke) : [];
+}
+
+
 // ════════════════════════════════════════════════════════════
 //  CONTRÔLE LINGUISTIQUE — fiabilité avant quantité
 //  Toute forme présentée comme soninké doit être attestée dans
@@ -546,6 +552,11 @@ function normalizeWord(value) {
     .replace(/[’‘]/g, "'")
     .trim()
     .toLocaleLowerCase("fr");
+}
+
+// Graphie de sortie retenue pour le Sénégal : ñ (et ŋ conservé).
+function toSenegaleseSoninke(value) {
+  return String(value || "").normalize("NFC").replace(/ɲ/g, "ñ").replace(/Ɲ/g, "Ñ");
 }
 
 // Clé lexicale stricte : conserve les marques de ton pour distinguer les formes
@@ -4495,7 +4506,7 @@ async function loadAllData() {
   const seenVariants = new Set();
   const entries = [];
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
-    const snk = String(entry.soninke || "").trim();
+    const snk = toSenegaleseSoninke(entry.soninke).trim();
     const fr = String(entry.francais || "").trim();
     if (!snk || !fr) return;
     const snkKey = normalizeLexicalKey(snk);
@@ -4503,7 +4514,7 @@ async function loadAllData() {
     if (!allowHomonyms && seenHeadwords.has(snkKey)) return;
     if (!allowHomonyms && checkVariants && seenVariants.has(snkKey)) return;
     seenHeadwords.add(snkKey);
-    entries.push({ ...entry, soninke: snk, francais: fr });
+    entries.push({ ...entry, soninke: snk, francais: fr, variantes: String(entry.variantes || "").split(/[;,|]/).map(toSenegaleseSoninke).join("; "), exemple_original: toSenegaleseSoninke(entry.exemple_original || "") });
   };
 
   // 1. Lexique principal de référence (dédoublonné et enrichi)
@@ -4771,7 +4782,7 @@ async function loadAllData() {
           } else {
             pushEntry({
               id: item.id,
-              soninke: item.soninke,
+              soninke: toSenegaleseSoninke(item.soninke),
               francais: item.francais,
               categorie: item.categorie || item.group || "vocabulaire",
               statut: "a_verifier",
@@ -4787,7 +4798,7 @@ async function loadAllData() {
             french: item.french,
             project_status: "a_verifier",
             group: item.group || "",
-            alternatives: item.alternatives || [],
+            alternatives: Array.isArray(item.alternatives) ? item.alternatives.map(toSenegaleseSoninke) : [],
           });
         }
       } catch { /* Une ligne invalide n'empêche pas le chargement du reste du corpus. */ }
@@ -4803,7 +4814,7 @@ async function loadAllData() {
       if (!line.trim()) continue;
       try {
         const obj = JSON.parse(line);
-        if (obj.soninke && obj.french) parsedSamples.push(obj);
+        if (obj.soninke && obj.french) parsedSamples.push({ ...obj, soninke: toSenegaleseSoninke(obj.soninke), alt: Array.isArray(obj.alt) ? obj.alt.map(toSenegaleseSoninke) : [], alternatives: Array.isArray(obj.alternatives) ? obj.alternatives.map(toSenegaleseSoninke) : [] });
       } catch {}
     }
     state.samples = parsedSamples;
@@ -4837,7 +4848,7 @@ async function loadAllData() {
       const matchedEntry = entryBySnk.get(key);
       const info = {
         id: row.id,
-        text: row.text,
+        text: toSenegaleseSoninke(row.text),
         url,
         francais: matchedEntry ? matchedEntry.francais : (/phrase de test/i.test(row.source || "") ? "Phrase audio validée par le référent" : ""),
       };
