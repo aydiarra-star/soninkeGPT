@@ -43,7 +43,7 @@ assert.ok(stages[0].questions.every(question =>
 assert.ok(stages[0].questions.some(question => question.expected === "ɲ"));
 assert.ok(stages[0].questions.some(question => question.expected === "ŋ"),
   "ɲ et ŋ restent deux réponses distinctes.");
-assert.equal(stages[1].questions.length, 4,
+assert.equal(stages[1].questions.length, 6,
   "Deux directions d’association sont générées pour chaque nombre admissible.");
 assert.ok(stages[1].questions.every(question => !question.prompt.includes("zéro")
   && !question.expected.includes("xafu") && !question.expected.includes("duuro")),
