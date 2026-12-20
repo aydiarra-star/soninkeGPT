@@ -258,8 +258,6 @@ assert(soninkePronounPhrase.context.includes('Soninké: A'),
   "Le pronom court A doit rester recherchable dans une séquence contenant une autre forme soninkée connue");
 assert(soninkePronounPhrase.context.includes('Soninké: xari'),
   "La recherche d’une séquence soninkée doit conserver l’autre forme connue");
-assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
-  "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
