@@ -38,15 +38,18 @@ jobs:
     timeout-minutes: 360
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ inputs.source_ref || github.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
-      - name: Vérifier et indexer le lexique sans remplacer les audios existants
-        run: python scripts/generate_voice.py
-
+      - name: Récupérer la file validée sans remplacer la mémoire principale
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$SOURCE_REF"
+          git show "FETCH_HEAD:data/candidates/lot-l57-l70-2026-12-19.csv" > data/candidates/lot-l57-l70-2026-12-19.csv
+          test -s data/candidates/lot-l57-l70-2026-12-19.csv
       - name: Auditer la file validée avant toute génération
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
