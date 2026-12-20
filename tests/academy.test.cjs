@@ -109,7 +109,7 @@ assert.deepEqual(foundations.find(module => module.id === "pronouns").shortSerie
 assert.equal(foundations.find(module => module.id === "names").examples[1].form, "N toxo …");
 assert.deepEqual(foundations.find(module => module.id === "names").vocabulary.map(item => item.form), ["toxo", "janmu"]);
 assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
-  ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "20", "40", "60", "100", "200", "1 000"],
+  ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
   "La progression numérique ne doit pas inventer les nombres manquants");
 
 console.log("Academy tests: OK");
