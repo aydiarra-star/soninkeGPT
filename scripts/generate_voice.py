@@ -285,7 +285,8 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
         )
         return previous_memory
 
-    if generate and pending:        import numpy as np
+    if generate and pending:
+        import numpy as np
         import soundfile as sf
         import torch
         from omnivoice import OmniVoice
