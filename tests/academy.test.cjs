@@ -141,6 +141,24 @@ assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map
   ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
   "La progression numérique ne doit pas inventer les nombres manquants");
 
+
+const grammarLessons = academy.GRAMMAR_LESSONS;
+assert.equal(grammarLessons["sentence-order"].status, "available");
+assert(grammarLessons["sentence-order"].models.some(model => model.form === "nke yi maro yigane kootasu"));
+assert.equal(grammarLessons["action-time"].models.length, 4);
+assert(grammarLessons["action-time"].models.some(model => model.form === "nke rini daga"));
+assert(grammarLessons["action-time"].models.some(model => model.form === "nke fayi rini daga"));
+assert(grammarLessons.negation.models.some(model => model.form === "maxa daga"));
+assert(grammarLessons.negation.models.some(model => model.form === "anke n'ti rini daga"));
+assert.equal(grammarLessons.questions.status, "pending");
+assert.equal(grammarLessons.questions.models.length, 0);
+assert.equal(grammarLessons.possession.status, "pending");
+assert.equal(grammarLessons.pronouns.status, "pending",
+  "Les divergences entre séries de pronoms doivent bloquer les exercices grammaticaux.");
+assert(Object.values(grammarLessons).filter(lesson => lesson.status === "available")
+  .every(lesson => lesson.models.length > 0 && lesson.models.every(model => model.form && model.french && model.note)),
+  "Chaque leçon grammaticale ouverte doit s’appuyer sur des modèles complets et explicitement commentés.");
+
 console.log("Academy tests: OK");
 
 
