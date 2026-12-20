@@ -323,10 +323,10 @@
     ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute", [], "alphabet"],
     ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire", [], "numbers"],
     ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation", ["prénom", "nom de famille"], "names"],
-    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], "salutation|interjection"],
-    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], "interjection"],
+    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], ""],
+    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], ""],
     ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire", [], "pronom|pronoun"],
-    ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], "nom propre"],
+    ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], ""],
     ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire", ["famille", "père", "mère", "parent", "frère", "sœur", "soeur", "fils", "fille", "mari", "épouse", "oncle", "tante", "grand-père", "grand-mère"], "membre famille|parent"],
     ["people-description", "Décrire une personne", "Comprendre les mots de base pour parler d’une personne et de ses caractéristiques.", "vocabulaire", ["grand", "petit", "jeune", "vieux", "vieil", "beau", "belle", "fort", "faible"], "adjectif"],
     ["home", "La maison et les objets du quotidien", "Nommer les lieux et objets familiers à partir du lexique disponible.", "vocabulaire", ["maison", "chambre", "porte", "fenêtre", "toit", "cour", "lit", "chaise", "table", "cuisine", "eau"], "habitation|objet"],
@@ -744,9 +744,10 @@
         coverage === "segments-partiels" ? "Segments partiels" :
         coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir";
       const available = ["exact", "segments-complets", "segments-partiels"].includes(coverage);
+      const audioStatus = available ? audioLabel : coverage === "a-verifier" ? "Audio à vérifier" : "Sans enregistrement";
       return `<article class="academy-lesson${done ? " done" : ""}">
         <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
-        <p>${esc(item.french)} · ${esc(item.category)} · ${available ? audioLabel : "Sans enregistrement"}</p></div>
+        <p>${esc(item.french)} · ${esc(item.category)} · ${audioStatus}</p></div>
         <div class="academy-lesson-actions">
           <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
