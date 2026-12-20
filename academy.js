@@ -519,7 +519,7 @@
         <h5>Étapes de la leçon</h5><ol>${lesson.guide[1].split("; ").map(step => `<li>${esc(step)}</li>`).join("")}</ol>
         <h5>À la fin de cette leçon</h5><p>${esc(lesson.guide[2])}</p>
       </section>` : "";
-    return `<article><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
+    return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
   }
 
   function renderFoundationModules() {
@@ -562,7 +562,7 @@
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
           const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
           const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, beginnerItems).length;
-          return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
+          return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" data-curriculum-forms="${count}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
         }).join("")}</ol>
         <div class="academy-curriculum-detail" aria-live="polite">${renderCurriculumDetail()}</div>
       </section>
