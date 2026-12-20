@@ -379,7 +379,7 @@
       record: progress["beginner-stage:" + stage.id] || {}
     }));
     const firstUnmastered = records.findIndex(({ stage, record }) =>
-      Number(record.bestScore) < stage.threshold);
+      !(Number(record.bestScore) >= stage.threshold));
     const unlockedIndex = firstUnmastered < 0 ? stages.length : firstUnmastered;
     panel.replaceChildren();
     panel.append(element("h4", "", "Évaluations progressives"));
