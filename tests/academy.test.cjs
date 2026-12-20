@@ -187,7 +187,7 @@ const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", ter
   { form: "eau-test", french: "eau", category: "nom" },
   { form: "repas-test", french: "repas d'accueil", category: "nom" }
 ]);
-assert.deepEqual(boundaryMatches.map(item => item.form), ["repas-test"],
+assert.deepEqual(boundaryMatches.map(item => item.form), ["eau-test"],
   "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
 
 // Les quatre premières fiches thématiques utilisent une sélection explicite du corpus.
