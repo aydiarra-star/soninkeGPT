@@ -463,9 +463,17 @@
     });
   }
 
+  function audioGlossAlternatives(value) {
+    return String(value || "").split(/[;|/,]/)
+      .map(part => key(part).replace(/^(?:de la|le|la|les|du|des|un|une|l')\\s*/, "").trim())
+      .filter(Boolean);
+  }
+
   function audioGlossCompatible(lexicalFrench, audioFrench) {
     if (!String(lexicalFrench || "").trim() || !String(audioFrench || "").trim()) return true;
-    return key(lexicalFrench) === key(audioFrench);
+    const lexical = audioGlossAlternatives(lexicalFrench);
+    const audio = new Set(audioGlossAlternatives(audioFrench));
+    return lexical.some(part => audio.has(part));
   }
 
   function gradeAnswer(selected, expected) {
