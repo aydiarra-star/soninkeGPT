@@ -37,6 +37,85 @@
     return Boolean(normalize(expected)) && normalize(answer) === normalize(expected);
   }
 
+
+  function spreadSample(items, limit) {
+    const source = Array.isArray(items) ? items : [];
+    if (source.length <= limit) return source.slice();
+    if (limit <= 1) return [source[0]];
+    const selected = [];
+    for (let index = 0; index < limit; index += 1) {
+      const position = Math.round(index * (source.length - 1) / (limit - 1));
+      if (!selected.includes(source[position])) selected.push(source[position]);
+    }
+    return selected;
+  }
+
+  function choiceSet(values, expected, index = 0, size = 4) {
+    const unique = [...new Set((values || []).map(value => String(value || "").trim()).filter(Boolean))];
+    const answer = String(expected || "").trim();
+    const pool = unique.filter(value => normalize(value) !== normalize(answer));
+    const offset = pool.length ? index % pool.length : 0;
+    return [answer, ...pool.slice(offset).concat(pool.slice(0, offset)).slice(0, size - 1)];
+  }
+
+  function buildProgressiveAssessments(foundations, options = {}) {
+    const modules = Array.isArray(foundations) ? foundations : [];
+    const alphabet = modules.find(module => module && module.id === "alphabet");
+    const numberModule = modules.find(module => module && module.id === "numbers");
+    const alphabetRows = (alphabet && Array.isArray(alphabet.sounds) ? alphabet.sounds : [])
+      .filter(row => Array.isArray(row) && row.length >= 4 && row[0] && row[2]
+        && String(row[2]).normalize("NFC").includes(String(row[0]).normalize("NFC")));
+    const graphemes = alphabetRows.map(row => String(row[0]));
+    const alphabetQuestions = alphabetRows.map((row, index) => ({
+      id: "graphème:" + normalize(row[0]),
+      type: "choice",
+      label: "Reconnaissance de l’alphabet",
+      prompt: "Dans la fiche de l’alphabet, quel graphème est illustré par « " + row[2] + " » ?",
+      expected: String(row[0]),
+      options: choiceSet(graphemes, row[0], index),
+      source: "alphabet"
+    })).filter(question => question.options.length >= 2);
+
+    const numberRows = (numberModule && Array.isArray(numberModule.numbers) ? numberModule.numbers : [])
+      .filter(item => item && item.value && item.french && Array.isArray(item.forms)
+        && item.forms[0] && !/confirmer|exclu/i.test(String(item.status || "")))
+      .filter((item, index, list) => list.findIndex(candidate => String(candidate.value) === String(item.value)) === index);
+    const primaryForms = numberRows.map(item => String(item.forms[0]));
+    const numericValues = numberRows.map(item => String(item.value));
+    const numberQuestions = spreadSample(numberRows, Number(options.numberSampleSize) || 10)
+      .flatMap((item, index) => {
+        const form = String(item.forms[0]);
+        return [
+          {
+            id: "nombre-forme:" + item.value,
+            type: "choice",
+            label: "Associer un nombre à sa forme",
+            prompt: "Quelle forme principale correspond à " + item.value + " (" + item.french + ") ?",
+            expected: form,
+            options: choiceSet(primaryForms, form, index),
+            source: "numbers"
+          },
+          {
+            id: "forme-nombre:" + item.value,
+            type: "choice",
+            label: "Reconnaître une forme numérique",
+            prompt: "À quelle valeur correspond la forme « " + form + " » ?",
+            expected: String(item.value),
+            options: choiceSet(numericValues, item.value, index + 1),
+            source: "numbers"
+          }
+        ];
+      }).filter(question => question.options.length >= 2);
+
+    const finalAlphabet = spreadSample(alphabetQuestions, Number(options.finalAlphabetSize) || 8);
+    const finalNumbers = spreadSample(numberQuestions, Number(options.finalNumberSize) || 12);
+    return [
+      { id: "alphabet", title: "Étape 1 — Alphabet et lecture", threshold: 80, questions: alphabetQuestions },
+      { id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions },
+      { id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) }
+    ].filter(stage => stage.questions.length > 0);
+  }
+
   const STORAGE_KEY = "soninkegpt.academy.practice.v1";
 
   function readProgress(storage) {
@@ -91,7 +170,7 @@
     };
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
+  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, STORAGE_KEY };
 });
 
 (function () {
@@ -282,8 +361,119 @@
     panel.append(element("small", "", `Une leçon est comptée comme maîtrisée à partir de ${summary.threshold}% au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.`));
   }
 
+
+  function mountProgressiveAssessment() {
+    const curriculum = document.querySelector(".academy-curriculum");
+    const academy = globalThis.SoninkeAcademyCore;
+    if (!curriculum || !academy || !Array.isArray(academy.FOUNDATION_MODULES)) return;
+    let panel = curriculum.querySelector(".academy-progressive-assessment");
+    if (!panel) {
+      panel = element("section", "academy-progressive-assessment");
+      panel.setAttribute("aria-label", "Évaluations progressives du niveau débutant");
+      curriculum.append(panel);
+    }
+    const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES);
+    const progress = core.readProgress();
+    const records = stages.map(stage => ({
+      stage,
+      record: progress["beginner-stage:" + stage.id] || {}
+    }));
+    const firstUnmastered = records.findIndex(({ stage, record }) =>
+      Number(record.bestScore) < stage.threshold);
+    const unlockedIndex = firstUnmastered < 0 ? stages.length : firstUnmastered;
+    panel.replaceChildren();
+    panel.append(element("h4", "", "Évaluations progressives"));
+    panel.append(element("p", "setting-info",
+      "Trois étapes pour vérifier les acquis. Seules les lettres, les exemples et les formes numériques déjà présents dans les fiches de référence sont utilisés. Seuil de réussite : 80 %."));
+    const overview = element("ol", "academy-assessment-stages");
+    records.forEach(({ stage, record }, index) => {
+      const item = element("li", "", stage.title + " — " +
+        (Number(record.attempts) > 0
+          ? "meilleur résultat " + Number(record.bestScore) + " %"
+          : "pas encore évaluée") +
+        (index > unlockedIndex ? " · étape verrouillée" : ""));
+      overview.append(item);
+    });
+    panel.append(overview);
+    if (!stages.length) {
+      panel.append(element("p", "setting-info", "Aucune question ne peut être construite à partir des données actuellement disponibles."));
+      return;
+    }
+    if (unlockedIndex === stages.length) {
+      panel.append(element("p", "academy-assessment-success",
+        "Les trois étapes sont réussies. Le niveau Débutant est validé pour les compétences couvertes par ces évaluations."));
+      return;
+    }
+    const stage = stages[unlockedIndex];
+    const start = element("button", "btn-secondary", "Commencer : " + stage.title);
+    start.type = "button";
+    panel.append(start);
+    const stageHost = element("div", "academy-assessment-stage");
+    stageHost.hidden = true;
+    panel.append(stageHost);
+    start.addEventListener("click", () => {
+      start.hidden = true;
+      stageHost.hidden = false;
+      let index = 0;
+      let correct = 0;
+      const mistakes = [];
+      function render() {
+        stageHost.replaceChildren();
+        if (index >= stage.questions.length) {
+          const score = Math.round(correct / stage.questions.length * 100);
+          const saved = core.recordAssessment(core.readProgress(), "beginner-stage:" + stage.id, {
+            correct, total: stage.questions.length,
+            mistakes: mistakes.map(question => ({ form: question.expected, french: question.prompt }))
+          });
+          const persisted = core.saveProgress(saved);
+          stageHost.append(element("p", "academy-assessment-result",
+            "Résultat : " + correct + " / " + stage.questions.length + " (" + score + " %). " +
+            (score >= stage.threshold
+              ? "Étape réussie. La suivante est maintenant accessible."
+              : "Le seuil est de " + stage.threshold + " %. Révisez puis recommencez cette étape.") +
+            (persisted ? " Progression enregistrée sur cet appareil." : " Enregistrement local indisponible.")));
+          const retry = element("button", "btn-secondary", "Revoir cette étape");
+          retry.type = "button";
+          retry.addEventListener("click", () => mountProgressiveAssessment());
+          stageHost.append(retry);
+          return;
+        }
+        const question = stage.questions[index];
+        stageHost.append(element("p", "academy-assessment-count",
+          "Question " + (index + 1) + " / " + stage.questions.length));
+        stageHost.append(element("p", "academy-assessment-label", question.label));
+        stageHost.append(element("p", "academy-assessment-prompt", question.prompt));
+        const feedback = element("p", "academy-assessment-feedback");
+        feedback.setAttribute("aria-live", "polite");
+        stageHost.append(feedback);
+        const choices = element("div", "academy-assessment-choices");
+        question.options.forEach(option => {
+          const button = element("button", "btn-secondary", option);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            choices.querySelectorAll("button").forEach(control => { control.disabled = true; });
+            const isCorrect = core.grade(option, question.expected);
+            if (isCorrect) correct += 1;
+            else mistakes.push(question);
+            feedback.textContent = isCorrect
+              ? "Bonne réponse."
+              : "Réponse attendue : " + question.expected;
+            const next = element("button", "btn-secondary", index + 1 === stage.questions.length ? "Terminer l’évaluation" : "Question suivante");
+            next.type = "button";
+            next.addEventListener("click", () => { index += 1; render(); });
+            stageHost.append(next);
+          });
+          choices.append(button);
+        });
+        stageHost.append(choices);
+      }
+      render();
+    });
+  }
+
   function enhance() {
     renderCurriculumOverview();
+    mountProgressiveAssessment();
     mountPractice(document.querySelector(".academy-curriculum-detail"));
   }
 
