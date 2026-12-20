@@ -52,11 +52,11 @@ Les nombres indiquent les formes effectivement sélectionnées pour la leçon et
 | Saluer et prendre des nouvelles | 0 | 0 | Pas de salutations complètes prêtes |
 | Politesse et vie sociale | 1 | 0 | Un terme de remerciement ; pas de dialogue |
 | Les pronoms personnels | 24 | 6 | Entrées présentes, mais orthographes à réconcilier avant évaluation |
-| Présenter une autre personne | 3 | 0 | Trois termes sélectionnés ; exemples de présentation manquants |
+| Présenter une autre personne | 4 | 1 | Trois termes sélectionnés ; exemples de présentation manquants |
 | La famille et les liens de parenté | 5 | 1 | Première fiche utilisable |
 | Décrire une personne | 0 | 0 | Sélection suspendue : catégories trop hétérogènes |
-| La maison et les objets du quotidien | 4 | 1 | Première fiche utilisable |
-| Les aliments et les repas | 8 | 5 | Première fiche utilisable |
+| La maison et les objets du quotidien | 7 | 4 | Première fiche utilisable |
+| Les aliments et les repas | 10 | 7 | Première fiche utilisable |
 | Le corps et les besoins essentiels | 6 | 0 | Vocabulaire de parties du corps ; audio à enrichir |
 | Les jours et les moments de la journée | 1 | 0 | Une forme temporelle ; série insuffisante |
 | Le village, la ville et les lieux | 5 | 0 | Vocabulaire sélectionné ; audio à enrichir |
@@ -76,11 +76,11 @@ Les nombres indiquent les formes effectivement sélectionnées pour la leçon et
 ### Fiches thématiques construites dans la première tranche
 
 - **Famille :** `baaba` (père/papa), `koré` (famille), `yaké` (épouse), `gida` (grand frère/grande sœur), `kaawu` (oncle maternel).
-- **Maison :** `baafe` (battant de porte), `ka` (maison), `kinŋu` (cuisine), `konpe` (case/chambre).
-- **Repas :** `yige` (manger), `mini` (boire), `baase` (repas d’accueil), `xati` (lait), `bandi` (premier lait après la mise bas), `kuca` (riz ou couscous sans sauce), `maro ke` (le riz), `yigandé` (alimentation/nourriture).
+- **Maison :** `baafe` (battant de porte), `ka` (maison), `kinŋu` (cuisine), `konpe` (case/chambre), `bahaade` (drap/couvre-lit), `bahe` (antichambre/vestibule), `bojon` (chaume de couverture).
+- **Repas :** `yige` (manger), `mini` (boire), `baase` (repas d’accueil), `xati` (lait), `bandi` (premier lait après la mise bas), `kuca` (riz ou couscous sans sauce), `maro ke` (le riz), `yigandé` (alimentation/nourriture), `bajungu` (mil ou maïs bouilli), `xati ke` (le lait).
 - **Marché :** `gage` (vendre), `saxa` (marché), `gaaga` (vendre/montrer sa marchandise), `jaati` (quantité), `jonko` (prix/valeur).
 
-Les quatre listes sont sélectionnées par forme exacte dans le corpus ; elles ne sont pas générées par rapprochement approximatif du français. Les formes non retenues restent dans le lexique, mais ne sont pas ajoutées artificiellement aux cours.
+Les listes thématiques sont sélectionnées par forme exacte dans le corpus ; elles ne sont pas générées par rapprochement approximatif du français. La fiche « Présenter une autre personne » inclut aussi `lemine ke` (« l’enfant »), avec son audio concordant. Les formes non retenues restent dans le lexique, mais ne sont pas ajoutées artificiellement aux cours.
 
 ### Contrôle de concordance audio
 
