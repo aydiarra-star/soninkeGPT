@@ -225,7 +225,9 @@
     "Reprendre les formes marquées comme acquises ; tester la reconnaissance et la traduction ; réécouter les audios de référence ; noter les thèmes à retravailler.",
     "L’apprenant identifie ses acquis et les points qui nécessitent encore de la pratique."
   ]
-};\n\n  const BEGINNER_CURRICULUM = [
+};
+
+  const BEGINNER_CURRICULUM = [
     ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture", [], "alphabet"],
     ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture", [], "alphabet"],
     ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture", [], "alphabet"],
