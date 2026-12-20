@@ -13,3 +13,8 @@ Ce lot structure les groupes déjà collectés pour l’intégration dans Sonink
 Les éléments sans traduction française suffisamment établie dans les groupes reçus (notamment plusieurs objets, nombres et repères temporels) ne sont pas ajoutés artificiellement. Ils restent à compléter lors du traitement des groupes suivants.
 
 Le dépouillement des leçons de nombres, objets, lieux et temps a permis de compléter les traductions françaises manquantes : nombres cardinaux de 1 à 20, objets usuels, lieux, jours de la semaine et expressions temporelles. Les formes OCR illisibles ne sont pas ajoutées. Le zéro kaaduuro reste marqué comme attribution à revérifier.
+
+
+## Graphie de sortie
+
+Au chargement, l’application normalise les formes affichées vers la graphie sénégalaise : ɲ devient ñ et ŋ est conservé. Cette règle couvre les lemmes, variantes, phrases, répertoire de phrases et libellés audio ; les clés de recherche restent compatibles avec les anciennes graphies. Les données documentaires brutes ne sont pas réécrites.
