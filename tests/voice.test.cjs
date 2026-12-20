@@ -46,6 +46,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante plurielle leminu doit retrouver l’entrée canonique");
   assert(evaluate("indexedSoninkeMatches('samples', 'An wujomu').some(sample => sample.soninke === 'An wuyi jam')"),
     "La variante de salutation doit retrouver la phrase principale");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'Anmiina' && entry.francais === 'Amen')"),
+    "Anmiina doit être une entrée lexicale, pas une phrase de congé");
+  assert(evaluate("state.samples.some(sample => sample.soninke === 'Na jam dallandi' && sample.french === 'Reste en paix')"),
+    "Na jam dallandi doit rester distinct de la formule Anmiina");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'baane' && entry.francais === 'un')"),
     "Le premier nombre doit être disponible dans le lexique");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'tanfille' && entry.francais === 'vingt')"),
