@@ -2497,3 +2497,19 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-unit p { margin: 7px 0; line-height: 1.5; }
 .academy-level-unit .setting-info { font-size: 13px; }
 @media (max-width: 600px) { .academy-level-unit { padding: 12px; } }
+
+
+/* Académie — évaluations progressives du niveau débutant */
+.academy-progressive-assessment {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--border-color, rgba(0,0,0,.12));
+  border-radius: 14px;
+}
+.academy-assessment-stages { padding-left: 1.25rem; }
+.academy-assessment-stages li { margin: .4rem 0; }
+.academy-assessment-choices { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+.academy-assessment-choices button { min-width: 3rem; }
+.academy-assessment-count, .academy-assessment-label { font-weight: 600; }
+.academy-assessment-prompt { margin: .75rem 0; font-size: 1.05rem; }
+.academy-assessment-result, .academy-assessment-success { font-weight: 600; margin: .75rem 0; }
