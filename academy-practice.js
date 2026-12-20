@@ -33,6 +33,30 @@
     ]);
   }
 
+  // Questions numériques construites exclusivement à partir des entrées structurées de l'Académie.
+  // Seule la première forme de référence est évaluée : variantes et formes à confirmer restent hors notation.
+  function buildNumberQuestions(numbers, limit = 20) {
+    const source = Array.isArray(numbers) ? numbers : [];
+    const seen = new Set();
+    const eligible = [];
+    for (const item of source) {
+      const value = String(item && item.value || "").trim();
+      const french = String(item && item.french || "").trim();
+      const forms = Array.isArray(item && item.forms) ? item.forms : [];
+      const form = String(forms[0] || "").trim();
+      const status = normalize(item && item.status);
+      if (!value || !french || !form || status.includes("confirmer") ||
+          status.includes("exclu") || seen.has(value)) continue;
+      seen.add(value);
+      eligible.push({ value, french, form });
+      if (eligible.length >= Math.max(1, Number(limit) || 20)) break;
+    }
+    return eligible.flatMap(item => [
+      { type: "digit-to-soninke", prompt: item.value, expected: item.form, label: "Écrivez le nombre en soninké" },
+      { type: "french-to-soninke", prompt: item.french, expected: item.form, label: "Retrouvez la forme soninkée" }
+    ]);
+  }
+
   function grade(answer, expected) {
     return Boolean(normalize(expected)) && normalize(answer) === normalize(expected);
   }
@@ -91,7 +115,7 @@
     };
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
+  return { normalize, buildQuestions, buildNumberQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
 });
 
 (function () {
