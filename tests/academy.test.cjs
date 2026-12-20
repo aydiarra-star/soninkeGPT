@@ -248,10 +248,6 @@ for (const level of academy.LEVELS.slice(1)) {
   }[level];
   assert.ok(units.some(unit => unit[0] === finalUnit),
     `Le niveau ${level} doit inclure son évaluation de fin de parcours`);
-  assert.ok(units.some(unit => unit[0] === "Réemploi et bilan élémentaire"), "Le niveau elementaire doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Évaluation intégrée intermédiaire"), "Le niveau intermediaire doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Évaluation de compréhension avancée"), "Le niveau avance doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Projet final de maîtrise"), "Le niveau maitrise doit inclure une évaluation de fin de parcours");
   assert.ok(units.every(unit => !/exemple soninké inventé|phrase soninkée libre/i.test(unit.join(" "))),
     `Le programme ${level} ne doit pas introduire de contenu linguistique non validé`);
 }
