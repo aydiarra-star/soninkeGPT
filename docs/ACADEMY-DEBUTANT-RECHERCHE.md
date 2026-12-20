@@ -63,3 +63,59 @@ Les nombres 6 à 9 et plusieurs nombres intermédiaires ne sont pas complétés 
 - Les variantes et les séries pronominales restent distinctes.
 - Les unités pédagogiques ne sont pas automatiquement notées comme des traductions du corpus.
 - Les changements sont limités à l’Académie et à ses tests.
+
+
+## Programme pédagogique débutant étendu
+
+Le niveau débutant est organisé en 29 étapes, dans cet ordre :
+
+1. Lire les voyelles.
+2. Lire les consonnes.
+3. Former et lire des syllabes.
+4. Voyelles longues, consonnes doubles et tons.
+5. Compter et reconnaître les nombres.
+6. Dire son prénom et son nom.
+7. Saluer et prendre des nouvelles.
+8. Politesse et vie sociale.
+9. Les pronoms personnels.
+10. Présenter une autre personne.
+11. La famille et les liens de parenté.
+12. Décrire une personne.
+13. La maison et les objets du quotidien.
+14. Les aliments et les repas.
+15. Le corps et les besoins essentiels.
+16. Les jours et les moments de la journée.
+17. Le village, la ville et les lieux.
+18. Demander et comprendre un chemin.
+19. Le marché et les achats.
+20. Les verbes fréquents.
+21. Construire une phrase simple.
+22. Parler d’une action en cours ou à venir.
+23. Dire non et exprimer la négation.
+24. Poser des questions simples.
+25. Exprimer l’appartenance.
+26. Singulier et pluriel.
+27. Lire un court texte guidé.
+28. Tenir un premier dialogue.
+29. Révision et bilan du niveau débutant.
+
+Cette progression reprend les compétences fondamentales présentes dans les parcours d’initiation consultés : alphabet, vocabulaire, salutations, nombres, présentation, expressions usuelles, temps, verbes, questions, pronoms et structures de phrase. Elle ajoute les domaines pratiques indispensables à une autonomie élémentaire : famille, repas, maison, santé, temps, lieux, directions et achats. Elle ne signifie pas que toutes les expressions correspondantes sont déjà disponibles : chaque exemple Soninké doit être rattaché à une forme du corpus ou à un enregistrement validé avant d’être montré comme modèle.
+
+### Points linguistiques à traiter avec prudence
+
+- Le soninké est une langue à tons : la prononciation doit inclure l’écoute et ne pas réduire l’apprentissage à l’alphabet latin.
+- Les voyelles longues et les consonnes géminées méritent une étape de lecture dédiée.
+- Les pronoms brefs et les pronoms longs/emphatiques doivent être enseignés séparément.
+- Les questions totales et les questions ouvertes ne doivent pas être confondues.
+- L’ordre des mots et les marqueurs verbaux doivent être introduits progressivement, à partir de phrases attestées.
+- Les formes de 6 à 9 rencontrées dans un manuel externe sont conservées comme pistes de vérification documentaire, mais ne sont pas ajoutées au tableau des nombres enseignés tant qu’elles ne sont pas validées dans le référentiel linguistique du projet.
+- Les variantes régionales sont signalées, pas fusionnées en une forme artificiellement unique.
+
+Ressources de recoupement pédagogique (documentation interne uniquement) :
+- [CNRS / LGIDF — interactions de base en soninké](https://lgidf.cnrs.fr/soninke-interactions)
+- [Peace Corps — Soninke Language Lessons](https://files.peacecorps.gov/multimedia/audio/languagelessons/mauritania/MR_Soninke_Language_Lessons.pdf)
+- [CNRS / LGIDF — description grammaticale du soninké](https://lgidf.cnrs.fr/sites/lgidf.cnrs.fr/files/images/SONINKE.24.06.19.pdf)
+- [Soninko.info — grammaire soninké](https://www.soninko.info/cours2.php)
+- [Seera — parcours d’apprentissage du soninké](https://wassera.imitara.com/courses/soninke)
+
+Aucun de ces liens, noms de ressources ou renvois documentaires ne doit être affiché dans l’interface apprenant.
