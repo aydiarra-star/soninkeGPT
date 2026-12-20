@@ -117,7 +117,8 @@
 
     // Les niveaux suivants sont évalués uniquement sur les entrées déjà filtrées
     // et attestées par buildLessons(). Les traductions ambiguës sont écartées.
-    for (const level of ["elementaire", "intermediaire"]) {
+    const levelLabels = { elementaire: "Élémentaire", intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise" };
+    for (const level of ["elementaire", "intermediaire", "avance", "maitrise"]) {
       const levelData = (Array.isArray(options.levelLessons) ? options.levelLessons : [])
         .find(item => item && item.id === level);
       const source = Array.isArray(levelData && levelData.items) ? levelData.items : [];
@@ -141,7 +142,7 @@
           {
             id: level + ":form:" + normalize(item.form),
             type: "choice",
-            label: "Compréhension du vocabulaire — " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+            label: "Compréhension du vocabulaire — " + (levelLabels[level]),
             prompt: "Que signifie la forme « " + item.form + " » ?",
             expected: item.french,
             options: choiceSet(glosses, item.french, index),
@@ -152,7 +153,7 @@
           {
             id: level + ":gloss:" + normalize(item.form),
             type: "choice",
-            label: "Reconnaissance du vocabulaire — " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+            label: "Reconnaissance du vocabulaire — " + (levelLabels[level]),
             prompt: "Quelle forme correspond à « " + item.french + " » ?",
             expected: item.form,
             options: choiceSet(forms, item.form, index + 1),
@@ -164,7 +165,7 @@
       if (questions.length) {
         stages.push({
           id: level + "-lexique",
-          title: "Étape suivante — Évaluation lexicale " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+          title: "Évaluation lexicale — " + levelLabels[level],
           threshold: 80,
           questions
         });
