@@ -33,11 +33,12 @@ const numberReview = practice.buildNumberReviewQuestions([
 ]);
 assert.deepEqual(numberReview.map(question => question.type), [
   "digit-to-soninke", "french-to-soninke",
-  "digit-to-soninke", "french-to-soninke",
   "digit-to-soninke", "french-to-soninke"
 ]);
 assert.deepEqual(numberReview.map(question => question.expected),
-  ["fillo", "fillo", "tanmu", "tanmu", "xafu", "xafu"]);
+  ["fillo", "fillo", "tanmu", "tanmu"]);
+assert.equal(numberReview.some(question => question.value === "0"), false,
+  "Le zéro non confirmé reste exclu de la révision");
 assert.equal(numberReview.filter(question => question.value === "2").length, 2,
   "Une erreur répétée sur le même nombre ne doit apparaître qu'une fois dans la révision");
 assert.equal(practice.buildNumberQuestions([], 10).length, 0);
