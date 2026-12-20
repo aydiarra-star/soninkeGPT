@@ -2520,6 +2520,12 @@ function findSimilarEntries(term, limit = 5) {
   return scored.slice(0, limit).map((s) => s.e);
 }
 
+function safePublicExample(raw) {
+  const value = String(raw || "").replace(/\\s+/g, " ").trim();
+  if (!value || /https?:\\/\\/|source|provenance|ligne source|audit|licence|dictionnaire|import|paragraphe|source_id/i.test(value)) return "";
+  return extractCleanExample(value);
+}
+
 function formatEntryBullet(e, includeExample = false) {
   if (!e || isExcludedForm(e.soninke)) return "";
   const parts = [e.francais];
@@ -2538,7 +2544,8 @@ function formatEntryBullet(e, includeExample = false) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
   }
   if (includeExample && e.exemple_original) {
-    out += `*Note du corpus : ${extractCleanExample(e.exemple_original)}*\n\n`;
+    const safeExample = safePublicExample(e.exemple_original);
+    if (safeExample) out += `*Exemple : ${safeExample}*\n\n`;
   }
   return out;
 }
