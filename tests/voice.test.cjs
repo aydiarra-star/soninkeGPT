@@ -39,6 +39,20 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  // Le nouveau lot doit réellement rejoindre le lexique et le rappel, sans valider ses candidats.
+  assert(evaluate("state.entries.find(entry => entry.soninke === 'lemine').variantes").includes("renme"),
+    "La variante renme doit être fusionnée à l’entrée canonique");
+  assert(evaluate("indexedSoninkeMatches('entries', 'leminu').some(entry => entry.soninke === 'lemine')"),
+    "La variante plurielle leminu doit retrouver l’entrée canonique");
+  assert(evaluate("indexedSoninkeMatches('samples', 'An wujomu').some(sample => sample.soninke === 'An wuyi jam')"),
+    "La variante de salutation doit retrouver la phrase principale");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'ka' && entry.francais.includes('patrilignage'))"),
+    "Le sens socio-foncier de ka doit être conservé comme sens distinct");
+  assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
+    "Les expressions nouvelles doivent rester candidates en attente de validation");
+  assert(!evaluate("buildLocalCorpusContext('Dulle n wa in a').context").includes('source_id'),
+    "Les identifiants documentaires ne doivent pas entrer dans le contexte conversationnel");
+
   // Banc de rappel sur des entrées réellement présentes dans le corpus validé.
   const realCorpusCases = [
     ["professeur", "Xaranmoxo"],
