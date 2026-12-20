@@ -40,7 +40,7 @@
 {"record_type":"entry","id":"snk-fam-0008","group":"famille_personnes","soninke":"yugo","francais":"homme","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"yugu"}
 {"record_type":"entry","id":"snk-fam-0009","group":"famille_personnes","soninke":"xuso","francais":"fille","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"xusu"}
 {"record_type":"entry","id":"snk-fam-0010","group":"famille_personnes","soninke":"murunte","francais":"garçon","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"murunto"}
-{"record_type":"entry","id":"snk-fam-0011","group":"famille_personnes","soninke":"lemine","francais":"enfant","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"renme; lenme; renme; lenme; leminu"}
+{"record_type":"entry","id":"snk-fam-0011","group":"famille_personnes","soninke":"lemine","francais":"enfant","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"renme; lenme; leminu"}
 {"record_type":"entry","id":"snk-fam-0013","group":"famille_personnes","soninke":"kaadunko","francais":"famille","categorie":"nom","statut":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations","variantes":"ka-dunko"}
 {"record_type":"entry","id":"snk-fam-0014","group":"famille_personnes","soninke":"saaxe","francais":"mère","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
 {"record_type":"entry","id":"snk-fam-0015","group":"famille_personnes","soninke":"faabe","francais":"père","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
@@ -56,7 +56,7 @@
 {"record_type":"entry","id":"snk-fam-0029","group":"famille_personnes","soninke":"faaba","francais":"père","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0031","group":"famille_personnes","soninke":"follaqu","francais":"ménage","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0032","group":"famille_personnes","soninke":"ñaxamala","francais":"artisans","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
-{"record_type":"entry","id":"snk-fam-0033","group":"famille_personnes","soninke":"ñine","francais":"terres","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier","variantes":"ñino; ñino"}
+{"record_type":"entry","id":"snk-fam-0033","group":"famille_personnes","soninke":"ñine","francais":"terres","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier","variantes":"ñino"}
 {"record_type":"entry","id":"snk-fam-0035","group":"famille_personnes","soninke":"xirise","francais":"notable","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0036","group":"famille_personnes","soninke":"kacce","francais":"corde","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0037","group":"famille_personnes","soninke":"laale","francais":"jarre à eau","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
