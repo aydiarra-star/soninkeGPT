@@ -344,7 +344,27 @@
     const corpus = matched.length
       ? `<h5>Formes du corpus associées à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
       : '<p class="setting-info">Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.</p>';
-    return `<article><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${moduleHint}${corpus}<p class="setting-info">Méthode : observez le sens, écoutez les enregistrements disponibles, répétez à voix haute, puis révisez les formes marquées comme acquises.</p></article>`;
+    const practice = matched.length ? `
+      <section class="academy-guided-practice" aria-label="Entraînement guidé">
+        <h5>Atelier pratique</h5>
+        <ol>
+          <li><strong>Observer :</strong> lisez chaque forme et sa traduction. Repérez les ressemblances et les différences.</li>
+          <li><strong>Écouter :</strong> utilisez le bouton d’écoute uniquement lorsqu’un enregistrement de référence est disponible.</li>
+          <li><strong>Répéter et écrire :</strong> prononcez les formes disponibles, puis recopiez-les en respectant leur orthographe.</li>
+          <li><strong>Mémoriser :</strong> masquez la traduction, retrouvez le sens, puis vérifiez votre réponse.</li>
+        </ol>
+        <p><strong>Mini-défi :</strong> choisissez trois formes de cette leçon, retrouvez leur traduction sans regarder, puis marquez comme acquises uniquement celles que vous maîtrisez.</p>
+      </section>` : `
+      <section class="academy-guided-practice" aria-label="Préparation de la leçon">
+        <h5>Préparation de la leçon</h5>
+        <ol>
+          <li>Lisez l’objectif et identifiez les situations dans lesquelles cette compétence sera utile.</li>
+          <li>Révisez les leçons précédentes qui peuvent vous aider.</li>
+          <li>Revenez à cette leçon lorsque des formes validées et des exemples adaptés seront disponibles.</li>
+        </ol>
+        <p class="setting-info">Aucun exercice de traduction ou de conversation n’est généré tant que les exemples nécessaires ne sont pas disponibles.</p>
+      </section>`;
+    return `<article><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
   }
 
   function renderFoundationModules() {
