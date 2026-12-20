@@ -50,6 +50,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Le sens socio-foncier de ka doit être conservé comme sens distinct");
   assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
     "Les expressions nouvelles doivent rester candidates en attente de validation");
+  const doubleSense = evaluate("state.samples.filter(sample => normalizeLexicalKey(sample.soninke) === 'o n katta kaane')");
+  assert.equal(doubleSense.length, 2, "Les deux sens de O n katta kaane doivent rester distincts");
+  assert(doubleSense.some(sample => sample.french === "À bientôt") && doubleSense.some(sample => sample.french === "À plus tard"),
+    "Les deux traductions de O n katta kaane doivent rester disponibles");
+  assert.notEqual(evaluate("normalizeWord('Lella')"), evaluate("normalizeWord('lelle')"),
+    "La salutation Lella ne doit pas être fusionnée avec le nom temporel lelle");
   assert(!evaluate("buildLocalCorpusContext('Dulle n wa in a').context").includes('source_id'),
     "Les identifiants documentaires ne doivent pas entrer dans le contexte conversationnel");
 
