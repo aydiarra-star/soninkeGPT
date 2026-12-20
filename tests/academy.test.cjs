@@ -93,6 +93,20 @@ assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "greetings"))
 assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "sentence-order"));
 assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "negation"));
 assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "dialogue"));
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  Array.isArray(lesson.terms) && typeof lesson.categoryPattern === "string"),
+  "Chaque leçon doit définir ses critères de rattachement au corpus");
+const familyLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "family");
+assert.deepEqual(
+  academy.matchCurriculumItems(familyLesson, [
+    { form: "x", french: "mère", category: "nom" },
+    { form: "y", french: "rivière", category: "nom" },
+    { form: "z", french: "parent", category: "membre_famille" }
+  ]).map(item => item.form),
+  ["x", "z"],
+  "Une leçon thématique ne doit afficher que les entrées correspondant à son thème");
+assert.deepEqual(academy.matchCurriculumItems(null, []), []);
+
 
 const foundations = academy.FOUNDATION_MODULES;
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
