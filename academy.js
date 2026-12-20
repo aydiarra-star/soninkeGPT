@@ -11,6 +11,95 @@
     debutant: "Débutant", elementaire: "Élémentaire",
     intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise"
   };
+
+  // Plans pédagogiques des niveaux suivants : objectifs et séquences de travail,
+  // sans fabriquer de formes soninké. Les leçons détaillées dépendront du corpus validé.
+  const LEVEL_PATHWAYS = [
+    {
+      id: "elementaire",
+      purpose: "Consolider les bases et commencer à communiquer dans des situations familières.",
+      units: [
+        "Révision de la lecture, de la prononciation et de l’orthographe",
+        "Vocabulaire de la vie quotidienne organisé par thèmes",
+        "Décrire les personnes, les objets et les lieux",
+        "Exprimer des actions et construire des phrases simples",
+        "Poser des questions et répondre dans des échanges courts",
+        "Comprendre de courts dialogues et textes adaptés"
+      ],
+      skills: [
+        "Retrouver une forme connue à partir de son sens et inversement",
+        "Comprendre des phrases simples construites avec des formes attestées",
+        "Participer à un échange familier à partir de modèles validés",
+        "Lire un court texte en repérant les mots déjà étudiés"
+      ],
+      entry: "Avoir acquis les fondamentaux du parcours débutant et pouvoir reconnaître les formes essentielles.",
+      completion: "Réussir des évaluations de vocabulaire, de compréhension et de production simple, puis une mise en situation fondée sur des dialogues validés."
+    },
+    {
+      id: "intermediaire",
+      purpose: "Comprendre des phrases plus élaborées et raconter des faits de la vie courante.",
+      units: [
+        "Approfondissement de la structure de la phrase",
+        "Temps, aspect et repères temporels à partir d’exemples vérifiés",
+        "Négation, interrogation et possession en contexte",
+        "Relations entre les mots et organisation de l’information",
+        "Raconter une expérience avec des phrases attestées",
+        "Compréhension de textes et d’échanges plus longs"
+      ],
+      skills: [
+        "Identifier les éléments qui organisent une phrase",
+        "Comprendre les contrastes grammaticaux effectivement documentés",
+        "Suivre un échange suivi et en restituer le sens",
+        "Produire un court récit en s’appuyant sur des modèles vérifiés"
+      ],
+      entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
+      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent."
+    },
+    {
+      id: "avance",
+      purpose: "Développer une expression nuancée, comprendre des discours variés et adapter son langage au contexte.",
+      units: [
+        "Structures de phrase complexes et enchaînement des idées",
+        "Expressions figées, locutions et proverbes dont le sens est confirmé",
+        "Registres de langue et situations de communication",
+        "Récits détaillés, explications et argumentation",
+        "Compréhension de discours oraux authentiques",
+        "Reformulation et traduction contextualisée"
+      ],
+      skills: [
+        "Comprendre les nuances d’une expression dans son contexte",
+        "Organiser une explication ou un récit développé",
+        "Adapter son expression à l’interlocuteur et à la situation",
+        "Reformuler un message sans en perdre le sens"
+      ],
+      entry: "Maîtriser les structures intermédiaires et comprendre des textes suivis.",
+      completion: "Réussir des tâches de compréhension approfondie, de reformulation et d’expression contextualisée à partir de contenus validés."
+    },
+    {
+      id: "maitrise",
+      purpose: "Atteindre une maîtrise autonome et critique du soninké dans des situations variées.",
+      units: [
+        "Lecture approfondie de textes longs et de documents authentiques",
+        "Discours spontanés, prise de parole et interaction soutenue",
+        "Analyse des nuances, des proverbes et des références culturelles contextualisés",
+        "Écriture structurée et argumentation développée",
+        "Traduction et interprétation en tenant compte du contexte",
+        "Variations régionales documentées et comparaison des usages"
+      ],
+      skills: [
+        "Comprendre un discours long et en dégager les idées implicites",
+        "S’exprimer avec précision et autonomie dans différents contextes",
+        "Analyser les choix de formulation et les nuances culturelles",
+        "Traduire ou reformuler en préservant le sens et le registre"
+      ],
+      entry: "Avoir validé les compétences avancées de compréhension, d’expression et de reformulation.",
+      completion: "Présenter un dossier final combinant compréhension approfondie, expression orale, rédaction et traduction contextualisée."
+    }
+  ];
+
+  function getLevelPathway(level) {
+    return LEVEL_PATHWAYS.find(pathway => pathway.id === level) || null;
+  }
   const FOUNDATION_MODULES = [
     {
       id: "alphabet",
@@ -411,7 +500,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -569,20 +658,37 @@
     </section>`;
   }
 
+  function renderLevelPathway(pathway, availableCount) {
+    if (!pathway) return "";
+    const list = values => values.map(value => `<li>${esc(value)}</li>`).join("");
+    return `<section class="academy-level-pathway" aria-label="Plan pédagogique du niveau ${esc(LEVEL_LABELS[pathway.id])}">
+      <h3>Plan pédagogique — ${esc(LEVEL_LABELS[pathway.id])}</h3>
+      <p>${esc(pathway.purpose)}</p>
+      <p class="setting-info">${availableCount} forme(s) du corpus validé actuellement disponible(s) dans cette catégorie. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes.</p>
+      <h4>Parcours prévu</h4><ol>${list(pathway.units)}</ol>
+      <h4>Compétences visées</h4><ul>${list(pathway.skills)}</ul>
+      <p class="setting-info"><strong>Prérequis :</strong> ${esc(pathway.entry)}</p>
+      <p class="setting-info"><strong>Validation du niveau :</strong> ${esc(pathway.completion)}</p>
+      <p class="setting-info">Les séquences linguistiques détaillées seront ouvertes progressivement, uniquement lorsque les formes, exemples et audios nécessaires auront été validés. Le passage au niveau suivant ne sera pas automatique.</p>
+    </section>`;
+  }
+
   function renderLessons() {
     const host = $("#academy-lessons");
     if (!host) return;
     const items = getCurrentItems();
+    const pathway = globalThis.SoninkeAcademyCore.getLevelPathway(activeLevel);
+    const pathwayHtml = renderLevelPathway(pathway, items.length);
     const pageSize = 12;
     const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
     activePage = Math.min(activePage, pageCount - 1);
     const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
     if (!items.length) {
-      host.innerHTML = foundations + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      host.innerHTML = foundations + pathwayHtml + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
       updateProgress();
       return;
     }
-    host.innerHTML = foundations + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
+    host.innerHTML = foundations + pathwayHtml + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
       index += activePage * pageSize;
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
