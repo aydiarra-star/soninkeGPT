@@ -18,3 +18,8 @@ Le dépouillement des leçons de nombres, objets, lieux et temps a permis de com
 ## Graphie de sortie
 
 Au chargement, l’application normalise les formes affichées vers la graphie sénégalaise : ɲ devient ñ et ŋ est conservé. Cette règle couvre les lemmes, variantes, phrases, répertoire de phrases et libellés audio ; les clés de recherche restent compatibles avec les anciennes graphies. Les données documentaires brutes ne sont pas réécrites.
+
+
+## Arbitrage des formes déjà présentes
+
+Lors de l’intégration, une fiche dont la forme soninkée existe déjà dans le lexique avec une glose différente reste dans le lot interne de revue et n’est pas ajoutée comme seconde entrée publique. Une glose identique enrichit l’entrée existante avec ses variantes. Une nouvelle forme sans collision est intégrée avec le statut « à vérifier ». Cette règle évite de transformer automatiquement une différence de traduction en homonymie ; seul un arbitrage linguistique peut autoriser des sens distincts sous une même forme.
