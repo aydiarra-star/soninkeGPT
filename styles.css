@@ -2471,3 +2471,13 @@ svg { display: block; flex-shrink: 0; }
 .academy-curriculum-progress p, .academy-curriculum-progress small { margin:0; color:var(--text-muted); font-size:13px; }
 .academy-curriculum-progress-track { height:9px; overflow:hidden; border-radius:99px; background:var(--border); }
 .academy-curriculum-progress-fill { display:block; height:100%; border-radius:inherit; background:var(--primary); transition:width .2s ease; }
+
+
+/* Feuilles de route des niveaux supérieurs */
+.academy-level-curriculum { margin: 0 0 18px; padding: 14px; border: 1px solid var(--border); border-radius: 12px; }
+.academy-level-curriculum > h3 { margin-top: 0; }
+.academy-level-units { display: grid; gap: 10px; padding-left: 22px; }
+.academy-level-unit { padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; }
+.academy-level-unit h5 { margin: 0 0 6px; }
+.academy-level-unit p { margin: 5px 0; }
+.academy-level-unit > strong { display: block; color: var(--primary-strong, var(--primary)); font-size: 13px; }

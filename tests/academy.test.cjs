@@ -142,3 +142,26 @@ assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map
   "La progression numérique ne doit pas inventer les nombres manquants");
 
 console.log("Academy tests: OK");
+
+assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]);
+for (const level of academy.LEVELS.slice(1)) {
+  const units = academy.LEVEL_CURRICULA[level];
+  assert.ok(Array.isArray(units) && units.length >= 7,
+    `Le niveau ${level} doit avoir une feuille de route d'au moins sept unités`);
+  assert.ok(units.every(unit => unit.length === 5 && unit.every(value => typeof value === "string" || Array.isArray(value))),
+    `Chaque unité ${level} doit avoir un identifiant, un titre, un objectif et des critères de rattachement`);
+  assert.equal(new Set(units.map(unit => unit[0])).size, units.length,
+    `Les identifiants des unités ${level} doivent être uniques`);
+}
+assert.ok(academy.LEVEL_CURRICULA.elementaire.some(unit => unit[0] === "daily-life"));
+assert.ok(academy.LEVEL_CURRICULA.intermediaire.some(unit => unit[0] === "verb-system"));
+assert.ok(academy.LEVEL_CURRICULA.avance.some(unit => unit[0] === "complex-syntax"));
+assert.ok(academy.LEVEL_CURRICULA.maitrise.some(unit => unit[0] === "variation"));
+assert.deepEqual(
+  academy.matchCurriculumItems(
+    { terms: ["mère"], categoryPattern: "membre_famille" },
+    [{ form: "x", french: "mère", category: "nom" }, { form: "y", french: "eau", category: "nom" }]
+  ).map(item => item.form),
+  ["x"],
+  "Les unités des niveaux supérieurs doivent pouvoir relier les formes du corpus à un thème"
+);
