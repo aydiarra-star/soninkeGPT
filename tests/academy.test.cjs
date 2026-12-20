@@ -233,13 +233,21 @@ assert.equal(academy.audioGlossCompatible("drap, couvre-lit", "drap, couvre-lit"
 assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs bouilli"), true);
 
 
-// Les quatre niveaux supérieurs disposent chacun de six unités structurées.
+// Les quatre niveaux supérieurs disposent chacun de dix unités structurées.
 assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]);
 for (const level of academy.LEVELS.slice(1)) {
   const units = academy.getLevelLessonPlan(level);
-  assert.equal(units.length, 6, `Le niveau ${level} doit proposer six unités détaillées`);
+  assert.equal(units.length, 10, `Le niveau ${level} doit proposer dix unités détaillées`);
   assert.ok(units.every(unit => Array.isArray(unit) && unit.length === 5 && typeof unit[0] === "string" && unit[0].trim().length > 0 && unit.slice(1).every(value => typeof value === "string" && value.trim().length > 20)),
     `Chaque unité ${level} doit contenir objectif, contenu, activité et condition de validation`);
+  const finalUnit = {
+    elementaire: "Réemploi et bilan élémentaire",
+    intermediaire: "Évaluation intégrée intermédiaire",
+    avance: "Évaluation de compréhension avancée",
+    maitrise: "Projet final de maîtrise"
+  }[level];
+  assert.ok(units.some(unit => unit[0] === finalUnit),
+    `Le niveau ${level} doit inclure son évaluation de fin de parcours`);
   assert.ok(units.every(unit => !/exemple soninké inventé|phrase soninkée libre/i.test(unit.join(" "))),
     `Le programme ${level} ne doit pas introduire de contenu linguistique non validé`);
 }
