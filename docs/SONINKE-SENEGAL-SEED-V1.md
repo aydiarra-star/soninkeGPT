@@ -3,7 +3,7 @@
 Ce lot structure les groupes déjà collectés pour l’intégration dans SoninkeGPT.
 
 - 272 fiches candidates : 162 entrées lexicales et 110 phrases/exemples.
-- Graphie conservée : ñ et ŋ ; aucune conversion de ɲ n’est appliquée aux formes enregistrées.
+- Les formes brutes du lot conservent leur graphie d’origine. À l’affichage dans l’application, la normalisation contrôlée convertit ɲ en ñ et conserve ŋ ; les données brutes ne sont pas réécrites.
 - Les variantes connues sont regroupées dans le champ variantes lorsqu’elles ont été explicitement indiquées.
 - Les deux sens de « O n katta kaane » restent deux fiches distinctes.
 - Les métadonnées de traçabilité (source_id, ref) restent dans le fichier de travail et ne sont pas copiées dans les objets de réponse de l’application.
