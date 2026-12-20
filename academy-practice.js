@@ -168,7 +168,16 @@
     mountPractice(document.querySelector(".academy-curriculum-detail"));
   }
 
-  document.addEventListener("DOMContentLoaded", enhance, { once: true });
+  function observeLessons() {
+    const host = document.querySelector("#academy-lessons");
+    if (host && typeof MutationObserver === "function") {
+      const observer = new MutationObserver(enhance);
+      observer.observe(host, { childList: true, subtree: true });
+    }
+    enhance();
+  }
+
+  document.addEventListener("DOMContentLoaded", observeLessons, { once: true });
   document.addEventListener("click", event => {
     if (event.target.closest("[data-curriculum-lesson]")) {
       // L'écouteur de l'Académie met d'abord à jour le détail pendant la phase
