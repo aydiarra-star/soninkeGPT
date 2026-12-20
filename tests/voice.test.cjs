@@ -91,7 +91,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(query) + ")");
     assert(result.context.includes("Soninké: " + expectedForm),
       "La recherche réelle « " + query + " » doit retrouver " + expectedForm);
-    assert(result.sources.length <= 10,
+    assert(!Object.prototype.hasOwnProperty.call(result, "sources"),
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
