@@ -41,6 +41,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
   assert.equal(evaluate("toSenegaleseSoninke('ɲaxamala')"), 'ñaxamala', "La forme malienne ɲ doit être rendue en graphie sénégalaise ñ");
   assert.equal(evaluate("toSenegaleseSoninke('Ɲooro')"), 'Ñooro', "La conversion de la majuscule Ɲ doit être cohérente");
+  assert(!evaluate("state.entries.some(entry => normalizeLexicalKey(entry.soninke) === 'xuso' && normalizeLexicalKey(entry.francais) === 'fille')"),
+    "Une glose différente pour une forme déjà présente ne doit pas créer un doublon non arbitré");
   assert(evaluate("state.entries.every(entry => !String(entry.soninke).includes('ɲ'))"), "Le lexique affiché doit utiliser ñ, pas ɲ");
   assert(evaluate("state.samples.every(sample => !String(sample.soninke).includes('ɲ'))"), "Les phrases affichées doivent utiliser ñ, pas ɲ");
   assert(evaluate("PHRASEBOOK.every(phrase => !String(phrase.snk).includes('ɲ') && phrase.alt.every(alt => !String(alt).includes('ɲ')))"), "Le répertoire de phrases doit suivre la graphie sénégalaise");
