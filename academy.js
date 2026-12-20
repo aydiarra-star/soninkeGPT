@@ -376,13 +376,20 @@
     return form.length <= 5 ? "elementaire" : "intermediaire";
   }
 
+  function academyEntryStatusEligible(entry) {
+    const status = String(entry && (entry.statut || entry.status) || "");
+    // Certains statuts ambigus n'étaient pas reconnus par le filtre global
+    // d'attestation. L'Académie les écarte explicitement sans modifier le chatbot.
+    return !/(non_resolu|a_concilier|probable_non_validee|non_attestee|a_reexaminer|hypothese_lexicale_a_valider)/i.test(status);
+  }
+
   function buildLessons(entries, attest) {
     const seen = new Set();
     const eligible = [];
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
-      if (!form || !french || seen.has(key(form))) continue;
+      if (!form || !french || seen.has(key(form)) || !academyEntryStatusEligible(entry)) continue;
       if (typeof attest === "function") {
         const proof = attest(form);
         if (!proof || Number(proof.rank) < 3 || proof.level === "review" || proof.level === "unknown" || proof.level === "excluded") continue;
@@ -500,7 +507,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
