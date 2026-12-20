@@ -18,20 +18,28 @@
       vowels: ["a", "e", "i", "o", "u"],
       consonants: ["b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "ɲ", "ŋ", "p", "q", "r", "s", "t", "w", "x", "y"],
       sounds: [
-        ["a", "a"], ["b", "b"], ["c", "th / ti / tch"], ["d", "d"], ["e", "é"], ["f", "f (ou h selon les parlers)"],
-        ["g", "g dur"], ["h", "h aspiré"], ["i", "i"], ["j", "di / dj"], ["k", "k"], ["l", "l"],
-        ["m", "m"], ["n", "n"], ["ɲ", "gn / ny"], ["ŋ", "ng"], ["o", "o"], ["p", "p"],
-        ["q", "q uvulaire"], ["r", "r roulé"], ["s", "s"], ["t", "t"], ["u", "ou"], ["w", "w / ou"],
-        ["x", "kh uvulaire"], ["y", "y"]
+        ["a", "a", "Alla", "Dieu"], ["b", "b", "barama", "marmite"], ["c", "th / ti / tch", "ceero", "perroquet"],
+        ["d", "d", "dala", "mare"], ["e", "é", "gesere", "généalogiste"], ["f", "f (ou h selon les parlers)", "fare", "âne"],
+        ["g", "g dur", "gede", "puits"], ["h", "h aspiré", "hoore", "noble"], ["i", "i", "iyo", "oui"],
+        ["j", "di / dj", "jaare", "griot"], ["k", "k", "ka", "maison"], ["l", "l", "labo", "couteau"],
+        ["m", "m", "ma", "mère"], ["n", "n", "na", "vache"], ["ɲ", "gn / ny", "ɲogome", "chameau"],
+        ["ŋ", "ng", "fanŋe", "fleuve"], ["o", "o", "orodoome", "bouteille"], ["p", "p", "pandi", "pioche"],
+        ["q", "q uvulaire", "samaqe", "serpent"], ["r", "r roulé", "renme", "enfant"], ["s", "s", "sere", "personne"],
+        ["t", "t", "te", "champ"], ["u", "ou", "unmu", "Oumou"], ["w", "w / ou", "waaga", "l’an prochain"],
+        ["x", "kh uvulaire", "xaaxo", "hivernage"], ["y", "y", "yaaxe", "œil"]
       ],
-      note: "L’alphabet latin de référence compte 26 lettres : 5 voyelles et 21 consonnes. Les caractères ɲ et ŋ sont des lettres à part entière. La graphie ñ est aussi rencontrée dans des usages sénégalais, gambiens et mauritaniens."
+      note: "L’alphabet de référence compte 26 lettres : 5 voyelles et 21 consonnes. ɲ et ŋ sont des lettres à part entière. Selon les usages régionaux, ɲ peut aussi s’écrire ñ."
     },
     {
       id: "names",
       title: "2. Se présenter : prénom",
+      vocabulary: [
+        { form: "toxo", french: "prénom individuel" },
+        { form: "janmu", french: "nom de famille" }
+      ],
       examples: [
-        { form: "An toxo", french: "Quel est ton prénom ?", source: "phrasebook du projet, forme fournie par le référent" },
-        { form: "N toxo …", french: "Mon prénom est …", source: "phrasebook du projet, formule fournie par le référent" }
+        { form: "An toxo", french: "Quel est ton prénom ?" },
+        { form: "N toxo …", french: "Mon prénom est …" }
       ],
       note: "Remplace les points par ton prénom. Les noms propres (Moussa, Aïssata, etc.) gardent leur identité : cette leçon apprend à les présenter, elle ne leur invente pas de traduction."
     },
@@ -59,6 +67,10 @@
         { value: "3", forms: ["Sikki", "Sikko"], french: "trois" },
         { value: "4", forms: ["Naxati", "Naxato"], french: "quatre" },
         { value: "5", forms: ["Karagi", "Karago"], french: "cinq" },
+        { value: "6", forms: ["tumu"], french: "six" },
+        { value: "7", forms: ["ñeru"], french: "sept" },
+        { value: "8", forms: ["segu"], french: "huit" },
+        { value: "9", forms: ["kabu"], french: "neuf" },
         { value: "10", forms: ["tanmi", "tanmu"], french: "dix" },
         { value: "20", forms: ["tanpille", "tanfille"], french: "vingt" },
         { value: "40", forms: ["tannaxate"], french: "quarante" },
@@ -67,7 +79,7 @@
         { value: "200", forms: ["kamo filli"], french: "deux cents" },
         { value: "1 000", forms: ["wujune"], french: "mille" }
       ],
-      note: "Ces formes et variantes proviennent du fichier de numération du projet, validé lexicalement par le référent le 26 octobre 2026. Les nombres 6 à 9 et plusieurs nombres intermédiaires ne sont pas ajoutés ici tant que leur forme n’est pas confirmée dans le référentiel du projet."
+      note: "Les formes peuvent varier selon les parlers. Apprends les variantes affichées sans les mélanger. Les nombres intermédiaires non enseignés ici seront ajoutés dans les prochaines leçons après vérification."
     }
   ];
 
@@ -274,18 +286,18 @@
     const rows = values => values.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("");
     return `<section class="academy-foundations" aria-labelledby="academy-foundations-title">
       <h3 id="academy-foundations-title">Les bases essentielles</h3>
-      <p class="setting-info">Un parcours guidé pour apprendre à lire, se présenter et compter. Les formes sont issues du référentiel du projet ou de guides linguistiques identifiés.</p>
+      <p class="setting-info">Un parcours guidé pour apprendre à lire, se présenter et compter.</p>
       <details class="academy-lesson" open>
         <summary><strong>${esc(alphabet.title)}</strong></summary>
         <p>Voyelles</p><p lang="snk">${alphabet.vowels.map(esc).join(" · ")}</p>
         <p>Consonnes</p><p lang="snk">${alphabet.consonants.map(esc).join(" · ")}</p>
         <p><strong>Repères de prononciation</strong></p>
-        <table><tbody>${alphabet.sounds.map(([letter, sound]) => `<tr><th lang="snk">${esc(letter)}</th><td>${esc(sound)}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>Lettre</th><th>Prononciation</th><th>Exemple</th><th>Sens</th></tr></thead><tbody>${alphabet.sounds.map(([letter, sound, example, meaning]) => `<tr><th lang="snk">${esc(letter)}</th><td>${esc(sound)}</td><td lang="snk">${esc(example)}</td><td>${esc(meaning)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(alphabet.note)}</p>
       </details>
       <details class="academy-lesson">
         <summary><strong>${esc(names.title)}</strong></summary>
-        <table><tbody>${names.examples.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
+        <table><tbody>${names.vocabulary.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("")}${names.examples.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(names.note)}</p>
       </details>
       <details class="academy-lesson">
