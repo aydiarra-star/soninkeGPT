@@ -4750,11 +4750,15 @@ async function loadAllData() {
         if (item.record_type === "entry" && item.soninke && item.francais) {
           const seedKey = normalizeLexicalKey(item.soninke);
           const sameForm = entries.filter(entry => normalizeLexicalKey(entry.soninke) === seedKey);
+          const seedVariants = [
+            ...String(item.variantes || "").split(/[;,|]/),
+            ...(Array.isArray(item.alternatives) ? item.alternatives : []),
+          ].map(value => String(value || "").trim()).filter(Boolean);
           const sameMeaning = sameForm.find(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
           if (sameMeaning) {
             const variants = [
               ...String(sameMeaning.variantes || "").split(/[;,|]/),
-              ...String(item.variantes || "").split(/[;,|]/),
+              ...seedVariants,
             ].map(value => String(value || "").trim()).filter(Boolean);
             sameMeaning.variantes = [...new Map(variants.map(value => [normalizeLexicalKey(value), value])).values()].join("; ");
           } else {
@@ -4764,7 +4768,7 @@ async function loadAllData() {
               francais: item.francais,
               categorie: item.categorie || item.group || "vocabulaire",
               statut: "a_verifier",
-              variantes: item.variantes || "",
+              variantes: seedVariants.join("; "),
               exemple_original: "",
               isCandidate: true,
             }, { checkVariants: false, allowHomonyms: sameForm.length > 0 });
