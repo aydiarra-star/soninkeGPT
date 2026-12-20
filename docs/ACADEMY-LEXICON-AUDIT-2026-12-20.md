@@ -18,7 +18,7 @@ Les leçons thématiques les mieux couvertes utilisent désormais des listes de 
 | Formes à statut ambigu qui passaient l’ancien filtre général | 14 |
 | Formes qui passent le filtre prudent de l’Académie | 1 849 |
 | Enregistrements audio dans la mémoire vocale | 1 735 |
-| Formes retenues avec un audio dont la traduction correspond exactement | 651 |
+| Formes retenues avec un audio dont au moins un sens correspond à la traduction lexicale | 690 |
 
 Une normalisation linguistique plus agressive (suppression des diacritiques et rapprochement de certaines graphies) regroupe 12 paires ou variantes qui restent distinctes avec la normalisation stricte de l’application. Elles ne sont donc pas fusionnées automatiquement.
 
@@ -56,13 +56,13 @@ Les nombres indiquent les formes effectivement sélectionnées pour la leçon et
 | La famille et les liens de parenté | 5 | 1 | Première fiche utilisable |
 | Décrire une personne | 0 | 0 | Sélection suspendue : catégories trop hétérogènes |
 | La maison et les objets du quotidien | 4 | 1 | Première fiche utilisable |
-| Les aliments et les repas | 8 | 3 | Première fiche utilisable |
+| Les aliments et les repas | 8 | 5 | Première fiche utilisable |
 | Le corps et les besoins essentiels | 6 | 0 | Vocabulaire de parties du corps ; audio à enrichir |
 | Les jours et les moments de la journée | 1 | 0 | Une forme temporelle ; série insuffisante |
 | Le village, la ville et les lieux | 5 | 0 | Vocabulaire sélectionné ; audio à enrichir |
 | Demander et comprendre un chemin | 0 | 0 | Pas de modèles spatiaux complets prêts |
 | Le marché et les achats | 5 | 1 | Vocabulaire de base ; pas de prix ni de dialogue inventés |
-| Les verbes fréquents | 12 | 4 | Noyau initial sélectionné au lieu d’une liste de 247 formes |
+| Les verbes fréquents | 12 | 10 | Noyau initial sélectionné au lieu d’une liste de 247 formes |
 | Construire une phrase simple | 0 | 0 | Phrases complètes validées nécessaires |
 | Parler d’une action en cours ou à venir | 0 | 0 | Exemples complets nécessaires |
 | Dire non et exprimer la négation | 0 | 0 | Paires affirmatives/négatives nécessaires |
@@ -84,14 +84,14 @@ Les quatre listes sont sélectionnées par forme exacte dans le corpus ; elles n
 
 ### Contrôle de concordance audio
 
-Les audios exacts sont proposés uniquement lorsque leur traduction enregistrée correspond à la traduction de l’entrée lexicale. Quatre conflits repérés sont masqués dans l’Académie et signalés « Audio à vérifier » :
+Les audios sont proposés uniquement lorsqu’au moins un sens clairement séparé dans leur gloss correspond à la traduction de l’entrée lexicale. Trois conflits distincts sont masqués dans l’Académie et signalés « Audio à vérifier » :
 
 - `yige` : gloss audio « être mangé / manger (être) », gloss lexical « manger » ;
 - `mini` : gloss audio « boire, fumer », gloss lexical « boire » ;
-- `xati` : gloss audio inclut aussi un lien de parenté, gloss lexical « lait » ;
-- `saxa` : gloss audio « lit, couchette », gloss lexical « marché ».
+- `saxa` : gloss audio « lit, couchette », gloss lexical « marché » ;
+- `wori` : gloss audio « bouillir, bouillonner », gloss lexical « voir ».
 
-Le contrôle strict évite de faire écouter un enregistrement dont l’étiquette ne correspond pas à la traduction enseignée. Les fichiers ne sont ni supprimés ni modifiés.
+Les autres gloss plus riches (synonymes ou sens additionnels séparés) restent utilisables lorsqu’ils contiennent clairement le sens enseigné. Les fichiers ne sont ni supprimés ni modifiés.
 
 ## 3. Qualité des définitions
 
