@@ -432,3 +432,8 @@ vm.runInContext(`
   assert.equal(indexedSoninkeMatches('entries', 'leminu')[0].soninke, 'lemine');
   assert.equal(indexedSoninkeMatches('samples', 'An wujomu')[0].soninke, 'An wuyi jam');
 `, sandbox);
+
+const hiddenExampleEntry = vm.runInContext("formatEntryBullet({soninke:'kala', francais:'école', exemple_original:'Source: dictionnaire interne, lignes source: 42, https://example.invalid'}, true)", sandbox);
+assert(!/source|provenance|dictionnaire|https?:/i.test(hiddenExampleEntry), 'Les notes de provenance ne doivent pas apparaître dans les exemples avancés');
+const safeExampleEntry = vm.runInContext("formatEntryBullet({soninke:'kala', francais:'école', exemple_original:'N telle xaran-ra n ya'}, true)", sandbox);
+assert(safeExampleEntry.includes('Exemple : N telle xaran-ra n ya'), 'Un véritable exemple linguistique peut rester visible');
