@@ -20,3 +20,31 @@ assert.deepEqual(questions.slice(0, 2).map(question => question.expected), ["eau
 assert.equal(practice.buildQuestions([], 10).length, 0);
 assert.equal(practice.buildQuestions([{ form: "mot", french: "mot" }], 1).length, 2);
 console.log("academy-practice: tests passed");
+
+const storageData = new Map();
+const storage = {
+  getItem(key) { return storageData.has(key) ? storageData.get(key) : null; },
+  setItem(key, value) { storageData.set(key, value); }
+};
+assert.deepEqual(practice.readProgress(storage), {});
+const first = practice.recordAssessment({}, "alphabet-vowels", {
+  correct: 7, total: 10, mistakes: [{ form: "ɲa", french: "..." }]
+});
+assert.equal(first["alphabet-vowels"].attempts, 1);
+assert.equal(first["alphabet-vowels"].lastScore, 70);
+assert.equal(first["alphabet-vowels"].bestScore, 70);
+assert.equal(first["alphabet-vowels"].mistakes[0].form, "ɲa");
+const second = practice.recordAssessment(first, "alphabet-vowels", {
+  correct: 9, total: 10, mistakes: []
+});
+assert.equal(second["alphabet-vowels"].attempts, 2);
+assert.equal(second["alphabet-vowels"].lastScore, 90);
+assert.equal(second["alphabet-vowels"].bestScore, 90);
+const third = practice.recordAssessment(second, "alphabet-vowels", {
+  correct: 6, total: 10, mistakes: []
+});
+assert.equal(third["alphabet-vowels"].bestScore, 90,
+  "Le meilleur résultat ne doit pas diminuer");
+assert.equal(practice.saveProgress(third, storage), true);
+assert.equal(practice.readProgress(storage)["alphabet-vowels"].attempts, 3);
+assert.deepEqual(practice.recordAssessment(third, "", {correct: 1,total: 1}), third);
