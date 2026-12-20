@@ -71,6 +71,7 @@ jobs:
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
           python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
+          python -m unittest discover -s tests -p "test_audio_batch_workflow.py"
       - name: Check HTML references and whitespace
         run: |
           test -s index.html
