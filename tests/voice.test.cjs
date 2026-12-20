@@ -53,6 +53,26 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     assert(result.sources.length <= 10,
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
+
+  // Lot F fourni par le référent : formes exactes indexées sans inventer d'audios.
+  const fBatch = evaluate("state.entries.filter(entry => /^SNK-LEX-557[0-7]$/.test(entry.id))");
+  assert.equal(fBatch.length, 8, "Les huit formes du lot F doivent être chargées dans le lexique.");
+  const fByWord = Object.fromEntries(fBatch.map(entry => [entry.soninke, entry]));
+  for (const word of ["fankalalle", "faqiile", "faqire"]) {
+    assert.equal(fByWord[word].statut, "valide_par_referent_linguistique",
+      "La confiance élevée communiquée pour " + word + " doit être conservée.");
+    assert.equal(fByWord[word].isCandidate, false);
+  }
+  for (const word of ["fankaleele", "fanqalaane", "faragi", "faranxansi", "faranxansiye"]) {
+    assert.equal(fByWord[word].isCandidate, true,
+      "La forme " + word + " doit rester signalée à vérifier.");
+  }
+  assert(evaluate("lookupTerm('fankalalle').exact.some(entry => entry.id === 'SNK-LEX-5570')"),
+    "La recherche exacte doit retrouver fankalalle.");
+  assert(evaluate("lookupTerm('faqire').exact.some(entry => entry.id === 'SNK-LEX-5574')"),
+    "La recherche exacte doit conserver le sens distinct de faqire.");
+  assert.equal(fByWord.faranxansi.francais, "Gratte");
+  assert.equal(fByWord.faranxansiye.francais, "Grattage");
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
   // des sens distincts ni effacer leurs statuts de validation.
   const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");
