@@ -22049,608 +22049,707 @@
       "pronunciation_validation": "validated_by_linguistic_referent",
       "validation_date": "2026-12-20",
       "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
-    }
-  ],
-  "pending": [
+    },
     {
       "text": "fulle",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "peul",
-      "url": "audio/generated/a2e9fa16e09b28ef1788467b.wav"
+      "url": "audio/generated/a2e9fa16e09b28ef1788467b.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fuluma",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "marteau",
-      "url": "audio/generated/e5ca17e4553a15abb24ed645.wav"
+      "url": "audio/generated/e5ca17e4553a15abb24ed645.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funbunne",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "furoncle, abcès, bouton",
-      "url": "audio/generated/23f60d72229a6a5129b49f3d.wav"
+      "url": "audio/generated/23f60d72229a6a5129b49f3d.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fune",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "singe / jumeau / semblable",
-      "url": "audio/generated/6070b9a3263e9baf9ed31dbc.wav"
+      "url": "audio/generated/6070b9a3263e9baf9ed31dbc.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fungu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "toit de paille, hangar peul",
-      "url": "audio/generated/58048544b19e6c6907b581df.wav"
+      "url": "audio/generated/58048544b19e6c6907b581df.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funse",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "grain, graine / la lame d'un couteau, d'un outil",
-      "url": "audio/generated/f0f314fa422ccb66097aaffd.wav"
+      "url": "audio/generated/f0f314fa422ccb66097aaffd.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "repousser (les feuilles), jaillir (eau), sortir de la terre",
-      "url": "audio/generated/263cef9b0bfda814cd1ceb10.wav"
+      "url": "audio/generated/263cef9b0bfda814cd1ceb10.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funtindi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "pousser (faire)",
-      "url": "audio/generated/e16dea7831a5c2859926f975.wav"
+      "url": "audio/generated/e16dea7831a5c2859926f975.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "semblable, pareil",
-      "url": "audio/generated/55aa84e51a5c80040873dd71.wav"
+      "url": "audio/generated/55aa84e51a5c80040873dd71.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "funullenme",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "jumeau",
-      "url": "audio/generated/b4747fa9df0078a933326233.wav"
-    },
-    {
-      "text": "fuqaare",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pauvre, indigent, misérable",
-      "url": "audio/generated/804867d1056d6bb99f66110f.wav"
-    },
-    {
-      "text": "fuqe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "secret",
-      "url": "audio/generated/b4658de1fbcdd66b0e8379a0.wav"
-    },
-    {
-      "text": "fura",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fin (la)",
-      "url": "audio/generated/d14c5146fa41cd290d51bd72.wav"
-    },
-    {
-      "text": "furaase",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "ventre, sein",
-      "url": "audio/generated/8a6fc38f82cbb228e20ca73d.wav"
-    },
-    {
-      "text": "Furaata",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "Euphrates",
-      "url": "audio/generated/f4f0a38e6baea1d1ae24af70.wav"
-    },
-    {
-      "text": "fure",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "cadavre",
-      "url": "audio/generated/db8d291e8e208d22b5e0cd86.wav"
-    },
-    {
-      "text": "furi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "être déteint, délavé, passé (couleur) / être découragé, avoir la paresse",
-      "url": "audio/generated/2b798931a1f1f640fa074733.wav"
-    },
-    {
-      "text": "furuba",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/e1b50a64d02731b4e2f5fb12.wav"
-    },
-    {
-      "text": "furuja",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "la période pendant laquelle une veuve est soumise à une certaine restriction (veuvage)",
-      "url": "audio/generated/3be3c0681eb4459d79b41692.wav"
-    },
-    {
-      "text": "furujaaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "veuvage, l'état du",
-      "url": "audio/generated/b484a6894f1a113f23e99685.wav"
-    },
-    {
-      "text": "furujanbakke",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "veuvage, ( fin de)",
-      "url": "audio/generated/a469745e910e6556a73da05c.wav"
-    },
-    {
-      "text": "furujante",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "veuve en deuil",
-      "url": "audio/generated/c8f69f88739c7d3cd5160966.wav"
-    },
-    {
-      "text": "furule",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "variété de bois, variété d'encens",
-      "url": "audio/generated/3ee7458fc986e7dde6554713.wav"
-    },
-    {
-      "text": "furunfunse",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pustule, boutons purulents",
-      "url": "audio/generated/57a85abba1fdd8b02d458197.wav"
-    },
-    {
-      "text": "furungalle",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "cimetière",
-      "url": "audio/generated/302c4bbec922646ca291bd84.wav"
-    },
-    {
-      "text": "furungoore",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "cimetière",
-      "url": "audio/generated/df7cceb28f19f511c465e871.wav"
-    },
-    {
-      "text": "furuni",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "four",
-      "url": "audio/generated/0ebb3772b1afa6ac5e75cce7.wav"
-    },
-    {
-      "text": "furunkunme",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tombe",
-      "url": "audio/generated/86c0c3c7a9b1ff59fecbae83.wav"
-    },
-    {
-      "text": "furunpunti",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "sortir brusquement, faire éruption",
-      "url": "audio/generated/5d67743b43a133421ebc5227.wav"
-    },
-    {
-      "text": "furute",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se lever de bonne heure, une activité tôt le matin",
-      "url": "audio/generated/089d4a340ff4090c0f4059ae.wav"
-    },
-    {
-      "text": "furuti",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "arracher, déchirer violemment",
-      "url": "audio/generated/8ccb5905db72f41b30c08773.wav"
-    },
-    {
-      "text": "furutu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "poumon",
-      "url": "audio/generated/0bbce2df1534103b82713663.wav"
-    },
-    {
-      "text": "futa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/c02e2c69800ace6994d49a14.wav"
-    },
-    {
-      "text": "futaade",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "encens",
-      "url": "audio/generated/1e825c292b1e5b16f737721d.wav"
-    },
-    {
-      "text": "futaadi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se parfumer avec de la fumée (d'encens, de plantes médicinales)",
-      "url": "audio/generated/f99f55fc671f166d8ea1a487.wav"
-    },
-    {
-      "text": "futanpo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "frais de mariage",
-      "url": "audio/generated/2b7ed54128a2580848fcc615.wav"
-    },
-    {
-      "text": "futi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "transpirer, suer, avoir chaud",
-      "url": "audio/generated/e3b971c8c0cd87a45b4f25c1.wav"
-    },
-    {
-      "text": "futindi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "transpirer (faire)",
-      "url": "audio/generated/f00f9e19e1cb7cefbbb3351e.wav"
-    },
-    {
-      "text": "futo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "couscous",
-      "url": "audio/generated/2e675a2c9d54c4319d877359.wav"
-    },
-    {
-      "text": "futtanfo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "sueur, transpiration",
-      "url": "audio/generated/f80fe252e39399a9c512dd5f.wav"
-    },
-    {
-      "text": "futtanyaqe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fiancée",
-      "url": "audio/generated/a830b0eb61f0dafc87dd02c7.wav"
-    },
-    {
-      "text": "futte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "transpiration, sueur",
-      "url": "audio/generated/4fee7eb0965e1abc32f46750.wav"
-    },
-    {
-      "text": "futti",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "plat de brisures de mil",
-      "url": "audio/generated/76f1758b5ab22493e8cfe67b.wav"
-    },
-    {
-      "text": "futtu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "épouser",
-      "url": "audio/generated/2c3d02bee62ae5fb6c108411.wav"
-    },
-    {
-      "text": "futu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "rater, manquer (dans la chasse)",
-      "url": "audio/generated/a3d1a4ced32f81b2aaf3342a.wav"
-    },
-    {
-      "text": "futundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "manquer une cible",
-      "url": "audio/generated/4dcc7e24d05b4afb2e4f3406.wav"
-    },
-    {
-      "text": "futunxuuɲi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pincer avec les doigts",
-      "url": "audio/generated/f8b746f45eaeb1836b4035f8.wav"
-    },
-    {
-      "text": "futunxuuɲinde",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pincement (doigts)",
-      "url": "audio/generated/db1580011d63a9cba0097894.wav"
-    },
-    {
-      "text": "futuri",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "repas qu'on mange après chaque journée de carême / manger le repas de crépuscule pour quelqu'un qui est en carême",
-      "url": "audio/generated/0b98c3dbd3109fc0e67680cf.wav"
-    },
-    {
-      "text": "futuro",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "crépuscule, coucher du soleil",
-      "url": "audio/generated/f173e195fb4e8b8da58baf37.wav"
-    },
-    {
-      "text": "futuxi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "commettre un lapsus",
-      "url": "audio/generated/2e45dc701abeb52a0009778f.wav"
-    },
-    {
-      "text": "futuxiye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "lapsus",
-      "url": "audio/generated/1e61211654770380944262c2.wav"
-    },
-    {
-      "text": "futuxundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "faire commettre un lapsus",
-      "url": "audio/generated/538e6455563df0a471ca15a0.wav"
-    },
-    {
-      "text": "futuyinkanbaana",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "paresseux",
-      "url": "audio/generated/9e82bce1b93bcafcc8cc219b.wav"
-    },
-    {
-      "text": "fuufu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "traîner",
-      "url": "audio/generated/85aa2df290665ac426dd15bb.wav"
-    },
-    {
-      "text": "fuufunde",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "traînage",
-      "url": "audio/generated/5b612f44610d8c022731a1bc.wav"
-    },
-    {
-      "text": "fuufundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "traîner",
-      "url": "audio/generated/c060dd560f32d1505151e3de.wav"
-    },
-    {
-      "text": "fuuge",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fleur",
-      "url": "audio/generated/516c9fdd6d15209cc1719659.wav"
-    },
-    {
-      "text": "fuugindoora",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/ae3a9f321d83ce81c285aef7.wav"
-    },
-    {
-      "text": "fuugu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "fleurir, mousser",
-      "url": "audio/generated/fe9936e7edaef8b5f54ee200.wav"
-    },
-    {
-      "text": "fuula",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "bon à rien",
-      "url": "audio/generated/f788f3a793d561e05285f72b.wav"
-    },
-    {
-      "text": "fuule",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "siffler béant (être) / siffler / être bouche bée",
-      "url": "audio/generated/db5d97d5e066da0e1cca3a13.wav"
-    },
-    {
-      "text": "fuuleye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "sifflement, béance",
-      "url": "audio/generated/33ead266760981e7b16f3e88.wav"
-    },
-    {
-      "text": "fuumu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "abonder",
-      "url": "audio/generated/fc6d57842fce85a021210dc7.wav"
-    },
-    {
-      "text": "fuumundi",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "abonder (faire), trop (faire), augmenter",
-      "url": "audio/generated/0fc75d323135ed201d3a8777.wav"
-    },
-    {
-      "text": "fuumunte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "abondance, abondamment beaucoup / abondance, abondamment / beaucoup",
-      "url": "audio/generated/2c6c5aa33fd9b45cd3f14ad9.wav"
-    },
-    {
-      "text": "fuumuye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "abondance, augmentation, l'excès",
-      "url": "audio/generated/d99cc3b7d4969a5b2851e28c.wav"
-    },
-    {
-      "text": "fuune",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "albino",
-      "url": "audio/generated/a2bc7cd21e1724216980b05d.wav"
-    },
-    {
-      "text": "fuura",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "mangeoire",
-      "url": "audio/generated/be3bbb2ccbb76e2331bd41ea.wav"
-    },
-    {
-      "text": "fuurakanpinte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "avion",
-      "url": "audio/generated/0b7c59dca08b75f53d97d159.wav"
-    },
-    {
-      "text": "fuure",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "pirogue, bateau, train",
-      "url": "audio/generated/e9bf0a1600e689b3a4c3c357.wav"
-    },
-    {
-      "text": "fuuri",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/1b929582da619c6348d1718d.wav"
-    },
-    {
-      "text": "fuurintaaxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "paresse",
-      "url": "audio/generated/535815be773a34b440be6dac.wav"
-    },
-    {
-      "text": "fuurinte",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "paresseux",
-      "url": "audio/generated/aec192c3244608c609d32362.wav"
-    },
-    {
-      "text": "fuuriye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "paresse déteinte / paresse / déteint",
-      "url": "audio/generated/0a01894649b62eebc923e5e5.wav"
-    },
-    {
-      "text": "fuusa",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "recracher (de l'eau)",
-      "url": "audio/generated/72240b94b9b28afec80a7235.wav"
-    },
-    {
-      "text": "fuuse",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "de couleur fauve, tacheté / animal de couleur ni blanche ni noire",
-      "url": "audio/generated/19da3cebedecb35ccbab9391.wav"
-    },
-    {
-      "text": "fuuta",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/0532ced8fb31fe76a13dd171.wav"
-    },
-    {
-      "text": "fuutanfo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
-      "url": "audio/generated/85bdf18e2a91254e554a87f9.wav"
-    },
-    {
-      "text": "fuute",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "souffler",
-      "url": "audio/generated/55e094ea7cecce992936a0a0.wav"
-    },
-    {
-      "text": "fuuti",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "tiré (être)",
-      "url": "audio/generated/82eb790ce06d4d1d768af312.wav"
-    },
-    {
-      "text": "fuuya",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "lasser, fatiguer",
-      "url": "audio/generated/33d2ac96189a24a10849080f.wav"
-    },
-    {
-      "text": "fuuyanŋe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "vaurien, bon à rien",
-      "url": "audio/generated/33fe9ba9b4152cf51a4abda1.wav"
-    },
-    {
-      "text": "fuuye",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "paresseux (être)",
-      "url": "audio/generated/8b840fae387df9580c03cba6.wav"
-    },
-    {
-      "text": "fuuɲe",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "insecte",
-      "url": "audio/generated/b7e88d9b7837dadad9531907.wav"
-    },
-    {
-      "text": "fuxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "se cacher",
-      "url": "audio/generated/bae4b586e24b1a104ef5f388.wav"
-    },
-    {
-      "text": "fuxu-fuqu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "dirzzle",
-      "url": "audio/generated/693a35483671e5d18bb131fd.wav"
-    },
-    {
-      "text": "fuxu-fuxu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "drizzle (rain)",
-      "url": "audio/generated/dbb4cabeb364d50b85198864.wav"
-    },
-    {
-      "text": "fuŋo",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "dépasser, surpasser; plus grand, plus important",
-      "url": "audio/generated/abd0c032da227b91b997d20e.wav"
-    },
-    {
-      "text": "fuŋu",
-      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "mieux, plus / plus grand, plus important",
-      "url": "audio/generated/de7443a8d84c67d5e5e163c9.wav"
+      "url": "audio/generated/b4747fa9df0078a933326233.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "fuɲanŋe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "fonio",
-      "url": "audio/generated/9770513080a1aac7027bcde7.wav"
+      "url": "audio/generated/9770513080a1aac7027bcde7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuŋo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "dépasser, surpasser; plus grand, plus important",
+      "url": "audio/generated/abd0c032da227b91b997d20e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuŋu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "mieux, plus / plus grand, plus important",
+      "url": "audio/generated/de7443a8d84c67d5e5e163c9.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuqaare",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pauvre, indigent, misérable",
+      "url": "audio/generated/804867d1056d6bb99f66110f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuqe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "secret",
+      "url": "audio/generated/b4658de1fbcdd66b0e8379a0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fura",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fin (la)",
+      "url": "audio/generated/d14c5146fa41cd290d51bd72.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "Furaata",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "Euphrates",
+      "url": "audio/generated/f4f0a38e6baea1d1ae24af70.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fure",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "cadavre",
+      "url": "audio/generated/db8d291e8e208d22b5e0cd86.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furungoore",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "cimetière",
+      "url": "audio/generated/df7cceb28f19f511c465e871.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "être déteint, délavé, passé (couleur) / être découragé, avoir la paresse",
+      "url": "audio/generated/2b798931a1f1f640fa074733.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furuba",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/e1b50a64d02731b4e2f5fb12.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furuja",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "la période pendant laquelle une veuve est soumise à une certaine restriction (veuvage)",
+      "url": "audio/generated/3be3c0681eb4459d79b41692.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furujaaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "veuvage, l'état du",
+      "url": "audio/generated/b484a6894f1a113f23e99685.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furujante",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "veuve en deuil",
+      "url": "audio/generated/c8f69f88739c7d3cd5160966.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furunkunme",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tombe",
+      "url": "audio/generated/86c0c3c7a9b1ff59fecbae83.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furujanbakke",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "veuvage, ( fin de)",
+      "url": "audio/generated/a469745e910e6556a73da05c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furule",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "variété de bois, variété d'encens",
+      "url": "audio/generated/3ee7458fc986e7dde6554713.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furunfunse",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pustule, boutons purulents",
+      "url": "audio/generated/57a85abba1fdd8b02d458197.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furungalle",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "cimetière",
+      "url": "audio/generated/302c4bbec922646ca291bd84.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furuni",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "four",
+      "url": "audio/generated/0ebb3772b1afa6ac5e75cce7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furunpunti",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "sortir brusquement, faire éruption",
+      "url": "audio/generated/5d67743b43a133421ebc5227.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furute",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se lever de bonne heure, une activité tôt le matin",
+      "url": "audio/generated/089d4a340ff4090c0f4059ae.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furuti",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "arracher, déchirer violemment",
+      "url": "audio/generated/8ccb5905db72f41b30c08773.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "furutu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "poumon",
+      "url": "audio/generated/0bbce2df1534103b82713663.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/c02e2c69800ace6994d49a14.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futaade",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "encens",
+      "url": "audio/generated/1e825c292b1e5b16f737721d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futaadi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se parfumer avec de la fumée (d'encens, de plantes médicinales)",
+      "url": "audio/generated/f99f55fc671f166d8ea1a487.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futanpo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "frais de mariage",
+      "url": "audio/generated/2b7ed54128a2580848fcc615.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "transpirer, suer, avoir chaud",
+      "url": "audio/generated/e3b971c8c0cd87a45b4f25c1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futindi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "transpirer (faire)",
+      "url": "audio/generated/f00f9e19e1cb7cefbbb3351e.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "couscous",
+      "url": "audio/generated/2e675a2c9d54c4319d877359.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futtanfo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "sueur, transpiration",
+      "url": "audio/generated/f80fe252e39399a9c512dd5f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futtanyaqe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fiancée",
+      "url": "audio/generated/a830b0eb61f0dafc87dd02c7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "transpiration, sueur",
+      "url": "audio/generated/4fee7eb0965e1abc32f46750.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futti",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "plat de brisures de mil",
+      "url": "audio/generated/76f1758b5ab22493e8cfe67b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futtu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "épouser",
+      "url": "audio/generated/2c3d02bee62ae5fb6c108411.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "rater, manquer (dans la chasse)",
+      "url": "audio/generated/a3d1a4ced32f81b2aaf3342a.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "manquer une cible",
+      "url": "audio/generated/4dcc7e24d05b4afb2e4f3406.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futunxuuɲi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pincer avec les doigts",
+      "url": "audio/generated/f8b746f45eaeb1836b4035f8.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futunxuuɲinde",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pincement (doigts)",
+      "url": "audio/generated/db1580011d63a9cba0097894.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuri",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "repas qu'on mange après chaque journée de carême / manger le repas de crépuscule pour quelqu'un qui est en carême",
+      "url": "audio/generated/0b98c3dbd3109fc0e67680cf.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuro",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "crépuscule, coucher du soleil",
+      "url": "audio/generated/f173e195fb4e8b8da58baf37.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuxi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "commettre un lapsus",
+      "url": "audio/generated/2e45dc701abeb52a0009778f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuxiye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "lapsus",
+      "url": "audio/generated/1e61211654770380944262c2.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuxundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "faire commettre un lapsus",
+      "url": "audio/generated/538e6455563df0a471ca15a0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "futuyinkanbaana",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "paresseux",
+      "url": "audio/generated/9e82bce1b93bcafcc8cc219b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuufu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "traîner",
+      "url": "audio/generated/85aa2df290665ac426dd15bb.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuufunde",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "traînage",
+      "url": "audio/generated/5b612f44610d8c022731a1bc.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuufundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "traîner",
+      "url": "audio/generated/c060dd560f32d1505151e3de.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuge",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fleur",
+      "url": "audio/generated/516c9fdd6d15209cc1719659.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuugindoora",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/ae3a9f321d83ce81c285aef7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuugu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "fleurir, mousser",
+      "url": "audio/generated/fe9936e7edaef8b5f54ee200.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuula",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "bon à rien",
+      "url": "audio/generated/f788f3a793d561e05285f72b.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuule",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "siffler béant (être) / siffler / être bouche bée",
+      "url": "audio/generated/db5d97d5e066da0e1cca3a13.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuleye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "sifflement, béance",
+      "url": "audio/generated/33ead266760981e7b16f3e88.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuumu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "abonder",
+      "url": "audio/generated/fc6d57842fce85a021210dc7.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuumundi",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "abonder (faire), trop (faire), augmenter",
+      "url": "audio/generated/0fc75d323135ed201d3a8777.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuumunte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "abondance, abondamment beaucoup / abondance, abondamment / beaucoup",
+      "url": "audio/generated/2c6c5aa33fd9b45cd3f14ad9.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuumuye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "abondance, augmentation, l'excès",
+      "url": "audio/generated/d99cc3b7d4969a5b2851e28c.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuune",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "albino",
+      "url": "audio/generated/a2bc7cd21e1724216980b05d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuɲe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "insecte",
+      "url": "audio/generated/b7e88d9b7837dadad9531907.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuura",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "mangeoire",
+      "url": "audio/generated/be3bbb2ccbb76e2331bd41ea.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuurakanpinte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "avion",
+      "url": "audio/generated/0b7c59dca08b75f53d97d159.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuure",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "pirogue, bateau, train",
+      "url": "audio/generated/e9bf0a1600e689b3a4c3c357.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuri",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/1b929582da619c6348d1718d.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuriye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "paresse déteinte / paresse / déteint",
+      "url": "audio/generated/0a01894649b62eebc923e5e5.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuurintaaxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "paresse",
+      "url": "audio/generated/535815be773a34b440be6dac.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuurinte",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "paresseux",
+      "url": "audio/generated/aec192c3244608c609d32362.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuusa",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "recracher (de l'eau)",
+      "url": "audio/generated/72240b94b9b28afec80a7235.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuse",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "de couleur fauve, tacheté / animal de couleur ni blanche ni noire",
+      "url": "audio/generated/19da3cebedecb35ccbab9391.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuta",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/0532ced8fb31fe76a13dd171.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuutanfo",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "",
+      "url": "audio/generated/85bdf18e2a91254e554a87f9.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuute",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "souffler",
+      "url": "audio/generated/55e094ea7cecce992936a0a0.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuti",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "tiré (être)",
+      "url": "audio/generated/82eb790ce06d4d1d768af312.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuya",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "lasser, fatiguer",
+      "url": "audio/generated/33d2ac96189a24a10849080f.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuyanŋe",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "vaurien, bon à rien",
+      "url": "audio/generated/33fe9ba9b4152cf51a4abda1.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuuye",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "paresseux (être)",
+      "url": "audio/generated/8b840fae387df9580c03cba6.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "se cacher",
+      "url": "audio/generated/bae4b586e24b1a104ef5f388.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuxu-fuqu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "dirzzle",
+      "url": "audio/generated/693a35483671e5d18bb131fd.wav",
+      "kind": "voice_clone_unreviewed"
+    },
+    {
+      "text": "fuxu-fuxu",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "drizzle (rain)",
+      "url": "audio/generated/dbb4cabeb364d50b85198864.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "ga",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "relateur de dépendance / subordinateur de temps - \"lorsque, quand\" / subordinateur conditionnel - \"si\", en occurrence avec na / desiratif, marque du subjonctif - bénédiction / Indicateur de l'existence d'un constituant focalisé dans la phrase principale / Mais quand il y a de la focalisation dans la phrase dépendante, elle devient la phrase principale en gardant son ga, tandis que la phrase principale va dépendre de la nouvelle principale, marqué aussi par ga / Pourtant, si la phrase dépendante avec l'élément focalisé se présente après la phrase principale, cette dernière perd le ga / subordinateur d'une phrase relative",
-      "url": "audio/generated/f52d63231eb0dbaac689ec91.wav"
+      "url": "audio/generated/f52d63231eb0dbaac689ec91.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "subordonnant imperfectif",
-      "url": "audio/generated/6a20b12fb04b136c7c9e1b48.wav"
+      "url": "audio/generated/6a20b12fb04b136c7c9e1b48.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaada",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "captive de case / moderne de servante",
-      "url": "audio/generated/79a66bd64dfd0744265fa115.wav"
+      "url": "audio/generated/79a66bd64dfd0744265fa115.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "Gaadi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Gad",
-      "url": "audio/generated/2c91ac32ebca1a0428f9b4e3.wav"
+      "url": "audio/generated/2c91ac32ebca1a0428f9b4e3.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaaga",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "vendre, montrer sa marchandise",
-      "url": "audio/generated/53ced57c330bc8b9bb255bc3.wav"
+      "url": "audio/generated/53ced57c330bc8b9bb255bc3.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaagandaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "vendeur, vendeuse",
-      "url": "audio/generated/e02057fad95167e208626e1c.wav"
+      "url": "audio/generated/e02057fad95167e208626e1c.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaagande",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "vente",
-      "url": "audio/generated/0be5be749681098329bade10.wav"
+      "url": "audio/generated/0be5be749681098329bade10.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaagandi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "vendre",
-      "url": "audio/generated/84485b26ab3b2b8e4064e475.wav"
+      "url": "audio/generated/84485b26ab3b2b8e4064e475.wav",
+      "kind": "voice_clone_unreviewed"
     },
     {
       "text": "gaagandifo",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "article, marchandise",
-      "url": "audio/generated/659d7009be801864501e978a.wav"
+      "url": "audio/generated/659d7009be801864501e978a.wav",
+      "kind": "voice_clone_unreviewed"
+    }
+  ],
+  "pending": [
+    {
+      "text": "furaase",
+      "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
+      "francais": "ventre, sein",
+      "url": "audio/generated/8a6fc38f82cbb228e20ca73d.wav"
     },
     {
       "text": "gaara",
