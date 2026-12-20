@@ -121,11 +121,20 @@ const levelStages = practice.buildProgressiveAssessments(foundations, {
       { form: "wuru", french: "courir" },
       { form: "safa", french: "laver" }
     ] },
-    { id: "avance", items: [{ form: "long form", french: "expression" }] }
+    { id: "avance", items: [
+      { form: "soro", french: "chemin" },
+      { form: "gana", french: "travail" },
+      { form: "fanta", french: "chercher" }
+    ] },
+    { id: "maitrise", items: [
+      { form: "kille", french: "protéger" },
+      { form: "yille", french: "construire" },
+      { form: "sille", french: "répondre" }
+    ] }
   ]
 });
 assert.deepEqual(levelStages.slice(3).map(stage => stage.id),
-  ["elementaire-lexique", "intermediaire-lexique"]);
+  ["elementaire-lexique", "intermediaire-lexique", "avance-lexique", "maitrise-lexique"]);
 const elementary = levelStages[3];
 assert.equal(elementary.questions.length, 6,
   "Les traductions françaises ambiguës (deux formes pour « marché ») sont exclues.");
@@ -134,6 +143,12 @@ assert.ok(elementary.questions.every(question =>
 assert.ok(elementary.questions.every(question => question.source === "elementaire"));
 assert.equal(levelStages[4].questions.length, 6);
 assert.ok(levelStages[4].questions.every(question => question.source === "intermediaire"));
+assert.equal(levelStages[5].questions.length, 6);
+assert.ok(levelStages[5].questions.every(question => question.source === "avance"));
+assert.equal(levelStages[6].questions.length, 6);
+assert.ok(levelStages[6].questions.every(question => question.source === "maitrise"));
+assert.match(levelStages[5].title, /Avancé/);
+assert.match(levelStages[6].title, /Maîtrise/);
 assert.deepEqual(practice.buildProgressiveAssessments(foundations, {
   levelLessons: [{ id: "elementaire", items: [
     { form: "mot", french: "sens" },
