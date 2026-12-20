@@ -240,10 +240,18 @@ function buildAttestationIndexes() {
   const createIndex = (items, field, normalize) => {
     const index = new Map();
     for (const item of items || []) {
-      const key = normalize(item?.[field]);
-      if (!key) continue;
-      if (!index.has(key)) index.set(key, []);
-      index.get(key).push(item);
+      const aliases = field === "soninke"
+        ? [
+            item?.[field],
+            ...String(item?.variantes || "").split(/[;,|]/),
+            ...(Array.isArray(item?.alternatives) ? item.alternatives : []),
+          ]
+        : [item?.[field]];
+      const itemKeys = new Set(aliases.map(normalize).filter(Boolean));
+      for (const key of itemKeys) {
+        if (!index.has(key)) index.set(key, []);
+        if (!index.get(key).includes(item)) index.get(key).push(item);
+      }
     }
     return index;
   };
@@ -4734,16 +4742,21 @@ async function loadAllData() {
       try {
         const item = JSON.parse(line);
         if (item.record_type === "entry" && item.soninke && item.francais) {
-          pushEntry({
-            id: item.id,
-            soninke: item.soninke,
-            francais: item.francais,
-            categorie: item.categorie || item.group || "vocabulaire",
-            statut: "a_verifier",
-            variantes: item.variantes || "",
-            exemple_original: "",
-            isCandidate: true,
-          });
+          const seedKey = normalizeLexicalKey(item.soninke);
+          const sameForm = entries.filter(entry => normalizeLexicalKey(entry.soninke) === seedKey);
+          const sameMeaning = sameForm.some(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
+          if (!sameMeaning) {
+            pushEntry({
+              id: item.id,
+              soninke: item.soninke,
+              francais: item.francais,
+              categorie: item.categorie || item.group || "vocabulaire",
+              statut: "a_verifier",
+              variantes: item.variantes || "",
+              exemple_original: "",
+              isCandidate: true,
+            }, { checkVariants: false, allowHomonyms: sameForm.length > 0 });
+          }
         } else if (item.record_type === "sample" && item.soninke && item.french) {
           seedSamples.push({
             id: item.id,
