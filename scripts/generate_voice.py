@@ -111,6 +111,7 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
     # Conserve les validations humaines déjà inscrites dans le manifeste précédent.
     previous_memory_path = ROOT / "data/voice-memory.json"
     previous_audio = {}
+    previous_memory = None
     if previous_memory_path.exists():
         try:
             previous_memory = json.loads(previous_memory_path.read_text(encoding="utf-8"))
@@ -270,8 +271,21 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
         pending = [item for item in pending if key(item["text"]) in approved]
         print(f"File validée : {len(approved)} formes approuvées ; {len(pending)} sans audio exact à générer.")
 
-    if generate and pending:
-        import numpy as np
+    # En mode génération, une file entièrement déjà couverte ne doit jamais
+    # reconstruire ni réécrire le manifeste : il reste strictement inchangé.
+    if generate and not pending:
+        if previous_memory is None:
+            raise RuntimeError(
+                "Aucun nouvel audio à générer, mais la mémoire vocale existante "
+                "est absente ou illisible ; arrêt sans créer de manifeste."
+            )
+        print(
+            f"Aucun nouvel audio à générer ; "
+            f"{len(previous_audio)} entrées préexistantes conservées sans réécriture."
+        )
+        return previous_memory
+
+    if generate and pending:        import numpy as np
         import soundfile as sf
         import torch
         from omnivoice import OmniVoice
