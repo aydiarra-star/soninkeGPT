@@ -262,6 +262,57 @@
     guide: BEGINNER_GUIDES[id] || null
   }));
 
+  // Feuille de route pédagogique des niveaux supérieurs.
+  // Les objectifs décrivent les compétences visées ; les exemples et exercices
+  // ne sont affichés que lorsqu'ils sont soutenus par le corpus validé.
+  const LEVEL_CURRICULA = {
+    elementaire: [
+      ["daily-life", "Vie quotidienne et habitudes", "Élargir le vocabulaire des activités courantes et repérer leur emploi dans des exemples complets.", ["quotidien", "habitude", "activité", "routine"], "verbe|adverbe|nom"],
+      ["family-relations", "Famille et relations sociales", "Préciser les liens familiaux et sociaux à partir des distinctions réellement documentées.", ["parenté", "cousin", "relation", "famille"], "membre_famille|parent"],
+      ["descriptions", "Décrire les personnes et les choses", "Associer les mots descriptifs à leurs noms et observer les accords ou alternances uniquement s'ils sont attestés.", ["description", "couleur", "taille", "qualité", "adjectif"], "adjectif"],
+      ["time-routine", "Temps, fréquence et organisation", "Comprendre les repères temporels et les expressions de fréquence disponibles.", ["fréquence", "moment", "calendrier", "heure", "temps"], "temps|adverbe"],
+      ["travel-places", "Déplacements et environnement", "Enrichir les repères de lieu et de déplacement sans fabriquer de dialogue directionnel.", ["déplacement", "voyage", "chemin", "transport", "lieu"], "locatif|direction|toponyme"],
+      ["commerce-services", "Achats et services", "Reconnaître le vocabulaire commercial et les échanges attestés dans les données.", ["commerce", "achat", "vente", "service", "monnaie"], "commerce|quantitatif|monnaie"],
+      ["question-answer", "Questions et réponses développées", "Étudier les questions et réponses complètes lorsqu'un modèle validé est disponible.", ["question", "réponse", "interrogatif"], "interrogatif|question"],
+      ["reading-elementary", "Lecture de textes courts", "Comprendre un texte court à partir du lexique déjà étudié et des phrases effectivement présentes.", ["lecture", "texte court", "récit"], "texte|phrase|dialogue"]
+    ],
+    intermediaire: [
+      ["verb-system", "Verbes et constructions verbales", "Comparer les emplois verbaux attestés et distinguer les formes sans extrapoler un paradigme.", ["verbe", "action", "aspect", "temps verbal"], "verbe|marqueur|aspect|predicatif"],
+      ["sentence-structure", "Structure de la phrase", "Analyser plusieurs phrases complètes pour repérer les constituants et leurs relations.", ["syntaxe", "sujet", "complément", "ordre des mots"], "syntaxe|phrase"],
+      ["negation-questions", "Négation et interrogation", "Comparer les formes affirmatives, négatives et interrogatives documentées.", ["négation", "interrogation", "question", "négatif"], "negation|interrogatif"],
+      ["possession-number", "Possession et nombre", "Étudier les relations de possession et les variations singulier/pluriel présentes dans le corpus.", ["possession", "pluriel", "singulier", "appartenance"], "possessif|possession|pluriel|numeral"],
+      ["spatial-relations", "Relations spatiales et postpositions", "Comprendre les relations spatiales et les marqueurs associés lorsqu'ils sont attestés.", ["position", "direction", "distance", "espace"], "postposition|locatif|direction"],
+      ["connectors", "Relier les idées", "Identifier les mots de liaison et les relations logiques dans des exemples complets.", ["cause", "conséquence", "opposition", "liaison", "conjonction"], "conjonction|connecteur|particule"],
+      ["dialogue-intermediate", "Dialogues de situations courantes", "Suivre des échanges plus développés à partir de répliques authentifiées.", ["conversation", "dialogue", "échange"], "dialogue|conversation|expression"],
+      ["reading-intermediate", "Compréhension de textes", "Repérer les informations explicites et les liens entre phrases dans des textes disponibles.", ["compréhension", "paragraphe", "texte", "récit"], "texte|phrase"]
+    ],
+    avance: [
+      ["complex-syntax", "Phrases complexes", "Analyser les phrases longues et leurs relations internes à partir de constructions attestées.", ["phrase complexe", "subordonnée", "syntaxe"], "phrase_complexe|syntaxe"],
+      ["subordination", "Enchaînement et subordination", "Étudier les liens entre propositions sans généraliser au-delà des exemples vérifiés.", ["subordination", "proposition", "relative", "complétive"], "subordination|proposition"],
+      ["hypothesis", "Hypothèse et condition", "Repérer les formulations hypothétiques ou conditionnelles lorsqu'elles sont documentées.", ["condition", "hypothèse", "supposition"], "conditionnel|hypothétique"],
+      ["reported-speech", "Discours rapporté et narration", "Comprendre comment un récit rapporte des paroles et organise les événements dans les textes disponibles.", ["discours rapporté", "narration", "récit", "parole"], "discours|narration|proverbe"],
+      ["idioms", "Expressions et locutions", "Interpréter les expressions composées en conservant leur sens attesté et leur contexte.", ["expression", "locution", "idiome", "proverbe"], "expression|locution|syntagme|proverbe"],
+      ["register", "Registres et situations de communication", "Comparer les usages selon les situations uniquement lorsque le contexte est documenté.", ["registre", "formel", "familier", "politesse", "contexte"], "registre|pragmatique|interjection"],
+      ["reading-advanced", "Lecture approfondie", "Analyser le sens global, les reprises et l'organisation d'un texte authentifié.", ["analyse de texte", "argumentation", "récit", "texte"], "texte|proverbe|locution_complexe"]
+    ],
+    maitrise: [
+      ["oral-fluency", "Maîtrise de l'écoute et de l'expression", "Développer une compréhension fine des enregistrements et des échanges complets validés.", ["écoute", "prononciation", "fluidité", "conversation"], "dialogue|conversation|expression"],
+      ["extended-writing", "Production écrite structurée", "Étudier l'organisation de textes longs et préparer une production seulement à partir de modèles linguistiques validés.", ["rédaction", "texte long", "cohérence", "récit"], "texte|narration|phrase_complexe"],
+      ["translation", "Traduction raisonnée", "Comparer les sens, les contextes et les nuances sans imposer d'équivalence hors contexte.", ["traduction", "nuance", "équivalence", "sens"], "expression|locution|syntagme"],
+      ["language-analysis", "Analyse linguistique", "Observer les régularités phonologiques, morphologiques et syntaxiques avec des données concordantes.", ["phonologie", "morphologie", "syntaxe", "ton"], "marqueur|particule|syntaxe|phonologie"],
+      ["variation", "Variantes et diversité des usages", "Identifier les variantes documentées et éviter de mélanger les formes de parlers différents.", ["variante", "dialecte", "parler", "variation"], "variante|dialecte|parler"],
+      ["proverbs-culture", "Proverbes, expressions et contexte culturel", "Comprendre les expressions figées et proverbes avec leur sens et leur contexte lorsqu'ils sont établis.", ["proverbe", "expression figée", "culture", "locution"], "proverbe|locution_complexe|expression"],
+      ["independent-learning", "Autonomie et transmission", "Savoir vérifier une forme, distinguer certitude et hypothèse, puis expliquer les acquis sans créer de formes nouvelles.", ["documentation", "transmission", "enseignement", "analyse"], "terme linguistique|métalangage"]
+    ]
+  };
+
+  const LEVEL_CURRICULUM_LABELS = {
+    elementaire: "Parcours élémentaire",
+    intermediaire: "Parcours intermédiaire",
+    avance: "Parcours avancé",
+    maitrise: "Parcours maîtrise"
+  };
+
   function key(value) {
     return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr")
       .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
@@ -411,7 +462,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, LEVEL_CURRICULA, LEVEL_CURRICULUM_LABELS, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -569,6 +620,27 @@
     </section>`;
   }
 
+  function renderLevelCurriculum() {
+    const core = globalThis.SoninkeAcademyCore;
+    const units = core.LEVEL_CURRICULA[activeLevel] || [];
+    if (!units.length) return "";
+    const items = getCurrentItems();
+    const label = core.LEVEL_CURRICULUM_LABELS[activeLevel] || core.LEVEL_LABELS[activeLevel];
+    const cards = units.map((unit, index) => {
+      const [id, title, objective, terms, categoryPattern] = unit;
+      const matched = core.matchCurriculumItems({ terms, categoryPattern }, items);
+      const content = matched.length
+        ? `<strong>${matched.length} forme(s) associée(s) dans le corpus</strong><p class="setting-info">Les formes sont des points de départ pour l'étude ; les phrases et règles doivent être confirmées séparément.</p>`
+        : '<strong>Contenu linguistique à compléter</strong><p class="setting-info">Aucune forme suffisamment correspondante dans cette catégorie pour le moment. Aucun exemple n’est inventé.</p>';
+      return `<li class="academy-level-unit" data-level-unit="${esc(id)}"><h5>${index + 1}. ${esc(title)}</h5><p>${esc(objective)}</p>${content}</li>`;
+    }).join("");
+    return `<section class="academy-level-curriculum" aria-labelledby="academy-level-curriculum-title">
+      <h3 id="academy-level-curriculum-title">${esc(label)} — ${units.length} unités pédagogiques</h3>
+      <p class="setting-info">Cette feuille de route définit les compétences à travailler. Les formes lexicales ci-dessous sont rattachées au niveau par le classement actuel du corpus ; ce classement reste indicatif. Les exercices, phrases modèles et règles ne sont activés qu’après vérification linguistique.</p>
+      <ol class="academy-level-units">${cards}</ol>
+    </section>`;
+  }
+
   function renderLessons() {
     const host = $("#academy-lessons");
     if (!host) return;
@@ -577,12 +649,13 @@
     const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
     activePage = Math.min(activePage, pageCount - 1);
     const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
+    const roadmap = activeLevel !== "debutant" && activePage === 0 ? renderLevelCurriculum() : "";
     if (!items.length) {
-      host.innerHTML = foundations + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      host.innerHTML = foundations + roadmap + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
       updateProgress();
       return;
     }
-    host.innerHTML = foundations + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
+    host.innerHTML = foundations + roadmap + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
       index += activePage * pageSize;
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
