@@ -39,7 +39,7 @@ Un filtre complémentaire limité à l’Académie écarte désormais ces statut
 
 ## 2. Couverture réelle des 29 leçons débutantes
 
-Les nombres indiquent les formes effectivement sélectionnées pour la leçon et le nombre d’audios dont le gloss français correspond exactement à la traduction lexicale. Les fiches fondamentales (alphabet, identité, pronoms, nombres) sont comptées séparément lorsqu’elles utilisent leurs tableaux dédiés.
+Les nombres indiquent les formes effectivement sélectionnées pour la leçon et le nombre d’enregistrements dont le gloss contient au moins une traduction commune avec l’entrée lexicale, selon la règle de concordance de l’Académie. Les fiches fondamentales (alphabet, identité, pronoms, nombres) sont comptées séparément lorsqu’elles utilisent leurs tableaux dédiés.
 
 | Leçon | Formes sélectionnées | Audios concordants | État |
 | --- | ---: | ---: | --- |
@@ -87,7 +87,6 @@ Les quatre listes sont sélectionnées par forme exacte dans le corpus ; elles n
 Les audios sont proposés uniquement lorsqu’au moins un sens clairement séparé dans leur gloss correspond à la traduction de l’entrée lexicale. Trois conflits distincts sont masqués dans l’Académie et signalés « Audio à vérifier » :
 
 - `yige` : gloss audio « être mangé / manger (être) », gloss lexical « manger » ;
-- `mini` : gloss audio « boire, fumer », gloss lexical « boire » ;
 - `saxa` : gloss audio « lit, couchette », gloss lexical « marché » ;
 - `wori` : gloss audio « bouillir, bouillonner », gloss lexical « voir ».
 
