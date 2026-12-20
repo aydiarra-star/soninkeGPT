@@ -431,7 +431,7 @@
     if (panel?.dataset.mounted === "true" && panel.dataset.signature === signature) return;
     if (!panel) {
       panel = element("section", "academy-progressive-assessment");
-      panel.setAttribute("aria-label", "Évaluations progressives du niveau débutant");
+      panel.setAttribute("aria-label", "Évaluations progressives de l’Académie Soninké");
       curriculum.append(panel);
     }
     panel.dataset.mounted = "true";
