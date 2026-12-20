@@ -86,6 +86,8 @@ console.log("Academy tests: OK");
 const foundations = academy.FOUNDATION_MODULES;
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
 assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
+assert.equal(foundations.find(module => module.id === "alphabet").sounds.length, 26,
+  "Chaque lettre doit avoir un repère de prononciation documenté");
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length
   + foundations.find(module => module.id === "alphabet").consonants.length, 26,
   "L’alphabet de référence comporte 26 lettres");
