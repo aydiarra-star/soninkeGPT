@@ -80,36 +80,38 @@
   ];
 
   const BEGINNER_CURRICULUM = [
-    ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture"],
-    ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture"],
-    ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture"],
-    ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute"],
-    ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire"],
-    ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation"],
-    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations, répondre et adapter la formule à une personne ou à plusieurs.", "conversation"],
-    ["courtesy", "Politesse et vie sociale", "Employer les formules de respect, de remerciement, d’accord et de refus lorsqu’elles sont attestées.", "conversation"],
-    ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire"],
-    ["people", "Présenter une autre personne", "Nommer une personne, donner son identité et comprendre une présentation simple.", "conversation"],
-    ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire"],
-    ["people-description", "Décrire une personne", "Comprendre les mots de base pour parler d’une personne et de ses caractéristiques.", "vocabulaire"],
-    ["home", "La maison et les objets du quotidien", "Nommer les lieux et objets familiers à partir du lexique disponible.", "vocabulaire"],
-    ["food", "Les aliments et les repas", "Reconnaître les aliments, les boissons et les actions simples liées au repas.", "vocabulaire"],
-    ["body-health", "Le corps et les besoins essentiels", "Identifier les parties du corps et comprendre quelques besoins ou états courants.", "vocabulaire"],
-    ["days-time", "Les jours et les moments de la journée", "Se repérer dans la journée, les jours et les expressions de temps disponibles.", "vocabulaire"],
-    ["places", "Le village, la ville et les lieux", "Nommer des lieux proches et comprendre où se trouve une personne ou une chose.", "vocabulaire"],
-    ["directions", "Demander et comprendre un chemin", "Reconnaître les directions et les indications spatiales simples attestées.", "conversation"],
-    ["market", "Le marché et les achats", "Identifier les produits, demander une quantité et comprendre un échange simple sans inventer de prix.", "conversation"],
-    ["verbs", "Les verbes fréquents", "Reconnaître les verbes usuels et leur rôle dans une phrase courte.", "grammaire"],
-    ["sentence-order", "Construire une phrase simple", "Observer l’ordre des constituants de la phrase soninké et distinguer sujet, objet et verbe.", "grammaire"],
-    ["present-future", "Parler d’une action en cours ou à venir", "Découvrir progressivement les marqueurs et formes verbales validés pour le présent et le futur.", "grammaire"],
-    ["negation", "Dire non et exprimer la négation", "Reconnaître les formes négatives dans des exemples validés et comprendre leur portée.", "grammaire"],
-    ["questions", "Poser des questions simples", "Distinguer questions oui/non et questions ouvertes à partir de modèles attestés.", "grammaire"],
-    ["possession", "Exprimer l’appartenance", "Comprendre les relations entre possesseur et nom possédé dans des exemples vérifiés.", "grammaire"],
-    ["singular-plural", "Singulier et pluriel", "Repérer les marques et alternances du nombre sans appliquer une règle unique à tous les noms.", "grammaire"],
-    ["reading", "Lire un court texte guidé", "Réutiliser les lettres, le vocabulaire et les structures déjà étudiés dans un texte adapté.", "lecture"],
-    ["dialogue", "Tenir un premier dialogue", "Enchaîner salutation, présentation, questions simples et prise de congé.", "conversation"],
-    ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation"]
-  ].map(([id, title, objective, skill], index) => ({ id, order: index + 1, title, objective, skill }));
+    ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture", [], "alphabet"],
+    ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture", [], "alphabet"],
+    ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture", [], "alphabet"],
+    ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute", [], "alphabet"],
+    ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire", [], "numbers"],
+    ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation", ["prénom", "nom de famille"], "names"],
+    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], "salutation|interjection"],
+    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], "interjection"],
+    ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire", [], "pronoun"],
+    ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], "nom_propre"],
+    ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire", ["famille", "père", "mère", "parent", "frère", "sœur", "soeur", "fils", "fille", "mari", "épouse", "oncle", "tante", "grand-père", "grand-mère"], "membre_famille|parent"],
+    ["people-description", "Décrire une personne", "Comprendre les mots de base pour parler d’une personne et de ses caractéristiques.", "vocabulaire", ["grand", "petit", "jeune", "vieux", "vieil", "beau", "belle", "fort", "faible"], "adjectif"],
+    ["home", "La maison et les objets du quotidien", "Nommer les lieux et objets familiers à partir du lexique disponible.", "vocabulaire", ["maison", "chambre", "porte", "fenêtre", "toit", "cour", "lit", "chaise", "table", "cuisine", "eau"], "habitation|objet"],
+    ["food", "Les aliments et les repas", "Reconnaître les aliments, les boissons et les actions simples liées au repas.", "vocabulaire", ["manger", "boire", "repas", "riz", "lait", "pain", "viande", "poisson", "eau", "nourriture", "aliment"], "aliment|boisson|repas"],
+    ["body-health", "Le corps et les besoins essentiels", "Identifier les parties du corps et comprendre quelques besoins ou états courants.", "vocabulaire", ["corps", "tête", "œil", "oeil", "main", "pied", "bouche", "oreille", "nez", "malade", "douleur", "faim", "soif"], "partie_du_corps|organe|sante"],
+    ["days-time", "Les jours et les moments de la journée", "Se repérer dans la journée, les jours et les expressions de temps disponibles.", "vocabulaire", ["jour", "nuit", "matin", "soir", "midi", "hier", "aujourd'hui", "demain", "semaine", "mois", "année", "heure"], "temps|jour|date"],
+    ["places", "Le village, la ville et les lieux", "Nommer des lieux proches et comprendre où se trouve une personne ou une chose.", "vocabulaire", ["village", "ville", "pays", "maison", "marché", "école", "mosquée", "route", "gare", "lieu"], "lieu|toponyme"],
+    ["directions", "Demander et comprendre un chemin", "Reconnaître les directions et les indications spatiales simples attestées.", "conversation", ["droite", "gauche", "devant", "derrière", "près", "loin", "ici", "là-bas", "dessus", "dessous"], "direction|position|locatif"],
+    ["market", "Le marché et les achats", "Identifier les produits et les quantités ; aucun prix ou dialogue n’est inventé.", "conversation", ["acheter", "vendre", "marché", "prix", "argent", "combien", "quantité", "cher", "coûter"], "commerce|monnaie|quantitatif"],
+    ["verbs", "Les verbes fréquents", "Reconnaître les verbes usuels et leur rôle dans une phrase courte.", "grammaire", ["aller", "venir", "faire", "dire", "voir", "savoir", "vouloir", "pouvoir", "manger", "boire", "dormir", "parler"], "verbe"],
+    ["sentence-order", "Construire une phrase simple", "Observer l’ordre des constituants à partir de phrases complètes déjà attestées.", "grammaire", [], "phrase|syntaxe"],
+    ["present-future", "Parler d’une action en cours ou à venir", "Découvrir progressivement les marqueurs verbaux du temps uniquement avec des exemples vérifiés.", "grammaire", ["présent", "futur", "maintenant", "demain"], "marqueur|temps_verbal|aspect"],
+    ["negation", "Dire non et exprimer la négation", "Reconnaître les formes négatives dans des exemples validés et comprendre leur portée.", "grammaire", ["négation", "ne pas", "pas", "jamais"], "negation|negatif"],
+    ["questions", "Poser des questions simples", "Distinguer questions oui/non et questions ouvertes à partir de modèles attestés.", "grammaire", ["question", "qui", "quoi", "où", "quand", "comment", "pourquoi", "combien"], "interrogatif|question"],
+    ["possession", "Exprimer l’appartenance", "Comprendre les relations entre possesseur et nom possédé dans des exemples vérifiés.", "grammaire", ["posséder", "appartenir", "mon", "ton", "son", "notre", "votre", "leur"], "possessif|possession"],
+    ["singular-plural", "Singulier et pluriel", "Repérer les marques et alternances du nombre sans appliquer une règle unique à tous les noms.", "grammaire", ["singulier", "pluriel", "plusieurs", "un", "deux"], "pluriel|nombre|numeral"],
+    ["reading", "Lire un court texte guidé", "Réutiliser les mots et structures déjà étudiés ; le texte n’est proposé que s’il existe dans le corpus.", "lecture", [], "phrase|texte"],
+    ["dialogue", "Tenir un premier dialogue", "Enchaîner les actes de communication à partir de répliques déjà présentes dans le corpus.", "conversation", [], "dialogue|conversation|phrase"],
+    ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation", [], ""]
+  ].map(([id, title, objective, skill, terms, categoryPattern], index) => ({
+    id, order: index + 1, title, objective, skill, terms, categoryPattern
+  }));
 
   function key(value) {
     return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr")
@@ -160,6 +162,18 @@
       label: LEVEL_LABELS[level],
       items: eligible.filter(item => item.level === level)
     }));
+  }
+
+  function matchCurriculumItems(lesson, items) {
+    if (!lesson || !Array.isArray(items)) return [];
+    const terms = (lesson.terms || []).map(key).filter(Boolean);
+    let categoryPattern = null;
+    try { if (lesson.categoryPattern) categoryPattern = new RegExp(lesson.categoryPattern, "i"); } catch {}
+    return items.filter(item => {
+      const french = key(item && item.french);
+      const category = key(item && item.category);
+      return terms.some(term => french.includes(term)) || Boolean(categoryPattern && categoryPattern.test(category));
+    });
   }
 
   function gradeAnswer(selected, expected) {
@@ -248,7 +262,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, matchCurriculumItems, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
