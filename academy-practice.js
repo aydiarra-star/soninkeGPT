@@ -57,6 +57,25 @@
     ]);
   }
 
+  function buildNumberReviewQuestions(mistakes) {
+    const source = Array.isArray(mistakes) ? mistakes : [];
+    const seen = new Set();
+    const eligible = [];
+    for (const item of source) {
+      const value = String(item && item.value || "").trim();
+      const form = String(item && item.form || "").trim();
+      const french = String(item && item.french || "").trim();
+      const identity = value + "\\u0000" + normalize(form);
+      if (!value || !form || !french || seen.has(identity)) continue;
+      seen.add(identity);
+      eligible.push({ value, form, french });
+    }
+    return eligible.flatMap(item => [
+      { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : écrivez le nombre en soninké" },
+      { type: "french-to-soninke", prompt: item.french, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : retrouvez la forme soninkée" }
+    ]);
+  }
+
   function grade(answer, expected) {
     return Boolean(normalize(expected)) && normalize(answer) === normalize(expected);
   }
@@ -115,7 +134,7 @@
     };
   }
 
-  return { normalize, buildQuestions, buildNumberQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
+  return { normalize, buildQuestions, buildNumberQuestions, buildNumberReviewQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
 });
 
 (function () {
@@ -340,11 +359,12 @@
     section.append(stage);
     detail.append(section);
 
+    let sessionQuestions = questions.slice();
     let index = 0, correct = 0, attempts = 0, checked = false, mistakes = [];
     function render() {
       stage.replaceChildren();
       checked = false;
-      if (index >= questions.length) {
+      if (index >= sessionQuestions.length) {
         const saved = core.recordAssessment(core.readProgress(), "numbers", { correct, total: attempts, mistakes });
         const persisted = core.saveProgress(saved);
         renderCurriculumOverview();
@@ -355,19 +375,16 @@
         if (mistakes.length) {
           const review = element("button", "btn-secondary", "Réviser mes erreurs");
           review.type = "button";
-          review.addEventListener("click", () => { questions.splice(0, questions.length, ...mistakes.flatMap(item => [
-            { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : écrivez le nombre en soninké" },
-            { type: "french-to-soninke", prompt: item.french, expected: item.form, form: item.form, french: item.french, value: item.value, label: "Révision : retrouvez la forme soninkée" }
-          ])); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
+          review.addEventListener("click", () => { sessionQuestions = core.buildNumberReviewQuestions(mistakes); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
           stage.append(review);
         }
         const restart = element("button", "btn-secondary", "Recommencer");
         restart.type = "button";
-        restart.addEventListener("click", () => { index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
+        restart.addEventListener("click", () => { sessionQuestions = questions.slice(); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
         stage.append(restart);
         return;
       }
-      const question = questions[index];
+      const question = sessionQuestions[index];
       stage.append(element("p", "academy-practice-count", `Exercice ${index + 1} / ${questions.length}`));
       stage.append(element("p", "academy-practice-label", question.label));
       const prompt = element("p", "academy-practice-prompt", question.prompt);
