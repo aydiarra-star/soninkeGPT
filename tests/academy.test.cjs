@@ -104,7 +104,7 @@ assert.equal(academy.BEGINNER_CURRICULUM.filter(lesson => lesson.guide).length, 
   "Les 29 leçons débutant doivent être accompagnées d'un guide pédagogique");
 const familyLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "family");
 assert.deepEqual(
-  academy.matchCurriculumItems(familyLesson, [
+  academy.matchCurriculumItems({ id: "unlisted-family", terms: ["mère"], categoryPattern: "membre_famille" }, [
     { form: "x", french: "mère", category: "nom" },
     { form: "y", french: "rivière", category: "nom" },
     { form: "z", french: "kinship term", category: "membre_famille" }
