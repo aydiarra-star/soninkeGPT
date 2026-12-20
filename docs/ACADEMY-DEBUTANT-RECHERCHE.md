@@ -2,7 +2,7 @@
 
 ## Périmètre ajouté
 
-Le parcours débutant comprend quatre unités : alphabet, présentation du prénom, pronoms sujets et numération. Les unités sont intégrées avant les entrées lexicales déjà classées dans le niveau débutant. Elles ne remplacent ni ne réécrivent le corpus et les audios validés.
+Le parcours débutant comprend 29 leçons organisées de la lecture à la conversation. Quatre fiches fondamentales (alphabet, présentation, pronoms et numération) sont déjà intégrées. Les 29 thèmes possèdent des critères de rattachement au corpus afin d’afficher les formes lexicales disponibles sans inventer d’exemples. Les unités ne remplacent ni ne réécrivent le corpus et les audios validés.
 
 ## Alphabet
 
@@ -67,7 +67,7 @@ Les nombres 6 à 9 et plusieurs nombres intermédiaires ne sont pas complétés 
 
 ## Programme pédagogique débutant étendu
 
-Le niveau débutant est organisé en 29 étapes, dans cet ordre :
+Le niveau débutant est organisé en 29 étapes, dans cet ordre. Les leçons sont sélectionnables dans l’Académie ; lorsqu’un thème correspond à des formes du niveau débutant, celles-ci sont affichées avec leur traduction et leur disponibilité audio. Lorsqu’aucune entrée ne correspond, l’interface indique que le contenu reste à compléter.
 
 1. Lire les voyelles.
 2. Lire les consonnes.
