@@ -272,6 +272,7 @@
   let lessons = [];
   let activeLevel = "debutant";
   let activePage = 0;
+  let activeCurriculumId = "alphabet-vowels";
   let quizItems = [];
   let quizIndex = 0;
   let answered = false;
@@ -319,6 +320,33 @@
     return globalThis.SoninkeAcademyCore.audioCoverage(form, () => exact, () => full, () => partial);
   }
 
+  function renderCurriculumDetail() {
+    const core = globalThis.SoninkeAcademyCore;
+    const lesson = core.BEGINNER_CURRICULUM.find(item => item.id === activeCurriculumId);
+    if (!lesson) return "";
+    const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
+    const matched = core.matchCurriculumItems(lesson, beginnerItems);
+    const moduleId = lesson.id === "numbers" ? "numbers"
+      : lesson.id === "identity" ? "names"
+        : lesson.id === "pronouns" ? "pronouns"
+          : lesson.id.startsWith("alphabet-") || lesson.id === "syllables" || lesson.id === "length-tone" ? "alphabet" : null;
+    const module = moduleId && core.FOUNDATION_MODULES.find(item => item.id === moduleId);
+    const moduleHint = module ? `<p class="setting-info">Cette leçon s’appuie sur la fiche « ${esc(module.title)} » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.</p>` : "";
+    const rows = matched.map(item => {
+      const id = `debutant:${core.key(item.form)}`;
+      const done = progress.completed.includes(id);
+      const coverage = audioState(item.form);
+      const audio = coverage !== "indisponible"
+        ? `<button type="button" class="btn-secondary" data-academy-audio="${esc(item.form)}">Écouter</button>`
+        : '<span class="setting-info">Audio non disponible</span>';
+      return `<li><strong lang="snk">${esc(item.form)}</strong><span> — ${esc(item.french)}</span><div class="academy-lesson-actions">${audio}<button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button></div></li>`;
+    }).join("");
+    const corpus = matched.length
+      ? `<h5>Formes du corpus associées à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
+      : '<p class="setting-info">Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.</p>';
+    return `<article><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${moduleHint}${corpus}<p class="setting-info">Méthode : observez le sens, écoutez les enregistrements disponibles, répétez à voix haute, puis révisez les formes marquées comme acquises.</p></article>`;
+  }
+
   function renderFoundationModules() {
     const modules = globalThis.SoninkeAcademyCore.FOUNDATION_MODULES;
     const alphabet = modules.find(module => module.id === "alphabet");
@@ -353,11 +381,16 @@
         <table><thead><tr><th>Nombre</th><th>Soninké</th><th>Français</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(numbers.note)}</p>
       </details>
-      <details class="academy-lesson">
-        <summary><strong>Parcours complet — 29 leçons progressives</strong></summary>
-        <p class="setting-info">Chaque étape s’appuie sur les mots, expressions et enregistrements validés disponibles dans l’application. Une activité audio n’apparaît que lorsqu’un enregistrement de référence existe.</p>
-        <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => `<li><strong>${lesson.order}. ${esc(lesson.title)}</strong><p>${esc(lesson.objective)}</p></li>`).join("")}</ol>
-      </details>
+      <section class="academy-curriculum" aria-labelledby="academy-curriculum-title">
+        <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
+        <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
+        <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
+          const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
+          const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, beginnerItems).length;
+          return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
+        }).join("")}</ol>
+        <div class="academy-curriculum-detail" aria-live="polite">${renderCurriculumDetail()}</div>
+      </section>
     </section>`;
   }
 
@@ -543,6 +576,12 @@
       });
     });
     $("#academy-lessons")?.addEventListener("click", event => {
+      const curriculumChoice = event.target.closest("[data-curriculum-lesson]");
+      if (curriculumChoice) {
+        activeCurriculumId = curriculumChoice.dataset.curriculumLesson;
+        renderLessons();
+        return;
+      }
       const audio = event.target.closest("[data-academy-audio]");
       if (audio && !audio.disabled && typeof playWordAudio === "function") {
         playWordAudio(audio.dataset.academyAudio, audio);
