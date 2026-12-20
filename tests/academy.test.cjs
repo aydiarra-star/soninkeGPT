@@ -142,3 +142,17 @@ assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map
   "La progression numérique ne doit pas inventer les nombres manquants");
 
 console.log("Academy tests: OK");
+
+
+assert.deepEqual(academy.LEVEL_PATHWAYS.map(pathway => pathway.id),
+  ["elementaire", "intermediaire", "avance", "maitrise"],
+  "Les quatre niveaux après le débutant doivent avoir un parcours défini");
+assert.ok(academy.LEVEL_PATHWAYS.every(pathway =>
+  pathway.purpose && pathway.entry && pathway.completion
+  && pathway.units.length >= 5 && pathway.skills.length >= 3),
+  "Chaque niveau doit préciser son objectif, ses prérequis, ses séquences et ses critères de validation");
+assert.equal(academy.getLevelPathway("elementaire").units.length, 6);
+assert.equal(academy.getLevelPathway("intermediaire").skills.length, 4);
+assert.equal(academy.getLevelPathway("avance").id, "avance");
+assert.equal(academy.getLevelPathway("maitrise").id, "maitrise");
+assert.equal(academy.getLevelPathway("inconnu"), null);

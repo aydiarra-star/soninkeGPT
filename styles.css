@@ -2450,13 +2450,13 @@ svg { display: block; flex-shrink: 0; }
 
 
 /* Exercices interactifs du parcours débutant */
-.academy-practice { margin-top:18px; padding:16px; border:1px solid var(--border); border-radius:12px; background:var(--surface); }
+.academy-practice { margin-top:18px; padding:16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
 .academy-practice h5 { margin:0 0 8px; }
 .academy-practice-start { margin-top:8px; }
 .academy-practice-stage { display:grid; gap:10px; margin-top:14px; }
 .academy-practice-count, .academy-practice-label { margin:0; color:var(--text-muted); font-size:12px; }
 .academy-practice-prompt { margin:0; font-size:20px; font-weight:650; overflow-wrap:anywhere; }
-.academy-practice-input { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--border); border-radius:9px; background:var(--background); color:var(--text); font:inherit; }
+.academy-practice-input { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:9px; background:var(--background); color:var(--text); font:inherit; }
 .academy-practice-feedback, .academy-practice-result { margin:0; font-size:13px; }
 .academy-practice-feedback { color:var(--text-muted); }
 .academy-practice-stage button { justify-self:start; }
@@ -2467,7 +2467,22 @@ svg { display: block; flex-shrink: 0; }
 
 
 /* Tableau de progression du parcours débutant */
-.academy-curriculum-progress { display:grid; gap:7px; margin:12px 0 16px; padding:12px; border:1px solid var(--border); border-radius:10px; }
+.academy-curriculum-progress { display:grid; gap:7px; margin:12px 0 16px; padding:12px; border:1px solid var(--line); border-radius:10px; }
 .academy-curriculum-progress p, .academy-curriculum-progress small { margin:0; color:var(--text-muted); font-size:13px; }
-.academy-curriculum-progress-track { height:9px; overflow:hidden; border-radius:99px; background:var(--border); }
+.academy-curriculum-progress-track { height:9px; overflow:hidden; border-radius:99px; background:var(--line); }
 .academy-curriculum-progress-fill { display:block; height:100%; border-radius:inherit; background:var(--primary); transition:width .2s ease; }
+
+
+/* Feuille de route pédagogique des niveaux supérieurs */
+.academy-level-pathway {
+  margin: 0 0 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.academy-level-pathway h3 { margin: 0 0 8px; }
+.academy-level-pathway h4 { margin: 12px 0 6px; }
+.academy-level-pathway p { line-height: 1.5; }
+.academy-level-pathway ol,
+.academy-level-pathway ul { margin: 6px 0 10px; padding-left: 22px; }
+.academy-level-pathway li { margin: 4px 0; line-height: 1.45; }
