@@ -19,6 +19,42 @@ assert.deepEqual(questions.map(question => question.type),
 assert.deepEqual(questions.slice(0, 2).map(question => question.expected), ["eau", "ji"]);
 assert.equal(practice.buildQuestions([], 10).length, 0);
 assert.equal(practice.buildQuestions([{ form: "mot", french: "mot" }], 1).length, 2);
+
+const foundations = [
+  { id: "alphabet", sounds: [
+    ["a", "a", "Alla", "Dieu"], ["ɲ", "gn / ny", "ɲogome", "chameau"],
+    ["ŋ", "ng", "fanŋe", "fleuve"], ["b", "b", "barama", "marmite"]
+  ] },
+  { id: "numbers", numbers: [
+    { value: "0", forms: ["xafu", "duuro"], french: "zéro", status: "à confirmer" },
+    { value: "1", forms: ["baane"], french: "un" },
+    { value: "2", forms: ["fillo"], variants: ["filli", "hillo"], french: "deux" },
+    { value: "100", forms: ["kame"], variants: ["keme"], french: "cent" }
+  ] }
+];
+const stages = practice.buildProgressiveAssessments(foundations, {
+  numberSampleSize: 10, finalAlphabetSize: 2, finalNumberSize: 4
+});
+assert.deepEqual(stages.map(stage => stage.id), ["alphabet", "numbers", "final"]);
+assert.equal(stages[0].questions.length, 4,
+  "L’évaluation alphabétique utilise les exemples déjà associés aux graphèmes.");
+assert.ok(stages[0].questions.every(question =>
+  question.options.includes(question.expected) && question.options.length >= 2));
+assert.ok(stages[0].questions.some(question => question.expected === "ɲ"));
+assert.ok(stages[0].questions.some(question => question.expected === "ŋ"),
+  "ɲ et ŋ restent deux réponses distinctes.");
+assert.equal(stages[1].questions.length, 4,
+  "Deux directions d’association sont générées pour chaque nombre admissible.");
+assert.ok(stages[1].questions.every(question => !question.prompt.includes("zéro")
+  && !question.expected.includes("xafu") && !question.expected.includes("duuro")),
+  "Le zéro non confirmé reste exclu des évaluations.");
+assert.ok(stages[1].questions.every(question =>
+  question.expected !== "filli" && question.expected !== "hillo" && question.expected !== "keme"),
+  "Les variantes ne remplacent jamais la forme principale dans le corrigé.");
+assert.equal(stages[2].questions.length, 6);
+assert.deepEqual(practice.buildProgressiveAssessments([]), [],
+  "Aucune évaluation ne doit être fabriquée en l’absence de fiches de référence.");
+
 console.log("academy-practice: tests passed");
 
 const storageData = new Map();
