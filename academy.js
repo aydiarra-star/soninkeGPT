@@ -97,6 +97,190 @@
     }
   ];
 
+  // Programme détaillé des niveaux : compétences et activités, sans fabriquer de formes soninkées.
+  const LEVEL_LESSON_PLANS = {
+  "elementaire": [
+    [
+      "Révision de l’alphabet et de la lecture",
+      "Lire les graphèmes, distinguer les voyelles et consonnes et repérer les lettres propres à l’orthographe soninké.",
+      "Graphèmes et sons validés; syllabes déjà attestées; lecture guidée de formes du corpus.",
+      "Lecture à voix haute uniquement avec les enregistrements de référence disponibles.",
+      "Lecture exacte des formes étudiées; aucune prononciation générée."
+    ],
+    [
+      "Se présenter et présenter quelqu’un",
+      "Réutiliser les éléments confirmés pour identifier une personne et présenter son prénom et son nom.",
+      "Lexique de l’identité; modèles de présentation confirmés; repérage des pronoms sans généralisation.",
+      "Reconnaissance, association forme-sens et répétition audio si disponible.",
+      "Réponses fondées sur les modèles confirmés de l’Académie."
+    ],
+    [
+      "Famille et entourage",
+      "Comprendre et classer les termes familiaux déjà validés, en distinguant les relations documentées.",
+      "Lexique familial; distinctions de parenté attestées; variantes à conserver séparément.",
+      "Classement thématique et compréhension de fiches lexicales.",
+      "Aucune relation familiale déduite d’un terme non confirmé."
+    ],
+    [
+      "Nombres et quantités",
+      "Reconnaître les nombres validés et distinguer les variantes enregistrées.",
+      "Nombres confirmés; variantes graphiques; lecture et reconnaissance des valeurs disponibles.",
+      "Association nombre-forme et révision espacée.",
+      "Les valeurs absentes de la série restent signalées comme non étudiées."
+    ],
+    [
+      "Vie quotidienne et environnement",
+      "Étendre le vocabulaire des objets, lieux et activités à partir des entrées contrôlées du lexique.",
+      "Objets et lieux; activités quotidiennes; regroupement par catégories attestées.",
+      "Recherche lexicale, reconnaissance et réemploi des formes composées déjà présentes.",
+      "Pas de phrase libre produite par substitution de mots."
+    ],
+    [
+      "Comprendre des messages courts",
+      "Lire et comprendre des expressions et phrases complètes déjà validées.",
+      "Lecture de modèles; repérage des mots connus; compréhension globale sans extrapolation grammaticale.",
+      "Questions de compréhension sur les contenus publiés.",
+      "Seuls les textes dont chaque forme et traduction sont validées sont évalués."
+    ]
+  ],
+  "intermediaire": [
+    [
+      "Consolider la structure de la phrase",
+      "Analyser l’ordre des constituants dans les phrases complètes confirmées.",
+      "Sujet et marqueurs; objet; forme verbale; comparaison de modèles attestés.",
+      "Repérage des constituants dans des phrases publiées.",
+      "Aucune permutation ni substitution non attestée."
+    ],
+    [
+      "Actions, temps et aspect",
+      "Comparer les constructions temporelles effectivement documentées.",
+      "Action en cours; futur lointain; imminence; limites entre formes confirmées et hypothèses.",
+      "Classement des modèles selon leur sens français validé.",
+      "Les catégories ne sont enseignées que si les modèles correspondants sont validés."
+    ],
+    [
+      "Négation en contexte",
+      "Reconnaître les constructions négatives confirmées et leurs contextes d’emploi.",
+      "Impératif négatif; autres formes négatives à reconnaître; comparaison avec modèles affirmatifs sûrs.",
+      "Identification et comparaison guidées; production seulement pour les modèles traduits avec certitude.",
+      "Les formes sans traduction complète restent en reconnaissance passive."
+    ],
+    [
+      "Questions et réponses",
+      "Comprendre les formes interrogatives complètes lorsque des paires question-réponse fiables sont disponibles.",
+      "Inventaire des formes; vérification de phrases complètes; distinction entre mot interrogatif isolé et question.",
+      "Compréhension de paires validées, sans dialogue fabriqué.",
+      "La production est désactivée tant qu’un modèle complet n’est pas confirmé."
+    ],
+    [
+      "Possession et nombre",
+      "Étudier les relations de possession et les variations de nombre à partir d’exemples concordants.",
+      "Possessifs; relations entre possesseur et possédé; singulier/pluriel documenté.",
+      "Repérage dans des exemples validés et comparaison de formes.",
+      "Pas de paradigme reconstruit à partir de mots isolés."
+    ],
+    [
+      "Lire et restituer un échange",
+      "Comprendre un dialogue ou texte court suivi et restituer uniquement les informations explicites.",
+      "Textes authentifiés; vocabulaire connu; liens entre propositions déjà attestés.",
+      "Questions de compréhension et résumé français contrôlé.",
+      "Pas de dialogue pédagogique inventé."
+    ]
+  ],
+  "avance": [
+    [
+      "Syntaxe et enchaînement",
+      "Analyser les phrases longues et leurs relations internes à partir de données complètes.",
+      "Constituants; enchaînement; subordination si attestée; comparaison de structures.",
+      "Annotation de textes authentifiés et analyse guidée.",
+      "Aucune règle générale tirée d’un exemple unique."
+    ],
+    [
+      "Expressions, locutions et proverbes",
+      "Interpréter les expressions figées en tenant compte du sens et du contexte établis.",
+      "Expressions multi-mots; sens contextuel; variantes; proverbes documentés.",
+      "Association expression-contexte et interprétation contrôlée.",
+      "Une interprétation culturelle non confirmée est exclue."
+    ],
+    [
+      "Registres et situations",
+      "Comparer les usages selon les contextes réellement documentés.",
+      "Formules de politesse; interjections; registres; contexte d’énonciation.",
+      "Classement d’exemples authentifiés par situation.",
+      "Pas d’étiquette familier/formel sans preuve contextuelle."
+    ],
+    [
+      "Récit et explication",
+      "Comprendre l’organisation d’un récit ou d’une explication à partir de textes validés.",
+      "Chronologie; reprises; informations explicites; connecteurs attestés.",
+      "Analyse de texte et restitution structurée en français.",
+      "La production soninkée longue attend des modèles suffisants."
+    ],
+    [
+      "Compréhension orale approfondie",
+      "Comprendre des enregistrements authentiques et distinguer les formes réellement prononcées.",
+      "Écoute intégrale; segments disponibles; comparaison audio/graphie; variantes.",
+      "Écoute et identification uniquement avec audios validés.",
+      "Aucun audio synthétique ni prononciation reconstruite."
+    ],
+    [
+      "Reformulation et traduction contextualisée",
+      "Comparer les sens et les nuances sans imposer d’équivalence hors contexte.",
+      "Sens principaux; polysémie; expressions; contexte de la phrase.",
+      "Choix de traduction motivé et reformulation française.",
+      "Les traductions incertaines sont marquées et non notées."
+    ]
+  ],
+  "maitrise": [
+    [
+      "Lecture critique de documents authentiques",
+      "Analyser des textes longs en séparant compréhension, interprétation et incertitude lexicale.",
+      "Textes authentifiés; vocabulaire; structure; références explicites.",
+      "Dossier de lecture avec justification des interprétations.",
+      "Les passages ambigus restent explicitement ambigus."
+    ],
+    [
+      "Écoute et interaction soutenue",
+      "Comprendre des échanges naturels et suivre plusieurs tours de parole.",
+      "Enregistrements de référence; segmentation; tours de parole; variantes attestées.",
+      "Écoute détaillée et restitution du contenu.",
+      "Interaction orale évaluée seulement avec corpus de dialogues suffisant."
+    ],
+    [
+      "Nuances et contexte culturel",
+      "Étudier les proverbes et expressions avec leurs usages et contextes documentés.",
+      "Locutions; proverbes; contexte; sens littéral et sens établi.",
+      "Analyse contextualisée de cas attestés.",
+      "Aucune explication culturelle spéculative."
+    ],
+    [
+      "Écriture structurée",
+      "Observer l’organisation des textes écrits et préparer des productions guidées par des modèles validés.",
+      "Cohérence; progression; reprises; structures longues attestées.",
+      "Plan, analyse de modèle et rédaction guidée lorsque les patrons sont disponibles.",
+      "Pas de correction automatique fondée sur une grammaire non validée."
+    ],
+    [
+      "Traduction et médiation",
+      "Traduire en préservant le sens, le registre et les limites de l’information disponible.",
+      "Équivalences; polysémie; expressions; contexte et variantes.",
+      "Traduction commentée et comparaison de solutions attestées.",
+      "Les alternatives non vérifiées ne sont pas présentées comme équivalentes."
+    ],
+    [
+      "Variation et autonomie linguistique",
+      "Distinguer les variantes documentées et savoir qualifier le degré de certitude d’une forme.",
+      "Variantes régionales; graphies; provenance interne; certitude et validation.",
+      "Audit d’une fiche lexicale et justification des choix.",
+      "Ne jamais fusionner deux variantes sans preuve."
+    ]
+  ]
+};
+
+  function getLevelLessonPlan(level) {
+    return LEVEL_LESSON_PLANS[level] || [];
+  }
+
   function getLevelPathway(level) {
     return LEVEL_PATHWAYS.find(pathway => pathway.id === level) || null;
   }
@@ -620,7 +804,7 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -803,6 +987,17 @@
     </section>`;
   }
 
+  function renderLevelLessonPlan(level) {
+    const core = globalThis.SoninkeAcademyCore;
+    const units = core.getLevelLessonPlan(level);
+    if (!units.length) return "";
+    const cards = units.map((unit, index) => {
+      const [title, objective, sequence, activity, gate] = unit;
+      return `<article class="academy-level-unit"><h4>${index + 1}. ${esc(title)}</h4><p><strong>Objectif :</strong> ${esc(objective)}</p><p><strong>Contenu :</strong> ${esc(sequence)}</p><p><strong>Activité :</strong> ${esc(activity)}</p><p class="setting-info"><strong>Condition de validation :</strong> ${esc(gate)}</p></article>`;
+    }).join("");
+    return `<section class="academy-level-plan" aria-label="Leçons détaillées du niveau ${esc(core.LEVEL_LABELS[level])}"><h3>Programme détaillé — ${esc(core.LEVEL_LABELS[level])}</h3><p class="setting-info">Chaque unité progresse à partir du lexique, des exemples et des audios validés. Les contenus non confirmés restent en attente et ne sont pas transformés en exercices de production.</p><div class="academy-level-plan-list">${cards}</div></section>`;
+  }
+
   function renderLevelPathway(pathway, availableCount) {
     if (!pathway) return "";
     const list = values => values.map(value => `<li>${esc(value)}</li>`).join("");
@@ -823,7 +1018,7 @@
     if (!host) return;
     const items = getCurrentItems();
     const pathway = globalThis.SoninkeAcademyCore.getLevelPathway(activeLevel);
-    const pathwayHtml = renderLevelPathway(pathway, items.length);
+    const pathwayHtml = renderLevelPathway(pathway, items.length) + (activeLevel !== "debutant" ? renderLevelLessonPlan(activeLevel) : "");
     const pageSize = 12;
     const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
     activePage = Math.min(activePage, pageCount - 1);

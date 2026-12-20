@@ -231,3 +231,18 @@ assert(["bahaade", "bahe", "bojon"].every(form => academy.CURRICULUM_FORM_SETS.h
 assert(["bajungu", "xati ke"].every(form => academy.CURRICULUM_FORM_SETS.food.includes(form)));
 assert.equal(academy.audioGlossCompatible("drap, couvre-lit", "drap, couvre-lit"), true);
 assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs bouilli"), true);
+
+
+// Les quatre niveaux supérieurs disposent chacun de six unités structurées.
+assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]);
+for (const level of academy.LEVELS.slice(1)) {
+  const units = academy.getLevelLessonPlan(level);
+  assert.equal(units.length, 6, `Le niveau ${level} doit proposer six unités détaillées`);
+  assert.ok(units.every(unit => Array.isArray(unit) && unit.length === 5 && typeof unit[0] === "string" && unit[0].trim().length > 0 && unit.slice(1).every(value => typeof value === "string" && value.trim().length > 20)),
+    `Chaque unité ${level} doit contenir objectif, contenu, activité et condition de validation`);
+  assert.ok(units.every(unit => !/exemple soninké inventé|phrase soninkée libre/i.test(unit.join(" "))),
+    `Le programme ${level} ne doit pas introduire de contenu linguistique non validé`);
+}
+assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
+  "Le parcours débutant existant ne doit pas être remplacé par le nouveau programme");
+assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
