@@ -407,9 +407,9 @@ assert(!js.includes('Traduction du dictionnaire · à confirmer'), 'Les statuts 
 // Groupes Sénégal : importés dans le corpus comme candidats, sans exposer la provenance.
 const seedPath = 'data/seed/soninke-senegal-groups-v1.jsonl';
 const seedRows = fs.readFileSync(seedPath, 'utf8').trim().split(/\r?\n/).map(line => JSON.parse(line));
-assert.equal(seedRows.length, 281, 'Le lot initial doit contenir les 281 formes et expressions préparées');
-assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 170);
-assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 111);
+assert.equal(seedRows.length, 273, 'Le lot initial doit contenir les 273 formes et expressions préparées');
+assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 163);
+assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 110);
 assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
 assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
 assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
