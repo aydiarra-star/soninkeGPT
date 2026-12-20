@@ -362,22 +362,82 @@
     },
     {
       id: "numbers",
-      title: "4. Compter : formes validées",
+      title: "4. Compter et comprendre les nombres",
       numbers: [
+        { value: "0", forms: ["xafu", "duuro"], french: "zéro", status: "à confirmer", note: "Deux formes sont rapportées, mais leur distinction et leur emploi exact doivent être confirmés avant une évaluation." },
         { value: "1", forms: ["baane"], french: "un" },
-        { value: "2", forms: ["Filli", "Fillo"], french: "deux" },
-        { value: "3", forms: ["Sikki", "Sikko"], french: "trois" },
-        { value: "4", forms: ["Naxati", "Naxato"], french: "quatre" },
-        { value: "5", forms: ["Karagi", "Karago"], french: "cinq" },
-        { value: "10", forms: ["tanmi", "tanmu"], french: "dix" },
-        { value: "20", forms: ["tanpille", "tanfille"], french: "vingt" },
+        { value: "2", forms: ["fillo"], variants: ["filli", "hillo"], french: "deux" },
+        { value: "3", forms: ["sikko"], variants: ["sikki"], french: "trois" },
+        { value: "4", forms: ["naxato"], variants: ["naxati"], french: "quatre" },
+        { value: "5", forms: ["karago"], variants: ["karagi"], french: "cinq" },
+        { value: "6", forms: ["tunmu"], variants: ["tunmi"], french: "six" },
+        { value: "7", forms: ["ɲeru"], variants: ["ñeru"], french: "sept" },
+        { value: "8", forms: ["segu"], variants: ["seegu", "segi"], french: "huit" },
+        { value: "9", forms: ["kabu"], variants: ["kabi"], french: "neuf" },
+        { value: "10", forms: ["tanmu"], variants: ["tanmi"], french: "dix" },
+        { value: "11", forms: ["tanmu do baane"], french: "onze" },
+        { value: "12", forms: ["tanmu do fillo"], french: "douze" },
+        { value: "13", forms: ["tanmu do sikko"], french: "treize" },
+        { value: "14", forms: ["tanmu do naxato"], french: "quatorze" },
+        { value: "15", forms: ["tanmu do karago"], french: "quinze" },
+        { value: "16", forms: ["tanmu do tunmu"], french: "seize" },
+        { value: "17", forms: ["tanmu do ɲeru"], french: "dix-sept" },
+        { value: "18", forms: ["tanmu do segu"], french: "dix-huit" },
+        { value: "19", forms: ["tanmu do kabu"], french: "dix-neuf" },
+        { value: "20", forms: ["tanpille"], french: "vingt" },
+        { value: "30", forms: ["tanjikke"], french: "trente" },
         { value: "40", forms: ["tannaxate"], french: "quarante" },
+        { value: "50", forms: ["tankarage"], french: "cinquante" },
         { value: "60", forms: ["tandume"], french: "soixante" },
-        { value: "100", forms: ["kame", "keme"], french: "cent" },
+        { value: "70", forms: ["tanɲere", "tanñere"], french: "soixante-dix" },
+        { value: "80", forms: ["tansege"], french: "quatre-vingts" },
+        { value: "90", forms: ["tankabe"], french: "quatre-vingt-dix" },
+        { value: "100", forms: ["kame"], variants: ["keme"], french: "cent" },
         { value: "200", forms: ["kamo filli"], french: "deux cents" },
-        { value: "1 000", forms: ["wujune"], french: "mille" }
+        { value: "300", forms: ["kamo sikki"], french: "trois cents" },
+        { value: "400", forms: ["kamo naxati"], french: "quatre cents" },
+        { value: "500", forms: ["kamo karagi"], french: "cinq cents" },
+        { value: "600", forms: ["kamo tunmi"], french: "six cents" },
+        { value: "700", forms: ["kamo ɲeeri"], french: "sept cents" },
+        { value: "800", forms: ["kamo seegi"], french: "huit cents" },
+        { value: "900", forms: ["kamo kabi"], french: "neuf cents" },
+        { value: "1 000", forms: ["wujune"], french: "mille" },
+        { value: "2 000", forms: ["wujunu filli"], french: "deux mille" }
       ],
-      note: "Les formes peuvent varier selon les parlers. Apprends les variantes affichées sans les mélanger. Les nombres non confirmés dans le référentiel du projet restent en attente de validation avant leur enseignement."
+      compositionRules: [
+        {
+          title: "Former les nombres de 11 à 19",
+          explanation: "La dizaine tanmu est suivie de do puis du nombre de 1 à 9.",
+          examples: ["11 = tanmu do baane", "15 = tanmu do karago", "19 = tanmu do kabu"]
+        },
+        {
+          title: "Former les nombres entre les dizaines",
+          explanation: "La dizaine est suivie de do puis de l’unité. Les multiples de dix gardent leur graphie propre.",
+          examples: ["21 = tanpille do baane", "25 = tanpille do karago", "99 = tankabe do kabu"]
+        },
+        {
+          title: "Former les centaines",
+          explanation: "Cent se dit kame. À partir de deux cents, le modèle documenté emploie kamo suivi de la forme numérique correspondante.",
+          examples: ["100 = kame", "200 = kamo filli", "500 = kamo karagi"]
+        },
+        {
+          title: "Former les milliers",
+          explanation: "Mille se dit wujune. Les formes composées au-delà de mille suivent les modèles documentés, sans extrapolation automatique.",
+          examples: ["1 000 = wujune", "2 000 = wujunu filli", "1 234 = wujune do kamo filli do tanjikke do naxato"]
+        }
+      ],
+      learningSequence: [
+        "Reconnaître les chiffres de 0 à 9 et associer chaque nombre à sa forme soninkée.",
+        "Mémoriser les nombres de 1 à 10, puis construire 11 à 19 avec le modèle documenté.",
+        "Apprendre les dizaines de 20 à 90 et former les nombres intermédiaires.",
+        "Découvrir les centaines de 100 à 900 et les formes de mille.",
+        "Lire un nombre écrit en chiffres et retrouver sa forme soninkée documentée.",
+        "Comparer, classer et compter des quantités avec les formes dont l’emploi est confirmé."
+      ],
+      note: "Les formes principales suivent l’orthographe latine de référence. Les variantes présentes dans les ressources sont conservées côte à côte pour comparaison, sans être déclarées automatiquement interchangeables. Le zéro reste en attente de clarification. Les formes des nombres abstraits ne doivent pas être confondues avec le comptage concret après un nom.",
+      countingNote: "Le comptage concret des objets peut employer des constructions différentes du simple énoncé abstrait d’un nombre. Les modèles et variations régionales doivent être validés séparément avant de proposer des exercices de production.",
+      arithmeticNote: "Les premiers exercices peuvent porter sur la reconnaissance des chiffres, l’ordre croissant et décroissant, les quantités illustrées et les opérations écrites avec des chiffres. Les mots soninkés pour les opérations ne sont pas inventés."
+
     }
   ];
 
@@ -998,8 +1058,13 @@
       </details>
       <details class="academy-lesson">
         <summary><strong>${esc(numbers.title)}</strong></summary>
-        <table><thead><tr><th>Nombre</th><th>Soninké</th><th>Français</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>Nombre</th><th>Forme de référence</th><th>Variantes relevées</th><th>Français</th><th>État</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td lang="snk">${(item.variants || []).map(esc).join(" / ") || "—"}</td><td>${esc(item.french)}</td><td>${esc(item.status || "forme présentée")}</td></tr>`).join("")}</tbody></table>
+        <h5>Règles de composition</h5>
+        ${numbers.compositionRules.map(rule => `<article class="academy-number-rule"><strong>${esc(rule.title)}</strong><p>${esc(rule.explanation)}</p><ul>${rule.examples.map(example => `<li lang="snk">${esc(example)}</li>`).join("")}</ul></article>`).join("")}
+        <h5>Progression des apprentissages</h5><ol>${numbers.learningSequence.map(step => `<li>${esc(step)}</li>`).join("")}</ol>
         <p class="setting-info">${esc(numbers.note)}</p>
+        <p class="setting-info">${esc(numbers.countingNote)}</p>
+        <p class="setting-info">${esc(numbers.arithmeticNote)}</p>
       </details>
       <section class="academy-curriculum" aria-labelledby="academy-curriculum-title">
         <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
