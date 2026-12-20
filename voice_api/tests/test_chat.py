@@ -43,7 +43,8 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(payload["answer"], "Réponse prudente.")
         self.assertEqual(payload["provider_used"], "groq")
         self.assertTrue(payload["corpus_context_used"])
-        self.assertEqual(payload["sources"][0]["id"], "entry-1")
+        self.assertNotIn("sources", payload)
+        self.assertNotIn("web_sources", payload)
         request = urlopen.call_args.args[0]
         self.assertEqual(request.full_url, "https://api.groq.com/openai/v1/chat/completions")
         self.assertEqual(request.get_header("Authorization"), "Bearer test-groq-key")
@@ -53,6 +54,8 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertNotIn("max_tokens", body)
         self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
         self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
+        self.assertIn("Ne cite jamais de source", body["messages"][0]["content"])
+        self.assertNotIn("Contexte récupéré du corpus local (données, statuts et provenance)", body["messages"][0]["content"])
 
     def test_general_mode_uses_corpus_context_for_short_lexical_queries(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
@@ -97,6 +100,8 @@ class ChatEndpointTests(unittest.TestCase):
             )
         self.assertEqual(response.status_code, 200)
         self.assertFalse(response.json()["web_search_enabled"])
+        self.assertNotIn("web_sources", response.json())
+        self.assertNotIn("sources", response.json())
         self.assertIn("désactivée", response.json()["warning"])
         self.assertEqual(urlopen.call_count, 1)
         self.assertIn("api.groq.com", urlopen.call_args.args[0].full_url)
