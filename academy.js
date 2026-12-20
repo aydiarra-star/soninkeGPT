@@ -562,7 +562,65 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+
+  const GRAMMAR_LESSONS = {
+    "sentence-order": {
+      status: "available",
+      title: "Construire une phrase avec un objet",
+      explanation: "Les modèles confirmés montrent le sujet, le marqueur de construction, l’objet et la forme verbale. Observe l’ordre des éléments sans déplacer les mots.",
+      models: [
+        { form: "nke yi maro yigane kootasu", french: "Je mange du riz tous les jours.", note: "Sujet + marqueur yi + objet maro + forme verbale yigane + repère kootasu." },
+        { form: "nke do maro ke yigaye ni ya me", french: "Je suis en train de manger le riz.", note: "Sujet + marqueur do + objet maro ke + forme verbale yigaye + terminaison ni ya me." }
+      ],
+      practice: "Lis les deux modèles et repère le sujet, le marqueur et l’objet. Ne crée pas une nouvelle phrase en remplaçant librement les mots : les accords et les particules doivent rester confirmés."
+    },
+    "action-time": {
+      status: "available",
+      title: "Parler d’une action en cours ou à venir",
+      explanation: "Le référentiel distingue l’action en cours, le futur lointain et l’action imminente. Les marqueurs ne sont pas interchangeables dans leur sens temporel.",
+      models: [
+        { form: "nke yi yigene", french: "Je mange.", note: "yi marque ici une action en cours." },
+        { form: "a yi terene", french: "Il marche.", note: "Même construction avec le sujet a." },
+        { form: "nke rini daga", french: "Je partirai plus tard.", note: "rini marque le futur lointain." },
+        { form: "nke fayi rini daga", french: "Je suis sur le point de partir.", note: "fayi rini exprime l’imminence." }
+      ],
+      practice: "Compare les quatre modèles. Repère yi, rini et fayi rini, puis explique la différence de sens en français. Les formes sont à apprendre telles qu’elles sont affichées."
+    },
+    negation: {
+      status: "available",
+      title: "Exprimer la négation",
+      explanation: "Le référentiel confirme plusieurs constructions négatives. La négation de l’impératif et celle du futur proche sont présentées séparément.",
+      models: [
+        { form: "maxa daga", french: "Ne pars pas.", note: "Impératif négatif : maxa précède le verbe." },
+        { form: "anke n'ti rini daga", french: "Construction négative du futur proche.", note: "Forme confirmée avec n'ti rini ; la traduction phrase par phrase reste à valider." },
+        { form: "anke n'taxa rini daga", french: "Variante négative du futur proche.", note: "Variante confirmée avec n'taxa rini ; ne pas la confondre avec la forme en n'ti." }
+      ],
+      practice: "Distingue l’interdiction maxa daga des deux constructions négatives du futur. Les deux dernières sont à reconnaître pour le moment ; aucune traduction détaillée n’est imposée."
+    },
+    questions: {
+      status: "pending",
+      title: "Poser des questions",
+      explanation: "Les formes interrogatives isolées ne suffisent pas à enseigner une question complète. Des modèles soninké-français complets doivent être confirmés avant de publier cette leçon.",
+      models: [],
+      practice: ""
+    },
+    possession: {
+      status: "pending",
+      title: "Exprimer l’appartenance",
+      explanation: "Aucune construction complète suffisamment confirmée n’est encore prête pour cette leçon. Elle reste au programme sans exercice de production.",
+      models: [],
+      practice: ""
+    },
+    pronouns: {
+      status: "pending",
+      title: "Employer les pronoms dans une phrase",
+      explanation: "Les séries de pronoms et leurs graphies présentent encore des divergences entre les ressources du projet. Les tableaux de base restent consultables, mais les exercices grammaticaux sont suspendus jusqu’à leur réconciliation.",
+      models: [],
+      practice: ""
+    }
+  };
+
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -623,6 +681,23 @@
     return globalThis.SoninkeAcademyCore.audioCoverage(form, () => exact, () => full, () => partial);
   }
 
+  function renderGrammarLesson(lessonId) {
+    const grammar = globalThis.SoninkeAcademyCore.GRAMMAR_LESSONS[lessonId];
+    if (!grammar) return "";
+    if (grammar.status !== "available" || !grammar.models.length) {
+      return `<section class="academy-lesson-guide academy-grammar-content" aria-label="Leçon de grammaire à compléter">
+        <h5>${esc(grammar.title)}</h5><p>${esc(grammar.explanation)}</p>
+        <p class="setting-info">Leçon en préparation : aucun exercice de production n’est proposé avant validation d’exemples complets.</p>
+      </section>`;
+    }
+    const rows = grammar.models.map(model => `<tr><th lang="snk">${esc(model.form)}</th><td>${esc(model.french)}</td><td>${esc(model.note)}</td></tr>`).join("");
+    return `<section class="academy-lesson-guide academy-grammar-content" aria-label="Contenu grammatical">
+      <h5>${esc(grammar.title)}</h5><p>${esc(grammar.explanation)}</p>
+      <h5>Modèles confirmés</h5><div class="academy-grammar-table-wrap"><table><thead><tr><th>Soninké</th><th>Français</th><th>À observer</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <h5>Travail guidé</h5><p>${esc(grammar.practice)}</p>
+    </section>`;
+  }
+
   function renderCurriculumDetail() {
     const core = globalThis.SoninkeAcademyCore;
     const lesson = core.BEGINNER_CURRICULUM.find(item => item.id === activeCurriculumId);
@@ -675,7 +750,8 @@
         <h5>Étapes de la leçon</h5><ol>${lesson.guide[1].split("; ").map(step => `<li>${esc(step)}</li>`).join("")}</ol>
         <h5>À la fin de cette leçon</h5><p>${esc(lesson.guide[2])}</p>
       </section>` : "";
-    return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
+    const grammar = renderGrammarLesson(lesson.id);
+    return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${grammar}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
   }
 
   function renderFoundationModules() {
