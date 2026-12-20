@@ -337,15 +337,15 @@
       numbers: [
         { value: "0", forms: ["xafu", "duuro"], french: "zéro", status: "à confirmer", note: "Deux formes sont rapportées, mais leur distinction et leur emploi exact doivent être confirmés avant une évaluation." },
         { value: "1", forms: ["baane"], french: "un" },
-        { value: "2", forms: ["fillo", "filli", "hillo"], french: "deux" },
-        { value: "3", forms: ["sikko", "sikki"], french: "trois" },
-        { value: "4", forms: ["naxato", "naxati"], french: "quatre" },
-        { value: "5", forms: ["karago", "karagi"], french: "cinq" },
-        { value: "6", forms: ["tunmu", "tunmi"], french: "six" },
-        { value: "7", forms: ["ɲeru", "ñeru", "ñeri"], french: "sept" },
-        { value: "8", forms: ["segu", "seegu", "segi"], french: "huit" },
-        { value: "9", forms: ["kabu", "kabi"], french: "neuf" },
-        { value: "10", forms: ["tanmu", "tanmi"], french: "dix" },
+        { value: "2", forms: ["fillo"], variants: ["filli", "hillo"], french: "deux" },
+        { value: "3", forms: ["sikko"], variants: ["sikki"], french: "trois" },
+        { value: "4", forms: ["naxato"], variants: ["naxati"], french: "quatre" },
+        { value: "5", forms: ["karago"], variants: ["karagi"], french: "cinq" },
+        { value: "6", forms: ["tunmu"], variants: ["tunmi"], french: "six" },
+        { value: "7", forms: ["ɲeru"], variants: ["ñeru"], french: "sept" },
+        { value: "8", forms: ["segu"], variants: ["seegu", "segi"], french: "huit" },
+        { value: "9", forms: ["kabu"], variants: ["kabi"], french: "neuf" },
+        { value: "10", forms: ["tanmu"], variants: ["tanmi"], french: "dix" },
         { value: "11", forms: ["tanmu do baane"], french: "onze" },
         { value: "12", forms: ["tanmu do fillo"], french: "douze" },
         { value: "13", forms: ["tanmu do sikko"], french: "treize" },
@@ -363,7 +363,7 @@
         { value: "70", forms: ["tanɲere", "tanñere"], french: "soixante-dix" },
         { value: "80", forms: ["tansege"], french: "quatre-vingts" },
         { value: "90", forms: ["tankabe"], french: "quatre-vingt-dix" },
-        { value: "100", forms: ["kame"], french: "cent" },
+        { value: "100", forms: ["kame"], variants: ["keme"], french: "cent" },
         { value: "200", forms: ["kamo filli"], french: "deux cents" },
         { value: "300", forms: ["kamo sikki"], french: "trois cents" },
         { value: "400", forms: ["kamo naxati"], french: "quatre cents" },
@@ -1029,7 +1029,7 @@
       </details>
       <details class="academy-lesson">
         <summary><strong>${esc(numbers.title)}</strong></summary>
-        <table><thead><tr><th>Nombre</th><th>Soninké</th><th>Français</th><th>État</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td>${esc(item.french)}</td><td>${esc(item.status || "forme présentée")}</td></tr>`).join("")}</tbody></table>
+        <table><thead><tr><th>Nombre</th><th>Forme de référence</th><th>Variantes relevées</th><th>Français</th><th>État</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td lang="snk">${(item.variants || []).map(esc).join(" / ") || "—"}</td><td>${esc(item.french)}</td><td>${esc(item.status || "forme présentée")}</td></tr>`).join("")}</tbody></table>
         <h5>Règles de composition</h5>
         ${numbers.compositionRules.map(rule => `<article class="academy-number-rule"><strong>${esc(rule.title)}</strong><p>${esc(rule.explanation)}</p><ul>${rule.examples.map(example => `<li lang="snk">${esc(example)}</li>`).join("")}</ul></article>`).join("")}
         <h5>Progression des apprentissages</h5><ol>${numbers.learningSequence.map(step => `<li>${esc(step)}</li>`).join("")}</ol>
