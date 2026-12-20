@@ -413,6 +413,7 @@
     greetings: [],
     courtesy: ["nawari"],
     people: ["hoore", "joota", "joŋe"],
+    "people-description": [],
     family: ["baaba", "koré", "yaké", "gida", "kaawu"],
     home: ["baafe", "ka", "kinŋu", "konpe"],
     food: ["yige", "mini", "baase", "xati", "bandi", "kuca", "maro ke", "yigandé"],
