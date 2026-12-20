@@ -412,6 +412,7 @@ assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 163);
 assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 110);
 assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
 assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
+assert.equal(seedRows.find(row => row.soninke === 'kaaduuro').source_id, 'UNVERIFIED', 'Le zéro ne doit pas être faussement attribué à une référence qui ne le contient pas');
 assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
 assert(!seedRows.some(row => /ɲ/.test(row.soninke)), 'Aucune graphie malienne ɲ ne doit être introduite dans le lot Sénégal');
 assert(js.includes('const SEED_GROUPS_URL = "data/seed/soninke-senegal-groups-v1.jsonl"'), 'Le lot Sénégal doit être chargé par l’application');
