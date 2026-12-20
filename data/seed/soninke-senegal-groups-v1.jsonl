@@ -131,7 +131,6 @@
 {"record_type":"sample","id":"snk-idq-extra-010","group":"identite_questions","soninke":"Moritaninke n ya ni an ŋa?","french":"Es-tu de Mauritanie ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.12-13"}
 {"record_type":"sample","id":"snk-idq-extra-011","group":"identite_questions","soninke":"Iyo, Moritaninke n ya ni in ŋa","french":"Oui, je suis de Mauritanie.","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.12-13"}
 {"record_type":"sample","id":"snk-idq-extra-012","group":"identite_questions","soninke":"Xaranmoxe n ya ni in ŋa","french":"Je suis enseignant.","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.12-13"}
-{"record_type":"sample","id":"snk-idq-extra-013","group":"identite_questions","soninke":"N yaqqe n feti xaranmoxe","french":"Ma femme n'est pas enseignante.","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.12-13"}
 {"record_type":"entry","id":"snk-lieu-001","group":"lieux","soninke":"xaran-ra","francais":"école","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
 {"record_type":"entry","id":"snk-lieu-002","group":"lieux","soninke":"kalaasi","francais":"salle de classe","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
 {"record_type":"entry","id":"snk-lieu-003","group":"lieux","soninke":"jooxe","francais":"toilettes","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
@@ -197,7 +196,6 @@
 {"record_type":"entry","id":"snk-obj-023","group":"objets","soninke":"teppuni","francais":"chaussures","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
 {"record_type":"entry","id":"snk-obj-024","group":"objets","soninke":"mexensi","francais":"vélo","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
 {"record_type":"entry","id":"snk-obj-025","group":"objets","soninke":"yaaxan-duŋeru","francais":"lunettes","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
-{"record_type":"entry","id":"snk-obj-026","group":"objets","soninke":"ji","francais":"eau","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
 {"record_type":"entry","id":"snk-obj-027","group":"objets","soninke":"attaaye","francais":"thé","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
 {"record_type":"entry","id":"snk-obj-028","group":"objets","soninke":"kefe","francais":"café","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
 {"record_type":"entry","id":"snk-obj-029","group":"objets","soninke":"xatti","francais":"lait","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.8-9"}
@@ -239,8 +237,8 @@
 {"record_type":"sample","id":"snk-salu-0034","group":"salutations","soninke":"Jam na kira","french":"Bonne journée","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
 {"record_type":"sample","id":"snk-salu-0035","group":"salutations","soninke":"Jam na wuyi","french":"Bonne nuit","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
 {"record_type":"sample","id":"snk-salu-0036","group":"salutations","soninke":"Hari na xeeri ro wuro n a","french":"Que nous passions une bonne nuit","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
-{"record_type":"entry","id":"snk-salu-0037","group":"salutations","soninke":"Anmiina","source_id":"PC-MR-SNk-01","ref":"p.13","francais":"Reste en paix","statut":"a_verifier","categorie":"interjection"}
-{"record_type":"sample","id":"snk-salu-0038","group":"salutations","soninke":"Anmiina!","french":"Amen","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
+{"record_type":"sample","id":"snk-salu-0037","group":"salutations","soninke":"Na jam dallandi","source_id":"PC-MR-SNk-01","ref":"p.13","french":"Reste en paix","project_status":"a_verifier"}
+{"record_type":"entry","id":"snk-salu-0038","group":"salutations","soninke":"Anmiina","source_id":"PC-MR-SNk-01","ref":"p.13","francais":"Amen","categorie":"interjection","statut":"a_verifier"}
 {"record_type":"sample","id":"snk-salu-0039","group":"salutations","soninke":"O wa suxuba a","french":"À demain matin","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
 {"record_type":"sample","id":"snk-salu-0040","group":"salutations","soninke":"O wa lelle a","french":"À cet après-midi","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
 {"record_type":"sample","id":"snk-salu-0041","group":"salutations","soninke":"O wa kinsiga a","french":"Vers midi","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
@@ -252,13 +250,7 @@
 {"record_type":"sample","id":"snk-salu-0047","group":"salutations","soninke":"An haqqen toxo in da","french":"Excusez-moi","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ expressions"}
 {"record_type":"sample","id":"snk-salu-0048","group":"salutations","soninke":"Selli a ga nta an toorono","french":"S'il vous plaît","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ expressions"}
 {"record_type":"sample","id":"snk-salu-0049","group":"salutations","soninke":"Xa da n munyi","french":"Soyez patient(s) avec moi","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ expressions"}
-{"record_type":"entry","id":"snk-temps-001","group":"temps_jours","soninke":"tineeni","francais":"lundi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
 {"record_type":"entry","id":"snk-temps-002","group":"temps_jours","soninke":"talaata","francais":"mardi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
-{"record_type":"entry","id":"snk-temps-003","group":"temps_jours","soninke":"araba","francais":"mercredi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
-{"record_type":"entry","id":"snk-temps-004","group":"temps_jours","soninke":"alaxamisa","francais":"jeudi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
-{"record_type":"entry","id":"snk-temps-005","group":"temps_jours","soninke":"al juma","francais":"vendredi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
-{"record_type":"entry","id":"snk-temps-006","group":"temps_jours","soninke":"sibiti","francais":"samedi","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
-{"record_type":"entry","id":"snk-temps-007","group":"temps_jours","soninke":"alahadi","francais":"dimanche","categorie":"jour_de_semaine","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
 {"record_type":"entry","id":"snk-temps-008","group":"temps_jours","soninke":"koota su","francais":"tous les jours","categorie":"expression_temporelle","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
 {"record_type":"entry","id":"snk-temps-009","group":"temps_jours","soninke":"suxuba su","francais":"tous les matins","categorie":"expression_temporelle","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
 {"record_type":"entry","id":"snk-temps-010","group":"temps_jours","soninke":"lelle su","francais":"tous les après-midi","categorie":"expression_temporelle","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.10"}
