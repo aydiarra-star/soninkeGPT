@@ -4750,8 +4750,14 @@ async function loadAllData() {
         if (item.record_type === "entry" && item.soninke && item.francais) {
           const seedKey = normalizeLexicalKey(item.soninke);
           const sameForm = entries.filter(entry => normalizeLexicalKey(entry.soninke) === seedKey);
-          const sameMeaning = sameForm.some(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
-          if (!sameMeaning) {
+          const sameMeaning = sameForm.find(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
+          if (sameMeaning) {
+            const variants = [
+              ...String(sameMeaning.variantes || "").split(/[;,|]/),
+              ...String(item.variantes || "").split(/[;,|]/),
+            ].map(value => String(value || "").trim()).filter(Boolean);
+            sameMeaning.variantes = [...new Map(variants.map(value => [normalizeLexicalKey(value), value])).values()].join("; ");
+          } else {
             pushEntry({
               id: item.id,
               soninke: item.soninke,
