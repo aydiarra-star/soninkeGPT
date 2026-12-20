@@ -1,21 +1,20 @@
 {"record_type":"sample","id":"snk-salu-0001","group":"salutations","soninke":"Salaamu aleykum","french":"Paix sur toi (toute la journée)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0002","group":"salutations","soninke":"Aleykum salaam","french":"Et sur toi la paix (réponse)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
-{"record_type":"sample","id":"snk-salu-0003","group":"salutations","soninke":"An wuyi jam","french":"Bonjour (le matin)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
+{"record_type":"sample","id":"snk-salu-0003","group":"salutations","soninke":"An wuyi jam","french":"Bonjour (le matin)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6","alternatives":["An wujomu"]}
 {"record_type":"sample","id":"snk-salu-0004","group":"salutations","soninke":"Lella","french":"Bonjour (l'après-midi)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0005","group":"salutations","soninke":"Sunka","french":"Bonsoir","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0006","group":"salutations","soninke":"Xori an wa jam?","french":"Es-tu en paix ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0007","group":"salutations","soninke":"Jam baane","french":"La paix seulement (ça va)","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
-{"record_type":"sample","id":"snk-salu-0008","group":"salutations","soninke":"An moxo?","french":"Comment vas-tu ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
+{"record_type":"sample","id":"snk-salu-0008","group":"salutations","soninke":"An moxo?","french":"Comment vas-tu ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6","alternatives":["An xubaare"]}
 {"record_type":"sample","id":"snk-salu-0009","group":"salutations","soninke":"Ma jam","french":"Je vais bien","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0010","group":"salutations","soninke":"Kaadunkon moxo?","french":"Comment va la famille ?","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0011","group":"salutations","soninke":"I wa jam","french":"Ils vont bien","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0012","group":"salutations","soninke":"Golle n moxo?","french":"Comment va le travail ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0013","group":"salutations","soninke":"Jam duuro","french":"C'est bien","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
 {"record_type":"sample","id":"snk-salu-0014","group":"salutations","soninke":"An do tanpiye n moxo?","french":"Comment vas-tu, côté fatigue ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
-{"record_type":"sample","id":"snk-salu-0015","group":"salutations","soninke":"Leminu n moxo?","french":"Comment vont les enfants ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
+{"record_type":"sample","id":"snk-salu-0015","group":"salutations","soninke":"Leminu n moxo?","french":"Comment vont les enfants ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6","alternatives":["Leminun moxo?"]}
 {"record_type":"sample","id":"snk-salu-0016","group":"salutations","soninke":"Bisimilla!","french":"Bienvenue !","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
-{"record_type":"sample","id":"snk-salu-0017","group":"salutations","soninke":"Nawaari","french":"Merci","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6"}
-{"record_type":"sample","id":"snk-salu-0018","group":"salutations","soninke":"An wujomu","french":"Bonjour (matin)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
+{"record_type":"sample","id":"snk-salu-0017","group":"salutations","soninke":"Nawaari","french":"Merci","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.6","alternatives":["Nawari"]}
 {"record_type":"sample","id":"snk-salu-0019","group":"salutations","soninke":"Xa wujomu","french":"Bonjour à vous (pl.)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0020","group":"salutations","soninke":"Kira jomu","french":"Bonjour l'après-midi","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0021","group":"salutations","soninke":"Xa kira","french":"Bonjour à vous (après-midi)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
@@ -23,10 +22,8 @@
 {"record_type":"sample","id":"snk-salu-0023","group":"salutations","soninke":"Xa sunka","french":"Bonsoir à vous","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0024","group":"salutations","soninke":"Anbaa","french":"Merci (réponse d'un homme)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0025","group":"salutations","soninke":"Yaawurii","french":"Merci (réponse d'une femme)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
-{"record_type":"sample","id":"snk-salu-0026","group":"salutations","soninke":"An xubaare","french":"Comment vas-tu ?","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0027","group":"salutations","soninke":"An ne kan moxo?","french":"Comment vas-tu ? (long)","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0028","group":"salutations","soninke":"Xori tooran nt'an ŋa","french":"Tu n'as rien de mal ?","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
-{"record_type":"sample","id":"snk-salu-0029","group":"salutations","soninke":"Leminun moxo?","french":"Comment vont les enfants ?","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0030","group":"salutations","soninke":"Tooran nt'in ŋa","french":"Je n'ai rien de mal","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0031","group":"salutations","soninke":"Toora su nt'i ya","french":"Ils n'ont rien de mal","project_status":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations"}
 {"record_type":"sample","id":"snk-salu-0032","group":"salutations","soninke":"Hari na o koyi me!","french":"Au revoir !","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.13"}
@@ -53,12 +50,11 @@
 {"record_type":"entry","id":"snk-fam-0004","group":"famille_personnes","soninke":"O","francais":"nous","categorie":"pronom_personnel","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4"}
 {"record_type":"entry","id":"snk-fam-0005","group":"famille_personnes","soninke":"Xa","francais":"vous","categorie":"pronom_personnel","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4"}
 {"record_type":"entry","id":"snk-fam-0006","group":"famille_personnes","soninke":"I","francais":"ils / elles","categorie":"pronom_personnel","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4"}
-{"record_type":"entry","id":"snk-fam-0007","group":"famille_personnes","soninke":"yaxare","francais":"femme","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0008","group":"famille_personnes","soninke":"yugo","francais":"homme","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0009","group":"famille_personnes","soninke":"xuso","francais":"fille","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0010","group":"famille_personnes","soninke":"murunte","francais":"garçon","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0011","group":"famille_personnes","soninke":"lemine","francais":"enfant","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"renme; lenme"}
-{"record_type":"entry","id":"snk-fam-0012","group":"famille_personnes","soninke":"leminu","francais":"enfants","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
+{"record_type":"entry","id":"snk-fam-0007","group":"famille_personnes","soninke":"yaxare","francais":"femme","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"yaxaru"}
+{"record_type":"entry","id":"snk-fam-0008","group":"famille_personnes","soninke":"yugo","francais":"homme","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"yugu"}
+{"record_type":"entry","id":"snk-fam-0009","group":"famille_personnes","soninke":"xuso","francais":"fille","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"xusu"}
+{"record_type":"entry","id":"snk-fam-0010","group":"famille_personnes","soninke":"murunte","francais":"garçon","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"murunto"}
+{"record_type":"entry","id":"snk-fam-0011","group":"famille_personnes","soninke":"lemine","francais":"enfant","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5","variantes":"renme; lenme; renme; lenme; leminu"}
 {"record_type":"entry","id":"snk-fam-0013","group":"famille_personnes","soninke":"kaadunko","francais":"famille","categorie":"nom","statut":"a_verifier","source_id":"SNK-PORT-1","ref":"§ salutations","variantes":"ka-dunko"}
 {"record_type":"entry","id":"snk-fam-0014","group":"famille_personnes","soninke":"saaxe","francais":"mère","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
 {"record_type":"entry","id":"snk-fam-0015","group":"famille_personnes","soninke":"faabe","francais":"père","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
@@ -66,10 +62,6 @@
 {"record_type":"entry","id":"snk-fam-0017","group":"famille_personnes","soninke":"kiine","francais":"mari","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
 {"record_type":"entry","id":"snk-fam-0018","group":"famille_personnes","soninke":"gidan-yaxare","francais":"sœur","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
 {"record_type":"entry","id":"snk-fam-0019","group":"famille_personnes","soninke":"gidan-yugo","francais":"frère","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0020","group":"famille_personnes","soninke":"yaxaru","francais":"femmes","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0021","group":"famille_personnes","soninke":"yugu","francais":"hommes","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0022","group":"famille_personnes","soninke":"xusu","francais":"filles","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
-{"record_type":"entry","id":"snk-fam-0023","group":"famille_personnes","soninke":"murunto","francais":"garçons","categorie":"nom","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.4-5"}
 {"record_type":"entry","id":"snk-fam-0024","group":"famille_personnes","soninke":"ka","francais":"patrilignage / maison","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0025","group":"famille_personnes","soninke":"kunda","francais":"lignage étendu","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0026","group":"famille_personnes","soninke":"xaabila","francais":"quartier","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
@@ -78,9 +70,7 @@
 {"record_type":"entry","id":"snk-fam-0029","group":"famille_personnes","soninke":"faaba","francais":"père","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0030","group":"famille_personnes","soninke":"renme","francais":"enfant","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0031","group":"famille_personnes","soninke":"follaqu","francais":"ménage","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
-{"record_type":"entry","id":"snk-fam-0032","group":"famille_personnes","soninke":"ñaxamala","francais":"artisans","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
-{"record_type":"entry","id":"snk-fam-0033","group":"famille_personnes","soninke":"ñine","francais":"terres","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier","variantes":"ñino"}
-{"record_type":"entry","id":"snk-fam-0034","group":"famille_personnes","soninke":"ñino","francais":"terres (pluriel)","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
+{"record_type":"entry","id":"snk-fam-0033","group":"famille_personnes","soninke":"ñine","francais":"terres","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier","variantes":"ñino; ñino"}
 {"record_type":"entry","id":"snk-fam-0035","group":"famille_personnes","soninke":"xirise","francais":"notable","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0036","group":"famille_personnes","soninke":"kacce","francais":"corde","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
 {"record_type":"entry","id":"snk-fam-0037","group":"famille_personnes","soninke":"laale","francais":"jarre à eau","categorie":"nom","statut":"a_verifier","source_id":"REPUSSARD-2011","ref":"lexique socio-foncier"}
