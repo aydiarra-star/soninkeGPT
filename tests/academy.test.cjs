@@ -81,6 +81,19 @@ assert.deepEqual(academy.availableActivities({ form: "ji", french: "eau" }, "ind
   ["recognize", "translate", "write"],
   "La reconstruction n'est proposée que pour une forme composée attestée");
 
+assert.equal(academy.BEGINNER_CURRICULUM.length, 29,
+  "Le niveau débutant doit proposer un parcours progressif complet");
+assert.deepEqual(academy.BEGINNER_CURRICULUM.map(lesson => lesson.order),
+  Array.from({ length: 29 }, (_, index) => index + 1),
+  "Les leçons débutant doivent être ordonnées sans rupture");
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  lesson.id && lesson.title && lesson.objective && lesson.skill),
+  "Chaque leçon doit avoir un objectif pédagogique explicite");
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "greetings"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "sentence-order"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "negation"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "dialogue"));
+
 const foundations = academy.FOUNDATION_MODULES;
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
 assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
