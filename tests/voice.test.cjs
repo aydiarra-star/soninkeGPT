@@ -46,6 +46,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante plurielle leminu doit retrouver l’entrée canonique");
   assert(evaluate("indexedSoninkeMatches('samples', 'An wujomu').some(sample => sample.soninke === 'An wuyi jam')"),
     "La variante de salutation doit retrouver la phrase principale");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'baane' && entry.francais === 'un')"),
+    "Le premier nombre doit être disponible dans le lexique");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'tanfille' && entry.francais === 'vingt')"),
+    "La série numérique doit être complétée jusqu’à vingt");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'talaata' && entry.francais === 'mardi')"),
+    "Le mardi manquant doit être intégré");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'teppuni' && entry.francais === 'chaussures')"),
+    "Les objets usuels doivent disposer de leur traduction française");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'kanda' && entry.francais === 'aéroport')"),
+    "Les lieux doivent être indexés dans le lexique");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'ka' && entry.francais.includes('patrilignage'))"),
     "Le sens socio-foncier de ka doit être conservé comme sens distinct");
   assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
