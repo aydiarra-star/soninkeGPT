@@ -11,7 +11,7 @@
 
   function normalize(value) {
     return String(value || "").normalize("NFC").trim()
-      .toLocaleLowerCase("fr").replace(/\\s+/g, " ");
+      .toLocaleLowerCase("fr").replace(/\s+/g, " ");
   }
 
   function buildQuestions(items, limit = 10) {
@@ -44,7 +44,6 @@
   if (typeof document === "undefined") return;
   const core = globalThis.SoninkeAcademyPractice;
   if (!core) return;
-  const sessions = new WeakMap();
 
   function element(tag, className, value) {
     const node = document.createElement(tag);
@@ -63,7 +62,7 @@
       const translation = row.querySelector("span");
       return {
         form: form ? form.textContent.trim() : "",
-        french: translation ? translation.textContent.replace(/^\\s*[—–-]\\s*/, "").trim() : ""
+        french: translation ? translation.textContent.replace(/^\s*[—–-]\s*/, "").trim() : ""
       };
     }).filter(item => item.form && item.french);
   }
