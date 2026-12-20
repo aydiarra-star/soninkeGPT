@@ -60,17 +60,13 @@
     },
     {
       id: "numbers",
-      title: "4. Compter de 1 à 10",
+      title: "4. Compter : formes validées",
       numbers: [
         { value: "1", forms: ["baane"], french: "un" },
         { value: "2", forms: ["Filli", "Fillo"], french: "deux" },
         { value: "3", forms: ["Sikki", "Sikko"], french: "trois" },
         { value: "4", forms: ["Naxati", "Naxato"], french: "quatre" },
         { value: "5", forms: ["Karagi", "Karago"], french: "cinq" },
-        { value: "6", forms: ["tumu"], french: "six" },
-        { value: "7", forms: ["ñeru"], french: "sept" },
-        { value: "8", forms: ["segu"], french: "huit" },
-        { value: "9", forms: ["kabu"], french: "neuf" },
         { value: "10", forms: ["tanmi", "tanmu"], french: "dix" },
         { value: "20", forms: ["tanpille", "tanfille"], french: "vingt" },
         { value: "40", forms: ["tannaxate"], french: "quarante" },
@@ -79,7 +75,7 @@
         { value: "200", forms: ["kamo filli"], french: "deux cents" },
         { value: "1 000", forms: ["wujune"], french: "mille" }
       ],
-      note: "Les formes peuvent varier selon les parlers. Apprends les variantes affichées sans les mélanger. Les nombres intermédiaires non enseignés ici seront ajoutés dans les prochaines leçons après vérification."
+      note: "Les formes peuvent varier selon les parlers. Apprends les variantes affichées sans les mélanger. Les nombres non confirmés dans le référentiel du projet restent en attente de validation avant leur enseignement."
     }
   ];
 
