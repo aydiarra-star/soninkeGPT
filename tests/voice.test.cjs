@@ -54,11 +54,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Le premier nombre doit être disponible dans le lexique");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'tanfille' && entry.francais === 'vingt')"),
     "La série numérique doit être complétée jusqu’à vingt");
-  assert(evaluate("state.entries.some(entry => entry.soninke === 'talaata' && entry.francais === 'mardi')"),
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'talaata' && normalizeWord(entry.francais) === 'mardi')"),
     "Le mardi manquant doit être intégré");
-  assert(evaluate("state.entries.some(entry => entry.soninke === 'teppuni' && entry.francais === 'chaussures')"),
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'teppuni' && normalizeWord(entry.francais) === 'chaussures')"),
     "Les objets usuels doivent disposer de leur traduction française");
-  assert(evaluate("state.entries.some(entry => entry.soninke === 'kanda' && entry.francais === 'aéroport')"),
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'kanda' && normalizeWord(entry.francais) === 'aéroport')"),
     "Les lieux doivent être indexés dans le lexique");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'ka' && entry.francais.includes('patrilignage'))"),
     "Le sens socio-foncier de ka doit être conservé comme sens distinct");
