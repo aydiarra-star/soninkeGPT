@@ -182,7 +182,7 @@ assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form =
 
 // Correspondance thématique par mots entiers : « eau » ne correspond pas à « lieu ».
 const foodLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "food");
-const boundaryMatches = academy.matchCurriculumItems(foodLesson, [
+const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", terms: ["eau"], categoryPattern: "" }, [
   { form: "lieu-test", french: "lieu de rencontre", category: "nom" },
   { form: "eau-test", french: "eau", category: "nom" },
   { form: "repas-test", french: "repas d'accueil", category: "nom" }
