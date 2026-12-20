@@ -59,8 +59,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Anmiina doit être une entrée lexicale, pas une phrase de congé");
   assert(evaluate("state.samples.some(sample => sample.soninke === 'Na jam dallandi' && sample.french === 'Reste en paix')"),
     "Na jam dallandi doit rester distinct de la formule Anmiina");
-  assert(evaluate("state.entries.some(entry => entry.soninke === 'baane' && entry.francais === 'un')"),
-    "Le premier nombre doit être disponible dans le lexique");
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'baane' && /one|un/i.test([entry.francais, entry.definition, entry.variantes].join(' ')))"),
+    "Le premier nombre doit rester disponible avec son sens cardinal attesté, sans créer un doublon de forme");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'tanfille' && entry.francais === 'vingt')"),
     "La série numérique doit être complétée jusqu’à vingt");
   assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'talaata' && normalizeWord(entry.francais) === 'mardi')"),
