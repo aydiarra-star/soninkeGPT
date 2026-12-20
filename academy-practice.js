@@ -52,8 +52,8 @@
       if (eligible.length >= Math.max(1, Number(limit) || 20)) break;
     }
     return eligible.flatMap(item => [
-      { type: "digit-to-soninke", prompt: item.value, expected: item.form, label: "Écrivez le nombre en soninké" },
-      { type: "french-to-soninke", prompt: item.french, expected: item.form, label: "Retrouvez la forme soninkée" }
+      { type: "digit-to-soninke", prompt: item.value, expected: item.form, form: item.form, french: item.french, label: "Écrivez le nombre en soninké" },
+      { type: "french-to-soninke", prompt: item.french, expected: item.form, form: item.form, french: item.french, label: "Retrouvez la forme soninkée" }
     ]);
   }
 
@@ -306,8 +306,102 @@
     panel.append(element("small", "", `Une leçon est comptée comme maîtrisée à partir de ${summary.threshold}% au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.`));
   }
 
+  function mountNumberPractice() {
+    const detail = [...document.querySelectorAll("details.academy-lesson")]
+      .find(node => normalize(node.querySelector("summary")?.textContent).includes("compter et comprendre les nombres"));
+    if (!detail || detail.querySelector(".academy-number-practice")) return;
+    const rows = [...detail.querySelectorAll("table tbody tr")].map(row => {
+      const cells = row.querySelectorAll("th, td");
+      return {
+        value: cells[0]?.textContent.trim() || "",
+        forms: (cells[1]?.textContent || "").split("/").map(value => value.trim()).filter(Boolean),
+        french: cells[3]?.textContent.trim() || "",
+        status: cells[4]?.textContent.trim() || ""
+      };
+    }).filter(item => item.value && item.forms.length && item.french);
+    const questions = core.buildNumberQuestions(rows, 20);
+    if (!questions.length) return;
+
+    const section = element("section", "academy-practice academy-number-practice");
+    section.setAttribute("aria-label", "Exercices pratiques de numération");
+    section.append(element("h5", "", "Atelier de numération"));
+    section.append(element("p", "setting-info",
+      "Associez les chiffres et les traductions aux formes principales documentées. Les variantes sont visibles dans la fiche, mais ne sont pas notées comme interchangeables. Le zéro reste exclu tant qu'il n'est pas confirmé."));
+    const previous = core.readProgress().numbers;
+    const history = element("p", "academy-practice-history", previous
+      ? `Votre progression : ${previous.attempts} séance(s) · dernier résultat ${previous.lastScore}% · meilleur résultat ${previous.bestScore}%.`
+      : "Aucune évaluation enregistrée pour la numération.");
+    section.append(history);
+    const start = element("button", "btn-secondary academy-practice-start", "Commencer la numération");
+    start.type = "button";
+    section.append(start);
+    const stage = element("div", "academy-practice-stage");
+    stage.hidden = true;
+    section.append(stage);
+    detail.append(section);
+
+    let index = 0, correct = 0, attempts = 0, checked = false, mistakes = [];
+    function render() {
+      stage.replaceChildren();
+      checked = false;
+      if (index >= questions.length) {
+        const saved = core.recordAssessment(core.readProgress(), "numbers", { correct, total: attempts, mistakes });
+        const persisted = core.saveProgress(saved);
+        renderCurriculumOverview();
+        const percent = attempts ? Math.round(correct / attempts * 100) : 0;
+        history.textContent = `Votre progression : ${saved.numbers.attempts} séance(s) · dernier résultat ${percent}% · meilleur résultat ${saved.numbers.bestScore}%.`;
+        stage.append(element("p", "academy-practice-result",
+          `Séance terminée : ${correct} bonne(s) réponse(s) sur ${attempts} (${percent}%). ${persisted ? "Résultat enregistré sur cet appareil." : "Enregistrement indisponible sur cet appareil."}`));
+        if (mistakes.length) {
+          const review = element("button", "btn-secondary", "Réviser mes erreurs");
+          review.type = "button";
+          review.addEventListener("click", () => { questions.splice(0, questions.length, ...core.buildNumberQuestions(mistakes, 20)); index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
+          stage.append(review);
+        }
+        const restart = element("button", "btn-secondary", "Recommencer");
+        restart.type = "button";
+        restart.addEventListener("click", () => { index = 0; correct = 0; attempts = 0; mistakes = []; render(); });
+        stage.append(restart);
+        return;
+      }
+      const question = questions[index];
+      stage.append(element("p", "academy-practice-count", `Exercice ${index + 1} / ${questions.length}`));
+      stage.append(element("p", "academy-practice-label", question.label));
+      const prompt = element("p", "academy-practice-prompt", question.prompt);
+      prompt.lang = question.type === "french-to-soninke" ? "fr" : "und";
+      stage.append(prompt);
+      const input = element("input", "academy-practice-input");
+      input.type = "text"; input.autocomplete = "off"; input.spellcheck = false;
+      input.lang = "snk"; input.setAttribute("aria-label", "Votre réponse en soninké");
+      stage.append(input);
+      const feedback = element("p", "academy-practice-feedback");
+      feedback.setAttribute("aria-live", "polite");
+      stage.append(feedback);
+      const check = element("button", "btn-secondary", "Vérifier");
+      check.type = "button"; stage.append(check);
+      const next = element("button", "btn-secondary", "Exercice suivant");
+      next.type = "button"; next.disabled = true; stage.append(next);
+      function validate() {
+        if (checked) return;
+        checked = true; attempts += 1;
+        const isCorrect = core.grade(input.value, question.expected);
+        if (isCorrect) correct += 1;
+        else mistakes.push({ form: question.form, french: question.french });
+        input.disabled = true; check.disabled = true;
+        feedback.textContent = isCorrect ? "Bonne réponse." : `Réponse attendue : ${question.expected}`;
+        next.disabled = false;
+      }
+      check.addEventListener("click", validate);
+      input.addEventListener("keydown", event => { if (event.key === "Enter") validate(); });
+      next.addEventListener("click", () => { index += 1; render(); });
+      input.focus();
+    }
+    start.addEventListener("click", () => { start.hidden = true; stage.hidden = false; render(); });
+  }
+
   function enhance() {
     renderCurriculumOverview();
+    mountNumberPractice();
     mountPractice(document.querySelector(".academy-curriculum-detail"));
   }
 
