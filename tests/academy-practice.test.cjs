@@ -16,10 +16,11 @@ const numberQuestions = practice.buildNumberQuestions([
 assert.deepEqual(numberQuestions.map(question => question.type), [
   "digit-to-soninke", "french-to-soninke",
   "digit-to-soninke", "french-to-soninke",
+  "digit-to-soninke", "french-to-soninke",
   "digit-to-soninke", "french-to-soninke"
 ]);
 assert.deepEqual(numberQuestions.map(question => question.expected),
-  ["baane", "baane", "fillo", "fillo", "tanmu", "tanmu"]);
+  ["baane", "baane", "fillo", "fillo", "tanmu", "tanmu", "kame", "kame"]);
 assert.equal(numberQuestions.some(question => question.prompt === "0"), false,
   "Le zéro non confirmé ne doit jamais être évalué");
 assert.equal(numberQuestions.some(question => ["filli", "hillo", "keme"].includes(question.expected)), false,
