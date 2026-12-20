@@ -11,6 +11,58 @@
     debutant: "Débutant", elementaire: "Élémentaire",
     intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise"
   };
+  const FOUNDATION_MODULES = [
+    {
+      id: "alphabet",
+      title: "1. Alphabet soninké",
+      vowels: ["a", "e", "i", "o", "u"],
+      consonants: ["b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "ɲ", "ŋ", "p", "q", "r", "s", "t", "w", "x", "y"],
+      note: "L’alphabet latin de référence compte 26 lettres : 5 voyelles et 21 consonnes. Les caractères ɲ et ŋ sont des lettres à part entière. La graphie ñ est aussi rencontrée dans des usages sénégalais, gambiens et mauritaniens."
+    },
+    {
+      id: "names",
+      title: "2. Se présenter : prénom et nom",
+      examples: [
+        { form: "An toxo", french: "Quel est ton prénom ?", source: "phrasebook du projet, forme fournie par le référent" },
+        { form: "N toxo …", french: "Mon prénom est …", source: "phrasebook du projet, formule fournie par le référent" }
+      ],
+      note: "Remplace les points par ton prénom. Les noms propres (Moussa, Aïssata, etc.) gardent leur identité : cette leçon apprend à les présenter, elle ne leur invente pas de traduction."
+    },
+    {
+      id: "pronouns",
+      title: "3. Les pronoms sujets",
+      shortSeries: [
+        { form: "n", french: "je" }, { form: "an", french: "tu" },
+        { form: "a", french: "il / elle" }, { form: "o", french: "nous" },
+        { form: "xa", french: "vous" }, { form: "i", french: "ils / elles" }
+      ],
+      longSeries: [
+        { form: "nke", french: "je / moi" }, { form: "anke", french: "tu / toi" },
+        { form: "ake", french: "il / elle" }, { form: "oku", french: "nous" },
+        { form: "xaku", french: "vous" }, { form: "iku", french: "ils / elles" }
+      ],
+      note: "Le corpus du projet distingue une série brève et une série longue. La série longue peut avoir une valeur de sujet ou d’emphase selon le contexte ; ne les mélange pas automatiquement."
+    },
+    {
+      id: "numbers",
+      title: "4. Compter : nombres confirmés",
+      numbers: [
+        { value: "1", forms: ["baane"], french: "un" },
+        { value: "2", forms: ["Filli", "Fillo"], french: "deux" },
+        { value: "3", forms: ["Sikki", "Sikko"], french: "trois" },
+        { value: "4", forms: ["Naxati", "Naxato"], french: "quatre" },
+        { value: "5", forms: ["Karagi", "Karago"], french: "cinq" },
+        { value: "10", forms: ["tanmi", "tanmu"], french: "dix" },
+        { value: "20", forms: ["tanpille", "tanfille"], french: "vingt" },
+        { value: "40", forms: ["tannaxate"], french: "quarante" },
+        { value: "60", forms: ["tandume"], french: "soixante" },
+        { value: "100", forms: ["kame", "keme"], french: "cent" },
+        { value: "200", forms: ["kamo filli"], french: "deux cents" },
+        { value: "1 000", forms: ["wujune"], french: "mille" }
+      ],
+      note: "Ces formes et variantes proviennent du fichier de numération du projet, validé lexicalement par le référent le 26 octobre 2026. Les nombres 6 à 9 et plusieurs nombres intermédiaires ne sont pas ajoutés ici tant que leur forme n’est pas confirmée dans le référentiel du projet."
+    }
+  ];
 
   function key(value) {
     return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr")
@@ -149,7 +201,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -206,6 +258,41 @@
     return globalThis.SoninkeAcademyCore.audioCoverage(form, () => exact, () => full, () => partial);
   }
 
+  function renderFoundationModules() {
+    const modules = globalThis.SoninkeAcademyCore.FOUNDATION_MODULES;
+    const alphabet = modules.find(module => module.id === "alphabet");
+    const names = modules.find(module => module.id === "names");
+    const pronouns = modules.find(module => module.id === "pronouns");
+    const numbers = modules.find(module => module.id === "numbers");
+    const rows = values => values.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("");
+    return `<section class="academy-foundations" aria-labelledby="academy-foundations-title">
+      <h3 id="academy-foundations-title">Les bases essentielles</h3>
+      <p class="setting-info">Un parcours guidé pour apprendre à lire, se présenter et compter. Les formes sont issues du référentiel du projet ou de guides linguistiques identifiés.</p>
+      <details class="academy-lesson" open>
+        <summary><strong>${esc(alphabet.title)}</strong></summary>
+        <p>Voyelles</p><p lang="snk">${alphabet.vowels.map(esc).join(" · ")}</p>
+        <p>Consonnes</p><p lang="snk">${alphabet.consonants.map(esc).join(" · ")}</p>
+        <p class="setting-info">${esc(alphabet.note)}</p>
+      </details>
+      <details class="academy-lesson">
+        <summary><strong>${esc(names.title)}</strong></summary>
+        <table><tbody>${names.examples.map(item => `<tr><th lang="snk">${esc(item.form)}</th><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
+        <p class="setting-info">${esc(names.note)}</p>
+      </details>
+      <details class="academy-lesson">
+        <summary><strong>${esc(pronouns.title)}</strong></summary>
+        <p><strong>Série brève — sujets</strong></p><table><tbody>${rows(pronouns.shortSeries)}</tbody></table>
+        <p><strong>Série longue — sujet ou emphase selon le contexte</strong></p><table><tbody>${rows(pronouns.longSeries)}</tbody></table>
+        <p class="setting-info">${esc(pronouns.note)}</p>
+      </details>
+      <details class="academy-lesson">
+        <summary><strong>${esc(numbers.title)}</strong></summary>
+        <table><thead><tr><th>Nombre</th><th>Soninké</th><th>Français</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
+        <p class="setting-info">${esc(numbers.note)}</p>
+      </details>
+    </section>`;
+  }
+
   function renderLessons() {
     const host = $("#academy-lessons");
     if (!host) return;
@@ -213,12 +300,13 @@
     const pageSize = 12;
     const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
     activePage = Math.min(activePage, pageCount - 1);
+    const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
     if (!items.length) {
-      host.innerHTML = '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      host.innerHTML = foundations + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
       updateProgress();
       return;
     }
-    host.innerHTML = items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
+    host.innerHTML = foundations + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
       index += activePage * pageSize;
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
