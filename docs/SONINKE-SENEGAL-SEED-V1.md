@@ -2,7 +2,7 @@
 
 Ce lot structure les groupes déjà collectés pour l’intégration dans SoninkeGPT.
 
-- 281 fiches candidates : 170 entrées lexicales et 111 phrases/exemples.
+- 273 fiches candidates : 163 entrées lexicales et 110 phrases/exemples.
 - Graphie conservée : ñ et ŋ ; aucune conversion de ɲ n’est appliquée aux formes enregistrées.
 - Les variantes connues sont regroupées dans le champ variantes lorsqu’elles ont été explicitement indiquées.
 - Les deux sens de « O n katta kaane » restent deux fiches distinctes.
