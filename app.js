@@ -3650,7 +3650,7 @@ function buildLocalCorpusContext(query) {
   const explicitlyTonedSoninkeTokens = new Set(soninkeTokens.filter((token) =>
     hasExplicitToneMark(token) && knownSoninkeTokens.has(normalizeSoninkeSearchKey(token))
   ));
-  if (!tokens.length && !soninkeTokens.length) return { context: "", sources: [] };
+  if (!tokens.length && !soninkeTokens.length) return { context: "" };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
   const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
@@ -3753,18 +3753,15 @@ function buildLocalCorpusContext(query) {
     .sort((a, b) => b.score - a.score).slice(0, 24);
 
   const lines = [];
-  const sources = [];
   for (const { sample, score } of sampleMatches) {
     lines.push("PHRASE/EXEMPLE | Soninké: " + (sample.soninke || "") +
       " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
       " | Validation: " + (isSamplePending(sample) ? "à vérifier" : "confirmée"));
-    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: isSamplePending(sample) ? "à vérifier" : "confirmée" });
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
       " | Validation: " + (isPhrasebookPending(phrase) ? "à vérifier" : "confirmée"));
-    sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: isPhrasebookPending(phrase) ? "à vérifier" : "confirmée" });
   }
   // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
   // déduire sa traduction ni à valider automatiquement la phrase entière.
@@ -3780,7 +3777,6 @@ function buildLocalCorpusContext(query) {
       " | Français associé: " + (audio.francais || "non renseigné") +
       " | Score de recherche: " + score +
       " | Règle: l'audio renseigne la prononciation, pas la traduction.");
-    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: "audio associé" });
   }
   for (const { entry, score } of entryMatches) {
     const validation = entryValidationLabel(entry);
@@ -3789,10 +3785,9 @@ function buildLocalCorpusContext(query) {
       " | Catégorie: " + (entry.categorie || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : ""));
-    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status: validation });
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  return { context: lines.join("\n").slice(0, 11500) };
 }
 
 function getConversationalApiBase() {
