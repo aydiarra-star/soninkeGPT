@@ -399,3 +399,6 @@ assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenGrammarAnswer), '
 vm.runInContext("state.samples = " + JSON.stringify(previousSamples), sandbox);
 assert(!js.includes('sources: retrieved.sources'), 'Le client ne doit pas envoyer les références documentaires à l’API');
 assert(!js.includes('**Sources Web :**'), 'L’interface ne doit pas afficher de bibliographie Web');
+
+assert(!js.includes('source lexicale ne fournit pas de glose exploitable'), 'Le dictionnaire public ne doit pas mentionner les sources');
+assert(!js.includes('Traduction du dictionnaire · à confirmer'), 'Les statuts publics ne doivent pas nommer les sources documentaires');
