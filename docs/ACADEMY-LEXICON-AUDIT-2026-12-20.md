@@ -16,11 +16,11 @@ Les comptages thématiques sont indicatifs : ils utilisent les mots français en
 | Formes distinctes après normalisation de l’application | 5 558 |
 | Doublons normalisés | 12 |
 | Formes dont le statut est accepté par le filtre d’attestation existant | 1 858 |
-| Formes avec statut candidat / à vérifier déjà écartées | 3 700 |
+| Formes avec statut déjà écartées par le filtre d’attestation existant (candidats, sources externes et statuts à vérifier) | 3 700 |
 | Formes supplémentaires à statut ambigu, désormais écartées dans l’Académie | 14 |
 | Formes retenues par le filtre prudent de l’Académie | 1 844 |
 | Enregistrements audio dans la mémoire vocale | 1 735 |
-| Formes lexicales retenues avec audio correspondant | 726 |
+| Formes lexicales retenues avec audio correspondant | 721 |
 
 Les 1 844 formes retenues ne sont pas toutes des contenus pédagogiques prêts à enseigner : certaines sont polysémiques, certaines sont des formes dérivées, des marqueurs grammaticaux ou des entrées qui demandent un tri sémantique.
 
@@ -53,7 +53,7 @@ Les nombres de cette table sont des formes candidates retenues après filtre pru
 | Dire son prénom et son nom | 2 | 2 | Base utilisable : toxo, janmu et formulations de présentation |
 | Saluer et prendre des nouvelles | 16 | 2 | Partiel ; vérifier les actes de parole et les réponses |
 | Politesse et vie sociale | 11 | 0 | Partiel ; plusieurs entrées demandent un tri de sens et de contexte |
-| Les pronoms personnels | 19 | 14 | Bonne base ; enseigner séparément les deux séries |
+| Les pronoms personnels | 19 | 13 | Bonne base ; enseigner séparément les deux séries |
 | Présenter une autre personne | 66 | 6 | Trop hétérogène ; tri sémantique indispensable |
 | Famille et parenté | 24 | 4 | Base partielle ; vérifier les relations de parenté et polysémies |
 | Décrire une personne | 88 | 4 | Catégorie trop large ; isoler les adjectifs réellement descriptifs |
@@ -66,8 +66,8 @@ Les nombres de cette table sont des formes candidates retenues après filtre pru
 | Marché et achats | 14 | 4 | Vocabulaire de base ; dialogues et prix non prêts |
 | Verbes fréquents | 768 | 410 | Inventaire trop vaste ; sélectionner les verbes réellement prioritaires |
 | Construire une phrase simple | 0 | 0 | Nécessite des phrases complètes validées |
-| Action en cours ou à venir | 14 | 6 | Référence grammaticale disponible ; exemples à convertir en leçon |
-| Négation | 13 | 4 | Marqueurs disponibles ; vérifier des paires affirmatif/négatif |
+| Action en cours ou à venir | 14 | 2 | Référence grammaticale disponible ; exemples à convertir en leçon |
+| Négation | 13 | 1 | Marqueurs disponibles ; vérifier des paires affirmatif/négatif |
 | Questions simples | 68 | 15 | Nombre gonflé par des correspondances lexicales ; trier les vrais interrogatifs |
 | Appartenance | 10 | 4 | Base limitée ; compléter avec des constructions confirmées |
 | Singulier et pluriel | 51 | 13 | Des mots isolés ne suffisent pas : il faut des paires attestées |
