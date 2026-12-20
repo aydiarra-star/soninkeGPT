@@ -178,3 +178,28 @@ const ambiguousLessons = academy.buildLessons([
 ], proof);
 assert(!ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "Tange-golle"));
 assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "daga"));
+
+
+// Correspondance thématique par mots entiers : « eau » ne correspond pas à « lieu ».
+const foodLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "food");
+const boundaryMatches = academy.matchCurriculumItems(foodLesson, [
+  { form: "lieu-test", french: "lieu de rencontre", category: "nom" },
+  { form: "eau-test", french: "eau", category: "nom" },
+  { form: "repas-test", french: "repas d'accueil", category: "nom" }
+]);
+assert.deepEqual(boundaryMatches.map(item => item.form), ["repas-test"],
+  "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
+
+// Les quatre premières fiches thématiques utilisent une sélection explicite du corpus.
+for (const id of ["family", "home", "food", "market"]) {
+  const lesson = academy.BEGINNER_CURRICULUM.find(item => item.id === id);
+  const selected = academy.matchCurriculumItems(lesson, [
+    { form: academy.CURRICULUM_FORM_SETS[id][0], french: "forme sélectionnée" },
+    { form: "forme-hors-theme", french: "traduction proche" }
+  ]);
+  assert.equal(selected.length, 1, `La fiche ${id} doit respecter sa sélection de formes.`);
+}
+assert.equal(academy.audioGlossCompatible("le riz", "le riz"), true);
+assert.equal(academy.audioGlossCompatible("boire", "boire, fumer"), false,
+  "Un audio dont le gloss contredit ou élargit la traduction ne doit pas être présenté comme exact.");
+assert.equal(academy.audioGlossCompatible("lait ; du lait", "le lait / le lien de parenté"), false);
