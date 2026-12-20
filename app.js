@@ -577,6 +577,7 @@ function normalizeSoninkeOrtho(value) {
   return normalizeWord(value)
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
+    .replace(/ñ/g, "ny")
     .replace(/ŋ/g, "ng")
     .replace(/gn/g, "ny")
     .replace(/tch/g, "c")
@@ -3590,7 +3591,7 @@ function buildLocalCorpusContext(query) {
   const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
   // Cette clé conserve les diacritiques (dont les marques de ton) tout en
   // appliquant les équivalences orthographiques déjà documentées dans le projet.
-  // La graphie source n'est jamais réécrite dans les résultats.
+  // Les formes affichées sont déjà normalisées en graphie sénégalaise au chargement.
   const normalizeSoninkeSearchKey = (value) => normalizeLexicalKey(value || "")
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
