@@ -85,15 +85,18 @@ const foundations = academy.FOUNDATION_MODULES;
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
 assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
 assert.equal(foundations.find(module => module.id === "alphabet").sounds.length, 26,
-  "Chaque lettre doit avoir un repère de prononciation documenté");
+  "Chaque lettre doit avoir un repère de prononciation");
+assert.ok(foundations.find(module => module.id === "alphabet").sounds.every(row => row.length === 4 && row[2] && row[3]),
+  "Chaque lettre doit avoir un exemple soninké et son sens");
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length
   + foundations.find(module => module.id === "alphabet").consonants.length, 26,
   "L’alphabet de référence comporte 26 lettres");
 assert.deepEqual(foundations.find(module => module.id === "pronouns").shortSeries.map(item => item.form),
   ["n", "an", "a", "o", "xa", "i"]);
 assert.equal(foundations.find(module => module.id === "names").examples[1].form, "N toxo …");
+assert.deepEqual(foundations.find(module => module.id === "names").vocabulary.map(item => item.form), ["toxo", "janmu"]);
 assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
-  ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
+  ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "20", "40", "60", "100", "200", "1 000"],
   "La progression numérique ne doit pas inventer les nombres manquants");
 
 console.log("Academy tests: OK");
