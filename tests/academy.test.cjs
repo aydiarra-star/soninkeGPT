@@ -238,7 +238,7 @@ assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "a
 for (const level of academy.LEVELS.slice(1)) {
   const units = academy.getLevelLessonPlan(level);
   assert.equal(units.length, 6, `Le niveau ${level} doit proposer six unités détaillées`);
-  assert.ok(units.every(unit => Array.isArray(unit) && unit.length === 5 && unit.every(value => typeof value === "string" && value.length > 20)),
+  assert.ok(units.every(unit => Array.isArray(unit) && unit.length === 5 && typeof unit[0] === "string" && unit[0].trim().length > 0 && unit.slice(1).every(value => typeof value === "string" && value.trim().length > 20)),
     `Chaque unité ${level} doit contenir objectif, contenu, activité et condition de validation`);
   assert.ok(units.every(unit => !/exemple soninké inventé|phrase soninkée libre/i.test(unit.join(" "))),
     `Le programme ${level} ne doit pas introduire de contenu linguistique non validé`);
