@@ -4771,7 +4771,7 @@ async function loadAllData() {
           const seedVariants = [
             ...String(item.variantes || "").split(/[;,|]/),
             ...(Array.isArray(item.alternatives) ? item.alternatives : []),
-          ].map(value => String(value || "").trim()).filter(Boolean);
+          ].map(value => toSenegaleseSoninke(String(value || "").trim())).filter(Boolean);
           const sameMeaning = sameForm.find(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
           if (sameMeaning) {
             const variants = [
@@ -4794,7 +4794,7 @@ async function loadAllData() {
         } else if (item.record_type === "sample" && item.soninke && item.french) {
           seedSamples.push({
             id: item.id,
-            soninke: item.soninke,
+            soninke: toSenegaleseSoninke(item.soninke),
             french: item.french,
             project_status: "a_verifier",
             group: item.group || "",
@@ -4814,7 +4814,7 @@ async function loadAllData() {
       if (!line.trim()) continue;
       try {
         const obj = JSON.parse(line);
-        if (obj.soninke && obj.french) parsedSamples.push({ ...obj, soninke: toSenegaleseSoninke(obj.soninke), alt: Array.isArray(obj.alt) ? obj.alt.map(toSenegaleseSoninke) : [], alternatives: Array.isArray(obj.alternatives) ? obj.alternatives.map(toSenegaleseSoninke) : [] });
+        if (obj.soninke && obj.french) parsedSamples.push({ ...obj, soninke: toSenegaleseSoninke(obj.soninke), alt: Array.isArray(obj.alt) ? obj.alt.map(toSenegaleseSoninke) : [], alternatives: [...(Array.isArray(obj.alternatives) ? obj.alternatives : []), ...(Array.isArray(obj.alt) ? obj.alt : [])].map(toSenegaleseSoninke) });
       } catch {}
     }
     state.samples = parsedSamples;
@@ -4882,6 +4882,7 @@ async function loadAllData() {
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
         const info = {
           ...item,
+          text: toSenegaleseSoninke(item.text),
           francais: validatedPronoun ? matchedEntry.francais : (item.francais || (matchedEntry ? matchedEntry.francais : "")),
           generated: String(item.url).startsWith("audio/generated/"),
         };
