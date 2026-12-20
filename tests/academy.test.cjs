@@ -190,8 +190,8 @@ const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", ter
 assert.deepEqual(boundaryMatches.map(item => item.form), ["eau-test"],
   "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
 
-// Les quatre premières fiches thématiques utilisent une sélection explicite du corpus.
-for (const id of ["family", "home", "food", "market"]) {
+// Les fiches de vocabulaire utilisent des listes explicites de formes du corpus.
+for (const id of ["people", "family", "home", "food", "market"]) {
   const lesson = academy.BEGINNER_CURRICULUM.find(item => item.id === id);
   const selected = academy.matchCurriculumItems(lesson, [
     { form: academy.CURRICULUM_FORM_SETS[id][0], french: "forme sélectionnée" },
@@ -208,3 +208,8 @@ assert.equal(academy.audioGlossCompatible("manger", "être mangé / manger (êtr
   "Un gloss qui présente une forme passive/ambiguë doit être vérifié.");
 assert.equal(academy.audioGlossCompatible("marché", "lit, couchette"), false);
 assert.equal(academy.audioGlossCompatible("voir", "bouillir, bouillonner"), false);
+assert(academy.CURRICULUM_FORM_SETS.people.includes("lemine ke"));
+assert(["bahaade", "bahe", "bojon"].every(form => academy.CURRICULUM_FORM_SETS.home.includes(form)));
+assert(["bajungu", "xati ke"].every(form => academy.CURRICULUM_FORM_SETS.food.includes(form)));
+assert.equal(academy.audioGlossCompatible("drap, couvre-lit", "drap, couvre-lit"), true);
+assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs bouilli"), true);
