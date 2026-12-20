@@ -13,8 +13,8 @@
 - 10 variantes régionales confirmées ont été rattachées à leurs formes actives sans créer de nouvelles entrées.
 - `xaña` est ajoutée comme forme sénégalaise distincte, avec `xaɲa` conservée comme variante.
 - `yaxi` est conservée comme entrée distincte afin de ne pas effacer les nuances grammaticales avec `yaxu` et `yexi`.
-- 3 sens homonymiques sont ajoutés séparément : `texe` « natte », `texe` « fermer » et `timi` « jouer d'un instrument de musique ».
-- Total : 36 lignes ajoutées au flux lexical validé ; le flux passe de 47 à 83 lignes.
+- Les sens homonymiques `texe` (« natte », « fermer ») et `timi` (« sentir », « jouer un instrument ») sont déjà présents dans le registre d'homonymes validés ; ils sont conservés sans réimportation ni doublon.
+- Total : 33 lignes ajoutées au flux lexical validé ; le flux passe de 47 à 80 lignes.
 
 ## Éléments volontairement non promus
 
@@ -29,7 +29,7 @@ Les sources, références, identifiants documentaires et notes d'audit restent i
 
 ## Validation attendue
 
-Les tests vérifient la distinction stricte entre `ñ` et `ɲ`, la présence des nouvelles formes dans le flux chargé par l'application, la conservation des homonymes et l'absence de provenance dans les fiches publiques. La fusion dans `main` reste conditionnée au succès des contrôles CI.
+Les tests vérifient la distinction stricte entre `ñ` et `ɲ`, la présence des nouvelles formes dans le flux chargé par l'application, la conservation des homonymes déjà validés et l'absence de provenance dans les fiches publiques. La fusion dans `main` reste conditionnée au succès des contrôles CI.
 
 ## En attente
 
