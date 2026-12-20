@@ -109,11 +109,68 @@
 
     const finalAlphabet = spreadSample(alphabetQuestions, Number(options.finalAlphabetSize) || 8);
     const finalNumbers = spreadSample(numberQuestions, Number(options.finalNumberSize) || 12);
-    return [
+    const stages = [
       { id: "alphabet", title: "Étape 1 — Alphabet et graphèmes", threshold: 80, questions: alphabetQuestions },
       { id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions },
       { id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) }
     ].filter(stage => stage.questions.length > 0);
+
+    // Les niveaux suivants sont évalués uniquement sur les entrées déjà filtrées
+    // et attestées par buildLessons(). Les traductions ambiguës sont écartées.
+    for (const level of ["elementaire", "intermediaire"]) {
+      const levelData = (Array.isArray(options.levelLessons) ? options.levelLessons : [])
+        .find(item => item && item.id === level);
+      const source = Array.isArray(levelData && levelData.items) ? levelData.items : [];
+      const uniqueForms = new Map();
+      for (const item of source) {
+        const form = String(item && item.form || "").trim();
+        const french = String(item && item.french || "").trim();
+        const formKey = normalize(form);
+        if (!form || !french || !formKey || uniqueForms.has(formKey)) continue;
+        uniqueForms.set(formKey, { form, french });
+      }
+      const rows = [...uniqueForms.values()];
+      const glossCounts = new Map();
+      rows.forEach(item => glossCounts.set(normalize(item.french),
+        (glossCounts.get(normalize(item.french)) || 0) + 1));
+      const eligibleRows = rows.filter(item => glossCounts.get(normalize(item.french)) === 1);
+      const forms = eligibleRows.map(item => item.form);
+      const glosses = eligibleRows.map(item => item.french);
+      const questions = spreadSample(eligibleRows, Number(options.levelSampleSize) || 8)
+        .flatMap((item, index) => [
+          {
+            id: level + ":form:" + normalize(item.form),
+            type: "choice",
+            label: "Compréhension du vocabulaire — " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+            prompt: "Que signifie la forme « " + item.form + " » ?",
+            expected: item.french,
+            options: choiceSet(glosses, item.french, index),
+            form: item.form,
+            french: item.french,
+            source: level
+          },
+          {
+            id: level + ":gloss:" + normalize(item.form),
+            type: "choice",
+            label: "Reconnaissance du vocabulaire — " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+            prompt: "Quelle forme correspond à « " + item.french + " » ?",
+            expected: item.form,
+            options: choiceSet(forms, item.form, index + 1),
+            form: item.form,
+            french: item.french,
+            source: level
+          }
+        ]).filter(question => question.options.length >= 2);
+      if (questions.length) {
+        stages.push({
+          id: level + "-lexique",
+          title: "Étape suivante — Évaluation lexicale " + (level === "elementaire" ? "Élémentaire" : "Intermédiaire"),
+          threshold: 80,
+          questions
+        });
+      }
+    }
+    return stages;
   }
 
   const STORAGE_KEY = "soninkegpt.academy.practice.v1";
@@ -367,14 +424,18 @@
     const academy = globalThis.SoninkeAcademyCore;
     if (!curriculum || !academy || !Array.isArray(academy.FOUNDATION_MODULES)) return;
     let panel = curriculum.querySelector(".academy-progressive-assessment");
-    if (panel?.dataset.mounted === "true") return;
+    const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES, {
+      levelLessons: globalThis.SoninkeAcademyLessons || []
+    });
+    const signature = stages.map(stage => stage.id + ":" + stage.questions.length).join("|");
+    if (panel?.dataset.mounted === "true" && panel.dataset.signature === signature) return;
     if (!panel) {
       panel = element("section", "academy-progressive-assessment");
       panel.setAttribute("aria-label", "Évaluations progressives du niveau débutant");
       curriculum.append(panel);
     }
     panel.dataset.mounted = "true";
-    const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES);
+    panel.dataset.signature = signature;
     const progress = core.readProgress();
     const records = stages.map(stage => ({
       stage,
@@ -386,7 +447,7 @@
     panel.replaceChildren();
     panel.append(element("h4", "", "Évaluations progressives"));
     panel.append(element("p", "setting-info",
-      "Trois étapes pour vérifier les acquis. Seules les lettres, les exemples et les formes numériques déjà présents dans les fiches de référence sont utilisés. Seuil de réussite : 80 %."));
+      "Les étapes sont construites à partir des fiches de référence et des entrées lexicales attestées disponibles pour chaque niveau. Les contenus absents ou ambigus restent exclus. Seuil de réussite : 80 %."));
     const overview = element("ol", "academy-assessment-stages");
     records.forEach(({ stage, record }, index) => {
       const item = element("li", "", stage.title + " — " +
@@ -403,7 +464,7 @@
     }
     if (unlockedIndex === stages.length) {
       panel.append(element("p", "academy-assessment-success",
-        "Les trois étapes sont réussies. Le niveau Débutant est validé pour les compétences couvertes par ces évaluations."));
+        "Toutes les étapes disponibles sont réussies. Les compétences validées sont celles effectivement couvertes par les évaluations."));
       return;
     }
     const stage = stages[unlockedIndex];
@@ -425,7 +486,10 @@
           const score = Math.round(correct / stage.questions.length * 100);
           const saved = core.recordAssessment(core.readProgress(), "beginner-stage:" + stage.id, {
             correct, total: stage.questions.length,
-            mistakes: mistakes.map(question => ({ form: question.expected, french: question.prompt }))
+            mistakes: mistakes.map(question => ({
+              form: question.form || question.expected,
+              french: question.french || question.prompt
+            }))
           });
           const persisted = core.saveProgress(saved);
           stageHost.append(element("p", "academy-assessment-result",
