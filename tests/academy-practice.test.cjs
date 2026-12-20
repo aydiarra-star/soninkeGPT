@@ -104,3 +104,40 @@ assert.deepEqual(practice.summarizeCurriculumProgress([
 ], {}), {
   eligible: 0, assessed: 0, mastered: 0, threshold: 80, percent: 0
 });
+
+const levelStages = practice.buildProgressiveAssessments(foundations, {
+  levelSampleSize: 5,
+  levelLessons: [
+    { id: "elementaire", items: [
+      { form: "kutu", french: "boîte" },
+      { form: "futu", french: "sac" },
+      { form: "kutu", french: "boîte" },
+      { form: "saxa", french: "marché" },
+      { form: "jaati", french: "marché" },
+      { form: "wutu", french: "faire" }
+    ] },
+    { id: "intermediaire", items: [
+      { form: "dema", french: "partir" },
+      { form: "wuru", french: "courir" },
+      { form: "safa", french: "laver" }
+    ] },
+    { id: "avance", items: [{ form: "long form", french: "expression" }] }
+  ]
+});
+assert.deepEqual(levelStages.slice(3).map(stage => stage.id),
+  ["elementaire-lexique", "intermediaire-lexique"]);
+const elementary = levelStages[3];
+assert.equal(elementary.questions.length, 6,
+  "Les traductions françaises ambiguës (deux formes pour « marché ») sont exclues.");
+assert.ok(elementary.questions.every(question =>
+  question.options.length >= 2 && question.options.includes(question.expected)));
+assert.ok(elementary.questions.every(question => question.source === "elementaire"));
+assert.equal(levelStages[4].questions.length, 6);
+assert.ok(levelStages[4].questions.every(question => question.source === "intermediaire"));
+assert.deepEqual(practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [{ id: "elementaire", items: [
+    { form: "mot", french: "sens" },
+    { form: "autre", french: "sens" }
+  ] }]
+}).map(stage => stage.id), ["alphabet", "numbers", "final"],
+  "Aucune évaluation lexicale n’est créée lorsque les traductions ne permettent pas un choix non ambigu.");
