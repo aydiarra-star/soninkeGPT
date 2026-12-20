@@ -69,8 +69,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Les objets usuels doivent disposer de leur traduction française");
   assert(!evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'kanda' && normalizeWord(entry.francais).includes('aéroport'))"),
     "Le candidat kanda « aéroport » ne doit pas créer un homonyme public non arbitré face au lemme existant");
-  assert(evaluate("state.entries.some(entry => entry.soninke === 'ka' && entry.francais.includes('patrilignage'))"),
-    "Le sens socio-foncier de ka doit être conservé comme sens distinct");
+  assert(!evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'ka' && normalizeWord(entry.francais).includes('patrilignage'))"),
+    "Le sens socio-foncier de ka doit rester en revue tant que la collision avec « maison » n'est pas arbitrée");
   assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
     "Les expressions nouvelles doivent rester candidates en attente de validation");
   const doubleSense = evaluate("state.samples.filter(sample => normalizeLexicalKey(sample.soninke) === 'o n katta kaane')");
