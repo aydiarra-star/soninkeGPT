@@ -402,3 +402,21 @@ assert(!js.includes('**Sources Web :**'), 'L’interface ne doit pas afficher de
 
 assert(!js.includes('source lexicale ne fournit pas de glose exploitable'), 'Le dictionnaire public ne doit pas mentionner les sources');
 assert(!js.includes('Traduction du dictionnaire · à confirmer'), 'Les statuts publics ne doivent pas nommer les sources documentaires');
+
+
+// Groupes Sénégal : importés dans le corpus comme candidats, sans exposer la provenance.
+const seedPath = 'data/seed/soninke-senegal-groups-v1.jsonl';
+const seedRows = fs.readFileSync(seedPath, 'utf8').trim().split(/\\r?\\n/).map(line => JSON.parse(line));
+assert.equal(seedRows.length, 173, 'Le lot initial doit contenir les 173 formes et expressions préparées');
+assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 61);
+assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 112);
+assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
+assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
+assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
+assert(!seedRows.some(row => /ɲ/.test(row.soninke)), 'Aucune graphie malienne ɲ ne doit être introduite dans le lot Sénégal');
+assert(js.includes('const SEED_GROUPS_URL = "data/seed/soninke-senegal-groups-v1.jsonl"'), 'Le lot Sénégal doit être chargé par l’application');
+assert(js.includes('fetchTextSafe(SEED_GROUPS_URL)'), 'Le chargement du lot Sénégal doit être effectué avec les autres données du corpus');
+assert.equal(vm.runInContext("isEntryPending({ statut: 'a_verifier' })", sandbox), true);
+assert.equal(vm.runInContext("isSamplePending({ project_status: 'a_verifier' })", sandbox), true);
+const seedPreview = vm.runInContext("formatSampleBlock({soninke:'ñaxamala', french:'artisans', project_status:'a_verifier', source_id:'INTERNAL_SOURCE_SECRET'})", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(seedPreview), 'Aucune provenance ne doit apparaître dans les fiches du nouveau lot');
