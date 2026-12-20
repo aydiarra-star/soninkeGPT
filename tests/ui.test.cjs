@@ -409,6 +409,7 @@ assert.equal(seedRows.length, 273, 'Le lot initial doit contenir les 273 formes 
 assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 163);
 assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 110);
 assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
+assert(!seedRows.some(row => row.soninke === 'I' && /ils|elles/.test(row.francais)), 'Le candidat pronominal I contradictoire ne doit pas être importé');
 assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
 assert.equal(seedRows.find(row => row.soninke === 'kaaduuro').source_id, 'UNVERIFIED', 'Le zéro ne doit pas être faussement attribué à une référence qui ne le contient pas');
 assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
