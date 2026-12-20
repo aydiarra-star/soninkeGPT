@@ -240,10 +240,14 @@ for (const level of academy.LEVELS.slice(1)) {
   assert.equal(units.length, 10, `Le niveau ${level} doit proposer dix unités détaillées`);
   assert.ok(units.every(unit => Array.isArray(unit) && unit.length === 5 && typeof unit[0] === "string" && unit[0].trim().length > 0 && unit.slice(1).every(value => typeof value === "string" && value.trim().length > 20)),
     `Chaque unité ${level} doit contenir objectif, contenu, activité et condition de validation`);
-  assert.ok(units.some(unit => unit[0] === "Réemploi et bilan élémentaire"), "Le niveau elementaire doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Évaluation intégrée intermédiaire"), "Le niveau intermediaire doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Évaluation de compréhension avancée"), "Le niveau avance doit inclure une évaluation de fin de parcours");
-  assert.ok(units.some(unit => unit[0] === "Projet final de maîtrise"), "Le niveau maitrise doit inclure une évaluation de fin de parcours");
+  const finalUnit = {
+    elementaire: "Réemploi et bilan élémentaire",
+    intermediaire: "Évaluation intégrée intermédiaire",
+    avance: "Évaluation de compréhension avancée",
+    maitrise: "Projet final de maîtrise"
+  }[level];
+  assert.ok(units.some(unit => unit[0] === finalUnit),
+    `Le niveau ${level} doit inclure son évaluation de fin de parcours`);
   assert.ok(units.some(unit => unit[0] === "Réemploi et bilan élémentaire"), "Le niveau elementaire doit inclure une évaluation de fin de parcours");
   assert.ok(units.some(unit => unit[0] === "Évaluation intégrée intermédiaire"), "Le niveau intermediaire doit inclure une évaluation de fin de parcours");
   assert.ok(units.some(unit => unit[0] === "Évaluation de compréhension avancée"), "Le niveau avance doit inclure une évaluation de fin de parcours");
