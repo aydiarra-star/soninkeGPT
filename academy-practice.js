@@ -367,11 +367,13 @@
     const academy = globalThis.SoninkeAcademyCore;
     if (!curriculum || !academy || !Array.isArray(academy.FOUNDATION_MODULES)) return;
     let panel = curriculum.querySelector(".academy-progressive-assessment");
+    if (panel?.dataset.mounted === "true") return;
     if (!panel) {
       panel = element("section", "academy-progressive-assessment");
       panel.setAttribute("aria-label", "Évaluations progressives du niveau débutant");
       curriculum.append(panel);
     }
+    panel.dataset.mounted = "true";
     const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES);
     const progress = core.readProgress();
     const records = stages.map(stage => ({
@@ -432,9 +434,12 @@
               ? "Étape réussie. La suivante est maintenant accessible."
               : "Le seuil est de " + stage.threshold + " %. Révisez puis recommencez cette étape.") +
             (persisted ? " Progression enregistrée sur cet appareil." : " Enregistrement local indisponible.")));
-          const retry = element("button", "btn-secondary", "Revoir cette étape");
+          const retry = element("button", "btn-secondary", "Actualiser les étapes");
           retry.type = "button";
-          retry.addEventListener("click", () => mountProgressiveAssessment());
+          retry.addEventListener("click", () => {
+            panel.dataset.mounted = "false";
+            mountProgressiveAssessment();
+          });
           stageHost.append(retry);
           return;
         }
