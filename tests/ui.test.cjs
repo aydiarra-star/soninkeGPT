@@ -407,9 +407,9 @@ assert(!js.includes('Traduction du dictionnaire · à confirmer'), 'Les statuts 
 // Groupes Sénégal : importés dans le corpus comme candidats, sans exposer la provenance.
 const seedPath = 'data/seed/soninke-senegal-groups-v1.jsonl';
 const seedRows = fs.readFileSync(seedPath, 'utf8').trim().split(/\\r?\\n/).map(line => JSON.parse(line));
-assert.equal(seedRows.length, 172, 'Le lot initial doit contenir les 173 formes et expressions préparées');
-assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 61);
-assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 111);
+assert.equal(seedRows.length, 162, 'Le lot initial doit contenir les 173 formes et expressions préparées');
+assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 54);
+assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 108);
 assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
 assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
 assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
@@ -420,3 +420,14 @@ assert.equal(vm.runInContext("isEntryPending({ statut: 'a_verifier' })", sandbox
 assert.equal(vm.runInContext("isSamplePending({ project_status: 'a_verifier' })", sandbox), true);
 const seedPreview = vm.runInContext("formatSampleBlock({soninke:'ñaxamala', french:'artisans', project_status:'a_verifier', source_id:'INTERNAL_SOURCE_SECRET'})", sandbox);
 assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(seedPreview), 'Aucune provenance ne doit apparaître dans les fiches du nouveau lot');
+
+
+// Les variantes lexicales et les sens documentés restent recherchables sans dupliquer les entrées.
+vm.runInContext(`
+  state.entries = [{ id: 'alias-lemine', soninke: 'lemine', francais: 'enfant', variantes: 'renme; lenme; leminu', statut: 'a_verifier', isCandidate: true }];
+  state.samples = [{ id: 'alias-greeting', soninke: 'An wuyi jam', french: 'Bonjour (le matin)', alternatives: ['An wujomu'], project_status: 'a_verifier' }];
+  buildAttestationIndexes();
+  assert.equal(indexedSoninkeMatches('entries', 'renme')[0].soninke, 'lemine');
+  assert.equal(indexedSoninkeMatches('entries', 'leminu')[0].soninke, 'lemine');
+  assert.equal(indexedSoninkeMatches('samples', 'An wujomu')[0].soninke, 'An wuyi jam');
+`, sandbox);
