@@ -23,6 +23,10 @@
 - Les 88 correspondances exactes du registre ne sont pas dupliquées. Les cas de sens supplémentaires et de catégories discordantes consignés dans le rapport de réconciliation restent à traiter séparément, sans écrasement automatique.
 - Les 69 candidats du lot antérieur du 18 décembre ne sont pas promus par cette intégration.
 
+## Audio
+
+Le contrôle du lot L57-L70 retrouve désormais les 134 formes distinctes dans la mémoire audio : aucune forme ne reste sans audio exact. Le validateur conservait encore l'ancien seuil de 100 audios manquants, antérieur à l'intégration du lot audio validé ; son seuil par défaut est corrigé à zéro.
+
 ## Règles d'affichage
 
 Les sources, références, identifiants documentaires et notes d'audit restent internes. Aucune source n'est affichée dans l'interface publique.
