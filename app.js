@@ -20,6 +20,7 @@ const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
+const SEED_GROUPS_URL = "data/seed/soninke-senegal-groups-v1.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
 const FICHE_VAL_4_URL = "data/source/reports/fiche-validation-referent-soninke-04.csv";
 const REVUE_DICT_URL = "data/source/reports/revue-enrichissement-dictionnaire-soninke.csv";
@@ -121,7 +122,7 @@ const PHRASEBOOK = [
   { fr: "merci", snk: "nawari", alt: ["nawaari"], note: "remerciement · variante nawaari" },
   { fr: "au revoir", snk: "oyi waxati", alt: ["hali telle"], note: "salutation de départ" },
   { fr: "comment vas-tu", snk: "i kera di", alt: ["an moxo", "qa moxo"], note: "demander des nouvelles" },
-  { fr: "comment allez-vous", snk: "qa moxo", alt: ["Xa wouy Diom"], note: "pluriel / politesse · forme de source externe à confirmer" },
+  { fr: "comment allez-vous", snk: "qa moxo", alt: ["Xa wouy Diom"], note: "pluriel / politesse · forme à confirmer par le référent" },
   { fr: "ça va", snk: "toora nta", alt: ["toora su nta"], note: "tout va bien (aucun mal) · traduction complémentaire du référent : toora su nta = tu vas bien" },
   { fr: "tu vas bien", snk: "toora su nta", alt: ["toora nta"], note: "traduction fournie par le référent linguistique ; audio à rechercher/produire et valider" },
   { fr: "je veux apprendre la langue soninké", snk: "N ga moula na Soninkanxannen xara", alt: [], note: "phrase fournie par le référent linguistique. Décomposition : N = je ; ga moula na = je veux / j’ai envie de ; Soninkanxannen = la langue soninké ; xara = apprendre / étudier. Audio à rechercher/produire puis valider." },
@@ -179,6 +180,13 @@ const PHRASEBOOK = [
   { fr: "peu", snk: "honne", alt: [], note: "quantitatif" },
   { fr: "dieu", snk: "Ala", alt: [], note: "nom" },
 ];
+
+for (const phrase of PHRASEBOOK) {
+  phrase.snk = toSenegaleseSoninke(phrase.snk);
+  phrase.alt = Array.isArray(phrase.alt) ? phrase.alt.map(toSenegaleseSoninke) : [];
+  phrase.note = toSenegaleseSoninke(phrase.note);
+}
+
 
 // ════════════════════════════════════════════════════════════
 //  CONTRÔLE LINGUISTIQUE — fiabilité avant quantité
@@ -239,10 +247,18 @@ function buildAttestationIndexes() {
   const createIndex = (items, field, normalize) => {
     const index = new Map();
     for (const item of items || []) {
-      const key = normalize(item?.[field]);
-      if (!key) continue;
-      if (!index.has(key)) index.set(key, []);
-      index.get(key).push(item);
+      const aliases = field === "soninke"
+        ? [
+            item?.[field],
+            ...String(item?.variantes || "").split(/[;,|]/),
+            ...(Array.isArray(item?.alternatives) ? item.alternatives : []),
+          ]
+        : [item?.[field]];
+      const itemKeys = new Set(aliases.map(normalize).filter(Boolean));
+      for (const key of itemKeys) {
+        if (!index.has(key)) index.set(key, []);
+        if (!index.get(key).includes(item)) index.get(key).push(item);
+      }
     }
     return index;
   };
@@ -299,18 +315,24 @@ function isSamplePending(sample) {
 
 function isEntryPending(entry) {
   return !!entry?.isCandidate ||
-    /a_verifier|externe|candidate|à vérifier|unverified|non validé/i
+    /a_verifier|externe|candidate|concilier|à vérifier|unverified|non validé/i
       .test(String(entry?.statut || entry?.status || ""));
+}
+
+function entryValidationLabel(entry) {
+  const status = String(entry?.statut || entry?.status || "");
+  if (/concilier/i.test(status)) return "à concilier";
+  return isEntryPending(entry) ? "à vérifier" : "confirmée";
 }
 
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
-    ? String(sample?.french || "Sens à vérifier") + " · source à vérifier avec le référent"
+    ? String(sample?.french || "Sens à vérifier") + " · en cours de validation"
     : String(sample?.french || "Traduction non renseignée");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
-    out += "*Exemple conservé comme candidat : sa source n'a pas été revalidée indépendamment.*\n";
+    out += "*Exemple conservé en attente de validation linguistique.*\n";
   }
   return out;
 }
@@ -533,6 +555,11 @@ function normalizeWord(value) {
     .toLocaleLowerCase("fr");
 }
 
+// Graphie de sortie retenue pour le Sénégal : ñ (et ŋ conservé).
+function toSenegaleseSoninke(value) {
+  return String(value || "").normalize("NFC").replace(/ɲ/g, "ñ").replace(/Ɲ/g, "Ñ");
+}
+
 // Clé lexicale stricte : conserve les marques de ton pour distinguer les formes
 // soninkées, tout en normalisant Unicode, casse, apostrophes et tirets.
 function normalizeLexicalKey(value) {
@@ -550,6 +577,7 @@ function normalizeSoninkeOrtho(value) {
   return normalizeWord(value)
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
+    .replace(/ñ/g, "ny")
     .replace(/ŋ/g, "ng")
     .replace(/gn/g, "ny")
     .replace(/tch/g, "c")
@@ -2356,7 +2384,7 @@ function grammarAnswer(sourceText) {
   if (sampleHits.length || phraseHits.length) {
     let out = "";
     if (sampleHits.length) {
-      out += "**Phrase attestée dans le corpus — correspondances exactes et statuts de source**\n";
+      out += "**Phrases et exemples du corpus — statuts de validation**\n";
       const seenSamples = new Set();
       for (const sample of sampleHits) {
         const pending = isSamplePending(sample);
@@ -2364,12 +2392,12 @@ function grammarAnswer(sourceText) {
         if (seenSamples.has(key)) continue;
         seenSamples.add(key);
         const label = pending
-          ? sample.french + " · source à vérifier avec le référent"
+          ? sample.french + " · en cours de validation"
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
-          ? "*Cet exemple est conservé comme candidat; sa source n'a pas été revalidée indépendamment.*\n"
-          : "*Phrase enregistrée dans le corpus; le statut de la source reste distinct de la validation de prononciation des audios.*\n";
+          ? "*Exemple conservé en attente de validation linguistique.*\n"
+          : "*Phrase enregistrée dans le corpus; la prononciation de l'audio suit son propre statut de validation.*\n";
       }
       out += "\n";
     }
@@ -2505,6 +2533,12 @@ function findSimilarEntries(term, limit = 5) {
   return scored.slice(0, limit).map((s) => s.e);
 }
 
+function safePublicExample(raw) {
+  const value = String(raw || "").replace(/\s+/g, " ").trim();
+  if (!value || /https?:\/\/|source|provenance|ligne source|audit|licence|dictionnaire|import|paragraphe|source_id/i.test(value)) return "";
+  return extractCleanExample(value);
+}
+
 function formatEntryBullet(e, includeExample = false) {
   if (!e || isExcludedForm(e.soninke)) return "";
   const parts = [e.francais];
@@ -2523,7 +2557,8 @@ function formatEntryBullet(e, includeExample = false) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
   }
   if (includeExample && e.exemple_original) {
-    out += `*Note du corpus : ${extractCleanExample(e.exemple_original)}*\n\n`;
+    const safeExample = safePublicExample(e.exemple_original);
+    if (safeExample) out += `*Exemple : ${safeExample}*\n\n`;
   }
   return out;
 }
@@ -3556,7 +3591,7 @@ function buildLocalCorpusContext(query) {
   const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
   // Cette clé conserve les diacritiques (dont les marques de ton) tout en
   // appliquant les équivalences orthographiques déjà documentées dans le projet.
-  // La graphie source n'est jamais réécrite dans les résultats.
+  // Les formes affichées sont déjà normalisées en graphie sénégalaise au chargement.
   const normalizeSoninkeSearchKey = (value) => normalizeLexicalKey(value || "")
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
@@ -3616,7 +3651,7 @@ function buildLocalCorpusContext(query) {
   const explicitlyTonedSoninkeTokens = new Set(soninkeTokens.filter((token) =>
     hasExplicitToneMark(token) && knownSoninkeTokens.has(normalizeSoninkeSearchKey(token))
   ));
-  if (!tokens.length && !soninkeTokens.length) return { context: "", sources: [] };
+  if (!tokens.length && !soninkeTokens.length) return { context: "" };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
   const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
@@ -3719,19 +3754,15 @@ function buildLocalCorpusContext(query) {
     .sort((a, b) => b.score - a.score).slice(0, 24);
 
   const lines = [];
-  const sources = [];
   for (const { sample, score } of sampleMatches) {
-    lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
+    lines.push("PHRASE/EXEMPLE | Soninké: " + (sample.soninke || "") +
       " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
-      " | Statut source: " + (sample.project_status || "non renseigné") +
-      " | Provenance: " + (sample.source || "non renseignée"));
-    sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
+      " | Validation: " + (isSamplePending(sample) ? "à vérifier" : "confirmée"));
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
-      " | Note/provenance: " + (phrase.note || "non renseignée"));
-    sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
+      " | Validation: " + (isPhrasebookPending(phrase) ? "à vérifier" : "confirmée"));
   }
   // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
   // déduire sa traduction ni à valider automatiquement la phrase entière.
@@ -3744,26 +3775,20 @@ function buildLocalCorpusContext(query) {
     .sort((a, b) => b.score - a.score).slice(0, 8);
   for (const { audio, score } of audioMatches) {
     lines.push("AUDIO LIÉ À UNE FORME | Soninké: " + audio.text +
-      " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
-      " | URL: " + audio.url + " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
-      " | Statut de prononciation: " + (audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné") +
+      " | Français associé: " + (audio.francais || "non renseigné") +
       " | Score de recherche: " + score +
-      " | Règle: l'audio atteste seulement la prononciation, pas la traduction.");
-    sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
+      " | Règle: l'audio renseigne la prononciation, pas la traduction.");
   }
   for (const { entry, score } of entryMatches) {
-    const status = String(entry.statut || "statut non renseigné");
+    const validation = entryValidationLabel(entry);
     lines.push("LEXIQUE | Soninké: " + entry.soninke + " | Français: " + entry.francais +
-      " | Score de recherche: " + score + " | Statut: " + status +
+      " | Score de recherche: " + score + " | Validation: " + validation +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
-      " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
-      (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
-      (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
-    sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
+      (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : ""));
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  return { context: lines.join("\n").slice(0, 11500) };
 }
 
 function getConversationalApiBase() {
@@ -3797,20 +3822,12 @@ async function generateConversationResponse(message, conversation) {
         mode,
         history,
         corpus_context: retrieved.context,
-        sources: retrieved.sources,
         web_search: mode === "culture_history"
       })
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
-    if (Array.isArray(payload.web_sources) && payload.web_sources.length) {
-      const links = payload.web_sources
-        .filter((source) => source && /^https?:\/\//i.test(String(source.url || "")))
-        .slice(0, 5)
-        .map((source) => "- [" + String(source.title || source.url).replace(/[\[\]]/g, "") + "](" + String(source.url) + ")");
-      if (links.length) answer += "\n\n**Sources Web :**\n" + links.join("\n");
-    }
     if (payload.warning) answer += "\n\n*Précaution : " + String(payload.warning) + "*";
     return answer;
   } catch {
@@ -4293,10 +4310,10 @@ function renderDictResults() {
             <button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(a.text)}">${ICONS.speaker}<span>Écouter</span></button>
             <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "mot"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(a.text)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
           </div>
-          <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>
+          <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Sens à préciser : aucune traduction fiable n’est disponible." : "Traduction non renseignée"}</div>
           <div class="dict-meta">
             <span class="pair-badge ${a.unmapped ? "is-review" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
-            ${a.traduction_statut ? '<span class="pair-badge ' + (a.traduction_statut === "valide_par_referent_linguistique" ? "is-attested" : "is-review") + '">' + (a.traduction_statut === "valide_par_referent_linguistique" ? "Traduction validée par le référent" : a.traduction_statut === "candidat_source_a_valider" ? "Traduction du dictionnaire · à confirmer" : a.traduction_statut === "a_identifier" ? "Traduction à identifier" : "Traduction à vérifier") + '</span>' : ""}
+            ${a.traduction_statut ? '<span class="pair-badge ' + (a.traduction_statut === "valide_par_referent_linguistique" ? "is-attested" : "is-review") + '">' + (a.traduction_statut === "valide_par_referent_linguistique" ? "Traduction validée par le référent" : a.traduction_statut === "candidat_source_a_valider" ? "Traduction à confirmer" : a.traduction_statut === "a_identifier" ? "Traduction à identifier" : "Traduction à vérifier") + '</span>' : ""}
             ${a.lemme_canonique ? '<span>Entrée de référence : ' + esc(a.lemme_canonique) + '</span>' : ""}
             <span>${esc(String(a.url || "").split("/").pop() || "")}</span>
           </div>
@@ -4449,6 +4466,7 @@ async function loadAllData() {
     candidatesCsv,
     headFaceCsv,
     samplesJsonl,
+    seedGroupsJsonl,
     fiche1Csv,
     fiche4Csv,
     revueCsv,
@@ -4467,6 +4485,7 @@ async function loadAllData() {
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
+    fetchTextSafe(SEED_GROUPS_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
     fetchTextSafe(FICHE_VAL_4_URL),
     fetchTextSafe(REVUE_DICT_URL),
@@ -4484,7 +4503,7 @@ async function loadAllData() {
   const seenVariants = new Set();
   const entries = [];
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
-    const snk = String(entry.soninke || "").trim();
+    const snk = toSenegaleseSoninke(entry.soninke).trim();
     const fr = String(entry.francais || "").trim();
     if (!snk || !fr) return;
     const snkKey = normalizeLexicalKey(snk);
@@ -4492,7 +4511,7 @@ async function loadAllData() {
     if (!allowHomonyms && seenHeadwords.has(snkKey)) return;
     if (!allowHomonyms && checkVariants && seenVariants.has(snkKey)) return;
     seenHeadwords.add(snkKey);
-    entries.push({ ...entry, soninke: snk, francais: fr });
+    entries.push({ ...entry, soninke: snk, francais: fr, variantes: String(entry.variantes || "").split(/[;,|]/).map(toSenegaleseSoninke).join("; "), exemple_original: toSenegaleseSoninke(entry.exemple_original || "") });
   };
 
   // 1. Lexique principal de référence (dédoublonné et enrichi)
@@ -4734,19 +4753,75 @@ async function loadAllData() {
     }
   }
 
+  // 10. Groupes pédagogiques Sénégal (candidats en attente de validation linguistique).
+  // Les métadonnées documentaires restent dans le fichier de travail et ne sont
+  // jamais copiées dans les objets utilisés pour les réponses ou l'interface.
+  const seedSamples = [];
+  if (seedGroupsJsonl) {
+    for (const line of seedGroupsJsonl.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      try {
+        const item = JSON.parse(line);
+        if (item.record_type === "entry" && item.soninke && item.francais) {
+          const seedKey = normalizeLexicalKey(item.soninke);
+          const sameForm = entries.filter(entry => normalizeLexicalKey(entry.soninke) === seedKey);
+          const seedVariants = [
+            ...String(item.variantes || "").split(/[;,|]/),
+            ...(Array.isArray(item.alternatives) ? item.alternatives : []),
+          ].map(value => toSenegaleseSoninke(String(value || "").trim())).filter(Boolean);
+          const sameMeaning = sameForm.find(entry => normalizeLexicalKey(entry.francais) === normalizeLexicalKey(item.francais));
+          if (sameMeaning) {
+            const variants = [
+              ...String(sameMeaning.variantes || "").split(/[;,|]/),
+              ...seedVariants,
+            ].map(value => String(value || "").trim()).filter(Boolean);
+            sameMeaning.variantes = [...new Map(variants.map(value => [normalizeLexicalKey(value), value])).values()].join("; ");
+          } else if (sameForm.length === 0) {
+            pushEntry({
+              id: item.id,
+              soninke: toSenegaleseSoninke(item.soninke),
+              francais: item.francais,
+              categorie: item.categorie || item.group || "vocabulaire",
+              statut: "a_verifier",
+              variantes: seedVariants.join("; "),
+              exemple_original: "",
+              isCandidate: true,
+            }, { checkVariants: false });
+          }
+          // Même forme avec une glose différente : conserver la fiche dans le lot
+          // de revue, mais ne pas créer un doublon public avant arbitrage linguistique.
+        } else if (item.record_type === "sample" && item.soninke && item.french) {
+          seedSamples.push({
+            id: item.id,
+            soninke: toSenegaleseSoninke(item.soninke),
+            french: item.french,
+            project_status: "a_verifier",
+            group: item.group || "",
+            alternatives: Array.isArray(item.alternatives) ? item.alternatives.map(toSenegaleseSoninke) : [],
+          });
+        }
+      } catch { /* Une ligne invalide n'empêche pas le chargement du reste du corpus. */ }
+    }
+  }
+
   state.entries = entries;
 
-  // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
-  if (samplesJsonl) {
+  // 6. Phrases parallèles soninké–français (corpus principal + groupes candidats).
+  if (samplesJsonl || seedSamples.length) {
     const parsedSamples = [];
     for (const line of samplesJsonl.split(/\r?\n/)) {
       if (!line.trim()) continue;
       try {
         const obj = JSON.parse(line);
-        if (obj.soninke && obj.french) parsedSamples.push(obj);
+        if (obj.soninke && obj.french) parsedSamples.push({ ...obj, soninke: toSenegaleseSoninke(obj.soninke), alt: Array.isArray(obj.alt) ? obj.alt.map(toSenegaleseSoninke) : [], alternatives: [...(Array.isArray(obj.alternatives) ? obj.alternatives : []), ...(Array.isArray(obj.alt) ? obj.alt : [])].map(toSenegaleseSoninke) });
       } catch {}
     }
     state.samples = parsedSamples;
+  }
+  const knownSampleKeys = new Set(state.samples.map(item => normalizeLexicalKey(item.soninke) + "|" + normalizeLexicalKey(item.french)));
+  for (const item of seedSamples) {
+    const key = normalizeLexicalKey(item.soninke) + "|" + normalizeLexicalKey(item.french);
+    if (!knownSampleKeys.has(key)) { state.samples.push(item); knownSampleKeys.add(key); }
   }
   buildAttestationIndexes();
 
@@ -4772,7 +4847,7 @@ async function loadAllData() {
       const matchedEntry = entryBySnk.get(key);
       const info = {
         id: row.id,
-        text: row.text,
+        text: toSenegaleseSoninke(row.text),
         url,
         francais: matchedEntry ? matchedEntry.francais : (/phrase de test/i.test(row.source || "") ? "Phrase audio validée par le référent" : ""),
       };
@@ -4806,6 +4881,7 @@ async function loadAllData() {
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
         const info = {
           ...item,
+          text: toSenegaleseSoninke(item.text),
           francais: validatedPronoun ? matchedEntry.francais : (item.francais || (matchedEntry ? matchedEntry.francais : "")),
           generated: String(item.url).startsWith("audio/generated/"),
         };
@@ -4830,8 +4906,9 @@ async function loadAllData() {
         if (!item || !item.text || !item.url) continue;
         const key = normalizeWord(item.text);
         if (!key || state.audioByWord.has(key)) continue;
-        state.audioByWord.set(key, item);
-        state.audioList.push(item);
+        const publicItem = { ...item, text: toSenegaleseSoninke(item.text) };
+        state.audioByWord.set(key, publicItem);
+        state.audioList.push(publicItem);
       }
     }
   } catch { /* Les entrées lexicales déjà disponibles restent utilisables. */ }

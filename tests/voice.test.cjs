@@ -39,6 +39,49 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  assert.equal(evaluate("toSenegaleseSoninke('ɲaxamala')"), 'ñaxamala', "La forme malienne ɲ doit être rendue en graphie sénégalaise ñ");
+  assert.equal(evaluate("toSenegaleseSoninke('Ɲooro')"), 'Ñooro', "La conversion de la majuscule Ɲ doit être cohérente");
+  assert(!evaluate("state.entries.some(entry => normalizeLexicalKey(entry.soninke) === 'xuso' && normalizeLexicalKey(entry.francais) === 'fille')"),
+    "Une glose différente pour une forme déjà présente ne doit pas créer un doublon non arbitré");
+  assert(evaluate("state.entries.every(entry => !String(entry.soninke).includes('ɲ'))"), "Le lexique affiché doit utiliser ñ, pas ɲ");
+  assert(evaluate("state.samples.every(sample => !String(sample.soninke).includes('ɲ'))"), "Les phrases affichées doivent utiliser ñ, pas ɲ");
+  assert(evaluate("PHRASEBOOK.every(phrase => !String(phrase.snk).includes('ɲ') && phrase.alt.every(alt => !String(alt).includes('ɲ')))"), "Le répertoire de phrases doit suivre la graphie sénégalaise");
+  // Le nouveau lot doit réellement rejoindre le lexique et le rappel, sans valider ses candidats.
+  assert(evaluate("state.entries.find(entry => entry.soninke === 'lemine').variantes").includes("renme"),
+    "La variante renme doit être fusionnée à l’entrée canonique");
+  assert(evaluate("indexedSoninkeMatches('entries', 'leminu').some(entry => entry.soninke === 'lemine')"),
+    "La variante plurielle leminu doit retrouver l’entrée canonique");
+  assert(evaluate("indexedSoninkeMatches('samples', 'An wujomu').some(sample => sample.soninke === 'An wuyi jam')"),
+    "La variante de salutation doit retrouver la phrase principale");
+  assert(evaluate("indexedSoninkeMatches('entries', 'Nawari').some(entry => normalizeWord(entry.soninke) === 'nawaari')"),
+    "La variante Nawari doit retrouver l’entrée Nawaari");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'Anmiina' && entry.francais === 'Amen')"),
+    "Anmiina doit être une entrée lexicale, pas une phrase de congé");
+  assert(evaluate("state.samples.some(sample => sample.soninke === 'Na jam dallandi' && sample.french === 'Reste en paix')"),
+    "Na jam dallandi doit rester distinct de la formule Anmiina");
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'baane' && /one|un/i.test([entry.francais, entry.definition, entry.variantes].join(' ')))"),
+    "Le premier nombre doit rester disponible avec son sens cardinal attesté, sans créer un doublon de forme");
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'tanfille' && entry.francais === 'vingt')"),
+    "La série numérique doit être complétée jusqu’à vingt");
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'talaata' && normalizeWord(entry.francais) === 'mardi')"),
+    "Le mardi manquant doit être intégré");
+  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'teppuni' && normalizeWord(entry.francais) === 'chaussures')"),
+    "Les objets usuels doivent disposer de leur traduction française");
+  assert(!evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'kanda' && normalizeWord(entry.francais).includes('aéroport'))"),
+    "Le candidat kanda « aéroport » ne doit pas créer un homonyme public non arbitré face au lemme existant");
+  assert(!evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'ka' && normalizeWord(entry.francais).includes('patrilignage'))"),
+    "Le sens socio-foncier de ka doit rester en revue tant que la collision avec « maison » n'est pas arbitrée");
+  assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
+    "Les expressions nouvelles doivent rester candidates en attente de validation");
+  const doubleSense = evaluate("state.samples.filter(sample => normalizeLexicalKey(sample.soninke) === 'o n katta kaane')");
+  assert.equal(doubleSense.length, 2, "Les deux sens de O n katta kaane doivent rester distincts");
+  assert(doubleSense.some(sample => sample.french === "À bientôt") && doubleSense.some(sample => sample.french === "À plus tard"),
+    "Les deux traductions de O n katta kaane doivent rester disponibles");
+  assert.notEqual(evaluate("normalizeWord('Lella')"), evaluate("normalizeWord('lelle')"),
+    "La salutation Lella ne doit pas être fusionnée avec le nom temporel lelle");
+  assert(!evaluate("buildLocalCorpusContext('Dulle n wa in a').context").includes('source_id'),
+    "Les identifiants documentaires ne doivent pas entrer dans le contexte conversationnel");
+
   // Banc de rappel sur des entrées réellement présentes dans le corpus validé.
   const realCorpusCases = [
     ["professeur", "Xaranmoxo"],
@@ -50,7 +93,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(query) + ")");
     assert(result.context.includes("Soninké: " + expectedForm),
       "La recherche réelle « " + query + " » doit retrouver " + expectedForm);
-    assert(result.sources.length <= 10,
+    assert(!Object.prototype.hasOwnProperty.call(result, "sources"),
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
@@ -60,10 +103,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante « gomme » doit conserver le sens associé à noxo");
   assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
     "La même variante « gomme » doit aussi conserver le sens associé à gonme");
-  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
-    "Le statut de la relation source externe doit rester visible");
-  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
-    "Le statut de la relation à concilier doit rester distinct et visible");
+  assert(ambiguousVariantContext.includes("Validation: à vérifier"),
+    "Une relation non confirmée doit rester signalée sans exposer sa provenance");
+  assert(ambiguousVariantContext.includes("Validation: à concilier"),
+    "Une relation à concilier doit garder un statut distinct sans exposer sa provenance");
 
   // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
   // Le contexte IA doit conserver cette nuance au lieu de présenter la définition comme confirmée.
@@ -235,10 +278,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(sampleStatusReply.includes("à vérifier avec le référent"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(lexicalSampleReply.includes("source à vérifier avec le référent"),
+  assert(lexicalSampleReply.includes("en cours de validation"),
     "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
-  assert(phraseSampleReply.includes("source à vérifier avec le référent"),
+  assert(phraseSampleReply.includes("en cours de validation"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
   const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
   assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
@@ -255,7 +298,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("source à vérifier avec le référent"),
+  assert(grammarSampleReply.includes("en cours de validation"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
@@ -483,7 +526,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
-  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
+  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrases et exemples du corpus — statuts de validation/.test(corpusHit) && /en cours de validation/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
   // Négation de l'inaccompli : nta + verbe inaccompli
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
@@ -507,7 +550,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
   assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
     'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
-  assert(/daga/i.test(prayer) && /ɲaagaye|naagaye/i.test(prayer),
+  assert(/daga/i.test(prayer) && /[ɲñ]aagaye|naagaye/i.test(prayer),
     `La phrase doit réutiliser le verbe « daga » et le complément lexical de prière, obtenu : ${prayer.slice(0, 360)}`);
 
   // Une glose française pouvant correspondre à plusieurs formes soninkées ne doit jamais

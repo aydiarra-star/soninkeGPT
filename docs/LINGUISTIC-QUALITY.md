@@ -111,3 +111,8 @@ est affichée avec sa réserve, jamais lissée.
 Les champs de provenance, références documentaires, notes d'audit et identifiants de sources restent conservés dans les données internes du dépôt. Ils ne sont jamais rendus dans les réponses publiques, les fiches du lexique ou les contenus pédagogiques de l'application. Les formes lexicales, traductions, variantes et statuts utiles à l'utilisateur restent affichables sans exposer la provenance.
 
 Les clés lexicales strictes préservent les caractères distinctifs du sooninké, notamment **ñ** et **ɲ**. Les rapprochements phonétiques éventuels ne doivent pas servir à fusionner deux identités lexicales.
+
+
+## Interface sans références documentaires
+
+Les noms de sources, références, URLs, notes de provenance et bibliographies sont exclusivement internes. Les réponses publiques indiquent seulement le statut linguistique utile (par exemple « à vérifier »), sans mentionner l'origine documentaire. Le contexte transmis au modèle ne contient pas les champs de provenance.

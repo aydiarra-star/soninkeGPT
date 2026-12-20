@@ -218,8 +218,8 @@ vm.runInContext(`
 
 const orthographicMatch = vm.runInContext("buildLocalCorpusContext('khari')", sandbox);
 assert(orthographicMatch.context.includes('Soninké: xari'), 'Une variante orthographique documentée doit retrouver la forme originale');
-assert(orthographicMatch.context.includes('Statut: validé'), 'Le statut de validation doit être conservé');
-assert.equal(orthographicMatch.sources[0].id, 'retrieval-exact', 'La correspondance exacte doit remonter en premier');
+assert(orthographicMatch.context.includes('Validation: confirmée'), 'Le statut de validation doit être conservé');
+assert(!Object.prototype.hasOwnProperty.call(orthographicMatch, 'sources'), 'Les correspondances ne doivent pas exposer de références documentaires');
 
 const frenchExactMatch = vm.runInContext("buildLocalCorpusContext('pierre')", sandbox);
 assert(frenchExactMatch.context.includes('Soninké: xari'), 'Une recherche française exacte doit retrouver son entrée soninkée');
@@ -228,7 +228,7 @@ const multiWordMatch = vm.runInContext("buildLocalCorpusContext('pierre noire')"
 assert(multiWordMatch.context.includes('Soninké: xari'), 'Une recherche française multi-mots doit exploiter la définition');
 
 const candidateMatch = vm.runInContext("buildLocalCorpusContext('xaraxu')", sandbox);
-assert(candidateMatch.context.includes('Statut: candidat_a_verifier'), 'Une entrée candidate doit garder son statut non validé');
+assert(candidateMatch.context.includes('Validation: à vérifier'), 'Une entrée candidate doit garder son statut non validé');
 
 const shortPrefix = vm.runInContext("buildLocalCorpusContext('xar')", sandbox);
 assert(!shortPrefix.context.includes('Soninké: xari'), 'Un préfixe court ne doit pas créer un faux rapprochement lexical');
@@ -248,7 +248,7 @@ assert(shortSoninkeMatch.context.includes('Soninké: di'), 'Les formes soninkée
 for (const [form, id] of [['A', 'short-pronoun-a'], ['I', 'short-pronoun-i'], ['O', 'short-pronoun-o']]) {
   const match = vm.runInContext("buildLocalCorpusContext(" + JSON.stringify(form) + ")", sandbox);
   assert(match.context.includes("Soninké: " + form), "Le pronom soninké autonome " + form + " doit être recherché");
-  assert(match.sources.some(source => source.id === id), "La référence lexicale exacte doit accompagner le pronom " + form);
+  assert(!Object.prototype.hasOwnProperty.call(match, "sources"), "La recherche du pronom ne doit pas exposer de références documentaires " + form);
 }
 const frenchAuxiliary = vm.runInContext("buildLocalCorpusContext('a mangé')", sandbox);
 assert(!frenchAuxiliary.context.includes('Soninké: A'),
@@ -258,8 +258,6 @@ assert(soninkePronounPhrase.context.includes('Soninké: A'),
   "Le pronom court A doit rester recherchable dans une séquence contenant une autre forme soninkée connue");
 assert(soninkePronounPhrase.context.includes('Soninké: xari'),
   "La recherche d’une séquence soninkée doit conserver l’autre forme connue");
-assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
-  "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
@@ -384,3 +382,63 @@ assert(approvedHomonymsRows.some(row => row.soninke === 'texe' && /fermer/i.test
 assert(approvedHomonymsRows.some(row => row.soninke === 'timi' && /jouer un instrument/i.test(row.francais)), 'Le sens musical de timi doit rester dans le registre d’homonymes déjà validé');
 const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
+
+
+// Public responses must never expose document sources or provenance.
+const hiddenSample = { id: 'hidden-source-test', soninke: 'Nawari', french: 'Merci', source: 'INTERNAL_SOURCE_SECRET', project_status: 'source not independently revalidated' };
+const hiddenSampleBlock = vm.runInContext("formatSampleBlock(" + JSON.stringify(hiddenSample) + ")", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenSampleBlock), 'Les fiches de phrases ne doivent pas afficher les sources');
+const previousSamples = vm.runInContext('state.samples', sandbox);
+vm.runInContext("state.samples = [" + JSON.stringify(hiddenSample) + "]", sandbox);
+const hiddenCorpusContext = vm.runInContext("buildLocalCorpusContext('Merci')", sandbox).context;
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenCorpusContext) && !hiddenCorpusContext.includes('http://') && !hiddenCorpusContext.includes('https://'), 'Le contexte transmis au modèle ne doit pas contenir de provenance ni d’URL');
+const hiddenGrammarAnswer = vm.runInContext("grammarAnswer('Merci')", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenGrammarAnswer), 'Les réponses de grammaire ne doivent pas mentionner les sources');
+vm.runInContext("state.samples = " + JSON.stringify(previousSamples), sandbox);
+assert(!js.includes('sources: retrieved.sources'), 'Le client ne doit pas envoyer les références documentaires à l’API');
+assert(!js.includes('**Sources Web :**'), 'L’interface ne doit pas afficher de bibliographie Web');
+
+assert(!js.includes('source lexicale ne fournit pas de glose exploitable'), 'Le dictionnaire public ne doit pas mentionner les sources');
+assert(!js.includes('Traduction du dictionnaire · à confirmer'), 'Les statuts publics ne doivent pas nommer les sources documentaires');
+
+
+// Groupes Sénégal : importés dans le corpus comme candidats, sans exposer la provenance.
+const seedPath = 'data/seed/soninke-senegal-groups-v1.jsonl';
+const seedRows = fs.readFileSync(seedPath, 'utf8').trim().split(/\r?\n/).map(line => JSON.parse(line));
+assert.equal(seedRows.length, 272, 'Le lot initial doit contenir les 272 formes et expressions préparées');
+assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 162);
+assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 110);
+for (const row of seedRows.filter(row => row.record_type === 'entry')) {
+  const variants = String(row.variantes || '').split(/[;,|]/).map(value => value.trim().toLocaleLowerCase('fr')).filter(Boolean);
+  assert.equal(new Set(variants).size, variants.length, `Les variantes exactes ne doivent pas être répétées (${row.id})`);
+}
+assert.equal(seedRows.find(row => row.id === 'snk-fam-0011').variantes, 'renme; lenme; leminu');
+assert.equal(seedRows.find(row => row.id === 'snk-fam-0033').variantes, 'ñino');
+assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
+assert(!seedRows.some(row => row.soninke === 'I' && /ils|elles/.test(row.francais)), 'Le candidat pronominal I contradictoire ne doit pas être importé');
+assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
+assert.equal(seedRows.find(row => row.soninke === 'kaaduuro').source_id, 'UNVERIFIED', 'Le zéro ne doit pas être faussement attribué à une référence qui ne le contient pas');
+assert(seedRows.some(row => /ñ/.test(row.soninke)) && seedRows.some(row => /ŋ/.test(row.soninke)), 'La graphie sénégalaise ñ et ŋ doit être conservée');
+assert(!seedRows.some(row => /ɲ/.test(row.soninke)), 'Aucune graphie malienne ɲ ne doit être introduite dans le lot Sénégal');
+assert(js.includes('const SEED_GROUPS_URL = "data/seed/soninke-senegal-groups-v1.jsonl"'), 'Le lot Sénégal doit être chargé par l’application');
+assert(js.includes('fetchTextSafe(SEED_GROUPS_URL)'), 'Le chargement du lot Sénégal doit être effectué avec les autres données du corpus');
+assert.equal(vm.runInContext("isEntryPending({ statut: 'a_verifier' })", sandbox), true);
+assert.equal(vm.runInContext("isSamplePending({ project_status: 'a_verifier' })", sandbox), true);
+const seedPreview = vm.runInContext("formatSampleBlock({soninke:'ñaxamala', french:'artisans', project_status:'a_verifier', source_id:'INTERNAL_SOURCE_SECRET'})", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(seedPreview), 'Aucune provenance ne doit apparaître dans les fiches du nouveau lot');
+
+
+// Les variantes lexicales et les sens documentés restent recherchables sans dupliquer les entrées.
+vm.runInContext(`
+  state.entries = [{ id: 'alias-lemine', soninke: 'lemine', francais: 'enfant', variantes: 'renme; lenme; leminu', statut: 'a_verifier', isCandidate: true }];
+  state.samples = [{ id: 'alias-greeting', soninke: 'An wuyi jam', french: 'Bonjour (le matin)', alternatives: ['An wujomu'], project_status: 'a_verifier' }];
+  buildAttestationIndexes();
+  assert.equal(indexedSoninkeMatches('entries', 'renme')[0].soninke, 'lemine');
+  assert.equal(indexedSoninkeMatches('entries', 'leminu')[0].soninke, 'lemine');
+  assert.equal(indexedSoninkeMatches('samples', 'An wujomu')[0].soninke, 'An wuyi jam');
+`, sandbox);
+
+const hiddenExampleEntry = vm.runInContext("formatEntryBullet({soninke:'kala', francais:'école', exemple_original:'Source: dictionnaire interne, lignes source: 42, https://example.invalid'}, true)", sandbox);
+assert(!/source|provenance|dictionnaire|https?:/i.test(hiddenExampleEntry), 'Les notes de provenance ne doivent pas apparaître dans les exemples avancés');
+const safeExampleEntry = vm.runInContext("formatEntryBullet({soninke:'kala', francais:'école', exemple_original:'N telle xaran-ra n ya'}, true)", sandbox);
+assert(safeExampleEntry.includes('Exemple : N telle xaran-ra n ya'), 'Un véritable exemple linguistique peut rester visible');
