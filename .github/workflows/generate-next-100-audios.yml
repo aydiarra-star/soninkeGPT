@@ -13,6 +13,7 @@ on:
     paths:
       - ".github/workflows/generate-next-100-audios.yml"
       - "data/source/audio-retry-queue-next-100.csv"
+      - "data/voice-memory.json"
 
 concurrency:
   group: soninkegpt-next-100-audios
