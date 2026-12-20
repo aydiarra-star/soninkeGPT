@@ -48,3 +48,23 @@ assert.equal(third["alphabet-vowels"].bestScore, 90,
 assert.equal(practice.saveProgress(third, storage), true);
 assert.equal(practice.readProgress(storage)["alphabet-vowels"].attempts, 3);
 assert.deepEqual(practice.recordAssessment(third, "", {correct: 1,total: 1}), third);
+
+const summary = practice.summarizeCurriculumProgress([
+  { id: "alphabet", availableForms: 4 },
+  { id: "names", availableForms: 2 },
+  { id: "empty", availableForms: 0 },
+  { id: "numbers", availableForms: 3 }
+], {
+  alphabet: { attempts: 2, bestScore: 90 },
+  names: { attempts: 1, bestScore: 70 },
+  empty: { attempts: 5, bestScore: 100 },
+  numbers: { attempts: 1, bestScore: 80 }
+});
+assert.deepEqual(summary, {
+  eligible: 3, assessed: 3, mastered: 2, threshold: 80, percent: 67
+});
+assert.deepEqual(practice.summarizeCurriculumProgress([
+  { id: "empty", availableForms: 0 }
+], {}), {
+  eligible: 0, assessed: 0, mastered: 0, threshold: 80, percent: 0
+});
