@@ -96,6 +96,12 @@ assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "dialogue"));
 assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
   Array.isArray(lesson.terms) && typeof lesson.categoryPattern === "string"),
   "Chaque leçon doit définir ses critères de rattachement au corpus");
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  Array.isArray(lesson.guide) && lesson.guide.length === 3
+  && lesson.guide.every(section => typeof section === "string" && section.length > 20)),
+  "Chaque leçon doit disposer d'un objectif de travail, d'étapes et d'un critère de réussite");
+assert.equal(academy.BEGINNER_CURRICULUM.filter(lesson => lesson.guide).length, 29,
+  "Les 29 leçons débutant doivent être accompagnées d'un guide pédagogique");
 const familyLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "family");
 assert.deepEqual(
   academy.matchCurriculumItems(familyLesson, [
