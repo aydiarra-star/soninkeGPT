@@ -50,6 +50,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin "$SOURCE_REF"
+          mkdir -p data/candidates
           git show "FETCH_HEAD:data/candidates/lot-l57-l70-2026-12-19.csv" > data/candidates/lot-l57-l70-2026-12-19.csv
           test -s data/candidates/lot-l57-l70-2026-12-19.csv
       - name: Auditer la file validée avant toute génération
