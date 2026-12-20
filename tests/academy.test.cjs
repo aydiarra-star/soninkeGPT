@@ -200,6 +200,11 @@ for (const id of ["family", "home", "food", "market"]) {
   assert.equal(selected.length, 1, `La fiche ${id} doit respecter sa sélection de formes.`);
 }
 assert.equal(academy.audioGlossCompatible("le riz", "le riz"), true);
-assert.equal(academy.audioGlossCompatible("boire", "boire, fumer"), false,
-  "Un audio dont le gloss contredit ou élargit la traduction ne doit pas être présenté comme exact.");
-assert.equal(academy.audioGlossCompatible("lait ; du lait", "le lait / le lien de parenté"), false);
+assert.equal(academy.audioGlossCompatible("boire", "boire, fumer"), true,
+  "Une traduction lexicale exacte peut être accompagnée d'autres sens dans le gloss audio.");
+assert.equal(academy.audioGlossCompatible("lait ; du lait", "le lait / le lien de parenté"), true,
+  "Une variante de gloss contenant le sens lexical exact reste compatible.");
+assert.equal(academy.audioGlossCompatible("manger", "être mangé / manger (être)"), false,
+  "Un gloss qui présente une forme passive/ambiguë doit être vérifié.");
+assert.equal(academy.audioGlossCompatible("marché", "lit, couchette"), false);
+assert.equal(academy.audioGlossCompatible("voir", "bouillir, bouillonner"), false);
