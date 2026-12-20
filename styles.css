@@ -2486,3 +2486,14 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-pathway ol,
 .academy-level-pathway ul { margin: 6px 0 10px; padding-left: 22px; }
 .academy-level-pathway li { margin: 4px 0; line-height: 1.45; }
+
+
+/* Programme détaillé des niveaux de l'Académie */
+.academy-level-plan { margin: 16px 0; }
+.academy-level-plan > h3 { margin-bottom: 6px; }
+.academy-level-plan-list { display: grid; gap: 12px; }
+.academy-level-unit { padding: 14px; border: 1px solid var(--border, var(--line)); border-radius: 12px; }
+.academy-level-unit h4 { margin: 0 0 9px; }
+.academy-level-unit p { margin: 7px 0; line-height: 1.5; }
+.academy-level-unit .setting-info { font-size: 13px; }
+@media (max-width: 600px) { .academy-level-unit { padding: 12px; } }
