@@ -537,8 +537,6 @@ function normalizeWord(value) {
 // soninkées, tout en normalisant Unicode, casse, apostrophes et tirets.
 function normalizeLexicalKey(value) {
   return String(value || "")
-    .replace(/ñ/g, "ɲ")
-    .replace(/Ñ/g, "ɲ")
     .normalize("NFC")
     .replace(/[’‘]/g, "'")
     .replace(/-/g, " ")
