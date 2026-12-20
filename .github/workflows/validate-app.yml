@@ -14,6 +14,7 @@ on:
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
+      - "data/source/lexique-soninke-fr-base.csv"
       - "tests/ui.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/validate_l57_l70_audio_queue.py"
