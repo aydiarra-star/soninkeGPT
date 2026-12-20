@@ -141,6 +141,118 @@
       "Lecture de modèles; repérage des mots connus; compréhension globale sans extrapolation grammaticale.",
       "Questions de compréhension sur les contenus publiés.",
       "Seuls les textes dont chaque forme et traduction sont validées sont évalués."
+    [
+      "Compréhension et mémorisation thématique",
+      "Organiser les formes déjà étudiées par domaines de la vie quotidienne et retrouver leur sens sans confondre les variantes.",
+      "Fiches thématiques; familles de sens; variantes graphiques distinctes; formes dont le statut est confirmé.",
+      "Classement, rappel actif et association forme-traduction à partir des entrées disponibles.",
+      "Une forme n’est intégrée qu’avec une traduction et un statut suffisamment confirmés."
+    ],
+    [
+      "Décrire et comparer à partir de modèles",
+      "Repérer les mots descriptifs et les oppositions réellement illustrées dans le corpus.",
+      "Adjectifs attestés; oppositions documentées; exemples complets lorsqu’ils existent; limites des généralisations.",
+      "Repérage des éléments descriptifs et comparaison de fiches lexicales validées.",
+      "Aucune opposition ni phrase descriptive n’est créée par simple substitution."
+    ],
+    [
+      "Lire des consignes et des textes courts",
+      "Développer une lecture autonome de contenus courts dont les formes et le sens sont contrôlés.",
+      "Mots connus; expressions complètes; segmentation prudente; compréhension explicite.",
+      "Lecture silencieuse, repérage des informations et restitution en français.",
+      "Le texte doit être complet et validé; les lacunes ne sont jamais reconstituées."
+    ],
+    [
+      "Réemploi et bilan élémentaire",
+      "Réinvestir les acquis dans des tâches de reconnaissance, de compréhension et de restitution adaptées.",
+      "Révision cumulative; formes maîtrisées; erreurs fréquentes; disponibilité audio réelle.",
+      "Évaluation mixte de vocabulaire, lecture, écoute disponible et restitution guidée.",
+      "Le niveau est validé sur les compétences effectivement évaluables, sans pénaliser les contenus absents."
+    ],
+    [
+      "Comparer des variantes et des constructions",
+      "Distinguer les variantes lexicales et grammaticales sans les considérer automatiquement comme interchangeables.",
+      "Formes parallèles; contextes d’emploi; contrastes attestés; divergences encore ouvertes.",
+      "Tableaux de comparaison construits uniquement à partir de paires confirmées.",
+      "Aucune variante n’est fusionnée et aucune règle n’est déduite d’un seul exemple."
+    ],
+    [
+      "Développer la compréhension de dialogues",
+      "Suivre plusieurs interventions et identifier les informations explicites, les reprises et les changements de sujet.",
+      "Dialogues complets; tours de parole; lexique connu; enregistrements de référence disponibles.",
+      "Écoute ou lecture guidée, identification des interlocuteurs et restitution structurée.",
+      "Aucun dialogue pédagogique n’est fabriqué pour combler une lacune du corpus."
+    ],
+    [
+      "Raconter et ordonner des faits",
+      "Comprendre l’organisation temporelle d’un récit à partir de constructions et de repères attestés.",
+      "Repères temporels; enchaînement des faits; marqueurs confirmés; modèles narratifs complets.",
+      "Remise en ordre d’informations explicitement présentes et résumé en français.",
+      "La production soninkée est limitée aux patrons narratifs suffisamment documentés."
+    ],
+    [
+      "Évaluation intégrée intermédiaire",
+      "Combiner compréhension lexicale, analyse grammaticale et restitution cohérente sur des contenus plus longs.",
+      "Révision des structures confirmées; compréhension écrite et orale; analyse de formes; autoévaluation.",
+      "Étude d’un texte ou dialogue validé, questions de compréhension et analyse de modèles.",
+      "Les notions en attente de validation ne sont ni notées ni présentées comme acquises."
+    ],
+    [
+      "Cohésion et organisation du discours",
+      "Étudier les relations entre propositions et les moyens de continuité du discours lorsqu’ils sont attestés.",
+      "Reprises lexicales; connecteurs documentés; progression thématique; structures complexes confirmées.",
+      "Annotation de textes authentifiés et repérage des liens explicitement exprimés.",
+      "Aucun connecteur ni schéma syntaxique n’est extrapolé à partir d’une traduction française."
+    ],
+    [
+      "Nuances lexicales et polysémie",
+      "Interpréter une forme selon son contexte et distinguer ses sens confirmés de ses emplois encore incertains.",
+      "Entrées polysémiques; exemples contextualisés; expressions figées; variantes de sens.",
+      "Étude de cas, choix du sens adapté et justification à partir du contexte disponible.",
+      "Un sens secondaire n’est enseigné que s’il est documenté et suffisamment confirmé."
+    ],
+    [
+      "Argumenter et expliquer",
+      "Analyser la construction d’une explication ou d’une argumentation sans inventer de patrons de phrase.",
+      "Textes explicatifs; prises de position authentifiées; enchaînement des idées; vocabulaire abstrait validé.",
+      "Plan de discours, repérage des arguments et restitution structurée en français.",
+      "La production longue reste guidée par des modèles complets et validés."
+    ],
+    [
+      "Évaluation de compréhension avancée",
+      "Mesurer la capacité à interpréter, reformuler et comparer des contenus authentiques complexes.",
+      "Textes et audios validés; implicite seulement lorsqu’il est établi; nuances; variation documentée.",
+      "Dossier de compréhension, reformulation contextualisée et justification des choix lexicaux.",
+      "Les interprétations discutables sont signalées et ne deviennent pas des réponses uniques imposées."
+    ],
+    [
+      "Analyse linguistique autonome",
+      "Examiner les structures, les variantes et les choix de formulation en distinguant faits observés et hypothèses.",
+      "Corpus de textes; structures récurrentes; variantes; limites des généralisations; terminologie contrôlée.",
+      "Annotation argumentée d’un extrait et formulation de constats appuyés sur plusieurs occurrences.",
+      "Toute règle générale doit reposer sur plusieurs exemples concordants et rester révisable."
+    ],
+    [
+      "Médiation interculturelle contextualisée",
+      "Expliquer les références, expressions et usages culturels sans détacher une forme de sa situation.",
+      "Expressions contextualisées; proverbes confirmés; interlocuteurs; situation et intention documentées.",
+      "Étude de situations authentifiées et comparaison de reformulations possibles.",
+      "Aucune interprétation culturelle spéculative n’est présentée comme une vérité."
+    ],
+    [
+      "Production écrite et orale encadrée",
+      "Préparer des productions longues en s’appuyant sur des modèles et des structures dont l’usage est confirmé.",
+      "Organisation du texte; cohérence; structures complexes disponibles; vocabulaire validé; audio de référence.",
+      "Préparation, rédaction ou prise de parole guidée, puis révision avec critères explicites.",
+      "La correction automatique ne sanctionne jamais une construction qui n’a pas été documentée."
+    ],
+    [
+      "Projet final de maîtrise",
+      "Mobiliser les compétences de lecture, d’écoute, d’analyse, de rédaction et de médiation dans un dossier cohérent.",
+      "Sélection de contenus authentifiés; analyse des variantes; traduction contextualisée; bilan des incertitudes.",
+      "Dossier final avec compréhension, restitution, analyse linguistique et production encadrée.",
+      "La validation porte sur les compétences démontrées et distingue clairement les éléments certains des éléments à confirmer."
+    ],
     ]
   ],
   "intermediaire": [
