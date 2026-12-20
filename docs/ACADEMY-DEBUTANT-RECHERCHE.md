@@ -54,7 +54,7 @@ L’unité reprend exclusivement les valeurs du fichier interne `data/source/num
 Les nombres 6 à 9 et plusieurs nombres intermédiaires ne sont pas complétés à partir d’une seule source externe : ils restent absents de cette unité jusqu’à arbitrage/confirmation dans le référentiel du projet. Les formes cardinales ne sont pas présentées comme des montants d’argent. Le statut audio reste indépendant de la validation lexicale.
 
 Étude de recoupement :
-- [Perekhvalskaya & Vydrin, « Numeral systems in Mande languages », Mandenkan 61 (2019)](https://llacan.cnrs.fr/PDF/Mandenkan61/2019_perekhvalskaya_vydrin.pdf)
+- [Perekhvalskaya & Vydrin, « Numeral systems in Mande languages », Mandenkan 61 (2019)](https://llacan.cnrs.fr/PDF/Mandenkan61/61perekhvalskaya_vydrin.pdf)
 
 ## Règles de qualité appliquées
 
