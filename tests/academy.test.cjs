@@ -254,3 +254,12 @@ for (const level of academy.LEVELS.slice(1)) {
 assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
   "Le parcours débutant existant ne doit pas être remplacé par le nouveau programme");
 assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
+
+// Atelier de lecture : repérage des graphèmes sans créer de formes lexicales.
+const readingPractice = academy.buildReadingPractice();
+assert.ok(readingPractice.graphemes.length >= 24, "La majorité des graphèmes doit être repérable dans les exemples déjà validés.");
+assert.ok(readingPractice.graphemes.every(item => item.letter && item.example && item.meaning && item.match.toLocaleLowerCase() === item.letter.toLocaleLowerCase()), "Chaque exercice doit isoler le graphème réellement présent dans son exemple.");
+assert.deepEqual(readingPractice.longVowels, ["aa", "ee", "ii", "oo", "uu"]);
+assert.deepEqual(readingPractice.nasalVowels, ["an", "en", "in", "on", "un"]);
+assert.match(readingPractice.listeningNote, /audios de référence/);
+assert.match(readingPractice.geminationNote, /sans créer d’exemple lexical/);
