@@ -661,8 +661,8 @@
   function renderLevelPathway(pathway, availableCount) {
     if (!pathway) return "";
     const list = values => values.map(value => `<li>${esc(value)}</li>`).join("");
-    return `<section class="academy-level-pathway" aria-label="Plan pédagogique du niveau ${esc(LEVEL_LABELS[pathway.id])}">
-      <h3>Plan pédagogique — ${esc(LEVEL_LABELS[pathway.id])}</h3>
+    return `<section class="academy-level-pathway" aria-label="Plan pédagogique du niveau ${esc(globalThis.SoninkeAcademyCore.LEVEL_LABELS[pathway.id])}">
+      <h3>Plan pédagogique — ${esc(globalThis.SoninkeAcademyCore.LEVEL_LABELS[pathway.id])}</h3>
       <p>${esc(pathway.purpose)}</p>
       <p class="setting-info">${availableCount} forme(s) du corpus validé actuellement disponible(s) dans cette catégorie. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes.</p>
       <h4>Parcours prévu</h4><ol>${list(pathway.units)}</ol>
