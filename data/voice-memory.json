@@ -19355,700 +19355,1200 @@
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "être vivant, lit: \"ce qui a du sang\"",
       "url": "audio/generated/e7d404275584cc2790992f09.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatande",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "moisson, séparation",
       "url": "audio/generated/5c4609a0f04e600d06aa5af8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatandi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "récolter, cueillir, séparer, sevrer, divorcer",
       "url": "audio/generated/c0a4f0e1d3a2a2e1737e01b3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatante",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "gosse, enfant sevré",
       "url": "audio/generated/269fd516ec53dd8ab5b16fdf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fate",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "cueillir séparer divorce sevrer / cueillir / séparer / divorce / sevrer",
       "url": "audio/generated/774a13da8cfe477164609df2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanbinne",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "africain, peau noire",
       "url": "audio/generated/464623b212a9471b5b647536.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanfansi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "détailler, éclaircir",
       "url": "audio/generated/9ef56c66c63cb175ea712b30.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanfansiye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "éclaircissement, précision",
       "url": "audio/generated/4cf8316f1c6a1f4bb42e3816.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatankurufe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "variété de champignon",
       "url": "audio/generated/f95c6fe33e04d8897036b28a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanlapolle",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/22381ebae3fb76105a72353a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanta",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "compatible, convenable",
       "url": "audio/generated/7b0587d0f70ecd34a4bd5aa4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatantawoye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "paludisme",
       "url": "audio/generated/639f4e9f4e88329961e2971b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanxulle",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "personne blanche, peau blanche",
       "url": "audio/generated/7ab26c4d4ea883f6c83d58de.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatanyinbe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "fièvre, paludisme",
       "url": "audio/generated/45346790ad41da5fd994231c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fatemulle",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "innocent, un",
       "url": "audio/generated/5a2c275fd1e500a5dfd0a8db.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "faten bogu me yi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "content, heureuse",
       "url": "audio/generated/5dec86a3603bb8991a4224e4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fateye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "récolte, cueillette",
       "url": "audio/generated/3ef5640e6bbf5b047a57ca7d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fatumata",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "nom propre féminin",
       "url": "audio/generated/e5f50ed564b4efe20eb6cb2c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "faxa",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "functions as an embarkative aspect marker: \"to have just done something",
       "url": "audio/generated/e488fc88a24d009c8ce6d63a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "faxare",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "tante, soeur du père",
       "url": "audio/generated/7a7407344e96d16ed7e401f7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "faxari",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "attente",
       "url": "audio/generated/837d24fe4c16f719f15640cd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "faxu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "aboyer",
       "url": "audio/generated/af1a8cffb41a36d7fcac392b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayaana",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "voleur",
       "url": "audio/generated/541e3e84e2f075c1fce7b4d5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "voler, dérober",
       "url": "audio/generated/706b2c1b8417e7361152c283.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayifo",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "volée, chose",
       "url": "audio/generated/ba0e315c5dcbbb0def1162d9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayiye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "vol",
       "url": "audio/generated/90838a0467bc2e6cb2f13b6d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayida",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "personnalité, importance, dignité, valeur",
       "url": "audio/generated/58f7484b86e703e62443695f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayidante",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "personne importante, personnalité",
       "url": "audio/generated/719033553ab28b4a131b4e59.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "marqueur negatif d'existance",
       "url": "audio/generated/2c9dcded5b6e7e0ee0e0dc65.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fedde",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "mettre à la disposition / association d'âge, parti politique",
       "url": "audio/generated/03d88ddcbed2c4c831c8b246.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feedandi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "disposition (mettre à la)",
       "url": "audio/generated/ae27e8b033454b4ae47a5e47.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feede",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "s'attribuer la propriété de qqch, s'approprier / rester, résider",
       "url": "audio/generated/6c04a9b56825c6ab0c58b30c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feefe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "omoplate",
       "url": "audio/generated/152cfb2f8b0c6c5372b31508.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feela",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "variété de mil hâtif rouge poussant sur les terres de décrue",
       "url": "audio/generated/f67370bfefa2300a1eedc1c1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feena",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "pierre plate",
       "url": "audio/generated/d89bb07e39e182ad624b2900.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feene",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "crème de lait",
       "url": "audio/generated/98dd073f5f5a292ea58017fc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feera",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "expédient, idée, solution, moyen, échappatoire",
       "url": "audio/generated/0c2b5aab9cd565e6a82ae716.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feete",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "ouvrir largement, écarter (chambre à air, les bras, la bouche)",
       "url": "audio/generated/91b5da3a44529d3fc2a0e155.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feeto",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "manque de vêtements",
       "url": "audio/generated/48468f205d8ea84edaea39be.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "manquer de vêtements",
       "url": "audio/generated/74b5e08d6944464fe8a0bc47.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetufata",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "habiller",
       "url": "audio/generated/6ad79bac87d55534a0cdd1f5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetufataade",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "habillement",
       "url": "audio/generated/22827078a5cc8c8cba71fb62.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetufate",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "habiller (se)",
       "url": "audio/generated/298be455c25817f0439d68dc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetundi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "manquer de vêtements, faire",
       "url": "audio/generated/693a8554cf9b2568c1e27d49.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feetunte",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "sans vêtements",
       "url": "audio/generated/f9db245389b81e1745801137.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fefe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "plante aromatique",
       "url": "audio/generated/87ccf22c9ae44ed5ae2a7741.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feleqe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "planche",
       "url": "audio/generated/5a670ebbaf49c66e43dd8090.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "felewere",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "partie postérieure de l'animal comprenant les dernières vertèbres / maladie des doigts",
       "url": "audio/generated/e678f17bb210d5b9194fa20c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "felexite",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "détourner, renverser brusquement",
       "url": "audio/generated/a7261cbb61b3c97d25281f99.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feli",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "puce",
       "url": "audio/generated/fddb9d4ec27ee64b026f9f46.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "felitiri",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "percale indigo d'importation",
       "url": "audio/generated/3b18ef370da875eee77bd906.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "felu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/03219557cc982f7b2bba775a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fenda, Henda, Penda",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "C’est une appellation des noms chronologiques que les Soninkés donnent à une fille qui est née après la soeur cadette",
       "url": "audio/generated/7e5fcd40f942196b0707082a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fendeli",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "pagne de dessous féminin",
       "url": "audio/generated/8ce90c1f47a6765b21d1f8f3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fene",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/5fd9242461940914ac76fa01.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fengeɲe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "hanche, croupe",
       "url": "audio/generated/69c8b3008cf2709840301128.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fenta",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "gifler",
       "url": "audio/generated/1d01279be882d0853f45d391.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fentelle",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "joue",
       "url": "audio/generated/d7860e7122c4af966530343c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fenti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "éclater, se fendiller",
       "url": "audio/generated/406265ddacf1708731a98c37.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fentinte",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "éclaté",
       "url": "audio/generated/540381a92dceda0aa67b1ccc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fentiye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "éclatement",
       "url": "audio/generated/3b1ccbb6189df7cf856b52a6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feqe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "aisselle",
       "url": "audio/generated/f7282b218e9ffc527a472774.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fere",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "faire un croche-pied",
       "url": "audio/generated/939a9853beaa5f2b6d3a0a09.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feredinlenme",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/23848b8d40673dcb8e5e9074.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ferego",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "émigrer, s'exiler / migration / hégire",
       "url": "audio/generated/2ef011d4b93d589843aedfdb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feregoye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "migration, exil",
       "url": "audio/generated/9e126f21355d76b86759c786.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ferenfenti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "faire un grand bruit, crier fort",
       "url": "audio/generated/523e4eaebf54430cb4ea1717.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ferenyeqe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "étincelle",
       "url": "audio/generated/147f6f23046ffa30af461059.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feri",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "sang",
       "url": "audio/generated/d64ebdecc51f0e60312ccb9e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feriganka",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "warm-blooded",
       "url": "audio/generated/2cd5a90458f32f71b704bee1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ferogo",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/8380a20459769b904b9f14e9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fese",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "être libre, être joyeux",
       "url": "audio/generated/6ada0ac298506940286bb3ee.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fesentaaxu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "paresse, oisiveté",
       "url": "audio/generated/348870397876354fc83698f9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fesente",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "libéré (du travail)",
       "url": "audio/generated/5c7620f5ed1ee92fd8dc892c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fesi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/56bbaf1b9034cdec14cc1451.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fesibukku",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "réseau social crée en en 2004 par Mark Zuckerberg à Cambridge, Massachusetts, États-Unis",
       "url": "audio/generated/0395419ef485bd85938a8b6b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fesonŋe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "préférence",
       "url": "audio/generated/6c99bb54f9063951e32b15fe.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fete",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/d863c6813099f586f21d19c8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feteqe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "piège",
       "url": "audio/generated/8f341514a068e9d36607ce14.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "feti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "copule de négation, auxiliaire nominal marquant une négation, un non-identité",
       "url": "audio/generated/0ec0a600ee32785bf5cedb6a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fetta",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "poisson-sorcier mince et plat, 50cm / éclat de pierre",
       "url": "audio/generated/c9414e193da1ddc18ffa69a4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fette",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "insecte parasite, morpion",
       "url": "audio/generated/97b27e52aec803706d21248e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fewu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "absolument pas",
       "url": "audio/generated/0e726037ae877210c467ed18.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fexe",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "poisson séché",
       "url": "audio/generated/769309f006c68c733f04838b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "chose abstraite, affaire, événement, fait",
       "url": "audio/generated/b4bdc848109722a383d0a972.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fica",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "vomir",
       "url": "audio/generated/3947511943c993430ea80e46.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ficandi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "vomir (faire)",
       "url": "audio/generated/4c281296efef630acd4f24db.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fice",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "vomir",
       "url": "audio/generated/f3fd61f833e6160316145af2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "ficeye",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "vomissement",
       "url": "audio/generated/c17eb785293ca23ac3cb5553.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fife",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7467d4c54cb1a81d3f737f24.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fifi",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "jouet (éolienne)",
       "url": "audio/generated/5bb080efe2cd3d9f2d0e3394.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fifiti",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "ancienne pièce de monnaie",
       "url": "audio/generated/469c5fa953a6062e1b382223.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fayiyen ma lanpu Xaayi gaaren ŋa fila",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les vols n'ont pas encore diminué à la gare de Kayes",
       "url": "audio/generated/dd8af75435f3de5e6224503f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fatandun ga na dangi n wa dagana tuŋan ŋa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Après les récoltes j'irai à l'aventure",
       "url": "audio/generated/52cd54c6233f9549c63c0a57.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Feera yogo wa a di na kuman nooxondi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Il y a un moyen pour atténuer la lumière",
       "url": "audio/generated/68cbdb21efbafbb35d27ac3d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fayaanan ni janbanten ya yi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le voleur est un traître",
       "url": "audio/generated/401a229d2f80a31e2af0d902.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fayaanan ga na polisin wari, a wa sobini",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Si le voleur voit un policier, il se méfie",
       "url": "audio/generated/f428ecf17284dc3c1839ff84.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "Fayaanon da faren wasa nan daga ti a yi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les voleurs ont détaché l'âne et sont partis avec",
       "url": "audio/generated/2a15aa848634d50b8470789a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fenin",
       "source": "data/reviews/questions-referent-2026-10-24.csv",
       "francais": "poisson",
       "url": "audio/generated/3262143d3f9377cb3489707e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     },
     {
       "text": "fayi rini",
       "source": "data/source/definitions-redigees.csv",
       "francais": "sur le point de",
       "url": "audio/generated/31fbe4468ba4b928e8c04bc0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_batch": "audio-batch-100-2026-12-20",
+      "validation_date": "2026-12-20",
+      "validated_by": "référent linguistique SoninkeGPT",
+      "validation_prononciation": "validee_par_referent_linguistique"
     }
   ],
   "pending": [
