@@ -464,8 +464,8 @@
   }
 
   function audioGlossAlternatives(value) {
-    return String(value || "").split(/[;|/,]/)
-      .map(part => key(part).replace(/^(?:de la|le|la|les|du|des|un|une|l')\\s*/, "").trim())
+    return String(value || "").split(/[;,|\/]/)
+      .map(part => key(part).replace(/^(?:de la|le|la|les|du|des|un|une|l')\s*/, "").trim())
       .filter(Boolean);
   }
 
