@@ -110,7 +110,7 @@
     const finalAlphabet = spreadSample(alphabetQuestions, Number(options.finalAlphabetSize) || 8);
     const finalNumbers = spreadSample(numberQuestions, Number(options.finalNumberSize) || 12);
     return [
-      { id: "alphabet", title: "Étape 1 — Alphabet et lecture", threshold: 80, questions: alphabetQuestions },
+      { id: "alphabet", title: "Étape 1 — Alphabet et graphèmes", threshold: 80, questions: alphabetQuestions },
       { id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions },
       { id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) }
     ].filter(stage => stage.questions.length > 0);
@@ -480,7 +480,19 @@
   function observeLessons() {
     const host = document.querySelector("#academy-lessons");
     if (host && typeof MutationObserver === "function") {
-      const observer = new MutationObserver(enhance);
+      const observer = new MutationObserver(records => {
+        // Ignorer les mutations produites par les panneaux de progression et
+        // d'évaluation eux-mêmes afin d'éviter une boucle de remontage.
+        const hasExternalChange = records.some(record => {
+          const target = record.target.nodeType === 1
+            ? record.target
+            : record.target.parentElement;
+          return !target?.closest(
+            ".academy-progressive-assessment, .academy-curriculum-progress, .academy-practice"
+          );
+        });
+        if (hasExternalChange) enhance();
+      });
       observer.observe(host, { childList: true, subtree: true });
     }
     enhance();
