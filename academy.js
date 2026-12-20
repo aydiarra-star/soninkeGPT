@@ -83,6 +83,38 @@
     }
   ];
 
+  const BEGINNER_CURRICULUM = [
+    ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture"],
+    ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture"],
+    ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture"],
+    ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute"],
+    ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire"],
+    ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation"],
+    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations, répondre et adapter la formule à une personne ou à plusieurs.", "conversation"],
+    ["courtesy", "Politesse et vie sociale", "Employer les formules de respect, de remerciement, d’accord et de refus lorsqu’elles sont attestées.", "conversation"],
+    ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire"],
+    ["people", "Présenter une autre personne", "Nommer une personne, donner son identité et comprendre une présentation simple.", "conversation"],
+    ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire"],
+    ["people-description", "Décrire une personne", "Comprendre les mots de base pour parler d’une personne et de ses caractéristiques.", "vocabulaire"],
+    ["home", "La maison et les objets du quotidien", "Nommer les lieux et objets familiers à partir du lexique disponible.", "vocabulaire"],
+    ["food", "Les aliments et les repas", "Reconnaître les aliments, les boissons et les actions simples liées au repas.", "vocabulaire"],
+    ["body-health", "Le corps et les besoins essentiels", "Identifier les parties du corps et comprendre quelques besoins ou états courants.", "vocabulaire"],
+    ["days-time", "Les jours et les moments de la journée", "Se repérer dans la journée, les jours et les expressions de temps disponibles.", "vocabulaire"],
+    ["places", "Le village, la ville et les lieux", "Nommer des lieux proches et comprendre où se trouve une personne ou une chose.", "vocabulaire"],
+    ["directions", "Demander et comprendre un chemin", "Reconnaître les directions et les indications spatiales simples attestées.", "conversation"],
+    ["market", "Le marché et les achats", "Identifier les produits, demander une quantité et comprendre un échange simple sans inventer de prix.", "conversation"],
+    ["verbs", "Les verbes fréquents", "Reconnaître les verbes usuels et leur rôle dans une phrase courte.", "grammaire"],
+    ["sentence-order", "Construire une phrase simple", "Observer l’ordre des constituants de la phrase soninké et distinguer sujet, objet et verbe.", "grammaire"],
+    ["present-future", "Parler d’une action en cours ou à venir", "Découvrir progressivement les marqueurs et formes verbales validés pour le présent et le futur.", "grammaire"],
+    ["negation", "Dire non et exprimer la négation", "Reconnaître les formes négatives dans des exemples validés et comprendre leur portée.", "grammaire"],
+    ["questions", "Poser des questions simples", "Distinguer questions oui/non et questions ouvertes à partir de modèles attestés.", "grammaire"],
+    ["possession", "Exprimer l’appartenance", "Comprendre les relations entre possesseur et nom possédé dans des exemples vérifiés.", "grammaire"],
+    ["singular-plural", "Singulier et pluriel", "Repérer les marques et alternances du nombre sans appliquer une règle unique à tous les noms.", "grammaire"],
+    ["reading", "Lire un court texte guidé", "Réutiliser les lettres, le vocabulaire et les structures déjà étudiés dans un texte adapté.", "lecture"],
+    ["dialogue", "Tenir un premier dialogue", "Enchaîner salutation, présentation, questions simples et prise de congé.", "conversation"],
+    ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation"]
+  ].map(([id, title, objective, skill], index) => ({ id, order: index + 1, title, objective, skill }));
+
   function key(value) {
     return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr")
       .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
@@ -220,7 +252,7 @@
       : gradeAnswer(answer, item.french);
   }
 
-  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, FOUNDATION_MODULES, BEGINNER_CURRICULUM, ACTIVITIES, key, classifyEntry, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -310,6 +342,11 @@
         <summary><strong>${esc(numbers.title)}</strong></summary>
         <table><thead><tr><th>Nombre</th><th>Soninké</th><th>Français</th></tr></thead><tbody>${numbers.numbers.map(item => `<tr><th>${esc(item.value)}</th><td lang="snk">${item.forms.map(esc).join(" / ")}</td><td>${esc(item.french)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(numbers.note)}</p>
+      </details>
+      <details class="academy-lesson">
+        <summary><strong>Parcours complet — 29 leçons progressives</strong></summary>
+        <p class="setting-info">Chaque étape s’appuie sur les mots, expressions et enregistrements validés disponibles dans l’application. Une activité audio n’apparaît que lorsqu’un enregistrement de référence existe.</p>
+        <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => `<li><strong>${lesson.order}. ${esc(lesson.title)}</strong><p>${esc(lesson.objective)}</p></li>`).join("")}</ol>
       </details>
     </section>`;
   }
