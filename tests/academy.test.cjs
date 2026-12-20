@@ -156,3 +156,25 @@ assert.equal(academy.getLevelPathway("intermediaire").skills.length, 4);
 assert.equal(academy.getLevelPathway("avance").id, "avance");
 assert.equal(academy.getLevelPathway("maitrise").id, "maitrise");
 assert.equal(academy.getLevelPathway("inconnu"), null);
+
+
+for (const status of [
+  "non_resolu_a_documenter",
+  "atteste_selon_referent_a_concilier",
+  "variante_probable_non_validee",
+  "forme_non_attestee_a_reexaminer",
+  "hypothese_lexicale_a_valider"
+]) {
+  assert.equal(academy.academyEntryStatusEligible({ statut: status }), false,
+    `Le statut ambigu ${status} doit rester hors du parcours apprenant.`);
+}
+assert.equal(academy.academyEntryStatusEligible({ statut: "valide_par_referent_linguistique" }), true);
+assert.equal(academy.academyEntryStatusEligible({ statut: "fourni_par_referent" }), true);
+assert.equal(academy.academyEntryStatusEligible({}), true,
+  "Les entrées sans champ de statut gardent le contrôle par attestation existant.");
+const ambiguousLessons = academy.buildLessons([
+  { soninke: "Tange-golle", francais: "sens à documenter", categorie: "expression", statut: "non_resolu_a_documenter" },
+  { soninke: "daga", francais: "aller", categorie: "verbe", statut: "valide_par_referent_linguistique" }
+], proof);
+assert(!ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "Tange-golle"));
+assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "daga"));
