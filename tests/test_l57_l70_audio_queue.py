@@ -70,5 +70,18 @@ class L57L70AudioQueueTests(unittest.TestCase):
             self.assertEqual(result["missing_exact_audio"], 100)
             self.assertEqual(len(result["missing_forms"]), 100)
 
+
+    def test_prepared_batch_15_has_100_validated_unique_forms_without_audio(self):
+        root = Path(__file__).resolve().parents[1]
+        result = audit(
+            root / "data/candidates/lot-audio-batch-15-validated-2026-12-20.csv",
+            root / "data/voice-memory.json",
+            expected_rows=100,
+            expected_distinct=100,
+            expected_missing=100,
+        )
+        self.assertEqual(result["approved_rows"], 100)
+        self.assertEqual(result["missing_exact_audio"], 100)
+
 if __name__ == "__main__":
     unittest.main()

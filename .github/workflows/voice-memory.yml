@@ -45,7 +45,6 @@ on:
       - main
     paths:
       - "data/source/lexique-soninke-fr-base.csv"
-      - "data/candidates/**/*.csv"
       - "data/source/reports/**/*.csv"
 
 permissions:
