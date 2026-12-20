@@ -137,9 +137,22 @@ assert.deepEqual(foundations.find(module => module.id === "pronouns").shortSerie
   ["n", "an", "a", "o", "xa", "i"]);
 assert.equal(foundations.find(module => module.id === "names").examples[1].form, "N toxo …");
 assert.deepEqual(foundations.find(module => module.id === "names").vocabulary.map(item => item.form), ["toxo", "janmu"]);
-assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
-  ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
-  "La progression numérique ne doit pas inventer les nombres manquants");
+const numberModule = foundations.find(module => module.id === "numbers");
+assert.deepEqual(numberModule.numbers.slice(0, 10).map(item => item.value),
+  ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]);
+assert.ok(["11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "30", "40", "50", "60", "70", "80", "90", "100", "200", "300", "400", "500", "600", "700", "800", "900", "1 000", "2 000"]
+  .every(value => numberModule.numbers.some(item => item.value === value)),
+  "Le programme couvre les unités, nombres composés, dizaines, centaines et milliers documentés");
+assert.equal(numberModule.numbers.find(item => item.value === "0").status, "à confirmer",
+  "Le zéro ne doit pas être évalué avant clarification des formes xafu et duuro");
+assert.equal(numberModule.compositionRules.length, 4);
+assert.ok(numberModule.learningSequence.length >= 6);
+assert.ok(numberModule.numbers.every(item => item.forms.length > 0 && item.french),
+  "Chaque nombre affiché doit avoir une forme de référence et un sens");
+assert.ok(numberModule.countingNote && numberModule.arithmeticNote,
+  "Le programme distingue comptage concret et calcul numérique");
+assert.deepEqual(numberModule.numbers.find(item => item.value === "2").variants, ["filli", "hillo"],
+  "Les variantes sont conservées séparément de la forme de référence");
 
 
 const grammarLessons = academy.GRAMMAR_LESSONS;
