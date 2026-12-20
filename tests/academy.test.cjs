@@ -82,3 +82,16 @@ assert.deepEqual(academy.availableActivities({ form: "ji", french: "eau" }, "ind
   "La reconstruction n'est proposée que pour une forme composée attestée");
 
 console.log("Academy tests: OK");
+
+const foundations = academy.FOUNDATION_MODULES;
+assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
+assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
+assert.equal(foundations.find(module => module.id === "alphabet").vowels.length
+  + foundations.find(module => module.id === "alphabet").consonants.length, 26,
+  "L’alphabet de référence comporte 26 lettres");
+assert.deepEqual(foundations.find(module => module.id === "pronouns").shortSeries.map(item => item.form),
+  ["n", "an", "a", "o", "xa", "i"]);
+assert.equal(foundations.find(module => module.id === "names").examples[1].form, "N toxo …");
+assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
+  ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
+  "La progression numérique ne doit pas inventer les nombres manquants");
