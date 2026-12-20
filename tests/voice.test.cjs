@@ -60,10 +60,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante « gomme » doit conserver le sens associé à noxo");
   assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
     "La même variante « gomme » doit aussi conserver le sens associé à gonme");
-  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
-    "Le statut de la relation source externe doit rester visible");
-  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
-    "Le statut de la relation à concilier doit rester distinct et visible");
+  assert(ambiguousVariantContext.includes("Validation: à vérifier"),
+    "Une relation non confirmée doit rester signalée sans exposer sa provenance");
+  assert(ambiguousVariantContext.includes("Validation: à concilier"),
+    "Une relation à concilier doit garder un statut distinct sans exposer sa provenance");
 
   // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
   // Le contexte IA doit conserver cette nuance au lieu de présenter la définition comme confirmée.
@@ -235,10 +235,10 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(sampleStatusReply.includes("à vérifier avec le référent"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(lexicalSampleReply.includes("source à vérifier avec le référent"),
+  assert(lexicalSampleReply.includes("en cours de validation"),
     "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
-  assert(phraseSampleReply.includes("source à vérifier avec le référent"),
+  assert(phraseSampleReply.includes("en cours de validation"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
   const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
   assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
@@ -255,7 +255,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("source à vérifier avec le référent"),
+  assert(grammarSampleReply.includes("en cours de validation"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
