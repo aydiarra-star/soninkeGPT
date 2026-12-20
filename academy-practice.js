@@ -109,7 +109,7 @@
     if (!detail || detail.querySelector(".academy-practice")) return;
     const items = extractCorpusItems(detail);
     if (!items.length) return;
-    const lessonArticle = detail.closest("[data-academy-curriculum-id]");
+    const lessonArticle = detail.querySelector("[data-academy-curriculum-id]") || detail.closest("[data-academy-curriculum-id]");
     const lessonId = lessonArticle && lessonArticle.dataset.academyCurriculumId;
     if (!lessonId) return;
     const questions = core.buildQuestions(items, 10);
