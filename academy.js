@@ -17,11 +17,18 @@
       title: "1. Alphabet soninké",
       vowels: ["a", "e", "i", "o", "u"],
       consonants: ["b", "c", "d", "f", "g", "h", "j", "k", "l", "m", "n", "ɲ", "ŋ", "p", "q", "r", "s", "t", "w", "x", "y"],
+      sounds: [
+        ["a", "a"], ["b", "b"], ["c", "th / ti / tch"], ["d", "d"], ["e", "é"], ["f", "f (ou h selon les parlers)"],
+        ["g", "g dur"], ["h", "h aspiré"], ["i", "i"], ["j", "di / dj"], ["k", "k"], ["l", "l"],
+        ["m", "m"], ["n", "n"], ["ɲ", "gn / ny"], ["ŋ", "ng"], ["o", "o"], ["p", "p"],
+        ["q", "q uvulaire"], ["r", "r roulé"], ["s", "s"], ["t", "t"], ["u", "ou"], ["w", "w / ou"],
+        ["x", "kh uvulaire"], ["y", "y"]
+      ],
       note: "L’alphabet latin de référence compte 26 lettres : 5 voyelles et 21 consonnes. Les caractères ɲ et ŋ sont des lettres à part entière. La graphie ñ est aussi rencontrée dans des usages sénégalais, gambiens et mauritaniens."
     },
     {
       id: "names",
-      title: "2. Se présenter : prénom et nom",
+      title: "2. Se présenter : prénom",
       examples: [
         { form: "An toxo", french: "Quel est ton prénom ?", source: "phrasebook du projet, forme fournie par le référent" },
         { form: "N toxo …", french: "Mon prénom est …", source: "phrasebook du projet, formule fournie par le référent" }
@@ -272,6 +279,8 @@
         <summary><strong>${esc(alphabet.title)}</strong></summary>
         <p>Voyelles</p><p lang="snk">${alphabet.vowels.map(esc).join(" · ")}</p>
         <p>Consonnes</p><p lang="snk">${alphabet.consonants.map(esc).join(" · ")}</p>
+        <p><strong>Repères de prononciation</strong></p>
+        <table><tbody>${alphabet.sounds.map(([letter, sound]) => `<tr><th lang="snk">${esc(letter)}</th><td>${esc(sound)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(alphabet.note)}</p>
       </details>
       <details class="academy-lesson">
