@@ -8,12 +8,6 @@ on:
         default: "100"
         type: choice
         options: ["100"]
-  push:
-    branches: [main]
-    paths:
-      - ".github/workflows/generate-next-100-audios.yml"
-      - "data/source/audio-retry-queue-next-100.csv"
-      - "data/voice-memory.json"
 
 concurrency:
   group: soninkegpt-next-100-audios
@@ -32,6 +26,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+      - name: Mémoriser la version exacte de main utilisée pour ce lot
+        run: echo "SONINKE_AUDIO_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - name: Installer Python
         uses: actions/setup-python@v5
         with:
@@ -120,6 +116,18 @@ jobs:
           path: review-bundle/
           if-no-files-found: warn
           retention-days: 30
+      - name: Refuser un lot devenu obsolète pendant la génération
+        if: success()
+        run: |
+          git fetch origin main
+          CURRENT_MAIN="$(git rev-parse origin/main)"
+          if [ "$CURRENT_MAIN" != "$SONINKE_AUDIO_BASE_SHA" ]; then
+            echo "::error::main a avancé pendant la génération. Aucun lot ne sera proposé : relancer le workflow depuis la version actuelle de main pour recalculer les prochains audios manquants."
+            echo "Version utilisée : $SONINKE_AUDIO_BASE_SHA"
+            echo "Version actuelle : $CURRENT_MAIN"
+            exit 1
+          fi
+          echo "Version de main inchangée : $CURRENT_MAIN"
       - name: Proposer les nouveaux audios dans une PR, sans publication automatique
         if: success()
         uses: peter-evans/create-pull-request@v7
