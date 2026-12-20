@@ -410,10 +410,24 @@
   }
 
   const CURRICULUM_FORM_SETS = {
+    greetings: [],
+    courtesy: ["nawari"],
+    people: ["hoore", "joota", "joŋe"],
     family: ["baaba", "koré", "yaké", "gida", "kaawu"],
     home: ["baafe", "ka", "kinŋu", "konpe"],
     food: ["yige", "mini", "baase", "xati", "bandi", "kuca", "maro ke", "yigandé"],
-    market: ["gage", "saxa", "gaaga", "jaati", "jonko"]
+    market: ["gage", "saxa", "gaaga", "jaati", "jonko"],
+    "body-health": ["Giya", "gnougnou", "yesso", "xorré", "fengeñe", "faradinlenme"],
+    "days-time": ["koye"],
+    places: ["ka", "saxa", "jeeje", "jungo", "kunda"],
+    directions: [],
+    verbs: ["ri", "faye", "sefe", "yige", "mini", "wori", "safa", "wutu", "goli", "wuru", "dema", "xanu"],
+    questions: ["ba", "kan"],
+    negation: [],
+    possession: [],
+    "singular-plural": [],
+    reading: [],
+    dialogue: []
   };
 
   function phraseTokens(value) {
