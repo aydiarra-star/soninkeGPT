@@ -1362,6 +1362,8 @@
       lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, form =>
         typeof attestationOf === "function" ? attestationOf(form) : null
       );
+      // Expose uniquement les leçons déjà filtrées par les contrôles d’attestation.
+      globalThis.SoninkeAcademyLessons = lessons;
       renderLessons();
       buildQuiz();
       updateProgress();
