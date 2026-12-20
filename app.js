@@ -20,6 +20,7 @@ const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
+const SEED_GROUPS_URL = "data/seed/soninke-senegal-groups-v1.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
 const FICHE_VAL_4_URL = "data/source/reports/fiche-validation-referent-soninke-04.csv";
 const REVUE_DICT_URL = "data/source/reports/revue-enrichissement-dictionnaire-soninke.csv";
@@ -4436,6 +4437,7 @@ async function loadAllData() {
     candidatesCsv,
     headFaceCsv,
     samplesJsonl,
+    seedGroupsJsonl,
     fiche1Csv,
     fiche4Csv,
     revueCsv,
@@ -4454,6 +4456,7 @@ async function loadAllData() {
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
+    fetchTextSafe(SEED_GROUPS_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
     fetchTextSafe(FICHE_VAL_4_URL),
     fetchTextSafe(REVUE_DICT_URL),
@@ -4721,10 +4724,44 @@ async function loadAllData() {
     }
   }
 
+  // 10. Groupes pédagogiques Sénégal (candidats en attente de validation linguistique).
+  // Les métadonnées documentaires restent dans le fichier de travail et ne sont
+  // jamais copiées dans les objets utilisés pour les réponses ou l'interface.
+  const seedSamples = [];
+  if (seedGroupsJsonl) {
+    for (const line of seedGroupsJsonl.split(/\r?\n/)) {
+      if (!line.trim()) continue;
+      try {
+        const item = JSON.parse(line);
+        if (item.record_type === "entry" && item.soninke && item.francais) {
+          pushEntry({
+            id: item.id,
+            soninke: item.soninke,
+            francais: item.francais,
+            categorie: item.categorie || item.group || "vocabulaire",
+            statut: "a_verifier",
+            variantes: item.variantes || "",
+            exemple_original: "",
+            isCandidate: true,
+          });
+        } else if (item.record_type === "sample" && item.soninke && item.french) {
+          seedSamples.push({
+            id: item.id,
+            soninke: item.soninke,
+            french: item.french,
+            project_status: "a_verifier",
+            group: item.group || "",
+            alternatives: item.alternatives || [],
+          });
+        }
+      } catch { /* Une ligne invalide n'empêche pas le chargement du reste du corpus. */ }
+    }
+  }
+
   state.entries = entries;
 
-  // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
-  if (samplesJsonl) {
+  // 6. Phrases parallèles soninké–français (corpus principal + groupes candidats).
+  if (samplesJsonl || seedSamples.length) {
     const parsedSamples = [];
     for (const line of samplesJsonl.split(/\r?\n/)) {
       if (!line.trim()) continue;
@@ -4734,6 +4771,11 @@ async function loadAllData() {
       } catch {}
     }
     state.samples = parsedSamples;
+  }
+  const knownSampleKeys = new Set(state.samples.map(item => normalizeLexicalKey(item.soninke) + "|" + normalizeLexicalKey(item.french)));
+  for (const item of seedSamples) {
+    const key = normalizeLexicalKey(item.soninke) + "|" + normalizeLexicalKey(item.french);
+    if (!knownSampleKeys.has(key)) { state.samples.push(item); knownSampleKeys.add(key); }
   }
   buildAttestationIndexes();
 
