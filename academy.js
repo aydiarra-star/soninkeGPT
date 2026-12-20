@@ -60,7 +60,7 @@
     },
     {
       id: "numbers",
-      title: "4. Compter : nombres confirmés",
+      title: "4. Compter de 1 à 10",
       numbers: [
         { value: "1", forms: ["baane"], french: "un" },
         { value: "2", forms: ["Filli", "Fillo"], french: "deux" },
