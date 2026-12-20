@@ -384,3 +384,18 @@ assert(approvedHomonymsRows.some(row => row.soninke === 'texe' && /fermer/i.test
 assert(approvedHomonymsRows.some(row => row.soninke === 'timi' && /jouer un instrument/i.test(row.francais)), 'Le sens musical de timi doit rester dans le registre d’homonymes déjà validé');
 const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
+
+
+// Public responses must never expose document sources or provenance.
+const hiddenSample = { id: 'hidden-source-test', soninke: 'Nawari', french: 'Merci', source: 'INTERNAL_SOURCE_SECRET', project_status: 'source not independently revalidated' };
+const hiddenSampleBlock = vm.runInContext("formatSampleBlock(" + JSON.stringify(hiddenSample) + ")", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenSampleBlock), 'Les fiches de phrases ne doivent pas afficher les sources');
+const previousSamples = vm.runInContext('state.samples', sandbox);
+vm.runInContext("state.samples = [" + JSON.stringify(hiddenSample) + "]", sandbox);
+const hiddenCorpusContext = vm.runInContext("buildLocalCorpusContext('Merci')", sandbox).context;
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET|https?:\\/\\//i.test(hiddenCorpusContext), 'Le contexte transmis au modèle ne doit pas contenir de provenance ni d’URL');
+const hiddenGrammarAnswer = vm.runInContext("grammarAnswer('Merci')", sandbox);
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenGrammarAnswer), 'Les réponses de grammaire ne doivent pas mentionner les sources');
+vm.runInContext("state.samples = " + JSON.stringify(previousSamples), sandbox);
+assert(!js.includes('sources: retrieved.sources'), 'Le client ne doit pas envoyer les références documentaires à l’API');
+assert(!js.includes('**Sources Web :**'), 'L’interface ne doit pas afficher de bibliographie Web');
