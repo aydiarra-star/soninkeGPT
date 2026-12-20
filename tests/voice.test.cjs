@@ -39,6 +39,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  assert.equal(evaluate("toSenegaleseSoninke('ɲaxamala')"), 'ñaxamala', "La forme malienne ɲ doit être rendue en graphie sénégalaise ñ");
+  assert.equal(evaluate("toSenegaleseSoninke('Ɲooro')"), 'Ñooro', "La conversion de la majuscule Ɲ doit être cohérente");
+  assert(evaluate("state.entries.every(entry => !String(entry.soninke).includes('ɲ'))"), "Le lexique affiché doit utiliser ñ, pas ɲ");
+  assert(evaluate("state.samples.every(sample => !String(sample.soninke).includes('ɲ'))"), "Les phrases affichées doivent utiliser ñ, pas ɲ");
+  assert(evaluate("PHRASEBOOK.every(phrase => !String(phrase.snk).includes('ɲ') && phrase.alt.every(alt => !String(alt).includes('ɲ')))"), "Le répertoire de phrases doit suivre la graphie sénégalaise");
   // Le nouveau lot doit réellement rejoindre le lexique et le rappel, sans valider ses candidats.
   assert(evaluate("state.entries.find(entry => entry.soninke === 'lemine').variantes").includes("renme"),
     "La variante renme doit être fusionnée à l’entrée canonique");
