@@ -393,7 +393,7 @@ assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenSampleBlock), 'Le
 const previousSamples = vm.runInContext('state.samples', sandbox);
 vm.runInContext("state.samples = [" + JSON.stringify(hiddenSample) + "]", sandbox);
 const hiddenCorpusContext = vm.runInContext("buildLocalCorpusContext('Merci')", sandbox).context;
-assert(!/source|provenance|INTERNAL_SOURCE_SECRET|https?:\\/\\//i.test(hiddenCorpusContext), 'Le contexte transmis au modèle ne doit pas contenir de provenance ni d’URL');
+assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenCorpusContext) && !hiddenCorpusContext.includes('http://') && !hiddenCorpusContext.includes('https://'), 'Le contexte transmis au modèle ne doit pas contenir de provenance ni d’URL');
 const hiddenGrammarAnswer = vm.runInContext("grammarAnswer('Merci')", sandbox);
 assert(!/source|provenance|INTERNAL_SOURCE_SECRET/i.test(hiddenGrammarAnswer), 'Les réponses de grammaire ne doivent pas mentionner les sources');
 vm.runInContext("state.samples = " + JSON.stringify(previousSamples), sandbox);
