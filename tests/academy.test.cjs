@@ -81,4 +81,64 @@ assert.deepEqual(academy.availableActivities({ form: "ji", french: "eau" }, "ind
   ["recognize", "translate", "write"],
   "La reconstruction n'est proposée que pour une forme composée attestée");
 
+assert.equal(academy.BEGINNER_CURRICULUM.length, 29,
+  "Le niveau débutant doit proposer un parcours progressif complet");
+assert.deepEqual(academy.BEGINNER_CURRICULUM.map(lesson => lesson.order),
+  Array.from({ length: 29 }, (_, index) => index + 1),
+  "Les leçons débutant doivent être ordonnées sans rupture");
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  lesson.id && lesson.title && lesson.objective && lesson.skill),
+  "Chaque leçon doit avoir un objectif pédagogique explicite");
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "greetings"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "sentence-order"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "negation"));
+assert.ok(academy.BEGINNER_CURRICULUM.some(lesson => lesson.id === "dialogue"));
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  Array.isArray(lesson.terms) && typeof lesson.categoryPattern === "string"),
+  "Chaque leçon doit définir ses critères de rattachement au corpus");
+assert.ok(academy.BEGINNER_CURRICULUM.every(lesson =>
+  Array.isArray(lesson.guide) && lesson.guide.length === 3
+  && lesson.guide.every(section => typeof section === "string" && section.length > 20)),
+  "Chaque leçon doit disposer d'un objectif de travail, d'étapes et d'un critère de réussite");
+assert.equal(academy.BEGINNER_CURRICULUM.filter(lesson => lesson.guide).length, 29,
+  "Les 29 leçons débutant doivent être accompagnées d'un guide pédagogique");
+const familyLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "family");
+assert.deepEqual(
+  academy.matchCurriculumItems(familyLesson, [
+    { form: "x", french: "mère", category: "nom" },
+    { form: "y", french: "rivière", category: "nom" },
+    { form: "z", french: "kinship term", category: "membre_famille" }
+  ]).map(item => item.form),
+  ["x", "z"],
+  "Une leçon thématique ne doit afficher que les entrées correspondant à son thème");
+assert.deepEqual(academy.matchCurriculumItems(null, []), []);
+const pronounLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "pronouns");
+assert.deepEqual(
+  academy.matchCurriculumItems(pronounLesson, [
+    { form: "p", french: "personal subject marker", category: "pronom_personnel" },
+    { form: "q", french: "household item", category: "nom" }
+  ]).map(item => item.form),
+  ["p"],
+  "Les catégories normalisées doivent être reconnues sans dépendre de la traduction");
+
+
+
+const foundations = academy.FOUNDATION_MODULES;
+assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
+assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
+assert.equal(foundations.find(module => module.id === "alphabet").sounds.length, 26,
+  "Chaque lettre doit avoir un repère de prononciation");
+assert.ok(foundations.find(module => module.id === "alphabet").sounds.every(row => row.length === 4 && row[2] && row[3]),
+  "Chaque lettre doit avoir un exemple soninké et son sens");
+assert.equal(foundations.find(module => module.id === "alphabet").vowels.length
+  + foundations.find(module => module.id === "alphabet").consonants.length, 26,
+  "L’alphabet de référence comporte 26 lettres");
+assert.deepEqual(foundations.find(module => module.id === "pronouns").shortSeries.map(item => item.form),
+  ["n", "an", "a", "o", "xa", "i"]);
+assert.equal(foundations.find(module => module.id === "names").examples[1].form, "N toxo …");
+assert.deepEqual(foundations.find(module => module.id === "names").vocabulary.map(item => item.form), ["toxo", "janmu"]);
+assert.deepEqual(foundations.find(module => module.id === "numbers").numbers.map(item => item.value),
+  ["1", "2", "3", "4", "5", "10", "20", "40", "60", "100", "200", "1 000"],
+  "La progression numérique ne doit pas inventer les nombres manquants");
+
 console.log("Academy tests: OK");
