@@ -3769,7 +3769,7 @@ function buildLocalCorpusContext(query) {
       " | Score de recherche: " + score + " | Validation: " + validation +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
-      (entry.definition ? " | Définition: " + entry.definition : ""));
+      (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status: validation });
   }
 
