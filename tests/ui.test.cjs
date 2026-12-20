@@ -408,6 +408,12 @@ const seedRows = fs.readFileSync(seedPath, 'utf8').trim().split(/\r?\n/).map(lin
 assert.equal(seedRows.length, 272, 'Le lot initial doit contenir les 272 formes et expressions préparées');
 assert.equal(seedRows.filter(row => row.record_type === 'entry').length, 162);
 assert.equal(seedRows.filter(row => row.record_type === 'sample').length, 110);
+for (const row of seedRows.filter(row => row.record_type === 'entry')) {
+  const variants = String(row.variantes || '').split(/[;,|]/).map(value => value.trim().toLocaleLowerCase('fr')).filter(Boolean);
+  assert.equal(new Set(variants).size, variants.length, `Les variantes exactes ne doivent pas être répétées (${row.id})`);
+}
+assert.equal(seedRows.find(row => row.id === 'snk-fam-0011').variantes, 'renme; lenme; leminu');
+assert.equal(seedRows.find(row => row.id === 'snk-fam-0033').variantes, 'ñino');
 assert(seedRows.every(row => row.statut === 'a_verifier' || row.project_status === 'a_verifier'), 'Aucune entrée du lot ne doit être publiée comme validée sans arbitrage linguistique');
 assert(!seedRows.some(row => row.soninke === 'I' && /ils|elles/.test(row.francais)), 'Le candidat pronominal I contradictoire ne doit pas être importé');
 assert(seedRows.every(row => row.source_id && row.ref), 'Les métadonnées internes doivent permettre de retrouver la fiche de travail');
