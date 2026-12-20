@@ -101,11 +101,20 @@ assert.deepEqual(
   academy.matchCurriculumItems(familyLesson, [
     { form: "x", french: "mère", category: "nom" },
     { form: "y", french: "rivière", category: "nom" },
-    { form: "z", french: "parent", category: "membre_famille" }
+    { form: "z", french: "kinship term", category: "membre_famille" }
   ]).map(item => item.form),
   ["x", "z"],
   "Une leçon thématique ne doit afficher que les entrées correspondant à son thème");
 assert.deepEqual(academy.matchCurriculumItems(null, []), []);
+const pronounLesson = academy.BEGINNER_CURRICULUM.find(lesson => lesson.id === "pronouns");
+assert.deepEqual(
+  academy.matchCurriculumItems(pronounLesson, [
+    { form: "p", french: "personal subject marker", category: "pronom_personnel" },
+    { form: "q", french: "household item", category: "nom" }
+  ]).map(item => item.form),
+  ["p"],
+  "Les catégories normalisées doivent être reconnues sans dépendre de la traduction");
+
 
 
 const foundations = academy.FOUNDATION_MODULES;
