@@ -4776,7 +4776,7 @@ async function loadAllData() {
               ...seedVariants,
             ].map(value => String(value || "").trim()).filter(Boolean);
             sameMeaning.variantes = [...new Map(variants.map(value => [normalizeLexicalKey(value), value])).values()].join("; ");
-          } else {
+          } else if (sameForm.length === 0) {
             pushEntry({
               id: item.id,
               soninke: toSenegaleseSoninke(item.soninke),
@@ -4786,8 +4786,10 @@ async function loadAllData() {
               variantes: seedVariants.join("; "),
               exemple_original: "",
               isCandidate: true,
-            }, { checkVariants: false, allowHomonyms: sameForm.length > 0 });
+            }, { checkVariants: false });
           }
+          // Même forme avec une glose différente : conserver la fiche dans le lot
+          // de revue, mais ne pas créer un doublon public avant arbitrage linguistique.
         } else if (item.record_type === "sample" && item.soninke && item.french) {
           seedSamples.push({
             id: item.id,
