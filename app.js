@@ -2379,7 +2379,7 @@ function grammarAnswer(sourceText) {
         if (seenSamples.has(key)) continue;
         seenSamples.add(key);
         const label = pending
-          ? sample.french + " · en cours de vérification"
+          ? sample.french + " · en cours de validation"
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
