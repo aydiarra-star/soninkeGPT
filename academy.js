@@ -417,7 +417,7 @@
   };
 
   function phraseTokens(value) {
-    return key(value).match(/[\\p{L}\\p{N}]+(?:'[\\p{L}\\p{N}]+)*/gu) || [];
+    return key(value).match(/[\p{L}\p{N}]+(?:'[\p{L}\p{N}]+)*/gu) || [];
   }
 
   function containsWholePhrase(text, phrase) {
@@ -748,7 +748,7 @@
         <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
         <p>${esc(item.french)} · ${esc(item.category)} · ${available ? audioLabel : "Sans enregistrement"}</p></div>
         <div class="academy-lesson-actions">
-          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : "Audio à venir"}</button>
+          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
         </div>
       </article>`;
@@ -822,7 +822,7 @@
     $("#academy-quiz-next").disabled = true;
     const host = $("#academy-quiz-options");
     if (type === "listen" || type === "repeat") {
-      const coverage = audioState(item.form);
+      const coverage = audioState(item.form, item.french);
       const segmented = coverage === "segments-complets";
       const instruction = globalThis.SoninkeAcademyCore.audioInstruction(type, coverage);
       $("#academy-quiz-question").textContent = instruction;
@@ -832,7 +832,7 @@
     if (type === "recognize") {
       const pool = quizItems.filter(candidate => candidate.item !== item && candidate.type === "recognize" && candidate.item.french !== item.french)
         .map(candidate => candidate.item.french);
-      const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form));
+      const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form, item.french));
       if (!activity || activity.options.length < 2) {
         // Ne jamais transformer silencieusement un QCM en question à choix unique.
         host.innerHTML = '<p class="setting-info">QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.</p>';
