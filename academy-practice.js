@@ -66,7 +66,7 @@
       const form = String(item && item.form || "").trim();
       const french = String(item && item.french || "").trim();
       const identity = value + "\\u0000" + normalize(form);
-      if (!value || !form || !french || seen.has(identity)) continue;
+      if (!value || value === "0" || !form || !french || seen.has(identity)) continue;
       seen.add(identity);
       eligible.push({ value, form, french });
     }
