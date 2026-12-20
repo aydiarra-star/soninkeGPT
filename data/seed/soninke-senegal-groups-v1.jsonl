@@ -100,7 +100,6 @@
 {"record_type":"sample","id":"snk-idq-0009","group":"identite_questions","soninke":"John yaqqe n ni doktooru n ya","french":"La femme de John est médecin","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.12"}
 {"record_type":"sample","id":"snk-idq-0010","group":"identite_questions","soninke":"An telle minna?","french":"Où vas-tu ?","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.14"}
 {"record_type":"sample","id":"snk-idq-0011","group":"identite_questions","soninke":"N telle o ka n ya","french":"Je vais à la maison","project_status":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.14"}
-{"record_type":"sample","id":"snk-idq-0012","group":"identite_questions","soninke":"N xaranra bakka ...","french":"Je viens de ...","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ identité"}
 {"record_type":"sample","id":"snk-idq-0013","group":"identite_questions","soninke":"Iyo","french":"Oui","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ questions"}
 {"record_type":"sample","id":"snk-idq-0014","group":"identite_questions","soninke":"Ayi","french":"Non","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ questions"}
 {"record_type":"sample","id":"snk-idq-0015","group":"identite_questions","soninke":"Ko…?","french":"Qui ?","project_status":"a_verifier","source_id":"SNK-PORT-2","ref":"§ questions"}
@@ -158,7 +157,7 @@
 {"record_type":"entry","id":"snk-g57-0004","group":"nombres_temps_lieux_objets_verbes","soninke":"al juma","francais":"vendredi","categorie":"temps_jours","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
 {"record_type":"entry","id":"snk-g57-0005","group":"nombres_temps_lieux_objets_verbes","soninke":"sibiti","francais":"samedi","categorie":"temps_jours","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
 {"record_type":"entry","id":"snk-g57-0006","group":"nombres_temps_lieux_objets_verbes","soninke":"alahadi","francais":"dimanche","categorie":"temps_jours","statut":"a_verifier","source_id":"PC-MR-SNk-01","ref":"p.9-10"}
-{"record_type":"entry","id":"snk-g57-0007","group":"nombres_temps_lieux_objets_verbes","soninke":"tineeni","francais":"lundi (forme candidate)","categorie":"SNK-PORT-2","statut":"a_verifier","source_id":"§ jours"}
+{"record_type":"entry","id":"snk-g57-0007","group":"nombres_temps_lieux_objets_verbes","soninke":"tineeni","francais":"lundi (forme candidate)","categorie":"nom","statut":"a_verifier","source_id":"SNK-PORT-2","ref":"§ jours"}
 {"record_type":"entry","id":"snk-g57-0008","group":"nombres_temps_lieux_objets_verbes","soninke":"daga","francais":"partir","categorie":"verbe","statut":"a_verifier","source_id":"SNK-PORT-2","ref":"§ verbes"}
 {"record_type":"entry","id":"snk-g57-0009","group":"nombres_temps_lieux_objets_verbes","soninke":"telle","francais":"partir (avec intention)","categorie":"verbe","statut":"a_verifier","source_id":"SNK-PORT-2","ref":"§ verbes"}
 {"record_type":"entry","id":"snk-g57-0010","group":"nombres_temps_lieux_objets_verbes","soninke":"joofe","francais":"arriver","categorie":"verbe","statut":"a_verifier","source_id":"SNK-PORT-2","ref":"§ verbes"}
