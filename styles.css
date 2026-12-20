@@ -2464,3 +2464,10 @@ svg { display: block; flex-shrink: 0; }
 
 .academy-practice-history { margin: 8px 0 0; color: var(--text-muted); font-size: 13px; }
 .academy-practice-result { font-weight: 600; }
+
+
+/* Tableau de progression du parcours débutant */
+.academy-curriculum-progress { display:grid; gap:7px; margin:12px 0 16px; padding:12px; border:1px solid var(--border); border-radius:10px; }
+.academy-curriculum-progress p, .academy-curriculum-progress small { margin:0; color:var(--text-muted); font-size:13px; }
+.academy-curriculum-progress-track { height:9px; overflow:hidden; border-radius:99px; background:var(--border); }
+.academy-curriculum-progress-fill { display:block; height:100%; border-radius:inherit; background:var(--accent); transition:width .2s ease; }
