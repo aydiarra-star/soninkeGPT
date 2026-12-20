@@ -39,6 +39,29 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+
+  // Lot lexical utilisateur du 2026-12-20 : formes ajoutées sans écraser
+  // les variantes préexistantes ni promouvoir les sens concurrents au rang validé.
+  const userFForms = [
+    ["fankalalle", "Eczéma / affection dermatologique"],
+    ["fankaleele", "Eczéma / affection dermatologique"],
+    ["fanqalaane", "Eczéma / affection dermatologique"],
+    ["faqiile", "Conscience, intelligence"],
+    ["faqire", "Pauvre, indigent"],
+    ["faragi", "Soulagement, joie"],
+    ["faranxansi", "Gratte"],
+    ["faranxansiye", "Grattage"]
+  ];
+  for (const [form, gloss] of userFForms) {
+    const matches = evaluate("state.entries.filter(entry => normalizeWord(entry.soninke) === " + JSON.stringify(form) + ")");
+    assert.equal(matches.length, 1, "La forme " + form + " doit être indexée une seule fois");
+    assert.equal(matches[0].francais, gloss, "La glose fournie pour " + form + " doit être conservée");
+    assert.equal(matches[0].isCandidate, true, "La forme " + form + " doit rester explicitement à vérifier");
+    assert.match(matches[0].statut, /a_verifier/, "Le statut provisoire de " + form + " doit être conservé");
+  }
+  assert(evaluate("lookupTerm('faranxansi').exact.length") > 0,
+    "La recherche exacte doit retrouver faranxansi sans supprimer les variantes documentées concurrentes");
+
   // Banc de rappel sur des entrées réellement présentes dans le corpus validé.
   const realCorpusCases = [
     ["professeur", "Xaranmoxo"],
