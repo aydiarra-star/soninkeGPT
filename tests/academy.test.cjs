@@ -124,6 +124,11 @@ assert.deepEqual(
 
 
 const foundations = academy.FOUNDATION_MODULES;
+assert.deepEqual(academy.BEGINNER_CURRICULUM.slice(0, 4).map(lesson => lesson.id),
+  ["alphabet-vowels", "alphabet-consonants", "syllables", "length-tone"],
+  "Le niveau débutant commence bien par l’apprentissage complet de l’alphabet et de la lecture");
+assert.match(foundations.find(module => module.id === "alphabet").note, /ɲ.*ŋ.*ñ|ɲ.*ñ.*ŋ/,
+  "La fiche alphabet doit distinguer ɲ et ŋ et expliquer la notation ñ");
 assert.equal(foundations.find(module => module.id === "alphabet").vowels.length, 5);
 assert.equal(foundations.find(module => module.id === "alphabet").consonants.length, 21);
 assert.equal(foundations.find(module => module.id === "alphabet").sounds.length, 26,
