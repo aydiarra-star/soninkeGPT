@@ -67,8 +67,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Le mardi manquant doit être intégré");
   assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'teppuni' && normalizeWord(entry.francais) === 'chaussures')"),
     "Les objets usuels doivent disposer de leur traduction française");
-  assert(evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'kanda' && normalizeWord(entry.francais) === normalizeWord('aéroport'))"),
-    "Les lieux doivent être indexés dans le lexique");
+  assert(!evaluate("state.entries.some(entry => normalizeWord(entry.soninke) === 'kanda' && normalizeWord(entry.francais).includes('aéroport'))"),
+    "Le candidat kanda « aéroport » ne doit pas créer un homonyme public non arbitré face au lemme existant");
   assert(evaluate("state.entries.some(entry => entry.soninke === 'ka' && entry.francais.includes('patrilignage'))"),
     "Le sens socio-foncier de ka doit être conservé comme sens distinct");
   assert(evaluate("state.samples.some(sample => sample.soninke === 'Dulle n wa in a' && sample.project_status === 'a_verifier')"),
