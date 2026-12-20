@@ -79,7 +79,153 @@
     }
   ];
 
-  const BEGINNER_CURRICULUM = [
+  const BEGINNER_GUIDES = {
+  "alphabet-vowels": [
+    "Reconnaître les cinq voyelles et leur graphie.",
+    "Repérer chaque voyelle dans la fiche alphabet ; les lire séparément ; retrouver celles qui apparaissent dans les formes du corpus.",
+    "L’apprenant reconnaît et recopie les cinq voyelles sans les confondre."
+  ],
+  "alphabet-consonants": [
+    "Identifier les consonnes et les lettres particulières.",
+    "Lire les consonnes de la fiche ; distinguer les lettres simples de ɲ et ŋ ; retrouver les graphies dans les exemples affichés.",
+    "L’apprenant reconnaît les 21 consonnes de la fiche, notamment ɲ et ŋ."
+  ],
+  "syllables": [
+    "Observer comment les lettres se combinent dans les formes écrites.",
+    "Repérer les groupes de lettres ; segmenter uniquement les formes dont la lecture est établie ; recopier sans ajouter de syllabe supposée.",
+    "L’apprenant sait observer et recopier une forme sans modifier son orthographe."
+  ],
+  "length-tone": [
+    "Prendre conscience de la durée et des tons en soninké.",
+    "Écouter les enregistrements disponibles ; comparer les différences réellement audibles ; noter les cas à revoir avec un locuteur compétent.",
+    "L’apprenant sait que durée et ton peuvent distinguer des formes et évite de les neutraliser."
+  ],
+  "numbers": [
+    "Lire les chiffres et mémoriser les nombres disponibles.",
+    "Associer chaque chiffre aux formes affichées ; lire dans les deux sens ; réviser les variantes sans les mélanger.",
+    "L’apprenant reconnaît les nombres enseignés et leurs variantes présentées."
+  ],
+  "identity": [
+    "Demander et donner son prénom et son nom.",
+    "Étudier les mots de la fiche ; lire les deux formulations validées ; remplacer uniquement l’emplacement prévu par son propre prénom.",
+    "L’apprenant comprend les formulations et sait où placer son prénom."
+  ],
+  "greetings": [
+    "Reconnaître les salutations selon le contexte.",
+    "Classer les formes disponibles ; écouter celles qui ont un audio complet ; distinguer salutation et réponse quand le corpus le permet.",
+    "L’apprenant reconnaît les salutations réellement présentes et leur traduction."
+  ],
+  "courtesy": [
+    "Comprendre les expressions de politesse et les réponses sociales.",
+    "Repérer les remerciements, excuses, accords et refus attestés ; écouter les audios disponibles ; réviser chaque expression avec son sens.",
+    "L’apprenant reconnaît les expressions de politesse présentes dans la leçon."
+  ],
+  "pronouns": [
+    "Distinguer les formes brèves et longues des pronoms.",
+    "Mémoriser les séries séparément ; observer leurs emplois dans les exemples validés ; ne pas substituer une forme à l’autre sans contexte.",
+    "L’apprenant reconnaît les deux séries et sait que leur emploi dépend du contexte."
+  ],
+  "people": [
+    "Désigner des personnes avec le vocabulaire disponible.",
+    "Repérer les mots désignant des personnes ; distinguer les catégories de personnes ; réviser les formes et traductions attestées.",
+    "L’apprenant identifie les mots de personne présents dans le corpus."
+  ],
+  "family": [
+    "Nommer les membres de la famille.",
+    "Regrouper les termes de parenté ; distinguer les relations ; réviser les formes attestées sans déduire une traduction manquante.",
+    "L’apprenant reconnaît les termes familiaux réellement disponibles."
+  ],
+  "people-description": [
+    "Comprendre les mots qui décrivent une personne.",
+    "Repérer les adjectifs disponibles ; associer chaque forme à son sens ; observer les éventuelles oppositions seulement lorsqu’elles sont attestées.",
+    "L’apprenant reconnaît les adjectifs présents et leur traduction."
+  ],
+  "home": [
+    "Nommer les lieux et objets familiers.",
+    "Regrouper les mots de la maison ; distinguer lieu, pièce et objet ; réviser les formes attestées avec leur traduction.",
+    "L’apprenant identifie les mots domestiques proposés."
+  ],
+  "food": [
+    "Reconnaître les aliments et les actions liées aux repas.",
+    "Séparer aliments, boissons et verbes ; écouter les formes disponibles ; apprendre chaque mot avec sa traduction attestée.",
+    "L’apprenant classe les mots de repas et reconnaît leur sens."
+  ],
+  "body-health": [
+    "Nommer les parties du corps et les besoins essentiels.",
+    "Repérer les parties du corps ; distinguer partie du corps, état et besoin ; apprendre uniquement les formes et sens vérifiés.",
+    "L’apprenant distingue les catégories et reconnaît les mots enseignés."
+  ],
+  "days-time": [
+    "Se repérer dans le temps quotidien.",
+    "Regrouper les moments de la journée et les repères calendaires ; comparer les formes disponibles ; réviser les traductions sans compléter les séries absentes.",
+    "L’apprenant reconnaît les repères temporels présents dans le corpus."
+  ],
+  "places": [
+    "Nommer les lieux de la vie quotidienne.",
+    "Classer les lieux par type ; identifier les lieux familiers ; réviser les formes attestées et leurs traductions.",
+    "L’apprenant reconnaît les lieux proposés et leur sens."
+  ],
+  "directions": [
+    "Comprendre les indications spatiales.",
+    "Distinguer direction, position et distance ; observer les formes disponibles ; ne pas construire d’itinéraire verbal sans phrase modèle vérifiée.",
+    "L’apprenant identifie les indications spatiales présentes."
+  ],
+  "market": [
+    "Reconnaître le vocabulaire des achats.",
+    "Identifier produits, quantités, prix et verbes lorsqu’ils sont disponibles ; distinguer les mots isolés d’un dialogue complet ; ne pas inventer de prix.",
+    "L’apprenant comprend le vocabulaire d’achat effectivement enseigné."
+  ],
+  "verbs": [
+    "Reconnaître les verbes fréquents.",
+    "Repérer les verbes dans la liste ; apprendre leur sens ; observer leurs emplois uniquement dans les phrases attestées.",
+    "L’apprenant reconnaît les verbes proposés et leur traduction."
+  ],
+  "sentence-order": [
+    "Observer l’ordre des mots dans une phrase simple.",
+    "Lire les phrases complètes attestées ; repérer les éléments récurrents ; comparer plusieurs exemples avant de formuler une règle.",
+    "L’apprenant décrit un ordre observé sans généraliser à partir d’un exemple unique."
+  ],
+  "present-future": [
+    "Découvrir les repères temporels et aspectuels.",
+    "Comparer les phrases attestées ; identifier les marqueurs explicitement présents ; distinguer ce qui est observé de ce qui reste à confirmer.",
+    "L’apprenant repère les contrastes enseignés sans inventer de conjugaison."
+  ],
+  "negation": [
+    "Reconnaître la négation dans une phrase.",
+    "Comparer des exemples affirmatifs et négatifs uniquement lorsqu’ils existent ; repérer les éléments qui changent ; vérifier le sens global.",
+    "L’apprenant reconnaît une négation dans les exemples étudiés."
+  ],
+  "questions": [
+    "Comprendre les questions simples.",
+    "Repérer les mots interrogatifs attestés ; distinguer question ouverte et question oui/non si des exemples existent ; écouter les formulations disponibles.",
+    "L’apprenant identifie les formes interrogatives étudiées."
+  ],
+  "possession": [
+    "Comprendre comment l’appartenance est exprimée.",
+    "Observer les exemples complets ; repérer le possesseur et l’élément possédé ; ne pas appliquer un modèle sans plusieurs exemples concordants.",
+    "L’apprenant repère les relations de possession dans les exemples validés."
+  ],
+  "singular-plural": [
+    "Distinguer singulier et pluriel.",
+    "Comparer les formes attestées au singulier et au pluriel ; noter les alternances ; éviter de supposer une marque unique pour tous les noms.",
+    "L’apprenant reconnaît les oppositions effectivement illustrées."
+  ],
+  "reading": [
+    "Lire et comprendre un court texte accessible.",
+    "Lire le texte disponible ; repérer les mots déjà étudiés ; vérifier le sens phrase par phrase sans compléter les passages absents.",
+    "L’apprenant comprend les éléments du texte qui sont couverts par le vocabulaire appris."
+  ],
+  "dialogue": [
+    "Suivre un premier échange entre deux personnes.",
+    "Lire les répliques disponibles ; identifier qui parle et l’intention de chaque réplique ; écouter les audios complets lorsqu’ils existent.",
+    "L’apprenant comprend l’enchaînement des répliques réellement disponibles."
+  ],
+  "review": [
+    "Faire le bilan des acquis du niveau débutant.",
+    "Reprendre les formes marquées comme acquises ; tester la reconnaissance et la traduction ; réécouter les audios de référence ; noter les thèmes à retravailler.",
+    "L’apprenant identifie ses acquis et les points qui nécessitent encore de la pratique."
+  ]
+};\n\n  const BEGINNER_CURRICULUM = [
     ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture", [], "alphabet"],
     ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture", [], "alphabet"],
     ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture", [], "alphabet"],
@@ -110,7 +256,8 @@
     ["dialogue", "Tenir un premier dialogue", "Enchaîner les actes de communication à partir de répliques déjà présentes dans le corpus.", "conversation", [], "dialogue|conversation|phrase"],
     ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation", [], ""]
   ].map(([id, title, objective, skill, terms, categoryPattern], index) => ({
-    id, order: index + 1, title, objective, skill, terms, categoryPattern
+    id, order: index + 1, title, objective, skill, terms, categoryPattern,
+    guide: BEGINNER_GUIDES[id] || null
   }));
 
   function key(value) {
