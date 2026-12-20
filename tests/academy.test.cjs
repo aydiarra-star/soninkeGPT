@@ -159,7 +159,7 @@ assert.ok(academy.LEVEL_CURRICULA.avance.some(unit => unit[0] === "complex-synta
 assert.ok(academy.LEVEL_CURRICULA.maitrise.some(unit => unit[0] === "variation"));
 assert.deepEqual(
   academy.matchCurriculumItems(
-    { terms: ["famille"], categoryPattern: "membre_famille" },
+    { terms: ["mère"], categoryPattern: "membre_famille" },
     [{ form: "x", french: "mère", category: "nom" }, { form: "y", french: "eau", category: "nom" }]
   ).map(item => item.form),
   ["x"],
