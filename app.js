@@ -308,8 +308,14 @@ function isSamplePending(sample) {
 
 function isEntryPending(entry) {
   return !!entry?.isCandidate ||
-    /a_verifier|externe|candidate|à vérifier|unverified|non validé/i
+    /a_verifier|externe|candidate|concilier|à vérifier|unverified|non validé/i
       .test(String(entry?.statut || entry?.status || ""));
+}
+
+function entryValidationLabel(entry) {
+  const status = String(entry?.statut || entry?.status || "");
+  if (/concilier/i.test(status)) return "à concilier";
+  return isEntryPending(entry) ? "à vérifier" : "confirmée";
 }
 
 function formatSampleBlock(sample) {
@@ -3758,7 +3764,7 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: "audio associé" });
   }
   for (const { entry, score } of entryMatches) {
-    const validation = isEntryPending(entry) ? "à vérifier" : "confirmée";
+    const validation = entryValidationLabel(entry);
     lines.push("LEXIQUE | Soninké: " + entry.soninke + " | Français: " + entry.francais +
       " | Score de recherche: " + score + " | Validation: " + validation +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
