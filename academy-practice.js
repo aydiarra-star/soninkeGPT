@@ -75,7 +75,23 @@
     } catch { return false; }
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, STORAGE_KEY };
+  function summarizeCurriculumProgress(lessons, progress, threshold = 80) {
+    const eligible = (Array.isArray(lessons) ? lessons : [])
+      .filter(lesson => lesson && lesson.id && Number(lesson.availableForms) > 0);
+    const records = progress && typeof progress === "object" ? progress : {};
+    const assessed = eligible.filter(lesson => Number(records[lesson.id]?.attempts) > 0);
+    const mastered = eligible.filter(lesson =>
+      Number(records[lesson.id]?.bestScore) >= threshold);
+    return {
+      eligible: eligible.length,
+      assessed: assessed.length,
+      mastered: mastered.length,
+      threshold,
+      percent: eligible.length ? Math.round(mastered.length / eligible.length * 100) : 0
+    };
+  }
+
+  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
 });
 
 (function () {
@@ -149,6 +165,7 @@
           correct, total: attempts, mistakes
         });
         const persisted = core.saveProgress(saved);
+        renderCurriculumOverview();
         const percent = attempts ? Math.round(correct / attempts * 100) : 0;
         history.textContent = `Votre progression : ${saved[lessonId].attempts} séance(s) · dernier résultat ${percent}% · meilleur résultat ${saved[lessonId].bestScore}%.`;
         stage.append(element("p", "academy-practice-result",
@@ -231,7 +248,42 @@
     });
   }
 
+  function renderCurriculumOverview() {
+    const curriculum = document.querySelector(".academy-curriculum");
+    if (!curriculum) return;
+    let panel = curriculum.querySelector(".academy-curriculum-progress");
+    if (!panel) {
+      panel = element("section", "academy-curriculum-progress");
+      panel.setAttribute("aria-live", "polite");
+      const heading = curriculum.querySelector("#academy-curriculum-title");
+      if (heading) heading.insertAdjacentElement("afterend", panel);
+      else curriculum.prepend(panel);
+    }
+    const lessons = [...curriculum.querySelectorAll("[data-curriculum-lesson]")].map(button => ({
+      id: button.dataset.curriculumLesson,
+      availableForms: Number(button.dataset.curriculumForms) || 0
+    }));
+    const summary = core.summarizeCurriculumProgress(lessons, core.readProgress());
+    panel.replaceChildren();
+    panel.append(element("strong", "", "Votre progression"));
+    panel.append(element("p", "", summary.eligible
+      ? `${summary.mastered} leçon(s) maîtrisée(s) sur ${summary.eligible} avec du contenu disponible · ${summary.assessed} déjà évaluée(s).`
+      : "Les évaluations apparaîtront lorsque des formes validées seront disponibles."));
+    const track = element("div", "academy-curriculum-progress-track");
+    track.setAttribute("role", "progressbar");
+    track.setAttribute("aria-label", "Leçons maîtrisées du parcours débutant");
+    track.setAttribute("aria-valuemin", "0");
+    track.setAttribute("aria-valuemax", "100");
+    track.setAttribute("aria-valuenow", String(summary.percent));
+    const fill = element("span", "academy-curriculum-progress-fill");
+    fill.style.width = `${summary.percent}%`;
+    track.append(fill);
+    panel.append(track);
+    panel.append(element("small", "", `Une leçon est comptée comme maîtrisée à partir de ${summary.threshold}% au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.`));
+  }
+
   function enhance() {
+    renderCurriculumOverview();
     mountPractice(document.querySelector(".academy-curriculum-detail"));
   }
 
