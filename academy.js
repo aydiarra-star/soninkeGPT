@@ -726,10 +726,22 @@
   }
 
   function academyEntryStatusEligible(entry) {
-    const status = String(entry && (entry.statut || entry.status) || "");
-    // Certains statuts ambigus n'étaient pas reconnus par le filtre global
-    // d'attestation. L'Académie les écarte explicitement sans modifier le chatbot.
-    return !/(non_resolu|a_concilier|probable_non_validee|non_attestee|a_reexaminer|hypothese_lexicale_a_valider)/i.test(status);
+    const raw = String(entry && (entry.statut || entry.status) || "").trim();
+    // Les lignes du lexique source (identifiées par id) doivent porter une
+    // décision linguistique positive. Les statuts candidats ou mixtes restent
+    // exclus, même si une autre étiquette du même champ est favorable.
+    // Les entrées sans id correspondent notamment aux phrases ajoutées depuis
+    // le livret : leur attestation indépendante reste contrôlée par attest().
+    if (!raw) return !(entry && entry.id != null && String(entry.id).trim());
+    const allowed = new Set([
+      "valide_par_referent",
+      "valide_par_referent_linguistique",
+      "fourni_par_referent",
+      "validation_referent_utilisateur"
+    ]);
+    const statuses = raw.toLocaleLowerCase("fr").split(/[;,|]/)
+      .map(value => value.trim()).filter(Boolean);
+    return statuses.length > 0 && statuses.every(status => allowed.has(status));
   }
 
   function buildLessons(entries, attest, levelRegistry) {
