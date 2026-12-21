@@ -30,10 +30,10 @@
     if(!category)return {saved:false,error:"Choisissez un type de commentaire."};
     if(text.length<5)return {saved:false,error:"Le commentaire doit contenir au moins 5 caractères."};
     const contactText=author+" "+text;
-    const hasEmail=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}/i.test(contactText);
-    const hasUrl=/(?:https?:\\/\\/|www\\.)\\S+/i.test(contactText);
-    const phones=contactText.match(/(?:\\+?\\d[\\d .()/-]{6,}\\d)/g)||[];
-    if(hasEmail||hasUrl||phones.some(candidate=>{const digits=candidate.replace(/\\D/g,"");return digits.length>=8&&digits.length<=15;}))return {saved:false,error:"Évitez les coordonnées privées, numéros et liens dans les commentaires."};
+    const hasEmail=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(contactText);
+    const hasUrl=/(?:https?:\/\/|www\.)\S+/i.test(contactText);
+    const phones=contactText.match(/(?:\+?\d[\d .()/-]{6,}\d)/g)||[];
+    if(hasEmail||hasUrl||phones.some(candidate=>{const digits=candidate.replace(/\D/g,"");return digits.length>=8&&digits.length<=15;}))return {saved:false,error:"Évitez les coordonnées privées, numéros et liens dans les commentaires."};
     const all=read(storage,COMMENTS_KEY);if(all.length>=MAX_COMMENTS)return {saved:false,error:"Limite de commentaires atteinte."};
     const item={id:"revue-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),recordId:id,category,text,author,createdAt:new Date().toISOString()};
     if(!write(storage,COMMENTS_KEY,[...all,item]))return {saved:false,error:"Commentaire non enregistré : stockage indisponible."};
