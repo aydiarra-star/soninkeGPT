@@ -42,7 +42,32 @@ const assert = require("node:assert/strict");
     }
 
     // The message field must accept a real mobile-style tap and text entry.
-    await page.locator("#message-input").tap();
+    try {
+      await page.locator("#message-input").tap({ timeout: 10000 });
+    } catch (error) {
+      const diagnostics = await page.evaluate(() => {
+        const el = document.querySelector("#message-input");
+        const area = document.querySelector("#input-area");
+        const describe = node => node && ({
+          tag: node.tagName, id: node.id, className: node.className,
+          display: getComputedStyle(node).display,
+          visibility: getComputedStyle(node).visibility,
+          opacity: getComputedStyle(node).opacity,
+          rect: (() => { const r = node.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; })()
+        });
+        const rect = el?.getBoundingClientRect();
+        const hit = rect && document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        return {
+          body: describe(document.body), app: describe(document.querySelector("#app")),
+          inputArea: describe(area), input: describe(el), hitTarget: describe(hit),
+          activeElement: describe(document.activeElement),
+          media: { screen: matchMedia("screen").matches, print: matchMedia("print").matches },
+        };
+      });
+      try { await page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }); } catch {}
+      console.error("Mobile tap diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
+      throw error;
+    }
     await page.locator("#message-input").fill("test tactile");
     assert.equal(await page.locator("#message-input").inputValue(), "test tactile");
 
