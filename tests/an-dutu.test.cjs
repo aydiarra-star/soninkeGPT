@@ -45,6 +45,7 @@ assert.equal(anDutu.readContributions(memoryStorage).length,1);
 assert.equal(anDutu.readContributions(memoryStorage)[0].publicationConsent,false);
 assert.match(anDutu.renderContributionForm(),/rien n’est envoyé ni publié automatiquement/i);
 assert.match(anDutu.renderContributionList(anDutu.readContributions(memoryStorage)),/non publié/i);
+assert.match(anDutu.renderContributionList(anDutu.readContributions(memoryStorage)),/Restaurer une sauvegarde/);
 
 assert.doesNotMatch(anDutu.renderContributionList([{title:"<img src=x onerror=alert(1)>",category:"recette"}]), /<img/,
   "Un titre malveillant doit être échappé dans la liste des brouillons");
@@ -60,6 +61,23 @@ const exported = JSON.parse(anDutu.exportContributions(anDutu.readContributions(
 assert.equal(exported.format, "soninkegpt-an-dutu-local-v1");
 assert.equal(exported.contributions.length, 1);
 assert.equal(exported.contributions[0].status, "brouillon-local");
+assert.equal(exported.contributions[0].consent, true, "La sauvegarde doit conserver le consentement local nécessaire à une restauration.");
+const restoreStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
+const restored = anDutu.importContributions(restoreStorage, JSON.stringify(exported));
+assert.equal(restored.imported, 1);
+assert.equal(restored.skipped, 0);
+assert.equal(anDutu.readContributions(restoreStorage)[0].title, "Recette familiale corrigée");
+assert.equal(anDutu.readContributions(restoreStorage)[0].status, "brouillon-local");
+assert.equal(anDutu.importContributions(restoreStorage, "{invalid").imported, 0);
+assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify({format:"other",contributions:[]})).imported, 0);
+const badBackup = {format:"soninkegpt-an-dutu-local-v1",contributions:[{...validMemory,id:"<img>",title:"X"}]};
+assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify(badBackup)).imported, 0);
+const duplicateBackup = {format:"soninkegpt-an-dutu-local-v1",contributions:[...exported.contributions,...exported.contributions]};
+assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify(duplicateBackup)).imported, 1);
+assert.equal(anDutu.readContributions(restoreStorage).length, 1);
+assert.equal(anDutu.importContributions(restoreStorage, "x".repeat(1000001)).imported, 0);
+const quotaStorage = {getItem(){return null;},setItem(){throw new Error("quota");}};
+assert.equal(anDutu.importContributions(quotaStorage, JSON.stringify(exported)).imported, 0);
 assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, true);
 assert.equal(anDutu.readContributions(memoryStorage).length, 0);
 assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, false);
