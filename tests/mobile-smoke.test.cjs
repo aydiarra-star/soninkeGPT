@@ -2,10 +2,13 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
 (async () => {
-  const withTimeout = (promise, ms, label) => Promise.race([
-    promise,
-    new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)),
-  ]);
+  const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms);
+    Promise.resolve(promise).then(
+      value => { clearTimeout(timer); resolve(value); },
+      error => { clearTimeout(timer); reject(error); },
+    );
+  });
   console.log("mobile-smoke: launching Chromium");
   const browser = await withTimeout(chromium.launch({ headless: true }), 20000, "Chromium launch");
   console.log("mobile-smoke: Chromium launched");
