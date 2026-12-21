@@ -187,8 +187,12 @@ console.log("Academy tests: OK");
 
 
 assert.deepEqual(academy.LEVEL_PATHWAYS.map(pathway => pathway.id),
-  ["elementaire", "intermediaire", "avance", "maitrise"],
-  "Les quatre niveaux après le débutant doivent avoir un parcours défini");
+  ["debutant", "elementaire", "intermediaire", "avance", "maitrise"],
+  "Les cinq niveaux doivent avoir un parcours pédagogique défini");
+assert.ok(academy.getLevelPathway("debutant").purpose);
+assert.equal(academy.getLevelPathway("debutant").units.length, 6);
+assert.equal(academy.getLevelPathway("debutant").skills.length, 4);
+assert.ok(academy.getLevelPathway("debutant").successCriteria.length >= 3);
 assert.ok(academy.LEVEL_PATHWAYS.every(pathway =>
   pathway.purpose && pathway.entry && pathway.completion
   && pathway.units.length >= 5 && pathway.skills.length >= 3
