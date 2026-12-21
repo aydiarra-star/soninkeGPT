@@ -270,7 +270,7 @@
     const count = Array.isArray(items) ? items.length : 0;
     const toolbar = '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + count + ')</h5>' +
       '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons (JSON)</button> ' +
-      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer les brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
+      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
       '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>' +
       '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> ' +
       '<button type="button" class="btn-secondary" data-an-dutu-media-export' + (count ? '' : ' disabled') + '>Exporter les médias (archive TAR)</button> ' +
