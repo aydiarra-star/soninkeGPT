@@ -831,6 +831,21 @@
     return beginner && Array.isArray(beginner.items) ? beginner.items : [];
   }
 
+  function getProgressSummary(levels, completed) {
+    const completedSet = new Set(Array.isArray(completed) ? completed : []);
+    const validIds = new Set();
+    (Array.isArray(levels) ? levels : []).forEach(level => {
+      if (!level || !level.id || !Array.isArray(level.items)) return;
+      level.items.forEach(item => {
+        if (!item || !item.form) return;
+        validIds.add(`${level.id}:${key(item.form)}`);
+      });
+    });
+    let done = 0;
+    validIds.forEach(id => { if (completedSet.has(id)) done += 1; });
+    return { done, total: validIds.size };
+  }
+
   function matchCurriculumItems(lesson, items) {
     if (!lesson || !Array.isArray(items)) return [];
     const curated = CURRICULUM_FORM_SETS[lesson.id];
@@ -1006,7 +1021,7 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, getBeginnerCurriculumItems, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, getBeginnerCurriculumItems, getProgressSummary, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -1044,8 +1059,7 @@
   }
 
   function updateProgress() {
-    const total = lessons.reduce((sum, lesson) => sum + lesson.items.length, 0);
-    const done = progress.completed.length;
+    const { done, total } = globalThis.SoninkeAcademyCore.getProgressSummary(lessons, progress.completed);
     const label = $("#academy-progress-label");
     const bar = $("#academy-progress-bar");
     if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Corpus en cours de chargement";
