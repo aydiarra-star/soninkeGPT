@@ -6,6 +6,30 @@ from unittest.mock import MagicMock, patch
 from fastapi.testclient import TestClient
 
 from main import app
+from grammar_memory import UniqueKeyLoader, retrieve_grammar_context
+import yaml
+
+
+class GrammarMemoryTests(unittest.TestCase):
+    def test_retrieves_attested_verb_and_past_rule(self):
+        context = retrieve_grammar_context("Explique la conjugaison du verbe manger au passé")
+        self.assertIn("TEMPS past", context)
+        self.assertIn("manger", context)
+        self.assertIn("yige", context)
+        self.assertNotIn("source", context.lower())
+
+    def test_retrieves_pronoun_forms_from_explicit_grammar_question(self):
+        context = retrieve_grammar_context("Quel pronom soninké correspond à je ?")
+        self.assertIn("PRONOMS", context)
+        self.assertIn("nke", context)
+        self.assertIn("n", context)
+
+    def test_ignores_queries_without_grammar_intent(self):
+        self.assertEqual(retrieve_grammar_context("Bonjour"), "")
+
+    def test_yaml_loader_rejects_duplicate_mapping_keys(self):
+        with self.assertRaises(yaml.YAMLError):
+            yaml.load("a: 1\na: 2\n", Loader=UniqueKeyLoader)
 
 
 class ChatEndpointTests(unittest.TestCase):
@@ -74,6 +98,26 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Nawari", system_prompt)
         self.assertIn("Statut: validé", system_prompt)
         self.assertIn("N'invente pas", system_prompt)
+
+    def test_general_grammar_question_receives_attested_grammar_context(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Explique la conjugaison du verbe manger au passé",
+                    "mode": "general",
+                    "corpus_context": "EXEMPLE TEST FIXTURE | forme: exemple-lexical | statut: test",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()["grammar_context_used"])
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        self.assertIn("MÉMOIRE GRAMMATICALE ATTESTÉE", body["messages"][0]["content"])
+        self.assertIn("TEMPS past", body["messages"][0]["content"])
+        self.assertIn("yigeyer", body["messages"][0]["content"])
+        self.assertIn("EXEMPLE TEST FIXTURE", body["messages"][0]["content"])
 
     def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
         with patch.dict(
