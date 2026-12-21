@@ -32,11 +32,41 @@ jobs:
         shell: bash
         run: |
           python - <<'PY'
-          import json, os, glob, shutil, wave, subprocess
+          import json, os, glob, shutil, wave, subprocess, zipfile, tarfile
           from pathlib import Path
 
           repo = Path.cwd()
           review = Path("/tmp/lot17")
+
+          # Certains artefacts contiennent une archive de revue imbriquée.
+          # Décompresser récursivement les ZIP/TAR avant de chercher le manifeste.
+          extracted = review / "_extracted"
+          extracted.mkdir(exist_ok=True)
+          for archive in list(review.rglob("*")):
+              if not archive.is_file():
+                  continue
+              try:
+                  if zipfile.is_zipfile(archive):
+                      target = extracted / archive.stem
+                      target.mkdir(parents=True, exist_ok=True)
+                      with zipfile.ZipFile(archive) as zf:
+                          for member in zf.infolist():
+                              dest = (target / member.filename).resolve()
+                              if target.resolve() not in dest.parents and dest != target.resolve():
+                                  raise SystemExit(f"Chemin d'archive interdit: {member.filename}")
+                          zf.extractall(target)
+                  elif tarfile.is_tarfile(archive):
+                      target = extracted / archive.stem
+                      target.mkdir(parents=True, exist_ok=True)
+                      with tarfile.open(archive) as tf:
+                          for member in tf.getmembers():
+                              dest = (target / member.name).resolve()
+                              if target.resolve() not in dest.parents and dest != target.resolve():
+                                  raise SystemExit(f"Chemin TAR interdit: {member.name}")
+                          tf.extractall(target, filter="data")
+              except (zipfile.BadZipFile, tarfile.TarError):
+                  continue
+
           manifests = list(review.rglob("manifest-review.json"))
           if len(manifests) != 1:
               raise SystemExit(f"Manifest attendu une fois, trouvé: {len(manifests)}")
