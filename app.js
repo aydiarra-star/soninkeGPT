@@ -2415,9 +2415,9 @@ function grammarAnswer(sourceText) {
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
   if (hasUnresolvedPronounConflict(parsed.subjectPronoun)) {
-    return "La traduction de cette phrase est suspendue pour éviter une erreur grammaticale.\\n\\n" +
-      "Le pronom soninké court « i » possède deux attestations incompatibles dans les sources du projet : le YAML grammatical indique « ils / elles », tandis que le lexique et l'audio validés par le référent indiquent « vous ».\\n\\n" +
-      "Je ne vais donc pas produire de phrase soninkée à la 3e personne du pluriel tant que le référent linguistique n'a pas arbitré cette divergence. Les autres personnes grammaticales restent disponibles.\\n\\n" +
+    return "La traduction de cette phrase est suspendue pour éviter une erreur grammaticale.\n\n" +
+      "Le pronom soninké court « i » possède deux attestations incompatibles dans les sources du projet : le YAML grammatical indique « ils / elles », tandis que le lexique et l'audio validés par le référent indiquent « vous ».\n\n" +
+      "Je ne vais donc pas produire de phrase soninkée à la 3e personne du pluriel tant que le référent linguistique n'a pas arbitré cette divergence. Les autres personnes grammaticales restent disponibles.\n\n" +
       levelNote();
   }
 
