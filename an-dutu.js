@@ -286,9 +286,9 @@
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
       if(list) list.innerHTML=renderContributionList(readContributions(storage));
-      const importInput=contributionNode.querySelector("#an-dutu-import-file");
-      if(importInput) importInput.addEventListener("change", async () => {
-        const file=importInput.files && importInput.files[0];
+      contributionNode.addEventListener("change", async event => {
+        if(!event.target || event.target.id !== "an-dutu-import-file") return;
+        const importInput=event.target, file=importInput.files && importInput.files[0];
         const status=contributionNode.querySelector("#an-dutu-import-status");
         if(!file) return;
         if(file.size > 1000000) {
