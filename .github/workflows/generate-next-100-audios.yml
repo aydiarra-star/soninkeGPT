@@ -1,16 +1,16 @@
-name: Générer les 100 prochains audios Soninké
+name: Générer le prochain lot audio Soninké
 on:
   workflow_dispatch:
     inputs:
       batch_limit:
         description: Nombre maximal de nouveaux audios
         required: true
-        default: "100"
+        default: "200"
         type: choice
-        options: ["100"]
+        options: ["100", "200"]
 
 concurrency:
-  group: soninkegpt-next-100-audios
+  group: soninkegpt-next-audios
   cancel-in-progress: false
 
 permissions:
@@ -51,8 +51,8 @@ jobs:
           python -m pip install torch
       - name: Indexer les audios existants sans les remplacer
         run: python scripts/generate_voice.py
-      - name: Générer jusqu'à 100 mots manquants avec la voix de référence
-        run: python scripts/generate_voice.py --generate --device cpu --limit 100
+      - name: Générer les mots manquants avec la voix de référence
+        run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit }}"
       - name: Supprimer la copie temporaire de référence
         if: always()
         run: rm -f audio/generated/reference.wav
@@ -112,7 +112,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: soninkegpt-next-100-audios-review
+          name: soninkegpt-next-audios-review
           path: review-bundle/
           if-no-files-found: warn
           retention-days: 30
@@ -133,10 +133,10 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          branch: audio-review/next-100-${{ github.run_number }}
+          branch: audio-review/next-${{ inputs.batch_limit }}-${{ github.run_number }}
           base: main
           delete-branch: false
-          title: "Revue humaine — prochains audios Soninké (lot de 100 max)"
+          title: "Revue humaine — prochains audios Soninké (lot de ${{ inputs.batch_limit }} max)"
           body: |
             Génération exécutée avec les références vocales du référent.
             Les fichiers générés sont des clones non validés : écouter chaque audio.
