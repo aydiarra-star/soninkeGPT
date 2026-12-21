@@ -4490,6 +4490,10 @@ async function loadAllData() {
   const seenHeadwords = new Set();
   const seenVariants = new Set();
   const entries = [];
+  // Index lexical keys while entries are added. Repeated linear scans here
+  // made startup quadratic as the validated corpus grew.
+  const entriesByLexicalKey = new Map();
+  const findEntryByLexicalKey = (key) => entriesByLexicalKey.get(key) || null;
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
     const snk = String(entry.soninke || "").trim();
     const fr = String(entry.francais || "").trim();
@@ -4499,7 +4503,9 @@ async function loadAllData() {
     if (!allowHomonyms && seenHeadwords.has(snkKey)) return;
     if (!allowHomonyms && checkVariants && seenVariants.has(snkKey)) return;
     seenHeadwords.add(snkKey);
-    entries.push({ ...entry, soninke: snk, francais: fr });
+    const normalizedEntry = { ...entry, soninke: snk, francais: fr };
+    entries.push(normalizedEntry);
+    if (!entriesByLexicalKey.has(snkKey)) entriesByLexicalKey.set(snkKey, normalizedEntry);
   };
 
   // 1. Lexique principal de référence (dédoublonné et enrichi)
@@ -4640,7 +4646,7 @@ async function loadAllData() {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!key || !soninke || !francais) continue;
-    const existing = entries.find((entry) => normalizeLexicalKey(entry.soninke) === key);
+    const existing = findEntryByLexicalKey(key);
     const validated = {
       categorie: "pronom_personnel",
       source: row.source || "Validation explicite du référent linguistique",
@@ -4797,6 +4803,13 @@ async function loadAllData() {
     state.audioList = audioList;
   }
 
+  // Index secondaire par forme normalisée pour rattacher les audios en O(1).
+  const entriesByWord = new Map();
+  for (const entry of state.entries) {
+    const key = normalizeWord(entry.soninke);
+    if (key && !entriesByWord.has(key)) entriesByWord.set(key, entry);
+  }
+
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
   try {
@@ -4807,7 +4820,7 @@ async function loadAllData() {
         const key = normalizeWord(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
-        const matchedEntry = state.entries.find((entry) => normalizeWord(entry.soninke) === key);
+        const matchedEntry = entriesByWord.get(key) || null;
         const validatedPronoun = matchedEntry &&
           matchedEntry.categorie === "pronom_personnel" &&
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
