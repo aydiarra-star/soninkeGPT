@@ -8,8 +8,11 @@
 
   const LEVELS = ["debutant", "elementaire", "intermediaire", "avance", "maitrise"];
   const LEVEL_LABELS = {
-    debutant: "Débutant", elementaire: "Élémentaire",
-      intermediaire: "intermediaire"
+    debutant: "Débutant",
+    elementaire: "Élémentaire",
+    intermediaire: "Intermédiaire",
+    avance: "Avancé",
+    maitrise: "Maîtrise"
   };
 
   // Plans pédagogiques des niveaux suivants : objectifs et séquences de travail,
