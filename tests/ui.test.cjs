@@ -504,6 +504,9 @@ assert(anDutuJs.includes('id=\"an-dutu-catalog-category\"'), 'Le catalogue doit 
 assert(anDutuJs.includes('id=\"an-dutu-catalog-review\"'), 'Le catalogue doit distinguer les états de revue');
 assert(anDutuJs.includes('filterContributionRecords'), 'Les filtres doivent être appliqués par une fonction dédiée et testable');
 assert(anDutuJs.includes('Recherche et filtres effectués sur cet appareil'), 'La confidentialité locale du catalogue doit être explicitée');
+assert(anDutuJs.includes('an-dutu-memory-detail'), 'Chaque fiche doit proposer une consultation détaillée');
+assert(anDutuJs.includes('Consulter la mémoire'), 'La consultation détaillée doit être accessible dans le catalogue');
+assert(css.includes('.an-dutu-memory-detail-content') && css.includes('overflow-wrap:anywhere'), 'Le contenu détaillé doit rester lisible et ne pas déborder sur mobile');
 assert(css.includes('.an-dutu-catalog-filters') && css.includes('grid-template-columns:1fr'), 'Les filtres du catalogue doivent rester utilisables sur mobile');
 
 
