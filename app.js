@@ -3793,7 +3793,6 @@ function buildLocalCorpusContext(query) {
       " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
-      (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
       (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : "") +
       (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
