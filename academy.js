@@ -631,22 +631,30 @@
 
   function classifyEntry(entry) {
     const form = String(entry && (entry.soninke || entry.snk) || "").trim();
-    const tokens = form.split(/[\s-]+/).filter(Boolean);
     const category = String(entry && entry.categorie || "")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
+      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\\s-]+/g, "_");
 
-    // Progression structurelle : les formes attestées restent prioritaires.
-    // Les expressions longues arrivent après le vocabulaire et la grammaire.
-    if (tokens.length >= 4 || /proverbe|locution_complexe|phrase_complexe/.test(category)) return "maitrise";
-    if (tokens.length >= 2 || /expression|syntagme|forme_composee/.test(category)) return "avance";
+    // Les niveaux Avancé et Maîtrise exigent une indication pédagogique explicite.
+    // La longueur d'une forme ou le nombre de mots ne mesure pas sa difficulté.
+    const declared = String(entry && (
+      entry.niveauAcademie || entry.niveau_academie || entry.niveau || entry.level
+    ) || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\\s-]+/g, "_");
+    const declaredLevels = {
+      debutant: "debutant", elementaire: "elementaire",
+      intermediaire: "intermediaire", avance: "avance", maitrise: "maitrise"
+    };
+    if (declaredLevels[declared]) return declaredLevels[declared];
 
     if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
     if (/verbe_gerondif|nom_d_action|adverbe|conjonction|postposition|particule|determinant|marqueur|quantitatif|predicatif/.test(category)) return "intermediaire";
     if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) {
       return form.length <= 5 ? "debutant" : "elementaire";
     }
-    return form.length <= 5 ? "elementaire" : "intermediaire";
+    // Une expression sans niveau validé reste dans le parcours élémentaire
+    // en attente d'une classification pédagogique, jamais Avancé/Maîtrise par défaut.
+    return "elementaire";
   }
 
   function academyEntryStatusEligible(entry) {
