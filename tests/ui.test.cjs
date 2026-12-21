@@ -517,3 +517,11 @@ assert(css.includes('.an-dutu-timeline-item'), 'La chronologie doit être mise e
 
 assert(html.includes('id="an-dutu-search"'), 'An Dutu doit proposer une recherche dans les thèmes');
 assert(anDutuJs.includes('searchNode.addEventListener("input"'), 'La recherche An Dutu doit filtrer les articles pendant la saisie');
+
+
+// An Dutu ferme réellement son dialogue à Escape et maintient le focus dans la fenêtre.
+const anDutuKeyboardSource = anDutuJs.slice(anDutuJs.indexOf('modal.addEventListener("keydown"'), anDutuJs.indexOf('searchNode.addEventListener'));
+assert(anDutuKeyboardSource.includes('event.preventDefault();dismiss();'),
+  'Escape doit fermer réellement An Dutu et restaurer le focus');
+assert(anDutuKeyboardSource.includes('modal.querySelectorAll'),
+  'Le dialogue An Dutu doit contenir le focus clavier');
