@@ -202,7 +202,9 @@
       publicationAuthorized: item.publicationAuthorized === true, editorialReviewedAt: String(item.editorialReviewedAt || ""),
       publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
     }));
-    return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
+    const reviewApi=typeof globalThis!=="undefined"&&globalThis.SoninkeAnDutuReview;
+    const reviewWorkspace=reviewApi?reviewApi.exportWorkspace(typeof localStorage!=="undefined"?localStorage:null):null;
+    return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe, ...(reviewWorkspace?{reviewWorkspace}:{}) }, null, 2);
   }
   function importContributions(storage, payload) {
     if (typeof payload !== "string" || payload.length > 1000000) {
@@ -238,8 +240,17 @@
       });
     }
     if (!accepted.length) return { imported: 0, skipped, errors: [] };
+    const previous=storage.getItem(CONTRIBUTIONS_KEY);
     try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify([...existing, ...accepted])); }
     catch { return { imported: 0, skipped, errors: ["Restauration impossible sur cet appareil. Aucun brouillon n'a été ajouté."] }; }
+    const reviewApi=typeof globalThis!=="undefined"&&globalThis.SoninkeAnDutuReview;
+    if(reviewApi&&parsed.reviewWorkspace) {
+      const restored=reviewApi.restoreWorkspace(storage,parsed.reviewWorkspace,accepted.map(item=>item.id));
+      if(restored.error) {
+        try { if(previous===null) storage.removeItem(CONTRIBUTIONS_KEY); else storage.setItem(CONTRIBUTIONS_KEY,previous); } catch {}
+        return {imported:0,skipped,errors:[restored.error+" Aucun brouillon n’a été ajouté."]};
+      }
+    }
     return { imported: accepted.length, skipped, errors: [] };
   }
 
@@ -586,7 +597,11 @@
           const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
           if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
           const result=deleteContribution(storage,id);
-          if(result.deleted&&list) { renderCatalog(); }
+          if(result.deleted) {
+            const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+            if(reviewApi) reviewApi.deleteRecordData(storage,id);
+            if(list) renderCatalog();
+          }
         }
       });
       contributionNode.addEventListener("input",event=>{
