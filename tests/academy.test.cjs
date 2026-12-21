@@ -293,7 +293,7 @@ assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
 assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
 
 
-const registryEntry = { id: "fixture-level-001", soninke: "forme-fixture-longue", francais: "sens de test", categorie: "expression" };
+const registryEntry = { id: "fixture-level-001", soninke: "forme-fixture-longue", francais: "sens de test", categorie: "expression", statut: "valide_par_referent" };
 const validAdvanced = {
   entryId: "fixture-level-001", level: "avance",
   status: "valide_par_referent", evidence: "Validation pédagogique de test",
