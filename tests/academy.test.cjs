@@ -191,7 +191,8 @@ assert.deepEqual(academy.LEVEL_PATHWAYS.map(pathway => pathway.id),
   "Les quatre niveaux après le débutant doivent avoir un parcours défini");
 assert.ok(academy.LEVEL_PATHWAYS.every(pathway =>
   pathway.purpose && pathway.entry && pathway.completion
-  && pathway.units.length >= 5 && pathway.skills.length >= 3),
+  && pathway.units.length >= 5 && pathway.skills.length >= 3
+  && Array.isArray(pathway.successCriteria) && pathway.successCriteria.length >= 3),
   "Chaque niveau doit préciser son objectif, ses prérequis, ses séquences et ses critères de validation");
 assert.equal(academy.getLevelPathway("elementaire").units.length, 6);
 assert.equal(academy.getLevelPathway("intermediaire").skills.length, 4);
