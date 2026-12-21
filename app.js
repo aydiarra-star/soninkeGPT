@@ -5314,7 +5314,9 @@ function initEvents() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      const academyWasOpen = $("#academy-modal")?.classList.contains("visible");
       closeAllModals();
+      if (academyWasOpen) $("#academy-btn")?.focus();
       $("#context-menu").classList.remove("visible");
       closeSidebar();
       if (state.listening) cancelListening();
