@@ -108,6 +108,24 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La recherche doit rapprocher « manger » de « mange » et « pommes » de « pomme »");
   evaluate("state.entries.pop()");
 
+  // Les synonymes français ne sont recherchables que s'ils sont explicitement renseignés.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest synonym fixture",
+    francais: "professeur",
+    synonymes_fr: "enseignant; instituteur",
+    variantes: "",
+    definition: "",
+    exemple_original: "",
+    categorie: "nom",
+    statut: "validated corpus source"
+  })`);
+  const explicitSynonymContext = evaluate("buildLocalCorpusContext('enseignant').context");
+  assert(explicitSynonymContext.includes("Soninké: qzáritest synonym fixture"),
+    "Un synonyme français explicite doit retrouver l'entrée liée");
+  assert(explicitSynonymContext.includes("Synonymes français attestés: enseignant; instituteur"),
+    "Le contexte doit préserver le champ de synonymes sans créer de relation implicite");
+  evaluate("state.entries.pop()");
+
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
   // des sens distincts ni effacer leurs statuts de validation.
   const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");
