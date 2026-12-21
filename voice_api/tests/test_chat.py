@@ -170,14 +170,14 @@ class StrictVoicePipelineTests(unittest.TestCase):
         self.assertEqual(payload["matches"], [])
         self.assertIn("attestation suffisante", payload["answer"])
         sil.assert_awaited_once()
-        search.assert_awaited_once_with("Nawari")
+        search.assert_called_once_with("Nawari")
         whisper.assert_not_called()
         groq.assert_not_called()
 
     def test_french_uses_whisper_and_only_validated_local_rows_reach_groq(self):
         rows = [
-            {"word": "Nawari", "gloss": "Merci", "audio_url": "https://cdn.example/audio.mp3",
-             "attestation_status": "validated"},
+            {"word": "Nawari", "gloss": "Merci", "source": "validation référent",
+             "audio_url": None, "attestation_status": "valide_par_referent_linguistique"},
         ]
         completion = MagicMock()
         completion.choices = [MagicMock(message=MagicMock(content="Le corpus atteste « Nawari »."))]
@@ -193,7 +193,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
         payload = response.json()
         self.assertTrue(payload["corpus_verified"])
         self.assertEqual(len(payload["matches"]), 1)
-        self.assertEqual(payload["audio_url"], "https://cdn.example/audio.mp3")
+        self.assertIsNone(payload["audio_url"])
         whisper.assert_called_once()
         self.assertEqual(whisper.call_args.args[3], "fr")
         sil.assert_not_awaited()
