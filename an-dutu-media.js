@@ -42,6 +42,21 @@
     });
   }
 
+  function matchesSignature(type, bytes) {
+    if (!bytes || bytes.length < 4) return false;
+    const b = Array.from(bytes);
+    const ascii = (start, value) => value.split("").every((char, index) => b[start + index] === char.charCodeAt(0));
+    if (type === "image/jpeg") return b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff;
+    if (type === "image/png") return b[0] === 0x89 && ascii(1, "PNG") && b[4] === 0x0d && b[5] === 0x0a && b[6] === 0x1a && b[7] === 0x0a;
+    if (type === "image/webp") return ascii(0, "RIFF") && ascii(8, "WEBP");
+    if (type === "audio/wav" || type === "audio/x-wav") return ascii(0, "RIFF") && ascii(8, "WAVE");
+    if (type === "audio/ogg") return ascii(0, "OggS");
+    if (type === "audio/webm") return b[0] === 0x1a && b[1] === 0x45 && b[2] === 0xdf && b[3] === 0xa3;
+    if (type === "audio/mp4") return ascii(4, "ftyp");
+    if (type === "audio/mpeg") return ascii(0, "ID3") || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0);
+    return false;
+  }
+
   function validRecordId(recordId) {
     return typeof recordId === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(recordId);
   }
@@ -52,6 +67,9 @@
     if (!checked.valid) return { saved: false, error: checked.error };
     let db;
     try {
+      if (typeof file.slice(0, Math.min(16, file.size)).arrayBuffer !== "function") return { saved: false, error: "Impossible de vérifier le format réel du fichier." };
+      const signature = new Uint8Array(await file.slice(0, Math.min(16, file.size)).arrayBuffer());
+      if (!matchesSignature(String(file.type).toLowerCase(), signature)) return { saved: false, error: "Le contenu du fichier ne correspond pas au format annoncé. Aucun média n’a été enregistré." };
       db = await openDatabase(indexedDB);
       await new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
@@ -108,5 +126,5 @@
     return bytes < 1024 * 1024 ? Math.ceil(bytes / 1024) + " Ko" : (bytes / (1024 * 1024)).toFixed(1) + " Mo";
   }
 
-  return { DB_NAME, DB_VERSION, STORE_NAME, MAX_IMAGE_BYTES, MAX_AUDIO_BYTES, ALLOWED_TYPES, validateMediaFile, saveAttachment, getAttachment, deleteAttachment, formatSize };
+  return { DB_NAME, DB_VERSION, STORE_NAME, MAX_IMAGE_BYTES, MAX_AUDIO_BYTES, ALLOWED_TYPES, validateMediaFile, matchesSignature, saveAttachment, getAttachment, deleteAttachment, formatSize };
 });
