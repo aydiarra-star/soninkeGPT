@@ -84,6 +84,7 @@ jobs:
           grep -q 'id="academy-btn"' index.html
           git diff --check
       - name: Run real mobile browser interaction smoke tests
+        timeout-minutes: 5
         run: |
           npm init -y
           npm install --no-save playwright@1.57.0
@@ -92,3 +93,11 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+
+      - name: Upload mobile smoke failure screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-mobile-smoke-diagnostics
+          path: mobile-smoke-failure.png
+          if-no-files-found: ignore
