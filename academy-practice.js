@@ -109,16 +109,31 @@
 
     const finalAlphabet = spreadSample(alphabetQuestions, Number(options.finalAlphabetSize) || 8);
     const finalNumbers = spreadSample(numberQuestions, Number(options.finalNumberSize) || 12);
-    const stages = [
-      { id: "alphabet", title: "Étape 1 — Alphabet et graphèmes", threshold: 80, questions: alphabetQuestions },
-      { id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions },
-      { id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) }
-    ].filter(stage => stage.questions.length > 0);
+    // Le parcours débutant est séquentiel : ne pas proposer la numération
+    // sans l'étape alphabet, ni le bilan sans les deux domaines évaluables.
+    const stages = [];
+    let beginnerProgressionBlocked = false;
+    if (alphabetQuestions.length) {
+      stages.push({ id: "alphabet", title: "Étape 1 — Alphabet et graphèmes", threshold: 80, questions: alphabetQuestions });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
+    if (!beginnerProgressionBlocked && numberQuestions.length) {
+      stages.push({ id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
+    if (!beginnerProgressionBlocked && finalAlphabet.length && finalNumbers.length) {
+      stages.push({ id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
 
-    // Les niveaux suivants sont évalués uniquement sur les entrées déjà filtrées
-    // et attestées par buildLessons(). Les traductions ambiguës sont écartées.
+    // Les niveaux suivants sont évalués uniquement après le bilan débutant,
+    // sur les entrées déjà filtrées et attestées par buildLessons().
+    // Les traductions ambiguës sont écartées et aucun niveau n'est sauté.
     const levelLabels = { elementaire: "Élémentaire", intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise" };
-    let progressionBlocked = false;
+    let progressionBlocked = beginnerProgressionBlocked;
     for (const level of ["elementaire", "intermediaire", "avance", "maitrise"]) {
       if (progressionBlocked) continue;
       const levelData = (Array.isArray(options.levelLessons) ? options.levelLessons : [])
