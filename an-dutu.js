@@ -378,6 +378,8 @@
       function renderCatalog() {
         if(!list) return;
         list.innerHTML=renderContributionList(readContributions(storage),catalogFilters);
+        const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+        if(reviewApi) reviewApi.mount(list,storage);
         refreshMediaRows();
       }
       if(list) renderCatalog();
@@ -484,6 +486,16 @@
         importInput.value="";
       });
       contributionNode.addEventListener("click",async event=>{
+        const reviewSave=event.target.closest("[data-review-status-save]");
+        if(reviewSave) {
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview,id=reviewSave.dataset.reviewStatusSave;
+          const row=reviewSave.closest("[data-review-record]");
+          const statusSelect=row&&row.querySelector("[data-review-status]");
+          const note=row&&row.querySelector("[data-review-note]");
+          const result=reviewApi&&reviewApi.setStatus(storage,id,statusSelect&&statusSelect.value,"Relecteur local",note&&note.value);
+          if(result&&result.saved) renderCatalog();
+          return;
+        }
         const clearCatalog=event.target.closest("[data-an-dutu-catalog-clear]");
         if(clearCatalog) { catalogFilters={query:"",category:"",review:""}; renderCatalog(); return; }
         const reviewButton=event.target.closest("[data-an-dutu-review]");
@@ -585,6 +597,16 @@
         if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
       });
       contributionNode.addEventListener("submit",event=>{
+        if(event.target.matches("[data-review-comment]")) {
+          event.preventDefault();
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+          const form=event.target,id=form.dataset.reviewComment;
+          const result=reviewApi&&reviewApi.addComment(storage,id,{category:form.elements.namedItem("category").value,author:form.elements.namedItem("author").value,text:form.elements.namedItem("text").value});
+          const status=form.querySelector('[role="status"]');
+          if(status) status.textContent=result&&result.saved?"Commentaire conservé localement.":(result&&result.error||"Module de revue indisponible.");
+          if(result&&result.saved) renderCatalog();
+          return;
+        }
         if(event.target.matches("[data-an-dutu-catalog-filter]")) {
           event.preventDefault();
           const form=event.target;
@@ -614,6 +636,8 @@
         const editId=contributionNode.querySelector("#an-dutu-contribution-edit-id").value;
         const result=editId ? updateContribution(storage,editId,value) : saveContribution(storage,value);
         const success=editId ? result.updated : result.saved;
+        const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+        if(success&&reviewApi) reviewApi.recordVersion(storage,result.record.id,result.record,"Contributeur local");
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
         if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)renderCatalog();}
