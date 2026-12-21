@@ -269,7 +269,7 @@
   function filterContributionRecords(items, filters) {
     const source=Array.isArray(items)?items:[];
     const options=filters && typeof filters==="object" ? filters : {};
-    const query=normalizeSearch(options.query).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+    const query=normalizeSearch(options.query).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
     const category=CONTRIBUTION_CATEGORIES.includes(options.category)?options.category:"";
     const review=["a-verifier","revue-locale-declaree","autorise-publication"].includes(options.review)?options.review:"";
     return source.filter(item=>{
@@ -280,7 +280,7 @@
       if(review==="revue-locale-declaree" && (!reviewed || authorized)) return false;
       if(review==="autorise-publication" && !authorized) return false;
       if(!query) return true;
-      const haystack=normalizeSearch([item.title,item.story,item.place,item.period,item.category,item.ingredients,item.preparation,item.materials,item.technique,item.variants,item.context].join(" ")).normalize("NFD").replace(/[\\u0300-\\u036f]/g,"");
+      const haystack=normalizeSearch([item.title,item.story,item.place,item.period,item.category,item.ingredients,item.preparation,item.materials,item.technique,item.variants,item.context].join(" ")).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
       return haystack.includes(query);
     });
   }
