@@ -195,6 +195,24 @@
     return stages;
   }
 
+  function assessmentProgressKey(stage) {
+    if (!stage || !stage.id || !Array.isArray(stage.questions)) return "";
+    const snapshot = JSON.stringify(stage.questions.map(question => ({
+      id: question.id || "",
+      prompt: question.prompt || "",
+      expected: question.expected || "",
+      options: Array.isArray(question.options) ? question.options : []
+    })));
+    // Empreinte déterministe : une modification du questionnaire invalide
+    // uniquement la note de cette version, sans effacer les autres étapes.
+    let hash = 2166136261;
+    for (let index = 0; index < snapshot.length; index += 1) {
+      hash ^= snapshot.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return "beginner-stage:" + stage.id + ":" + (hash >>> 0).toString(16);
+  }
+
   const STORAGE_KEY = "soninkegpt.academy.practice.v1";
 
   function readProgress(storage) {
@@ -249,7 +267,7 @@
     };
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, STORAGE_KEY };
+  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, assessmentProgressKey, STORAGE_KEY };
 });
 
 (function () {
@@ -461,7 +479,7 @@
     const progress = core.readProgress();
     const records = stages.map(stage => ({
       stage,
-      record: progress["beginner-stage:" + stage.id] || {}
+      record: progress[core.assessmentProgressKey(stage)] || {}
     }));
     const firstUnmastered = records.findIndex(({ stage, record }) =>
       !(Number(record.bestScore) >= stage.threshold));
@@ -506,7 +524,7 @@
         stageHost.replaceChildren();
         if (index >= stage.questions.length) {
           const score = Math.round(correct / stage.questions.length * 100);
-          const saved = core.recordAssessment(core.readProgress(), "beginner-stage:" + stage.id, {
+          const saved = core.recordAssessment(core.readProgress(), core.assessmentProgressKey(stage), {
             correct, total: stage.questions.length,
             mistakes: mistakes.map(question => ({
               form: question.form || question.expected,
