@@ -1681,6 +1681,13 @@ const SONINKE_PRONOUNS = [
   { person: "3p", fr: ["ils", "elles"],      short: "i",  long: "iku",  longAccent: "iku" },
 ];
 
+// Les sources du projet se contredisent sur « i » : le YAML indique 3pl,
+// tandis que le lexique et l'audio validés par le référent indiquent 2pl.
+// Ne jamais composer de phrase 3pl tant que cette divergence n'est pas arbitrée.
+function hasUnresolvedPronounConflict(pronoun) {
+  return !!pronoun && pronoun.person === "3p" && pronoun.short === "i";
+}
+
 // Marqueurs attestés dans le corpus (SNK-GRM-0013..0033 du lexique)
 const SONINKE_TENSE_RULES = {
   imperfective:    { aux: "wa",        label: "inaccompli (présent habituel / action en cours)", detail: "wa + verbe en -ni/-na/-ne/-no/-nu" },
@@ -2044,6 +2051,14 @@ function composeSoninkeTranslation(g) {
   if (!g || !g.verbEntry) return null;
   if (!g.subjectPronoun && !g.subjectEntry) return null;
   if (g.copuleMissing) return null;
+  if (hasUnresolvedPronounConflict(g.subjectPronoun)) {
+    return {
+      sentence: null,
+      ruleKey: g.tense,
+      notes: ["Le pronom court « i » est contradictoire dans les sources du projet : le YAML grammatical l'associe à « ils / elles », tandis que le lexique et l'audio validés par le référent associent « I » à « vous ». Aucune phrase à la 3e personne du pluriel ne sera composée avant arbitrage."],
+      structure: "pronom de 3e personne du pluriel à confirmer",
+    };
+  }
 
   const verbBare = String(g.verbEntry.soninke || "").trim();
   if (!verbBare) return null;
@@ -2398,6 +2413,13 @@ function grammarAnswer(sourceText) {
 
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
+
+  if (hasUnresolvedPronounConflict(parsed.subjectPronoun)) {
+    return "La traduction de cette phrase est suspendue pour éviter une erreur grammaticale.\\n\\n" +
+      "Le pronom soninké court « i » possède deux attestations incompatibles dans les sources du projet : le YAML grammatical indique « ils / elles », tandis que le lexique et l'audio validés par le référent indiquent « vous ».\\n\\n" +
+      "Je ne vais donc pas produire de phrase soninkée à la 3e personne du pluriel tant que le référent linguistique n'a pas arbitré cette divergence. Les autres personnes grammaticales restent disponibles.\\n\\n" +
+      levelNote();
+  }
 
   if (parsed.copuleMissing) return fallbackComposedPhrase(sourceText, "La copule française « être » n'a pas de correspondance autonome confirmée dans le lexique.");
 
