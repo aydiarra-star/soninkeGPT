@@ -51,3 +51,86 @@ assert.equal(assessment.saveProgress(progress, storage), true);
 assert.equal(assessment.readProgress(storage).elementaire.attempts, 2);
 assert.equal(assessment.saveProgress(progress, null), false);
 console.log("Academy upper-level assessment tests passed.");
+
+
+// Parcours d'interface simulé : démarrage, réponses, score final et persistance.
+class FakeNode {
+  constructor(tag, ownerDocument) {
+    this.tagName = String(tag).toLowerCase();
+    this.ownerDocument = ownerDocument;
+    this.children = [];
+    this.listeners = {};
+    this.attributes = {};
+    this.className = "";
+    this.textContent = "";
+    this.value = "";
+    this.disabled = false;
+    this.hidden = false;
+  }
+  append(...nodes) { this.children.push(...nodes); }
+  replaceChildren(...nodes) { this.children = [...nodes]; }
+  setAttribute(name, value) { this.attributes[name] = String(value); }
+  addEventListener(type, callback) {
+    (this.listeners[type] ||= []).push(callback);
+  }
+  querySelectorAll(selector) {
+    const wanted = selector.split(",").map(value => value.trim().toLowerCase());
+    const found = [];
+    const visit = node => {
+      for (const child of node.children || []) {
+        if (wanted.includes(child.tagName)) found.push(child);
+        visit(child);
+      }
+    };
+    visit(this);
+    return found;
+  }
+  click() {
+    if (this.disabled) return;
+    for (const callback of this.listeners.click || []) callback({ preventDefault() {} });
+  }
+  focus() {}
+}
+const browserStorage = {
+  value: null,
+  getItem() { return this.value; },
+  setItem(_key, value) { this.value = value; }
+};
+const fakeDocument = {
+  defaultView: { localStorage: browserStorage },
+  createElement(tag) { return new FakeNode(tag, this); }
+};
+const assessmentContainer = new FakeNode("div", fakeDocument);
+const assessmentItems = [
+  { form: "forme-a", french: "sens alpha" },
+  { form: "forme-b", french: "sens beta" },
+  { form: "forme-c", french: "sens gamma" },
+  { form: "forme-d", french: "sens delta" },
+  { form: "forme-e", french: "sens epsilon" }
+];
+assert.equal(assessment.mount(assessmentContainer, "elementaire", assessmentItems, core), true);
+const startButton = assessmentContainer.children.find(node => node.className === "academy-assessment-start");
+const stage = assessmentContainer.children.find(node => node.className === "academy-assessment-stage");
+startButton.click();
+const sessionQuestions = assessment.buildQuestions("elementaire", assessmentItems);
+for (const question of sessionQuestions) {
+  if (question.type === "recognize") {
+    const correctOption = stage.querySelectorAll("button").find(node => node.textContent === question.expected);
+    assert.ok(correctOption, "Le QCM doit afficher la bonne réponse parmi les choix.");
+    correctOption.click();
+  } else {
+    const answerInput = stage.querySelectorAll("input")[0];
+    const verifyButton = stage.querySelectorAll("button").find(node => node.textContent === "Vérifier");
+    assert.ok(answerInput && verifyButton, "Les questions ouvertes doivent fournir un champ et un bouton de vérification.");
+    answerInput.value = question.expected;
+    verifyButton.click();
+  }
+  const nextButton = stage.querySelectorAll("button").find(node => node.textContent === "Question suivante");
+  assert.ok(nextButton && !nextButton.disabled, "La question suivante doit s'activer après correction.");
+  nextButton.click();
+}
+const storedAssessment = JSON.parse(browserStorage.value);
+assert.equal(storedAssessment.elementaire.attempts, 1);
+assert.equal(storedAssessment.elementaire.lastScore, 100);
+assert.equal(storedAssessment.elementaire.passed, true);
+console.log("Academy assessment UI simulation and persistence tests passed.");
