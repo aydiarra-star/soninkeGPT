@@ -3650,6 +3650,12 @@ function buildLocalCorpusContext(query) {
     .flatMap((token) => [...frenchSearchTokenForms(token)]));
   const soninkeWordSet = (value) => new Set(normalizeSoninkeSearchKey(value || "").split(/[^\p{L}\p{M}\d'-]+/u).filter(Boolean));
   const soninkeLooseWordSet = (value) => new Set(normalizeSoninkeOrtho(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const frenchEntryValues = (entry) => [
+    entry.francais,
+    entry.definition,
+    entry.synonymes_fr,
+  ].flatMap((value) => Array.isArray(value) ? value : String(value || "").split(/[;,|\\n]+/))
+    .map((value) => String(value || "").trim()).filter(Boolean);
   const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
   const soninkeForms = (values) => values.flatMap((value) =>
     String(value || "").split(/[;,|\n]+/).map((part) => part.trim()).filter(Boolean)
@@ -3741,7 +3747,7 @@ function buildLocalCorpusContext(query) {
         soninkeExactScore(soninkeValues) +
         // exemple_original contient souvent des notes de provenance/import,
         // pas un sens lexical : il ne doit pas déclencher une recherche sémantique.
-        scoreText([entry.francais, entry.definition], soninkeValues)
+        scoreText(frenchEntryValues(entry), soninkeValues)
     };
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 24);
@@ -3787,6 +3793,8 @@ function buildLocalCorpusContext(query) {
       " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
+      (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
+      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : "") +
       (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
@@ -4556,6 +4564,8 @@ async function loadAllData() {
         exemple_original: row.exemple_original,
         definition: row.definition || "",
         definitionStatut: row.definition_statut || "",
+        // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
+        synonymes_fr: row.synonymes_fr || "",
         isCandidate: /a_verifier/i.test(row.statut || ""),
       },
       { checkVariants: false }
