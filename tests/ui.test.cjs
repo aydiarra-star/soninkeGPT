@@ -453,3 +453,12 @@ assert(approvedHomonymsRows.some(row => row.soninke === 'texe' && /fermer/i.test
 assert(approvedHomonymsRows.some(row => row.soninke === 'timi' && /jouer un instrument/i.test(row.francais)), 'Le sens musical de timi doit rester dans le registre d’homonymes déjà validé');
 const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
+
+/* 7. Les scripts de l’Académie doivent être rechargés après les correctifs runtime. */
+const academyRuntimeScripts = [...html.matchAll(/<script\\b[^>]*src="([^"]*academy(?:-practice)?\\.js\\?v=([^"]+))"[^>]*>/g)];
+assert.equal(academyRuntimeScripts.length, 2,
+  'Les deux scripts de l’Académie doivent être chargés une seule fois');
+assert(academyRuntimeScripts.every(match => match[2] === '20261221-academy-runtime-3'),
+  'Les scripts Académie doivent partager le cache-buster runtime actualisé');
+assert.equal(new Set(academyRuntimeScripts.map(match => match[1])).size, 2,
+  'Les scripts Académie doivent conserver deux fichiers distincts');
