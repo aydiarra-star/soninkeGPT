@@ -513,7 +513,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const uncertainPlural = evaluate("grammarAnswer('ils mangent le riz chaque jour')");
   assert(/traduction de cette phrase est suspendue/i.test(uncertainPlural),
     "Une phrase française à la troisième personne du pluriel doit signaler le conflit de i");
-  assert(!/\\{\\{pair:/i.test(uncertainPlural),
+  assert(!/\{\{pair:/i.test(uncertainPlural),
     "Aucune phrase composée avec le pronom incertain i ne doit être publiée");
 
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
