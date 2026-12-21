@@ -7,6 +7,8 @@
   const FORMAT = "soninkegpt-an-dutu-encrypted-v1";
   const ITERATIONS = 310000;
   const MAX_PLAINTEXT_BYTES = 1000000;
+  const MAX_MEDIA_BYTES = 150 * 1024 * 1024;
+  const MEDIA_MAGIC = new Uint8Array([83,78,68,85,84,85,49,10]);
   const MIN_PASSWORD_LENGTH = 12;
 
   function toBase64(bytes) {
@@ -94,5 +96,49 @@
       throw new Error("Impossible de déchiffrer cette sauvegarde : phrase secrète incorrecte ou fichier altéré.");
     }
   }
-  return { FORMAT, ITERATIONS, MAX_PLAINTEXT_BYTES, MIN_PASSWORD_LENGTH, encryptText, decryptText };
+  function bytesOf(value) {
+    if (value instanceof Uint8Array) return value;
+    if (value instanceof ArrayBuffer) return new Uint8Array(value);
+    if (ArrayBuffer.isView(value)) return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+    throw new Error("Contenu binaire de sauvegarde invalide.");
+  }
+  async function encryptBytes(input, password, cryptoImpl) {
+    validatePassword(password);
+    const plain = bytesOf(input);
+    if (!plain.length || plain.length > MAX_MEDIA_BYTES) throw new Error("L’archive média doit contenir entre 1 octet et 150 Mo.");
+    const cryptoApi = getCrypto(cryptoImpl);
+    const salt = cryptoApi.getRandomValues(new Uint8Array(16));
+    const iv = cryptoApi.getRandomValues(new Uint8Array(12));
+    const key = await deriveKey(password, salt, cryptoApi, ITERATIONS);
+    const ciphertext = new Uint8Array(await cryptoApi.subtle.encrypt({name:"AES-GCM",iv,tagLength:128},key,plain));
+    const envelope = new Uint8Array(MEDIA_MAGIC.length + salt.length + iv.length + ciphertext.length);
+    envelope.set(MEDIA_MAGIC,0);
+    envelope.set(salt,MEDIA_MAGIC.length);
+    envelope.set(iv,MEDIA_MAGIC.length+salt.length);
+    envelope.set(ciphertext,MEDIA_MAGIC.length+salt.length+iv.length);
+    return envelope;
+  }
+  async function decryptBytes(input, password, cryptoImpl) {
+    validatePassword(password);
+    const envelope = bytesOf(input);
+    const headerLength = MEDIA_MAGIC.length + 16 + 12;
+    if (envelope.length < headerLength + 16 || envelope.length > headerLength + MAX_MEDIA_BYTES + 16) {
+      throw new Error("Archive média chiffrée absente, tronquée ou trop volumineuse.");
+    }
+    for (let i=0;i<MEDIA_MAGIC.length;i++) if(envelope[i]!==MEDIA_MAGIC[i]) throw new Error("Format d’archive média chiffrée non reconnu.");
+    const salt=envelope.slice(MEDIA_MAGIC.length,MEDIA_MAGIC.length+16);
+    const iv=envelope.slice(MEDIA_MAGIC.length+16,headerLength);
+    const ciphertext=envelope.slice(headerLength);
+    const cryptoApi=getCrypto(cryptoImpl);
+    const key=await deriveKey(password,salt,cryptoApi,ITERATIONS);
+    try {
+      const plain=await cryptoApi.subtle.decrypt({name:"AES-GCM",iv,tagLength:128},key,ciphertext);
+      const result=new Uint8Array(plain);
+      if(!result.length || result.length>MAX_MEDIA_BYTES) throw new Error("Archive média déchiffrée trop volumineuse.");
+      return result;
+    } catch {
+      throw new Error("Impossible de déchiffrer l’archive média : phrase secrète incorrecte ou fichier altéré.");
+    }
+  }
+  return { FORMAT, ITERATIONS, MAX_PLAINTEXT_BYTES, MAX_MEDIA_BYTES, MIN_PASSWORD_LENGTH, encryptText, decryptText, encryptBytes, decryptBytes };
 });
