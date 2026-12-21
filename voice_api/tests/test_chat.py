@@ -29,7 +29,7 @@ class GrammarMemoryTests(unittest.TestCase):
 
     def test_yaml_loader_rejects_duplicate_mapping_keys(self):
         with self.assertRaises(yaml.YAMLError):
-            yaml.load("a: 1\\na: 2\\n", Loader=UniqueKeyLoader)
+            yaml.load("a: 1\na: 2\n", Loader=UniqueKeyLoader)
 
 
 class ChatEndpointTests(unittest.TestCase):
