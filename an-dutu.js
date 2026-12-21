@@ -139,7 +139,16 @@
     }
     trigger.addEventListener("click",open);close.addEventListener("click",dismiss);
     modal.addEventListener("click",event=>{if(event.target===modal)dismiss();});
-    doc.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("visible")){modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");}});
+    modal.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&modal.classList.contains("visible")){event.preventDefault();dismiss();return;}
+      if(event.key!=="Tab"||!modal.classList.contains("visible"))return;
+      const focusable=[...modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+        .filter(node=>!node.closest("[hidden]")&&node.getAttribute("aria-hidden")!=="true");
+      if(!focusable.length){event.preventDefault();close.focus();return;}
+      const first=focusable[0],last=focusable[focusable.length-1];
+      if(event.shiftKey&&doc.activeElement===first){event.preventDefault();last.focus();}
+      else if(!event.shiftKey&&doc.activeElement===last){event.preventDefault();first.focus();}
+    });
     searchNode.addEventListener("input", () => { searchTerm=searchNode.value; render(); });
     categoriesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-category]");
