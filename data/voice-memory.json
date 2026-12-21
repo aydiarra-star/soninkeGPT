@@ -23342,1400 +23342,2600 @@
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "ventre, sein",
       "url": "audio/generated/8a6fc38f82cbb228e20ca73d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaara",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "mentir / gare",
       "url": "audio/generated/ec573e68bce3f7f0421d0b27.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaarandi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "faire mentir quelqu'un, accuser quelqu'un de mentir",
       "url": "audio/generated/f528e0e55b2d6496d6e35518.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaarante",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "menteur",
       "url": "audio/generated/0168c2ac03c1b8620298698e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaare",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "mensonge / fil",
       "url": "audio/generated/7709274fa7a4cfa9441bb537.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaarinbolla",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "bobine de fil",
       "url": "audio/generated/812850653230e0c6941eae5f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaata",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tenter, vanter",
       "url": "audio/generated/1521ffb2ceb356f621b7fba8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaatande",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tentation, épreuve, essai",
       "url": "audio/generated/8775f82f7f351a355e759c16.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaatandi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tenter, éprouver",
       "url": "audio/generated/9c43b47f6370e33b85f16ac8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaataye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "vantardise, tentation",
       "url": "audio/generated/b4c3829f59ed8c45dfa47f4a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaawa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'arbre",
       "url": "audio/generated/8e977458e060f32e5aef7491.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaaye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puisette, seau et corde pour puiser",
       "url": "audio/generated/71396bab64e186fed5b5abc7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaayi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puiser avec une corde et sac ou seau",
       "url": "audio/generated/e35c89c8e165f4cf958cc15d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaayindaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "celui qui puise",
       "url": "audio/generated/37d1c9f654a9bb252619d2c4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaayinde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puisement, puisage",
       "url": "audio/generated/0db8f3c54bf1e2c9e85f5d02.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaayindi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puiser",
       "url": "audio/generated/1a2a1e6be4f7dc58be013264.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaayinxolle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puisette calebasse",
       "url": "audio/generated/2a8255ee8a32ddf6c72ec827.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gabo",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "augmenter, nombreux (devenir)",
       "url": "audio/generated/f73714d9306875e0729204bb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gabondi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "augmenter, multiplier",
       "url": "audio/generated/468f5480036ac4b94ae72c09.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gace",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "honte, déshonneur, conscience mauvaise",
       "url": "audio/generated/282bd37ee256f853506ef749.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gada",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Entrave pour les animaux qui lie une patte antérieure avec une patte postérieure",
       "url": "audio/generated/9eb40bce17b99e3ec6d05bd9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gafaqa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "musette, petit sac pour nourrir un cheval",
       "url": "audio/generated/4b616393b7edffe4cd6f23b9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gajaaga",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "région traditionnelle du pays Soninké",
       "url": "audio/generated/0b9e63ea567ca02d0d62b35e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajaane",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "pois de terre",
       "url": "audio/generated/18789844e9b2426ebc6f45dd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajaba",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété de gros mil blanc",
       "url": "audio/generated/e4bc4f3b1a25a5196c0aed35.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajalankutaade",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "chien du fusil",
       "url": "audio/generated/26b281dd4712876ad756910e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajalla",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "provocateur, querelleur, belliqueux",
       "url": "audio/generated/cc58f7d12a638aa08821371f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajallara",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "champ de bataille",
       "url": "audio/generated/b9b2d9577b36e5fb7585b560.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajanlenma",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "adversaire",
       "url": "audio/generated/9961b9b09222e57035973a25.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajanxulle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "souris à ventre gris",
       "url": "audio/generated/27e55d37eb1ae852dea19d49.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajanŋa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "se battre",
       "url": "audio/generated/6891d407dc9e84c8ec2bc814.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajanŋaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "combattant, guerrier",
       "url": "audio/generated/d783110e00470b5e3696edf8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gajanŋe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "guerre, dispute, bataille",
       "url": "audio/generated/0c735e8c8e203dc76c67448f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gakku",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "patronyme soninké",
       "url": "audio/generated/916f97be69be108adce08c59.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "galalle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "parfum de femme",
       "url": "audio/generated/6dde9c661eb601fdb4c40dfb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "galamaade",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "verrou",
       "url": "audio/generated/0c43571c38e3e2e058b9cd70.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "galanbe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'arbre très grand",
       "url": "audio/generated/e55b3d71ca4871c557fb3783.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "galanŋe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "pièce d'argent",
       "url": "audio/generated/e5e38a02d9fe5d0a2aa0f785.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Galile",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Galilée",
       "url": "audio/generated/7325e70b4d180206c51792a8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "galle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "enclos",
       "url": "audio/generated/60f593150e5db74c4b58a024.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "transporter",
       "url": "audio/generated/c15106469893207ba87a4c2b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganbare",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "guitare, luth à trois ou quatre cordes",
       "url": "audio/generated/322b7cbb7076a537fadceb42.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganfi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "marque de l'aspect conditionnel hypothétique / si, \"si ce n'est...\"",
       "url": "audio/generated/55e204fdb924d6ed243f66f0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gange",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "nageoire épineuse, crochet",
       "url": "audio/generated/a751a3ef7baa9821179f9b1e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gangi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "crier, appeler",
       "url": "audio/generated/fdc944bccc1fcc3f658397a3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gango",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "appel",
       "url": "audio/generated/c8a128539fc2dcd6786e26a6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gangu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "appeler, crier (de loin à haute voix) / informer la publique à travers d'un crieur public",
       "url": "audio/generated/835b5d86c7e6a131bced5609.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gangundaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "crieur public",
       "url": "audio/generated/0fe6920866a8b68c47d0cf9e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gangunde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "appel (voix)",
       "url": "audio/generated/d761d32cea27b5b2810a4909.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gangundi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "appeler en criant, annoncer à travers le village",
       "url": "audio/generated/44890e7e7351e38e756338dc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganma",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "coq, oiseau mâle",
       "url": "audio/generated/3ae6b1e7df033b9de0f47ccd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganme",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "trou dans un arbre",
       "url": "audio/generated/5bf02d61ba79072796a992c0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganni",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "autrefois, anciens temps",
       "url": "audio/generated/4c9886c623963308307d41bf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganninke",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "ancêtre",
       "url": "audio/generated/2e250151185414212b25e8fa.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gannisere",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "ancêtre",
       "url": "audio/generated/8cc5faf736984026e400013f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganraqe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "entrée d'une concession ou d'une maison",
       "url": "audio/generated/d113bd222eadc5b737951158.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gansi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "annoncer, informer, convoquer une réunion, publier",
       "url": "audio/generated/79c5b70cd181b9e022ba41ad.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gansindaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "annonceur, héraut au mariage ou un baptême",
       "url": "audio/generated/73edf3ef5980525d3ae193b2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gansinde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "convocation à un baptême ou à un mariage",
       "url": "audio/generated/5a2d150af0f37d273809baf6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gansindi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "annoncer une rencontre",
       "url": "audio/generated/6abdd34bb8f41533fc07da5e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ganta",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "mais, par contre néanmoins",
       "url": "audio/generated/523b9a7604aeedabf5f5393d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garabasu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "de manière brusque",
       "url": "audio/generated/ec4bae8b2bca6ed4c548b2ec.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garabasuye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sursaut",
       "url": "audio/generated/e88b26e2b7e4f688eb67b30a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garaje",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'herbe",
       "url": "audio/generated/e82a265ea1b32fb5f25cc8b4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garandi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "teindre",
       "url": "audio/generated/664218fff69f2b3bde0f3300.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garandindaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "teinturier",
       "url": "audio/generated/5091a9822b6baf5b1c576809.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garandinde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "teinture",
       "url": "audio/generated/911b072b5fe8ee22c4b3187e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garandindi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "teindre (sans expliciter l'objet qui subi la teinture)",
       "url": "audio/generated/630bebfe034220fe9c255b38.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garandinte",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "teinté",
       "url": "audio/generated/ef861d477d011079d7a0ffc8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garanke",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "cordonnier, sellier, une caste artisanale",
       "url": "audio/generated/a915f09f5292b7850418cf44.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garasi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "accrocher, enlacer pour protection / transhumance, terre de pacage",
       "url": "audio/generated/cfcad5ed1b1e35da9a09edf5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "garesaade",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "ancre",
       "url": "audio/generated/6d5914b5f78f23364cbe3465.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gasanbe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'arbuste",
       "url": "audio/generated/1997016ca07da771c7320dd1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gatando",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "battant en paille",
       "url": "audio/generated/37b69bd6c65302247c6dc6a7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gawalle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sabre à deux tranchants",
       "url": "audio/generated/fc83a2bdcf0fdfffdf73fd55.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaɲe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "fouet (fort, méchant)",
       "url": "audio/generated/9218f8639f4613f74f7f747c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gede",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puits",
       "url": "audio/generated/b09c308f59c0258619493869.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gedijaabaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "puisatier",
       "url": "audio/generated/8ae8de03becf95565302f70b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gedijaabe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "creuser un puits",
       "url": "audio/generated/5bdde22b963a7d8d538582ee.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gedijaabeye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "creusage de puits",
       "url": "audio/generated/6951698200019093f3ba4ae7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geeje",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "crier",
       "url": "audio/generated/73445f91c5a75b39bb0c02c2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geese",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "fil de chaîne",
       "url": "audio/generated/bad3231112f59686a86e76e2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesimiraana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tisserand",
       "url": "audio/generated/87d460bd437ef1117edae04f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesimiri",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tisser",
       "url": "audio/generated/b92290ffd64de2a29d0ddbd5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesimiriye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tissage",
       "url": "audio/generated/9260babfade7711b326880f6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "guider / préparer le fil de chaîne pour être tissé",
       "url": "audio/generated/435450e06133856afe06bd4e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesunde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "disposer les fils de chaîne / conduire",
       "url": "audio/generated/ebe3509e7539080f9ac7481d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geesune",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "plante comestible",
       "url": "audio/generated/bb3edb32278dc59f31c216c6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gelle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "doum (palmier)",
       "url": "audio/generated/96f09393f73bd0306116f1f9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gelli",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "depuis / si / de",
       "url": "audio/generated/069339a1635ee0f69dfe7b1d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gemu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "se rencontrer / égaler / rencontrer / accueillir / se mettre d'accord / être beau, convenir",
       "url": "audio/generated/87856b723678176b83662ec3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gemundi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "faire bien, améliorer / réconcilier / préparer / rencontrer",
       "url": "audio/generated/fef6d78c415f52ecffc4ee93.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gemundindaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "réconciliateur, médiateur",
       "url": "audio/generated/a418342dbeb612b74e21cdd0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gemundinde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "réconciliation, médiation",
       "url": "audio/generated/08e6d69e74ee79f9358102fd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gemuye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "réconciliation / beauté",
       "url": "audio/generated/31d2106efa41d5aaaf69d729.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genewalla",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "ancienne pièce d'argent",
       "url": "audio/generated/aa5bd20913e029ea471d6271.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genge",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "conduire devant soi",
       "url": "audio/generated/f2e330008166f336b5279d27.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genmaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "celui qui va à la rencontre de quelqu'un",
       "url": "audio/generated/18f71b2cdafac130d14bd848.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genmaano",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "cortège nuptial",
       "url": "audio/generated/d939907ea32477ab34b528c1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genme",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "rencontre, entente",
       "url": "audio/generated/7c2423cc35e0b73e0471511c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "genmenbalaaxu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "mésentente",
       "url": "audio/generated/fd901d2034970a78f3bb02ad.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gensenŋe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "gésier (oiseau)",
       "url": "audio/generated/f120390c9dee292c43855501.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gesenxulle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'acacia",
       "url": "audio/generated/2ab15d88b13d3aba22f45cd6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gesere",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "griot traditionnel",
       "url": "audio/generated/76486e300e29623bc2d93cc3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gice",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "poisson du fleuve, 20cm",
       "url": "audio/generated/52f1556ebadb436f2036c395.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gida",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "grand frère ou grande soeur",
       "url": "audio/generated/bc72c4b2b45d9a344e2ace5d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gidi-gidi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "gronder",
       "url": "audio/generated/fe078488e99607c49289748d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gidigidiye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "grondement",
       "url": "audio/generated/d438f64687c893024a5b80b6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gidimaxa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "région traditionnelle du pays Soninké au nord de Kayes",
       "url": "audio/generated/ad438d4892e269b0de72659e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gidime",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "région traditionnelle du pays Soninké",
       "url": "audio/generated/e6cc50552521380cd689880d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gidinjurugalle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tas de pierre",
       "url": "audio/generated/4e25b02a726f59245653c7b2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gidinme",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Région traditionnelle du pays Soninké",
       "url": "audio/generated/412125bbf71f3cdd290f4162.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gidintonbe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sommet de montagne",
       "url": "audio/generated/40dab218448b746ee6885291.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gidu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "respect",
       "url": "audio/generated/ae094dc0efcc71d30968e5db.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gigire",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "orphelin",
       "url": "audio/generated/b71c1c3f7328f1c5bc09cb46.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gihooni",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Guihôn",
       "url": "audio/generated/4142903fb61e9163126fdded.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giilo",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "être haut / être long",
       "url": "audio/generated/ca0905f25b6a5bac23ae474c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giilondi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "rendre plus long",
       "url": "audio/generated/2ffb9367aa42f4a62d05c4fc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giiloye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "taille, longueur, hauteur, profondeur",
       "url": "audio/generated/048b7eecc8b03d15f647178d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giira",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "se précipiter sur, se disputer",
       "url": "audio/generated/8c2c944a04931660740a05b2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gija",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "cauris",
       "url": "audio/generated/fb69264da837e3419477cc8b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijankati",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "pratiquer l'art divinatoire",
       "url": "audio/generated/f72612a8a7275a7756fb6fab.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gije",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "balle de mil / mauvaise graine rouge ou noir / chair de la poitrine des animaux",
       "url": "audio/generated/08266719b6842c8c384c75bf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijigiji",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "secouer, brandir, agiter en l'air",
       "url": "audio/generated/adef07ad5e967684af85b8a4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijinbe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "hennir",
       "url": "audio/generated/8dba1f7fb51cfdeba6c55f9e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijinfare",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sanglier, phacochère",
       "url": "audio/generated/462d8a5a99742548a433a79e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijinmu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "maladie de poitrine",
       "url": "audio/generated/862d8af3159feacec15cf82b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Giligaali",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Gilgal",
       "url": "audio/generated/664318998d8c208f60528e75.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gille",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "long, grand, haut / départ",
       "url": "audio/generated/b5f41f8432068a9eb7649709.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gilligillaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "nomade / personne qui n'est pas stable",
       "url": "audio/generated/b231775508737daf8c0ebaef.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gine",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "marmite en banco, pot",
       "url": "audio/generated/52b130e7137cb6a09e9ccfb9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "ginge",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "branche d'un arbre / frontière, limite / différence / clouer",
       "url": "audio/generated/57b319e090e121efbe69f566.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gingi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "confiner, faire frontière avec, se toucher, être à côté",
       "url": "audio/generated/2c5c3e4b345fb05b6dd7c278.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giribe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "aggraver / grand louche",
       "url": "audio/generated/46930e84abef15bae98a6836.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "girife",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "outre d'eau",
       "url": "audio/generated/b3adaf5398264cf941f40be0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "girinanxennaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "servante",
       "url": "audio/generated/fb85733c1391c9ed14520656.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "girindi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "déménager",
       "url": "audio/generated/151a0e6a1cccba92d37daa75.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gobba",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "prendre une poignée",
       "url": "audio/generated/775e4405ebf2dffb0963843d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gobbe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "poignée",
       "url": "audio/generated/7a0e97d8196ac03fd3950e5b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gode",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "bijou en argent, pièce de cinq francs, unité de l'argent métal",
       "url": "audio/generated/e501a777e8f930578018e89f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "godonlenme",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "bracelet",
       "url": "audio/generated/6f4a51258e55fbb4a03e00f1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "godonxaye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "plomb",
       "url": "audio/generated/79880f88fe6ee19893570fe4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "godoro",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "goudron",
       "url": "audio/generated/79b2955cb7c9b1602028e6cc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golle",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "mortier, canon / travail",
       "url": "audio/generated/a86a8907c16977a7e0a293e6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golli",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "travailler",
       "url": "audio/generated/75b33c1c0ab47fe147e289c1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gollinraxa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "métier",
       "url": "audio/generated/79144d0506e8f98c211f19fb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golliɲallenma",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "collègues de travail",
       "url": "audio/generated/0866a92a3efd887fb6d667a8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golliɲaŋaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "travailleur",
       "url": "audio/generated/aebf8c08ba83fe4f48ae45f4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golliɲaŋunte",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "affaire mauvaise, action mauvaise",
       "url": "audio/generated/7a71073775c0b60de5a5c3bb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "golonbu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sauce de haricot sans arachide mangée avec le couscous",
       "url": "audio/generated/1fffa50660f8f9a3caba293e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gomaar",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "cercle",
       "url": "audio/generated/f9ecf6cf78ddafbf52cf9726.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonbi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "rôtir, frire, griller",
       "url": "audio/generated/c884861b06be5dcdb5f853c9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonbo",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "s'asseoir tout seul avec tristesse",
       "url": "audio/generated/3a68b62e2ce115d6d6b76560.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonbonŋu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "points cardinaux",
       "url": "audio/generated/fc8797f5ef29f4860f64caee.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gondangoora",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "petit enfant",
       "url": "audio/generated/cbfd1b6e4bff5ad15054ac72.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gondanme",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "pilon",
       "url": "audio/generated/b13a43522cc45c28847f48d6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gongondaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "conseiller",
       "url": "audio/generated/1f737d6bb8ee3fd3f64390e6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gongonde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "conseil",
       "url": "audio/generated/ddfdda9c392ddcd8a9a47307.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonmore",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "poing",
       "url": "audio/generated/a74ca070b530c1a3b1be7e4e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonmori",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "donner un coup de poing",
       "url": "audio/generated/83ece750f01650f04e1e5564.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonxiila",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "reptile",
       "url": "audio/generated/f39f7336063716db6be38dd3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonxille",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "reptile",
       "url": "audio/generated/9321d58b3c0891c6920fb556.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goobu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "un pagne teint en indigo bleu clair",
       "url": "audio/generated/1ea54f5e3a33f26c00c58564.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "googe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "être gratté",
       "url": "audio/generated/3887eb4975f5e8bfed0d9f3d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "googo",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "frotter, gratter, polir",
       "url": "audio/generated/e694e9e551182b0b1cb5ffe7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gooli",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tanner, forger / débroussailler",
       "url": "audio/generated/8b59d7e4711e3cc9a3b19784.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gooliye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "cordonnerie",
       "url": "audio/generated/00fd6be9729ead409d71d40c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goore",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "parc à bestiaux, troupeau",
       "url": "audio/generated/130c828fbe5991068bd1d3ea.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goori",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "contourner, dévier",
       "url": "audio/generated/5bc693374e3b24d9cc5ca3d7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goorinda",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "contours / déviation (endroit)",
       "url": "audio/generated/051fe64249951ab10c850610.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goorinde",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "déviation (l'action)",
       "url": "audio/generated/7912ee0b639c2189b05ce51f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goorindi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "faire un détour",
       "url": "audio/generated/3be8d7ae87797b1828545956.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goorindikille",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "route de déviation",
       "url": "audio/generated/afd1000750be01b8fbfc8f4a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goorinkatu",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "encercler",
       "url": "audio/generated/2eab29edd5070548360a07c2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gooriye",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "contourner, le fait de",
       "url": "audio/generated/8e523abb4d93afe06c5b6fda.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gooti",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "lancer un regard mauvais ou méprisant",
       "url": "audio/generated/01b4213ed4b360c30cb24859.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gope",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "aigle",
       "url": "audio/generated/f4e64fd2da1d54f3db4c2ff7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goqe",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "faire rabougrir / vomissements",
       "url": "audio/generated/243af720f5a67258edc23159.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goqendi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "rabougrir (faire)",
       "url": "audio/generated/c2546c255794bffec042196d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "goqi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "rouillé (être)",
       "url": "audio/generated/dec73fce290d3fa22cb09903.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gaayen loxo in ŋa!",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Prête-moi le puisette!",
       "url": "audio/generated/cab9b0d3c010bf09885ccd84.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Golliɲaŋaanon w'i yinmanke buren maxansefene",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les travailleurs parlent mal de leur mauvais chef",
       "url": "audio/generated/295a5dd7606a53f3980c2d3c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gollen ya na seren hooraaxundini",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "C'est le travail qui ennoblit l'homme",
       "url": "audio/generated/3b1192aebe980b467dce730c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gaaren dagante feti diina su di",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le mensonge n'est permis dans aucune religion",
       "url": "audio/generated/e727a4a1b091c849de7f0b9c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Giri an nan bati do ku soro yi, ma an ga na ɲero i ya",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Allez, suivez ces gens et rattrapez-les",
       "url": "audio/generated/f06a9ebc77cab17cade01d05.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gajanŋen ga dalla su, a wa ɲiini sere ya na gajanlenmon ɲonqini katti me yi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Si un conflit perdure, probablement il y a quelqu'un qui pousse les adversaires l'un contre l'autre",
       "url": "audio/generated/0a13ffae2ea866df71e8a794.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Ginge ke sele nan fananfane kinqennan ŋa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "La frontière a changé de direction et encercle louest",
       "url": "audio/generated/efd0640044e26e1129b9c42b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Ganni soron ɲi gilli na debi gabo wura nan daga moodinun banŋe",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Dans le passé, les gens parcouraient beaucoup de villages pour aller chez les marabouts",
       "url": "audio/generated/dca35f1ad4fcf663a807a3db.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gelli yillekare n ma a wari",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Depuis le matin je ne l'ai pas vu",
       "url": "audio/generated/bfce94840ae38377fc586016.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Gollen ya na jamaanen yuruwana",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "C'est le travail qui fait prospérer le pays",
       "url": "audio/generated/87cda12e82bbc3d89c0f004f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gonme",
       "source": "data/reviews/questions-referent-2026-10-24.csv",
       "francais": "estomac",
       "url": "audio/generated/65e2aec43de401b57a223e36.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaja",
       "source": "data/source/definitions-redigees.csv",
       "francais": "se battre",
       "url": "audio/generated/d07a2fa8a813b145e2e39096.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giri",
       "source": "data/source/definitions-redigees.csv",
       "francais": "se lever",
       "url": "audio/generated/23303997b7cb1e471e12de27.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gijinme",
       "source": "data/source/definitions-redigees.csv",
       "francais": "poitrine",
       "url": "audio/generated/c5f9190dda2d6ee547b2400f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "geeji",
       "source": "data/source/definitions-redigees.csv",
       "francais": "mer",
       "url": "audio/generated/adfec4346628849dcee51ba5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gide",
       "source": "data/source/definitions-redigees.csv",
       "francais": "pierre, montagne",
       "url": "audio/generated/89c986e7b5d11b1d74f40dfa.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "Giya",
       "source": "data/source/definitions-redigees.csv",
       "francais": "visage",
       "url": "audio/generated/61f038787f25190ba3800a85.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gnougnou",
       "source": "data/source/definitions-redigees.csv",
       "francais": "lèvre",
       "url": "audio/generated/bedaa073703d77cd61300b6a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "gaba",
       "source": "data/source/definitions-redigees.csv",
       "francais": "beaucoup",
       "url": "audio/generated/6d498b6e2de3d315eee5653f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     },
     {
       "text": "giile",
       "source": "data/source/definitions-redigees.csv",
       "francais": "long",
       "url": "audio/generated/7585d2535984375ff50a85be.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     }
   ],
   "pending": [
