@@ -351,6 +351,7 @@
           if(!record)return;
           contributionNode.querySelector("#an-dutu-contribution-edit-id").value=record.id;
           contributionNode.querySelector("#an-dutu-contribution-category").value=record.category;
+          updateStructuredFields();
           contributionNode.querySelector("#an-dutu-contribution-title").value=record.title;
           contributionNode.querySelector("#an-dutu-contribution-place").value=record.place;
           contributionNode.querySelector("#an-dutu-contribution-period").value=record.period;
@@ -386,7 +387,9 @@
           preparation:contributionNode.querySelector("#an-dutu-preparation").value,
           materials:contributionNode.querySelector("#an-dutu-materials").value,
           technique:contributionNode.querySelector("#an-dutu-technique").value,
-          variants:contributionNode.querySelector("#an-dutu-recipe-variants").value || contributionNode.querySelector("#an-dutu-knowhow-variants").value,
+          variants:contributionNode.querySelector("#an-dutu-contribution-category").value === "recette"
+            ? contributionNode.querySelector("#an-dutu-recipe-variants").value
+            : contributionNode.querySelector("#an-dutu-knowhow-variants").value,
           context:contributionNode.querySelector("#an-dutu-context").value,
           consent:contributionNode.querySelector("#an-dutu-contribution-consent").checked,
           publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
