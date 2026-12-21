@@ -629,14 +629,22 @@
       .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
   }
 
+  function isCalendarDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year
+      && date.getUTCMonth() === month - 1
+      && date.getUTCDate() === day;
+  }
+
   function hasValidatedLevelAssignment(entry, assignment) {
     return Boolean(entry && entry.id != null && assignment
       && String(assignment.entryId) === String(entry.id)
       && ["avance", "maitrise"].includes(assignment.level)
       && assignment.status === "valide_par_referent"
       && typeof assignment.evidence === "string" && assignment.evidence.trim()
-      && typeof assignment.reviewedAt === "string"
-      && /^\d{4}-\d{2}-\d{2}$/.test(assignment.reviewedAt));
+      && isCalendarDate(assignment.reviewedAt));
   }
 
   function classifyEntry(entry, assignment) {
@@ -679,10 +687,20 @@
   function buildLessons(entries, attest, levelRegistry) {
     const seen = new Set();
     const eligible = [];
-    const assignments = new Map((Array.isArray(levelRegistry && levelRegistry.assignments)
-      ? levelRegistry.assignments : [])
-      .filter(item => item && item.entryId != null)
-      .map(item => [String(item.entryId), item]));
+    // Un identifiant ne peut recevoir qu'une seule décision pédagogique.
+    // En cas de doublon (même niveau ou niveaux contradictoires), on bloque
+    // toute affectation plutôt que de dépendre de l'ordre du fichier.
+    const assignmentGroups = new Map();
+    for (const assignment of Array.isArray(levelRegistry && levelRegistry.assignments)
+      ? levelRegistry.assignments : []) {
+      if (!assignment || assignment.entryId == null) continue;
+      const id = String(assignment.entryId);
+      if (!assignmentGroups.has(id)) assignmentGroups.set(id, []);
+      assignmentGroups.get(id).push(assignment);
+    }
+    const assignments = new Map([...assignmentGroups.entries()]
+      .filter(([, group]) => group.length === 1)
+      .map(([id, group]) => [id, group[0]]));
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
