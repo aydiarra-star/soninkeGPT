@@ -1180,7 +1180,7 @@
         <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
         <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
-          const beginnerItems = core.getBeginnerCurriculumItems(lessons);
+          const beginnerItems = globalThis.SoninkeAcademyCore.getBeginnerCurriculumItems(lessons);
           const sourceItems = beginnerItems;
           const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, sourceItems).length;
           return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" data-curriculum-forms="${count}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
