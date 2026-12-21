@@ -159,7 +159,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
 
     def test_soninke_uses_sil_and_does_not_call_whisper_or_groq_without_attestation(self):
         with patch("main._voice_sil_transcribe", new_callable=AsyncMock, return_value="Nawari") as sil, \
-             patch("main._voice_search_local", new_callable=AsyncMock, return_value=[]) as search, \
+             patch("main._voice_search_local", return_value=[]) as search, \
              patch("main._voice_groq_transcribe") as whisper, \
              patch("main.OpenAI") as groq:
             response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
@@ -184,7 +184,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
         groq_client = MagicMock()
         groq_client.chat.completions.create.return_value = completion
         with patch("main._voice_groq_transcribe", return_value="Thank you") as whisper, \
-             patch("main._voice_search_local", new_callable=AsyncMock, return_value=rows), \
+             patch("main._voice_search_local", return_value=rows), \
              patch("main._voice_sil_transcribe", new_callable=AsyncMock) as sil, \
              patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=True), \
              patch("main.OpenAI", return_value=groq_client):
