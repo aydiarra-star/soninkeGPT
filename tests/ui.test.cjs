@@ -334,6 +334,15 @@ assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,
 
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
+// Les événements doivent être installés avant toute opération de stockage / chargement.
+const initBlock = js.slice(js.indexOf('async function init()'), js.indexOf('init();', js.indexOf('async function init()')));
+assert(initBlock.indexOf('initEvents();') >= 0, 'Le démarrage doit installer les événements');
+assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('initTheme();'),
+  'Les interactions doivent être installées avant le chargement du thème');
+assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations();'),
+  'Les interactions doivent être installées avant la lecture des conversations');
+
+// 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
 const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
