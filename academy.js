@@ -629,31 +629,43 @@
       .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
   }
 
-  function classifyEntry(entry) {
+  function hasValidatedLevelAssignment(entry, assignment) {
+    return Boolean(entry && entry.id != null && assignment
+      && String(assignment.entryId) === String(entry.id)
+      && ["avance", "maitrise"].includes(assignment.level)
+      && assignment.status === "valide_par_referent"
+      && typeof assignment.evidence === "string" && assignment.evidence.trim()
+      && typeof assignment.reviewedAt === "string"
+      && /^\d{4}-\d{2}-\d{2}$/.test(assignment.reviewedAt));
+  }
+
+  function classifyEntry(entry, assignment) {
     const form = String(entry && (entry.soninke || entry.snk) || "").trim();
     const category = String(entry && entry.categorie || "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
 
-    // Les niveaux Avancé et Maîtrise exigent une indication pédagogique explicite.
-    // La longueur d'une forme ou le nombre de mots ne mesure pas sa difficulté.
+    // Avancé et Maîtrise nécessitent une décision pédagogique référencée,
+    // séparée du statut linguistique et du lexique source.
+    if (hasValidatedLevelAssignment(entry, assignment)) return assignment.level;
+
     const declared = String(entry && (
       entry.niveauAcademie || entry.niveau_academie || entry.niveau || entry.level
     ) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
     const declaredLevels = {
       debutant: "debutant", elementaire: "elementaire",
-      intermediaire: "intermediaire", avance: "avance", maitrise: "maitrise"
+      intermediaire: "intermediaire: "intermediaire"
     };
     if (declaredLevels[declared]) return declaredLevels[declared];
+    // Une ancienne métadonnée "avance/maitrise" n'est pas suffisante seule.
+    if (declared === "avance" || declared === "maitrise") return "elementaire";
 
     if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
     if (/verbe_gerondif|nom_d_action|adverbe|conjonction|postposition|particule|determinant|marqueur|quantitatif|predicatif/.test(category)) return "intermediaire";
     if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) {
       return form.length <= 5 ? "debutant" : "elementaire";
     }
-    // Une expression sans niveau validé reste dans le parcours élémentaire
-    // en attente d'une classification pédagogique, jamais Avancé/Maîtrise par défaut.
     return "elementaire";
   }
 
@@ -664,9 +676,13 @@
     return !/(non_resolu|a_concilier|probable_non_validee|non_attestee|a_reexaminer|hypothese_lexicale_a_valider)/i.test(status);
   }
 
-  function buildLessons(entries, attest) {
+  function buildLessons(entries, attest, levelRegistry) {
     const seen = new Set();
     const eligible = [];
+    const assignments = new Map((Array.isArray(levelRegistry && levelRegistry.assignments)
+      ? levelRegistry.assignments : [])
+      .filter(item => item && item.entryId != null)
+      .map(item => [String(item.entryId), item]));
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
@@ -678,7 +694,7 @@
       seen.add(key(form));
       eligible.push({
         form, french, category: String(entry.categorie || "vocabulaire"),
-        level: classifyEntry(entry), source: "corpus"
+        level: classifyEntry(entry, assignments.get(String(entry.id))), source: "corpus"
       });
     }
     const order = Object.fromEntries(LEVELS.map((level, index) => [level, index]));
@@ -1368,7 +1384,8 @@
       })) : [];
       const entries = state.entries.concat(phraseEntries);
       lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, form =>
-        typeof attestationOf === "function" ? attestationOf(form) : null
+        typeof attestationOf === "function" ? attestationOf(form) : null,
+        globalThis.SoninkeAcademyLevelRegistry
       );
       // Expose uniquement les leçons déjà filtrées par les contrôles d’attestation.
       globalThis.SoninkeAcademyLessons = lessons;
