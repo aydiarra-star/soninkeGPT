@@ -276,3 +276,28 @@ for (const level of academy.LEVELS.slice(1)) {
 assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
   "Le parcours débutant existant ne doit pas être remplacé par le nouveau programme");
 assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
+
+
+const registryEntry = { id: "fixture-level-001", soninke: "forme-fixture-longue", francais: "sens de test", categorie: "expression" };
+const validAdvanced = {
+  entryId: "fixture-level-001", level: "avance",
+  status: "valide_par_referent", evidence: "Validation pédagogique de test",
+  reviewedAt: "2026-12-21"
+};
+assert.equal(academy.classifyEntry(registryEntry), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, status: "propose" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, evidence: "" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, entryId: "another-id" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, validAdvanced), "avance");
+assert.equal(academy.classifyEntry({ ...registryEntry, id: "fixture-level-002" }, {
+  ...validAdvanced, entryId: "fixture-level-002", level: "maitrise"
+}), "maitrise");
+assert.equal(academy.classifyEntry({ ...registryEntry, niveau_academie: "maitrise" }), "elementaire");
+const registryLessons = academy.buildLessons([registryEntry], proof, {
+  version: 1, assignments: [validAdvanced]
+});
+assert.equal(registryLessons.find(level => level.id === "avance").items[0].form,
+  registryEntry.soninke);
+assert.equal(academy.buildLessons([registryEntry], proof, {
+  version: 1, assignments: [{ ...validAdvanced, status: "a_revoir" }]
+}).find(level => level.id === "avance").items.length, 0);
