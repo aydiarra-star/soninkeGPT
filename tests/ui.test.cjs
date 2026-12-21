@@ -484,3 +484,11 @@ for (const category of ['histoire','memoire','culture','aujourdhui']) {
 }
 assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-1"'), 'Le module An Dutu doit être chargé');
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
+
+
+// La fermeture globale synchronise aussi l'accessibilité du panneau An Dutu.
+const closeAllPanelsSource = js.slice(js.indexOf('function closeAllModals()'), js.indexOf('function openVoicePanel()'));
+assert(closeAllPanelsSource.includes('anDutuModal.setAttribute("aria-hidden", "true")'),
+  'La fermeture globale doit masquer An Dutu aux technologies d’assistance');
+assert(closeAllPanelsSource.includes('$("#an-dutu-btn")?.setAttribute("aria-expanded", "false")'),
+  'La fermeture globale doit réinitialiser aria-expanded du bouton An Dutu');
