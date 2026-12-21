@@ -655,7 +655,7 @@
       .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
     const declaredLevels = {
       debutant: "debutant", elementaire: "elementaire",
-      intermediaire: "intermediaire: "intermediaire"
+      intermediaire: "intermediaire"
     };
     if (declaredLevels[declared]) return declaredLevels[declared];
     // Une ancienne métadonnée "avance/maitrise" n'est pas suffisante seule.
