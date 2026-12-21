@@ -9,6 +9,8 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-assessment.js"
+      - "tests/academy-assessment.test.cjs"
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
@@ -29,6 +31,8 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-assessment.js"
+      - "tests/academy-assessment.test.cjs"
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
@@ -61,6 +65,7 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check academy-assessment.js
           node --check academy-practice.js
           node --check an-dutu.js
           node --check tests/academy-practice.test.cjs
@@ -71,6 +76,7 @@ jobs:
           node tests/voice.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
+          node tests/academy-assessment.test.cjs
           node tests/academy-practice.test.cjs
           node tests/an-dutu.test.cjs
       - name: Validate audio queue tooling
