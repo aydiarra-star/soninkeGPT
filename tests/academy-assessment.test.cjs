@@ -17,6 +17,8 @@ assert.equal(questions.filter(q => q.type === "translate").length, 4);
 assert.equal(questions.filter(q => q.type === "write").length, 4);
 assert.equal(questions.filter(q => q.type === "recognize").length, 4);
 assert.ok(questions.every(q => q.expected && q.form));
+assert.deepEqual([...new Set(assessment.buildQuestions("elementaire", source, 2, 1).map(q => q.form))], ["i", "a"],
+  "Les tentatives successives doivent faire tourner l'échantillon du corpus.");
 assert.ok(questions.filter(q => q.type === "recognize").every(q =>
   q.options.includes(q.expected) && new Set(q.options.map(assessment.normalize)).size === q.options.length));
 assert.ok(questions.filter(q => q.type === "recognize").some(q => q.options[0] !== q.expected),
