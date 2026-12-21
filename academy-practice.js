@@ -290,7 +290,19 @@
   function observeLessons() {
     const host = document.querySelector("#academy-lessons");
     if (host && typeof MutationObserver === "function") {
-      const observer = new MutationObserver(enhance);
+      const observer = new MutationObserver(records => {
+        // Ignore mutations made by our own progress panel. Observing the panel
+        // while replacing its children caused an endless observer -> enhance()
+        // -> replaceChildren() cycle that froze the main thread on startup.
+        const hasExternalMutation = records.some(record => {
+          const target = record.target;
+          const element = target && target.nodeType === 1
+            ? target
+            : target && target.parentElement;
+          return !element?.closest(".academy-curriculum-progress");
+        });
+        if (hasExternalMutation) enhance();
+      });
       observer.observe(host, { childList: true, subtree: true });
     }
     enhance();
