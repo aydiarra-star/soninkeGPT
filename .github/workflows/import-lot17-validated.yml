@@ -67,6 +67,12 @@ jobs:
               except (zipfile.BadZipFile, tarfile.TarError):
                   continue
 
+          print("CONTENU ARTEFACT (premiers fichiers):")
+          for p in list(review.rglob("*"))[:80]:
+              if p.is_file():
+                  print(f"FILE {p.relative_to(review)} bytes={p.stat().st_size}")
+              elif p.is_dir():
+                  print(f"DIR  {p.relative_to(review)}")
           manifests = list(review.rglob("manifest-review.json"))
           if len(manifests) != 1:
               raise SystemExit(f"Manifest attendu une fois, trouvé: {len(manifests)}")
