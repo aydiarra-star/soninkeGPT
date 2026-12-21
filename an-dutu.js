@@ -650,10 +650,12 @@
           publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
         };
         const editId=contributionNode.querySelector("#an-dutu-contribution-edit-id").value;
+        const previousRecord=editId?readContributions(storage).find(item=>item.id===editId):null;
         const result=editId ? updateContribution(storage,editId,value) : saveContribution(storage,value);
         const success=editId ? result.updated : result.saved;
         const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
         if(success&&reviewApi) {
+          if(previousRecord) reviewApi.recordVersion(storage,editId,previousRecord,"Contributeur local");
           reviewApi.recordVersion(storage,result.record.id,result.record,"Contributeur local");
           reviewApi.setStatus(storage,result.record.id,"a-verifier","Système local",editId?"Contenu modifié : la revue précédente doit être reprise.":"Nouvelle fiche à vérifier.");
         }
