@@ -227,3 +227,8 @@ assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
   ...versionedStage,
   questions: [{ ...versionedStage.questions[0], options: ["a", "c"] }]
 }), "Une modification des choix doit invalider l'ancienne progression.");
+
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  threshold: 90
+}), "Une modification du seuil de réussite doit invalider l’ancienne progression.");
