@@ -76,6 +76,35 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     assert(result.sources.length <= 10,
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
+  // Les commandes de traduction doivent être retirées avant le rapprochement exact des phrases.
+  evaluate(`PHRASEBOOK.push({
+    fr: "tu as mangé le riz",
+    snk: "qzáritest phrase wrapper fixture",
+    alt: [],
+    note: "fixture de recherche"
+  })`);
+  const wrappedExactPhrase = evaluate("buildLocalCorpusContext('Traduis « tu as mangé le riz » en soninké')");
+  assert(wrappedExactPhrase.context.includes("Soninké: qzáritest phrase wrapper fixture"),
+    "Une phrase entre guillemets doit être recherchée sans le préfixe et le suffixe de commande");
+  assert(wrappedExactPhrase.context.includes("Score de recherche: 1200"),
+    "Une phrase exacte doit recevoir la priorité sur les correspondances partielles");
+  evaluate("PHRASEBOOK.pop()");
+
+  // Les flexions régulières françaises améliorent le rappel sans modifier les graphies du corpus.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest flexion fixture",
+    francais: "je mange une pomme",
+    variantes: "",
+    definition: "",
+    exemple_original: "",
+    categorie: "expression",
+    statut: "validated corpus source"
+  })`);
+  const inflectedFrenchQuery = evaluate("buildLocalCorpusContext('manger pommes').context");
+  assert(inflectedFrenchQuery.includes("Soninké: qzáritest flexion fixture"),
+    "La recherche doit rapprocher « manger » de « mange » et « pommes » de « pomme »");
+  evaluate("state.entries.pop()");
+
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
   // des sens distincts ni effacer leurs statuts de validation.
   const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");
