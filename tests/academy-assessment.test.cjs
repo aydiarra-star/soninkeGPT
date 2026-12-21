@@ -109,7 +109,7 @@ const assessmentItems = [
   { form: "forme-e", french: "sens epsilon" }
 ];
 assert.equal(assessment.mount(assessmentContainer, "elementaire", assessmentItems, core), true);
-const startButton = assessmentContainer.children.find(node => node.className === "academy-assessment-start");
+const startButton = assessmentContainer.children.find(node => node.className.includes("academy-assessment-start"));
 const stage = assessmentContainer.children.find(node => node.className === "academy-assessment-stage");
 startButton.click();
 const sessionQuestions = assessment.buildQuestions("elementaire", assessmentItems);
