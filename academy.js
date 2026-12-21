@@ -820,6 +820,15 @@
     return false;
   }
 
+  // Le programme affiché ici est le parcours Débutant : ses fiches ne doivent
+  // jamais importer des entrées Élémentaire/Intermédiaire/Avancé/Maîtrise.
+  // Les évaluations de chaque niveau utilisent leurs propres listes séparées.
+  function getBeginnerCurriculumItems(levels) {
+    const beginner = (Array.isArray(levels) ? levels : [])
+      .find(level => level && level.id === "debutant");
+    return beginner && Array.isArray(beginner.items) ? beginner.items : [];
+  }
+
   function matchCurriculumItems(lesson, items) {
     if (!lesson || !Array.isArray(items)) return [];
     const curated = CURRICULUM_FORM_SETS[lesson.id];
@@ -995,7 +1004,7 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, getBeginnerCurriculumItems, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -1077,7 +1086,7 @@
     const core = globalThis.SoninkeAcademyCore;
     const lesson = core.BEGINNER_CURRICULUM.find(item => item.id === activeCurriculumId);
     if (!lesson) return "";
-    const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
+    const beginnerItems = globalThis.SoninkeAcademyCore.getBeginnerCurriculumItems(lessons);
     const sourceItems = core.CURRICULUM_FORM_SETS[lesson.id]
       ? lessons.flatMap(level => level.items) : beginnerItems;
     const matched = core.matchCurriculumItems(lesson, sourceItems);
@@ -1172,7 +1181,7 @@
         <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
         <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
-          const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
+          const beginnerItems = core.getBeginnerCurriculumItems(lessons);
           const sourceItems = globalThis.SoninkeAcademyCore.CURRICULUM_FORM_SETS[lesson.id]
             ? lessons.flatMap(level => level.items) : beginnerItems;
           const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, sourceItems).length;
