@@ -428,7 +428,7 @@
     const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES, {
       levelLessons: globalThis.SoninkeAcademyLessons || []
     });
-    const signature = stages.map(stage => stage.id + ":" + stage.questions.length).join("|");
+    const signature = stages.map(stage => stage.id + ":" + stage.questions.map(question => question.id + "=" + question.expected).join(",")).join("|");
     if (panel?.dataset.mounted === "true" && panel.dataset.signature === signature) return;
     if (!panel) {
       panel = element("section", "academy-progressive-assessment");
