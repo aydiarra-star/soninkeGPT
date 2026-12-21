@@ -244,3 +244,5 @@ class FakeIndexedDB {
   process.exitCode = 1;
 });
 
+
+require("./an-dutu-review.test.cjs");
