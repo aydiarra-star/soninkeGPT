@@ -652,7 +652,10 @@
         const result=editId ? updateContribution(storage,editId,value) : saveContribution(storage,value);
         const success=editId ? result.updated : result.saved;
         const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
-        if(success&&reviewApi) reviewApi.recordVersion(storage,result.record.id,result.record,"Contributeur local");
+        if(success&&reviewApi) {
+          reviewApi.recordVersion(storage,result.record.id,result.record,"Contributeur local");
+          reviewApi.setStatus(storage,result.record.id,"a-verifier","Système local",editId?"Contenu modifié : la revue précédente doit être reprise.":"Nouvelle fiche à vérifier.");
+        }
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
         if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)renderCatalog();}
