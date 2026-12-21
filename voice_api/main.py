@@ -409,7 +409,7 @@ def _voice_search_local(query: str) -> list[dict]:
     query_norm = _normalise_lexical_text(query)
     if not query_norm:
         return []
-    query_terms = set(re.findall(r"[^\\W_]+", query_norm, flags=re.UNICODE))
+    query_terms = set(re.findall(r"\w+", query_norm, flags=re.UNICODE))
     matches: list[dict] = []
     try:
         with path.open("r", encoding="utf-8-sig", newline="") as stream:
@@ -428,7 +428,7 @@ def _voice_search_local(query: str) -> list[dict]:
                 variants = [part.strip() for part in re.split(r"[,|]", str(row.get("variantes") or "")) if part.strip()]
                 lexical_terms = set()
                 for item in [word, *variants]:
-                    lexical_terms.update(re.findall(r"[^\\W_]+", _normalise_lexical_text(item), flags=re.UNICODE))
+                    lexical_terms.update(re.findall(r"\w+", _normalise_lexical_text(item), flags=re.UNICODE))
                 exact = _normalise_lexical_text(word) == query_norm
                 token_match = bool(query_terms & lexical_terms)
                 french_match = query_norm == _normalise_lexical_text(gloss)
@@ -478,8 +478,11 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
                 "answer": "Je ne dispose pas d'une attestation suffisante dans le corpus soninké pour confirmer cette forme ou son sens.",
                 "matches": [], "audio_url": None, "corpus_verified": False, "language": language}
 
-    context = "\n".join(f"Forme attestée : {x['word']}\nGlose enregistrée : {x['gloss']}\nStatut : validé"
-                        for x in matches)
+    context = "\n".join(
+        f"Forme attestée : {x['word']}\nGlose enregistrée : {x['gloss']}\n"
+        f"Statut lexical : {x['attestation_status']}\nSource : {x['source'] or 'non renseignée'}"
+        for x in matches
+    )
     messages = [
         {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\n\nENTRÉES VALIDÉES DU CORPUS :\n" + context},
         {"role": "user", "content": "Transcription reconnue : " + transcript +
