@@ -505,3 +505,9 @@ assert(js.includes('Aucune forme suffisamment attestée'),
   'Les niveaux sans données ne doivent pas fabriquer de questions');
 assert(css.includes('.academy-level-assessment') && css.includes('@media (max-width:600px)'),
   'Les évaluations doivent être lisibles sur mobile');
+
+
+// Chronologie historique An Dutu.
+assert(html.includes('id="an-dutu-timeline"'), 'La chronologie An Dutu doit être présente');
+assert(js.includes('timelineNode.innerHTML=renderTimeline()'), 'La chronologie doit être alimentée');
+assert(css.includes('.an-dutu-timeline-item'), 'La chronologie doit être mise en forme');
