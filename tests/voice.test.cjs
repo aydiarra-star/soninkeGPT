@@ -92,6 +92,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(wrappedExactScore >= 1200,
     "Une phrase exacte doit recevoir un score prioritaire, même avec les bonus de séquence");
   evaluate("PHRASEBOOK.pop()");
+  const unquotedNaturalCommand = evaluate("buildLocalCorpusContext('comment dit-on bonjour maman en soninké')");
+  assert(unquotedNaturalCommand.context.includes("Soninké: an wouydiom ma"),
+    "Une question naturelle sans guillemets doit aussi être ramenée à l'expression recherchée");
 
   // Les flexions régulières françaises améliorent le rappel sans modifier les graphies du corpus.
   evaluate(`state.entries.push({
