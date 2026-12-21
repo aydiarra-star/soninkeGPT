@@ -3,9 +3,9 @@ services:
     name: soninkegpt-voice-api
     runtime: python
     plan: free
-    rootDir: voice_api
-    buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    rootDir: .
+    buildCommand: pip install -r voice_api/requirements.txt
+    startCommand: uvicorn voice_api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: GROQ_API_KEY
@@ -22,9 +22,5 @@ services:
         sync: false
       - key: SONINKE_STT_TOKEN
         sync: false
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
-        sync: false
-      - key: SUPABASE_VOICE_SEARCH_RPC
-        value: soninke_voice_search
+      - key: SONINKE_LEXICON_PATH
+        value: data/source/lexique-soninke-fr-base.csv
