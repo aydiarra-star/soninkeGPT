@@ -499,6 +499,7 @@ assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la rest
 assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
 assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
 assert(anDutuJs.includes('data-an-dutu-catalog-filter'), 'Le catalogue des mémoires doit proposer une recherche locale');
+assert(anDutuJs.includes('data-an-dutu-catalog-clear'), 'Les filtres du catalogue doivent pouvoir être réinitialisés');
 assert(anDutuJs.includes('id=\"an-dutu-catalog-category\"'), 'Le catalogue doit filtrer par type de mémoire');
 assert(anDutuJs.includes('id=\"an-dutu-catalog-review\"'), 'Le catalogue doit distinguer les états de revue');
 assert(anDutuJs.includes('filterContributionRecords'), 'Les filtres doivent être appliqués par une fonction dédiée et testable');
