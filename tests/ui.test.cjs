@@ -429,6 +429,8 @@ assert.equal(academyDialog.getAttribute('aria-hidden'), 'true',
   'La fermeture par le fond doit mettre à jour aria-hidden');
 assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
   'La fermeture par le fond doit réinitialiser aria-expanded');
+assert.equal(academyButton.focused, true,
+  'La fermeture par le fond doit également rendre le focus au bouton Académie');
 
 // Si aucun élément interne n'est focalisable, Tab doit rester dans la boîte de dialogue.
 academyButton.dispatch('click');
