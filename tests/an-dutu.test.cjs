@@ -11,6 +11,8 @@ assert.equal(media.matchesSignature("audio/ogg", Uint8Array.from([0x4f,0x67,0x67
 assert.equal(media.matchesSignature("audio/webm", Uint8Array.from([0x1a,0x45,0xdf,0xa3])), true);
 assert.equal(media.matchesSignature("audio/mp4", Uint8Array.from([0,0,0,0,0x66,0x74,0x79,0x70])), true);
 assert.equal(media.matchesSignature("audio/mpeg", Uint8Array.from([0x49,0x44,0x33,0,0])), true);
+assert.equal(media.matchesSignature("audio/mpeg", Uint8Array.from([0xff,0xfb,0x90,0x64])), true);
+assert.equal(media.matchesSignature("audio/ogg", Uint8Array.from([0x52,0x49,0x46,0x46])), false);
 assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0x89,0x50,0x4e,0x47])), false);
 assert.equal(media.validateMediaFile({type:"image/svg+xml",size:1024,slice(){}}).valid,false);
 assert.equal(media.validateMediaFile({type:"application/javascript",size:100,slice(){}}).valid,false);
