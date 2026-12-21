@@ -246,3 +246,59 @@ assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
   ...versionedStage,
   threshold: 90
 }), "Une modification du seuil de réussite doit invalider l’ancienne progression.");
+
+
+// Contrôle de cohérence des fondations réellement publiées dans l'Académie.
+// Ces assertions vérifient la structure du référentiel ; elles ne remplacent
+// pas une validation linguistique humaine des exemples et des prononciations.
+const academy = require("../academy.js");
+const publishedAlphabet = academy.FOUNDATION_MODULES.find(module => module.id === "alphabet");
+assert.ok(publishedAlphabet, "Le module Alphabet doit être présent.");
+assert.equal(publishedAlphabet.vowels.length, 5);
+assert.equal(publishedAlphabet.consonants.length, 21);
+const publishedGraphemes = [...publishedAlphabet.vowels, ...publishedAlphabet.consonants];
+assert.equal(new Set(publishedGraphemes).size, 26,
+  "Les 26 graphèmes de référence doivent être distincts.");
+assert.equal(publishedAlphabet.sounds.length, 26,
+  "Chaque graphème doit disposer d'une ligne de référence.");
+assert.deepEqual(
+  publishedAlphabet.sounds.map(row => row[0]).sort(),
+  publishedGraphemes.slice().sort(),
+  "Les exemples doivent couvrir exactement les graphèmes déclarés."
+);
+assert.ok(publishedAlphabet.sounds.every(row =>
+  Array.isArray(row) && row.length >= 4 && String(row[2]).includes(String(row[0]))),
+  "Chaque ligne doit conserver son exemple de référence associé au graphème.");
+assert.ok(!publishedGraphemes.includes("v") && !publishedGraphemes.includes("z"),
+  "Les lettres v et z ne doivent pas être ajoutées à cet alphabet de référence.");
+
+const publishedNumbers = academy.FOUNDATION_MODULES.find(module => module.id === "numbers");
+assert.ok(publishedNumbers && publishedNumbers.numbers.length > 0,
+  "Le module de numération doit être présent.");
+const confirmedNumberRows = publishedNumbers.numbers.filter(item =>
+  item && item.value && item.french && Array.isArray(item.forms) && item.forms[0]
+  && !/confirmer|exclu/i.test(String(item.status || "")));
+assert.ok(confirmedNumberRows.length > 0);
+assert.ok(!confirmedNumberRows.some(item => item.value === "0"),
+  "Le zéro non confirmé ne doit jamais entrer dans la liste des nombres évaluables.");
+assert.equal(new Set(confirmedNumberRows.map(item => String(item.value))).size,
+  confirmedNumberRows.length,
+  "Une valeur numérique ne doit apparaître qu'une fois dans le référentiel évalué.");
+const publishedStages = practice.buildProgressiveAssessments(academy.FOUNDATION_MODULES, {
+  numberSampleSize: 100,
+  finalAlphabetSize: 100,
+  finalNumberSize: 100
+});
+assert.deepEqual(publishedStages.slice(0, 3).map(stage => stage.id),
+  ["alphabet", "numbers", "final"]);
+const publishedNumberStage = publishedStages.find(stage => stage.id === "numbers");
+const expectedPrimaryForms = new Set(confirmedNumberRows.map(item => String(item.forms[0])));
+assert.deepEqual(
+  new Set(publishedNumberStage.questions.filter(question => question.source === "numbers"
+    && question.id.startsWith("nombre-forme:")).map(question => question.expected)),
+  expectedPrimaryForms,
+  "L'évaluation de numération doit utiliser chaque forme principale confirmée, sans substituer les variantes."
+);
+assert.ok(publishedNumberStage.questions.every(question =>
+  !question.prompt.includes("zéro") && !/xafu|duuro/.test(question.expected)),
+  "Les formes du zéro en attente de confirmation doivent rester hors des évaluations.");
