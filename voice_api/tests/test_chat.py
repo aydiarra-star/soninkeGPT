@@ -159,7 +159,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
 
     def test_soninke_uses_sil_and_does_not_call_whisper_or_groq_without_attestation(self):
         with patch("main._voice_sil_transcribe", new_callable=AsyncMock, return_value="Nawari") as sil, \
-             patch("main._voice_search_supabase", new_callable=AsyncMock, return_value=[]) as search, \
+             patch("main._voice_search_local", new_callable=AsyncMock, return_value=[]) as search, \
              patch("main._voice_groq_transcribe") as whisper, \
              patch("main.OpenAI") as groq:
             response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
@@ -174,7 +174,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
         whisper.assert_not_called()
         groq.assert_not_called()
 
-    def test_french_uses_whisper_and_only_validated_supabase_rows_reach_groq(self):
+    def test_french_uses_whisper_and_only_validated_local_rows_reach_groq(self):
         rows = [
             {"word": "Nawari", "gloss": "Merci", "audio_url": "https://cdn.example/audio.mp3",
              "attestation_status": "validated"},
@@ -184,7 +184,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
         groq_client = MagicMock()
         groq_client.chat.completions.create.return_value = completion
         with patch("main._voice_groq_transcribe", return_value="Thank you") as whisper, \
-             patch("main._voice_search_supabase", new_callable=AsyncMock, return_value=rows), \
+             patch("main._voice_search_local", new_callable=AsyncMock, return_value=rows), \
              patch("main._voice_sil_transcribe", new_callable=AsyncMock) as sil, \
              patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=True), \
              patch("main.OpenAI", return_value=groq_client):
@@ -203,26 +203,23 @@ class StrictVoicePipelineTests(unittest.TestCase):
         self.assertNotIn("candidate", system_prompt)
 
 
-    def test_supabase_search_filters_nonvalidated_rows_and_non_https_audio(self):
-        rows = [
-            {"word": "Nawari", "gloss": "Merci", "audio_url": "http://insecure.example/audio.mp3",
-             "attestation_status": "validated"},
-            {"word": "candidate", "gloss": "candidate gloss", "audio_url": None,
-             "attestation_status": "candidate"},
-        ]
-        response = MagicMock()
-        response.json.return_value = rows
-        response.raise_for_status.return_value = None
-        client = AsyncMock()
-        client.__aenter__.return_value = client
-        client.post.return_value = response
-        with patch.dict(os.environ, {
-            "SUPABASE_URL": "https://project.supabase.co",
-            "SUPABASE_SERVICE_ROLE_KEY": "test-service-key",
-        }, clear=True), patch("main.httpx.AsyncClient", return_value=client):
-            matches = asyncio.run(__import__("main")._voice_search_supabase("Nawari"))
+    def test_local_search_filters_candidates_and_preserves_source(self):
+        import tempfile
+        from pathlib import Path
+        csv_content = (
+            "id;soninke;francais;categorie;source;statut;variantes\n"
+            "1;Nawari;Merci;interjection;validation référent;valide_par_referent_linguistique;Nawarí\n"
+            "2;candidate;candidate gloss;nom;source à vérifier;candidat_dictionnaire_a_verifier;\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lexique.csv"
+            path.write_text(csv_content, encoding="utf-8")
+            with patch("main._local_lexicon_path", return_value=path):
+                matches = __import__("main")._voice_search_local("Nawari")
         self.assertEqual(len(matches), 1)
         self.assertEqual(matches[0]["word"], "Nawari")
+        self.assertEqual(matches[0]["attestation_status"], "valide_par_referent_linguistique")
+        self.assertEqual(matches[0]["source"], "validation référent")
         self.assertIsNone(matches[0]["audio_url"])
 
     def test_soninke_fails_closed_when_sil_endpoint_is_not_configured(self):
