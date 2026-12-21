@@ -76,6 +76,22 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     assert(result.sources.length <= 10,
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
+  // Une variante soninkée du phrasebook ne doit jamais recevoir le bonus
+  // réservé à une correspondance exacte dans le champ français.
+  evaluate(`PHRASEBOOK.push({
+    fr: "sens français distinct fixture",
+    snk: "autreformfixture",
+    alt: ["variantphrasefixture"],
+    note: "fixture de non-régression"
+  })`);
+  const variantPhraseScore = evaluate("buildLocalCorpusContext('variantphrasefixture').context");
+  assert(variantPhraseScore.includes("Soninké: autreformfixture") &&
+    variantPhraseScore.includes("Score de recherche: 1304"),
+    "Une variante Soninké doit être retrouvée sans bonus de phrase française exacte");
+  assert(!variantPhraseScore.includes("Score de recherche: 2504"),
+    "Une variante Soninké ne doit pas recevoir le bonus de 1200 réservé au français exact");
+  evaluate("PHRASEBOOK.pop()");
+
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
   // des sens distincts ni effacer leurs statuts de validation.
   const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");
@@ -113,11 +129,59 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(homographicVariantContext.includes("Soninké: bukku | Français: fermenter"),
     "La variante partagée « bogu » doit aussi retrouver l'entrée bukku sans fusionner les sens");
 
-  for (const pronoun of ["A", "I", "O"]) {
-    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(pronoun) + ")");
-    assert(result.context.includes("Soninké: " + pronoun),
-      "Le pronom validé du corpus " + pronoun + " doit être retrouvable seul");
+  // Les équivalences orthographiques documentées par le projet doivent
+  // améliorer le rappel sans réécrire la graphie canonique affichée.
+  evaluate(`state.entries.push(
+    { soninke: "xazari fixture", francais: "sens kh x fixture", variantes: "", definition: "", categorie: "nom", statut: "validated corpus source" },
+    { soninke: "suru fixture", francais: "sens ou u fixture", variantes: "", definition: "", categorie: "nom", statut: "validated corpus source" },
+    { soninke: "ɲa fixture", francais: "sens ñ gn ny fixture", variantes: "", definition: "", categorie: "nom", statut: "validated corpus source" }
+  )`);
+  const khVariantContext = evaluate("buildLocalCorpusContext('khazari fixture').context");
+  assert(khVariantContext.includes("Soninké: xazari fixture"),
+    "La variante kh doit retrouver la forme canonique x sans la réécrire");
+  const ouVariantContext = evaluate("buildLocalCorpusContext('sourou fixture').context");
+  assert(ouVariantContext.includes("Soninké: suru fixture"),
+    "La variante ou doit retrouver la forme canonique u sans la réécrire");
+  const nasalVariantContext = evaluate("buildLocalCorpusContext('gna fixture').context");
+  assert(nasalVariantContext.includes("Soninké: ɲa fixture"),
+    "La variante gn doit retrouver la forme canonique ɲ sans fusionner les données source");
+  const nyVariantContext = evaluate("buildLocalCorpusContext('nya fixture').context");
+  assert(nyVariantContext.includes("Soninké: ɲa fixture"),
+    "La variante ny doit retrouver la forme canonique ɲ sans réécrire la source");
+  const enyeVariantContext = evaluate("buildLocalCorpusContext('ña fixture').context");
+  assert(enyeVariantContext.includes("Soninké: ɲa fixture"),
+    "La variante ñ doit retrouver la forme canonique ɲ lorsque le normaliseur du projet l'atteste");
+  evaluate("state.entries.splice(-3, 3)");
+
+  // Les formes brèves du registre sont en minuscules et fournies par le référent ;
+  // elles ne doivent pas être décrites comme linguistiquement validées.
+  for (const form of ["n", "an", "a", "o", "i", "xa", "na", "wa", "yi"]) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(form) + ")");
+    assert(result.context.includes("Soninké: " + form),
+      "La forme brève référencée dans le corpus " + form + " doit être retrouvable seule");
   }
+  assert.equal(evaluate("buildLocalCorpusContext('nonsense-francais').sources.length"), 0,
+    "Une requête française inconnue ne doit pas produire de résultat par simple présence de mots courts");
+
+  const shortPronounAmbiguity = evaluate("buildLocalCorpusContext('i').context");
+  assert(shortPronounAmbiguity.includes("AMBIGUÏTÉ LINGUISTIQUE À NE PAS TRANCHER AUTOMATIQUEMENT"),
+    "Les gloses concurrentes du pronom I doivent être transmises sans arbitrage silencieux");
+  assert(shortPronounAmbiguity.includes("tu") && shortPronounAmbiguity.includes("vous") &&
+    shortPronounAmbiguity.includes("ils / elles"),
+    "Le contexte doit préserver les attestations phrasebook, lexique/audio et moteur grammatical");
+
+
+  // Une glose française d'un seul mot court ne doit pas remonter comme résultat
+  // lorsque la même graphie est recherchée comme forme soninkée.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest french-only homograph fixture", francais: "a",
+    variantes: "", definition: "", exemple_original: "", categorie: "nom",
+    statut: "validated corpus source"
+  })`);
+  const shortHomographContext = evaluate("buildLocalCorpusContext('a').context");
+  assert(!shortHomographContext.includes("qzáritest french-only homograph fixture"),
+    "Une correspondance française exacte « a » ne doit pas créer un faux résultat soninké");
+  evaluate("state.entries.pop()");
 
   // À recouvrement de mots égal, la relation dont le sens français conserve
   // la séquence de la question doit précéder une relation aux mots dispersés.
@@ -144,6 +208,20 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une note d'import dans exemple_original ne doit pas être interprétée comme une traduction");
   assert.equal(evaluate("buildLocalCorpusContext('sens lexical neutre fixture').context.includes('qzáritest example-note fixture')"), true,
     "Le sens français réel reste recherchable lorsque la note d'import est exclue");
+  evaluate("state.entries.pop()");
+
+  // Les formes associées des entrées doivent participer au rappel Soninké,
+  // sans être confondues avec les champs de sens français.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest associated fixture", francais: "sens associé fixture",
+    variantes: "", synonymes: "aliasz", aliases: "aliasy", forme: "formez", mot: "motz",
+    definition: "", exemple_original: "", categorie: "nom", statut: "validated corpus source"
+  })`);
+  for (const associatedForm of ["aliasz", "aliasy", "formez", "motz"]) {
+    const associatedContext = evaluate("buildLocalCorpusContext(" + JSON.stringify(associatedForm) + ").context");
+    assert(associatedContext.includes("Soninké: qzáritest associated fixture"),
+      "Une forme associée Soninké doit retrouver son entrée principale : " + associatedForm);
+  }
   evaluate("state.entries.pop()");
 
   // Fixtures synthétiques : les tons et le statut s'appliquent à chaque relation,
@@ -429,6 +507,25 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("lookupTerm('baano-ye').exact[0].soninke"), 'baano-ye');
   assert.equal(evaluate("lookupTerm('segeñe').exact[0].francais"), 'ongle');
   assert(evaluate("lookupTerm('segene').exact[0].francais").includes('monter'));
+  // Les synonymes, alias, formes et mots associés sont aussi recherchables directement.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest canonical alias fixture",
+    francais: "sens lexical fixture",
+    variantes: "",
+    synonymes: "synonymetestfixture",
+    aliases: "aliastextfixture",
+    forme: "formetextfixture",
+    mot: "mottextfixture",
+    definition: "",
+    categorie: "nom",
+    statut: "source de test"
+  })`);
+  for (const associated of ["synonymetestfixture", "aliastextfixture", "formetextfixture", "mottextfixture"]) {
+    assert(evaluate("lookupTerm(" + JSON.stringify(associated) + ").exact.some(e => e.soninke === 'qzáritest canonical alias fixture')"),
+      "La forme associée " + associated + " doit retrouver son entrée canonique");
+  }
+  evaluate("state.entries.pop()");
+
 
   // ── Contrôle linguistique : aucune forme étrangère présentée comme soninké ──
   assert(evaluate('state.guard.size') >= 4, 'La liste d’exclusion linguistique doit être chargée');
@@ -541,6 +638,36 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     `Les correspondances concurrentes de « poisson » doivent rester visibles : ${JSON.stringify(fishCandidates)}`);
   assert.equal(ambiguousFish.sentence, '',
     'Une phrase ne doit pas être composée lorsqu’un mot possède plusieurs formes concurrentes');
+
+  // Une forme courte inconnue ne devient pas admissible par simple présence
+  // d'un autre mot soninké long connu dans la même requête.
+  assert.equal(evaluate(`shouldAllowShortSoninkeForms(
+    ["qzáritestlongknown", "yi"],
+    new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]),
+    new Set(["qzáritestlongknown"])
+  )`), false,
+    "Un mot long connu ne doit pas autoriser une forme courte non attestée");
+  assert.equal(evaluate(`shouldAllowShortSoninkeForms(
+    ["qzáritestlongknown", "yi"],
+    new Set(["a", "i", "n", "o", "an", "xa", "na", "yi", "wa"]),
+    new Set(["qzáritestlongknown", "yi"])
+  )`), true,
+    "Une forme courte attestée peut être recherchée avec un mot soninké long connu");
+
+  // Les doublons d'une même forme et d'un même sens ne sont pas des alternatives linguistiques.
+  evaluate(`state.entries.push(
+    { soninke: "qzáritest duplicate form", francais: "zorbaxdup", variantes: "", definition: "", categorie: "nom", statut: "candidat_a_verifier" },
+    { soninke: "qzáritest duplicate form", francais: "zorbaxdup", variantes: "", definition: "", categorie: "nom", statut: "validé" }
+  )`);
+  const duplicateFormResult = evaluate("composeLexicalPhraseFallback('zorbaxdup et')");
+  const duplicateFormCandidates = (duplicateFormResult?.mapped || []).filter((item) => item.token === "zorbaxdup");
+  assert.equal(duplicateFormCandidates.length, 1,
+    "Deux lignes portant la même forme soninkée et le même sens français doivent être regroupées");
+  assert.equal(duplicateFormCandidates[0]?.ambiguous, false,
+    "Un doublon de registre ne doit pas être interprété comme une ambiguïté linguistique");
+  assert.equal(duplicateFormCandidates[0]?.entry?.statut, "validé",
+    "Une entrée confirmée doit primer sur une candidate même si cette dernière apparaît en premier");
+  evaluate("state.entries.splice(-2, 2)");
   // Une phrase composée est reconnue comme « Composé · lexique attesté »
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
