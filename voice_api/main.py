@@ -66,10 +66,14 @@ def health():
     return {
         "service": APP_NAME,
         "status": "ok",
-        "transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "transcription_configured": bool(os.getenv("SONINKE_STT_URL") or os.getenv("GROQ_API_KEY")),
+        "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),
+        "groq_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "lexicon_configured": bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_SERVICE_ROLE_KEY")),
         "chat_configured": bool(os.getenv("GROQ_API_KEY")),
-        "provider": "groq",
-        "note": "Groq est le fournisseur unique du chat et de la transcription ; le contexte lexical doit être transmis explicitement par le client.",
+        "provider": "sil-soninke+groq-fr-en",
+        "note": "SIL transcrit le soninké ; Whisper Groq est réservé au français et à l'anglais ; Supabase fournit les attestations lexicales.",
+
     }
 
 
