@@ -93,7 +93,7 @@ const authorized = anDutu.setEditorialReview(memoryStorage, firstRecord.id, {rev
 assert.equal(authorized.updated, true);
 assert.equal(authorized.record.publicationAuthorized, true);
 const catalogStorage={value:null,getItem(){return this.value;},setItem(_key,value){this.value=value;}};
-const catalogFirst=anDutu.saveContribution(catalogStorage,{...validMemory,title:"Mémoire de Gidimaxa"});
+const catalogFirst=anDutu.saveContribution(catalogStorage,{...validMemory,title:"Mémoire de Gidimaxa",ingredients:"Mil et eau",preparation:"Cuire doucement"});
 const catalogSecond=anDutu.saveContribution(catalogStorage,{...validMemory,category:"langue",title:"Expression transmise",place:"Kayes",story:"Cette expression est transmise dans plusieurs familles et accompagne les salutations quotidiennes."});
 assert.equal(catalogFirst.saved,true);
 assert.equal(catalogSecond.saved,true);
