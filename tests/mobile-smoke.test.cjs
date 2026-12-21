@@ -13,12 +13,12 @@ const assert = require("node:assert/strict");
   const consoleErrors = [];
   const failedRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
-  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  page.on("console", message => { if (message.type() === "error" || /SoninkeGPT startup/.test(message.text())) consoleErrors.push(message.text()); });
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
   try {
     await page.emulateMedia({ media: "screen" });
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded", timeout: 20000 });
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
     try {
@@ -132,7 +132,14 @@ const assert = require("node:assert/strict");
     assert.deepEqual(failedRequests, [], "No required page requests should fail");
     console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites and settings.");
   } finally {
-    await browser.close();
+    // A renderer stuck in a long synchronous task can also make browser.close()
+    // wait forever. Bound cleanup so CI reports the original startup failure.
+    let closed = false;
+    await Promise.race([
+      browser.close().then(() => { closed = true; }),
+      new Promise(resolve => setTimeout(resolve, 5000)),
+    ]);
+    if (!closed) process.exit(process.exitCode || 1);
   }
 })().catch(error => {
   console.error(error);
