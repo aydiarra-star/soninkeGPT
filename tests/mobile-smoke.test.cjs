@@ -2,13 +2,20 @@ const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({
+  const withTimeout = (promise, ms, label) => Promise.race([
+    promise,
+    new Promise((_, reject) => setTimeout(() => reject(new Error(`${label} timed out after ${ms}ms`)), ms)),
+  ]);
+  console.log("mobile-smoke: launching Chromium");
+  const browser = await withTimeout(chromium.launch({ headless: true }), 20000, "Chromium launch");
+  console.log("mobile-smoke: Chromium launched");
+  const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
-  });
+  }), 15000, "new page");
+  console.log("mobile-smoke: page created");
   const pageErrors = [];
   const consoleErrors = [];
   const failedRequests = [];
@@ -18,14 +25,17 @@ const assert = require("node:assert/strict");
 
   try {
     await page.emulateMedia({ media: "screen" });
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded", timeout: 20000 });
+    await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
+    console.log("mobile-smoke: navigation committed");
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
+    console.log("mobile-smoke: waiting for corpus status");
     try {
       await page.waitForFunction(() => {
         const status = document.querySelector("#corpus-status");
         return status && !/chargement/i.test(status.textContent || "");
       }, null, { timeout: 45000 });
+      console.log("mobile-smoke: corpus ready");
     } catch (error) {
       const diagnostics = await Promise.race([
         page.evaluate(() => ({
@@ -46,6 +56,7 @@ const assert = require("node:assert/strict");
       console.error("Corpus startup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
       throw error;
     }
+    console.log("mobile-smoke: corpus status check complete");
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
