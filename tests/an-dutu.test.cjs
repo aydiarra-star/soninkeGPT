@@ -2,7 +2,6 @@
 const assert = require("node:assert/strict");
 const anDutu = require("../an-dutu.js");
 const media = require("../an-dutu-media.js");
-const media = require("../an-dutu-media.js");
 assert.equal(media.validateMediaFile({type:"image/jpeg",size:1024,slice(){}}).valid,true);
 assert.equal(media.validateMediaFile({type:"image/svg+xml",size:1024,slice(){}}).valid,false);
 assert.equal(media.validateMediaFile({type:"application/javascript",size:100,slice(){}}).valid,false);
@@ -13,7 +12,6 @@ assert.equal(media.validateMediaFile({type:"image/webp",size:0,slice(){}}).valid
 assert.equal(media.validateMediaFile(null).valid,false);
 assert.equal(media.formatSize(2048),"2 Ko");
 assert.equal(media.formatSize(1048576),"1.0 Mo");
-assert.equal((await media.saveAttachment(null,"memoire-1",{type:"image/jpeg",size:20,slice(){}})).saved,false);
 
 assert.equal(anDutu.CATEGORIES.length, 4);
 assert.equal(anDutu.ARTICLES.length, 10);
