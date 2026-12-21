@@ -511,3 +511,7 @@ assert(css.includes('.academy-level-assessment') && css.includes('@media (max-wi
 assert(html.includes('id="an-dutu-timeline"'), 'La chronologie An Dutu doit être présente');
 assert(js.includes('timelineNode.innerHTML=renderTimeline()'), 'La chronologie doit être alimentée');
 assert(css.includes('.an-dutu-timeline-item'), 'La chronologie doit être mise en forme');
+
+
+assert(html.includes('id="an-dutu-search"'), 'An Dutu doit proposer une recherche dans les thèmes');
+assert(js.includes('searchNode.addEventListener("input"'), 'La recherche An Dutu doit filtrer les articles pendant la saisie');
