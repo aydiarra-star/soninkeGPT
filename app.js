@@ -4108,7 +4108,14 @@ function syncNavActiveState() {
 }
 
 function closeAllModals() {
-  $$(".modal-overlay.visible").forEach((m) => m.classList.remove("visible"));
+  $(".modal-overlay.visible").forEach((m) => m.classList.remove("visible"));
+  // L'Académie gère aria-hidden en plus de la visibilité CSS : garder les deux états synchronisés
+  // y compris lors d'une fermeture globale (Échap ou ouverture d'un autre panneau).
+  const academyModal = $("#academy-modal");
+  if (academyModal) {
+    academyModal.setAttribute("aria-hidden", "true");
+    $("#academy-btn")?.setAttribute("aria-expanded", "false");
+  }
   syncNavActiveState();
 }
 
