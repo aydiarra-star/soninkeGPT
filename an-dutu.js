@@ -10,6 +10,15 @@
     { id:"histoire", label:"Histoire" }, { id:"memoire", label:"Mémoire orale" },
     { id:"culture", label:"Culture & traditions" }, { id:"aujourdhui", label:"Aujourd'hui" }
   ];
+  const TIMELINE = [
+    { id:"origines-orales", period:"Temps des récits d'origine", title:"Dinga et les traditions de l'Est", description:"Des récits soninkés relient Dinga à un itinéraire venu de l'Est, parfois associé à Assouan. Ces récits appartiennent à la mémoire orale ; leur datation et leur rapport exact aux populations de la vallée du Nil ne sont pas établis." },
+    { id:"dhar-tichitt", period:"Préhistoire récente et Antiquité africaine", title:"Dhar Tichitt et les sociétés anciennes du Sahel", description:"L'archéologie documente des habitats et des communautés agricoles anciennes dans la région de Dhar Tichitt et de Walata. Leur attribution directe aux Soninkés historiques demeure discutée : il faut distinguer continuités possibles, hypothèses et preuves." },
+    { id:"ghana-ix", period:"IXe siècle de notre ère", title:"Les premières mentions écrites de Ghana", description:"Des auteurs arabophones commencent à mentionner Ghana dans leurs écrits géographiques. Le nom désigne selon les textes un souverain, un territoire ou un centre politique." },
+    { id:"ghana-xi", period:"XIe siècle", title:"Les descriptions du Ghana médiéval", description:"Au XIe siècle, al-Bakri transmet une description détaillée du pouvoir et des échanges de Ghana, à partir de récits et de documents recueillis auprès d'informateurs et de voyageurs." },
+    { id:"transformations", period:"XIe–XIIIe siècles", title:"Transformations politiques et commerciales", description:"Les routes commerciales, les centres d'échange et les rapports de pouvoir évoluent. La disparition de Wagadu ne peut être ramenée avec certitude à une conquête unique ou à une date isolée." },
+    { id:"successors", period:"XIIIe–XIVe siècles et après", title:"États successeurs et nouvelles puissances", description:"L'influence de Ghana décline progressivement tandis que d'autres pouvoirs régionaux, dont le Mali, prennent de l'importance. Des communautés soninkées poursuivent leurs activités et leurs mobilités dans plusieurs régions." },
+    { id:"present", period:"Époque contemporaine", title:"Une culture vivante au village et dans la diaspora", description:"Les familles, les associations, les artistes, les chercheurs et les jeunes continuent de transmettre et de transformer les langues, les récits, les pratiques et les savoir-faire soninkés." }
+  ];
   const ARTICLES = [
     { id:"assouan-nubie", category:"histoire", title:"Assouan, la Nubie et la mémoire des origines", status:"Tradition orale et question historique", paragraphs:[
       "Dans plusieurs récits de mémoire soninkée, Dinga — figure ancestrale des traditions — est associé à une origine ou à un itinéraire venant de l'Est, parfois relié à Assouan. Ce récit fait partie du patrimoine oral et mérite d'être recueilli avec les mots de celles et ceux qui le transmettent.",
@@ -24,6 +33,16 @@
     { id:"dispersion", category:"histoire", title:"Après Wagadu : dispersions et migrations", status:"Processus historique de longue durée", paragraphs:[
       "La transformation et le recul de Wagadu ne se résument pas à un seul événement. Les changements politiques, les évolutions des échanges, les sécheresses et les mobilités régionales ont participé à des dispersions sur plusieurs générations.",
       "Les communautés soninkées se sont établies dans différentes régions de l'Afrique de l'Ouest. Les récits de dispersion transmis dans les familles donnent un sens à ces parcours, tandis que les archives, l'archéologie et les études historiques permettent d'en examiner les contextes."
+    ]},
+    { id:"dhar-tichitt", category:"histoire", title:"Dhar Tichitt et les sociétés anciennes du Sahel", status:"Archéologie et attribution historique discutée", paragraphs:[
+      "Les sites de Dhar Tichitt et de Walata, dans l'actuelle Mauritanie, témoignent d'occupations anciennes, d'activités agricoles et d'habitats parfois fortifiés. Ils montrent que des sociétés organisées vivaient dans cette région bien avant les mentions écrites médiévales de Ghana.",
+      "Des chercheurs ont proposé des liens entre ces populations anciennes et les formations soninkées plus tardives. Cette continuité ne peut toutefois pas être affirmée comme une identité démontrée : les datations, les cultures matérielles et les trajectoires de population doivent être étudiées séparément.",
+      "An Dutu présentera ces découvertes comme un contexte ancien du Sahel occidental, sans attribuer automatiquement chaque site archéologique à une ethnie actuelle."
+    ]},
+    { id:"sources-memoires", category:"histoire", title:"Lire l'histoire : écrits, archéologie et mémoire orale", status:"Méthode historique", paragraphs:[
+      "L'histoire de Wagadu se construit en croisant plusieurs types de traces : les écrits de géographes arabophones, les chroniques ouest-africaines, les traditions orales recueillies auprès des communautés et les recherches archéologiques.",
+      "Les premières mentions écrites de Ghana apparaissent dans des textes arabophones à partir du IXe siècle. Au XIe siècle, al-Bakri transmet une description importante du royaume, mais il dépend lui-même d'informations rapportées par des voyageurs et d'écrits antérieurs.",
+      "Les récits de Wagadu, de Dinga et de Biida transmettent une mémoire sociale et culturelle essentielle. Ils ne doivent pas être forcés dans une chronologie exacte lorsque les dates ne sont pas établies. Les sources écrites et les fouilles ne remplacent pas la parole des communautés ; elles permettent de dialoguer avec elle."
     ]},
     { id:"dinga-biida", category:"memoire", title:"Dinga, Biida et les récits fondateurs", status:"Traditions orales à recueillir", paragraphs:[
       "Les récits autour de Dinga, des ancêtres et de Biida occupent une place importante dans différentes versions de la mémoire de Wagadu. Ils peuvent expliquer des origines, des alliances, des interdits, des responsabilités ou des rapports entre humains et territoire.",
@@ -50,6 +69,11 @@
     ]}
   ];
   function getArticles(category) { return ARTICLES.filter(article => !category || article.category === category); }
+  function renderTimeline() {
+    return TIMELINE.map((item, index) =>
+      `<li class="an-dutu-timeline-item"><span class="an-dutu-timeline-period">${escapeHtml(item.period)}</span><strong>${index + 1}. ${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></li>`
+    ).join("");
+  }
   function getArticle(id) { return ARTICLES.find(article => article.id === id) || null; }
   function readProgress(storage) {
     try { const raw=storage && storage.getItem(PROGRESS_KEY); const parsed=raw?JSON.parse(raw):[]; return Array.isArray(parsed)?parsed.filter(id=>ARTICLES.some(article=>article.id===id)):[]; }
@@ -73,7 +97,9 @@
   function init(doc) {
     const modal=doc.getElementById("an-dutu-modal"), trigger=doc.getElementById("an-dutu-btn"), close=doc.getElementById("an-dutu-close");
     const articlesNode=doc.getElementById("an-dutu-articles"), categoriesNode=doc.getElementById("an-dutu-categories");
-    if(!modal||!trigger||!close||!articlesNode||!categoriesNode)return false;
+    const timelineNode=doc.getElementById("an-dutu-timeline");
+    if(!modal||!trigger||!close||!articlesNode||!categoriesNode||!timelineNode)return false;
+    timelineNode.innerHTML=renderTimeline();
     let activeCategory="histoire", readIds=readProgress(doc.defaultView&&doc.defaultView.localStorage);
     function updateProgress() {
       const label=doc.getElementById("an-dutu-progress-label"), bar=doc.getElementById("an-dutu-progress-bar");
@@ -114,5 +140,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CATEGORIES,ARTICLES,getArticles,getArticle,readProgress,saveProgress,renderArticles,init};
+  return {PROGRESS_KEY,CATEGORIES,TIMELINE,ARTICLES,getArticles,getArticle,readProgress,saveProgress,renderArticles,renderTimeline,init};
 });
