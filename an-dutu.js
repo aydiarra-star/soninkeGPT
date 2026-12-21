@@ -121,6 +121,16 @@
       publicationConsent: value.publicationConsent === true
     };
   }
+  function scanContributionPrivacy(input) {
+    const value = input && typeof input === "object" ? input : { story: input };
+    const text = [value.title, value.story, value.place, value.period].filter(part => typeof part === "string").join("\n");
+    const findings = [];
+    if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) findings.push("adresse e-mail");
+    if (/(?:https?:\/\/|www\.)\S+/i.test(text)) findings.push("lien web");
+    const phoneCandidates = text.match(/(?:\+?\d[\d .()/-]{6,}\d)/g) || [];
+    if (phoneCandidates.some(candidate => { const digits = candidate.replace(/\D/g, ""); return digits.length >= 8 && digits.length <= 15; })) findings.push("numéro de téléphone possible");
+    return { hasPotentialPersonalData: findings.length > 0, findings };
+  }
   function validateContribution(input) {
     const item = sanitizeContribution(input), errors = [];
     if (!item.category) errors.push("Choisissez un thème.");
@@ -221,7 +231,7 @@
       '<label for="an-dutu-contribution-story">Votre témoignage</label><textarea id="an-dutu-contribution-story" rows="5" maxlength="5000" required></textarea>' +
       '<label><input id="an-dutu-contribution-consent" type="checkbox" required> J’accepte d’enregistrer ce brouillon sur cet appareil.</label>' +
       '<label><input id="an-dutu-publication-consent" type="checkbox"> J’accepte que l’équipe me recontacte pour demander séparément une autorisation de publication.</label>' +
-      '<p class="setting-info">Ne saisissez pas de coordonnées privées ni de secrets familiaux. La seconde case ne vaut pas autorisation de publication.</p>' +
+      '<p class="setting-info">Ne saisissez pas de coordonnées privées ni de secrets familiaux. La seconde case ne vaut pas autorisation de publication.</p>' + '<p class="setting-info" id="an-dutu-privacy-status" role="status" aria-live="polite">Vérification locale de confidentialité : aucun envoi n’est effectué.</p>' +
       '<button type="submit" class="btn-primary">Enregistrer mon brouillon</button><p id="an-dutu-contribution-status" role="status" aria-live="polite"></p></form><div id="an-dutu-contribution-list"></div></section>';
   }
   function renderContributionList(items) {
@@ -338,6 +348,13 @@
           if(result.deleted&&list)list.innerHTML=renderContributionList(readContributions(storage));
         }
       });
+      contributionNode.addEventListener("input",event=>{
+        if(!event.target || !["an-dutu-contribution-title","an-dutu-contribution-story","an-dutu-contribution-place","an-dutu-contribution-period"].includes(event.target.id)) return;
+        const privacyNode=contributionNode.querySelector("#an-dutu-privacy-status");
+        const value={title:contributionNode.querySelector("#an-dutu-contribution-title").value,story:contributionNode.querySelector("#an-dutu-contribution-story").value,place:contributionNode.querySelector("#an-dutu-contribution-place").value,period:contributionNode.querySelector("#an-dutu-contribution-period").value};
+        const scan=scanContributionPrivacy(value);
+        if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
+      });
       contributionNode.addEventListener("submit",event=>{
         if(event.target.id!=="an-dutu-contribution-form") return;
         event.preventDefault();
@@ -372,5 +389,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,renderArticles,renderTimeline,init};
 });
