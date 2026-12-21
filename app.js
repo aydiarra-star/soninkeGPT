@@ -3645,7 +3645,9 @@ function buildLocalCorpusContext(query) {
   if (!tokens.length && !soninkeTokens.length) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
-  const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const wordSet = (value) => new Set(normalizeWord(value || "")
+    .split(/[^\p{L}\p{M}\d]+/u).filter(Boolean)
+    .flatMap((token) => [...frenchSearchTokenForms(token)]));
   const soninkeWordSet = (value) => new Set(normalizeSoninkeSearchKey(value || "").split(/[^\p{L}\p{M}\d'-]+/u).filter(Boolean));
   const soninkeLooseWordSet = (value) => new Set(normalizeSoninkeOrtho(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
   const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
