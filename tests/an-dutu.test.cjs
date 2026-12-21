@@ -4,6 +4,7 @@ const anDutu = require("../an-dutu.js");
 assert.equal(anDutu.CATEGORIES.length, 4);
 assert.equal(anDutu.ARTICLES.length, 10);
 assert.equal(anDutu.TIMELINE.length, 7);
+assert.equal(anDutu.normalizeSearch("  Tresses   ancestrales  "), "tresses ancestrales");
 assert.equal(anDutu.getArticles("histoire", "Assouan").length, 1);
 assert.equal(anDutu.getArticles(null, "tresses").length, 1);
 assert.equal(anDutu.getArticles(null, "aucun-resultat").length, 0);
