@@ -269,6 +269,17 @@ assert(closeAllModalsSource.includes('$("#academy-btn")?.setAttribute("aria-expa
   'La fermeture globale doit réinitialiser aria-expanded du bouton Académie');
 assert(closeAllModalsSource.includes('syncNavActiveState()'),
   'La fermeture globale doit synchroniser les états de navigation');
+const academyScript = fs.readFileSync('academy.js', 'utf8');
+assert(academyScript.includes('$("#academy-close")?.focus()'),
+  'L’ouverture de l’Académie doit placer le focus dans la fenêtre');
+assert(academyScript.includes("event.key !== \"Tab\""),
+  'La fenêtre Académie doit intercepter la navigation Tab pour garder le focus dans la fenêtre');
+assert(academyScript.includes('button.focus()'),
+  'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
+assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
+  'La boîte de dialogue Académie doit être focalisable programmatiquement');
+assert(js.includes('if (academyWasOpen) $("#academy-btn")?.focus()'),
+  'La fermeture de l’Académie avec Échap doit rendre le focus au bouton déclencheur');
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
