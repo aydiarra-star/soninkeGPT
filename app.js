@@ -3654,7 +3654,7 @@ function buildLocalCorpusContext(query) {
     entry.francais,
     entry.definition,
     entry.synonymes_fr,
-  ].flatMap((value) => Array.isArray(value) ? value : String(value || "").split(/[;,|\\n]+/))
+  ].flatMap((value) => Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
   const soninkeForms = (values) => values.flatMap((value) =>
