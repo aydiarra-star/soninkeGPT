@@ -36,7 +36,12 @@
         "Lire un court texte en repérant les mots déjà étudiés"
       ],
       entry: "Avoir acquis les fondamentaux du parcours débutant et pouvoir reconnaître les formes essentielles.",
-      completion: "Réussir des évaluations de vocabulaire, de compréhension et de production simple, puis une mise en situation fondée sur des dialogues validés."
+      completion: "Réussir des évaluations de vocabulaire, de compréhension et de production simple, puis une mise en situation fondée sur des dialogues validés.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations lexicales proposées, dans les deux sens lorsque les traductions sont non ambiguës.",
+        "Comprendre un court support composé uniquement de formes et de modèles validés.",
+        "Réaliser une courte interaction guidée sans aide sur les éléments déjà étudiés."
+      ]
     },
     {
       id: "intermediaire",
@@ -56,7 +61,12 @@
         "Produire un court récit en s’appuyant sur des modèles vérifiés"
       ],
       entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
-      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent."
+      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations lexicales et de compréhension effectivement disponibles.",
+        "Repérer correctement les structures grammaticales uniquement lorsqu’elles sont documentées et enseignées.",
+        "Produire un court récit guidé à partir de modèles linguistiques validés."
+      ]
     },
     {
       id: "avance",
@@ -76,7 +86,12 @@
         "Reformuler un message sans en perdre le sens"
       ],
       entry: "Maîtriser les structures intermédiaires et comprendre des textes suivis.",
-      completion: "Réussir des tâches de compréhension approfondie, de reformulation et d’expression contextualisée à partir de contenus validés."
+      completion: "Réussir des tâches de compréhension approfondie, de reformulation et d’expression contextualisée à partir de contenus validés.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations avancées réellement alimentées par des entrées explicitement validées à ce niveau.",
+        "Justifier une reformulation par le sens et le contexte documentés, sans substituer une variante non confirmée.",
+        "Adapter une production à la situation lorsque des modèles authentifiés sont disponibles."
+      ]
     },
     {
       id: "maitrise",
@@ -96,7 +111,12 @@
         "Traduire ou reformuler en préservant le sens et le registre"
       ],
       entry: "Avoir validé les compétences avancées de compréhension, d’expression et de reformulation.",
-      completion: "Présenter un dossier final combinant compréhension approfondie, expression orale, rédaction et traduction contextualisée."
+      completion: "Présenter un dossier final combinant compréhension approfondie, expression orale, rédaction et traduction contextualisée.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations de maîtrise constituées exclusivement de contenus validés à ce niveau.",
+        "Démontrer une compréhension autonome sur des supports authentifiés et suffisamment documentés.",
+        "Présenter une production orale ou écrite et une reformulation contextualisée évaluées humainement."
+      ]
     }
   ];
 
@@ -1146,6 +1166,7 @@
       <p class="setting-info">${availableCount} forme(s) du corpus validé actuellement disponible(s) dans cette catégorie. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes.</p>
       <h4>Parcours prévu</h4><ol>${list(pathway.units)}</ol>
       <h4>Compétences visées</h4><ul>${list(pathway.skills)}</ul>
+      <h4>Critères de réussite</h4><ul>${list(pathway.successCriteria || [])}</ul>
       <p class="setting-info"><strong>Prérequis :</strong> ${esc(pathway.entry)}</p>
       <p class="setting-info"><strong>Validation du niveau :</strong> ${esc(pathway.completion)}</p>
       <p class="setting-info">Les séquences linguistiques détaillées seront ouvertes progressivement, uniquement lorsque les formes, exemples et audios nécessaires auront été validés. Le passage au niveau suivant ne sera pas automatique.</p>
