@@ -212,7 +212,7 @@ class FakeIndexedDB {
   corruptedArchive[512] ^= 1;
   assert.throws(()=>archive.parseArchive(corruptedArchive),/Somme de contrôle|manifeste|JSON/i);
   assert.throws(()=>archive.parseArchive(new Uint8Array([1,2,3])),/tronquée|volumineuse/i);
-  assert.throws(()=>archive.buildArchive([{recordId:"../escape",blob:new Blob([bytes]),name:"x",type:"image/jpeg",kind:"image",size:4}]),/Identifiant/i);
+  await assert.rejects(archive.buildArchive([{recordId:"../escape",blob:new Blob([bytes]),name:"x",type:"image/jpeg",kind:"image",size:4}]),/Identifiant/i);
   console.log("An Dutu IndexedDB media save, read, delete, archive export/restore, association and integrity checks passed.");
 })().catch(error => {
   console.error(error);
