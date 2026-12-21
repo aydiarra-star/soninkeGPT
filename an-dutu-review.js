@@ -65,10 +65,22 @@
     const valid=(arr,key)=>Array.isArray(arr)?arr.filter(item=>item&&allowed.has(item.recordId)&&typeof item.createdAt==="string"&&Date.parse(item.createdAt)&& (key!=="history"||item.snapshot&&typeof item.snapshot==="object") && (key!=="comments"||["correction","precision","question","signalement"].includes(item.category)&&typeof item.text==="string"&&item.text.length<=1200) && (key!=="statuses"||STATUSES.includes(item.status))).slice(- (key==="history"?MAX_HISTORY:MAX_COMMENTS)):[];
     const h=valid(data.history,"history"),c=valid(data.comments,"comments"),s=valid(data.statuses,"statuses");
     skipped=(Array.isArray(data.history)?data.history.length:0)-h.length+(Array.isArray(data.comments)?data.comments.length:0)-c.length+(Array.isArray(data.statuses)?data.statuses.length:0)-s.length;
-    const old=exportWorkspace(storage);
-    if(!write(storage,HISTORY_KEY,[...old.history,...h])||!write(storage,COMMENTS_KEY,[...old.comments,...c])||!write(storage,STATUS_KEY,[...old.statuses,...s]))return {restored:0,skipped,error:"Restauration impossible ; vérifiez l’espace disponible."};
+    const keys=[HISTORY_KEY,COMMENTS_KEY,STATUS_KEY],before=keys.map(key=>storage&&storage.getItem(key));
+    const writes=[[...read(storage,HISTORY_KEY),...h],[...read(storage,COMMENTS_KEY),...c],[...read(storage,STATUS_KEY),...s]];
+    for(let i=0;i<keys.length;i++) if(!write(storage,keys[i],writes[i])) {
+      for(let j=0;j<keys.length;j++) { try { if(before[j]===null||before[j]===undefined) storage.removeItem(keys[j]); else storage.setItem(keys[j],before[j]); } catch {} }
+      return {restored:0,skipped,error:"Restauration impossible ; vérifiez l’espace disponible."};
+    }
     return {restored:h.length+c.length+s.length,skipped};
   }
-  function removeRecordData(storage,id){return {history:read(storage,HISTORY_KEY).filter(v=>v.recordId!==id).length,comments:read(storage,COMMENTS_KEY).filter(v=>v.recordId!==id).length,statuses:read(storage,STATUS_KEY).filter(v=>v.recordId!==id).length};}
-  return {HISTORY_KEY,COMMENTS_KEY,STATUS_KEY,STATUSES,LABELS,recordVersion,addComment,setStatus,getRecordData,renderPanel,mount,exportWorkspace,restoreWorkspace,removeRecordData};
+  function deleteRecordData(storage,id){
+    const keys=[HISTORY_KEY,COMMENTS_KEY,STATUS_KEY],before=keys.map(key=>storage&&storage.getItem(key));
+    const counts=keys.map(key=>read(storage,key).filter(v=>v.recordId===id).length);
+    for(let i=0;i<keys.length;i++) if(!write(storage,keys[i],read(storage,keys[i]).filter(v=>v.recordId!==id))) {
+      for(let j=0;j<keys.length;j++) { try { if(before[j]===null||before[j]===undefined) storage.removeItem(keys[j]); else storage.setItem(keys[j],before[j]); } catch {} }
+      return {deleted:false,counts};
+    }
+    return {deleted:true,counts};
+  }
+  return {HISTORY_KEY,COMMENTS_KEY,STATUS_KEY,STATUSES,LABELS,recordVersion,addComment,setStatus,getRecordData,renderPanel,mount,exportWorkspace,restoreWorkspace,deleteRecordData};
 });
