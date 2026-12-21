@@ -223,7 +223,7 @@
       known.add(id);
       const timestamp = Date.parse(source.createdAt);
       accepted.push({
-        ...checked.contribution, id, status: "brouillon-local",
+        ...checked.contribution, id, status: "brouillon-local", editorialReview: "a-verifier", publicationAuthorized: false, editorialReviewedAt: null, publicationAuthorizedAt: null,
         createdAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : new Date().toISOString()
       });
     }
