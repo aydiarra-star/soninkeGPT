@@ -267,6 +267,17 @@ console.log('UI minimalist redesign, 4-tab reorganization & color palette tests 
 // 6. Contrat structurel de l'Académie Soninké (sans modifier son interface).
 const academyModal = extractElementById(html, 'academy-modal');
 assert(academyModal, 'La fenêtre Académie doit exister');
+const academySidebar = extractElementById(html, 'sidebar');
+assert(academySidebar && academySidebar.includes('id="academy-btn" data-open-panel="academy-modal"'),
+  'Le bouton Académie doit être raccordé à son panneau dans la navigation commune');
+assert(html.includes('id="academy-modal" aria-hidden="true"'),
+  'La modale Académie doit commencer masquée pour les technologies d’assistance');
+for (const target of ['voice-modal', 'academy-modal', 'dictionary-modal', 'favorites-modal', 'settings-modal']) {
+  assert(academySidebar.includes('data-open-panel="' + target + '"') || target === 'academy-modal' && academySidebar.includes('data-open-panel="academy-modal"'),
+    'La navigation doit déclarer sa cible : ' + target);
+  assert(html.includes('id="' + target + '"'), 'La cible de navigation doit exister : ' + target);
+}
+
 assert.match(academyModal, /role="dialog"[^>]*aria-modal="true"/,
   'La fenêtre Académie doit être annoncée comme dialogue modal accessible');
 assert(academyModal.includes('aria-labelledby="academy-title"'),
