@@ -545,5 +545,36 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
+  // Le fichier grammatical est une source structurée : aucune clé de mapping ne doit être dupliquée.
+  const grammarLines = fs.readFileSync("data/grammaire/soninke.yaml", "utf8").split(/\r?\n/);
+  const grammarStack = [];
+  const grammarKeyFirstLine = new Map();
+  const duplicateGrammarKeys = [];
+  for (let lineIndex = 0; lineIndex < grammarLines.length; lineIndex++) {
+    const line = grammarLines[lineIndex];
+    if (!line.trim() || /^\s*#/.test(line)) continue;
+    const indent = (line.match(/^ */) || [""])[0].length;
+    if (/^\s*-(?:\s|$)/.test(line)) {
+      while (grammarStack.length && grammarStack[grammarStack.length - 1].indent >= indent) grammarStack.pop();
+      continue;
+    }
+    const keyMatch = line.match(/^(\s*)(?:"([^"]+)"|'([^']+)'|([^:#][^:]*?)):\s*/);
+    if (!keyMatch) {
+      while (grammarStack.length && grammarStack[grammarStack.length - 1].indent >= indent) grammarStack.pop();
+      continue;
+    }
+    while (grammarStack.length && grammarStack[grammarStack.length - 1].indent >= indent) grammarStack.pop();
+    const key = (keyMatch[2] || keyMatch[3] || keyMatch[4] || "").trim();
+    const path = [...grammarStack.map((part) => part.key), key].join(".");
+    if (grammarKeyFirstLine.has(path)) {
+      duplicateGrammarKeys.push(path + " (lignes " + grammarKeyFirstLine.get(path) + " et " + (lineIndex + 1) + ")");
+    } else {
+      grammarKeyFirstLine.set(path, lineIndex + 1);
+    }
+    grammarStack.push({ indent, key });
+  }
+  assert.deepEqual(duplicateGrammarKeys, [],
+    "Le YAML grammatical ne doit contenir aucune clé dupliquée : " + duplicateGrammarKeys.join(", "));
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
