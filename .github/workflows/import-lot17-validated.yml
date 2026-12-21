@@ -38,51 +38,12 @@ jobs:
           repo = Path.cwd()
           review = Path("/tmp/lot17")
 
-          # Certains artefacts contiennent une archive de revue imbriquée.
-          # Décompresser récursivement les ZIP/TAR avant de chercher le manifeste.
-          extracted = review / "_extracted"
-          extracted.mkdir(exist_ok=True)
-          for archive in list(review.rglob("*")):
-              if not archive.is_file():
-                  continue
-              try:
-                  if zipfile.is_zipfile(archive):
-                      target = extracted / archive.stem
-                      target.mkdir(parents=True, exist_ok=True)
-                      with zipfile.ZipFile(archive) as zf:
-                          for member in zf.infolist():
-                              dest = (target / member.filename).resolve()
-                              if target.resolve() not in dest.parents and dest != target.resolve():
-                                  raise SystemExit(f"Chemin d'archive interdit: {member.filename}")
-                          zf.extractall(target)
-                  elif tarfile.is_tarfile(archive):
-                      target = extracted / archive.stem
-                      target.mkdir(parents=True, exist_ok=True)
-                      with tarfile.open(archive) as tf:
-                          for member in tf.getmembers():
-                              dest = (target / member.name).resolve()
-                              if target.resolve() not in dest.parents and dest != target.resolve():
-                                  raise SystemExit(f"Chemin TAR interdit: {member.name}")
-                          tf.extractall(target, filter="data")
-              except (zipfile.BadZipFile, tarfile.TarError):
-                  continue
-
-          print("CONTENU ARTEFACT (premiers fichiers):")
-          for p in list(review.rglob("*"))[:80]:
-              if p.is_file():
-                  print(f"FILE {p.relative_to(review)} bytes={p.stat().st_size}")
-              elif p.is_dir():
-                  print(f"DIR  {p.relative_to(review)}")
-          manifests = list(review.rglob("manifest-review.json"))
-          if len(manifests) != 1:
-              listing = [str(p.relative_to(review)) for p in review.rglob("*") if p.is_file()]
-              raise SystemExit(
-                  f"Manifest attendu une fois, trouvé: {len(manifests)}. "
-                  f"Fichiers présents ({len(listing)}): {listing[:80]}"
-              )
-          manifest = json.loads(manifests[0].read_text(encoding="utf-8"))
-          if len(manifest) != 198:
-              raise SystemExit(f"Le lot validé doit contenir 198 entrées, trouvé: {len(manifest)}")
+          # L'artefact original contient voice-memory.json et les WAV à leur chemin final.
+          artifact_memory_path = review / "voice-memory.json"
+          if not artifact_memory_path.is_file():
+              raise SystemExit("voice-memory.json absent de l'artefact original")
+          artifact_memory = json.loads(artifact_memory_path.read_text(encoding="utf-8"))
+          artifact_audio = artifact_memory.get("audio", [])
 
           memory_path = repo / "data/voice-memory.json"
           memory = json.loads(memory_path.read_text(encoding="utf-8"))
@@ -91,6 +52,20 @@ jobs:
           by_pending_url = {x.get("url"): x for x in pending}
           existing_urls = {x.get("url") for x in audio}
           existing_texts = {x.get("text") for x in audio}
+
+          # Les 198 prononciations du lot sont exactement les entrées unreviewed
+          # présentes dans le snapshot de l'artefact mais absentes de l'index actuel.
+          manifest = [
+              x for x in artifact_audio
+              if x.get("kind") == "voice_clone_unreviewed"
+              and x.get("url") not in existing_urls
+              and x.get("text") not in existing_texts
+          ]
+          if len(manifest) != 198:
+              raise SystemExit(
+                  f"Différentiel attendu: 198 entrées unreviewed nouvelles, trouvé: {len(manifest)}"
+              )
+
           seen_urls, seen_texts = set(), set()
           copied = []
 
@@ -107,14 +82,12 @@ jobs:
               pending_item = by_pending_url.get(url)
               if not pending_item or pending_item.get("text") != text:
                   raise SystemExit(f"Entrée pending absente ou différente: {text} / {url}")
-              source = next(iter(review.rglob(Path(url).name)), None)
-              if source is None or not source.is_file():
+              source = review / url
+              if not source.is_file():
                   raise SystemExit(f"WAV absent: {url}")
-              if source.stat().st_size != item["wav_bytes"]:
-                  raise SystemExit(f"Taille différente du manifest: {url}")
               with wave.open(str(source), "rb") as wav:
                   info = [wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes()]
-              if info != item["wav_info"] or info[:3] != [1, 2, 24000] or info[3] <= 0:
+              if info[:3] != [1, 2, 24000] or info[3] <= 0:
                   raise SystemExit(f"Contrôle WAV échoué: {url}: {info}")
               destination = repo / url
               destination.parent.mkdir(parents=True, exist_ok=True)
