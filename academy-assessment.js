@@ -13,7 +13,7 @@
     return String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr").replace(/\s+/g, " ");
   }
 
-  function buildQuestions(level, items, limit = 8) {
+  function buildQuestions(level, items, limit = 8, offset = 0) {
     if (!UPPER_LEVELS.includes(level)) return [];
     const unique = [];
     const seen = new Set();
@@ -24,11 +24,13 @@
       if (!key || !normalize(french) || seen.has(key)) continue;
       seen.add(key);
       unique.push({ form, french });
-      if (unique.length >= Math.max(1, Number(limit) || 8)) break;
     }
+    const count = Math.min(unique.length, Math.max(1, Number(limit) || 8));
+    const start = unique.length ? ((Math.max(0, Number(offset) || 0) % unique.length)) : 0;
+    const selected = Array.from({ length: count }, (_, index) => unique[(start + index) % unique.length]);
     const translations = [...new Set(unique.map(item => normalize(item.french)))];
     const questions = [];
-    unique.forEach(item => {
+    selected.forEach(item => {
       if (translations.length > 1) {
         const optionMap = new Map([[normalize(item.french), item.french]]);
         unique.forEach(candidate => {
@@ -111,10 +113,11 @@
 
   function mount(container, level, items, core) {
     if (!container || !core || !UPPER_LEVELS.includes(level)) return false;
-    const questions = buildQuestions(level, items);
-    const eligibleForms = new Set(questions.map(question => normalize(question.form))).size;
     const storage = (() => { try { return container.ownerDocument.defaultView.localStorage; } catch { return null; } })();
     let progress = readProgress(storage);
+    const attemptOffset = (Number(progress[level] && progress[level].attempts) || 0) * 8;
+    const questions = buildQuestions(level, items, 8, attemptOffset);
+    const eligibleForms = new Set(questions.map(question => normalize(question.form))).size;
     container.replaceChildren();
     const doc = container.ownerDocument;
     const heading = element(doc, "h4", "", "Évaluation progressive du niveau");
