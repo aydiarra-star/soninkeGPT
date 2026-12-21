@@ -51,4 +51,16 @@ assert.doesNotMatch(anDutu.renderContributionList([{title:"<img src=x onerror=al
 const failingStorage = { getItem(){return null;}, setItem(){throw new Error("quota");} };
 assert.equal(anDutu.saveContribution(failingStorage,validMemory).saved,false);
 assert.match(anDutu.saveContribution(failingStorage,validMemory).errors[0],/Enregistrement impossible/);
+const savedRecord = anDutu.readContributions(memoryStorage)[0];
+const edited = anDutu.updateContribution(memoryStorage, savedRecord.id, {...validMemory, title:"Recette familiale corrigée"});
+assert.equal(edited.updated, true);
+assert.equal(anDutu.readContributions(memoryStorage)[0].title, "Recette familiale corrigée");
+assert.equal(anDutu.updateContribution(memoryStorage, "missing", validMemory).updated, false);
+const exported = JSON.parse(anDutu.exportContributions(anDutu.readContributions(memoryStorage)));
+assert.equal(exported.format, "soninkegpt-an-dutu-local-v1");
+assert.equal(exported.contributions.length, 1);
+assert.equal(exported.contributions[0].status, "brouillon-local");
+assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, true);
+assert.equal(anDutu.readContributions(memoryStorage).length, 0);
+assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, false);
 console.log("An Dutu history, timeline, editorial safeguards, categories, progress and community memory tests passed.");
