@@ -131,7 +131,7 @@
       if (!previous) {
         history.textContent = "Aucune évaluation enregistrée pour ce niveau.";
       } else {
-        history.textContent = `Séances : ${previous.attempts} · dernier score : ${previous.lastScore}% · meilleur score : ${previous.bestScore}% · ${previous.passed ? "niveau déjà validé" : "validation non acquise"}.`;
+        history.textContent = `Séances : ${previous.attempts} · dernier score : ${previous.lastScore}% · meilleur score : ${previous.bestScore}% · ${previous.passed ? "seuil de l'évaluation déjà atteint lors d'une séance précédente" : "seuil de validation non atteint"}.`;
       }
     }
 
