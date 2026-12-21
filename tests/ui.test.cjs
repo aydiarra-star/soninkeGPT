@@ -261,6 +261,15 @@ assert(soninkePronounPhrase.context.includes('Soninké: xari'),
 assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
   "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
+// Fermeture globale : l'état accessible de l'Académie doit suivre la fermeture visuelle.
+const closeAllModalsSource = js.slice(js.indexOf('function closeAllModals()'), js.indexOf('function openVoicePanel()'));
+assert(closeAllModalsSource.includes('academyModal.setAttribute("aria-hidden", "true")'),
+  'La fermeture globale doit masquer l’Académie aux technologies d’assistance');
+assert(closeAllModalsSource.includes('$("#academy-btn")?.setAttribute("aria-expanded", "false")'),
+  'La fermeture globale doit réinitialiser aria-expanded du bouton Académie');
+assert(closeAllModalsSource.includes('syncNavActiveState()'),
+  'La fermeture globale doit synchroniser les états de navigation');
+
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
 
