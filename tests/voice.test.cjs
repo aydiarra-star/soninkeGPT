@@ -86,8 +86,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const wrappedExactPhrase = evaluate("buildLocalCorpusContext('Traduis « tu as mangé le riz » en soninké')");
   assert(wrappedExactPhrase.context.includes("Soninké: qzáritest phrase wrapper fixture"),
     "Une phrase entre guillemets doit être recherchée sans le préfixe et le suffixe de commande");
-  assert(wrappedExactPhrase.context.includes("Score de recherche: 1200"),
-    "Une phrase exacte doit recevoir la priorité sur les correspondances partielles");
+  const wrappedExactScore = wrappedExactPhrase.context.match(/Soninké: qzáritest phrase wrapper fixture \\| Français: tu as mangé le riz \\| Score de recherche: (\\d+)/);
+  assert(wrappedExactScore && Number(wrappedExactScore[1]) >= 1200,
+    "Une phrase exacte doit recevoir un score prioritaire, même avec les bonus de séquence");
   evaluate("PHRASEBOOK.pop()");
 
   // Les flexions régulières françaises améliorent le rappel sans modifier les graphies du corpus.
