@@ -295,7 +295,7 @@
       '<label for="an-dutu-catalog-category">Type de mémoire</label><select id="an-dutu-catalog-category" name="category"><option value="">Tous les types</option>'+
       CONTRIBUTION_CATEGORIES.map(category=>'<option value="'+category+'"'+(options.category===category?' selected':'')+'>'+({recit:"Récits",recette:"Recettes",coiffure:"Coiffures",artisanat:"Artisanat",langue:"Langue",autre:"Autres mémoires"}[category])+'</option>').join("")+
       '</select><label for="an-dutu-catalog-review">État de revue</label><select id="an-dutu-catalog-review" name="review"><option value="">Tous les états</option><option value="a-verifier"'+(options.review==="a-verifier"?' selected':'')+'>À vérifier</option><option value="revue-locale-declaree"'+(options.review==="revue-locale-declaree"?' selected':'')+'>Revue locale déclarée</option><option value="autorise-publication"'+(options.review==="autorise-publication"?' selected':'')+'>Accord de publication enregistré</option></select>'+
-      '<button type="submit" class="btn-secondary">Rechercher</button><button type="reset" class="btn-secondary">Effacer les filtres</button></form>'+
+      '<button type="submit" class="btn-secondary">Rechercher</button><button type="button" class="btn-secondary" data-an-dutu-catalog-clear>Effacer les filtres</button></form>'+
       '<p class="setting-info" role="status" aria-live="polite">'+visible.length+' fiche(s) affichée(s) sur '+count+'. Recherche et filtres effectués sur cet appareil.</p>'+
       '<button type="button" class="btn-secondary" data-an-dutu-export'+(count?'':' disabled')+'>Exporter mes brouillons (JSON)</button> '+
       '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>'+
@@ -372,7 +372,13 @@
     if (contributionNode) {
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
-      if(list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
+      let catalogFilters={query:"",category:"",review:""};
+      function renderCatalog() {
+        if(!list) return;
+        list.innerHTML=renderContributionList(readContributions(storage),catalogFilters);
+        refreshMediaRows();
+      }
+      if(list) renderCatalog();
       function refreshMediaRows() {
         const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
         const indexedDB=doc.defaultView && doc.defaultView.indexedDB;
@@ -469,13 +475,15 @@
           const result=importContributions(storage, await file.text());
           if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
             result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
-          if(list) list.innerHTML=renderContributionList(readContributions(storage));
+          if(list) renderCatalog();
         } catch {
           if(status) status.textContent="Lecture impossible. La sauvegarde n'a pas été modifiée.";
         }
         importInput.value="";
       });
       contributionNode.addEventListener("click",async event=>{
+        const clearCatalog=event.target.closest("[data-an-dutu-catalog-clear]");
+        if(clearCatalog) { catalogFilters={query:"",category:"",review:""}; renderCatalog(); return; }
         const reviewButton=event.target.closest("[data-an-dutu-review]");
         const publicationButton=event.target.closest("[data-an-dutu-publication]");
         if(reviewButton || publicationButton){
@@ -564,7 +572,7 @@
           const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
           if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
           const result=deleteContribution(storage,id);
-          if(result.deleted&&list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
+          if(result.deleted&&list) { renderCatalog(); }
         }
       });
       contributionNode.addEventListener("input",event=>{
@@ -575,6 +583,13 @@
         if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
       });
       contributionNode.addEventListener("submit",event=>{
+        if(event.target.matches("[data-an-dutu-catalog-filter]")) {
+          event.preventDefault();
+          const form=event.target;
+          catalogFilters={query:form.query.value.slice(0,120),category:form.category.value,review:form.review.value};
+          renderCatalog();
+          return;
+        }
         if(event.target.id!=="an-dutu-contribution-form") return;
         event.preventDefault();
         const value={
