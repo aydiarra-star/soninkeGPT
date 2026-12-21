@@ -197,12 +197,15 @@
 
   function assessmentProgressKey(stage) {
     if (!stage || !stage.id || !Array.isArray(stage.questions)) return "";
-    const snapshot = JSON.stringify(stage.questions.map(question => ({
+    const snapshot = JSON.stringify({
+      threshold: Number(stage.threshold) || 0,
+      questions: stage.questions.map(question => ({
       id: question.id || "",
       prompt: question.prompt || "",
       expected: question.expected || "",
       options: Array.isArray(question.options) ? question.options : []
-    })));
+      }))
+    });
     // Empreinte déterministe : une modification du questionnaire invalide
     // uniquement la note de cette version, sans effacer les autres étapes.
     let hash = 2166136261;
