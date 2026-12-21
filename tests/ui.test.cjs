@@ -269,7 +269,7 @@ assert(closeAllModalsSource.includes('$("#academy-btn")?.setAttribute("aria-expa
   'La fermeture globale doit réinitialiser aria-expanded du bouton Académie');
 assert(closeAllModalsSource.includes('syncNavActiveState()'),
   'La fermeture globale doit synchroniser les états de navigation');
-assert(closeAllModalsSource.includes('$(".modal-overlay.visible")'),
+assert(closeAllModalsSource.includes('$$(".modal-overlay.visible")'),
   'La fermeture globale doit parcourir toutes les fenêtres visibles, pas un seul élément DOM');
 const academyScript = fs.readFileSync('academy.js', 'utf8');
 assert(academyScript.includes('$("#academy-close")?.focus()'),
