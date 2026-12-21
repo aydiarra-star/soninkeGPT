@@ -480,16 +480,16 @@ const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki',
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
 
 /* 7. Les scripts de l’Académie doivent utiliser les ressources runtime actualisées. */
-const academyMainScript = html.match(/<script src="academy\\.js\\?v=([^"]+)"/);
-const academyPracticeScript = html.match(/<script src="academy-practice\\.js\\?v=([^"]+)"/);
+const academyMainScript = html.match(/<script src="academy\.js\\?v=([^"]+)"/);
+const academyPracticeScript = html.match(/<script src="academy-practice\.js\\?v=([^"]+)"/);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
 assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
-assert.equal((html.match(/<script src="academy\\.js\\?v=/g) || []).length, 1,
+assert.equal((html.match(/<script src="academy\.js\\?v=/g) || []).length, 1,
   'Le script principal de l’Académie doit être chargé une seule fois');
-assert.equal((html.match(/<script src="academy-practice\\.js\\?v=/g) || []).length, 1,
+assert.equal((html.match(/<script src="academy-practice\.js\\?v=/g) || []).length, 1,
   'Le script d’exercices de l’Académie doit être chargé une seule fois');
 
