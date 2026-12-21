@@ -485,6 +485,7 @@ for (const category of ['histoire','memoire','culture','aujourdhui']) {
 }
 assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-6"'), 'Le module An Dutu doit être chargé');
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-6"'), 'Le module de médias doit être chargé avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
