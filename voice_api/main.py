@@ -381,7 +381,10 @@ def _voice_groq_transcribe(data: bytes, filename: str, content_type: str, langua
         print(f"Groq transcription provider error: {type(exc).__name__}")
         raise HTTPException(status_code=502, detail="La transcription française/anglaise a échoué.") from None
     if not transcript:
-        raise HTTPException(status_code=422, detail="Aucune transcription exploitab
+        raise HTTPException(status_code=422, detail="Aucune transcription exploitable.")
+    return transcript
+
+
 VALIDATED_LEXICON_STATUSES = {
     "valide_par_referent_linguistique",
     "valide_par_referent",
