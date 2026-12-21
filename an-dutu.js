@@ -144,6 +144,33 @@
     catch { return { saved: false, errors: ["Enregistrement impossible sur cet appareil."] }; }
     return { saved: true, record, count: items.length + 1 };
   }
+  function updateContribution(storage, id, input) {
+    const checked = validateContribution(input);
+    if (!checked.valid) return { updated: false, errors: checked.errors };
+    const items = readContributions(storage), index = items.findIndex(item => item.id === id);
+    if (index < 0) return { updated: false, errors: ["Brouillon introuvable sur cet appareil."] };
+    const next = items.slice();
+    next[index] = { ...next[index], ...checked.contribution, status: "brouillon-local" };
+    try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify(next)); }
+    catch { return { updated: false, errors: ["Modification impossible sur cet appareil."] }; }
+    return { updated: true, record: next[index] };
+  }
+  function deleteContribution(storage, id) {
+    const items = readContributions(storage);
+    if (!items.some(item => item.id === id)) return { deleted: false, count: items.length };
+    const next = items.filter(item => item.id !== id);
+    try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify(next)); }
+    catch { return { deleted: false, count: items.length }; }
+    return { deleted: true, count: next.length };
+  }
+  function exportContributions(items) {
+    const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
+      id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
+      place: item.place, period: item.period, createdAt: String(item.createdAt || ""),
+      status: "brouillon-local", publicationConsent: item.publicationConsent === true
+    }));
+    return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
+  }
   function renderContributionForm() {
     return '<section class="an-dutu-contribute"><h4>Transmettre une mémoire</h4>' +
       '<p class="setting-info">Déposez un récit, une recette ou un savoir-faire. Le contenu reste sur cet appareil : rien n’est envoyé ni publié automatiquement.</p>' +
@@ -160,8 +187,10 @@
   }
   function renderContributionList(items) {
     if (!items.length) return '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
-    return '<h5>Mes brouillons locaux (' + items.length + ')</h5><ul>' + items.map(item =>
-      '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) + ' · En attente de vérification, non publié.</li>'
+    return '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + items.length + ')</h5>' +
+      '<button type="button" class="btn-secondary" data-an-dutu-export>Exporter mes brouillons</button></div><ul>' + items.map(item =>
+      '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
+      ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
     ).join("") + '</ul>';
   }
 
@@ -216,6 +245,21 @@
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
       if(list) list.innerHTML=renderContributionList(readContributions(storage));
+      contributionNode.addEventListener("click",event=>{
+        const exportButton=event.target.closest("[data-an-dutu-export]");
+        if(exportButton){
+          const payload=exportContributions(readContributions(storage));
+          const blob=new Blob([payload],{type:"application/json;charset=utf-8"});
+          const url=URL.createObjectURL(blob),link=doc.createElement("a");
+          link.href=url;link.download="an-dutu-brouillons-locaux.json";link.click();URL.revokeObjectURL(url);
+          return;
+        }
+        const deleteButton=event.target.closest("[data-an-dutu-delete]");
+        if(deleteButton){
+          const result=deleteContribution(storage,deleteButton.dataset.anDutuDelete);
+          if(result.deleted&&list)list.innerHTML=renderContributionList(readContributions(storage));
+        }
+      });
       contributionNode.addEventListener("submit",event=>{
         if(event.target.id!=="an-dutu-contribution-form") return;
         event.preventDefault();
@@ -247,5 +291,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
 });
