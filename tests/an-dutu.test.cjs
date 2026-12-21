@@ -79,7 +79,7 @@ assert.deepEqual(anDutu.scanContributionPrivacy({story:"Voir https://example.org
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"]);
 assert.equal(anDutu.scanContributionPrivacy({story:"Contact personne@example.org"}).hasPotentialPersonalData, true);
 assert.doesNotMatch(anDutu.renderContributionForm(), /personne@example\.org|https:\/\//, "Le formulaire ne doit contenir aucune donnée personnelle ni URL de contrôle");
-const memoryStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
+const memoryStorage = { data:new Map(), getItem(key){return this.data.has(key)?this.data.get(key):null;}, setItem(key,value){this.data.set(key,value);}, removeItem(key){this.data.delete(key);} };
 assert.equal(anDutu.saveContribution(memoryStorage,validMemory).saved,true);
 assert.equal(anDutu.readContributions(memoryStorage).length,1);
 assert.equal(anDutu.readContributions(memoryStorage)[0].publicationConsent,false);
