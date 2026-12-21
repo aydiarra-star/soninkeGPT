@@ -41,8 +41,10 @@ assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "express
   "Une expression ne devient pas avancée sur sa seule longueur ou catégorie.");
 assert.equal(academy.classifyEntry({ soninke: "phrase de quatre mots", categorie: "expression" }), "elementaire",
   "Une phrase longue ne devient pas maîtrise sans validation pédagogique explicite.");
-assert.equal(academy.classifyEntry({ soninke: "expression attestée", categorie: "expression", niveau: "avance" }), "avance");
-assert.equal(academy.classifyEntry({ soninke: "proverbe attesté", categorie: "proverbe", niveau_academie: "maitrise" }), "maitrise");
+assert.equal(academy.classifyEntry({ soninke: "expression attestée", categorie: "expression", niveau: "avance" }), "elementaire",
+  "Une déclaration de niveau non inscrite au registre ne débloque pas Avancé.");
+assert.equal(academy.classifyEntry({ soninke: "proverbe attesté", categorie: "proverbe", niveau_academie: "maitrise" }), "elementaire",
+  "Une déclaration de niveau non inscrite au registre ne débloque pas Maîtrise.");
 
 
 const activityItem = { form: "an wouydiom", french: "bonjour", category: "expression" };
