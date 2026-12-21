@@ -8,13 +8,41 @@
 
   const LEVELS = ["debutant", "elementaire", "intermediaire", "avance", "maitrise"];
   const LEVEL_LABELS = {
-    debutant: "Débutant", elementaire: "Élémentaire",
-    intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise"
+    debutant: "Débutant",
+    elementaire: "Élémentaire",
+    intermediaire: "Intermédiaire",
+    avance: "Avancé",
+    maitrise: "Maîtrise"
   };
 
   // Plans pédagogiques des niveaux suivants : objectifs et séquences de travail,
   // sans fabriquer de formes soninké. Les leçons détaillées dépendront du corpus validé.
   const LEVEL_PATHWAYS = [
+    {
+      id: "debutant",
+      purpose: "Acquérir les premiers repères de lecture, de compréhension et d’expression en soninké à partir des contenus de référence disponibles.",
+      units: [
+        "Découvrir les cinq voyelles et les vingt-et-une consonnes de l’alphabet de référence",
+        "Distinguer les graphèmes ɲ et ŋ et connaître la notation ñ lorsqu’elle est utilisée",
+        "Lire des syllabes et des formes attestées en respectant les voyelles longues et les consonnes doubles",
+        "Reconnaître les nombres documentés et leurs formes principales, sans évaluer le zéro à confirmer",
+        "Découvrir les premières situations de communication à partir des formulations réellement validées",
+        "Réviser les leçons, vérifier les acquis et identifier les points à retravailler"
+      ],
+      skills: [
+        "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
+        "Lire des formes du corpus sans confondre les variantes ni généraliser les correspondances",
+        "Associer les valeurs numériques aux formes principales évaluables",
+        "Comprendre les premières expressions et formulations uniquement lorsqu’elles sont attestées"
+      ],
+      entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
+      completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
+      successCriteria: [
+        "Obtenir au moins 80 % à chaque étape d’évaluation disponible, en commençant par l’alphabet puis la numération confirmée.",
+        "Reconnaître les graphèmes et lire les formes étudiées en s’appuyant sur les repères et audios de référence disponibles.",
+        "Distinguer les formes principales, les variantes documentées et les éléments explicitement laissés à confirmer."
+      ]
+    },
     {
       id: "elementaire",
       purpose: "Consolider les bases et commencer à communiquer dans des situations familières.",
@@ -33,7 +61,12 @@
         "Lire un court texte en repérant les mots déjà étudiés"
       ],
       entry: "Avoir acquis les fondamentaux du parcours débutant et pouvoir reconnaître les formes essentielles.",
-      completion: "Réussir des évaluations de vocabulaire, de compréhension et de production simple, puis une mise en situation fondée sur des dialogues validés."
+      completion: "Réussir des évaluations de vocabulaire, de compréhension et de production simple, puis une mise en situation fondée sur des dialogues validés.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations lexicales proposées, dans les deux sens lorsque les traductions sont non ambiguës.",
+        "Comprendre un court support composé uniquement de formes et de modèles validés.",
+        "Réaliser une courte interaction guidée sans aide sur les éléments déjà étudiés."
+      ]
     },
     {
       id: "intermediaire",
@@ -53,7 +86,12 @@
         "Produire un court récit en s’appuyant sur des modèles vérifiés"
       ],
       entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
-      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent."
+      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations lexicales et de compréhension effectivement disponibles.",
+        "Repérer correctement les structures grammaticales uniquement lorsqu’elles sont documentées et enseignées.",
+        "Produire un court récit guidé à partir de modèles linguistiques validés."
+      ]
     },
     {
       id: "avance",
@@ -73,7 +111,12 @@
         "Reformuler un message sans en perdre le sens"
       ],
       entry: "Maîtriser les structures intermédiaires et comprendre des textes suivis.",
-      completion: "Réussir des tâches de compréhension approfondie, de reformulation et d’expression contextualisée à partir de contenus validés."
+      completion: "Réussir des tâches de compréhension approfondie, de reformulation et d’expression contextualisée à partir de contenus validés.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations avancées réellement alimentées par des entrées explicitement validées à ce niveau.",
+        "Justifier une reformulation par le sens et le contexte documentés, sans substituer une variante non confirmée.",
+        "Adapter une production à la situation lorsque des modèles authentifiés sont disponibles."
+      ]
     },
     {
       id: "maitrise",
@@ -93,7 +136,12 @@
         "Traduire ou reformuler en préservant le sens et le registre"
       ],
       entry: "Avoir validé les compétences avancées de compréhension, d’expression et de reformulation.",
-      completion: "Présenter un dossier final combinant compréhension approfondie, expression orale, rédaction et traduction contextualisée."
+      completion: "Présenter un dossier final combinant compréhension approfondie, expression orale, rédaction et traduction contextualisée.",
+      successCriteria: [
+        "Obtenir au moins 80 % aux évaluations de maîtrise constituées exclusivement de contenus validés à ce niveau.",
+        "Démontrer une compréhension autonome sur des supports authentifiés et suffisamment documentés.",
+        "Présenter une production orale ou écrite et une reformulation contextualisée évaluées humainement."
+      ]
     }
   ];
 
@@ -629,36 +677,92 @@
       .replace(/[’‘]/g, "'").replace(/[-_]+/g, " ").replace(/\s+/g, " ");
   }
 
-  function classifyEntry(entry) {
+  function isCalendarDate(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const [year, month, day] = value.split("-").map(Number);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return date.getUTCFullYear() === year
+      && date.getUTCMonth() === month - 1
+      && date.getUTCDate() === day;
+  }
+
+  function hasValidatedLevelAssignment(entry, assignment) {
+    return Boolean(entry && entry.id != null && assignment
+      && String(assignment.entryId) === String(entry.id)
+      && ["avance", "maitrise"].includes(assignment.level)
+      && assignment.status === "valide_par_referent"
+      && typeof assignment.evidence === "string" && assignment.evidence.trim()
+      && isCalendarDate(assignment.reviewedAt));
+  }
+
+  function classifyEntry(entry, assignment) {
     const form = String(entry && (entry.soninke || entry.snk) || "").trim();
-    const tokens = form.split(/[\s-]+/).filter(Boolean);
     const category = String(entry && entry.categorie || "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
 
-    // Progression structurelle : les formes attestées restent prioritaires.
-    // Les expressions longues arrivent après le vocabulaire et la grammaire.
-    if (tokens.length >= 4 || /proverbe|locution_complexe|phrase_complexe/.test(category)) return "maitrise";
-    if (tokens.length >= 2 || /expression|syntagme|forme_composee/.test(category)) return "avance";
+    // Avancé et Maîtrise nécessitent une décision pédagogique référencée,
+    // séparée du statut linguistique et du lexique source.
+    if (hasValidatedLevelAssignment(entry, assignment)) return assignment.level;
+
+    const declared = String(entry && (
+      entry.niveauAcademie || entry.niveau_academie || entry.niveau || entry.level
+    ) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
+    const declaredLevels = {
+      debutant: "debutant", elementaire: "elementaire",
+      intermediaire: "intermediaire"
+    };
+    if (declaredLevels[declared]) return declaredLevels[declared];
+    // Une ancienne métadonnée "avance/maitrise" n'est pas suffisante seule.
+    if (declared === "avance" || declared === "maitrise") return "elementaire";
 
     if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
     if (/verbe_gerondif|nom_d_action|adverbe|conjonction|postposition|particule|determinant|marqueur|quantitatif|predicatif/.test(category)) return "intermediaire";
     if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) {
-      return form.length <= 5 ? "debutant" : "elementaire";
+      // La longueur graphique d'une forme ne mesure pas sa difficulté
+      // pédagogique : sans niveau déclaré, ne pas la promouvoir en Débutant.
+      return "elementaire";
     }
-    return form.length <= 5 ? "elementaire" : "intermediaire";
+    return "elementaire";
   }
 
   function academyEntryStatusEligible(entry) {
-    const status = String(entry && (entry.statut || entry.status) || "");
-    // Certains statuts ambigus n'étaient pas reconnus par le filtre global
-    // d'attestation. L'Académie les écarte explicitement sans modifier le chatbot.
-    return !/(non_resolu|a_concilier|probable_non_validee|non_attestee|a_reexaminer|hypothese_lexicale_a_valider)/i.test(status);
+    const raw = String(entry && (entry.statut || entry.status) || "").trim();
+    // Les lignes du lexique source (identifiées par id) doivent porter une
+    // décision linguistique positive. Les statuts candidats ou mixtes restent
+    // exclus, même si une autre étiquette du même champ est favorable.
+    // Les entrées sans id correspondent notamment aux phrases ajoutées depuis
+    // le livret : leur attestation indépendante reste contrôlée par attest().
+    if (!raw) return !(entry && entry.id != null && String(entry.id).trim());
+    const allowed = new Set([
+      "valide_par_referent",
+      "valide_par_referent_linguistique",
+      "fourni_par_referent",
+      "validation_referent_utilisateur"
+    ]);
+    const statuses = raw.toLocaleLowerCase("fr").split(/[;,|]/)
+      .map(value => value.trim()).filter(Boolean);
+    return statuses.length > 0 && statuses.every(status => allowed.has(status));
   }
 
-  function buildLessons(entries, attest) {
+  function buildLessons(entries, attest, levelRegistry) {
     const seen = new Set();
     const eligible = [];
+    // Un identifiant ne peut recevoir qu'une seule décision pédagogique.
+    // En cas de doublon (même niveau ou niveaux contradictoires), on bloque
+    // toute affectation plutôt que de dépendre de l'ordre du fichier.
+    const assignmentGroups = new Map();
+    for (const assignment of Array.isArray(levelRegistry && levelRegistry.assignments)
+      ? levelRegistry.assignments : []) {
+      if (!assignment || assignment.entryId == null) continue;
+      const id = String(assignment.entryId);
+      if (!assignmentGroups.has(id)) assignmentGroups.set(id, []);
+      assignmentGroups.get(id).push(assignment);
+    }
+    const assignments = new Map([...assignmentGroups.entries()]
+      .filter(([, group]) => group.length === 1)
+      .map(([id, group]) => [id, group[0]]));
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
@@ -670,7 +774,7 @@
       seen.add(key(form));
       eligible.push({
         form, french, category: String(entry.categorie || "vocabulaire"),
-        level: classifyEntry(entry), source: "corpus"
+        level: classifyEntry(entry, assignments.get(String(entry.id))), source: "corpus"
       });
     }
     const order = Object.fromEntries(LEVELS.map((level, index) => [level, index]));
@@ -716,6 +820,15 @@
       if (target.every((token, offset) => source[start + offset] === token)) return true;
     }
     return false;
+  }
+
+  // Le programme affiché ici est le parcours Débutant : ses fiches ne doivent
+  // jamais importer des entrées Élémentaire/Intermédiaire/Avancé/Maîtrise.
+  // Les évaluations de chaque niveau utilisent leurs propres listes séparées.
+  function getBeginnerCurriculumItems(levels) {
+    const beginner = (Array.isArray(levels) ? levels : [])
+      .find(level => level && level.id === "debutant");
+    return beginner && Array.isArray(beginner.items) ? beginner.items : [];
   }
 
   function matchCurriculumItems(lesson, items) {
@@ -893,7 +1006,7 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, getBeginnerCurriculumItems, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -975,9 +1088,8 @@
     const core = globalThis.SoninkeAcademyCore;
     const lesson = core.BEGINNER_CURRICULUM.find(item => item.id === activeCurriculumId);
     if (!lesson) return "";
-    const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
-    const sourceItems = core.CURRICULUM_FORM_SETS[lesson.id]
-      ? lessons.flatMap(level => level.items) : beginnerItems;
+    const beginnerItems = globalThis.SoninkeAcademyCore.getBeginnerCurriculumItems(lessons);
+    const sourceItems = beginnerItems;
     const matched = core.matchCurriculumItems(lesson, sourceItems);
     const moduleId = lesson.id === "numbers" ? "numbers"
       : lesson.id === "identity" ? "names"
@@ -1070,9 +1182,8 @@
         <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
         <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
-          const beginnerItems = (lessons.find(level => level.id === "debutant") || { items: [] }).items;
-          const sourceItems = globalThis.SoninkeAcademyCore.CURRICULUM_FORM_SETS[lesson.id]
-            ? lessons.flatMap(level => level.items) : beginnerItems;
+          const beginnerItems = globalThis.SoninkeAcademyCore.getBeginnerCurriculumItems(lessons);
+          const sourceItems = beginnerItems;
           const count = globalThis.SoninkeAcademyCore.matchCurriculumItems(lesson, sourceItems).length;
           return `<li><button type="button" class="btn-secondary academy-curriculum-choice" data-curriculum-lesson="${esc(lesson.id)}" data-curriculum-forms="${count}" aria-pressed="${lesson.id === activeCurriculumId}"><span>${lesson.order}. ${esc(lesson.title)}</span><small>${count ? `${count} formes disponibles` : "Contenu à compléter"}</small></button><p>${esc(lesson.objective)}</p></li>`;
         }).join("")}</ol>
@@ -1101,6 +1212,7 @@
       <p class="setting-info">${availableCount} forme(s) du corpus validé actuellement disponible(s) dans cette catégorie. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes.</p>
       <h4>Parcours prévu</h4><ol>${list(pathway.units)}</ol>
       <h4>Compétences visées</h4><ul>${list(pathway.skills)}</ul>
+      <h4>Critères de réussite</h4><ul>${list(pathway.successCriteria || [])}</ul>
       <p class="setting-info"><strong>Prérequis :</strong> ${esc(pathway.entry)}</p>
       <p class="setting-info"><strong>Validation du niveau :</strong> ${esc(pathway.completion)}</p>
       <p class="setting-info">Les séquences linguistiques détaillées seront ouvertes progressivement, uniquement lorsque les formes, exemples et audios nécessaires auront été validés. Le passage au niveau suivant ne sera pas automatique.</p>
@@ -1389,8 +1501,11 @@
       })) : [];
       const entries = state.entries.concat(phraseEntries);
       lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, form =>
-        typeof attestationOf === "function" ? attestationOf(form) : null
+        typeof attestationOf === "function" ? attestationOf(form) : null,
+        globalThis.SoninkeAcademyLevelRegistry
       );
+      // Expose uniquement les leçons déjà filtrées par les contrôles d’attestation.
+      globalThis.SoninkeAcademyLessons = lessons;
       renderLessons();
       buildQuiz();
       updateProgress();

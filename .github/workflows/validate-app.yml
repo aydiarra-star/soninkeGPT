@@ -9,6 +9,7 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
@@ -27,6 +28,7 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
@@ -57,6 +59,7 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check academy-level-registry.js
           node --check academy-practice.js
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
