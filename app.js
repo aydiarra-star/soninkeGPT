@@ -1596,6 +1596,7 @@ function lookupTerm(term) {
       ...snk.split(/\s+/),
       ...frFull.split(/[\s,;()/']+/),
       ...frBare.split(/[\s,;()/']+/),
+      ...synonyms.flatMap((v) => v.split(/\s+/)),
       ...variants.flatMap((v) => v.split(/\s+/)),
     ].filter(Boolean);
 
