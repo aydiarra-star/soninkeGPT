@@ -74,7 +74,9 @@ assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify({format:"
 const badBackup = {format:"soninkegpt-an-dutu-local-v1",contributions:[{...validMemory,id:"<img>",title:"X"}]};
 assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify(badBackup)).imported, 0);
 const duplicateBackup = {format:"soninkegpt-an-dutu-local-v1",contributions:[...exported.contributions,...exported.contributions]};
-assert.equal(anDutu.importContributions(restoreStorage, JSON.stringify(duplicateBackup)).imported, 1);
+const duplicateRestore = anDutu.importContributions(restoreStorage, JSON.stringify(duplicateBackup));
+assert.equal(duplicateRestore.imported, 0);
+assert.equal(duplicateRestore.skipped, 2);
 assert.equal(anDutu.readContributions(restoreStorage).length, 1);
 assert.equal(anDutu.importContributions(restoreStorage, "x".repeat(1000001)).imported, 0);
 const quotaStorage = {getItem(){return null;},setItem(){throw new Error("quota");}};
