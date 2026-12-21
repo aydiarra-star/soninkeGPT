@@ -276,11 +276,16 @@
     return toolbar + '<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>' + items.map(item => {
       const reviewed = item.editorialReview === "revue-locale-declaree";
       const authorized = reviewed && item.publicationAuthorized === true;
-      return '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
+      return '<li data-an-dutu-item="' + escapeHtml(item.id) + '"><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
       ' · Brouillon local, non publié. <span>' + (reviewed ? 'Revue locale déclarée' : 'À vérifier') + '</span> · <span>' + (authorized ? 'Accord explicite de publication enregistré' : 'Publication non autorisée') + '</span> ' +
       '<button type="button" class="btn-secondary" data-an-dutu-review="' + escapeHtml(item.id) + '" data-reviewed="' + (reviewed ? 'true' : 'false') + '">' + (reviewed ? 'Annuler la revue locale' : 'Déclarer la revue locale') + '</button> ' +
       (reviewed ? '<button type="button" class="btn-secondary" data-an-dutu-publication="' + escapeHtml(item.id) + '" data-authorized="' + (authorized ? 'true' : 'false') + '">' + (authorized ? 'Retirer l’accord enregistré' : 'Enregistrer l’accord explicite') + '</button> ' : '') +
-      '<button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>';
+      '<button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button>' +
+      '<div class="an-dutu-media-tools"><label><input type="checkbox" data-an-dutu-media-consent> J’autorise le stockage local du média sélectionné pour ce brouillon.</label>' +
+      '<label for="an-dutu-media-' + escapeHtml(item.id) + '">Ajouter une photo ou un témoignage audio</label>' +
+      '<input id="an-dutu-media-' + escapeHtml(item.id) + '" type="file" data-an-dutu-media-file accept="image/jpeg,image/png,image/webp,audio/webm,audio/ogg,audio/mp4,audio/mpeg,audio/wav,audio/x-wav">' +
+      '<p role="status" aria-live="polite" data-an-dutu-media-status>Un média maximum par fiche. Les fichiers ne sont pas inclus dans la sauvegarde JSON.</p>' +
+      '<button type="button" class="btn-secondary" data-an-dutu-media-remove hidden>Supprimer le média local</button></div></li>';
     }).join("") + '</ul>';
   }
 
@@ -334,7 +339,22 @@
     if (contributionNode) {
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
-      if(list) list.innerHTML=renderContributionList(readContributions(storage));
+      if(list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
+      function refreshMediaRows() {
+        const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
+        const indexedDB=doc.defaultView && doc.defaultView.indexedDB;
+        if(!mediaApi || !indexedDB || !list) return;
+        list.querySelectorAll("[data-an-dutu-item]").forEach(async row=>{
+          const recordId=row.dataset.anDutuItem;
+          const metadata=await mediaApi.getAttachment(indexedDB,recordId);
+          const status=row.querySelector("[data-an-dutu-media-status]");
+          const remove=row.querySelector("[data-an-dutu-media-remove]");
+          if(metadata && status) {
+            status.textContent=(metadata.kind==="image" ? "Photo" : "Audio") + " enregistré localement : " + metadata.name + " (" + mediaApi.formatSize(metadata.size) + "). Non transmis.";
+            if(remove) remove.hidden=false;
+          }
+        });
+      }
       function updateStructuredFields() {
         const category=contributionNode.querySelector("#an-dutu-contribution-category").value;
         const recipe=contributionNode.querySelector("#an-dutu-recipe-fields");
@@ -343,7 +363,31 @@
         if(knowhow) knowhow.hidden=!(category==="coiffure" || category==="artisanat");
       }
       updateStructuredFields();
+      refreshMediaRows();
       contributionNode.addEventListener("change", async event => {
+        if(event.target && event.target.matches("[data-an-dutu-media-file]")) {
+          const fileInput=event.target, file=fileInput.files && fileInput.files[0], row=fileInput.closest("[data-an-dutu-item]");
+          const status=row && row.querySelector("[data-an-dutu-media-status]");
+          const consent=row && row.querySelector("[data-an-dutu-media-consent]");
+          const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
+          if(!file || !row) return;
+          if(!consent || !consent.checked) {
+            if(status) status.textContent="Cochez d’abord le consentement spécifique au stockage local de ce média.";
+            fileInput.value="";
+            return;
+          }
+          if(!mediaApi) {
+            if(status) status.textContent="Le module de stockage média n’est pas disponible. Aucun fichier n’a été enregistré.";
+            fileInput.value="";
+            return;
+          }
+          const result=await mediaApi.saveAttachment(doc.defaultView && doc.defaultView.indexedDB,row.dataset.anDutuItem,file);
+          if(status) status.textContent=result.saved ? "Média enregistré sur cet appareil uniquement. Aucun transfert ni publication." : result.error;
+          const remove=row.querySelector("[data-an-dutu-media-remove]");
+          if(remove) remove.hidden=!result.saved;
+          fileInput.value="";
+          return;
+        }
         if(event.target && event.target.id === "an-dutu-contribution-category") {
           updateStructuredFields();
           return;
@@ -414,10 +458,25 @@
           contributionNode.querySelector("#an-dutu-contribution-title").focus();
           return;
         }
+        const mediaRemove=event.target.closest("[data-an-dutu-media-remove]");
+        if(mediaRemove) {
+          const row=mediaRemove.closest("[data-an-dutu-item]");
+          const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
+          if(row && mediaApi) {
+            const result=await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,row.dataset.anDutuItem);
+            const status=row.querySelector("[data-an-dutu-media-status]");
+            if(status) status.textContent=result.deleted ? "Média supprimé de cet appareil." : (result.error || "Suppression impossible.");
+            if(result.deleted) mediaRemove.hidden=true;
+          }
+          return;
+        }
         const deleteButton=event.target.closest("[data-an-dutu-delete]");
         if(deleteButton){
-          const result=deleteContribution(storage,deleteButton.dataset.anDutuDelete);
-          if(result.deleted&&list)list.innerHTML=renderContributionList(readContributions(storage));
+          const id=deleteButton.dataset.anDutuDelete;
+          const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
+          if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
+          const result=deleteContribution(storage,id);
+          if(result.deleted&&list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
         }
       });
       contributionNode.addEventListener("input",event=>{
