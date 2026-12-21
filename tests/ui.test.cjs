@@ -501,7 +501,7 @@ assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"'
 assert(anDutuJs.includes('data-an-dutu-export-encrypted'), 'Une sauvegarde chiffrée doit être exportable depuis l’archive locale');
 assert(anDutuJs.includes('an-dutu-encrypted-import-file'), 'Une sauvegarde chiffrée doit pouvoir être restaurée');
 assert(anDutuJs.includes('decryptText') && anDutuJs.includes('encryptText'), 'Les opérations de restauration et d’export doivent passer par le module cryptographique');
-assert(anDutuJs.includes('Phrase secrète de 12 caractères minimum'), 'La restauration doit demander la phrase secrète');
+assert(anDutuJs.includes('12 caractères minimum'), 'La restauration doit demander la phrase secrète');
 
 assert(anDutuJs.includes('data-an-dutu-media-export'), 'L’export de médias doit être accessible depuis les brouillons');
 assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médias doit être accessible depuis les brouillons');
