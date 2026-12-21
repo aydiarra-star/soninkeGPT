@@ -19,6 +19,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
 from pydantic import BaseModel, Field
 
+try:
+    from .grammar_memory import retrieve_grammar_context
+except ImportError:  # Tests may run with voice_api as the working directory.
+    from grammar_memory import retrieve_grammar_context
+
 APP_NAME = "SoninkeGPT Voice API"
 MAX_AUDIO_BYTES = int(os.getenv("MAX_AUDIO_BYTES", str(20 * 1024 * 1024)))
 MAX_CHAT_MESSAGE_CHARS = int(os.getenv("MAX_CHAT_MESSAGE_CHARS", "4000"))
@@ -124,13 +129,19 @@ def chat(request: ChatRequest):
         )
 
     context_block = request.corpus_context.strip()
+    grammar_block = retrieve_grammar_context(user_message) if request.mode == "general" else ""
+    combined_context = "\n\n".join(part for part in (grammar_block, context_block) if part)
+    combined_context = combined_context[:MAX_CORPUS_CONTEXT_CHARS]
     system_prompt = mode_instructions
-    if context_block:
-        system_prompt += "\n\nContexte récupéré du corpus local (données, statuts et provenance) :\n" + context_block
+    if combined_context:
+        system_prompt += (
+            "\n\nContexte linguistique interne récupéré. Ne cite jamais de source, de référence, "
+            "d'URL ni de provenance à l'utilisateur :\n" + combined_context
+        )
     else:
         system_prompt += (
-            "\n\nAucun contexte du corpus n'a été fourni pour ce tour. Ne prétends pas avoir consulté "
-            "le lexique local et n'affirme pas qu'une forme soninkée est validée."
+            "\n\nAucun contexte lexical ou grammatical local n'a été fourni pour ce tour. "
+            "Ne prétends pas avoir consulté le lexique local et n'affirme pas qu'une forme soninkée est validée."
         )
 
     # Keep only the most recent bounded history; validate roles and content via Pydantic.
@@ -226,6 +237,7 @@ def chat(request: ChatRequest):
         "web_search_enabled": web_search_enabled,
         "provider_used": provider_used,
         "corpus_context_used": bool(context_block),
+        "grammar_context_used": bool(grammar_block),
         "degraded": bool(failures or search_warning),
         "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning] if part),
     }
