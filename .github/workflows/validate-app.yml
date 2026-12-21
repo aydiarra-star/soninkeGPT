@@ -88,7 +88,7 @@ jobs:
         run: |
           npm init -y
           npm install --no-save playwright@1.57.0
-          npx playwright install --with-deps chromium
+          npx playwright install chromium
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
