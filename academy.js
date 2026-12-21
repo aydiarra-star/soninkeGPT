@@ -1163,7 +1163,10 @@
     if (typeof closeSidebar === "function") closeSidebar();
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");
-    $("#academy-btn")?.setAttribute("aria-expanded", "true");
+    const academyButton = $("#academy-btn");
+    academyButton?.setAttribute("aria-expanded", "true");
+    academyButton?.classList.add("active");
+    if (typeof syncNavActiveState === "function") syncNavActiveState();
     renderLessons();
   }
 
@@ -1275,12 +1278,16 @@
       $("#academy-modal")?.classList.remove("visible");
       $("#academy-modal")?.setAttribute("aria-hidden", "true");
       button.setAttribute("aria-expanded", "false");
+      button.classList.remove("active");
+      if (typeof syncNavActiveState === "function") syncNavActiveState();
     });
     $("#academy-modal")?.addEventListener("click", event => {
       if (event.target.id === "academy-modal") {
         event.currentTarget.classList.remove("visible");
         event.currentTarget.setAttribute("aria-hidden", "true");
         button.setAttribute("aria-expanded", "false");
+        button.classList.remove("active");
+        if (typeof syncNavActiveState === "function") syncNavActiveState();
       }
     });
     document.querySelectorAll("[data-academy-level]").forEach(levelButton => {
