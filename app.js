@@ -26,6 +26,7 @@ const REVUE_DICT_URL = "data/source/reports/revue-enrichissement-dictionnaire-so
 const RENVOIS_URL = "data/source/reports/controle-renvois-dictionnaire-soninke-2026-10-21.csv";
 
 const GUARD_URL = "data/validation/non-soninke-forms.json";
+const PROVERBS_URL = "data/validation/proverbes-devinettes.json";
 const VOICE_MEMORY_URL = "data/voice-memory.json";
 
 const STORAGE_KEY = "soninkegpt_conversations";
@@ -67,6 +68,9 @@ const state = {
   referenceVoice: { model: "", references: [], count: 0 },
   guard: new Set(),
   guardInfo: [],
+  proverbs: [],
+  proverbSources: [],
+  proverbCursor: 0,
   favorites: [],
   favoriteFilter: "all",
   level: "debutant",
@@ -2784,6 +2788,134 @@ function formatRichTermResponse(term, lk, pb, direction) {
   return unknownAnswer(term);
 }
 
+// ── Proverbes (taali) et devinettes (gunanŋe) sourcés ──
+// Chaque énoncé provient d'une source publiée (data/validation/proverbes-devinettes.json).
+// Le statut de validation d'un énoncé reste distinct de celui du lexique :
+// l'énoncé est cité, sa glose française est celle de la source et reste à vérifier.
+function proverbAttribution(item) {
+  if (!item) return "";
+  const attribution = String(item.attribution || "").trim();
+  const url = String(item.source_url || "").trim();
+  if (!attribution && !url) return "";
+  return attribution + (url ? ` — ${url}` : "");
+}
+
+function proverbKindLabel(kind) {
+  return String(kind || "").toLowerCase() === "devinette" ? "Devinette soninké (gunanŋe)" : "Proverbe soninké (taali)";
+}
+
+function proverbLicenseNote(item) {
+  const license = String(item && item.license_status || "").toUpperCase();
+  if (license === "A_CLARIFIER") return "droits à clarifier — citation courte avec attribution";
+  if (license === "PARTIELLE") return "réutilisation sous conditions de licence (attribution)";
+  if (license === "NON_AUTORISE_POUR_PUBLICATION") return "non publié";
+  return "droits documentés dans le registre de provenance";
+}
+
+function proverbStatusNote(item) {
+  return [
+    "énoncé cité d'une source publiée, en attente de validation par le référent linguistique",
+    "glose française : celle de la source, à vérifier",
+    proverbLicenseNote(item)
+  ].join(" · ");
+}
+
+function proverbSearchTokens(value) {
+  // Normalisation NFD : les lettres soninkées (ñ, ŋ, ɲ…) ne doivent pas
+  // disparaître du découpage, seul le sens compte pour retrouver un énoncé.
+  return normalizeWord(String(value || "").normalize("NFD"))
+    .split(/[^a-z0-9]+/)
+    .map((token) => token.replace(/^-+|-+$/g, "").trim())
+    .filter((token) => token.length > 2);
+}
+
+const PROVERB_STOP_WORDS = new Set([
+  "proverbe", "proverbes", "devinette", "devinettes", "soninke", "soninkes", "taali",
+  "gunan", "gunane", "donne", "moi", "raconte", "une", "des", "sur", "les", "pour"
+]);
+
+function pickProverbs(query, { kind = null, limit = 1 } = {}) {
+  const pool = (state.proverbs || []).filter((item) =>
+    item && item.soninke && (!kind || String(item.kind || "").toLowerCase() === kind)
+  );
+  if (!pool.length) return [];
+  const wanted = proverbSearchTokens(query).filter((token) => !PROVERB_STOP_WORDS.has(token));
+  const scored = pool.map((item) => {
+    const haystack = new Set(proverbSearchTokens([
+      item.soninke, item.glose_fr, item.sens_fr, item.reponse_fr, item.reponse_snk
+    ].join(" ")));
+    let score = 0;
+    for (const token of wanted) if (haystack.has(token)) score += 3;
+    return { item, score };
+  }).filter((entry) => entry.score > 0).sort((a, b) => b.score - a.score);
+  if (scored.length) return scored.slice(0, limit).map((entry) => entry.item);
+  if (wanted.length) return []; // des mots-clés précis sans correspondance : ne pas dériver
+  // Sans mot-clé reconnaissable, la sélection tourne d'une demande à l'autre.
+  const cursor = Number(state.proverbCursor) || 0;
+  state.proverbCursor = cursor + limit;
+  const picked = [];
+  for (let i = 0; i < Math.min(limit, pool.length); i++) picked.push(pool[(cursor + i) % pool.length]);
+  return picked;
+}
+
+function proverbBlockAnswer(item) {
+  if (!item) return "";
+  const isRiddle = String(item.kind || "").toLowerCase() === "devinette";
+  let out = `\n\n**${proverbKindLabel(item.kind)} — énoncé sourcé**\n`;
+  out += soninkeBlock(item.soninke, item.glose_fr || "Glose de la source à vérifier", isRiddle ? "devinette" : "proverbe");
+  if (isRiddle && (item.reponse_snk || item.reponse_fr)) {
+    out += `Réponse donnée par la source : **${item.reponse_snk}**${item.reponse_fr ? ` (${item.reponse_fr})` : ""} — glose à vérifier avec le référent.\n\n`;
+  }
+  if (item.sens_fr) out += `Sens indiqué par la source : ${item.sens_fr} *À vérifier avec le référent.*\n\n`;
+  out += `*Statut : ${proverbStatusNote(item)}.*\n\n`;
+  out += `*Source : ${proverbAttribution(item)}*\n\n`;
+  return out;
+}
+
+function proverbsAnswer(query) {
+  const lower = String(query || "").toLocaleLowerCase("fr");
+  const wantsRiddle = /devinette|gunan|ŋunan|ken ni mani|ken wure ni mani/i.test(lower);
+  const wantsProverb = /proverbe|taali|maxime|dicton/i.test(lower);
+  const kind = wantsRiddle && !wantsProverb ? "devinette" : wantsProverb && !wantsRiddle ? "proverbe" : null;
+  const items = kind
+    ? pickProverbs(query, { kind, limit: 1 })
+    : [...pickProverbs(query, { kind: "proverbe", limit: 1 }), ...pickProverbs(query, { kind: "devinette", limit: 1 })];
+  const keywords = proverbSearchTokens(query).filter((token) => !PROVERB_STOP_WORDS.has(token));
+  if (!items.length && keywords.length && (state.proverbs || []).length) {
+    return `Aucun proverbe ni devinette sourcé ne correspond à ces mots-clés dans le référentiel actuel, et je n'en invente pas.\n\n` +
+      `Réessayez avec une demande générale (« Donne-moi un proverbe soninké », « Donne-moi une devinette soninké ») ou consultez le panneau **Proverbes & devinettes** du menu.\n\n` +
+      levelNote();
+  }
+  if (!items.length) {
+    return `Le référentiel de proverbes et de devinettes sourcés n'est pas disponible pour le moment, et je n'invente ni proverbe ni devinette.\n\n` +
+      `**Expressions attestées à utiliser en attendant**\n` +
+      soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
+      soninkeBlock("Toora nta", "Tout va bien.", "expression") +
+      levelNote();
+  }
+  let out = "";
+  for (const item of items) out += proverbBlockAnswer(item);
+  out += `Retrouvez tous les énoncés sourcés — attribution, statut des droits et entraînement à la mémoire — dans le panneau **Proverbes & devinettes** du menu.\n\n`;
+  out += levelNote();
+  return out;
+}
+
+// ── Ouverture du panneau Proverbes & devinettes ──
+function openProverbsPanel() {
+  closeAllModals();
+  closeSidebar();
+  const modal = $("#proverbs-modal");
+  if (modal) {
+    modal.classList.add("visible");
+    modal.setAttribute("aria-hidden", "false");
+    syncNavActiveState();
+    $("#proverbs-close")?.focus();
+  }
+  if (globalThis.SoninkeProverbsUI && typeof globalThis.SoninkeProverbsUI.render === "function") {
+    globalThis.SoninkeProverbsUI.render();
+  }
+}
+
 function generateResponse(message) {
   const trimmed = String(message || "").trim();
   const lower = trimmed.toLocaleLowerCase("fr");
@@ -2948,15 +3080,13 @@ function generateResponse(message) {
     return out;
   }
 
-  // 8. Proverbe (aucun proverbe validé dans le corpus)
-  if (/proverbe/i.test(lower)) {
-    return `Aucun proverbe soninké n'est encore validé dans le corpus de SoninkeGPT. Je préfère vous le dire plutôt que d'inventer un proverbe.\n\n` +
-      `**Expressions attestées à utiliser en attendant**\n` +
-      soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
-      soninkeBlock("Toora nta", "Tout va bien.", "expression") +
-      soninkeBlock("bisimilla", "Bienvenue, bonne arrivée.", "expression") +
-      `Un proverbe pourra être ajouté avec son enregistrement et sa validation par le référent.\n\n` +
-      levelNote();
+  // 8. Proverbe (taali) ou devinette (gunanŋe) : uniquement des énoncés sourcés,
+  //    jamais de proverbe inventé ni recomposé. Une demande de traduction d'un
+  //    texte cité entre guillemets n'est pas interceptée par cette branche.
+  // Ces demandes relèvent de la traduction ou de la recherche lexicale.
+  const asksAboutWordOrTranslation = /tradui|traduire|traduction|comment (?:dit|dire)|comment on dit|signifie|veut dire|signification|\bdefinition\b|\bmot\b/i.test(lower);
+  if (!asksAboutWordOrTranslation && /proverbe|devinette|gunan[ŋn]e|ŋunan|\btaalinu?\b/i.test(lower)) {
+    return proverbsAnswer(trimmed);
   }
 
   // 9. Corriger une phrase
@@ -3199,16 +3329,28 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const snk = String(rawSnk || "").trim();
   const fr = String(rawFr || "").trim();
   if (!snk) return "";
-  const att = attestationOf(snk);
-  const fullSegments = buildSoninkePhraseSegments(snk);
+  const type = ["mot", "phrase", "expression", "proverbe", "devinette"].includes(rawType)
+    ? rawType
+    : snk.split(/\s+/).length > 1 ? "phrase" : "mot";
+  // Un proverbe ou une devinette sourcé n'est pas une entrée lexicale : son
+  // badge reflète son statut propre (énoncé cité, glose et validation à faire),
+  // jamais « non attesté dans le corpus » ni « attesté par le référent ».
+  const isSourcedStatement = type === "proverbe" || type === "devinette";
+  const att = isSourcedStatement
+    ? {
+        level: "review",
+        rank: 2,
+        label: type === "devinette" ? "Devinette sourcée · à valider" : "Proverbe sourcé · à valider",
+        cls: "is-review",
+        audio: null
+      }
+    : attestationOf(snk);
+  const fullSegments = isSourcedStatement ? [] : buildSoninkePhraseSegments(snk);
   const hasFullAudio = Boolean(att.audio || findAudioInfo(snk) || fullSegments.length > 0);
-  const partialSegments = !hasFullAudio && snk.split(/\s+/).length > 1
+  const partialSegments = !hasFullAudio && !isSourcedStatement && snk.split(/\s+/).length > 1
     ? extractAvailableAudioSegments(snk)
     : [];
   const hasPartialAudio = !hasFullAudio && partialSegments.length > 0;
-  const type = ["mot", "phrase", "expression"].includes(rawType)
-    ? rawType
-    : snk.split(/\s+/).length > 1 ? "phrase" : "mot";
   const fav = isFavorite(snk, fr);
   const audioLabel = hasFullAudio ? "Écouter" : hasPartialAudio ? "Écouter les segments" : "Audio à venir";
   const audioCls = hasFullAudio || hasPartialAudio ? "audio-play-btn" : "audio-play-btn audio-unavailable";
@@ -3324,7 +3466,7 @@ function pairItemsOf(content) {
     const key = `${normalizeWord(snk)}|${normalizeWord(fr)}`;
     if (!snk || seen.has(key)) continue;
     seen.add(key);
-    items.push({ snk, fr, type: ["mot", "phrase", "expression"].includes(type) ? type : (snk.split(/\s+/).length > 1 ? "phrase" : "mot") });
+    items.push({ snk, fr, type: ["mot", "phrase", "expression", "proverbe", "devinette"].includes(type) ? type : (snk.split(/\s+/).length > 1 ? "phrase" : "mot") });
   }
   return items;
 }
@@ -3763,6 +3905,45 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
+  // Proverbes et devinettes sourcés : transmis au modèle avec leur attribution
+  // et leur statut propre (distinct du statut lexical).
+  const proverbLine = (item) => "PROVERBE/DEVINETTE SOURCÉ" +
+    " | Type: " + (item.kind === "devinette" ? "Devinette" : "Proverbe") +
+    " | Soninké: " + item.soninke +
+    " | Glose de la source (à vérifier): " + item.glose_fr +
+    (item.sens_fr ? " | Sens indiqué par la source (à vérifier): " + item.sens_fr : "") +
+    (item.reponse_snk ? " | Réponse de la source: " + item.reponse_snk + (item.reponse_fr ? " (" + item.reponse_fr + ")" : "") : "") +
+    " | Statut de validation: " + item.validation_status +
+    " | Statut de la glose: " + item.glose_status +
+    " | Statut des droits: " + item.license_status +
+    " | Attribution: " + (item.attribution || "non renseignée") +
+    " | URL: " + (item.source_url || "non renseignée");
+  const queryLower = String(query || "").toLocaleLowerCase("fr");
+  const asksForStatement = ["proverbe", "devinette", "taali", "gunanŋe", "gunanŋo", "ŋunanŋe", "ŋunanŋo"]
+    .some((term) => queryLower.includes(term));
+  if (asksForStatement) {
+    const wanted = proverbSearchTokens(query).filter((token) => !PROVERB_STOP_WORDS.has(token));
+    const asksRiddle = /devinette|gunan[ŋn]e|ŋunan/i.test(queryLower);
+    const asksProverb = /proverbe|taali/i.test(queryLower);
+    const kind = asksRiddle && !asksProverb ? "devinette" : asksProverb && !asksRiddle ? "proverbe" : null;
+    const pool = (state.proverbs || []).filter((item) => !kind || item.kind === kind);
+    const ranked = pool.map((item) => {
+      const haystack = new Set(proverbSearchTokens([item.soninke, item.glose_fr, item.sens_fr].join(" ")));
+      const score = wanted.reduce((sum, token) => sum + (haystack.has(token) ? 4 : 0), 0);
+      return { item, score };
+    }).sort((a, b) => b.score - a.score).slice(0, 3).map((entry) => entry.item);
+    // Placés en tête : le budget de caractères du contexte est tronqué par la fin.
+    for (const item of ranked.reverse()) {
+      lines.unshift(proverbLine(item));
+      sources.unshift({
+        type: "proverbe",
+        id: item.id,
+        label: item.soninke + " — " + item.glose_fr,
+        status: item.validation_status + " · droits: " + item.license_status
+      });
+    }
+  }
+
   return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
 }
 
@@ -4116,6 +4297,11 @@ function closeAllModals() {
     academyModal.setAttribute("aria-hidden", "true");
     $("#academy-btn")?.setAttribute("aria-expanded", "false");
   }
+  const proverbsModal = $("#proverbs-modal");
+  if (proverbsModal) {
+    proverbsModal.setAttribute("aria-hidden", "true");
+    $("#proverbs-btn")?.setAttribute("aria-expanded", "false");
+  }
   syncNavActiveState();
 }
 
@@ -4200,6 +4386,7 @@ function matchesFavoriteFilter(item, filter) {
 function favoriteTypeLabel(type) {
   switch (String(type || "").toLowerCase()) {
     case "proverbe": return "Proverbe";
+    case "devinette": return "Devinette";
     case "histoire": return "Histoire";
     case "phrase": return "Phrase";
     case "expression": return "Expression";
@@ -4469,6 +4656,7 @@ async function loadAllData() {
     voiceMemoryPayload,
     unmappedAudioPayload,
     guardPayload,
+    proverbsPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4487,6 +4675,7 @@ async function loadAllData() {
     fetchJsonSafe(VOICE_MEMORY_URL),
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
+    fetchJsonSafe(PROVERBS_URL),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
@@ -4899,6 +5088,46 @@ async function loadAllData() {
     }
   } catch {}
 
+  // 11 bis. Proverbes (taali) et devinettes (gunanŋe) sourcés.
+  // Ces énoncés ont un statut de validation propre, distinct du lexique :
+  // ils ne sont jamais fusionnés dans state.entries.
+  try {
+    const payload = proverbsPayload;
+    const items = Array.isArray(payload?.items) ? payload.items : [];
+    state.proverbSources = Array.isArray(payload?.sources) ? payload.sources : [];
+    state.proverbs = items
+      .filter((item) => item && item.soninke && item.glose_fr)
+      .map((item) => ({
+        id: String(item.id || ""),
+        kind: String(item.kind || "proverbe").toLowerCase(),
+        soninke: String(item.soninke),
+        glose_fr: String(item.glose_fr),
+        sens_fr: String(item.sens_fr || ""),
+        reponse_snk: String(item.reponse_snk || ""),
+        reponse_fr: String(item.reponse_fr || ""),
+        source_id: String(item.source_id || ""),
+        attribution: String(item.attribution || ""),
+        source_url: String(item.source_url || ""),
+        license_status: String(item.license_status || "A_CLARIFIER"),
+        validation_status: String(item.validation_status || "enonce_source_a_valider_par_referent"),
+        glose_status: String(item.glose_status || "glose_source_non_revalidee"),
+        note: String(item.note || ""),
+        mots_cles: Array.isArray(item.mots_cles)
+          ? item.mots_cles
+              .filter((word) => word && word.forme && word.glose_lexicale)
+              .map((word) => ({
+                forme: String(word.forme),
+                mot_enonce: String(word.mot_enonce || word.forme),
+                glose_lexicale: String(word.glose_lexicale),
+                statut_lexical: String(word.statut_lexical || "")
+              }))
+          : [],
+      }));
+  } catch {
+    state.proverbs = [];
+    state.proverbSources = [];
+  }
+
   updateCorpusStatus();
   console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 }
@@ -5112,6 +5341,12 @@ function initEvents() {
   $("#dictionary-close").addEventListener("click", closeAllModals);
   $("#dict-search").addEventListener("input", renderDictResults);
 
+  // Proverbes & devinettes sourcés
+  const proverbsBtn = $("#proverbs-btn");
+  if (proverbsBtn) proverbsBtn.addEventListener("click", openProverbsPanel);
+  const proverbsClose = $("#proverbs-close");
+  if (proverbsClose) proverbsClose.addEventListener("click", closeAllModals);
+
   // Favoris (proverbes, histoires, phrases, traductions)
   $("#favorites-btn").addEventListener("click", openFavoritesPanel);
   $("#favorites-close").addEventListener("click", closeAllModals);
@@ -5289,7 +5524,9 @@ function initEvents() {
           } else if (!isFavorite(item.snk, item.fr)) {
             state.favorites.unshift({
               ...item,
-              type: inferredCategory || item.type,
+              type: ["proverbe", "devinette"].includes(item.type)
+                ? item.type
+                : (inferredCategory || item.type),
               source: "Réponse",
               createdAt: Date.now(),
             });

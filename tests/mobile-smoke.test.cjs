@@ -126,6 +126,7 @@ const assert = require("node:assert/strict");
     for (const [button, modal, close] of [
       ["#sidebar-voice-btn", "#voice-modal", "#voice-modal-close"],
       ["#dictionary-btn", "#dictionary-modal", "#dictionary-close"],
+      ["#proverbs-btn", "#proverbs-modal", "#proverbs-close"],
       ["#favorites-btn", "#favorites-modal", "#favorites-close"],
       ["#settings-btn", "#settings-modal", "#settings-close"],
     ]) {

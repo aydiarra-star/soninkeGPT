@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF6E9">
   <meta name="description" content="SoninkeGPT, l'assistant vocal de la langue soninké : traduction, prononciation authentique, apprentissage et préservation du soninké.">
   <title>SoninkeGPT — L'assistant vocal de la langue soninké</title>
-  <link rel="stylesheet" href="styles.css?v=20261220-academy-pathways">
+  <link rel="stylesheet" href="styles.css?v=20261221-proverbs-1">
 </head>
 <body>
 <div class="app-shell" id="app">
@@ -47,6 +47,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span class="sidebar-action-label">Lexique Audio</span>
         <span class="badge" id="lexicon-count">—</span>
+      </button>
+      <button type="button" class="sidebar-action" id="proverbs-btn" data-open-panel="proverbs-modal" aria-controls="proverbs-modal" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M6 4h11a2 2 0 0 1 2 2v14H8a2 2 0 0 1-2-2z"/><path d="M6 4v14M9.5 8.5h6M9.5 12h6"/></svg>
+        <span class="sidebar-action-label">Proverbes &amp; devinettes</span>
       </button>
       <button type="button" class="sidebar-action" id="favorites-btn" data-open-panel="favorites-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
@@ -374,6 +378,7 @@
               <option value="traduction">Traduction</option>
               <option value="phrase">Phrase</option>
               <option value="proverbe">Proverbe</option>
+              <option value="devinette">Devinette</option>
               <option value="histoire">Histoire</option>
             </select>
             <button type="submit" class="btn-primary btn-compact">Sauvegarder</button>
@@ -386,6 +391,7 @@
         <button type="button" class="dict-filter" data-fav-filter="traduction">Traductions</button>
         <button type="button" class="dict-filter" data-fav-filter="phrase">Phrases</button>
         <button type="button" class="dict-filter" data-fav-filter="proverbe">Proverbes</button>
+        <button type="button" class="dict-filter" data-fav-filter="devinette">Devinettes</button>
         <button type="button" class="dict-filter" data-fav-filter="histoire">Histoires</button>
       </div>
 
@@ -413,6 +419,24 @@
           </button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- Proverbes & devinettes : énoncés sourcés (taali et gunanŋe) -->
+<div class="modal-overlay" id="proverbs-modal" aria-hidden="true">
+  <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="proverbs-title">
+    <div class="modal-header">
+      <div>
+        <h3 id="proverbs-title">Proverbes &amp; devinettes sourcés</h3>
+        <p class="setting-info">Proverbes (taali) et devinettes (gunanŋe) repris de sources publiées, avec attribution, statut des droits et entraînement à la mémoire du lexique.</p>
+      </div>
+      <button type="button" class="modal-close" id="proverbs-close" aria-label="Fermer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="proverbs-body">
+      <p class="setting-info">Chargement du référentiel sourcé…</p>
     </div>
   </div>
 </div>
@@ -556,7 +580,8 @@
 </div>
 
 <script src="voice-config.js?v=20261024-voice-api" defer></script>
-  <script src="app.js?v=20261221-mobile-startup-1" defer></script>
+  <script src="app.js?v=20261221-proverbs-1" defer></script>
+  <script src="proverbs.js?v=20261221-proverbs-1" defer></script>
   <script src="academy.js?v=20261221-academy-runtime-3" defer></script>
   <script src="academy-practice.js?v=20261221-academy-runtime-3" defer></script>
 </body>

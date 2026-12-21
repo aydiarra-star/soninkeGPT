@@ -1,0 +1,767 @@
+{
+  "version": 1,
+  "updated": "2026-12-21",
+  "purpose": "Référentiel de proverbes (taali) et devinettes (gunanŋe) soninkés cités depuis des sources publiées, pour la consultation et la mémorisation du lexique dans SoninkeGPT. Aucun énoncé n'est inventé, reconstruit ou complété.",
+  "policy": [
+    "Chaque énoncé est repris tel que publié par sa source, en extrait court, avec l'attribution de l'auteur ou du site et le lien vers la page d'origine.",
+    "Le statut de validation d'un énoncé est distinct de celui du lexique : « enonce_source_a_valider_par_referent ». La glose française est celle de la source (« glose_source_non_revalidee ») et reste à vérifier avec le référent linguistique.",
+    "Les droits incertains sont tracés (« A_CLARIFIER ») sans bloquer la démonstration ; les recueils SIL à droits réservés (Taalin kitaabe, Gunnandeppu) ne sont pas publiés et servent uniquement au contrôle interne.",
+    "Les mots-clés lexicaux ne sont rattachés à un énoncé que s'ils correspondent à une entrée unique du lexique validé ; aucune glose lexicale n'est déduite du proverbe lui-même.",
+    "Les exercices de mémorisation ne manipulent que des formes déjà présentes dans l'énoncé source (mot manquant, remise en ordre) ; aucune forme nouvelle n'est générée.",
+    "Toute correction ou validation par le référent linguistique doit être consignée avant de modifier le statut d'un énoncé ou de sa glose."
+  ],
+  "sources": [
+    {
+      "source_id": "SRC-SONINKARA-213",
+      "title": "Proverbes et citations Soninke",
+      "author": "Wagalémé",
+      "publisher": "Portail Soninkara",
+      "date": "26 septembre 2011",
+      "url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "license_status": "A_CLARIFIER",
+      "license_note": "Aucune licence explicite sur la page ; citation courte avec attribution."
+    },
+    {
+      "source_id": "SRC-SONINKARA-1752",
+      "title": "Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO",
+      "author": "Demba Soumaré",
+      "publisher": "Portail Soninkara",
+      "date": "23 octobre 2011",
+      "url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "license_status": "A_CLARIFIER",
+      "license_note": "Aucune licence explicite sur la page ; citation courte avec attribution."
+    },
+    {
+      "source_id": "SRC-SONINKARA-4366",
+      "title": "Météorologie populaire des Soninko et proverbes Soninké",
+      "author": "Chastanet",
+      "publisher": "Portail Soninkara",
+      "date": "28 septembre 2013",
+      "url": "http://www.soninkara.org/localites-villes-villages-soninke/environnement/meteorologie/meteorologie-populaire-des-soninko-et-proverbes-soninke-4366.html",
+      "attribution": "Portail Soninkara — « Météorologie populaire des Soninko et proverbes Soninké » (Chastanet, 28 septembre 2013)",
+      "license_status": "A_CLARIFIER",
+      "license_note": "Aucune licence explicite sur la page ; citation courte avec attribution de l'auteure et du site."
+    },
+    {
+      "source_id": "SRC-SONINKARA-4805",
+      "title": "Histoire d'un grand oisif et autres proverbes Soninké",
+      "author": "Madibiramu Kante",
+      "publisher": "Portail Soninkara",
+      "date": "31 octobre 2014",
+      "url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/histoire-dun-grand-oisif-et-autres-proverbes-soninke-4805.html",
+      "attribution": "Portail Soninkara — « Histoire d'un grand oisif et autres proverbes Soninké » (Madibiramu Kante, 31 octobre 2014)",
+      "license_status": "A_CLARIFIER",
+      "license_note": "Seul l'énoncé court est cité ; le récit long n'est pas repris. Aucune licence explicite sur la page."
+    },
+    {
+      "source_id": "SRC-WIKIPEDIA-ORAL",
+      "title": "Oral traditions of the Soninke people",
+      "author": "Contributeurs de Wikipédia",
+      "publisher": "Wikipédia (en)",
+      "date": "consulté le 21 décembre 2026",
+      "url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+      "attribution": "Wikipédia — « Oral traditions of the Soninke people » (CC BY-SA 4.0, consulté le 21 décembre 2026)",
+      "license_status": "PARTIELLE",
+      "license_note": "Texte sous CC BY-SA 4.0 : attribution, lien vers l'article et partage dans les mêmes conditions."
+    }
+  ],
+  "items": [
+    {
+      "id": "PRV-213-01",
+      "kind": "proverbe",
+      "soninke": "Du Koyintaxun yan da Sugon Xoqqen toxo falle",
+      "glose_fr": "C'est par excès de vanité que la chèvre a la queue courte.",
+      "sens_fr": "Se dit de quelqu'un qui se vante.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Se dit de quelqu'un qui se vante. Repris par muslimsinafrica (glose identique).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-02",
+      "kind": "proverbe",
+      "soninke": "Sege tunguro na ñiiñe maxansefe",
+      "glose_fr": "Monter sur la termitière et médire de la Terre.",
+      "sens_fr": "Se dit d'une personne qui médit d'une autre en s'adressant à un proche de celle-ci.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Se dit d'une personne qui médit d'une autre en s'adressant à un proche de celle-ci.",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-03",
+      "kind": "proverbe",
+      "soninke": "Na Alla toxo kanmu, Jeriniten lenmen n'ta sokkinxayen yigana",
+      "glose_fr": "Tant que Dieu demeurera au ciel, le lionceau ne mangera pas de l'herbe.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica.",
+      "mots_cles": [
+        {
+          "forme": "kanmu",
+          "mot_enonce": "kanmu",
+          "glose_lexicale": "ciel, en haut",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-213-04",
+      "kind": "proverbe",
+      "soninke": "Ñogome suguu naxa",
+      "glose_fr": "Un dromadaire parmi les chèvres.",
+      "sens_fr": "Se dit d'un individu de grande taille parmi des plus petits, ou d'un aîné parmi des plus jeunes.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Se dit d'un individu de grande taille parmi des plus petits, ou d'un aîné parmi des plus jeunes.",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-05",
+      "kind": "proverbe",
+      "soninke": "Baanantara gana ti i ke da Alla wori, koxan katta a kutaana ?",
+      "glose_fr": "Si un solitaire soutient qu'il a vu Dieu, qui peut le contredire ?",
+      "sens_fr": "Se dit lorsqu'une personne semble parler en connaissance de cause. Cette formulation est aussi reprise par Wikipédia.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Se dit lorsqu'une personne semble parler en connaissance de cause. Repris par muslimsinafrica et Wikipedia.",
+      "mots_cles": [
+        {
+          "forme": "gana",
+          "mot_enonce": "gana",
+          "glose_lexicale": "transporter",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-213-06",
+      "kind": "proverbe",
+      "soninke": "Maxa an kitte ro yitten do i koromen naxa",
+      "glose_fr": "Entre l'arbre et l'écorce, il ne faut pas mettre le doigt.",
+      "sens_fr": "Autrement dit : il ne faut jamais intervenir entre proches. Repris par Wikipédia.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Autrement dit : ne jamais intervenir entre proches. Repris par muslimsinafrica et Wikipedia.",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-07",
+      "kind": "proverbe",
+      "soninke": "Kine gana yinbe ro angha, an ni bakka a da minne ?",
+      "glose_fr": "Si le crocodile te met le feu, comment te vengeras-tu ?",
+      "sens_fr": "Quand une personne plus puissante t'offense, tu ne peux pas te venger ; « la loi du plus fort est toujours la meilleure ». Repris par Wikipédia.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Quand un plus puissant t'offense, tu ne peux te venger ; « la loi du plus fort est toujours la meilleure ». Repris par muslimsinafrica et Wikipedia.",
+      "mots_cles": [
+        {
+          "forme": "kine",
+          "mot_enonce": "Kine",
+          "glose_lexicale": "crocodile, caïman",
+          "statut_lexical": "valide_par_referent_linguistique"
+        },
+        {
+          "forme": "gana",
+          "mot_enonce": "gana",
+          "glose_lexicale": "transporter",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-213-08",
+      "kind": "proverbe",
+      "soninke": "Angha na kori an maa ya an na an maama ya sugunu",
+      "glose_fr": "À défaut de pouvoir téter ta mère, tu téteras ta grand-mère.",
+      "sens_fr": "Se contenter de ce que l'on a : « Faute de grives, on mange des merles ».",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Se contenter de ce que l'on a : « Faute de grives, on mange des merles ».",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-09",
+      "kind": "proverbe",
+      "soninke": "Toron ti dullunte yi",
+      "glose_fr": "Un ventre affamé n'a point d'oreilles.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica.",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-10",
+      "kind": "proverbe",
+      "soninke": "Maxa an kittidun ñexen wara ti an taadun ñexe",
+      "glose_fr": "Ne lâche pas le poisson que tu tiens dans la main pour celui que tu as sous le pied.",
+      "sens_fr": "« Un tiens vaut mieux que deux tu l'auras » (mieux vaut tenir que courir). Repris par Wikipédia.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "« Un tiens vaut mieux que deux tu l'auras ». Repris par muslimsinafrica et Wikipedia.",
+      "mots_cles": [
+        {
+          "forme": "wara",
+          "mot_enonce": "wara",
+          "glose_lexicale": "laisser",
+          "statut_lexical": "fourni_par_referent"
+        }
+      ]
+    },
+    {
+      "id": "PRV-213-11",
+      "kind": "proverbe",
+      "soninke": "Fare ga na an' danpu, an'xa ga na a danpu : xa su ña faru",
+      "glose_fr": "Si un âne te donne une ruade et que tu la lui rends, vous devenez tous deux des ânes.",
+      "sens_fr": "Repris par Wikipédia.",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica et Wikipedia.",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-12",
+      "kind": "proverbe",
+      "soninke": "Yaagun ga rini a di an yi ñongotono misiidin baran ya",
+      "glose_fr": "Lorsque la pudeur est arrivée, tu étais accroupi sur la place publique.",
+      "sens_fr": "Injure extrêmement grave contre quelqu'un qui méprise la pudeur. Variante citée par la source : « Yaagu ni yaaxen ya an ti angha ».",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Injure extrêmement grave, dirigée contre quelqu'un qui méprise la pudeur. Variante selon la source : « Yaagu ni yaaxen ya an ti angha ».",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-213-13",
+      "kind": "proverbe",
+      "soninke": "An ga na yaxare kin'i teyinnen ŋa t'a na gaaga yillen ta kerene yi",
+      "glose_fr": "Si tu dis à une femme d'aller vendre sa coépouse, elle la vendra avant le lendemain.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-213",
+      "attribution": "Portail Soninkara — « Proverbes et citations Soninke » (Wagalémé, 26 septembre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-et-citations-soninke-213.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par soninkara 1752 (n° 17) et muslimsinafrica.",
+      "mots_cles": [
+        {
+          "forme": "yaxare",
+          "mot_enonce": "yaxare",
+          "glose_lexicale": "femme",
+          "statut_lexical": "valide_par_referent"
+        },
+        {
+          "forme": "gaaga",
+          "mot_enonce": "gaaga",
+          "glose_lexicale": "vendre, montrer sa marchandise",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-01",
+      "kind": "proverbe",
+      "soninke": "Suwanne d'i roxoye moxo moxo, an ga na nexeyi a ra yi an goxundini",
+      "glose_fr": "Quelle que soit la petitesse d'une mouche, si tu la sous-estimes, elle peut te faire vomir.",
+      "sens_fr": "Ne sous-estimer personne.",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Ne sous-estimer personne. Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-02",
+      "kind": "proverbe",
+      "soninke": "Maran lenme d'i defoye doore lefi fe",
+      "glose_fr": "La petitesse du grenier ne signifie pas un manque d'argile.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-03",
+      "kind": "proverbe",
+      "soninke": "Sokke be ga bakka jin naxaanen ŋa, battaran yinbe nta ke lagana",
+      "glose_fr": "L'herbe qui pousse au milieu de l'eau, ce n'est pas n'importe quel feu qui l'atteindra.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-04",
+      "kind": "proverbe",
+      "soninke": "Maxa nkitte lo yitte d'i korome naxa",
+      "glose_fr": "Ne mets pas tes mains entre l'arbre et son écorce.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Variante de PRV-213-06. Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-05",
+      "kind": "proverbe",
+      "soninke": "Maaren gajanŋe a tiidini ya, xa nta kumini",
+      "glose_fr": "Une dispute familiale « fume » mais ne prendra pas « feu ».",
+      "sens_fr": "Une dispute familiale est toujours circonscrite avant de dégénérer.",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Une dispute familiale est circonscrite avant de dégénérer. Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "gajanŋe",
+          "mot_enonce": "gajanŋe",
+          "glose_lexicale": "guerre, dispute, bataille",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-06",
+      "kind": "proverbe",
+      "soninke": "Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya",
+      "glose_fr": "Celui qui n'aime pas les nœuds de corde ne doit pas porter un sac de nœuds.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-07",
+      "kind": "proverbe",
+      "soninke": "Finkinten ga da janba lege gede laqe, a do geesundaanan ñaani doome",
+      "glose_fr": "Si l'aveugle danse le « Janba » au bord du puits, nul doute qu'il est avec son guide.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "gede",
+          "mot_enonce": "gede",
+          "glose_lexicale": "puits",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-08",
+      "kind": "proverbe",
+      "soninke": "Soron ñan xawa tini an da nwujamu, xa nñinme ma xawa tini du da nwujamu",
+      "glose_fr": "Ce sont les autres qui doivent te dire bonjour, non toi-même.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-09",
+      "kind": "proverbe",
+      "soninke": "Manne xan da soro filli gajanŋundi do tanpille batte, gelli baanen gan ta do tanmu do karago",
+      "glose_fr": "Pourquoi deux personnes se disputent le partage de cent francs, sinon que l'un voudrait avoir soixante-quinze ?",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "Filli",
+          "mot_enonce": "filli",
+          "glose_lexicale": "deux",
+          "statut_lexical": "valide_par_referent_linguistique"
+        },
+        {
+          "forme": "tanpille",
+          "mot_enonce": "tanpille",
+          "glose_lexicale": "vingt",
+          "statut_lexical": "valide_par_referent_linguistique"
+        },
+        {
+          "forme": "tanmu",
+          "mot_enonce": "tanmu",
+          "glose_lexicale": "dix",
+          "statut_lexical": "valide_par_referent_linguistique"
+        },
+        {
+          "forme": "karago",
+          "mot_enonce": "karago",
+          "glose_lexicale": "cinq",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-10",
+      "kind": "proverbe",
+      "soninke": "Maxa toŋu ko an kallu yaxaren da, an ga ma maaño rondi an konpe",
+      "glose_fr": "Ne dis pas ta vérité à ta belle-mère tant que ta fiancée ne sera pas chez toi.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "rondi",
+          "mot_enonce": "rondi",
+          "glose_lexicale": "mettre",
+          "statut_lexical": "fourni_par_referent"
+        },
+        {
+          "forme": "konpe",
+          "mot_enonce": "konpe",
+          "glose_lexicale": "case, chambre",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-11",
+      "kind": "proverbe",
+      "soninke": "Sokke be ga seren yaaxen karana nta ken walla",
+      "glose_fr": "Le brin d'herbe qui va te crever l'œil, tu ne le verras point.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-12",
+      "kind": "proverbe",
+      "soninke": "Seren maxa kattund'i sin yinme ŋa, ti siwanne taaxeyi",
+      "glose_fr": "Ne tirez pas sur la tête du cheval parce qu'une mouche s'y est posée.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-13",
+      "kind": "proverbe",
+      "soninke": "An ga nexu janbayen ŋa, a siiti an jon ña",
+      "glose_fr": "Si tu sous-estimes un complot, c'est qu'on l'a ourdi devant toi.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-14",
+      "kind": "proverbe",
+      "soninke": "Benne nda rege toro yi, a na t'i jootan ñaani",
+      "glose_fr": "Quand la corne égale l'oreille, elle pensera que c'est son égal.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "rege",
+          "mot_enonce": "rege",
+          "glose_lexicale": "danser",
+          "statut_lexical": "fourni_par_referent"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-15",
+      "kind": "proverbe",
+      "soninke": "Sere d'i faaba taaxu bere baane kanma, ken lanti an faaba ñaana njoota",
+      "glose_fr": "S'asseoir avec son père à la même place ne fait pas de lui son égal.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": [
+        {
+          "forme": "kanma",
+          "mot_enonce": "kanma",
+          "glose_lexicale": "dessus, sur",
+          "statut_lexical": "valide_par_referent_linguistique"
+        }
+      ]
+    },
+    {
+      "id": "PRV-1752-16",
+      "kind": "proverbe",
+      "soninke": "Maxa nkitte lo jiiba yi an doroke gan t'a xanne",
+      "glose_fr": "Ne mets pas ta main dans une poche de boubou si tu ne portes pas la tienne.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-17",
+      "kind": "proverbe",
+      "soninke": "Yenbe be ga kumiini jin naxaanen ŋa, dagayi maxa ti an ŋa fuutene",
+      "glose_fr": "Le feu qui brille au milieu du fleuve, mieux vaut souffler pour le raviver.",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-1752-18",
+      "kind": "proverbe",
+      "soninke": "Manne xan da ta kattu yaaxe, sexu maxan jin naaxu ga fe",
+      "glose_fr": "Qu'est-ce qui a mis un pied dans un œil, sinon un sommeil agité ?",
+      "sens_fr": "",
+      "source_id": "SRC-SONINKARA-1752",
+      "attribution": "Portail Soninkara — « Maximes et Poverbes Soninké: DIGAN JUPPU WALLA DIGAN XOORO » (Demba Soumaré, 23 octobre 2011)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/maximes-et-poverbes-soninke-digan-juppu-walla-digan-xooro-1752.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Repris par muslimsinafrica (même glose).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-4366-01",
+      "kind": "proverbe",
+      "soninke": "Kanmen ga na kuti, a ni falle toqqo nigijen ya maxa",
+      "glose_fr": "Quand la pluie a cessé, elle laisse la rosée derrière elle.",
+      "sens_fr": "Rapports de préséance entre aîné et cadets, entre maître et élèves : un aîné peut s'absenter en laissant les plus jeunes continuer à parler.",
+      "source_id": "SRC-SONINKARA-4366",
+      "attribution": "Portail Soninkara — « Météorologie populaire des Soninko et proverbes Soninké » (Chastanet, 28 septembre 2013)",
+      "source_url": "http://www.soninkara.org/localites-villes-villages-soninke/environnement/meteorologie/meteorologie-populaire-des-soninko-et-proverbes-soninke-4366.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Sens proverbial : rapports de préséance entre aîné et cadets, maître et élèves (un aîné peut s'absenter en laissant les plus jeunes parler).",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-4366-02",
+      "kind": "proverbe",
+      "soninke": "Xaaxon ga na siro, mullen xa sirono ya",
+      "glose_fr": "Si l'hivernage est bon, la saison froide sera bonne.",
+      "sens_fr": "Les qualités d'un enfant dépendent de celles de sa mère (« telle mère, tel enfant »). Variante citée par la source : « Xaaxon ga na siro, nigijen xa sirono ya ».",
+      "source_id": "SRC-SONINKARA-4366",
+      "attribution": "Portail Soninkara — « Météorologie populaire des Soninko et proverbes Soninké » (Chastanet, 28 septembre 2013)",
+      "source_url": "http://www.soninkara.org/localites-villes-villages-soninke/environnement/meteorologie/meteorologie-populaire-des-soninko-et-proverbes-soninke-4366.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Sens proverbial : les qualités d'un enfant dépendent de celles de sa mère — « telle mère, tel enfant ». Variante citée : « Xaaxon ga na siro, nigijen xa sirono ya ».",
+      "mots_cles": []
+    },
+    {
+      "id": "PRV-4805-01",
+      "kind": "proverbe",
+      "soninke": "Ba saqe di xallen kitta saqen ya",
+      "glose_fr": "Le Grand Oisif a eu sa part sur son lit.",
+      "sens_fr": "Si une personne est oisive, c'est que d'autres travaillent pour elle sous le soleil.",
+      "source_id": "SRC-SONINKARA-4805",
+      "attribution": "Portail Soninkara — « Histoire d'un grand oisif et autres proverbes Soninké » (Madibiramu Kante, 31 octobre 2014)",
+      "source_url": "http://www.soninkara.org/culture-soninke/proverbes-soninke/histoire-dun-grand-oisif-et-autres-proverbes-soninke-4805.html",
+      "license_status": "A_CLARIFIER",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Proverbe-titre d'un conte : si une personne est oisive, c'est que d'autres travaillent pour elle sous le soleil. Seul l'énoncé court est repris, pas le récit.",
+      "mots_cles": [
+        {
+          "forme": "saqe",
+          "mot_enonce": "saqe",
+          "glose_lexicale": "coucher",
+          "statut_lexical": "fourni_par_referent"
+        }
+      ]
+    },
+    {
+      "id": "DEV-WIKI-05",
+      "kind": "devinette",
+      "soninke": "Yittitin gabe wa jiilagen na, na dari baane ga na yere jin di, a su bure. Ken ni mani yi?",
+      "glose_fr": "Il y a beaucoup d'arbres au bord de l'eau mais si une seule feuille tombe dans l'eau, cela fait mal. Que sont-ils ?",
+      "sens_fr": "",
+      "source_id": "SRC-WIKIPEDIA-ORAL",
+      "attribution": "Wikipédia — « Oral traditions of the Soninke people » (CC BY-SA 4.0, consulté le 21 décembre 2026)",
+      "source_url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+      "license_status": "PARTIELLE",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Devinette n° 5 citée par Wikipedia (source : Dantioko, Soninkan Burujunu masalanu do taalinu). Réponse de la source : yaaxayintun (les sourcils de l'œil).",
+      "reponse_snk": "yaaxayintun",
+      "reponse_fr": "les sourcils de l'œil",
+      "mots_cles": [
+        {
+          "forme": "bure",
+          "mot_enonce": "bure",
+          "glose_lexicale": "mauvais, méchant",
+          "statut_lexical": "valide_par_referent"
+        }
+      ]
+    },
+    {
+      "id": "DEV-WIKI-08",
+      "kind": "devinette",
+      "soninke": "Gunbulen tuurinten da fanŋen kara. Ken wure ni mani yi?",
+      "glose_fr": "Un taureau fou a traversé le fleuve. Qu'est-ce que cela veut dire ?",
+      "sens_fr": "",
+      "source_id": "SRC-WIKIPEDIA-ORAL",
+      "attribution": "Wikipédia — « Oral traditions of the Soninke people » (CC BY-SA 4.0, consulté le 21 décembre 2026)",
+      "source_url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+      "license_status": "PARTIELLE",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Devinette n° 8 citée par Wikipedia. Explication de la source : quand on tire depuis la rive, la balle atteint l'autre rive rapidement. Réponse de la source : marafan (le fusil).",
+      "reponse_snk": "marafan",
+      "reponse_fr": "le fusil",
+      "mots_cles": [
+        {
+          "forme": "kara",
+          "mot_enonce": "kara",
+          "glose_lexicale": "casser",
+          "statut_lexical": "fourni_par_referent"
+        }
+      ]
+    },
+    {
+      "id": "DEV-WIKI-27",
+      "kind": "devinette",
+      "soninke": "N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi?",
+      "glose_fr": "J'ai fait courir mon cheval, je n'ai pas vu sa trace. Qu'est-ce que c'est ?",
+      "sens_fr": "",
+      "source_id": "SRC-WIKIPEDIA-ORAL",
+      "attribution": "Wikipédia — « Oral traditions of the Soninke people » (CC BY-SA 4.0, consulté le 21 décembre 2026)",
+      "source_url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+      "license_status": "PARTIELLE",
+      "validation_status": "enonce_source_a_valider_par_referent",
+      "glose_status": "glose_source_non_revalidee",
+      "note": "Devinette n° 27 citée par Wikipedia. Réponse de la source : futten (la sueur).",
+      "reponse_snk": "futten",
+      "reponse_fr": "la sueur",
+      "mots_cles": []
+    }
+  ]
+}

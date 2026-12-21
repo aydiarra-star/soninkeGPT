@@ -638,7 +638,7 @@
 
     // Progression structurelle : les formes attestées restent prioritaires.
     // Les expressions longues arrivent après le vocabulaire et la grammaire.
-    if (tokens.length >= 4 || /proverbe|locution_complexe|phrase_complexe/.test(category)) return "maitrise";
+    if (tokens.length >= 4 || /proverbe|devinette|locution_complexe|phrase_complexe/.test(category)) return "maitrise";
     if (tokens.length >= 2 || /expression|syntagme|forme_composee/.test(category)) return "avance";
 
     if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
@@ -1387,10 +1387,32 @@
       const phraseEntries = typeof PHRASEBOOK !== "undefined" ? PHRASEBOOK.map(phrase => ({
         soninke: phrase.snk, francais: phrase.fr, categorie: "expression"
       })) : [];
-      const entries = state.entries.concat(phraseEntries);
-      lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, form =>
-        typeof attestationOf === "function" ? attestationOf(form) : null
-      );
+      // Proverbes (taali) et devinettes (gunanŋe) sourcés : énoncés cités avec
+      // un statut de validation propre. Injectés uniquement dans le parcours,
+      // jamais dans state.entries partagé avec le moteur de conversation.
+      const proverbEntries = (Array.isArray(state.proverbs) ? state.proverbs : []).map(item => ({
+        soninke: item.soninke,
+        francais: item.glose_fr,
+        categorie: item.kind === "devinette" ? "devinette" : "proverbe",
+        statut: item.validation_status || "enonce_source_a_valider_par_referent",
+        source: item.attribution || "Source publiée à vérifier",
+        exemple_original: "",
+        definition: "",
+        variantes: ""
+      }));
+      const entries = state.entries.concat(phraseEntries, proverbEntries);
+      // Les énoncés sourcés (proverbes, devinettes) ne sont pas des entrées de
+      // lexique : leur attestation propre est « cité d'une source publiée », ce
+      // qui leur permet d'entrer dans le parcours sans jamais être confondus
+      // avec une forme validée par le référent.
+      const sourcedStatements = new Set(proverbEntries.map(entry => entry.soninke));
+      const academyAttestation = form => {
+        if (sourcedStatements.has(form)) {
+          return { rank: 3, level: "corpus", label: "Énoncé sourcé · à valider" };
+        }
+        return typeof attestationOf === "function" ? attestationOf(form) : null;
+      };
+      lessons = globalThis.SoninkeAcademyCore.buildLessons(entries, academyAttestation);
       renderLessons();
       buildQuiz();
       updateProgress();

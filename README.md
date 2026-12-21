@@ -15,6 +15,12 @@ le patrimoine linguistique déjà constitué dans
 - **Niveaux d'apprentissage** : débutant, intermédiaire, avancé.
 - **Favoris** : enregistrer un mot, une phrase ou une expression et le
   réécouter plus tard.
+- **Proverbes et devinettes sourcés** : proverbes (taali) et devinettes
+  (gunanŋe) repris de sources publiées avec attribution et statut des droits,
+  et entraînement à la mémoire du lexique (remise en ordre, mot manquant)
+  limité aux mots déjà présents dans l'énoncé.
+- **Académie Soninké** : parcours progressif par niveaux, avec vérification des
+  acquis.
 - **Lexique et audios** : 1 416 entrées et 942 audios indexés (enregistrements historiques et audios
   générés, avec leurs statuts de validation), filtrables par soninké, français ou audio.
 - **Contrôle linguistique** : aucune forme bambara, malinké, peul, wolof,
@@ -51,6 +57,7 @@ d'interface.
 - [Paradigmes être/avoir, lisibles par machine](data/source/paradigmes-etre-avoir.csv)
 - [Liste des formes écartées](data/validation/non-soninke-forms.json)
 - [Voix de référence sur tous les contenus audio](docs/AUTHENTIC-VOICE.md)
+- [Proverbes et devinettes sourcés : provenance, droits et entraînement](docs/PROVERBES-DEVINETTES-SOURCES.md)
 
 ## Priorité immédiate : transfert sans perte
 - Manifeste historique de 577 entrées : [copie source](data/source/manifest-577-review.csv)

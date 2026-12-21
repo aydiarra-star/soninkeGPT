@@ -280,8 +280,8 @@ assert(academyScript.includes('button.focus()'),
   'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
 assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
   'La boîte de dialogue Académie doit être focalisable programmatiquement');
-assert(html.includes('src="app.js?v=20261221-mobile-startup-1"'),
-  'Le cache du script principal doit être renouvelé après le correctif de démarrage mobile');
+assert(html.includes('src="app.js?v=20261221-proverbs-1"'),
+  'Le cache du script principal doit être renouvelé après l’ajout du rappel proverbes');
 assert(css.includes('.academy-pagination .setting-info { flex:1 1 100%; order:-1; }'),
   'Sur mobile, le libellé de pagination doit occuper sa propre ligne');
 assert(css.includes('.academy-pagination button { flex:1; min-width:0; min-height:44px; }'),
@@ -291,6 +291,56 @@ assert(js.includes('if (academyWasOpen) $("#academy-btn")?.focus()'),
 
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
+
+// 5 bis. Panneau « Proverbes & devinettes » : énoncés sourcés, jamais inventés.
+const proverbsScript = fs.readFileSync('proverbs.js', 'utf8');
+assert(html.includes('src="proverbs.js?v=20261221-proverbs-1"'),
+  'Le module de mémorisation des proverbes doit être chargé');
+assert.equal((html.match(/<script src="proverbs\.js\?v=/g) || []).length, 1,
+  'Le module proverbes doit être chargé une seule fois');
+const proverbsModal = extractElementById(html, 'proverbs-modal');
+assert(proverbsModal, '#proverbs-modal doit exister');
+assert(proverbsModal.includes('role="dialog"') && proverbsModal.includes('aria-modal="true"'),
+  'Le panneau proverbes doit être un dialogue modal accessible');
+assert(proverbsModal.includes('id="proverbs-close"') && proverbsModal.includes('id="proverbs-body"'),
+  'Le panneau proverbes doit exposer sa fermeture et son corps');
+assert(sidebar.includes('id="proverbs-btn" data-open-panel="proverbs-modal"'),
+  'Le bouton Proverbes doit être raccordé à la navigation commune');
+assert(favModal.includes('Devinettes'), 'Favoris doit proposer le classement : Devinettes');
+assert(vm.runInContext("favoriteTypeLabel('devinette')", sandbox) === 'Devinette',
+  'Le libellé de favori doit connaître le type devinette');
+assert(vm.runInContext("matchesFavoriteFilter({ type: 'devinette' }, 'devinette')", sandbox) === true,
+  'Le filtre de favoris doit savoir isoler les devinettes');
+assert.equal(vm.runInContext("pairItemsOf('{{pair:Sege tunguro na ñiiñe maxansefe|Monter sur la termitière|proverbe}}')[0].type", sandbox),
+  'proverbe', 'Le type proverbe doit survivre à l’extraction des formes d’une réponse');
+const proverbsCore = require('../proverbs.js');
+assert.equal(typeof proverbsCore.buildOrderExercise, 'function', 'Le noyau proverbes doit exposer ses exercices');
+const orderExercise = proverbsCore.buildOrderExercise({ id: 't', soninke: 'Sege tunguro na ñiiñe maxansefe', glose_fr: 'x' });
+assert.deepEqual(orderExercise.expectedTokens, ['Sege', 'tunguro', 'na', 'ñiiñe', 'maxansefe'],
+  'L’exercice de remise en ordre ne doit manipuler que les mots de l’énoncé source');
+assert.equal(proverbsCore.gradeOrder(['ñiiñe', 'sege', 'na', 'tunguro', 'maxansefe'], orderExercise.expectedTokens), false,
+  'Un ordre différent de la source doit être refusé');
+assert.equal(proverbsCore.gradeOrder(orderExercise.expectedTokens, orderExercise.expectedTokens), true,
+  'L’ordre exact de la source doit être accepté');
+assert.equal(JSON.stringify(orderExercise.tokens.slice().sort()), JSON.stringify(orderExercise.expectedTokens.slice().sort()),
+  'L’exercice doit proposer exactement les mots de l’énoncé, sans mot ajouté ni retiré');
+const cloze = proverbsCore.buildClozeExercise({ id: 't', soninke: 'Sege tunguro na ñiiñe maxansefe', glose_fr: 'x' }, ['ñiiñe']);
+assert.equal(cloze.expected, 'ñiiñe', 'Le mot manquant doit venir de l’énoncé source');
+assert.equal(proverbsCore.gradeCloze('FII', 'ñiiñe'), false,
+  'Les lettres propres au soninké ne doivent pas être confondues');
+const memoryStore = new Map();
+const memoryStorage = { getItem: (key) => memoryStore.has(key) ? memoryStore.get(key) : null, setItem: (key, value) => memoryStore.set(key, value) };
+let memoryProgress = proverbsCore.recordReview({}, 'PRV-1', true, Date.parse('2026-12-21T00:00:00Z'));
+memoryProgress = proverbsCore.recordReview(memoryProgress, 'PRV-1', true, Date.parse('2026-12-22T00:00:00Z'));
+assert.equal(memoryProgress['PRV-1'].box, 2, 'Deux réussites doivent faire progresser la boîte de mémorisation');
+assert.equal(proverbsCore.saveProgress(memoryProgress, memoryStorage), true);
+assert.equal(proverbsCore.readProgress(memoryStorage)['PRV-1'].correct, 2, 'La progression doit être relue depuis le stockage');
+const failedProgress = proverbsCore.recordReview(memoryProgress, 'PRV-1', false, Date.parse('2026-12-23T00:00:00Z'));
+assert.equal(failedProgress['PRV-1'].box, 0, 'Une erreur doit ramener la carte dans la première boîte');
+assert(!/speechSynthesis|SpeechSynthesisUtterance/.test(proverbsScript),
+  'Le module proverbes ne doit jamais recourir à la synthèse vocale du navigateur');
+assert(!/publie_par_referent|enonce_valide_par_referent/.test(proverbsScript),
+  'Aucun énoncé ne doit être marqué comme validé par le référent sans l’être réellement');
 
 // 6. Contrat structurel de l'Académie Soninké (sans modifier son interface).
 const academyModal = extractElementById(html, 'academy-modal');

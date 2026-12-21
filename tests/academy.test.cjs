@@ -39,6 +39,14 @@ assert.equal(academy.classifyEntry({ soninke: "xarannaana", categorie: "nom" }),
 assert.equal(academy.classifyEntry({ soninke: "forme", categorie: "adverbe" }), "intermediaire");
 assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "expression" }), "avance");
 assert.equal(academy.classifyEntry({ soninke: "phrase de quatre mots", categorie: "expression" }), "maitrise");
+assert.equal(academy.classifyEntry({ soninke: "Sege tunguro na ñiiñe maxansefe", categorie: "proverbe" }), "maitrise",
+  "Un proverbe sourcé rejoint le niveau maîtrise, comme toute expression longue");
+assert.equal(academy.classifyEntry({ soninke: "Gunbulen tuurinten da fanŋen kara", categorie: "devinette" }), "maitrise",
+  "Une devinette sourcée rejoint le niveau maîtrise");
+assert.equal(academy.academyEntryStatusEligible({ statut: "enonce_source_a_valider_par_referent" }), true,
+  "Le statut propre d’un énoncé sourcé reste éligible au parcours");
+assert.equal(academy.academyEntryStatusEligible({ statut: "non_attestee" }), false,
+  "Une forme explicitement non attestée reste écartée");
 
 
 const activityItem = { form: "an wouydiom", french: "bonjour", category: "expression" };

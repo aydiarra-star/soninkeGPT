@@ -123,6 +123,18 @@ def chat(request: ChatRequest):
             "précision utile (phrase complète, sens visé ou variante régionale)."
         )
 
+    # Proverbes et devinettes sourcés : énoncés cités, statut distinct du lexique.
+    if "PROVERBE/DEVINETTE SOURCÉ" in request.corpus_context:
+        mode_instructions += (
+            "\n\nDes lignes « PROVERBE/DEVINETTE SOURCÉ » figurent dans le contexte. Chaque énoncé est "
+            "cité d'une source publiée avec son attribution, son statut des droits et son propre statut "
+            "de validation (distinct de celui du lexique). Restitue l'énoncé exactement tel qu'il est "
+            "fourni, avec sa glose présentée comme glose de la source à vérifier, et signale que "
+            "l'énoncé reste en attente de validation par le référent. Ne modifie, ne complète et "
+            "n'invente jamais un proverbe ou une devinette ; ne présente pas la glose source comme "
+            "une traduction confirmée."
+        )
+
     context_block = request.corpus_context.strip()
     system_prompt = mode_instructions
     if context_block:

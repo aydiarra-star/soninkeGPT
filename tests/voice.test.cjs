@@ -545,5 +545,85 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
+  // ── Proverbes (taali) et devinettes (gunanŋe) sourcés : jamais inventés ──
+  const proverbItems = evaluate('state.proverbs');
+  assert(proverbItems.length >= 30, `Le référentiel sourcé doit contenir au moins 30 énoncés, obtenu : ${proverbItems.length}`);
+  const seenProverbIds = new Set();
+  const seenProverbForms = new Set();
+  for (const item of proverbItems) {
+    assert(item.id && item.soninke && item.glose_fr, `Énoncé sourcé incomplet : ${JSON.stringify(item)}`);
+    assert(!seenProverbIds.has(item.id), `Identifiant d’énoncé dupliqué : ${item.id}`);
+    seenProverbIds.add(item.id);
+    const formKey = evaluate(`normalizeWord(${JSON.stringify(item.soninke)})`);
+    assert(!seenProverbForms.has(formKey), `Énoncé source dupliqué : ${item.soninke}`);
+    seenProverbForms.add(formKey);
+    assert(['proverbe', 'devinette'].includes(item.kind), `Type d’énoncé inconnu : ${item.kind}`);
+    assert(item.attribution && item.source_url, `Attribution ou URL manquante pour ${item.id}`);
+    assert(/^(A_CLARIFIER|PARTIELLE|CONFIRMEE)$/.test(item.license_status), `Statut des droits inattendu pour ${item.id} : ${item.license_status}`);
+    assert.equal(item.validation_status, 'enonce_source_a_valider_par_referent',
+      `Le statut de l’énoncé doit rester distinct de celui du lexique : ${item.id}`);
+    assert.equal(item.glose_status, 'glose_source_non_revalidee', `La glose source doit rester à vérifier : ${item.id}`);
+    assert.equal(evaluate(`isExcludedForm(${JSON.stringify(item.soninke)})`), false,
+      `Un énoncé source ne doit pas être une forme écartée : ${item.id}`);
+    assert(!/valide_par_referent/i.test(item.validation_status), 'Aucun énoncé ne doit être présenté comme validé par le référent');
+    for (const word of item.mots_cles || []) {
+      assert(item.soninke.includes(word.mot_enonce),
+        `Le mot ${word.mot_enonce} de ${item.id} doit être présent tel quel dans l’énoncé source`);
+      const lexicalEntries = evaluate(`state.entries.filter(entry => normalizeLexicalKey(entry.soninke) === normalizeLexicalKey(${JSON.stringify(word.forme)}))`);
+      assert.equal(lexicalEntries.length, 1,
+        `Le mot-clé ${word.forme} de ${item.id} doit correspondre à une entrée lexicale unique (tons conservés)`);
+      assert(!evaluate(`isEntryPending(state.entries.find(entry => normalizeLexicalKey(entry.soninke) === normalizeLexicalKey(${JSON.stringify(word.forme)})))`),
+        `Le mot-clé ${word.forme} de ${item.id} doit provenir d’une entrée validée, pas candidate`);
+      assert.equal(lexicalEntries[0].francais, word.glose_lexicale,
+        `La glose lexicale de ${word.forme} doit être celle du lexique, pas une déduction du proverbe`);
+    }
+  }
+  // Aucun proverbe/devinette n'est injecté dans state.entries : le statut lexical reste intact.
+  assert.equal(evaluate(`state.entries.some(entry => /^(proverbe|devinette)$/i.test(entry.categorie || ''))`), false,
+    'Les énoncés sourcés ne doivent pas être fusionnés dans le lexique');
+
+  const proverbReply = evaluate("generateResponse('Donne-moi un proverbe soninké')");
+  assert(/\{\{pair:[^}]+\|proverbe\}\}/.test(proverbReply),
+    `Un proverbe sourcé doit être affiché comme bloc bilingue de type proverbe, obtenu : ${proverbReply.slice(0, 300)}`);
+  assert(/attribution|Portail Soninkara|Wikipédia/i.test(proverbReply), 'La réponse proverbe doit porter l’attribution de la source');
+  assert(/à vérifier/i.test(proverbReply), 'La glose non vérifiée doit être signalée comme telle');
+  assert(/validation par le référent|à valider par le référent/i.test(proverbReply),
+    'Le statut de validation propre à l’énoncé doit être explicite');
+  assert(!/validé dans le corpus|Aucun proverbe soninké n'est encore validé/i.test(proverbReply),
+    'La réponse proverbe ne doit plus prétendre que rien n’existe ni présenter l’énoncé comme validé');
+
+  const riddleReply = evaluate("generateResponse('Donne-moi une devinette soninké')");
+  assert(/\{\{pair:[^}]+\|devinette\}\}/.test(riddleReply),
+    `Une devinette sourcée doit être affichée comme bloc de type devinette, obtenu : ${riddleReply.slice(0, 300)}`);
+  assert(/Réponse donnée par la source/.test(riddleReply), 'La réponse de la devinette provient de la source et doit être citée');
+
+  const noMatchReply = evaluate("generateResponse('Donne-moi un proverbe soninké sur les satellites artificiels')");
+  assert(/invente pas|invente/i.test(noMatchReply) && !/\{\{pair:/.test(noMatchReply),
+    'Sans énoncé correspondant, la réponse doit refuser d’inventer plutôt que dériver vers un proverbe sans rapport');
+
+  const proverbContext = evaluate("buildLocalCorpusContext('Donne-moi un proverbe soninké')");
+  assert(/PROVERBE\/DEVINETTE SOURCÉ/.test(proverbContext.context),
+    'Le contexte envoyé au modèle doit inclure les énoncés sourcés pertinents');
+  assert(/Statut des droits: (A_CLARIFIER|PARTIELLE)/.test(proverbContext.context),
+    'Le contexte doit transmettre le statut des droits');
+  assert(/Attribution: /.test(proverbContext.context), 'Le contexte doit transmettre l’attribution');
+  assert(proverbContext.sources.some(source => source.type === 'proverbe'),
+    'Les énoncés sourcés doivent remonter dans les sources de la réponse');
+  assert(proverbContext.sources.length <= 10, 'Le plafond de 10 références API reste respecté');
+
+  const riddleContext = evaluate("buildLocalCorpusContext('Donne-moi une devinette soninké')");
+  assert(/Type: Devinette/.test(riddleContext.context),
+    'Une demande de devinette doit transmettre une devinette sourcée au modèle');
+
+  const sourcedPair = evaluate("renderSoninkePair('Sege tunguro na ñiiñe maxansefe', 'Monter sur la termitière', 'proverbe')");
+  assert(sourcedPair.includes('data-fav-type="proverbe"'), 'Le bloc proverbe doit se pouvoir enregistrer comme proverbe');
+  assert(sourcedPair.includes('Proverbe sourcé · à valider'), 'Le badge doit refléter le statut propre de l’énoncé sourcé');
+  assert(!sourcedPair.includes('Non attesté dans le corpus'),
+    'Un proverbe sourcé ne doit pas être labellisé « non attesté dans le corpus »');
+  assert(!sourcedPair.includes('Attesté · référent'),
+    'Un proverbe sourcé ne doit jamais être présenté comme validé par le référent');
+  assert(!/Écouter les segments/.test(sourcedPair),
+    'Un énoncé sourcé ne doit pas être présenté comme une phrase assemblable mot à mot sans validation');
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
