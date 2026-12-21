@@ -17,7 +17,10 @@ assert.equal(questions.filter(q => q.type === "translate").length, 4);
 assert.equal(questions.filter(q => q.type === "write").length, 4);
 assert.equal(questions.filter(q => q.type === "recognize").length, 4);
 assert.ok(questions.every(q => q.expected && q.form));
-assert.ok(questions.filter(q => q.type === "recognize").every(q => q.options.includes(q.expected)));
+assert.ok(questions.filter(q => q.type === "recognize").every(q =>
+  q.options.includes(q.expected) && new Set(q.options.map(assessment.normalize)).size === q.options.length));
+assert.ok(questions.filter(q => q.type === "recognize").some(q => q.options[0] !== q.expected),
+  "La bonne réponse ne doit pas toujours occuper la première position.");
 assert.equal(assessment.grade(questions.find(q => q.type === "write"), "nke", core), true);
 assert.equal(assessment.grade(questions.find(q => q.type === "write"), "wrong", core), false);
 assert.equal(assessment.buildQuestions("avance", [{ form: "x", french: "sens" }]).length, 2);
