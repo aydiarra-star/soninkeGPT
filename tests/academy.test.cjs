@@ -365,17 +365,3 @@ assert.deepEqual(academy.getProgressSummary(progressLessons, []), { done: 0, tot
 assert.deepEqual(academy.getProgressSummary([], ["debutant:forme-a"]), { done: 0, total: 0 });
 
 
-// La progression ne compte que les formes encore présentes dans le corpus actif.
-const progressLessons = [
-  { id: "debutant", items: [{ form: "Forme-A" }, { form: "Forme-B" }] },
-  { id: "elementaire", items: [{ form: "Forme-A" }] },
-  { id: "avance", items: [{ form: "Forme-C" }] }
-];
-const progressSummary = academy.getProgressSummary(progressLessons, [
-  "debutant:forme-a", "elementaire:forme-a", "ancien-niveau:forme-z",
-  "debutant:forme-b"
-]);
-assert.deepEqual(progressSummary, { done: 3, total: 4 },
-  "Les formes acquises sont comptées par niveau et les anciennes entrées sont ignorées.");
-assert.deepEqual(academy.getProgressSummary(progressLessons, []), { done: 0, total: 4 });
-assert.deepEqual(academy.getProgressSummary([], ["debutant:forme-a"]), { done: 0, total: 0 });
