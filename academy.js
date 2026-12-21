@@ -313,6 +313,26 @@
   function getLevelPathway(level) {
     return LEVEL_PATHWAYS.find(pathway => pathway.id === level) || null;
   }
+
+  // Identifiant stable pour suivre l'étude des unités sans confondre
+  // progression pédagogique et validation linguistique.
+  function levelUnitKey(level, index) {
+    if (!LEVEL_LESSON_PLANS[level] || !Number.isInteger(index) || index < 0 ||
+        index >= LEVEL_LESSON_PLANS[level].length) return null;
+    return `${level}:${index}`;
+  }
+
+  function getLevelUnitProgress(level, completedKeys = []) {
+    const units = getLevelLessonPlan(level);
+    const completed = new Set(Array.isArray(completedKeys) ? completedKeys : []);
+    const count = units.reduce((sum, _, index) =>
+      sum + (completed.has(levelUnitKey(level, index)) ? 1 : 0), 0);
+    return {
+      total: units.length,
+      completed: count,
+      percent: units.length ? Math.round(count / units.length * 100) : 0
+    };
+  }
   const FOUNDATION_MODULES = [
     {
       id: "alphabet",
@@ -893,7 +913,7 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, getLevelPathway, levelUnitKey, getLevelUnitProgress, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -920,9 +940,10 @@
       progress = {
         completed: Array.isArray(saved.completed) ? saved.completed : [],
         correct: Number(saved.correct) || 0,
-        attempts: Number(saved.attempts) || 0
+        attempts: Number(saved.attempts) || 0,
+        unitsCompleted: Array.isArray(saved.unitsCompleted) ? saved.unitsCompleted : []
       };
-    } catch { progress = { completed: [], correct: 0, attempts: 0 }; }
+    } catch { progress = { completed: [], correct: 0, attempts: 0, unitsCompleted: [] }; }
   }
 
   function saveProgress() {
@@ -1085,11 +1106,14 @@
     const core = globalThis.SoninkeAcademyCore;
     const units = core.getLevelLessonPlan(level);
     if (!units.length) return "";
+    const unitProgress = core.getLevelUnitProgress(level, progress.unitsCompleted);
     const cards = units.map((unit, index) => {
       const [title, objective, sequence, activity, gate] = unit;
-      return `<article class="academy-level-unit"><h4>${index + 1}. ${esc(title)}</h4><p><strong>Objectif :</strong> ${esc(objective)}</p><p><strong>Contenu :</strong> ${esc(sequence)}</p><p><strong>Activité :</strong> ${esc(activity)}</p><p class="setting-info"><strong>Condition de validation :</strong> ${esc(gate)}</p></article>`;
+      const key = core.levelUnitKey(level, index);
+      const done = progress.unitsCompleted.includes(key);
+      return `<article class="academy-level-unit${done ? " is-complete" : ""}"><h4>${index + 1}. ${esc(title)}</h4><p><strong>Objectif :</strong> ${esc(objective)}</p><p><strong>Contenu :</strong> ${esc(sequence)}</p><p><strong>Activité :</strong> ${esc(activity)}</p><p class="setting-info"><strong>Condition de validation :</strong> ${esc(gate)}</p><button type="button" class="btn-secondary academy-unit-toggle" data-academy-unit="${esc(key)}" aria-pressed="${done}">${done ? "Unité étudiée ✓" : "Marquer comme étudiée"}</button></article>`;
     }).join("");
-    return `<section class="academy-level-plan" aria-label="Leçons détaillées du niveau ${esc(core.LEVEL_LABELS[level])}"><h3>Programme détaillé — ${esc(core.LEVEL_LABELS[level])}</h3><p class="setting-info">Chaque unité progresse à partir du lexique, des exemples et des audios validés. Les contenus non confirmés restent en attente et ne sont pas transformés en exercices de production.</p><div class="academy-level-plan-list">${cards}</div></section>`;
+    return `<section class="academy-level-plan" aria-label="Leçons détaillées du niveau ${esc(core.LEVEL_LABELS[level])}"><h3>Programme détaillé — ${esc(core.LEVEL_LABELS[level])}</h3><p class="setting-info">Progression personnelle : ${unitProgress.completed} / ${unitProgress.total} unités étudiées (${unitProgress.percent} %). Ce suivi ne vaut pas validation linguistique ni examen réussi.</p><p class="setting-info">Chaque unité progresse à partir du lexique, des exemples et des audios validés. Les contenus non confirmés restent en attente et ne sont pas transformés en exercices de production.</p><div class="academy-level-plan-list">${cards}</div></section>`;
   }
 
   function renderLevelPathway(pathway, availableCount) {
@@ -1322,6 +1346,16 @@
       });
     });
     $("#academy-lessons")?.addEventListener("click", event => {
+      const unitToggle = event.target.closest("[data-academy-unit]");
+      if (unitToggle) {
+        const key = unitToggle.dataset.academyUnit;
+        progress.unitsCompleted = progress.unitsCompleted.includes(key)
+          ? progress.unitsCompleted.filter(value => value !== key)
+          : [...progress.unitsCompleted, key];
+        saveProgress();
+        renderLessons();
+        return;
+      }
       const curriculumChoice = event.target.closest("[data-curriculum-lesson]");
       if (curriculumChoice) {
         activeCurriculumId = curriculumChoice.dataset.curriculumLesson;
