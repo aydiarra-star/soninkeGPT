@@ -483,8 +483,12 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-5"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-6"'), 'Le module An Dutu doit être chargé');
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
+assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-1"'), 'Le module de médias An Dutu doit être chargé');
+assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
+assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
+assert(anDutuJs.includes('saveAttachment'), 'Le média doit être enregistré dans le stockage local dédié');
 
 
 // La fermeture globale synchronise aussi l'accessibilité du panneau An Dutu.
