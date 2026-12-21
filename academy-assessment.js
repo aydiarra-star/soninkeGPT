@@ -30,9 +30,14 @@
     const questions = [];
     unique.forEach(item => {
       if (translations.length > 1) {
-        const distractors = unique.map(candidate => candidate.french)
-          .filter(value => normalize(value) !== normalize(item.french));
-        const options = [item.french, ...[...new Set(distractors)].slice(0, 3)];
+        const optionMap = new Map([[normalize(item.french), item.french]]);
+        unique.forEach(candidate => {
+          const key = normalize(candidate.french);
+          if (key && !optionMap.has(key)) optionMap.set(key, candidate.french);
+        });
+        const choices = [...optionMap.values()].slice(0, 4);
+        const offset = [...normalize(item.form)].reduce((sum, char) => sum + char.codePointAt(0), 0) % choices.length;
+        const options = choices.slice(offset).concat(choices.slice(0, offset));
         if (options.length > 1) questions.push({ level, type: "recognize", form: item.form, expected: item.french, options });
       }
       questions.push({ level, type: "translate", form: item.form, expected: item.french });
