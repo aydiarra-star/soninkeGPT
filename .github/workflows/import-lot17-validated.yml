@@ -75,7 +75,11 @@ jobs:
                   print(f"DIR  {p.relative_to(review)}")
           manifests = list(review.rglob("manifest-review.json"))
           if len(manifests) != 1:
-              raise SystemExit(f"Manifest attendu une fois, trouvé: {len(manifests)}")
+              listing = [str(p.relative_to(review)) for p in review.rglob("*") if p.is_file()]
+              raise SystemExit(
+                  f"Manifest attendu une fois, trouvé: {len(manifests)}. "
+                  f"Fichiers présents ({len(listing)}): {listing[:80]}"
+              )
           manifest = json.loads(manifests[0].read_text(encoding="utf-8"))
           if len(manifest) != 198:
               raise SystemExit(f"Le lot validé doit contenir 198 entrées, trouvé: {len(manifest)}")
