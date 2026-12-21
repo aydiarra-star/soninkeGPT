@@ -16,6 +16,7 @@ on:
       - "tests/voice.test.cjs"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/ui.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
@@ -60,6 +61,7 @@ jobs:
           node --check academy-practice.js
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
+          node --check tests/mobile-smoke.test.cjs
           node --check tests/academy.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
@@ -80,3 +82,12 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+      - name: Run real mobile browser interaction smoke tests
+        run: |
+          npm init -y
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/mobile-smoke.test.cjs
