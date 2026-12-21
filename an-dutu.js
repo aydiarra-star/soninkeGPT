@@ -174,7 +174,7 @@
   function renderContributionForm() {
     return '<section class="an-dutu-contribute"><h4>Transmettre une mémoire</h4>' +
       '<p class="setting-info">Déposez un récit, une recette ou un savoir-faire. Le contenu reste sur cet appareil : rien n’est envoyé ni publié automatiquement.</p>' +
-      '<form id="an-dutu-contribution-form">' +
+      '<form id="an-dutu-contribution-form">' + '<input id="an-dutu-contribution-edit-id" type="hidden" value="">' +
       '<label for="an-dutu-contribution-category">Type de mémoire</label><select id="an-dutu-contribution-category" required><option value="">Choisir…</option><option value="recit">Récit ou témoignage</option><option value="recette">Recette et alimentation</option><option value="coiffure">Coiffure et tresses</option><option value="artisanat">Artisanat et savoir-faire</option><option value="langue">Expressions et traditions linguistiques</option><option value="autre">Autre mémoire culturelle</option></select>' +
       '<label for="an-dutu-contribution-title">Titre</label><input id="an-dutu-contribution-title" maxlength="100" required>' +
       '<label for="an-dutu-contribution-place">Village, région ou communauté (facultatif)</label><input id="an-dutu-contribution-place" maxlength="100">' +
@@ -190,7 +190,7 @@
     return '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + items.length + ')</h5>' +
       '<button type="button" class="btn-secondary" data-an-dutu-export>Exporter mes brouillons</button></div><ul>' + items.map(item =>
       '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
-      ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
+      ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
     ).join("") + '</ul>';
   }
 
@@ -254,6 +254,21 @@
           link.href=url;link.download="an-dutu-brouillons-locaux.json";link.click();URL.revokeObjectURL(url);
           return;
         }
+        const editButton=event.target.closest("[data-an-dutu-edit]");
+        if(editButton){
+          const record=readContributions(storage).find(item=>item.id===editButton.dataset.anDutuEdit);
+          if(!record)return;
+          contributionNode.querySelector("#an-dutu-contribution-edit-id").value=record.id;
+          contributionNode.querySelector("#an-dutu-contribution-category").value=record.category;
+          contributionNode.querySelector("#an-dutu-contribution-title").value=record.title;
+          contributionNode.querySelector("#an-dutu-contribution-place").value=record.place;
+          contributionNode.querySelector("#an-dutu-contribution-period").value=record.period;
+          contributionNode.querySelector("#an-dutu-contribution-story").value=record.story;
+          contributionNode.querySelector("#an-dutu-contribution-consent").checked=record.consent;
+          contributionNode.querySelector("#an-dutu-publication-consent").checked=record.publicationConsent;
+          contributionNode.querySelector("#an-dutu-contribution-title").focus();
+          return;
+        }
         const deleteButton=event.target.closest("[data-an-dutu-delete]");
         if(deleteButton){
           const result=deleteContribution(storage,deleteButton.dataset.anDutuDelete);
@@ -272,9 +287,12 @@
           consent:contributionNode.querySelector("#an-dutu-contribution-consent").checked,
           publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
         };
-        const result=saveContribution(storage,value),status=contributionNode.querySelector("#an-dutu-contribution-status");
-        if(status) status.textContent=result.saved ? "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié." : result.errors.join(" ");
-        if(result.saved){event.target.reset();if(list)list.innerHTML=renderContributionList(readContributions(storage));}
+        const editId=contributionNode.querySelector("#an-dutu-contribution-edit-id").value;
+        const result=editId ? updateContribution(storage,editId,value) : saveContribution(storage,value);
+        const success=editId ? result.updated : result.saved;
+        const status=contributionNode.querySelector("#an-dutu-contribution-status");
+        if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
+        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";if(list)list.innerHTML=renderContributionList(readContributions(storage));}
       });
     }
 
