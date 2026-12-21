@@ -242,6 +242,21 @@ const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", ter
 assert.deepEqual(boundaryMatches.map(item => item.form), ["eau-test"],
   "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
 
+// Le parcours Débutant ne doit jamais mélanger les entrées des niveaux supérieurs.
+const mixedLevelLessons = [
+  { id: "debutant", items: [{ form: "forme-debutant", french: "sens débutant" }] },
+  { id: "elementaire", items: [{ form: "forme-elementaire", french: "sens élémentaire" }] },
+  { id: "intermediaire", items: [{ form: "forme-intermediaire", french: "sens intermédiaire" }] },
+  { id: "avance", items: [{ form: "forme-avancee", french: "sens avancé" }] },
+  { id: "maitrise", items: [{ form: "forme-maitrise", french: "sens maîtrise" }] }
+];
+assert.deepEqual(academy.getBeginnerCurriculumItems(mixedLevelLessons), [
+  { form: "forme-debutant", french: "sens débutant" }
+]);
+assert.deepEqual(academy.getBeginnerCurriculumItems([
+  { id: "elementaire", items: [{ form: "hors-niveau", french: "sens" }] }
+]), [], "Aucune entrée d'un autre niveau ne doit alimenter le parcours Débutant.");
+
 // Les fiches de vocabulaire utilisent des listes explicites de formes du corpus.
 for (const id of ["people", "family", "home", "food", "market"]) {
   const lesson = academy.BEGINNER_CURRICULUM.find(item => item.id === id);
