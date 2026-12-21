@@ -2501,3 +2501,7 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-unit p { margin: 7px 0; line-height: 1.5; }
 .academy-level-unit .setting-info { font-size: 13px; }
 @media (max-width: 600px) { .academy-level-unit { padding: 12px; } }
+
+.academy-level-unit.is-complete { border-color: var(--primary); background: var(--surface-soft); }
+.academy-unit-toggle { margin-top: 8px; }
+.academy-unit-toggle[aria-pressed="true"] { border-color: var(--primary); color: var(--primary-ink); }
