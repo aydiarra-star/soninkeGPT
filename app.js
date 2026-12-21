@@ -5334,6 +5334,11 @@ function initEvents() {
 
 // ── Initialisation ──
 async function init() {
+  // Installer les interactions avant toute lecture de préférences ou de données.
+  // Une erreur de stockage / d'initialisation ne doit jamais laisser l'interface
+  // entièrement inerte (notamment sur Safari iOS).
+  initEvents();
+
   initTheme();
   loadConversations();
   loadFavorites();
@@ -5348,7 +5353,6 @@ async function init() {
   try { state.voiceReplies = localStorage.getItem(VOICE_PREF_KEY) !== "0"; } catch {}
   syncVoiceReplyUI();
 
-  initEvents();
   updateSendButton();
   renderConversationList();
   renderMessages();
