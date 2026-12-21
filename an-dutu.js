@@ -6,6 +6,8 @@
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const PROGRESS_KEY = "soninkegpt.anDutu.read.v1";
+  const CONTRIBUTIONS_KEY = "soninkegpt.anDutu.contributions.v1";
+  const CONTRIBUTION_CATEGORIES = ["recit","recette","coiffure","artisanat","langue","autre"];
   const CATEGORIES = [
     { id:"histoire", label:"Histoire" }, { id:"memoire", label:"Mémoire orale" },
     { id:"culture", label:"Culture & traditions" }, { id:"aujourdhui", label:"Aujourd'hui" }
@@ -106,13 +108,72 @@
       return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
     }).join("");
   }
+
+  function sanitizeContribution(input) {
+    const value = input && typeof input === "object" ? input : {};
+    return {
+      category: CONTRIBUTION_CATEGORIES.includes(value.category) ? value.category : "",
+      title: String(value.title || "").trim().slice(0, 100),
+      story: String(value.story || "").trim().slice(0, 5000),
+      place: String(value.place || "").trim().slice(0, 100),
+      period: String(value.period || "").trim().slice(0, 100),
+      consent: value.consent === true,
+      publicationConsent: value.publicationConsent === true
+    };
+  }
+  function validateContribution(input) {
+    const item = sanitizeContribution(input), errors = [];
+    if (!item.category) errors.push("Choisissez un thème.");
+    if (item.title.length < 3) errors.push("Le titre doit contenir au moins 3 caractères.");
+    if (item.story.length < 20) errors.push("Le témoignage doit contenir au moins 20 caractères.");
+    if (!item.consent) errors.push("Le consentement à l'enregistrement local est obligatoire.");
+    return { valid: errors.length === 0, errors, contribution: item };
+  }
+  function readContributions(storage) {
+    try {
+      const raw = storage && storage.getItem(CONTRIBUTIONS_KEY), parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter(item => validateContribution(item).valid) : [];
+    } catch { return []; }
+  }
+  function saveContribution(storage, input) {
+    const checked = validateContribution(input);
+    if (!checked.valid) return { saved: false, errors: checked.errors };
+    const items = readContributions(storage);
+    const record = { ...checked.contribution, id: "memoire-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), status: "brouillon-local", createdAt: new Date().toISOString() };
+    try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify([...items, record])); }
+    catch { return { saved: false, errors: ["Enregistrement impossible sur cet appareil."] }; }
+    return { saved: true, record, count: items.length + 1 };
+  }
+  function renderContributionForm() {
+    return '<section class="an-dutu-contribute"><h4>Transmettre une mémoire</h4>' +
+      '<p class="setting-info">Déposez un récit, une recette ou un savoir-faire. Le contenu reste sur cet appareil : rien n’est envoyé ni publié automatiquement.</p>' +
+      '<form id="an-dutu-contribution-form">' +
+      '<label for="an-dutu-contribution-category">Type de mémoire</label><select id="an-dutu-contribution-category" required><option value="">Choisir…</option><option value="recit">Récit ou témoignage</option><option value="recette">Recette et alimentation</option><option value="coiffure">Coiffure et tresses</option><option value="artisanat">Artisanat et savoir-faire</option><option value="langue">Expressions et traditions linguistiques</option><option value="autre">Autre mémoire culturelle</option></select>' +
+      '<label for="an-dutu-contribution-title">Titre</label><input id="an-dutu-contribution-title" maxlength="100" required>' +
+      '<label for="an-dutu-contribution-place">Village, région ou communauté (facultatif)</label><input id="an-dutu-contribution-place" maxlength="100">' +
+      '<label for="an-dutu-contribution-period">Époque ou génération (facultatif)</label><input id="an-dutu-contribution-period" maxlength="100">' +
+      '<label for="an-dutu-contribution-story">Votre témoignage</label><textarea id="an-dutu-contribution-story" rows="5" maxlength="5000" required></textarea>' +
+      '<label><input id="an-dutu-contribution-consent" type="checkbox" required> J’accepte d’enregistrer ce brouillon sur cet appareil.</label>' +
+      '<label><input id="an-dutu-publication-consent" type="checkbox"> J’accepte que l’équipe me recontacte pour demander séparément une autorisation de publication.</label>' +
+      '<p class="setting-info">Ne saisissez pas de coordonnées privées ni de secrets familiaux. La seconde case ne vaut pas autorisation de publication.</p>' +
+      '<button type="submit" class="btn-primary">Enregistrer mon brouillon</button><p id="an-dutu-contribution-status" role="status" aria-live="polite"></p></form><div id="an-dutu-contribution-list"></div></section>';
+  }
+  function renderContributionList(items) {
+    if (!items.length) return '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
+    return '<h5>Mes brouillons locaux (' + items.length + ')</h5><ul>' + items.map(item =>
+      '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) + ' · En attente de vérification, non publié.</li>'
+    ).join("") + '</ul>';
+  }
+
   function init(doc) {
     const modal=doc.getElementById("an-dutu-modal"), trigger=doc.getElementById("an-dutu-btn"), close=doc.getElementById("an-dutu-close");
     const articlesNode=doc.getElementById("an-dutu-articles"), categoriesNode=doc.getElementById("an-dutu-categories");
     const timelineNode=doc.getElementById("an-dutu-timeline");
+    const contributionNode=doc.getElementById("an-dutu-contribution");
     const searchNode=doc.getElementById("an-dutu-search");
     if(!modal||!trigger||!close||!articlesNode||!categoriesNode||!timelineNode||!searchNode)return false;
     timelineNode.innerHTML=renderTimeline();
+    if(contributionNode) contributionNode.innerHTML=renderContributionForm();
     let activeCategory="histoire", searchTerm="", readIds=readProgress(doc.defaultView&&doc.defaultView.localStorage);
     function updateProgress() {
       const label=doc.getElementById("an-dutu-progress-label"), bar=doc.getElementById("an-dutu-progress-bar");
@@ -150,6 +211,29 @@
       else if(!event.shiftKey&&doc.activeElement===last){event.preventDefault();first.focus();}
     });
     searchNode.addEventListener("input", () => { searchTerm=searchNode.value; render(); });
+
+    if (contributionNode) {
+      const storage=doc.defaultView&&doc.defaultView.localStorage;
+      const list=contributionNode.querySelector("#an-dutu-contribution-list");
+      if(list) list.innerHTML=renderContributionList(readContributions(storage));
+      contributionNode.addEventListener("submit",event=>{
+        if(event.target.id!=="an-dutu-contribution-form") return;
+        event.preventDefault();
+        const value={
+          category:contributionNode.querySelector("#an-dutu-contribution-category").value,
+          title:contributionNode.querySelector("#an-dutu-contribution-title").value,
+          place:contributionNode.querySelector("#an-dutu-contribution-place").value,
+          period:contributionNode.querySelector("#an-dutu-contribution-period").value,
+          story:contributionNode.querySelector("#an-dutu-contribution-story").value,
+          consent:contributionNode.querySelector("#an-dutu-contribution-consent").checked,
+          publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
+        };
+        const result=saveContribution(storage,value),status=contributionNode.querySelector("#an-dutu-contribution-status");
+        if(status) status.textContent=result.saved ? "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié." : result.errors.join(" ");
+        if(result.saved){event.target.reset();if(list)list.innerHTML=renderContributionList(readContributions(storage));}
+      });
+    }
+
     categoriesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-category]");
       if(!button||!CATEGORIES.some(category=>category.id===button.dataset.anDutuCategory))return;
@@ -163,5 +247,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
 });
