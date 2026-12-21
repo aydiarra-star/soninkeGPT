@@ -10,6 +10,8 @@ on:
       - "voice-config.js"
       - "academy.js"
       - "academy-practice.js"
+      - "an-dutu.js"
+      - "tests/an-dutu.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -28,6 +30,8 @@ on:
       - "voice-config.js"
       - "academy.js"
       - "academy-practice.js"
+      - "an-dutu.js"
+      - "tests/an-dutu.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -58,6 +62,7 @@ jobs:
           node --check voice-config.js
           node --check academy.js
           node --check academy-practice.js
+          node --check an-dutu.js
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/academy.test.cjs
@@ -67,6 +72,7 @@ jobs:
           node tests/ui.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
+          node tests/an-dutu.test.cjs
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
