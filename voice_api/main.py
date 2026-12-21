@@ -453,10 +453,6 @@ def _voice_search_local(query: str) -> list[dict]:
     return matches
 
 
-"})
-    return matches[:12]
-
-
 @app.post("/api/voice")
 async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en"] = Form("snk")):
     """MediaRecorder -> language-specific STT -> validated local lexicon -> Groq."""
