@@ -3553,7 +3553,33 @@ function inferConversationalMode(message) {
 
 function buildLocalCorpusContext(query) {
   const rawQuery = String(query || "").trim();
-  const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
+  // Retire l'enveloppe de commande pour comparer la vraie expression demandée
+  // (ex. « Traduis “tu as mangé le riz” en soninké ») aux phrases du corpus.
+  const quotedQuery = rawQuery.match(/[«“"]([^»”"]+)[»”"]/u);
+  const searchQuery = String(quotedQuery ? quotedQuery[1] : rawQuery
+    .replace(/^(?:traduis?|traduire|traduction|traduisez|comment dit[- ]on|comment on dit|comment dire|que signifie)\s+/i, "")
+    .replace(/\s+en\s+sonink[ée]\s*[?.!…]*$/i, ""))
+    .replace(/^[«“”"']+|[»“”"']+$/g, "")
+    .trim();
+  const normalizedQuery = normalizeWord(searchQuery).replace(/[?.!…]+$/, "").trim();
+  // Rapproche seulement des flexions françaises régulières très courantes.
+  // Cette normalisation sert au rappel, jamais à modifier les formes affichées.
+  const frenchSearchTokenForms = (value) => {
+    const token = normalizeWord(value || "");
+    const forms = new Set(token ? [token] : []);
+    if (token.length < 5) return forms;
+    if (token.endsWith("s")) forms.add(token.slice(0, -1));
+    for (const suffix of ["aient", "ement", "ations", "ation", "ées", "ée", "és", "ent", "ons", "ez", "ais", "ait", "er", "ir", "re", "es", "e"]) {
+      if (token.endsWith(suffix) && token.length - suffix.length >= 3) {
+        forms.add(token.slice(0, -suffix.length));
+      }
+    }
+    return forms;
+  };
+  const frenchTokensMatch = (left, right) => {
+    const leftForms = frenchSearchTokenForms(left);
+    return [...frenchSearchTokenForms(right)].some((form) => leftForms.has(form));
+  };
   // Cette clé conserve les diacritiques (dont les marques de ton) tout en
   // appliquant les équivalences orthographiques déjà documentées dans le projet.
   // La graphie source n'est jamais réécrite dans les résultats.
@@ -3575,7 +3601,7 @@ function buildLocalCorpusContext(query) {
   // comme une marque tonale soninkée.
   const hasExplicitTone = hasToneDiacritic && !hasFrenchRequestContext && !hasFrenchFunctionWords;
   const normalizedSoninkeQuery = normalizeSoninkeSearchKey(rawQuery).replace(/[?.!…]+$/, "").trim();
-  const orderedFrenchTokens = chatTokens(rawQuery)
+  const orderedFrenchTokens = chatTokens(searchQuery)
     .map((token) => normalizeWord(token))
     .filter((token) => token.length > 1);
   const tokens = [...new Set(orderedFrenchTokens)];
@@ -3660,7 +3686,7 @@ function buildLocalCorpusContext(query) {
     let score = hasOrderedFrenchPhrase ? 8 : 0;
     let covered = 0;
     for (const token of tokens) {
-      if (frenchWords.has(token)) {
+      if ([...frenchSearchTokenForms(token)].some((form) => frenchWords.has(form))) {
         score += 4;
         covered += 1;
       } else if (token.length >= 4 && [...frenchWords].some((word) =>
