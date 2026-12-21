@@ -69,7 +69,7 @@
     ]}
   ];
   function normalizeSearch(value) {
-    return String(value || "").normalize("NFC").toLocaleLowerCase("fr").trim().replace(/\\s+/g, " ");
+    return String(value || "").normalize("NFC").toLocaleLowerCase("fr").trim().replace(/\s+/g, " ");
   }
   function getArticles(category, query) {
     const term = normalizeSearch(query);
