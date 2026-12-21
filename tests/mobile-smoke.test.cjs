@@ -10,11 +10,36 @@ const assert = require("node:assert/strict");
     hasTouch: true,
   });
   const pageErrors = [];
+  const consoleErrors = [];
+  const failedRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => { if (message.type() === "error") consoleErrors.push(message.text()); });
+  page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
   try {
+    await page.emulateMedia({ media: "screen" });
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-    await page.locator("#message-input").waitFor({ state: "visible" });
+    const input = page.locator("#message-input");
+    try {
+      await input.waitFor({ state: "visible", timeout: 10000 });
+    } catch (error) {
+      const diagnostics = await page.evaluate(() => {
+        const el = document.querySelector("#message-input");
+        const area = document.querySelector("#input-area");
+        const describe = node => node && ({
+          tag: node.tagName,
+          id: node.id,
+          className: node.className,
+          display: getComputedStyle(node).display,
+          visibility: getComputedStyle(node).visibility,
+          opacity: getComputedStyle(node).opacity,
+          rect: (() => { const r = node.getBoundingClientRect(); return { x:r.x, y:r.y, width:r.width, height:r.height }; })()
+        });
+        return { readyState: document.readyState, body: describe(document.body), app: describe(document.querySelector("#app")), inputArea: describe(area), input: describe(el), scripts: [...document.scripts].map(s => s.src) };
+      });
+      console.error("Mobile startup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
+      throw error;
+    }
 
     // The message field must accept a real mobile-style tap and text entry.
     await page.locator("#message-input").tap();
@@ -52,6 +77,7 @@ const assert = require("node:assert/strict");
     }
 
     assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur during mobile navigation");
+    assert.deepEqual(failedRequests, [], "No required page requests should fail");
     console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites and settings.");
   } finally {
     await browser.close();
