@@ -2,6 +2,8 @@
 const assert = require("node:assert/strict");
 const anDutu = require("../an-dutu.js");
 const media = require("../an-dutu-media.js");
+const archive = require("../an-dutu-media-archive.js");
+globalThis.SoninkeAnDutuMedia = media;
 assert.equal(media.validateMediaFile({type:"image/jpeg",size:1024,slice(){}}).valid,true);
 assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0xff,0xd8,0xff,0xe0])), true);
 assert.equal(media.matchesSignature("image/png", Uint8Array.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a])), true);
@@ -191,7 +193,27 @@ class FakeIndexedDB {
   const fakeSpoofed = {...imageFile, type:"image/png"};
   const rejectedMedia = await media.saveAttachment(indexedDB, "memoire-test-2", fakeSpoofed);
   assert.equal(rejectedMedia.saved, false, "Un fichier dont la signature ne correspond pas au MIME doit être refusé.");
-  console.log("An Dutu IndexedDB media save, read, delete and signature checks passed.");
+  const archiveBlob = await archive.buildArchive([{recordId:"memoire-test-3",blob:new Blob([bytes],{type:"image/jpeg"}),name:"souvenir.jpg",type:"image/jpeg",kind:"image",size:bytes.length}]);
+  assert.equal(archiveBlob.type,"application/x-tar");
+  const parsedArchive = archive.parseArchive(new Uint8Array(await archiveBlob.arrayBuffer()));
+  assert.equal(parsedArchive.length,1);
+  assert.equal(parsedArchive[0].recordId,"memoire-test-3");
+  assert.equal(parsedArchive[0].name,"souvenir.jpg");
+  assert.equal(parsedArchive[0].bytes.length,4);
+  const missingAssociation = await archive.restoreToStorage(indexedDB,await archiveBlob.arrayBuffer(),[]);
+  assert.equal(missingAssociation.restored,0,"Une archive ne doit pas créer de brouillons ni rattacher un média à un identifiant absent.");
+  assert.match(missingAssociation.error,/brouillon absent/i);
+  const restoredArchive = await archive.restoreToStorage(indexedDB,await archiveBlob.arrayBuffer(),[{id:"memoire-test-3"}]);
+  assert.equal(restoredArchive.restored,1,"Une archive valide doit restaurer ses médias dans IndexedDB.");
+  const restoredMetadata = await media.getAttachment(indexedDB,"memoire-test-3");
+  assert.equal(restoredMetadata.name,"souvenir.jpg");
+  assert.equal(restoredMetadata.blob.type,"image/jpeg");
+  const corruptedArchive = new Uint8Array(await archiveBlob.arrayBuffer());
+  corruptedArchive[512] ^= 1;
+  assert.throws(()=>archive.parseArchive(corruptedArchive),/Somme de contrôle|manifeste|JSON/i);
+  assert.throws(()=>archive.parseArchive(new Uint8Array([1,2,3])),/tronquée|volumineuse/i);
+  assert.throws(()=>archive.buildArchive([{recordId:"../escape",blob:new Blob([bytes]),name:"x",type:"image/jpeg",kind:"image",size:4}]),/Identifiant/i);
+  console.log("An Dutu IndexedDB media save, read, delete, archive export/restore, association and integrity checks passed.");
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
