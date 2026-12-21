@@ -316,7 +316,10 @@
       '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>'+
       '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>'+
       '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> '+
-      '<button type="button" class="btn-secondary" data-an-dutu-media-export'+(count?'':' disabled')+'>Exporter les médias (archive TAR)</button> '+
+      '<button type="button" class="btn-secondary" data-an-dutu-media-export-encrypted'+(count?'':' disabled')+'>Exporter les médias chiffrés</button> '+
+      '<label class="btn-secondary" for="an-dutu-media-encrypted-import-file">Restaurer les médias chiffrés</label><input id="an-dutu-media-encrypted-import-file" type="file" accept=".tar.enc,application/octet-stream" hidden>'+
+      '<p class="setting-info">Les archives chiffrées protègent aussi les photos et audios. La phrase secrète des médias est demandée séparément. L’ancien format TAR non chiffré reste disponible pour compatibilité.</p>'+
+      '<button type="button" class="btn-secondary" data-an-dutu-media-export'+(count?'':' disabled')+'>Exporter les médias (TAR non chiffré)</button> '+
       '<label class="btn-secondary" for="an-dutu-media-import-file">Restaurer les médias (archive TAR)</label><input id="an-dutu-media-import-file" type="file" accept=".tar,application/x-tar" hidden>'+
       '<p id="an-dutu-media-archive-status" role="status" aria-live="polite">La sauvegarde média est séparée du JSON. Restaurez d’abord les brouillons JSON sur cet appareil.</p></div>';
     if(!count) return toolbar+'<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
@@ -483,6 +486,28 @@
           } catch(error) { if(status) status.textContent=error.message || "Déchiffrement impossible. Aucun brouillon n’a été importé."; }
           importInput.value=""; return;
         }
+        if(event.target && event.target.id === "an-dutu-media-encrypted-import-file") {
+          const importInput=event.target, file=importInput.files && importInput.files[0];
+          const status=contributionNode.querySelector("#an-dutu-media-archive-status");
+          const consent=contributionNode.querySelector("[data-an-dutu-archive-consent]");
+          const archiveApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMediaArchive;
+          const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
+          if(!file) return;
+          const maxEncryptedSize=150*1024*1024+64;
+          if(file.size>maxEncryptedSize) { if(status) status.textContent="Archive chiffrée trop volumineuse : limite de 150 Mo."; importInput.value=""; if(consent) consent.checked=false; return; }
+          if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à la restauration locale des médias."; importInput.value=""; return; }
+          if(!archiveApi || !cryptoApi) { if(status) status.textContent="Les modules de restauration ou de chiffrement sont indisponibles."; importInput.value=""; consent.checked=false; return; }
+          const password=doc.defaultView.prompt("Saisissez la phrase secrète de cette archive média chiffrée (12 caractères minimum).");
+          if(password===null) { importInput.value=""; consent.checked=false; return; }
+          try {
+            const encryptedBytes=await file.arrayBuffer();
+            const archiveBytes=await cryptoApi.decryptBytes(encryptedBytes,password);
+            const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
+            if(status) status.textContent=result.error || result.restored+" média(s) restauré(s) localement depuis l’archive chiffrée. Aucun envoi ni publication.";
+            if(!result.error) refreshMediaRows();
+          } catch(error) { if(status) status.textContent=error.message || "Déchiffrement ou restauration impossible. Aucun média n’a été importé."; }
+          consent.checked=false; importInput.value=""; return;
+        }
         if(event.target && event.target.id === "an-dutu-media-import-file") {
           const importInput=event.target, file=importInput.files && importInput.files[0];
           const status=contributionNode.querySelector("#an-dutu-media-archive-status");
@@ -548,6 +573,29 @@
           return;
         }
 
+        const encryptedMediaExportButton=event.target.closest("[data-an-dutu-media-export-encrypted]");
+        if(encryptedMediaExportButton) {
+          const consent=contributionNode.querySelector("[data-an-dutu-archive-consent]");
+          const status=contributionNode.querySelector("#an-dutu-media-archive-status");
+          const archiveApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMediaArchive;
+          const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
+          if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à l’export local des médias."; return; }
+          if(!archiveApi || !cryptoApi) { if(status) status.textContent="Les modules d’archive ou de chiffrement sont indisponibles."; consent.checked=false; return; }
+          const password=doc.defaultView.prompt("Créez une phrase secrète de 12 caractères minimum pour cette archive média.");
+          if(password===null) { consent.checked=false; return; }
+          const confirmation=doc.defaultView.prompt("Confirmez la phrase secrète de l’archive média.");
+          if(confirmation===null) { consent.checked=false; return; }
+          if(password!==confirmation) { if(status) status.textContent="Les deux phrases secrètes ne correspondent pas. Aucun fichier créé."; consent.checked=false; return; }
+          try {
+            const archiveBlob=await archiveApi.exportFromStorage(indexedDB,readContributions(storage));
+            const encryptedBytes=await cryptoApi.encryptBytes(await archiveBlob.arrayBuffer(),password);
+            const blob=new Blob([encryptedBytes],{type:"application/octet-stream"});
+            const url=doc.defaultView.URL.createObjectURL(blob),link=doc.createElement("a");
+            link.href=url;link.download="an-dutu-medias-locaux.tar.enc";link.click();doc.defaultView.URL.revokeObjectURL(url);
+            if(status) status.textContent="Archive média chiffrée créée localement. Conservez sa phrase secrète séparément : elle ne peut pas être récupérée.";
+          } catch(error) { if(status) status.textContent=error.message || "Chiffrement ou export local impossible."; }
+          consent.checked=false; return;
+        }
         const mediaExportButton=event.target.closest("[data-an-dutu-media-export]");
         if(mediaExportButton) {
           const consent=contributionNode.querySelector("[data-an-dutu-archive-consent]");
@@ -560,7 +608,7 @@
             const url=doc.defaultView.URL.createObjectURL(blob),link=doc.createElement("a");
             link.href=url;link.download="an-dutu-medias-locaux.tar";link.click();
             doc.defaultView.URL.revokeObjectURL(url);
-            if(status) status.textContent="Archive média créée sur cet appareil. Conservez-la en lieu sûr ; elle n’est pas chiffrée.";
+            if(status) status.textContent="Archive TAR non chiffrée créée sur cet appareil. Préférez l’export média chiffré pour protéger les fichiers.";
           } catch(error) { if(status) status.textContent=error.message || "Export local impossible."; }
           consent.checked=false; return;
         }
