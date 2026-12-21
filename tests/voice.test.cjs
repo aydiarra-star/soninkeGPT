@@ -88,7 +88,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une phrase entre guillemets doit être recherchée sans le préfixe et le suffixe de commande");
   const wrappedExactLine = wrappedExactPhrase.context.split("\n").find((line) =>
     line.includes("Soninké: qzáritest phrase wrapper fixture"));
-  const wrappedExactScore = Number((wrappedExactLine || "").split("Score de recherche: ")[1]);
+  const wrappedExactScore = Number.parseInt((wrappedExactLine || "").split("Score de recherche: ")[1], 10);
   assert(wrappedExactScore >= 1200,
     "Une phrase exacte doit recevoir un score prioritaire, même avec les bonus de séquence");
   evaluate("PHRASEBOOK.pop()");
