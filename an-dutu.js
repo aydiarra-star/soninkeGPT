@@ -285,7 +285,7 @@
       '<label for="an-dutu-media-' + escapeHtml(item.id) + '">Ajouter une photo ou un témoignage audio</label>' +
       '<input id="an-dutu-media-' + escapeHtml(item.id) + '" type="file" data-an-dutu-media-file accept="image/jpeg,image/png,image/webp,audio/webm,audio/ogg,audio/mp4,audio/mpeg,audio/wav,audio/x-wav">' +
       '<p role="status" aria-live="polite" data-an-dutu-media-status>Un média maximum par fiche. Les fichiers ne sont pas inclus dans la sauvegarde JSON.</p>' +
-      '<button type="button" class="btn-secondary" data-an-dutu-media-remove hidden>Supprimer le média local</button></div></li>';
+      '<div data-an-dutu-media-preview></div><button type="button" class="btn-secondary" data-an-dutu-media-remove hidden>Supprimer le média local</button></div></li>';
     }).join("") + '</ul>';
   }
 
@@ -352,6 +352,19 @@
           if(metadata && status) {
             status.textContent=(metadata.kind==="image" ? "Photo" : "Audio") + " enregistré localement : " + metadata.name + " (" + mediaApi.formatSize(metadata.size) + "). Non transmis.";
             if(remove) remove.hidden=false;
+            const preview=row.querySelector("[data-an-dutu-media-preview]");
+            if(preview && metadata.blob && doc.defaultView && doc.defaultView.URL) {
+              if(preview.dataset.objectUrl) doc.defaultView.URL.revokeObjectURL(preview.dataset.objectUrl);
+              preview.innerHTML="";
+              const objectUrl=doc.defaultView.URL.createObjectURL(metadata.blob);
+              preview.dataset.objectUrl=objectUrl;
+              if(metadata.kind==="image") {
+                const image=doc.createElement("img"); image.src=objectUrl; image.alt="Aperçu de la photographie jointe"; image.loading="lazy"; image.style.maxWidth="100%"; image.style.maxHeight="220px"; preview.appendChild(image);
+              } else {
+                const audio=doc.createElement("audio"); audio.controls=true; audio.preload="none"; audio.src=objectUrl; audio.setAttribute("aria-label","Écouter le témoignage audio joint"); preview.appendChild(audio);
+              }
+              const download=doc.createElement("a"); download.href=objectUrl; download.download=metadata.name; download.textContent="Enregistrer une copie du média"; preview.appendChild(download);
+            }
           }
         });
       }
@@ -385,6 +398,8 @@
           if(status) status.textContent=result.saved ? "Média enregistré sur cet appareil uniquement. Aucun transfert ni publication." : result.error;
           const remove=row.querySelector("[data-an-dutu-media-remove]");
           if(remove) remove.hidden=!result.saved;
+          if(consent) consent.checked=false;
+          if(result.saved) refreshMediaRows();
           fileInput.value="";
           return;
         }
@@ -466,7 +481,15 @@
             const result=await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,row.dataset.anDutuItem);
             const status=row.querySelector("[data-an-dutu-media-status]");
             if(status) status.textContent=result.deleted ? "Média supprimé de cet appareil." : (result.error || "Suppression impossible.");
-            if(result.deleted) mediaRemove.hidden=true;
+            if(result.deleted) {
+              mediaRemove.hidden=true;
+              const preview=row.querySelector("[data-an-dutu-media-preview]");
+              if(preview) {
+                if(preview.dataset.objectUrl && doc.defaultView && doc.defaultView.URL) doc.defaultView.URL.revokeObjectURL(preview.dataset.objectUrl);
+                preview.dataset.objectUrl="";
+                preview.innerHTML="";
+              }
+            }
           }
           return;
         }
