@@ -54,6 +54,14 @@ assert.ok(stages[1].questions.every(question =>
 assert.equal(stages[2].questions.length, 6);
 assert.deepEqual(practice.buildProgressiveAssessments([]), [],
   "Aucune évaluation ne doit être fabriquée en l’absence de fiches de référence.");
+assert.deepEqual(practice.buildProgressiveAssessments([
+  { id: "numbers", numbers: foundations[1].numbers }
+]).map(stage => stage.id), [],
+  "La numération ne doit pas être proposée si l'étape alphabet manque.");
+assert.deepEqual(practice.buildProgressiveAssessments([
+  { id: "alphabet", sounds: foundations[0].sounds }
+]).map(stage => stage.id), ["alphabet"],
+  "Le bilan et les niveaux suivants restent bloqués tant que la numération n'est pas évaluable.");
 
 console.log("academy-practice: tests passed");
 
@@ -161,6 +169,17 @@ const masteryWithoutPrerequisites = practice.buildProgressiveAssessments(foundat
 assert.deepEqual(masteryWithoutPrerequisites.map(stage => stage.id),
   ["alphabet", "numbers", "final"],
   "Maîtrise ne doit pas être accessible si les niveaux lexicaux précédents ne sont pas évaluables.");
+const lexicalLevelsWithoutBeginnerFinal = practice.buildProgressiveAssessments([
+  { id: "alphabet", sounds: foundations[0].sounds }
+], {
+  levelLessons: [{ id: "elementaire", items: [
+    { form: "fixture-m", french: "sens M" },
+    { form: "fixture-n", french: "sens N" },
+    { form: "fixture-o", french: "sens O" }
+  ] }]
+});
+assert.deepEqual(lexicalLevelsWithoutBeginnerFinal.map(stage => stage.id), ["alphabet"],
+  "Aucun niveau lexical ne doit s'ouvrir avant le bilan complet du niveau débutant.");
 const advancedWithoutIntermediate = practice.buildProgressiveAssessments(foundations, {
   levelLessons: [
     { id: "elementaire", items: [
