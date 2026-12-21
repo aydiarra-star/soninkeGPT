@@ -369,6 +369,31 @@ assert.equal(academyDialog.getAttribute('aria-hidden'), 'false',
   'La modale doit être exposée après le clic');
 assert.equal(academyButton.getAttribute('aria-expanded'), 'true',
   'Le bouton doit refléter l’ouverture de la modale');
+assert.equal(academyButton.classList.contains('active'), true,
+  'Le bouton Académie doit refléter visuellement son état ouvert');
+const academyClose = academyDocument.querySelector('#academy-close');
+academyClose.dispatch('click');
+assert.equal(academyDialog.classList.contains('visible'), false,
+  'Le bouton de fermeture doit masquer la modale Académie');
+assert.equal(academyDialog.getAttribute('aria-hidden'), 'true',
+  'La fermeture doit masquer la modale aux technologies d’assistance');
+assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
+  'Le bouton doit refléter la fermeture de la modale');
+assert.equal(academyButton.classList.contains('active'), false,
+  'Le bouton Académie ne doit plus rester actif après fermeture');
+for (const [id, handler] of [
+  ['academy-prev', /\\$\\("#academy-prev"\\)\\?\\.addEventListener\\("click"/],
+  ['academy-next', /\\$\\("#academy-next"\\)\\?\\.addEventListener\\("click"/],
+  ['academy-quiz-next', /\\$\\("#academy-quiz-next"\\)\\?\\.addEventListener\\("click"/]
+]) {
+  assert.match(academyJs, handler, `La commande ${id} doit avoir un gestionnaire de clic`);
+}
+assert.match(academyJs, /querySelectorAll\\("\\[data-academy-level\\]"\\)\\.forEach/,
+  'Les sélecteurs de niveaux doivent être interactifs');
+assert.match(academyJs, /querySelector\\("#academy-lessons"\\)\\?\\.addEventListener\\("click"/,
+  'Les actions des leçons doivent être prises en charge par délégation');
+assert.match(academyJs, /querySelector\\("#academy-quiz-options"\\)\\?\\.addEventListener\\("click"/,
+  'Les réponses du quiz doivent être prises en charge par délégation');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
   "L'ouverture de l'Académie doit rendre sa modale visible");
 assert.match(academyJs, /modal\.setAttribute\("aria-hidden", "false"\)/,
