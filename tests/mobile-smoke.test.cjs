@@ -34,10 +34,10 @@ const assert = require("node:assert/strict");
     // to leave the loading state before measuring tap responsiveness.
     console.log("mobile-smoke: waiting for corpus status");
     try {
-      await page.waitForFunction(() => {
+      await withTimeout(page.waitForFunction(() => {
         const status = document.querySelector("#corpus-status");
         return status && !/chargement/i.test(status.textContent || "");
-      }, null, { timeout: 45000 });
+      }, null, { timeout: 0 }), 45000, "corpus status");
       console.log("mobile-smoke: corpus ready");
     } catch (error) {
       const diagnostics = await Promise.race([
