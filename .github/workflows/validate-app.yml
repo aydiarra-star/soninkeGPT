@@ -28,6 +28,7 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
