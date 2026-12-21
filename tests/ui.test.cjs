@@ -459,7 +459,7 @@ const academyMainScript = html.match(/<script src="academy\.js\?v=([^"]+)"/);
 const academyPracticeScript = html.match(/<script src="academy-practice\.js\?v=([^"]+)"/);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
-assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
+assert.equal(academyMainScript[1], '20261221-academy-runtime-4',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
