@@ -512,7 +512,7 @@ assert(anDutuJs.includes('TAR non chiffrée'), 'Le format média historique doit
 
 assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médias doit être accessible depuis les brouillons');
 assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la restauration doivent demander un consentement distinct');
-assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
+assert(anDutuJs.includes('Archive TAR non chiffrée créée sur cet appareil. Préférez l’export média chiffré'), 'L’interface doit identifier le format historique comme non chiffré et recommander le format chiffré');
 assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
 assert(anDutuJs.includes('data-an-dutu-catalog-filter'), 'Le catalogue des mémoires doit proposer une recherche locale');
 assert(anDutuJs.includes('data-an-dutu-catalog-clear'), 'Les filtres du catalogue doivent pouvoir être réinitialisés');
