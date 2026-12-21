@@ -76,6 +76,61 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     assert(result.sources.length <= 10,
       "La recherche réelle doit respecter le plafond API de 10 références");
   }
+  // Les commandes de traduction doivent être retirées avant le rapprochement exact des phrases.
+  evaluate(`PHRASEBOOK.push({
+    fr: "tu as mangé le riz",
+    snk: "qzáritest phrase wrapper fixture",
+    alt: [],
+    note: "fixture de recherche"
+  })`);
+  const wrappedExactPhrase = evaluate("buildLocalCorpusContext('Traduis « tu as mangé le riz » en soninké')");
+  assert(wrappedExactPhrase.context.includes("Soninké: qzáritest phrase wrapper fixture"),
+    "Une phrase entre guillemets doit être recherchée sans le préfixe et le suffixe de commande");
+  const wrappedExactLine = wrappedExactPhrase.context.split("\n").find((line) =>
+    line.includes("Soninké: qzáritest phrase wrapper fixture"));
+  const wrappedExactScore = Number.parseInt((wrappedExactLine || "").split("Score de recherche: ")[1], 10);
+  assert(wrappedExactScore >= 1200,
+    "Une phrase exacte doit recevoir un score prioritaire, même avec les bonus de séquence");
+  evaluate("PHRASEBOOK.pop()");
+  const unquotedNaturalCommand = evaluate("buildLocalCorpusContext('comment dit-on bonjour maman en soninké')");
+  assert(unquotedNaturalCommand.context.includes("Soninké: an wouydiom ma"),
+    "Une question naturelle sans guillemets doit aussi être ramenée à l'expression recherchée");
+
+  // Les flexions régulières françaises améliorent le rappel sans modifier les graphies du corpus.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest flexion fixture",
+    francais: "je mange une pomme",
+    variantes: "",
+    definition: "",
+    exemple_original: "",
+    categorie: "expression",
+    statut: "validated corpus source"
+  })`);
+  const inflectedFrenchQuery = evaluate("buildLocalCorpusContext('manger pommes').context");
+  assert(inflectedFrenchQuery.includes("Soninké: qzáritest flexion fixture"),
+    "La recherche doit rapprocher « manger » de « mange » et « pommes » de « pomme »");
+  evaluate("state.entries.pop()");
+
+  // Les synonymes français ne sont recherchables que s'ils sont explicitement renseignés.
+  evaluate(`state.entries.push({
+    soninke: "qzáritest synonym fixture",
+    francais: "professeur",
+    synonymes_fr: "enseignant; instituteur",
+    variantes: "",
+    definition: "",
+    exemple_original: "",
+    categorie: "nom",
+    statut: "validated corpus source"
+  })`);
+  const explicitSynonymContext = evaluate("buildLocalCorpusContext('enseignant').context");
+  assert(explicitSynonymContext.includes("Soninké: qzáritest synonym fixture"),
+    "Un synonyme français explicite doit retrouver l'entrée liée");
+  assert(explicitSynonymContext.includes("Synonymes français attestés: enseignant; instituteur"),
+    "Le contexte doit préserver le champ de synonymes sans créer de relation implicite");
+  assert(evaluate("lookupTerm('enseignant').exact.some(entry => entry.soninke === 'qzáritest synonym fixture')"),
+    "La recherche locale du lexique doit aussi retrouver un synonyme français explicite");
+  evaluate("state.entries.pop()");
+
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
   // des sens distincts ni effacer leurs statuts de validation.
   const ambiguousVariantContext = evaluate("buildLocalCorpusContext('gomme').context");

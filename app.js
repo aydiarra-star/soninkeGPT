@@ -1570,6 +1570,7 @@ function lookupTerm(term) {
     const frFull = normalizeWord(e.francais);
     const frBare = frFull.replace(/^(?:le\s|la\s|les\s|un\s|une\s|l'|d'|du\s|des\s|de la\s|de\s)/, "");
     const senses = splitSenses(e.francais);
+    const synonyms = String(e.synonymes_fr || "").split(/[;,|\n]/).map(normalizeWord).filter(Boolean);
     const variants = String(e.variantes || "").split(/[;,|]/).map(normalizeWord).filter(Boolean);
     const lexicalVariants = String(e.variantes || "").split(/[;,|]/).map(normalizeLexicalKey).filter(Boolean);
 
@@ -1577,13 +1578,13 @@ function lookupTerm(term) {
       exactToneDirect.push(e);
     }
 
-    if (snk === directKey || frFull === directKey || variants.includes(directKey)) {
+    if (snk === directKey || frFull === directKey || variants.includes(directKey) || synonyms.includes(directKey)) {
       exactDirect.push(e);
       continue;
     }
 
     const isExact =
-      forms.some((f) => snk === f || frFull === f || frBare === f || senses.includes(f) || variants.includes(f)) ||
+      forms.some((f) => snk === f || frFull === f || frBare === f || senses.includes(f) || variants.includes(f) || synonyms.includes(f)) ||
       (ortho.length >= 2 && snkOrtho === ortho);
 
     if (isExact) {
@@ -1595,12 +1596,13 @@ function lookupTerm(term) {
       ...snk.split(/\s+/),
       ...frFull.split(/[\s,;()/']+/),
       ...frBare.split(/[\s,;()/']+/),
+      ...synonyms.flatMap((v) => v.split(/\s+/)),
       ...variants.flatMap((v) => v.split(/\s+/)),
     ].filter(Boolean);
 
     if (forms.some((f) => f.length >= 2 && (snk.startsWith(f) || frFull.startsWith(f) || frBare.startsWith(f) || allTokens.includes(f)))) {
       starts.push(e);
-    } else if (forms.some((f) => f.length >= 3 && (snk.includes(f) || frFull.includes(f) || frBare.includes(f) || normalizeWord(e.exemple_original || "").includes(f)))) {
+    } else if (forms.some((f) => f.length >= 3 && (snk.includes(f) || frFull.includes(f) || frBare.includes(f) || synonyms.some((synonym) => synonym.includes(f)) || normalizeWord(e.exemple_original || "").includes(f)))) {
       contains.push(e);
     }
   }
@@ -3553,7 +3555,33 @@ function inferConversationalMode(message) {
 
 function buildLocalCorpusContext(query) {
   const rawQuery = String(query || "").trim();
-  const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
+  // Retire l'enveloppe de commande pour comparer la vraie expression demandée
+  // (ex. « Traduis “tu as mangé le riz” en soninké ») aux phrases du corpus.
+  const quotedQuery = rawQuery.match(/[«“"]([^»”"]+)[»”"]/u);
+  const searchQuery = String(quotedQuery ? quotedQuery[1] : rawQuery
+    .replace(/^(?:traduis?|traduire|traduction|traduisez|comment dit[- ]on|comment on dit|comment dire|que signifie)\s+/i, "")
+    .replace(/\s+en\s+sonink[ée]\s*[?.!…]*$/i, ""))
+    .replace(/^[«“”"']+|[»“”"']+$/g, "")
+    .trim();
+  const normalizedQuery = normalizeWord(searchQuery).replace(/[?.!…]+$/, "").trim();
+  // Rapproche seulement des flexions françaises régulières très courantes.
+  // Cette normalisation sert au rappel, jamais à modifier les formes affichées.
+  const frenchSearchTokenForms = (value) => {
+    const token = normalizeWord(value || "");
+    const forms = new Set(token ? [token] : []);
+    if (token.length < 5) return forms;
+    if (token.endsWith("s")) forms.add(token.slice(0, -1));
+    for (const suffix of ["aient", "ement", "ations", "ation", "ées", "ée", "és", "ent", "ons", "ez", "ais", "ait", "er", "ir", "re", "es", "e"]) {
+      if (token.endsWith(suffix) && token.length - suffix.length >= 3) {
+        forms.add(token.slice(0, -suffix.length));
+      }
+    }
+    return forms;
+  };
+  const frenchTokensMatch = (left, right) => {
+    const leftForms = frenchSearchTokenForms(left);
+    return [...frenchSearchTokenForms(right)].some((form) => leftForms.has(form));
+  };
   // Cette clé conserve les diacritiques (dont les marques de ton) tout en
   // appliquant les équivalences orthographiques déjà documentées dans le projet.
   // La graphie source n'est jamais réécrite dans les résultats.
@@ -3575,7 +3603,7 @@ function buildLocalCorpusContext(query) {
   // comme une marque tonale soninkée.
   const hasExplicitTone = hasToneDiacritic && !hasFrenchRequestContext && !hasFrenchFunctionWords;
   const normalizedSoninkeQuery = normalizeSoninkeSearchKey(rawQuery).replace(/[?.!…]+$/, "").trim();
-  const orderedFrenchTokens = chatTokens(rawQuery)
+  const orderedFrenchTokens = chatTokens(searchQuery)
     .map((token) => normalizeWord(token))
     .filter((token) => token.length > 1);
   const tokens = [...new Set(orderedFrenchTokens)];
@@ -3619,9 +3647,17 @@ function buildLocalCorpusContext(query) {
   if (!tokens.length && !soninkeTokens.length) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
-  const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const wordSet = (value) => new Set(normalizeWord(value || "")
+    .split(/[^\p{L}\p{M}\d]+/u).filter(Boolean)
+    .flatMap((token) => [...frenchSearchTokenForms(token)]));
   const soninkeWordSet = (value) => new Set(normalizeSoninkeSearchKey(value || "").split(/[^\p{L}\p{M}\d'-]+/u).filter(Boolean));
   const soninkeLooseWordSet = (value) => new Set(normalizeSoninkeOrtho(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
+  const frenchEntryValues = (entry) => [
+    entry.francais,
+    entry.definition,
+    entry.synonymes_fr,
+  ].flatMap((value) => Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
+    .map((value) => String(value || "").trim()).filter(Boolean);
   const exactFrench = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim() === normalizedQuery;
   const soninkeForms = (values) => values.flatMap((value) =>
     String(value || "").split(/[;,|\n]+/).map((part) => part.trim()).filter(Boolean)
@@ -3653,14 +3689,14 @@ function buildLocalCorpusContext(query) {
       const fieldTokens = chatTokens(value).map((token) => normalizeWord(token));
       if (fieldTokens.length < orderedFrenchTokens.length) return false;
       for (let start = 0; start <= fieldTokens.length - orderedFrenchTokens.length; start += 1) {
-        if (orderedFrenchTokens.every((token, offset) => fieldTokens[start + offset] === token)) return true;
+        if (orderedFrenchTokens.every((token, offset) => frenchTokensMatch(fieldTokens[start + offset], token))) return true;
       }
       return false;
     });
     let score = hasOrderedFrenchPhrase ? 8 : 0;
     let covered = 0;
     for (const token of tokens) {
-      if (frenchWords.has(token)) {
+      if ([...frenchSearchTokenForms(token)].some((form) => frenchWords.has(form))) {
         score += 4;
         covered += 1;
       } else if (token.length >= 4 && [...frenchWords].some((word) =>
@@ -3713,7 +3749,7 @@ function buildLocalCorpusContext(query) {
         soninkeExactScore(soninkeValues) +
         // exemple_original contient souvent des notes de provenance/import,
         // pas un sens lexical : il ne doit pas déclencher une recherche sémantique.
-        scoreText([entry.francais, entry.definition], soninkeValues)
+        scoreText(frenchEntryValues(entry), soninkeValues)
     };
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 24);
@@ -3759,6 +3795,7 @@ function buildLocalCorpusContext(query) {
       " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
+      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : "") +
       (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
@@ -4528,6 +4565,8 @@ async function loadAllData() {
         exemple_original: row.exemple_original,
         definition: row.definition || "",
         definitionStatut: row.definition_statut || "",
+        // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
+        synonymes_fr: row.synonymes_fr || "",
         isCandidate: /a_verifier/i.test(row.statut || ""),
       },
       { checkVariants: false }
