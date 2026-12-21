@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const anDutuJs = fs.readFileSync('an-dutu.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -497,11 +499,11 @@ assert(closeAllPanelsSource.includes('$("#an-dutu-btn")?.setAttribute("aria-expa
 // Evaluations progressives des niveaux supérieurs.
 assert(html.includes('src="academy-assessment.js?v=20261221-assessment-1"'),
   'Le module d’évaluation doit être chargé après l’Académie');
-assert(js.includes('mountLevelAssessment(host, items)'),
+assert(academyJs.includes('mountLevelAssessment(host, items)'),
   'Le rendu de l’Académie doit monter l’évaluation du niveau actif');
-assert(js.includes('data-level-assessment'),
+assert(academyJs.includes('data-level-assessment'),
   'Les niveaux supérieurs doivent exposer un conteneur d’évaluation');
-assert(js.includes('Aucune forme suffisamment attestée'),
+assert(academyJs.includes('Aucune forme suffisamment attestée'),
   'Les niveaux sans données ne doivent pas fabriquer de questions');
 assert(css.includes('.academy-level-assessment') && css.includes('@media (max-width:600px)'),
   'Les évaluations doivent être lisibles sur mobile');
@@ -509,9 +511,9 @@ assert(css.includes('.academy-level-assessment') && css.includes('@media (max-wi
 
 // Chronologie historique An Dutu.
 assert(html.includes('id="an-dutu-timeline"'), 'La chronologie An Dutu doit être présente');
-assert(js.includes('timelineNode.innerHTML=renderTimeline()'), 'La chronologie doit être alimentée');
+assert(anDutuJs.includes('timelineNode.innerHTML=renderTimeline()'), 'La chronologie doit être alimentée');
 assert(css.includes('.an-dutu-timeline-item'), 'La chronologie doit être mise en forme');
 
 
 assert(html.includes('id="an-dutu-search"'), 'An Dutu doit proposer une recherche dans les thèmes');
-assert(js.includes('searchNode.addEventListener("input"'), 'La recherche An Dutu doit filtrer les articles pendant la saisie');
+assert(anDutuJs.includes('searchNode.addEventListener("input"'), 'La recherche An Dutu doit filtrer les articles pendant la saisie');
