@@ -108,6 +108,7 @@ class ChatEndpointTests(unittest.TestCase):
                 json={
                     "message": "Explique la conjugaison du verbe manger au passé",
                     "mode": "general",
+                    "corpus_context": "EXEMPLE TEST FIXTURE | forme: exemple-lexical | statut: test",
                 },
             )
         self.assertEqual(response.status_code, 200)
@@ -116,6 +117,7 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("MÉMOIRE GRAMMATICALE ATTESTÉE", body["messages"][0]["content"])
         self.assertIn("TEMPS past", body["messages"][0]["content"])
         self.assertIn("yigeyer", body["messages"][0]["content"])
+        self.assertIn("EXEMPLE TEST FIXTURE", body["messages"][0]["content"])
 
     def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
         with patch.dict(
