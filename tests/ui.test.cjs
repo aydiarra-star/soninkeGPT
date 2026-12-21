@@ -499,8 +499,8 @@ assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la rest
 assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
 assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
 assert(anDutuJs.includes('data-an-dutu-catalog-filter'), 'Le catalogue des mémoires doit proposer une recherche locale');
-assert(anDutuJs.includes('id=\'an-dutu-catalog-category\''), 'Le catalogue doit filtrer par type de mémoire');
-assert(anDutuJs.includes('id=\'an-dutu-catalog-review\''), 'Le catalogue doit distinguer les états de revue');
+assert(anDutuJs.includes('id=\"an-dutu-catalog-category\"'), 'Le catalogue doit filtrer par type de mémoire');
+assert(anDutuJs.includes('id=\"an-dutu-catalog-review\"'), 'Le catalogue doit distinguer les états de revue');
 assert(anDutuJs.includes('filterContributionRecords'), 'Les filtres doivent être appliqués par une fonction dédiée et testable');
 assert(anDutuJs.includes('Recherche et filtres effectués sur cet appareil'), 'La confidentialité locale du catalogue doit être explicitée');
 assert(css.includes('.an-dutu-catalog-filters') && css.includes('grid-template-columns:1fr'), 'Les filtres du catalogue doivent rester utilisables sur mobile');
