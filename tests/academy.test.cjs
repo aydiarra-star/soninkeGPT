@@ -15,7 +15,10 @@ const lessons = academy.buildLessons([
 ], proof);
 
 assert.equal(lessons.length, 5);
-assert(lessons[0].items.some(item => item.form === "ji"), "Les formes courtes attestées sont au niveau débutant");
+assert(!lessons[0].items.some(item => item.form === "ji"),
+  "Une forme courte ne suffit pas à justifier son classement Débutant");
+assert(lessons[1].items.some(item => item.form === "ji"),
+  "Une entrée nominale sans niveau pédagogique explicite reste Élémentaire par prudence");
 assert(!lessons.flatMap(lesson => lesson.items).some(item => item.form === "mot-a-verifier"),
   "Une forme à vérifier ne doit pas être enseignée comme acquise");
 assert.equal(lessons.flatMap(lesson => lesson.items).filter(item => item.form === "ji").length, 1,
@@ -34,7 +37,8 @@ assert.equal(academy.audioInstruction("listen", "segments-partiels"), "Écoutez 
 assert.equal(academy.audioInstruction("repeat", "segments-partiels"), "Écoutez les segments audio disponibles (lecture partielle uniquement), puis répétez à voix haute.");
 
 assert.equal(academy.classifyEntry({ soninke: "i", categorie: "pronom_personnel" }), "debutant");
-assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "debutant");
+assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "elementaire",
+  "La longueur d'un mot ne constitue pas un critère de difficulté pédagogique");
 assert.equal(academy.classifyEntry({ soninke: "xarannaana", categorie: "nom" }), "elementaire");
 assert.equal(academy.classifyEntry({ soninke: "forme", categorie: "adverbe" }), "intermediaire");
 assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "expression" }), "elementaire",
