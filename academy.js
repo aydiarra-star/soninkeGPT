@@ -832,7 +832,19 @@
   }
 
   function getProgressSummary(levels, completed) {
-    const completedSet = new Set(Array.isArray(completed) ? completed : []);
+    // Les anciennes versions ont pu enregistrer des séparateurs différents
+    // dans la forme. Normaliser la partie lexicale avec la même règle que le
+    // corpus évite de perdre une progression déjà acquise.
+    const completedSet = new Set(
+      (Array.isArray(completed) ? completed : [])
+        .filter(value => typeof value === "string")
+        .map(value => {
+          const separator = value.indexOf(":");
+          if (separator <= 0) return "";
+          return `${value.slice(0, separator)}:${key(value.slice(separator + 1))}`;
+        })
+        .filter(Boolean)
+    );
     const validIds = new Set();
     (Array.isArray(levels) ? levels : []).forEach(level => {
       if (!level || !level.id || !Array.isArray(level.items)) return;
