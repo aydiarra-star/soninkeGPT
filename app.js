@@ -4488,7 +4488,9 @@ async function loadAllData() {
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
   ]);
-  await new Promise(resolve => setTimeout(resolve, 0));
+  if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+    await new Promise(resolve => window.setTimeout(resolve, 0));
+  }
   console.info("[SoninkeGPT startup] resources loaded", Math.round(Date.now() - startupStartedAt), "ms");
 
   const seenHeadwords = new Set();
