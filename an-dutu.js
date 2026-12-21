@@ -309,7 +309,9 @@
     return toolbar+'<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>'+visible.map(item=>{
       const reviewed=item.editorialReview==="revue-locale-declaree";
       const authorized=reviewed && item.publicationAuthorized===true;
+      const details=[["Lieu ou communauté",item.place],["Époque ou génération",item.period],["Ingrédients et quantités",item.ingredients],["Étapes de préparation",item.preparation],["Matériaux et outils",item.materials],["Gestes et technique",item.technique],["Variantes familiales ou locales",item.variants],["Contexte de transmission",item.context]].filter(entry=>String(entry[1]||"").trim()).map(entry=>'<div><dt>'+escapeHtml(entry[0])+'</dt><dd>'+escapeHtml(entry[1])+'</dd></div>').join("");
       return '<li data-an-dutu-item="'+escapeHtml(item.id)+'"><strong>'+escapeHtml(item.title)+'</strong> — '+escapeHtml(item.category)+
+      '<details class="an-dutu-memory-detail"><summary>Consulter la mémoire</summary><div class="an-dutu-memory-detail-content"><p>'+escapeHtml(item.story)+'</p><dl>'+details+'</dl></div></details>'+
       ' · Brouillon local, non publié. <span>'+(reviewed?'Revue locale déclarée':'À vérifier')+'</span> · <span>'+(authorized?'Accord explicite de publication enregistré':'Publication non autorisée')+'</span> '+
       '<button type="button" class="btn-secondary" data-an-dutu-review="'+escapeHtml(item.id)+'" data-reviewed="'+(reviewed?'true':'false')+'">'+(reviewed?'Annuler la revue locale':'Déclarer la revue locale')+'</button> '+
       (reviewed?'<button type="button" class="btn-secondary" data-an-dutu-publication="'+escapeHtml(item.id)+'" data-authorized="'+(authorized?'true':'false')+'">'+(authorized?'Retirer l’accord enregistré':'Enregistrer l’accord explicite')+'</button> ':'')+
