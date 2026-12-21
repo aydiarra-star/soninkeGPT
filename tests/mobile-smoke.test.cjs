@@ -21,10 +21,23 @@ const assert = require("node:assert/strict");
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
-    await page.waitForFunction(() => {
-      const status = document.querySelector("#corpus-status");
-      return status && !/chargement/i.test(status.textContent || "");
-    }, { timeout: 45000 });
+    try {
+      await page.waitForFunction(() => {
+        const status = document.querySelector("#corpus-status");
+        return status && !/chargement/i.test(status.textContent || "");
+      }, null, { timeout: 45000 });
+    } catch (error) {
+      const diagnostics = await page.evaluate(() => ({
+        readyState: document.readyState,
+        corpusStatus: document.querySelector("#corpus-status")?.textContent,
+        appScript: [...document.scripts].map(script => script.src).filter(src => /app\.js|voice-config|academy/.test(src)),
+        resources: performance.getEntriesByType("resource").map(entry => entry.name).filter(name => /app\.js|voice-config|academy|data\//.test(name)).slice(-40),
+        appShell: (() => { const el=document.querySelector("#app"); const r=el?.getBoundingClientRect(); return {display:el&&getComputedStyle(el).display,rect:r&&{x:r.x,y:r.y,width:r.width,height:r.height}}; })(),
+      }));
+      try { await page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }); } catch {}
+      console.error("Corpus startup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
+      throw error;
+    }
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
