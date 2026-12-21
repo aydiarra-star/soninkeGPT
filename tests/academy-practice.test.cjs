@@ -19,6 +19,64 @@ assert.deepEqual(questions.map(question => question.type),
 assert.deepEqual(questions.slice(0, 2).map(question => question.expected), ["eau", "ji"]);
 assert.equal(practice.buildQuestions([], 10).length, 0);
 assert.equal(practice.buildQuestions([{ form: "mot", french: "mot" }], 1).length, 2);
+const ambiguousQuestions = practice.buildQuestions([
+  { form: "saxa", french: "marché" },
+  { form: "jaati", french: "marché" },
+  { form: "kutu", french: "boîte" },
+  { form: "futu", french: "sac" }
+]);
+assert.deepEqual(ambiguousQuestions.map(question => question.prompt),
+  ["kutu", "boîte", "futu", "sac"],
+  "Les traductions françaises ambiguës sont exclues des deux sens de l'exercice.");
+assert.equal(practice.buildQuestions([
+  { form: "saxa", french: "marché" },
+  { form: "jaati", french: "marché" }
+]).length, 0,
+  "Aucune question de traduction inverse ne doit choisir arbitrairement entre deux formes.");
+
+const foundations = [
+  { id: "alphabet", sounds: [
+    ["a", "a", "Alla", "Dieu"], ["ɲ", "gn / ny", "ɲogome", "chameau"],
+    ["ŋ", "ng", "fanŋe", "fleuve"], ["b", "b", "barama", "marmite"]
+  ] },
+  { id: "numbers", numbers: [
+    { value: "0", forms: ["xafu", "duuro"], french: "zéro", status: "à confirmer" },
+    { value: "1", forms: ["baane"], french: "un" },
+    { value: "2", forms: ["fillo"], variants: ["filli", "hillo"], french: "deux" },
+    { value: "100", forms: ["kame"], variants: ["keme"], french: "cent" }
+  ] }
+];
+const stages = practice.buildProgressiveAssessments(foundations, {
+  numberSampleSize: 10, finalAlphabetSize: 2, finalNumberSize: 4
+});
+assert.deepEqual(stages.map(stage => stage.id), ["alphabet", "numbers", "final"]);
+assert.equal(stages[0].questions.length, 4,
+  "L’évaluation alphabétique utilise les exemples déjà associés aux graphèmes.");
+assert.ok(stages[0].questions.every(question =>
+  question.options.includes(question.expected) && question.options.length >= 2));
+assert.ok(stages[0].questions.some(question => question.expected === "ɲ"));
+assert.ok(stages[0].questions.some(question => question.expected === "ŋ"),
+  "ɲ et ŋ restent deux réponses distinctes.");
+assert.equal(stages[1].questions.length, 6,
+  "Deux directions d’association sont générées pour chaque nombre admissible.");
+assert.ok(stages[1].questions.every(question => !question.prompt.includes("zéro")
+  && !question.expected.includes("xafu") && !question.expected.includes("duuro")),
+  "Le zéro non confirmé reste exclu des évaluations.");
+assert.ok(stages[1].questions.every(question =>
+  question.expected !== "filli" && question.expected !== "hillo" && question.expected !== "keme"),
+  "Les variantes ne remplacent jamais la forme principale dans le corrigé.");
+assert.equal(stages[2].questions.length, 6);
+assert.deepEqual(practice.buildProgressiveAssessments([]), [],
+  "Aucune évaluation ne doit être fabriquée en l’absence de fiches de référence.");
+assert.deepEqual(practice.buildProgressiveAssessments([
+  { id: "numbers", numbers: foundations[1].numbers }
+]).map(stage => stage.id), [],
+  "La numération ne doit pas être proposée si l'étape alphabet manque.");
+assert.deepEqual(practice.buildProgressiveAssessments([
+  { id: "alphabet", sounds: foundations[0].sounds }
+]).map(stage => stage.id), ["alphabet"],
+  "Le bilan et les niveaux suivants restent bloqués tant que la numération n'est pas évaluable.");
+
 console.log("academy-practice: tests passed");
 
 const storageData = new Map();
@@ -68,3 +126,123 @@ assert.deepEqual(practice.summarizeCurriculumProgress([
 ], {}), {
   eligible: 0, assessed: 0, mastered: 0, threshold: 80, percent: 0
 });
+
+const levelStages = practice.buildProgressiveAssessments(foundations, {
+  levelSampleSize: 5,
+  levelLessons: [
+    { id: "elementaire", items: [
+      { form: "kutu", french: "boîte" },
+      { form: "futu", french: "sac" },
+      { form: "kutu", french: "boîte" },
+      { form: "saxa", french: "marché" },
+      { form: "jaati", french: "marché" },
+      { form: "wutu", french: "faire" }
+    ] },
+    { id: "intermediaire", items: [
+      { form: "dema", french: "partir" },
+      { form: "wuru", french: "courir" },
+      { form: "safa", french: "laver" }
+    ] },
+    { id: "avance", items: [
+      { form: "soro", french: "chemin" },
+      { form: "gana", french: "travail" },
+      { form: "fanta", french: "chercher" }
+    ] },
+    { id: "maitrise", items: [
+      { form: "kille", french: "protéger" },
+      { form: "yille", french: "construire" },
+      { form: "sille", french: "répondre" }
+    ] }
+  ]
+});
+assert.deepEqual(levelStages.slice(3).map(stage => stage.id),
+  ["elementaire-lexique", "intermediaire-lexique", "avance-lexique", "maitrise-lexique"]);
+const elementary = levelStages[3];
+assert.equal(elementary.questions.length, 6,
+  "Les traductions françaises ambiguës (deux formes pour « marché ») sont exclues.");
+assert.ok(elementary.questions.every(question =>
+  question.options.length >= 2 && question.options.includes(question.expected)));
+assert.ok(elementary.questions.every(question => question.source === "elementaire"));
+assert.equal(levelStages[4].questions.length, 6);
+assert.ok(levelStages[4].questions.every(question => question.source === "intermediaire"));
+assert.equal(levelStages[5].questions.length, 6);
+assert.ok(levelStages[5].questions.every(question => question.source === "avance"));
+assert.equal(levelStages[6].questions.length, 6);
+assert.ok(levelStages[6].questions.every(question => question.source === "maitrise"));
+assert.match(levelStages[5].title, /Avancé/);
+assert.match(levelStages[6].title, /Maîtrise/);
+const masteryWithoutPrerequisites = practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [
+    { id: "maitrise", items: [
+      { form: "fixture-a", french: "sens A" },
+      { form: "fixture-b", french: "sens B" },
+      { form: "fixture-c", french: "sens C" }
+    ] }
+  ]
+});
+assert.deepEqual(masteryWithoutPrerequisites.map(stage => stage.id),
+  ["alphabet", "numbers", "final"],
+  "Maîtrise ne doit pas être accessible si les niveaux lexicaux précédents ne sont pas évaluables.");
+const lexicalLevelsWithoutBeginnerFinal = practice.buildProgressiveAssessments([
+  { id: "alphabet", sounds: foundations[0].sounds }
+], {
+  levelLessons: [{ id: "elementaire", items: [
+    { form: "fixture-m", french: "sens M" },
+    { form: "fixture-n", french: "sens N" },
+    { form: "fixture-o", french: "sens O" }
+  ] }]
+});
+assert.deepEqual(lexicalLevelsWithoutBeginnerFinal.map(stage => stage.id), ["alphabet"],
+  "Aucun niveau lexical ne doit s'ouvrir avant le bilan complet du niveau débutant.");
+const advancedWithoutIntermediate = practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [
+    { id: "elementaire", items: [
+      { form: "fixture-d", french: "sens D" },
+      { form: "fixture-e", french: "sens E" },
+      { form: "fixture-f", french: "sens F" }
+    ] },
+    { id: "avance", items: [
+      { form: "fixture-g", french: "sens G" },
+      { form: "fixture-h", french: "sens H" },
+      { form: "fixture-i", french: "sens I" }
+    ] },
+    { id: "maitrise", items: [
+      { form: "fixture-j", french: "sens J" },
+      { form: "fixture-k", french: "sens K" },
+      { form: "fixture-l", french: "sens L" }
+    ] }
+  ]
+});
+assert.deepEqual(advancedWithoutIntermediate.map(stage => stage.id),
+  ["alphabet", "numbers", "final", "elementaire-lexique"],
+  "Avancé et Maîtrise restent verrouillés si l’Intermédiaire n’a pas de contenu évaluable.");
+assert.deepEqual(practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [{ id: "elementaire", items: [
+    { form: "mot", french: "sens" },
+    { form: "autre", french: "sens" }
+  ] }]
+}).map(stage => stage.id), ["alphabet", "numbers", "final"],
+  "Aucune évaluation lexicale n’est créée lorsque les traductions ne permettent pas un choix non ambigu.");
+
+
+const versionedStage = {
+  id: "alphabet",
+  questions: [{ id: "g:a", prompt: "Quel graphème ?", expected: "a", options: ["a", "b"] }]
+};
+const firstProgressKey = practice.assessmentProgressKey(versionedStage);
+assert.ok(firstProgressKey.startsWith("beginner-stage:alphabet:"));
+assert.equal(firstProgressKey, practice.assessmentProgressKey(versionedStage),
+  "La même version du questionnaire doit produire une clé stable.");
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  questions: [{ ...versionedStage.questions[0], expected: "b" }]
+}), "Une modification du corrigé doit invalider l'ancienne progression.");
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  questions: [{ ...versionedStage.questions[0], options: ["a", "c"] }]
+}), "Une modification des choix doit invalider l'ancienne progression.");
+
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  threshold: 90
+}), "Une modification du seuil de réussite doit invalider l’ancienne progression.");
