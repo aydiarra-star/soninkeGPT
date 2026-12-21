@@ -261,12 +261,51 @@ assert(soninkePronounPhrase.context.includes('Soninké: xari'),
 assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
   "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
+// Fermeture globale : l'état accessible de l'Académie doit suivre la fermeture visuelle.
+const closeAllModalsSource = js.slice(js.indexOf('function closeAllModals()'), js.indexOf('function openVoicePanel()'));
+assert(closeAllModalsSource.includes('academyModal.setAttribute("aria-hidden", "true")'),
+  'La fermeture globale doit masquer l’Académie aux technologies d’assistance');
+assert(closeAllModalsSource.includes('$("#academy-btn")?.setAttribute("aria-expanded", "false")'),
+  'La fermeture globale doit réinitialiser aria-expanded du bouton Académie');
+assert(closeAllModalsSource.includes('syncNavActiveState()'),
+  'La fermeture globale doit synchroniser les états de navigation');
+assert(closeAllModalsSource.includes('$(".modal-overlay.visible")'),
+  'La fermeture globale doit parcourir toutes les fenêtres visibles, pas un seul élément DOM');
+const academyScript = fs.readFileSync('academy.js', 'utf8');
+assert(academyScript.includes('$("#academy-close")?.focus()'),
+  'L’ouverture de l’Académie doit placer le focus dans la fenêtre');
+assert(academyScript.includes("event.key !== \"Tab\""),
+  'La fenêtre Académie doit intercepter la navigation Tab pour garder le focus dans la fenêtre');
+assert(academyScript.includes('button.focus()'),
+  'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
+assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
+  'La boîte de dialogue Académie doit être focalisable programmatiquement');
+assert(html.includes('src="app.js?v=20261221-academy-a11y-2"'),
+  'Le cache du script principal doit être renouvelé après le correctif clavier');
+assert(css.includes('.academy-pagination .setting-info { flex:1 1 100%; order:-1; }'),
+  'Sur mobile, le libellé de pagination doit occuper sa propre ligne');
+assert(css.includes('.academy-pagination button { flex:1; min-width:0; min-height:44px; }'),
+  'Les commandes de pagination doivent rester accessibles au toucher sur petit écran');
+assert(js.includes('if (academyWasOpen) $("#academy-btn")?.focus()'),
+  'La fermeture de l’Académie avec Échap doit rendre le focus au bouton déclencheur');
+
 console.log('UI minimalist redesign, 4-tab reorganization & color palette tests passed!');
 
 
 // 6. Contrat structurel de l'Académie Soninké (sans modifier son interface).
 const academyModal = extractElementById(html, 'academy-modal');
 assert(academyModal, 'La fenêtre Académie doit exister');
+const academySidebar = extractElementById(html, 'sidebar');
+assert(academySidebar && academySidebar.includes('id="academy-btn" data-open-panel="academy-modal"'),
+  'Le bouton Académie doit être raccordé à son panneau dans la navigation commune');
+assert(html.includes('id="academy-modal" aria-hidden="true"'),
+  'La modale Académie doit commencer masquée pour les technologies d’assistance');
+for (const target of ['voice-modal', 'academy-modal', 'dictionary-modal', 'favorites-modal', 'settings-modal']) {
+  assert(academySidebar.includes('data-open-panel="' + target + '"') || target === 'academy-modal' && academySidebar.includes('data-open-panel="academy-modal"'),
+    'La navigation doit déclarer sa cible : ' + target);
+  assert(html.includes('id="' + target + '"'), 'La cible de navigation doit exister : ' + target);
+}
+
 assert.match(academyModal, /role="dialog"[^>]*aria-modal="true"/,
   'La fenêtre Académie doit être annoncée comme dialogue modal accessible');
 assert(academyModal.includes('aria-labelledby="academy-title"'),
@@ -329,6 +368,10 @@ function academyMockElement(id = '') {
     },
     querySelector: () => null,
     querySelectorAll: () => [],
+    focus: () => {
+      element.focused = true;
+      academyDocument.activeElement = element;
+    },
   };
   return element;
 }
@@ -358,6 +401,32 @@ assert.equal(academyDialog.getAttribute('aria-hidden'), 'false',
   'La modale doit être exposée après le clic');
 assert.equal(academyButton.getAttribute('aria-expanded'), 'true',
   'Le bouton doit refléter l’ouverture de la modale');
+assert.equal(academyButton.classList.contains('active'), true,
+  'Le bouton Académie doit refléter visuellement son état ouvert');
+const academyClose = academyDocument.querySelector('#academy-close');
+assert.equal(academyClose.focused, true,
+  'Le focus doit entrer dans l’Académie à son ouverture');
+academyClose.dispatch('click');
+assert.equal(academyDialog.classList.contains('visible'), false,
+  'Le bouton de fermeture doit masquer la modale Académie');
+assert.equal(academyDialog.getAttribute('aria-hidden'), 'true',
+  'La fermeture doit masquer la modale aux technologies d’assistance');
+assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
+  'Le bouton doit refléter la fermeture de la modale');
+assert.equal(academyButton.classList.contains('active'), false,
+  'Le bouton Académie ne doit plus rester actif après fermeture');
+assert.equal(academyButton.focused, true,
+  'La fermeture doit rendre le focus au bouton qui a ouvert l’Académie');
+for (const id of ['academy-prev', 'academy-next', 'academy-quiz-next']) {
+  assert(academyJs.includes(`$("#${id}")?.addEventListener("click"`),
+    `La commande ${id} doit avoir un gestionnaire de clic`);
+}
+assert(academyJs.includes('document.querySelectorAll("[data-academy-level]")'),
+  'Les sélecteurs de niveaux doivent être interactifs');
+assert(academyJs.includes('$("#academy-lessons")?.addEventListener("click"'),
+  'Les actions des leçons doivent être prises en charge par délégation');
+assert(academyJs.includes('$("#academy-quiz-options")?.addEventListener("click"'),
+  'Les réponses du quiz doivent être prises en charge par délégation');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
   "L'ouverture de l'Académie doit rendre sa modale visible");
 assert.match(academyJs, /modal\.setAttribute\("aria-hidden", "false"\)/,

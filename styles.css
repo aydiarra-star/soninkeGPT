@@ -2440,8 +2440,12 @@ svg { display: block; flex-shrink: 0; }
 .academy-quiz-feedback { min-height:20px; color:var(--text-muted); font-size:12px; }
 @media (max-width:560px) {
   .academy-levels { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .academy-level { min-height:44px; }
   .academy-lesson { grid-template-columns:1fr; }
   .academy-lesson-actions { justify-content:flex-start; }
+  .academy-pagination { flex-wrap:wrap; }
+  .academy-pagination .setting-info { flex:1 1 100%; order:-1; }
+  .academy-pagination button { flex:1; min-width:0; min-height:44px; }
 }
 
 .academy-pagination { display:flex; align-items:center; justify-content:space-between; gap:10px; }

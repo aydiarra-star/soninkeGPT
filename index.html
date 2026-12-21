@@ -39,7 +39,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M18.5 11v1a6.5 6.5 0 0 1-13 0v-1M12 18.5V21M8.5 21h7"/></svg>
         <span class="sidebar-action-label">Assistant vocal</span>
       </button>
-      <button type="button" class="sidebar-action" id="academy-btn" aria-controls="academy-modal" aria-expanded="false">
+      <button type="button" class="sidebar-action" id="academy-btn" data-open-panel="academy-modal" aria-controls="academy-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5.5 12 3l9 2.5v13L12 21l-9-2.5z"/><path d="M12 3v18M3 5.5l9 2.5 9-2.5"/></svg>
         <span class="sidebar-action-label">Académie Soninké</span>
       </button>
@@ -418,8 +418,8 @@
 </div>
 
 <!-- Académie Soninké : parcours pédagogique progressif -->
-<div class="modal-overlay" id="academy-modal">
-  <div class="modal modal-wide academy-modal" role="dialog" aria-modal="true" aria-labelledby="academy-title">
+<div class="modal-overlay" id="academy-modal" aria-hidden="true">
+  <div class="modal modal-wide academy-modal" role="dialog" aria-modal="true" aria-labelledby="academy-title" tabindex="-1">
     <div class="modal-header">
       <div>
         <h3 id="academy-title">Académie Soninké</h3>
@@ -556,8 +556,8 @@
 </div>
 
 <script src="voice-config.js?v=20261024-voice-api" defer></script>
-  <script src="app.js?v=20261219-2" defer></script>
-  <script src="academy.js?v=20261220-grammar-1" defer></script>
+  <script src="app.js?v=20261221-academy-a11y-2" defer></script>
+  <script src="academy.js?v=20261221-academy-navigation-1" defer></script>
   <script src="academy-practice.js?v=20261220-1" defer></script>
 </body>
 </html>

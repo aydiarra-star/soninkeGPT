@@ -1163,8 +1163,12 @@
     if (typeof closeSidebar === "function") closeSidebar();
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");
-    $("#academy-btn")?.setAttribute("aria-expanded", "true");
+    const academyButton = $("#academy-btn");
+    academyButton?.setAttribute("aria-expanded", "true");
+    academyButton?.classList.add("active");
+    if (typeof syncNavActiveState === "function") syncNavActiveState();
     renderLessons();
+    $("#academy-close")?.focus();
   }
 
   function buildQuiz() {
@@ -1271,16 +1275,41 @@
       event.preventDefault();
       openAcademy();
     });
-    $("#academy-close")?.addEventListener("click", () => {
-      $("#academy-modal")?.classList.remove("visible");
-      $("#academy-modal")?.setAttribute("aria-hidden", "true");
+    const modal = $("#academy-modal");
+    const closeAcademy = () => {
+      modal?.classList.remove("visible");
+      modal?.setAttribute("aria-hidden", "true");
       button.setAttribute("aria-expanded", "false");
+      button.classList.remove("active");
+      if (typeof syncNavActiveState === "function") syncNavActiveState();
+      button.focus();
+    };
+    $("#academy-close")?.addEventListener("click", closeAcademy);
+    modal?.addEventListener("click", event => {
+      if (event.target === modal) closeAcademy();
     });
-    $("#academy-modal")?.addEventListener("click", event => {
-      if (event.target.id === "academy-modal") {
-        event.currentTarget.classList.remove("visible");
-        event.currentTarget.setAttribute("aria-hidden", "true");
-        button.setAttribute("aria-expanded", "false");
+    modal?.addEventListener("keydown", event => {
+      if (event.key !== "Tab" || !modal.classList.contains("visible")) return;
+      const focusable = Array.from(modal.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(element => !element.closest("[hidden]") && element.getAttribute("aria-hidden") !== "true");
+      const dialog = modal.querySelector('[role="dialog"]');
+      if (focusable.length === 0) {
+        event.preventDefault();
+        dialog?.focus();
+        return;
+      }
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!modal.contains(document.activeElement)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
     document.querySelectorAll("[data-academy-level]").forEach(levelButton => {
