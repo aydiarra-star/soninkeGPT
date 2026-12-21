@@ -495,7 +495,7 @@
           const result=setEditorialReview(storage,id,{reviewed,publicationAuthorized});
           const status=contributionNode.querySelector("#an-dutu-contribution-status");
           if(status)status.textContent=result.updated ? "Suivi éditorial local mis à jour. Aucun contenu n’a été publié." : result.errors.join(" ");
-          if(result.updated && list)list.innerHTML=renderContributionList(readContributions(storage));
+          if(result.updated && list)renderCatalog();
           return;
         }
 
@@ -586,7 +586,7 @@
         if(event.target.matches("[data-an-dutu-catalog-filter]")) {
           event.preventDefault();
           const form=event.target;
-          catalogFilters={query:form.query.value.slice(0,120),category:form.category.value,review:form.review.value};
+          catalogFilters={query:form.elements.namedItem("query").value.slice(0,120),category:form.elements.namedItem("category").value,review:form.elements.namedItem("review").value};
           renderCatalog();
           return;
         }
@@ -614,7 +614,7 @@
         const success=editId ? result.updated : result.saved;
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
-        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)list.innerHTML=renderContributionList(readContributions(storage));}
+        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)renderCatalog();}
       });
     }
 
@@ -631,5 +631,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,filterContributionRecords,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
 });
