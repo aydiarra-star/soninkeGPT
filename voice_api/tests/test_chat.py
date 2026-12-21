@@ -1,7 +1,7 @@
 import json
 import os
 import unittest
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from fastapi.testclient import TestClient
 
@@ -149,6 +149,77 @@ class VoiceEndpointTests(unittest.TestCase):
             mock_client.audio.transcriptions.create.call_args.kwargs["model"],
             "whisper-large-v3-turbo",
         )
+
+
+class StrictVoicePipelineTests(unittest.TestCase):
+    def setUp(self):
+        self.client = TestClient(app)
+        self.audio = {"file": ("sample.webm", b"fake-audio", "audio/webm")}
+
+    def test_soninke_uses_sil_and_does_not_call_whisper_or_groq_without_attestation(self):
+        with patch("main._voice_sil_transcribe", new_callable=AsyncMock, return_value="Nawari") as sil, \
+             patch("main._voice_search_supabase", new_callable=AsyncMock, return_value=[]) as search, \
+             patch("main._voice_groq_transcribe") as whisper, \
+             patch("main.OpenAI") as groq:
+            response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(payload["transcript"], "Nawari")
+        self.assertFalse(payload["corpus_verified"])
+        self.assertEqual(payload["matches"], [])
+        self.assertIn("attestation suffisante", payload["answer"])
+        sil.assert_awaited_once()
+        search.assert_awaited_once_with("Nawari")
+        whisper.assert_not_called()
+        groq.assert_not_called()
+
+    def test_french_uses_whisper_and_only_validated_supabase_rows_reach_groq(self):
+        rows = [
+            {"word": "Nawari", "gloss": "Merci", "audio_url": "https://cdn.example/audio.mp3",
+             "attestation_status": "validated"},
+            {"word": "not-validated", "gloss": "candidate", "audio_url": None,
+             "attestation_status": "candidate"},
+        ]
+        completion = MagicMock()
+        completion.choices = [MagicMock(message=MagicMock(content="Le corpus atteste « Nawari »."))]
+        groq_client = MagicMock()
+        groq_client.chat.completions.create.return_value = completion
+        with patch("main._voice_groq_transcribe", return_value="Thank you") as whisper, \
+             patch("main._voice_search_supabase", new_callable=AsyncMock, return_value=rows), \
+             patch("main._voice_sil_transcribe", new_callable=AsyncMock) as sil, \
+             patch.dict(os.environ, {"GROQ_API_KEY": "test-key"}, clear=True), \
+             patch("main.OpenAI", return_value=groq_client):
+            response = self.client.post("/api/voice", files=self.audio, data={"language": "fr"})
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertTrue(payload["corpus_verified"])
+        self.assertEqual(len(payload["matches"]), 1)
+        self.assertEqual(payload["audio_url"], "https://cdn.example/audio.mp3")
+        whisper.assert_called_once()
+        self.assertEqual(whisper.call_args.args[3], "fr")
+        sil.assert_not_awaited()
+        system_prompt = groq_client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
+        self.assertIn("N'emprunte et ne mélange jamais", system_prompt)
+        self.assertIn("Nawari", system_prompt)
+        self.assertNotIn("not-validated", system_prompt)
+
+    def test_soninke_fails_closed_when_sil_endpoint_is_not_configured(self):
+        with patch.dict(os.environ, {}, clear=True):
+            response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("STT soninké", response.json()["detail"])
+
+    def test_voice_rejects_non_audio_upload(self):
+        response = self.client.post(
+            "/api/voice",
+            files={"file": ("sample.txt", b"not-audio", "text/plain")},
+            data={"language": "snk"},
+        )
+        self.assertEqual(response.status_code, 415)
+
+    def test_voice_rejects_unsupported_language(self):
+        response = self.client.post("/api/voice", files=self.audio, data={"language": "bm"})
+        self.assertEqual(response.status_code, 422)
 
 
 if __name__ == "__main__":
