@@ -149,6 +149,40 @@ assert.equal(levelStages[6].questions.length, 6);
 assert.ok(levelStages[6].questions.every(question => question.source === "maitrise"));
 assert.match(levelStages[5].title, /Avancé/);
 assert.match(levelStages[6].title, /Maîtrise/);
+const masteryWithoutPrerequisites = practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [
+    { id: "maitrise", items: [
+      { form: "fixture-a", french: "sens A" },
+      { form: "fixture-b", french: "sens B" },
+      { form: "fixture-c", french: "sens C" }
+    ] }
+  ]
+});
+assert.deepEqual(masteryWithoutPrerequisites.map(stage => stage.id),
+  ["alphabet", "numbers", "final"],
+  "Maîtrise ne doit pas être accessible si les niveaux lexicaux précédents ne sont pas évaluables.");
+const advancedWithoutIntermediate = practice.buildProgressiveAssessments(foundations, {
+  levelLessons: [
+    { id: "elementaire", items: [
+      { form: "fixture-d", french: "sens D" },
+      { form: "fixture-e", french: "sens E" },
+      { form: "fixture-f", french: "sens F" }
+    ] },
+    { id: "avance", items: [
+      { form: "fixture-g", french: "sens G" },
+      { form: "fixture-h", french: "sens H" },
+      { form: "fixture-i", french: "sens I" }
+    ] },
+    { id: "maitrise", items: [
+      { form: "fixture-j", french: "sens J" },
+      { form: "fixture-k", french: "sens K" },
+      { form: "fixture-l", french: "sens L" }
+    ] }
+  ]
+});
+assert.deepEqual(advancedWithoutIntermediate.map(stage => stage.id),
+  ["alphabet", "numbers", "final", "elementaire-lexique"],
+  "Avancé et Maîtrise restent verrouillés si l’Intermédiaire n’a pas de contenu évaluable.");
 assert.deepEqual(practice.buildProgressiveAssessments(foundations, {
   levelLessons: [{ id: "elementaire", items: [
     { form: "mot", french: "sens" },
