@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import os
 import json
+import re
+import httpx
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -320,3 +322,144 @@ async def process_voice(
         "transcribed": bool(transcript),
         "warning": "La reconnaissance du soninké peut être imparfaite : vérifiez le texte avant de l'envoyer.",
     }
+
+VOICE_SYSTEM_PROMPT = """Tu es SoninkeGPT, assistant spécialisé dans la langue soninké.
+RÈGLES NON NÉGOCIABLES :
+- Le corpus validé transmis dans ce tour est la seule preuve autorisant à qualifier une forme de soninkée attestée.
+- N'invente jamais de mot, traduction, variante, phrase, conjugaison, règle, prononciation ou provenance.
+- N'emprunte et ne mélange jamais de lexique bambara, peul/pulaar, wolof, mandingue ou d'une autre langue.
+- Une ressemblance phonétique ou une sortie STT n'est jamais une preuve lexicale.
+- Respecte les graphies du corpus. Distingue une entrée validée d'une forme incertaine.
+- Si le corpus ne permet pas de confirmer le sens demandé, dis explicitement que tu ne peux pas le confirmer.
+- N'assemble jamais des mots isolés en phrase prétendument correcte sans attestation grammaticale.
+- Un audio prouve seulement qu'un enregistrement existe ; il ne prouve pas à lui seul la traduction ou la grammaticalité.
+- Réponds en français pour les explications, sauf demande explicite contraire.
+"""
+
+async def _voice_sil_transcribe(data: bytes, filename: str, content_type: str) -> str:
+    endpoint = os.getenv("SONINKE_STT_URL", "").strip()
+    if not endpoint:
+        raise HTTPException(status_code=503, detail="Le moteur STT soninké n'est pas configuré sur Render.")
+    headers = {}
+    token = os.getenv("SONINKE_STT_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=15.0)) as client:
+            response = await client.post(endpoint, headers=headers,
+                files={"file": (filename, data, content_type or "application/octet-stream")})
+        response.raise_for_status()
+        payload = response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        print(f"Soninke STT provider error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="Le moteur de transcription soninké est indisponible.") from None
+    transcript = str(payload.get("text") or payload.get("transcription") or "").strip()
+    if not transcript:
+        raise HTTPException(status_code=422, detail="Le moteur soninké n'a retourné aucune transcription.")
+    return transcript
+
+
+def _voice_groq_transcribe(data: bytes, filename: str, content_type: str, language: str) -> str:
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
+    try:
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+        result = client.audio.transcriptions.create(
+            model=os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo"),
+            file=(filename, BytesIO(data), content_type or "application/octet-stream"),
+            language=language, temperature=0, response_format="json")
+        transcript = str(getattr(result, "text", "") or "").strip()
+    except Exception as exc:
+        print(f"Groq transcription provider error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="La transcription française/anglaise a échoué.") from None
+    if not transcript:
+        raise HTTPException(status_code=422, detail="Aucune transcription exploitable.")
+    return transcript
+
+
+async def _voice_search_supabase(query: str) -> list[dict]:
+    base_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
+    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
+    rpc_name = os.getenv("SUPABASE_VOICE_SEARCH_RPC", "soninke_voice_search").strip()
+    if not base_url or not service_key:
+        raise HTTPException(status_code=503, detail="La recherche lexicale Supabase n'est pas configurée.")
+    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", rpc_name):
+        raise HTTPException(status_code=500, detail="Nom de fonction RPC Supabase invalide.")
+    try:
+        async with httpx.AsyncClient(timeout=20.0) as client:
+            response = await client.post(
+                f"{base_url}/rest/v1/rpc/{rpc_name}",
+                headers={"apikey": service_key, "Authorization": f"Bearer {service_key}",
+                         "Content-Type": "application/json"},
+                json={"query_text": query, "max_results": 12})
+        response.raise_for_status()
+        rows = response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        print(f"Supabase voice search error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="La recherche du lexique soninké a échoué.") from None
+    if not isinstance(rows, list):
+        raise HTTPException(status_code=502, detail="Réponse RPC Supabase invalide.")
+    matches = []
+    for row in rows:
+        if not isinstance(row, dict) or row.get("attestation_status") != "validated":
+            continue
+        word, gloss = str(row.get("word") or "").strip(), str(row.get("gloss") or "").strip()
+        if not word or not gloss:
+            continue
+        audio_url = str(row.get("audio_url") or "").strip() or None
+        if audio_url and not audio_url.startswith("https://"):
+            audio_url = None
+        matches.append({"word": word, "gloss": gloss, "audio_url": audio_url,
+                        "attestation_status": "validated"})
+    return matches[:12]
+
+
+@app.post("/api/voice")
+async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en"] = Form("snk")):
+    """MediaRecorder -> language-specific STT -> validated Supabase RAG -> Groq."""
+    content_type = (file.content_type or "").lower()
+    if not (content_type.startswith("audio/") or content_type in ("video/webm", "application/octet-stream")):
+        raise HTTPException(status_code=415, detail="Format audio non pris en charge.")
+    data = await file.read(MAX_AUDIO_BYTES + 1)
+    if not data:
+        raise HTTPException(status_code=400, detail="Le fichier audio est vide.")
+    if len(data) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Enregistrement trop volumineux (limite 20 Mo).")
+    filename = (file.filename or "soninkegpt-audio.webm").replace("/", "_").replace("\\", "_")
+    if not re.search(r"\.(wav|mp3|mp4|m4a|webm|ogg|mpeg|mpga)$", filename, re.IGNORECASE):
+        filename += ".webm"
+
+    transcript = (await _voice_sil_transcribe(data, filename, content_type)
+                  if language == "snk"
+                  else _voice_groq_transcribe(data, filename, content_type, language))
+    matches = await _voice_search_supabase(transcript)
+    if not matches:
+        return {"transcript": transcript,
+                "answer": "Je ne dispose pas d'une attestation suffisante dans le corpus soninké pour confirmer cette forme ou son sens.",
+                "matches": [], "audio_url": None, "corpus_verified": False, "language": language}
+
+    context = "\n".join(f"Forme attestée : {x['word']}\nGlose enregistrée : {x['gloss']}\nStatut : validé"
+                        for x in matches)
+    messages = [
+        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\n\nENTRÉES VALIDÉES DU CORPUS :\n" + context},
+        {"role": "user", "content": "Transcription reconnue : " + transcript +
+         "\nExplique uniquement ce que ces attestations permettent réellement de confirmer."}]
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
+    try:
+        result = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1").chat.completions.create(
+            model=os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
+            messages=messages, temperature=0, max_completion_tokens=700)
+        answer = str(result.choices[0].message.content or "").strip()
+    except Exception as exc:
+        print(f"Groq voice answer error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="La génération de la réponse a échoué.") from None
+    if not answer:
+        raise HTTPException(status_code=502, detail="La génération n'a retourné aucune réponse.")
+    audio_url = next((x["audio_url"] for x in matches if x["audio_url"]), None)
+    return {"transcript": transcript, "answer": answer, "matches": matches,
+            "audio_url": audio_url, "corpus_verified": True, "language": language,
+            "stt_model": "sil-ai/wav2vec2-bloom-speech-snk" if language == "snk"
+                        else os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")}
