@@ -519,6 +519,8 @@
           const reviewed=reviewButton ? reviewButton.dataset.reviewed!=="true" : current.editorialReview==="revue-locale-declaree";
           const publicationAuthorized=reviewButton && !reviewed ? false : publicationButton ? publicationButton.dataset.authorized!=="true" : current.publicationAuthorized===true;
           const result=setEditorialReview(storage,id,{reviewed,publicationAuthorized});
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+          if(result.updated&&reviewApi) reviewApi.setStatus(storage,id,reviewed?"revue-locale-declaree":"a-verifier","Relecteur local","État synchronisé avec le suivi éditorial de la fiche.");
           const status=contributionNode.querySelector("#an-dutu-contribution-status");
           if(status)status.textContent=result.updated ? "Suivi éditorial local mis à jour. Aucun contenu n’a été publié." : result.errors.join(" ");
           if(result.updated && list)renderCatalog();
