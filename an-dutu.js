@@ -192,7 +192,7 @@
     catch { return { deleted: false, count: items.length }; }
     return { deleted: true, count: next.length };
   }
-  function exportContributions(items) {
+  function exportContributions(items, storage) {
     const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
       id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
       place: item.place, period: item.period, ingredients: item.ingredients, preparation: item.preparation,
@@ -203,7 +203,8 @@
       publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
     }));
     const reviewApi=typeof globalThis!=="undefined"&&globalThis.SoninkeAnDutuReview;
-    const reviewWorkspace=reviewApi?reviewApi.exportWorkspace(typeof localStorage!=="undefined"?localStorage:null):null;
+    const reviewStorage=storage||(typeof globalThis!=="undefined"&&globalThis.localStorage?globalThis.localStorage:null);
+    const reviewWorkspace=reviewApi?reviewApi.exportWorkspace(reviewStorage):null;
     return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe, ...(reviewWorkspace?{reviewWorkspace}:{}) }, null, 2);
   }
   function importContributions(storage, payload) {
@@ -542,7 +543,7 @@
         }
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
-          const payload=exportContributions(readContributions(storage));
+          const payload=exportContributions(readContributions(storage),storage);
           const blob=new Blob([payload],{type:"application/json;charset=utf-8"});
           const url=URL.createObjectURL(blob),link=doc.createElement("a");
           link.href=url;link.download="an-dutu-brouillons-locaux.json";link.click();URL.revokeObjectURL(url);
