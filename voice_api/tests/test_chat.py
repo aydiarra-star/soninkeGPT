@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import unittest
@@ -177,8 +178,6 @@ class StrictVoicePipelineTests(unittest.TestCase):
         rows = [
             {"word": "Nawari", "gloss": "Merci", "audio_url": "https://cdn.example/audio.mp3",
              "attestation_status": "validated"},
-            {"word": "not-validated", "gloss": "candidate", "audio_url": None,
-             "attestation_status": "candidate"},
         ]
         completion = MagicMock()
         completion.choices = [MagicMock(message=MagicMock(content="Le corpus atteste « Nawari »."))]
@@ -201,7 +200,30 @@ class StrictVoicePipelineTests(unittest.TestCase):
         system_prompt = groq_client.chat.completions.create.call_args.kwargs["messages"][0]["content"]
         self.assertIn("N'emprunte et ne mélange jamais", system_prompt)
         self.assertIn("Nawari", system_prompt)
-        self.assertNotIn("not-validated", system_prompt)
+        self.assertNotIn("candidate", system_prompt)
+
+
+    def test_supabase_search_filters_nonvalidated_rows_and_non_https_audio(self):
+        rows = [
+            {"word": "Nawari", "gloss": "Merci", "audio_url": "http://insecure.example/audio.mp3",
+             "attestation_status": "validated"},
+            {"word": "candidate", "gloss": "candidate gloss", "audio_url": None,
+             "attestation_status": "candidate"},
+        ]
+        response = MagicMock()
+        response.json.return_value = rows
+        response.raise_for_status.return_value = None
+        client = AsyncMock()
+        client.__aenter__.return_value = client
+        client.post.return_value = response
+        with patch.dict(os.environ, {
+            "SUPABASE_URL": "https://project.supabase.co",
+            "SUPABASE_SERVICE_ROLE_KEY": "test-service-key",
+        }, clear=True), patch("main.httpx.AsyncClient", return_value=client):
+            matches = asyncio.run(__import__("main")._voice_search_supabase("Nawari"))
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["word"], "Nawari")
+        self.assertIsNone(matches[0]["audio_url"])
 
     def test_soninke_fails_closed_when_sil_endpoint_is_not_configured(self):
         with patch.dict(os.environ, {}, clear=True):
