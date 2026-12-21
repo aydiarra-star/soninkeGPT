@@ -17,6 +17,8 @@ on:
       - "tests/voice.test.cjs"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/ui.test.cjs"
+      - "tests/academy.browser.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
@@ -83,3 +85,21 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+
+  browser-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --prefix /tmp/soninke-playwright playwright@1.58.2
+          /tmp/soninke-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run real Chromium mobile smoke test
+        env:
+          NODE_PATH: /tmp/soninke-playwright/node_modules
+        run: node tests/academy.browser.test.cjs
