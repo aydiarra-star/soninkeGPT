@@ -7,8 +7,11 @@ local files, and Soninke forms must retain their supplied validation status.
 from __future__ import annotations
 
 import os
+import csv
 import json
 import re
+import unicodedata
+from pathlib import Path
 import httpx
 import urllib.parse
 import urllib.request
@@ -69,10 +72,10 @@ def health():
         "transcription_configured": bool(os.getenv("SONINKE_STT_URL") or os.getenv("GROQ_API_KEY")),
         "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),
         "groq_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
-        "lexicon_configured": bool(os.getenv("SUPABASE_URL") and os.getenv("SUPABASE_SERVICE_ROLE_KEY")),
+        "lexicon_configured": _local_lexicon_path().is_file(),
         "chat_configured": bool(os.getenv("GROQ_API_KEY")),
-        "provider": "sil-soninke+groq-fr-en",
-        "note": "SIL transcrit le soninké ; Whisper Groq est réservé au français et à l'anglais ; Supabase fournit les attestations lexicales.",
+        "provider": "sil-soninke+groq-fr-en+local-lexicon",
+        "note": "SIL transcrit le soninké ; Whisper Groq est réservé au français et à l'anglais ; le lexique attesté est lu depuis le dépôt local.",
 
     }
 
@@ -378,50 +381,82 @@ def _voice_groq_transcribe(data: bytes, filename: str, content_type: str, langua
         print(f"Groq transcription provider error: {type(exc).__name__}")
         raise HTTPException(status_code=502, detail="La transcription française/anglaise a échoué.") from None
     if not transcript:
-        raise HTTPException(status_code=422, detail="Aucune transcription exploitable.")
-    return transcript
+        raise HTTPException(status_code=422, detail="Aucune transcription exploitab
+VALIDATED_LEXICON_STATUSES = {
+    "valide_par_referent_linguistique",
+    "valide_par_referent",
+    "validation_referent_utilisateur",
+}
 
 
-async def _voice_search_supabase(query: str) -> list[dict]:
-    base_url = os.getenv("SUPABASE_URL", "").strip().rstrip("/")
-    service_key = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "").strip()
-    rpc_name = os.getenv("SUPABASE_VOICE_SEARCH_RPC", "soninke_voice_search").strip()
-    if not base_url or not service_key:
-        raise HTTPException(status_code=503, detail="La recherche lexicale Supabase n'est pas configurée.")
-    if not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", rpc_name):
-        raise HTTPException(status_code=500, detail="Nom de fonction RPC Supabase invalide.")
+def _local_lexicon_path() -> Path:
+    configured = os.getenv("SONINKE_LEXICON_PATH", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    return Path(__file__).resolve().parents[1] / "data" / "source" / "lexique-soninke-fr-base.csv"
+
+
+def _normalise_lexical_text(value: str) -> str:
+    value = unicodedata.normalize("NFC", str(value or "")).casefold().strip()
+    return " ".join(value.split())
+
+
+def _voice_search_local(query: str) -> list[dict]:
+    """Search only explicitly validated lexical rows in the repository CSV."""
+    path = _local_lexicon_path()
+    if not path.is_file():
+        raise HTTPException(status_code=503, detail="Le lexique local est introuvable sur le serveur ; aucune recherche externe de secours n'est utilisée.")
+    query_norm = _normalise_lexical_text(query)
+    if not query_norm:
+        return []
+    query_terms = set(re.findall(r"[^\\W_]+", query_norm, flags=re.UNICODE))
+    matches: list[dict] = []
     try:
-        async with httpx.AsyncClient(timeout=20.0) as client:
-            response = await client.post(
-                f"{base_url}/rest/v1/rpc/{rpc_name}",
-                headers={"apikey": service_key, "Authorization": f"Bearer {service_key}",
-                         "Content-Type": "application/json"},
-                json={"query_text": query, "max_results": 12})
-        response.raise_for_status()
-        rows = response.json()
-    except (httpx.HTTPError, ValueError) as exc:
-        print(f"Supabase voice search error: {type(exc).__name__}")
-        raise HTTPException(status_code=502, detail="La recherche du lexique soninké a échoué.") from None
-    if not isinstance(rows, list):
-        raise HTTPException(status_code=502, detail="Réponse RPC Supabase invalide.")
-    matches = []
-    for row in rows:
-        if not isinstance(row, dict) or row.get("attestation_status") != "validated":
-            continue
-        word, gloss = str(row.get("word") or "").strip(), str(row.get("gloss") or "").strip()
-        if not word or not gloss:
-            continue
-        audio_url = str(row.get("audio_url") or "").strip() or None
-        if audio_url and not audio_url.startswith("https://"):
-            audio_url = None
-        matches.append({"word": word, "gloss": gloss, "audio_url": audio_url,
-                        "attestation_status": "validated"})
+        with path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter=";")
+            required = {"soninke", "francais", "source", "statut", "variantes"}
+            if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+                raise HTTPException(status_code=503, detail="Le format du lexique local n'est pas reconnu.")
+            for row in reader:
+                status = _normalise_lexical_text(row.get("statut", ""))
+                if status not in VALIDATED_LEXICON_STATUSES:
+                    continue
+                word = str(row.get("soninke") or "").strip()
+                gloss = str(row.get("francais") or "").strip()
+                if not word or not gloss:
+                    continue
+                variants = [part.strip() for part in re.split(r"[,|]", str(row.get("variantes") or "")) if part.strip()]
+                lexical_terms = set()
+                for item in [word, *variants]:
+                    lexical_terms.update(re.findall(r"[^\\W_]+", _normalise_lexical_text(item), flags=re.UNICODE))
+                exact = _normalise_lexical_text(word) == query_norm
+                token_match = bool(query_terms & lexical_terms)
+                french_match = query_norm == _normalise_lexical_text(gloss)
+                if not (exact or token_match or french_match):
+                    continue
+                matches.append({
+                    "word": word,
+                    "gloss": gloss,
+                    "source": str(row.get("source") or "").strip(),
+                    "attestation_status": status,
+                    "audio_url": None,
+                })
+                if len(matches) >= 12:
+                    break
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=503, detail="Le lexique local ne peut pas être décodé en UTF-8.") from None
+    except OSError:
+        raise HTTPException(status_code=503, detail="Impossible de lire le lexique local.") from None
+    return matches
+
+
+"})
     return matches[:12]
 
 
 @app.post("/api/voice")
 async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en"] = Form("snk")):
-    """MediaRecorder -> language-specific STT -> validated Supabase RAG -> Groq."""
+    """MediaRecorder -> language-specific STT -> validated local lexicon -> Groq."""
     content_type = (file.content_type or "").lower()
     if not (content_type.startswith("audio/") or content_type in ("video/webm", "application/octet-stream")):
         raise HTTPException(status_code=415, detail="Format audio non pris en charge.")
@@ -437,7 +472,7 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
     transcript = (await _voice_sil_transcribe(data, filename, content_type)
                   if language == "snk"
                   else _voice_groq_transcribe(data, filename, content_type, language))
-    matches = await _voice_search_supabase(transcript)
+    matches = _voice_search_local(transcript)
     if not matches:
         return {"transcript": transcript,
                 "answer": "Je ne dispose pas d'une attestation suffisante dans le corpus soninké pour confirmer cette forme ou son sens.",
@@ -462,8 +497,7 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
         raise HTTPException(status_code=502, detail="La génération de la réponse a échoué.") from None
     if not answer:
         raise HTTPException(status_code=502, detail="La génération n'a retourné aucune réponse.")
-    audio_url = next((x["audio_url"] for x in matches if x["audio_url"]), None)
     return {"transcript": transcript, "answer": answer, "matches": matches,
-            "audio_url": audio_url, "corpus_verified": True, "language": language,
+            "audio_url": None, "corpus_verified": True, "language": language,
             "stt_model": "sil-ai/wav2vec2-bloom-speech-snk" if language == "snk"
                         else os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")}
