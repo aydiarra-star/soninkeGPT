@@ -225,6 +225,11 @@ const ambiguousLessons = academy.buildLessons([
 ], proof);
 assert(!ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "Tange-golle"));
 assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "daga"));
+const missingStatusLessons = academy.buildLessons([
+  { id: "SNK-LEX-MISSING-STATUS", soninke: "forme-sans-statut", francais: "sens de test", categorie: "nom" }
+], proof);
+assert(!missingStatusLessons.flatMap(lesson => lesson.items).some(item => item.form === "forme-sans-statut"),
+  "Une ligne identifiée du lexique sans statut explicite ne doit pas devenir une leçon.");
 
 
 // Correspondance thématique par mots entiers : « eau » ne correspond pas à « lieu ».
