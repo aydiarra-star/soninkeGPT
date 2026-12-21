@@ -1102,6 +1102,13 @@
     </section>`;
   }
 
+  function mountLevelAssessment(host, items) {
+    const target = host && host.querySelector("[data-level-assessment]");
+    const assessment = globalThis.SoninkeAcademyAssessment;
+    if (!target || !assessment || typeof assessment.mount !== "function") return;
+    assessment.mount(target, activeLevel, items, globalThis.SoninkeAcademyCore);
+  }
+
   function renderLevelLessonPlan(level) {
     const core = globalThis.SoninkeAcademyCore;
     const units = core.getLevelLessonPlan(level);
@@ -1113,7 +1120,7 @@
       const done = progress.unitsCompleted.includes(key);
       return `<article class="academy-level-unit${done ? " is-complete" : ""}"><h4>${index + 1}. ${esc(title)}</h4><p><strong>Objectif :</strong> ${esc(objective)}</p><p><strong>Contenu :</strong> ${esc(sequence)}</p><p><strong>Activité :</strong> ${esc(activity)}</p><p class="setting-info"><strong>Condition de validation :</strong> ${esc(gate)}</p><button type="button" class="btn-secondary academy-unit-toggle" data-academy-unit="${esc(key)}" aria-pressed="${done}">${done ? "Unité étudiée ✓" : "Marquer comme étudiée"}</button></article>`;
     }).join("");
-    return `<section class="academy-level-plan" aria-label="Leçons détaillées du niveau ${esc(core.LEVEL_LABELS[level])}"><h3>Programme détaillé — ${esc(core.LEVEL_LABELS[level])}</h3><p class="setting-info">Progression personnelle : ${unitProgress.completed} / ${unitProgress.total} unités étudiées (${unitProgress.percent} %). Ce suivi ne vaut pas validation linguistique ni examen réussi.</p><p class="setting-info">Chaque unité progresse à partir du lexique, des exemples et des audios validés. Les contenus non confirmés restent en attente et ne sont pas transformés en exercices de production.</p><div class="academy-level-plan-list">${cards}</div></section>`;
+    return `<section class="academy-level-plan" aria-label="Leçons détaillées du niveau ${esc(core.LEVEL_LABELS[level])}"><h3>Programme détaillé — ${esc(core.LEVEL_LABELS[level])}</h3><p class="setting-info">Progression personnelle : ${unitProgress.completed} / ${unitProgress.total} unités étudiées (${unitProgress.percent} %). Ce suivi ne vaut pas validation linguistique ni examen réussi.</p><p class="setting-info">Chaque unité progresse à partir du lexique, des exemples et des audios validés. Les contenus non confirmés restent en attente et ne sont pas transformés en exercices de production.</p><div class="academy-level-plan-list">${cards}</div><div class="academy-level-assessment" data-level-assessment></div></section>`;
   }
 
   function renderLevelPathway(pathway, availableCount) {
@@ -1143,6 +1150,7 @@
     const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
     if (!items.length) {
       host.innerHTML = foundations + pathwayHtml + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      mountLevelAssessment(host, items);
       updateProgress();
       return;
     }
@@ -1166,6 +1174,7 @@
         </div>
       </article>`;
     }).join("");
+    mountLevelAssessment(host, items);
     const pageLabel = $("#academy-page-label");
     const prev = $("#academy-prev");
     const next = $("#academy-next");
