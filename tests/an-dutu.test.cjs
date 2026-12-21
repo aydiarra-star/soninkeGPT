@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const anDutu = require("../an-dutu.js");
 const media = require("../an-dutu-media.js");
 const archive = require("../an-dutu-media-archive.js");
+const review = require("../an-dutu-review.js");
+globalThis.SoninkeAnDutuReview = review;
 globalThis.SoninkeAnDutuMedia = media;
 assert.equal(media.validateMediaFile({type:"image/jpeg",size:1024,slice(){}}).valid,true);
 assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0xff,0xd8,0xff,0xe0])), true);
