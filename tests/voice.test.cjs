@@ -127,6 +127,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Un synonyme français explicite doit retrouver l'entrée liée");
   assert(explicitSynonymContext.includes("Synonymes français attestés: enseignant; instituteur"),
     "Le contexte doit préserver le champ de synonymes sans créer de relation implicite");
+  assert(evaluate("lookupTerm('enseignant').exact.some(entry => entry.soninke === 'qzáritest synonym fixture')"),
+    "La recherche locale du lexique doit aussi retrouver un synonyme français explicite");
   evaluate("state.entries.pop()");
 
   // Les variantes partagées par plusieurs entrées ne doivent jamais fusionner
