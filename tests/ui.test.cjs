@@ -417,6 +417,29 @@ assert.equal(academyButton.classList.contains('active'), false,
   'Le bouton Académie ne doit plus rester actif après fermeture');
 assert.equal(academyButton.focused, true,
   'La fermeture doit rendre le focus au bouton qui a ouvert l’Académie');
+
+// La fermeture par clic sur le fond doit produire le même état accessible.
+academyButton.dispatch('click');
+assert.equal(academyDialog.classList.contains('visible'), true,
+  'La modale doit pouvoir être rouverte après une fermeture');
+academyDialog.dispatch('click', { target: academyDialog });
+assert.equal(academyDialog.classList.contains('visible'), false,
+  'Un clic sur le fond de la modale doit la fermer');
+assert.equal(academyDialog.getAttribute('aria-hidden'), 'true',
+  'La fermeture par le fond doit mettre à jour aria-hidden');
+assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
+  'La fermeture par le fond doit réinitialiser aria-expanded');
+
+// Si aucun élément interne n'est focalisable, Tab doit rester dans la boîte de dialogue.
+academyButton.dispatch('click');
+let tabPrevented = false;
+academyDialog.dispatch('keydown', {
+  key: 'Tab',
+  preventDefault() { tabPrevented = true; }
+});
+assert.equal(tabPrevented, true,
+  'La navigation Tab doit être interceptée lorsque la modale ne contient aucun contrôle focalisable');
+
 for (const id of ['academy-prev', 'academy-next', 'academy-quiz-next']) {
   assert(academyJs.includes(`$("#${id}")?.addEventListener("click"`),
     `La commande ${id} doit avoir un gestionnaire de clic`);
