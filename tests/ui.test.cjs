@@ -280,8 +280,8 @@ assert(academyScript.includes('button.focus()'),
   'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
 assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
   'La boîte de dialogue Académie doit être focalisable programmatiquement');
-assert(html.includes('src="app.js?v=20261221-academy-a11y-2"'),
-  'Le cache du script principal doit être renouvelé après le correctif clavier');
+assert(html.includes('src="app.js?v=20261221-mobile-startup-1"'),
+  'Le cache du script principal doit être renouvelé après le correctif de démarrage mobile');
 assert(css.includes('.academy-pagination .setting-info { flex:1 1 100%; order:-1; }'),
   'Sur mobile, le libellé de pagination doit occuper sa propre ligne');
 assert(css.includes('.academy-pagination button { flex:1; min-width:0; min-height:44px; }'),
