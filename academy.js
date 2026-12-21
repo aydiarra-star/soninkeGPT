@@ -632,15 +632,15 @@
   function classifyEntry(entry) {
     const form = String(entry && (entry.soninke || entry.snk) || "").trim();
     const category = String(entry && entry.categorie || "")
-      .normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-      .toLocaleLowerCase("fr").replace(/[\\s-]+/g, "_");
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
 
     // Les niveaux Avancé et Maîtrise exigent une indication pédagogique explicite.
     // La longueur d'une forme ou le nombre de mots ne mesure pas sa difficulté.
     const declared = String(entry && (
       entry.niveauAcademie || entry.niveau_academie || entry.niveau || entry.level
-    ) || "").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "")
-      .toLocaleLowerCase("fr").replace(/[\\s-]+/g, "_");
+    ) || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .toLocaleLowerCase("fr").replace(/[\s-]+/g, "_");
     const declaredLevels = {
       debutant: "debutant", elementaire: "elementaire",
       intermediaire: "intermediaire", avance: "avance", maitrise: "maitrise"
