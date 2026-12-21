@@ -19,6 +19,20 @@ assert.deepEqual(questions.map(question => question.type),
 assert.deepEqual(questions.slice(0, 2).map(question => question.expected), ["eau", "ji"]);
 assert.equal(practice.buildQuestions([], 10).length, 0);
 assert.equal(practice.buildQuestions([{ form: "mot", french: "mot" }], 1).length, 2);
+const ambiguousQuestions = practice.buildQuestions([
+  { form: "saxa", french: "marché" },
+  { form: "jaati", french: "marché" },
+  { form: "kutu", french: "boîte" },
+  { form: "futu", french: "sac" }
+]);
+assert.deepEqual(ambiguousQuestions.map(question => question.prompt),
+  ["kutu", "boîte", "futu", "sac"],
+  "Les traductions françaises ambiguës sont exclues des deux sens de l'exercice.");
+assert.equal(practice.buildQuestions([
+  { form: "saxa", french: "marché" },
+  { form: "jaati", french: "marché" }
+]).length, 0,
+  "Aucune question de traduction inverse ne doit choisir arbitrairement entre deux formes.");
 
 const foundations = [
   { id: "alphabet", sounds: [
