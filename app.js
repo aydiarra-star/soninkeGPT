@@ -3681,7 +3681,7 @@ function buildLocalCorpusContext(query) {
       const fieldTokens = chatTokens(value).map((token) => normalizeWord(token));
       if (fieldTokens.length < orderedFrenchTokens.length) return false;
       for (let start = 0; start <= fieldTokens.length - orderedFrenchTokens.length; start += 1) {
-        if (orderedFrenchTokens.every((token, offset) => fieldTokens[start + offset] === token)) return true;
+        if (orderedFrenchTokens.every((token, offset) => frenchTokensMatch(fieldTokens[start + offset], token))) return true;
       }
       return false;
     });
