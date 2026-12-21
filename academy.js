@@ -19,6 +19,31 @@
   // sans fabriquer de formes soninké. Les leçons détaillées dépendront du corpus validé.
   const LEVEL_PATHWAYS = [
     {
+      id: "debutant",
+      purpose: "Acquérir les premiers repères de lecture, de compréhension et d’expression en soninké à partir des contenus de référence disponibles.",
+      units: [
+        "Découvrir les cinq voyelles et les vingt-et-une consonnes de l’alphabet de référence",
+        "Distinguer les graphèmes ɲ et ŋ et connaître la notation ñ lorsqu’elle est utilisée",
+        "Lire des syllabes et des formes attestées en respectant les voyelles longues et les consonnes doubles",
+        "Reconnaître les nombres documentés et leurs formes principales, sans évaluer le zéro à confirmer",
+        "Découvrir les premières situations de communication à partir des formulations réellement validées",
+        "Réviser les leçons, vérifier les acquis et identifier les points à retravailler"
+      ],
+      skills: [
+        "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
+        "Lire des formes du corpus sans confondre les variantes ni généraliser les correspondances",
+        "Associer les valeurs numériques aux formes principales évaluables",
+        "Comprendre les premières expressions et formulations uniquement lorsqu’elles sont attestées"
+      ],
+      entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
+      completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
+      successCriteria: [
+        "Obtenir au moins 80 % à chaque étape d’évaluation disponible, en commençant par l’alphabet puis la numération confirmée.",
+        "Reconnaître les graphèmes et lire les formes étudiées en s’appuyant sur les repères et audios de référence disponibles.",
+        "Distinguer les formes principales, les variantes documentées et les éléments explicitement laissés à confirmer."
+      ]
+    },
+    {
       id: "elementaire",
       purpose: "Consolider les bases et commencer à communiquer dans des situations familières.",
       units: [
