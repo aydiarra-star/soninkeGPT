@@ -46,6 +46,7 @@ assert.equal(anDutu.readContributions(memoryStorage)[0].publicationConsent,false
 assert.match(anDutu.renderContributionForm(),/rien n’est envoyé ni publié automatiquement/i);
 assert.match(anDutu.renderContributionList(anDutu.readContributions(memoryStorage)),/non publié/i);
 assert.match(anDutu.renderContributionList(anDutu.readContributions(memoryStorage)),/Restaurer une sauvegarde/);
+assert.match(anDutu.renderContributionList([]),/Restaurer une sauvegarde/, "La restauration doit rester accessible quand aucun brouillon n'existe.");
 
 assert.doesNotMatch(anDutu.renderContributionList([{title:"<img src=x onerror=alert(1)>",category:"recette"}]), /<img/,
   "Un titre malveillant doit être échappé dans la liste des brouillons");
