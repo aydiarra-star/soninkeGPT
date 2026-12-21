@@ -1570,6 +1570,7 @@ function lookupTerm(term) {
     const frFull = normalizeWord(e.francais);
     const frBare = frFull.replace(/^(?:le\s|la\s|les\s|un\s|une\s|l'|d'|du\s|des\s|de la\s|de\s)/, "");
     const senses = splitSenses(e.francais);
+    const synonyms = String(e.synonymes_fr || "").split(/[;,|\\n]/).map(normalizeWord).filter(Boolean);
     const variants = String(e.variantes || "").split(/[;,|]/).map(normalizeWord).filter(Boolean);
     const lexicalVariants = String(e.variantes || "").split(/[;,|]/).map(normalizeLexicalKey).filter(Boolean);
 
@@ -1577,13 +1578,13 @@ function lookupTerm(term) {
       exactToneDirect.push(e);
     }
 
-    if (snk === directKey || frFull === directKey || variants.includes(directKey)) {
+    if (snk === directKey || frFull === directKey || variants.includes(directKey) || synonyms.includes(directKey)) {
       exactDirect.push(e);
       continue;
     }
 
     const isExact =
-      forms.some((f) => snk === f || frFull === f || frBare === f || senses.includes(f) || variants.includes(f)) ||
+      forms.some((f) => snk === f || frFull === f || frBare === f || senses.includes(f) || variants.includes(f) || synonyms.includes(f)) ||
       (ortho.length >= 2 && snkOrtho === ortho);
 
     if (isExact) {
@@ -1600,7 +1601,7 @@ function lookupTerm(term) {
 
     if (forms.some((f) => f.length >= 2 && (snk.startsWith(f) || frFull.startsWith(f) || frBare.startsWith(f) || allTokens.includes(f)))) {
       starts.push(e);
-    } else if (forms.some((f) => f.length >= 3 && (snk.includes(f) || frFull.includes(f) || frBare.includes(f) || normalizeWord(e.exemple_original || "").includes(f)))) {
+    } else if (forms.some((f) => f.length >= 3 && (snk.includes(f) || frFull.includes(f) || frBare.includes(f) || synonyms.some((synonym) => synonym.includes(f)) || normalizeWord(e.exemple_original || "").includes(f)))) {
       contains.push(e);
     }
   }
