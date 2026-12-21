@@ -142,3 +142,56 @@ assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, t
 assert.equal(anDutu.readContributions(memoryStorage).length, 0);
 assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, false);
 console.log("An Dutu history, timeline, editorial safeguards, categories, progress and community memory tests passed.");
+
+class FakeIndexedDB {
+  constructor() { this.records = new Map(); this.created = false; }
+  open() {
+    const request = { result: null };
+    const db = {
+      objectStoreNames: { contains: () => this.created },
+      createObjectStore: () => { this.created = true; },
+      transaction: () => {
+        const tx = { objectStore: () => ({
+          put: item => { this.records.set(item.recordId, item); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); },
+          get: key => { const req = {}; queueMicrotask(() => { req.result = this.records.get(key); req.onsuccess && req.onsuccess(); }); return req; },
+          delete: key => { this.records.delete(key); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); }
+        }) },
+        close: () => {}
+      },
+      close: () => {}
+    };
+    request.result = db;
+    queueMicrotask(() => {
+      if (!this.created && request.onupgradeneeded) request.onupgradeneeded();
+      if (request.onsuccess) request.onsuccess();
+    });
+    return request;
+  }
+}
+(async () => {
+  const indexedDB = new FakeIndexedDB();
+  const bytes = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0]);
+  const imageFile = {
+    name: "souvenir.jpg", type: "image/jpeg", size: bytes.length,
+    slice(_start, end, type) {
+      return { type: type || this.type, size: end, arrayBuffer: async () => bytes.buffer };
+    }
+  };
+  const savedMedia = await media.saveAttachment(indexedDB, "memoire-test-1", imageFile);
+  assert.equal(savedMedia.saved, true, "Un média valide doit être conservé dans IndexedDB.");
+  const storedMedia = await media.getAttachment(indexedDB, "memoire-test-1");
+  assert.equal(storedMedia.name, "souvenir.jpg");
+  assert.equal(storedMedia.kind, "image");
+  assert.equal(storedMedia.size, 4);
+  const removedMedia = await media.deleteAttachment(indexedDB, "memoire-test-1");
+  assert.equal(removedMedia.deleted, true);
+  assert.equal(await media.getAttachment(indexedDB, "memoire-test-1"), null);
+  const fakeSpoofed = {...imageFile, type:"image/png"};
+  const rejectedMedia = await media.saveAttachment(indexedDB, "memoire-test-2", fakeSpoofed);
+  assert.equal(rejectedMedia.saved, false, "Un fichier dont la signature ne correspond pas au MIME doit être refusé.");
+  console.log("An Dutu IndexedDB media save, read, delete and signature checks passed.");
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
+
