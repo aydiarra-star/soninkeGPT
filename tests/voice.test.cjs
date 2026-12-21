@@ -547,19 +547,19 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
   // Le YAML grammatical est un mapping structuré : aucune clé ne doit être dupliquée.
   // Une clé répétée peut être écrasée silencieusement par certains parseurs YAML.
-  const grammarLines = fs.readFileSync("data/grammaire/soninke.yaml", "utf8").split(/\\r?\\n/);
+  const grammarLines = fs.readFileSync("data/grammaire/soninke.yaml", "utf8").split(/\r?\n/);
   const grammarStack = [];
   const grammarKeyFirstLine = new Map();
   const duplicateGrammarKeys = [];
   for (let lineIndex = 0; lineIndex < grammarLines.length; lineIndex++) {
     const line = grammarLines[lineIndex];
-    if (!line.trim() || /^\\s*#/.test(line)) continue;
+    if (!line.trim() || /^\s*#/.test(line)) continue;
     const indent = (line.match(/^ */) || [""])[0].length;
-    if (/^\\s*-(?:\\s|$)/.test(line)) {
+    if (/^\s*-(?:\s|$)/.test(line)) {
       while (grammarStack.length && grammarStack[grammarStack.length - 1].indent >= indent) grammarStack.pop();
       continue;
     }
-    const keyMatch = line.match(/^(\\s*)(?:"([^"]+)"|'([^']+)'|([^:#][^:]*?)):\\s*/);
+    const keyMatch = line.match(/^(\s*)(?:"([^"]+)"|'([^']+)'|([^:#][^:]*?)):\s*/);
     if (!keyMatch) {
       while (grammarStack.length && grammarStack[grammarStack.length - 1].indent >= indent) grammarStack.pop();
       continue;
