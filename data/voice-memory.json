@@ -25712,6 +25712,32 @@
       "validation_batch": "audio-lot-17",
       "validation_date": "2026-12-21",
       "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
+    },
+    {
+      "text": "gaare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "mensonge / fil",
+      "url": "audio/generated/lot18-7709274fa7a4cfa9441bb537.wav",
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
+    },
+    {
+      "text": "gace",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "honte, déshonneur, conscience mauvaise",
+      "url": "audio/generated/lot18-282bd37ee256f853506ef749.wav",
+      "kind": "voice_clone_validated",
+      "linguistic_validation": "validated_by_referent",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "validation_batch": "audio-lot-18",
+      "validation_date": "2026-12-21",
+      "validated_by": "référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)"
     }
   ],
   "pending": [
