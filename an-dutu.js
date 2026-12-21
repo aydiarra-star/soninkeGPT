@@ -68,7 +68,17 @@
       "An Dutu donnera aussi une place aux jeunes, aux femmes, aux chercheurs, aux artistes, aux associations et aux personnes qui font vivre cette culture aujourd'hui."
     ]}
   ];
-  function getArticles(category) { return ARTICLES.filter(article => !category || article.category === category); }
+  function normalizeSearch(value) {
+    return String(value || "").normalize("NFC").toLocaleLowerCase("fr").trim().replace(/\\s+/g, " ");
+  }
+  function getArticles(category, query) {
+    const term = normalizeSearch(query);
+    return ARTICLES.filter(article => {
+      if (category && article.category !== category) return false;
+      if (!term) return true;
+      return normalizeSearch([article.title, article.status, ...article.paragraphs].join(" ")).includes(term);
+    });
+  }
   function renderTimeline() {
     return TIMELINE.map((item, index) =>
       `<li class="an-dutu-timeline-item"><span class="an-dutu-timeline-period">${escapeHtml(item.period)}</span><strong>${index + 1}. ${escapeHtml(item.title)}</strong><p>${escapeHtml(item.description)}</p></li>`
@@ -87,9 +97,11 @@
   function escapeHtml(value) {
     return String(value).replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
   }
-  function renderArticles(category, readIds) {
+  function renderArticles(category, readIds, query) {
     const read=new Set(Array.isArray(readIds)?readIds:[]);
-    return getArticles(category).map(article=>{
+    const filtered=getArticles(category, query);
+    if (!filtered.length) return '<p class="setting-info">Aucun thème ne correspond à cette recherche.</p>';
+    return filtered.map(article=>{
       const done=read.has(article.id), paragraphs=article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("");
       return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
     }).join("");
@@ -98,16 +110,17 @@
     const modal=doc.getElementById("an-dutu-modal"), trigger=doc.getElementById("an-dutu-btn"), close=doc.getElementById("an-dutu-close");
     const articlesNode=doc.getElementById("an-dutu-articles"), categoriesNode=doc.getElementById("an-dutu-categories");
     const timelineNode=doc.getElementById("an-dutu-timeline");
-    if(!modal||!trigger||!close||!articlesNode||!categoriesNode||!timelineNode)return false;
+    const searchNode=doc.getElementById("an-dutu-search");
+    if(!modal||!trigger||!close||!articlesNode||!categoriesNode||!timelineNode||!searchNode)return false;
     timelineNode.innerHTML=renderTimeline();
-    let activeCategory="histoire", readIds=readProgress(doc.defaultView&&doc.defaultView.localStorage);
+    let activeCategory="histoire", searchTerm="", readIds=readProgress(doc.defaultView&&doc.defaultView.localStorage);
     function updateProgress() {
       const label=doc.getElementById("an-dutu-progress-label"), bar=doc.getElementById("an-dutu-progress-bar");
       if(label)label.textContent=`${readIds.length} / ${ARTICLES.length} thèmes explorés`;
       if(bar)bar.style.width=`${ARTICLES.length?readIds.length/ARTICLES.length*100:0}%`;
     }
     function render() {
-      articlesNode.innerHTML=renderArticles(activeCategory,readIds);
+      articlesNode.innerHTML=renderArticles(activeCategory,readIds,searchTerm);
       categoriesNode.querySelectorAll("[data-an-dutu-category]").forEach(button=>{
         const selected=button.dataset.anDutuCategory===activeCategory;
         button.classList.toggle("active",selected);button.setAttribute("aria-pressed",selected?"true":"false");
@@ -127,6 +140,7 @@
     trigger.addEventListener("click",open);close.addEventListener("click",dismiss);
     modal.addEventListener("click",event=>{if(event.target===modal)dismiss();});
     doc.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("visible")){modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");}});
+    searchNode.addEventListener("input", () => { searchTerm=searchNode.value; render(); });
     categoriesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-category]");
       if(!button||!CATEGORIES.some(category=>category.id===button.dataset.anDutuCategory))return;
@@ -140,5 +154,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CATEGORIES,TIMELINE,ARTICLES,getArticles,getArticle,readProgress,saveProgress,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,renderArticles,renderTimeline,init};
 });
