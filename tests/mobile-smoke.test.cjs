@@ -157,5 +157,6 @@ const assert = require("node:assert/strict");
   }
 })().catch(error => {
   console.error(error);
-  process.exitCode = 1;
+  // Do not let a timed-out Chromium launch/page creation keep CI alive.
+  process.exit(1);
 });
