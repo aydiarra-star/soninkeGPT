@@ -496,6 +496,13 @@ assert(anDutuJs.includes('saveAttachment'), 'Le média doit être enregistré da
 assert(anDutuJs.includes('createObjectURL(metadata.blob)'), 'Les médias locaux doivent pouvoir être prévisualisés ou écoutés après rechargement');
 assert(anDutuJs.includes('Enregistrer une copie du média'), 'Une copie locale du média doit pouvoir être exportée');
 assert(html.includes('an-dutu-media-archive.js?v=20261221-an-dutu-archive-1'), 'Le module de sauvegarde média doit être chargé');
+assert(html.includes('an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1'), 'Le module de chiffrement des sauvegardes doit être chargé');
+assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-11"'), 'Le chiffrement doit être chargé avant An Dutu');
+assert(anDutuJs.includes('data-an-dutu-export-encrypted'), 'Une sauvegarde chiffrée doit être exportable depuis l’archive locale');
+assert(anDutuJs.includes('an-dutu-encrypted-import-file'), 'Une sauvegarde chiffrée doit pouvoir être restaurée');
+assert(anDutuJs.includes('decryptText') && anDutuJs.includes('encryptText'), 'Les opérations de restauration et d’export doivent passer par le module cryptographique');
+assert(anDutuJs.includes('Phrase secrète de 12 caractères minimum'), 'La restauration doit demander la phrase secrète');
+
 assert(anDutuJs.includes('data-an-dutu-media-export'), 'L’export de médias doit être accessible depuis les brouillons');
 assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médias doit être accessible depuis les brouillons');
 assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la restauration doivent demander un consentement distinct');
