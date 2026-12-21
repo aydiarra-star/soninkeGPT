@@ -17,16 +17,26 @@
   function buildQuestions(items, limit = 10) {
     const source = Array.isArray(items) ? items : [];
     const seen = new Set();
-    const eligible = [];
+    const uniqueForms = [];
     for (const item of source) {
       const form = String(item && item.form || "").trim();
       const french = String(item && item.french || "").trim();
       const identity = normalize(form);
       if (!form || !french || seen.has(identity)) continue;
       seen.add(identity);
-      eligible.push({ form, french });
-      if (eligible.length >= Math.max(1, Number(limit) || 10)) break;
+      uniqueForms.push({ form, french });
     }
+    // Une traduction française partagée par plusieurs formes ne permet pas
+    // de corriger sûrement l'exercice français → soninké : on exclut toutes
+    // les formes concernées, sans choisir arbitrairement une réponse.
+    const glossCounts = new Map();
+    uniqueForms.forEach(item => {
+      const gloss = normalize(item.french);
+      glossCounts.set(gloss, (glossCounts.get(gloss) || 0) + 1);
+    });
+    const eligible = uniqueForms
+      .filter(item => glossCounts.get(normalize(item.french)) === 1)
+      .slice(0, Math.max(1, Number(limit) || 10));
     return eligible.flatMap(item => [
       { type: "to-french", prompt: item.form, expected: item.french, label: "Traduisez en français" },
       { type: "to-soninke", prompt: item.french, expected: item.form, label: "Retrouvez la forme soninkée" }
