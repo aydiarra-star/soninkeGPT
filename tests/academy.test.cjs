@@ -259,6 +259,9 @@ assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs 
 
 // Les quatre niveaux supérieurs disposent chacun de dix unités structurées.
 assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]);
+assert.deepEqual(academy.LEVELS.map(level => academy.LEVEL_LABELS[level]),
+  ["Débutant", "Élémentaire", "Intermédiaire", "Avancé", "Maîtrise"],
+  "Chaque niveau doit disposer d’un libellé français complet pour l’interface.");
 for (const level of academy.LEVELS.slice(1)) {
   const units = academy.getLevelLessonPlan(level);
   assert.equal(units.length, 10, `Le niveau ${level} doit proposer dix unités détaillées`);
