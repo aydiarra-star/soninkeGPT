@@ -19,6 +19,8 @@ const assert = require("node:assert/strict");
     hasTouch: true,
   }), 15000, "new page");
   console.log("mobile-smoke: page created");
+  page.setDefaultTimeout(8000);
+  page.setDefaultNavigationTimeout(15000);
   const pageErrors = [];
   const consoleErrors = [];
   const failedRequests = [];
