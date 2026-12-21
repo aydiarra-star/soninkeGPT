@@ -492,3 +492,16 @@ assert(closeAllPanelsSource.includes('anDutuModal.setAttribute("aria-hidden", "t
   'La fermeture globale doit masquer An Dutu aux technologies d’assistance');
 assert(closeAllPanelsSource.includes('$("#an-dutu-btn")?.setAttribute("aria-expanded", "false")'),
   'La fermeture globale doit réinitialiser aria-expanded du bouton An Dutu');
+
+
+// Evaluations progressives des niveaux supérieurs.
+assert(html.includes('src="academy-assessment.js?v=20261221-assessment-1"'),
+  'Le module d’évaluation doit être chargé après l’Académie');
+assert(js.includes('mountLevelAssessment(host, items)'),
+  'Le rendu de l’Académie doit monter l’évaluation du niveau actif');
+assert(js.includes('data-level-assessment'),
+  'Les niveaux supérieurs doivent exposer un conteneur d’évaluation');
+assert(js.includes('Aucune forme suffisamment attestée'),
+  'Les niveaux sans données ne doivent pas fabriquer de questions');
+assert(css.includes('.academy-level-assessment') && css.includes('@media (max-width:600px)'),
+  'Les évaluations doivent être lisibles sur mobile');
