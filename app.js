@@ -1135,10 +1135,6 @@ function setMicLabel(listening) {
 }
 
 // ── Assistant Vocal Soninké (Écoute + Enregistrement + Réponse en soninké) ──
-function getSpeechRecognition() {
-  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
-}
-
 function updateRecordTimer() {
   const timer = $("#voice-timer");
   if (!timer || !state.recordStartedAt) return;
