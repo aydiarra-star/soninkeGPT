@@ -19,6 +19,12 @@ const assert = require("node:assert/strict");
   try {
     await page.emulateMedia({ media: "screen" });
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    // The full reference corpus is fetched asynchronously. Wait for its status
+    // to leave the loading state before measuring tap responsiveness.
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#corpus-status");
+      return status && !/chargement/i.test(status.textContent || "");
+    }, { timeout: 45000 });
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
