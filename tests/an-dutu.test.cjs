@@ -271,6 +271,14 @@ class FakeIndexedDB {
   await assert.rejects(backupCrypto.decryptText(JSON.stringify({...envelope,iterations:1}),secret,webcrypto),/non reconnu/i);
   await assert.rejects(backupCrypto.encryptText("x".repeat(1000001),secret,webcrypto),/1 Mo/i);
   console.log("An Dutu encrypted local backup AES-GCM/PBKDF2 round-trip, wrong-password, tamper, format and size checks passed.");
+  const encryptedTar = await backupCrypto.encryptBytes(await archiveBlob.arrayBuffer(),secret,webcrypto);
+  assert.equal(Buffer.from(encryptedTar).includes(Buffer.from("souvenir.jpg")),false,"Le nom du fichier média et le manifeste ne doivent pas rester visibles dans l’archive chiffrée.");
+  const decryptedTar = await backupCrypto.decryptBytes(encryptedTar,secret,webcrypto);
+  const decryptedTarEntries = archive.parseArchive(decryptedTar);
+  assert.equal(decryptedTarEntries.length,1,"Une archive TAR complète doit survivre au chiffrement puis au déchiffrement.");
+  assert.equal(decryptedTarEntries[0].recordId,"memoire-test-3");
+  assert.deepEqual(decryptedTarEntries[0].bytes,bytes);
+  await assert.rejects(backupCrypto.decryptBytes(encryptedTar,"Mauvaise phrase secrète",webcrypto),/phrase secrète incorrecte|altéré/i);
   const mediaPlain = new Uint8Array([0x54,0x41,0x52,0x2d,0x6d,0x65,0x64,0x69,0x61,0,1,2,3,4,5]);
   const encryptedMedia = await backupCrypto.encryptBytes(mediaPlain,secret,webcrypto);
   assert.equal(encryptedMedia.length,8+16+12+mediaPlain.length+16);
