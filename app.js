@@ -4449,7 +4449,7 @@ async function fetchJsonSafe(url) {
 }
 
 async function loadAllData() {
-  const startupStartedAt = performance.now();
+  const startupStartedAt = Date.now();
   console.info("[SoninkeGPT startup] begin");
   const [
     baseCsv,
@@ -4489,7 +4489,7 @@ async function loadAllData() {
     fetchJsonSafe(GUARD_URL),
   ]);
   await new Promise(resolve => setTimeout(resolve, 0));
-  console.info("[SoninkeGPT startup] resources loaded", Math.round(performance.now() - startupStartedAt), "ms");
+  console.info("[SoninkeGPT startup] resources loaded", Math.round(Date.now() - startupStartedAt), "ms");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
@@ -4752,7 +4752,7 @@ async function loadAllData() {
   }
 
   state.entries = entries;
-  console.info("[SoninkeGPT startup] lexical entries parsed", entries.length, Math.round(performance.now() - startupStartedAt), "ms");
+  console.info("[SoninkeGPT startup] lexical entries parsed", entries.length, Math.round(Date.now() - startupStartedAt), "ms");
 
   // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
   if (samplesJsonl) {
@@ -4767,7 +4767,7 @@ async function loadAllData() {
     state.samples = parsedSamples;
   }
   buildAttestationIndexes();
-  console.info("[SoninkeGPT startup] samples indexed", state.samples.length, Math.round(performance.now() - startupStartedAt), "ms");
+  console.info("[SoninkeGPT startup] samples indexed", state.samples.length, Math.round(Date.now() - startupStartedAt), "ms");
 
   // 7. Indexation complète des 576 enregistrements WAV du référent
   if (manifestCsv && auditCsv) {
@@ -4808,7 +4808,7 @@ async function loadAllData() {
     }
     state.audioList = audioList;
   }
-  console.info("[SoninkeGPT startup] manifest audio indexed", state.audioByWord.size, Math.round(performance.now() - startupStartedAt), "ms");
+  console.info("[SoninkeGPT startup] manifest audio indexed", state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 
   // Index secondaire par forme normalisée pour rattacher les audios en O(1).
   const entriesByWord = new Map();
@@ -4898,7 +4898,7 @@ async function loadAllData() {
   } catch {}
 
   updateCorpusStatus();
-  console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(performance.now() - startupStartedAt), "ms");
+  console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 }
 
 function updateCorpusStatus() {
