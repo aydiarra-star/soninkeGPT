@@ -366,6 +366,10 @@ function academyMockElement(id = '') {
     },
     querySelector: () => null,
     querySelectorAll: () => [],
+    focus: () => {
+      element.focused = true;
+      academyDocument.activeElement = element;
+    },
   };
   return element;
 }
@@ -398,6 +402,8 @@ assert.equal(academyButton.getAttribute('aria-expanded'), 'true',
 assert.equal(academyButton.classList.contains('active'), true,
   'Le bouton Académie doit refléter visuellement son état ouvert');
 const academyClose = academyDocument.querySelector('#academy-close');
+assert.equal(academyClose.focused, true,
+  'Le focus doit entrer dans l’Académie à son ouverture');
 academyClose.dispatch('click');
 assert.equal(academyDialog.classList.contains('visible'), false,
   'Le bouton de fermeture doit masquer la modale Académie');
