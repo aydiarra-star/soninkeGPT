@@ -157,8 +157,8 @@ class FakeIndexedDB {
           put: item => { this.records.set(item.recordId, item); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); },
           get: key => { const req = {}; queueMicrotask(() => { req.result = this.records.get(key); req.onsuccess && req.onsuccess(); }); return req; },
           delete: key => { this.records.delete(key); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); }
-        }) },
-        close: () => {}
+        }) };
+        return tx;
       },
       close: () => {}
     };
