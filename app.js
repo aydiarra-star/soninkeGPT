@@ -1570,7 +1570,7 @@ function lookupTerm(term) {
     const frFull = normalizeWord(e.francais);
     const frBare = frFull.replace(/^(?:le\s|la\s|les\s|un\s|une\s|l'|d'|du\s|des\s|de la\s|de\s)/, "");
     const senses = splitSenses(e.francais);
-    const synonyms = String(e.synonymes_fr || "").split(/[;,|\\n]/).map(normalizeWord).filter(Boolean);
+    const synonyms = String(e.synonymes_fr || "").split(/[;,|\n]/).map(normalizeWord).filter(Boolean);
     const variants = String(e.variantes || "").split(/[;,|]/).map(normalizeWord).filter(Boolean);
     const lexicalVariants = String(e.variantes || "").split(/[;,|]/).map(normalizeLexicalKey).filter(Boolean);
 
