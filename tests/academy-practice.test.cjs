@@ -209,3 +209,21 @@ assert.deepEqual(practice.buildProgressiveAssessments(foundations, {
   ] }]
 }).map(stage => stage.id), ["alphabet", "numbers", "final"],
   "Aucune évaluation lexicale n’est créée lorsque les traductions ne permettent pas un choix non ambigu.");
+
+
+const versionedStage = {
+  id: "alphabet",
+  questions: [{ id: "g:a", prompt: "Quel graphème ?", expected: "a", options: ["a", "b"] }]
+};
+const firstProgressKey = practice.assessmentProgressKey(versionedStage);
+assert.ok(firstProgressKey.startsWith("beginner-stage:alphabet:"));
+assert.equal(firstProgressKey, practice.assessmentProgressKey(versionedStage),
+  "La même version du questionnaire doit produire une clé stable.");
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  questions: [{ ...versionedStage.questions[0], expected: "b" }]
+}), "Une modification du corrigé doit invalider l'ancienne progression.");
+assert.notEqual(firstProgressKey, practice.assessmentProgressKey({
+  ...versionedStage,
+  questions: [{ ...versionedStage.questions[0], options: ["a", "c"] }]
+}), "Une modification des choix doit invalider l'ancienne progression.");
