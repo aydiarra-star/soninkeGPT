@@ -191,7 +191,9 @@
       const checked = validateContribution(source);
       if (!checked.valid) { skipped++; continue; }
       const rawId = typeof source.id === "string" ? source.id : "";
-      const id = /^[a-zA-Z0-9_-]{1,80}$/.test(rawId) && !known.has(rawId)
+      const validId = /^[a-zA-Z0-9_-]{1,80}$/.test(rawId);
+      if (validId && known.has(rawId)) { skipped++; continue; }
+      const id = validId
         ? rawId
         : "memoire-import-" + Date.now().toString(36) + "-" + accepted.length.toString(36);
       if (known.has(id)) { skipped++; continue; }
