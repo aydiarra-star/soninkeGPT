@@ -291,6 +291,10 @@ assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, status: "p
 assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, evidence: "" }), "elementaire");
 assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, entryId: "another-id" }), "elementaire");
 assert.equal(academy.classifyEntry(registryEntry, validAdvanced), "avance");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, reviewedAt: "2026-99-99" }), "elementaire",
+  "Une date impossible ne doit pas valider une affectation pédagogique.");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, reviewedAt: "2026-02-30" }), "elementaire",
+  "Une date hors calendrier ne doit pas valider une affectation pédagogique.");
 assert.equal(academy.classifyEntry({ ...registryEntry, id: "fixture-level-002" }, {
   ...validAdvanced, entryId: "fixture-level-002", level: "maitrise"
 }), "maitrise");
@@ -303,3 +307,11 @@ assert.equal(registryLessons.find(level => level.id === "avance").items[0].form,
 assert.equal(academy.buildLessons([registryEntry], proof, {
   version: 1, assignments: [{ ...validAdvanced, status: "a_revoir" }]
 }).find(level => level.id === "avance").items.length, 0);
+assert.equal(academy.buildLessons([registryEntry], proof, {
+  version: 1,
+  assignments: [
+    validAdvanced,
+    { ...validAdvanced, level: "maitrise", evidence: "Autre décision contradictoire" }
+  ]
+}).find(level => level.id === "avance").items.length, 0,
+  "Deux affectations pour le même identifiant doivent être bloquées, même si elles se contredisent.");
