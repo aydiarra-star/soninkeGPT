@@ -118,7 +118,9 @@
     // Les niveaux suivants sont évalués uniquement sur les entrées déjà filtrées
     // et attestées par buildLessons(). Les traductions ambiguës sont écartées.
     const levelLabels = { elementaire: "Élémentaire", intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise" };
+    let progressionBlocked = false;
     for (const level of ["elementaire", "intermediaire", "avance", "maitrise"]) {
+      if (progressionBlocked) continue;
       const levelData = (Array.isArray(options.levelLessons) ? options.levelLessons : [])
         .find(item => item && item.id === level);
       const source = Array.isArray(levelData && levelData.items) ? levelData.items : [];
@@ -169,6 +171,10 @@
           threshold: 80,
           questions
         });
+      } else {
+        // Pas de saut de niveau : une étape supérieure reste masquée tant que
+        // le niveau précédent ne dispose pas d'assez de données non ambiguës.
+        progressionBlocked = true;
       }
     }
     return stages;
