@@ -2577,6 +2577,15 @@ svg { display: block; flex-shrink: 0; }
 .an-dutu-contribute form > p { margin:0; color:var(--text-muted); font-size:12px; line-height:1.55; }
 #an-dutu-contribution-list { font-size:13px; line-height:1.55; }
 #an-dutu-contribution-list ul { display:grid; gap:7px; padding-left:20px; }
+.an-dutu-memory-detail { margin:10px 0; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); }
+.an-dutu-memory-detail summary { cursor:pointer; font-weight:650; }
+.an-dutu-memory-detail-content { padding-top:9px; white-space:normal; overflow-wrap:anywhere; }
+.an-dutu-memory-detail-content p { margin:0 0 10px; line-height:1.6; }
+.an-dutu-memory-detail-content dl { display:grid; gap:8px; margin:0; }
+.an-dutu-memory-detail-content dl > div { display:grid; grid-template-columns:minmax(120px,0.35fr) minmax(0,1fr); gap:10px; }
+.an-dutu-memory-detail-content dt { color:var(--text-muted); font-weight:650; }
+.an-dutu-memory-detail-content dd { margin:0; white-space:pre-wrap; overflow-wrap:anywhere; }
+@media (max-width:600px) { .an-dutu-memory-detail-content dl > div { grid-template-columns:1fr; gap:2px; } }
 #an-dutu-contribution-list .an-dutu-catalog-filters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
 #an-dutu-contribution-list .an-dutu-catalog-filters label { align-self:end; font-size:12px; font-weight:650; }
 #an-dutu-contribution-list .an-dutu-catalog-filters input, #an-dutu-contribution-list .an-dutu-catalog-filters select { min-width:0; width:100%; min-height:42px; padding:9px 10px; border:1px solid var(--line); border-radius:9px; background:var(--surface-soft); color:var(--text); font:inherit; }
