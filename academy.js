@@ -720,7 +720,9 @@
     if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return "debutant";
     if (/verbe_gerondif|nom_d_action|adverbe|conjonction|postposition|particule|determinant|marqueur|quantitatif|predicatif/.test(category)) return "intermediaire";
     if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) {
-      return form.length <= 5 ? "debutant" : "elementaire";
+      // La longueur graphique d'une forme ne mesure pas sa difficulté
+      // pédagogique : sans niveau déclaré, ne pas la promouvoir en Débutant.
+      return "elementaire";
     }
     return "elementaire";
   }
