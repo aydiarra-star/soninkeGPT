@@ -18,3 +18,13 @@ services:
         value: https://aydiarra-star.github.io,http://localhost:8000,http://127.0.0.1:8000
       - key: GROQ_TRANSCRIPTION_MODEL
         value: whisper-large-v3-turbo
+      - key: SONINKE_STT_URL
+        sync: false
+      - key: SONINKE_STT_TOKEN
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_VOICE_SEARCH_RPC
+        value: soninke_voice_search
