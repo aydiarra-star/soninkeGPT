@@ -280,8 +280,8 @@ assert(academyScript.includes('button.focus()'),
   'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
 assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
   'La boîte de dialogue Académie doit être focalisable programmatiquement');
-assert(html.includes('src="app.js?v=20261221-academy-a11y-2"'),
-  'Le cache du script principal doit être renouvelé après le correctif clavier');
+assert(html.includes('src="app.js?v=20261221-mobile-startup-1"'),
+  'Le cache du script principal doit être renouvelé après le correctif de démarrage mobile');
 assert(css.includes('.academy-pagination .setting-info { flex:1 1 100%; order:-1; }'),
   'Sur mobile, le libellé de pagination doit occuper sa propre ligne');
 assert(css.includes('.academy-pagination button { flex:1; min-width:0; min-height:44px; }'),
@@ -332,6 +332,15 @@ assert(css.includes('@media (max-width:560px)') &&
 assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,1fr\)\s+auto/s,
   'La carte de leçon doit autoriser le rétrécissement du contenu sans débordement horizontal');
 
+
+// 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
+// Les événements doivent être installés avant toute opération de stockage / chargement.
+const initBlock = js.slice(js.indexOf('async function init()'), js.indexOf('init();', js.indexOf('async function init()')));
+assert(initBlock.indexOf('initEvents();') >= 0, 'Le démarrage doit installer les événements');
+assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('initTheme();'),
+  'Les interactions doivent être installées avant le chargement du thème');
+assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations();'),
+  'Les interactions doivent être installées avant la lecture des conversations');
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
 const academyJs = fs.readFileSync('academy.js', 'utf8');

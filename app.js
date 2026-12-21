@@ -4449,6 +4449,8 @@ async function fetchJsonSafe(url) {
 }
 
 async function loadAllData() {
+  const startupStartedAt = Date.now();
+  console.info("[SoninkeGPT startup] begin");
   const [
     baseCsv,
     manifestCsv,
@@ -4486,10 +4488,18 @@ async function loadAllData() {
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
   ]);
+  if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
+    await new Promise(resolve => window.setTimeout(resolve, 0));
+  }
+  console.info("[SoninkeGPT startup] resources loaded", Math.round(Date.now() - startupStartedAt), "ms");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
   const entries = [];
+  // Index lexical keys while entries are added. Repeated linear scans here
+  // made startup quadratic as the validated corpus grew.
+  const entriesByLexicalKey = new Map();
+  const findEntryByLexicalKey = (key) => entriesByLexicalKey.get(key) || null;
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
     const snk = String(entry.soninke || "").trim();
     const fr = String(entry.francais || "").trim();
@@ -4499,7 +4509,9 @@ async function loadAllData() {
     if (!allowHomonyms && seenHeadwords.has(snkKey)) return;
     if (!allowHomonyms && checkVariants && seenVariants.has(snkKey)) return;
     seenHeadwords.add(snkKey);
-    entries.push({ ...entry, soninke: snk, francais: fr });
+    const normalizedEntry = { ...entry, soninke: snk, francais: fr };
+    entries.push(normalizedEntry);
+    if (!entriesByLexicalKey.has(snkKey)) entriesByLexicalKey.set(snkKey, normalizedEntry);
   };
 
   // 1. Lexique principal de référence (dédoublonné et enrichi)
@@ -4640,7 +4652,7 @@ async function loadAllData() {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!key || !soninke || !francais) continue;
-    const existing = entries.find((entry) => normalizeLexicalKey(entry.soninke) === key);
+    const existing = findEntryByLexicalKey(key);
     const validated = {
       categorie: "pronom_personnel",
       source: row.source || "Validation explicite du référent linguistique",
@@ -4742,6 +4754,7 @@ async function loadAllData() {
   }
 
   state.entries = entries;
+  console.info("[SoninkeGPT startup] lexical entries parsed", entries.length, Math.round(Date.now() - startupStartedAt), "ms");
 
   // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
   if (samplesJsonl) {
@@ -4756,6 +4769,7 @@ async function loadAllData() {
     state.samples = parsedSamples;
   }
   buildAttestationIndexes();
+  console.info("[SoninkeGPT startup] samples indexed", state.samples.length, Math.round(Date.now() - startupStartedAt), "ms");
 
   // 7. Indexation complète des 576 enregistrements WAV du référent
   if (manifestCsv && auditCsv) {
@@ -4796,6 +4810,14 @@ async function loadAllData() {
     }
     state.audioList = audioList;
   }
+  console.info("[SoninkeGPT startup] manifest audio indexed", state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
+
+  // Index secondaire par forme normalisée pour rattacher les audios en O(1).
+  const entriesByWord = new Map();
+  for (const entry of state.entries) {
+    const key = normalizeWord(entry.soninke);
+    if (key && !entriesByWord.has(key)) entriesByWord.set(key, entry);
+  }
 
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
@@ -4807,7 +4829,7 @@ async function loadAllData() {
         const key = normalizeWord(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
-        const matchedEntry = state.entries.find((entry) => normalizeWord(entry.soninke) === key);
+        const matchedEntry = entriesByWord.get(key) || null;
         const validatedPronoun = matchedEntry &&
           matchedEntry.categorie === "pronom_personnel" &&
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
@@ -4878,6 +4900,7 @@ async function loadAllData() {
   } catch {}
 
   updateCorpusStatus();
+  console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 }
 
 function updateCorpusStatus() {
@@ -5334,6 +5357,11 @@ function initEvents() {
 
 // ── Initialisation ──
 async function init() {
+  // Installer les interactions avant toute lecture de préférences ou de données.
+  // Une erreur de stockage / d'initialisation ne doit jamais laisser l'interface
+  // entièrement inerte (notamment sur Safari iOS).
+  initEvents();
+
   initTheme();
   loadConversations();
   loadFavorites();
@@ -5348,7 +5376,6 @@ async function init() {
   try { state.voiceReplies = localStorage.getItem(VOICE_PREF_KEY) !== "0"; } catch {}
   syncVoiceReplyUI();
 
-  initEvents();
   updateSendButton();
   renderConversationList();
   renderMessages();
