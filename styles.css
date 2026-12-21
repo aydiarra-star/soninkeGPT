@@ -2547,3 +2547,13 @@ svg { display: block; flex-shrink: 0; }
 .academy-assessment-feedback { min-height:22px; font-size:13px; }
 .academy-assessment-result { font-weight:700; line-height:1.6; }
 @media (max-width:600px) { .academy-level-assessment { padding:12px; } .academy-assessment-option { width:100%; } }
+
+
+/* ── Chronologie d'An Dutu ── */
+.an-dutu-timeline-section { padding:14px; border:1px solid var(--line); border-radius:var(--radius-md); }
+.an-dutu-timeline-section h4 { margin:0 0 12px; }
+.an-dutu-timeline { display:grid; gap:10px; margin:0; padding:0; list-style:none; }
+.an-dutu-timeline-item { position:relative; padding:12px 12px 12px 16px; border-left:2px solid var(--primary); background:var(--surface-soft); border-radius:0 10px 10px 0; }
+.an-dutu-timeline-period { display:block; margin-bottom:5px; color:var(--primary-ink); font-size:12px; font-weight:700; }
+.an-dutu-timeline-item strong { display:block; font-size:14px; }
+.an-dutu-timeline-item p { margin:6px 0 0; color:var(--text-muted); font-size:13px; line-height:1.55; }
