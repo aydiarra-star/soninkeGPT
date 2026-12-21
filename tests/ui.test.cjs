@@ -413,6 +413,8 @@ assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
   'Le bouton doit refléter la fermeture de la modale');
 assert.equal(academyButton.classList.contains('active'), false,
   'Le bouton Académie ne doit plus rester actif après fermeture');
+assert.equal(academyButton.focused, true,
+  'La fermeture doit rendre le focus au bouton qui a ouvert l’Académie');
 for (const id of ['academy-prev', 'academy-next', 'academy-quiz-next']) {
   assert(academyJs.includes(`$("#${id}")?.addEventListener("click"`),
     `La commande ${id} doit avoir un gestionnaire de clic`);
