@@ -17,16 +17,26 @@
   function buildQuestions(items, limit = 10) {
     const source = Array.isArray(items) ? items : [];
     const seen = new Set();
-    const eligible = [];
+    const uniqueForms = [];
     for (const item of source) {
       const form = String(item && item.form || "").trim();
       const french = String(item && item.french || "").trim();
       const identity = normalize(form);
       if (!form || !french || seen.has(identity)) continue;
       seen.add(identity);
-      eligible.push({ form, french });
-      if (eligible.length >= Math.max(1, Number(limit) || 10)) break;
+      uniqueForms.push({ form, french });
     }
+    // Une traduction française partagée par plusieurs formes ne permet pas
+    // de corriger sûrement l'exercice français → soninké : on exclut toutes
+    // les formes concernées, sans choisir arbitrairement une réponse.
+    const glossCounts = new Map();
+    uniqueForms.forEach(item => {
+      const gloss = normalize(item.french);
+      glossCounts.set(gloss, (glossCounts.get(gloss) || 0) + 1);
+    });
+    const eligible = uniqueForms
+      .filter(item => glossCounts.get(normalize(item.french)) === 1)
+      .slice(0, Math.max(1, Number(limit) || 10));
     return eligible.flatMap(item => [
       { type: "to-french", prompt: item.form, expected: item.french, label: "Traduisez en français" },
       { type: "to-soninke", prompt: item.french, expected: item.form, label: "Retrouvez la forme soninkée" }
@@ -35,6 +45,185 @@
 
   function grade(answer, expected) {
     return Boolean(normalize(expected)) && normalize(answer) === normalize(expected);
+  }
+
+
+  function spreadSample(items, limit) {
+    const source = Array.isArray(items) ? items : [];
+    if (source.length <= limit) return source.slice();
+    if (limit <= 1) return [source[0]];
+    const selected = [];
+    for (let index = 0; index < limit; index += 1) {
+      const position = Math.round(index * (source.length - 1) / (limit - 1));
+      if (!selected.includes(source[position])) selected.push(source[position]);
+    }
+    return selected;
+  }
+
+  function choiceSet(values, expected, index = 0, size = 4) {
+    const unique = [...new Set((values || []).map(value => String(value || "").trim()).filter(Boolean))];
+    const answer = String(expected || "").trim();
+    const pool = unique.filter(value => normalize(value) !== normalize(answer));
+    const offset = pool.length ? index % pool.length : 0;
+    return [answer, ...pool.slice(offset).concat(pool.slice(0, offset)).slice(0, size - 1)];
+  }
+
+  function buildProgressiveAssessments(foundations, options = {}) {
+    const modules = Array.isArray(foundations) ? foundations : [];
+    const alphabet = modules.find(module => module && module.id === "alphabet");
+    const numberModule = modules.find(module => module && module.id === "numbers");
+    const alphabetRows = (alphabet && Array.isArray(alphabet.sounds) ? alphabet.sounds : [])
+      .filter(row => Array.isArray(row) && row.length >= 4 && row[0] && row[2]
+        && String(row[2]).normalize("NFC").includes(String(row[0]).normalize("NFC")));
+    const graphemes = alphabetRows.map(row => String(row[0]));
+    const alphabetQuestions = alphabetRows.map((row, index) => ({
+      id: "graphème:" + normalize(row[0]),
+      type: "choice",
+      label: "Reconnaissance de l’alphabet",
+      prompt: "Dans la fiche de l’alphabet, quel graphème est illustré par « " + row[2] + " » ?",
+      expected: String(row[0]),
+      options: choiceSet(graphemes, row[0], index),
+      source: "alphabet"
+    })).filter(question => question.options.length >= 2);
+
+    const numberRows = (numberModule && Array.isArray(numberModule.numbers) ? numberModule.numbers : [])
+      .filter(item => item && item.value && item.french && Array.isArray(item.forms)
+        && item.forms[0] && !/confirmer|exclu/i.test(String(item.status || "")))
+      .filter((item, index, list) => list.findIndex(candidate => String(candidate.value) === String(item.value)) === index);
+    const primaryForms = numberRows.map(item => String(item.forms[0]));
+    const numericValues = numberRows.map(item => String(item.value));
+    const numberQuestions = spreadSample(numberRows, Number(options.numberSampleSize) || 10)
+      .flatMap((item, index) => {
+        const form = String(item.forms[0]);
+        return [
+          {
+            id: "nombre-forme:" + item.value,
+            type: "choice",
+            label: "Associer un nombre à sa forme",
+            prompt: "Quelle forme principale correspond à " + item.value + " (" + item.french + ") ?",
+            expected: form,
+            options: choiceSet(primaryForms, form, index),
+            source: "numbers"
+          },
+          {
+            id: "forme-nombre:" + item.value,
+            type: "choice",
+            label: "Reconnaître une forme numérique",
+            prompt: "À quelle valeur correspond la forme « " + form + " » ?",
+            expected: String(item.value),
+            options: choiceSet(numericValues, item.value, index + 1),
+            source: "numbers"
+          }
+        ];
+      }).filter(question => question.options.length >= 2);
+
+    const finalAlphabet = spreadSample(alphabetQuestions, Number(options.finalAlphabetSize) || 8);
+    const finalNumbers = spreadSample(numberQuestions, Number(options.finalNumberSize) || 12);
+    // Le parcours débutant est séquentiel : ne pas proposer la numération
+    // sans l'étape alphabet, ni le bilan sans les deux domaines évaluables.
+    const stages = [];
+    let beginnerProgressionBlocked = false;
+    if (alphabetQuestions.length) {
+      stages.push({ id: "alphabet", title: "Étape 1 — Alphabet et graphèmes", threshold: 80, questions: alphabetQuestions });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
+    if (!beginnerProgressionBlocked && numberQuestions.length) {
+      stages.push({ id: "numbers", title: "Étape 2 — Numération", threshold: 80, questions: numberQuestions });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
+    if (!beginnerProgressionBlocked && finalAlphabet.length && finalNumbers.length) {
+      stages.push({ id: "final", title: "Étape 3 — Bilan du niveau Débutant", threshold: 80, questions: finalAlphabet.concat(finalNumbers) });
+    } else {
+      beginnerProgressionBlocked = true;
+    }
+
+    // Les niveaux suivants sont évalués uniquement après le bilan débutant,
+    // sur les entrées déjà filtrées et attestées par buildLessons().
+    // Les traductions ambiguës sont écartées et aucun niveau n'est sauté.
+    const levelLabels = { elementaire: "Élémentaire", intermediaire: "Intermédiaire", avance: "Avancé", maitrise: "Maîtrise" };
+    let progressionBlocked = beginnerProgressionBlocked;
+    for (const level of ["elementaire", "intermediaire", "avance", "maitrise"]) {
+      if (progressionBlocked) continue;
+      const levelData = (Array.isArray(options.levelLessons) ? options.levelLessons : [])
+        .find(item => item && item.id === level);
+      const source = Array.isArray(levelData && levelData.items) ? levelData.items : [];
+      const uniqueForms = new Map();
+      for (const item of source) {
+        const form = String(item && item.form || "").trim();
+        const french = String(item && item.french || "").trim();
+        const formKey = normalize(form);
+        if (!form || !french || !formKey || uniqueForms.has(formKey)) continue;
+        uniqueForms.set(formKey, { form, french });
+      }
+      const rows = [...uniqueForms.values()];
+      const glossCounts = new Map();
+      rows.forEach(item => glossCounts.set(normalize(item.french),
+        (glossCounts.get(normalize(item.french)) || 0) + 1));
+      const eligibleRows = rows.filter(item => glossCounts.get(normalize(item.french)) === 1);
+      const forms = eligibleRows.map(item => item.form);
+      const glosses = eligibleRows.map(item => item.french);
+      const questions = spreadSample(eligibleRows, Number(options.levelSampleSize) || 8)
+        .flatMap((item, index) => [
+          {
+            id: level + ":form:" + normalize(item.form),
+            type: "choice",
+            label: "Compréhension du vocabulaire — " + (levelLabels[level]),
+            prompt: "Que signifie la forme « " + item.form + " » ?",
+            expected: item.french,
+            options: choiceSet(glosses, item.french, index),
+            form: item.form,
+            french: item.french,
+            source: level
+          },
+          {
+            id: level + ":gloss:" + normalize(item.form),
+            type: "choice",
+            label: "Reconnaissance du vocabulaire — " + (levelLabels[level]),
+            prompt: "Quelle forme correspond à « " + item.french + " » ?",
+            expected: item.form,
+            options: choiceSet(forms, item.form, index + 1),
+            form: item.form,
+            french: item.french,
+            source: level
+          }
+        ]).filter(question => question.options.length >= 2);
+      if (questions.length) {
+        stages.push({
+          id: level + "-lexique",
+          title: "Évaluation lexicale — " + levelLabels[level],
+          threshold: 80,
+          questions
+        });
+      } else {
+        // Pas de saut de niveau : une étape supérieure reste masquée tant que
+        // le niveau précédent ne dispose pas d'assez de données non ambiguës.
+        progressionBlocked = true;
+      }
+    }
+    return stages;
+  }
+
+  function assessmentProgressKey(stage) {
+    if (!stage || !stage.id || !Array.isArray(stage.questions)) return "";
+    const snapshot = JSON.stringify({
+      threshold: Number(stage.threshold) || 0,
+      questions: stage.questions.map(question => ({
+      id: question.id || "",
+      prompt: question.prompt || "",
+      expected: question.expected || "",
+      options: Array.isArray(question.options) ? question.options : []
+      }))
+    });
+    // Empreinte déterministe : une modification du questionnaire invalide
+    // uniquement la note de cette version, sans effacer les autres étapes.
+    let hash = 2166136261;
+    for (let index = 0; index < snapshot.length; index += 1) {
+      hash ^= snapshot.charCodeAt(index);
+      hash = Math.imul(hash, 16777619);
+    }
+    return "beginner-stage:" + stage.id + ":" + (hash >>> 0).toString(16);
   }
 
   const STORAGE_KEY = "soninkegpt.academy.practice.v1";
@@ -91,7 +280,7 @@
     };
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, STORAGE_KEY };
+  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, assessmentProgressKey, STORAGE_KEY };
 });
 
 (function () {
@@ -282,15 +471,150 @@
     panel.append(element("small", "", `Une leçon est comptée comme maîtrisée à partir de ${summary.threshold}% au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.`));
   }
 
+
+  function mountProgressiveAssessment() {
+    const curriculum = document.querySelector(".academy-curriculum");
+    const academy = globalThis.SoninkeAcademyCore;
+    if (!curriculum || !academy || !Array.isArray(academy.FOUNDATION_MODULES)) return;
+    let panel = curriculum.querySelector(".academy-progressive-assessment");
+    const stages = core.buildProgressiveAssessments(academy.FOUNDATION_MODULES, {
+      levelLessons: globalThis.SoninkeAcademyLessons || []
+    });
+    const signature = stages.map(stage => stage.id + ":" + stage.questions.map(question => question.id + "=" + question.expected).join(",")).join("|");
+    if (panel?.dataset.mounted === "true" && panel.dataset.signature === signature) return;
+    if (!panel) {
+      panel = element("section", "academy-progressive-assessment");
+      panel.setAttribute("aria-label", "Évaluations progressives de l’Académie Soninké");
+      curriculum.append(panel);
+    }
+    panel.dataset.mounted = "true";
+    panel.dataset.signature = signature;
+    const progress = core.readProgress();
+    const records = stages.map(stage => ({
+      stage,
+      record: progress[core.assessmentProgressKey(stage)] || {}
+    }));
+    const firstUnmastered = records.findIndex(({ stage, record }) =>
+      !(Number(record.bestScore) >= stage.threshold));
+    const unlockedIndex = firstUnmastered < 0 ? stages.length : firstUnmastered;
+    panel.replaceChildren();
+    panel.append(element("h4", "", "Évaluations progressives"));
+    panel.append(element("p", "setting-info",
+      "Les étapes sont construites à partir des fiches de référence et des entrées lexicales attestées disponibles pour chaque niveau. Les contenus absents ou ambigus restent exclus. Seuil de réussite : 80 %."));
+    const overview = element("ol", "academy-assessment-stages");
+    records.forEach(({ stage, record }, index) => {
+      const item = element("li", "", stage.title + " — " +
+        (Number(record.attempts) > 0
+          ? "meilleur résultat " + Number(record.bestScore) + " %"
+          : "pas encore évaluée") +
+        (index > unlockedIndex ? " · étape verrouillée" : ""));
+      overview.append(item);
+    });
+    panel.append(overview);
+    if (!stages.length) {
+      panel.append(element("p", "setting-info", "Aucune question ne peut être construite à partir des données actuellement disponibles."));
+      return;
+    }
+    if (unlockedIndex === stages.length) {
+      panel.append(element("p", "academy-assessment-success",
+        "Toutes les étapes disponibles sont réussies. Les compétences validées sont celles effectivement couvertes par les évaluations."));
+      return;
+    }
+    const stage = stages[unlockedIndex];
+    const start = element("button", "btn-secondary", "Commencer : " + stage.title);
+    start.type = "button";
+    panel.append(start);
+    const stageHost = element("div", "academy-assessment-stage");
+    stageHost.hidden = true;
+    panel.append(stageHost);
+    start.addEventListener("click", () => {
+      start.hidden = true;
+      stageHost.hidden = false;
+      let index = 0;
+      let correct = 0;
+      const mistakes = [];
+      function render() {
+        stageHost.replaceChildren();
+        if (index >= stage.questions.length) {
+          const score = Math.round(correct / stage.questions.length * 100);
+          const saved = core.recordAssessment(core.readProgress(), core.assessmentProgressKey(stage), {
+            correct, total: stage.questions.length,
+            mistakes: mistakes.map(question => ({
+              form: question.form || question.expected,
+              french: question.french || question.prompt
+            }))
+          });
+          const persisted = core.saveProgress(saved);
+          stageHost.append(element("p", "academy-assessment-result",
+            "Résultat : " + correct + " / " + stage.questions.length + " (" + score + " %). " +
+            (score >= stage.threshold
+              ? "Étape réussie. La suivante est maintenant accessible."
+              : "Le seuil est de " + stage.threshold + " %. Révisez puis recommencez cette étape.") +
+            (persisted ? " Progression enregistrée sur cet appareil." : " Enregistrement local indisponible.")));
+          const retry = element("button", "btn-secondary", "Actualiser les étapes");
+          retry.type = "button";
+          retry.addEventListener("click", () => {
+            panel.dataset.mounted = "false";
+            mountProgressiveAssessment();
+          });
+          stageHost.append(retry);
+          return;
+        }
+        const question = stage.questions[index];
+        stageHost.append(element("p", "academy-assessment-count",
+          "Question " + (index + 1) + " / " + stage.questions.length));
+        stageHost.append(element("p", "academy-assessment-label", question.label));
+        stageHost.append(element("p", "academy-assessment-prompt", question.prompt));
+        const feedback = element("p", "academy-assessment-feedback");
+        feedback.setAttribute("aria-live", "polite");
+        stageHost.append(feedback);
+        const choices = element("div", "academy-assessment-choices");
+        question.options.forEach(option => {
+          const button = element("button", "btn-secondary", option);
+          button.type = "button";
+          button.addEventListener("click", () => {
+            choices.querySelectorAll("button").forEach(control => { control.disabled = true; });
+            const isCorrect = core.grade(option, question.expected);
+            if (isCorrect) correct += 1;
+            else mistakes.push(question);
+            feedback.textContent = isCorrect
+              ? "Bonne réponse."
+              : "Réponse attendue : " + question.expected;
+            const next = element("button", "btn-secondary", index + 1 === stage.questions.length ? "Terminer l’évaluation" : "Question suivante");
+            next.type = "button";
+            next.addEventListener("click", () => { index += 1; render(); });
+            stageHost.append(next);
+          });
+          choices.append(button);
+        });
+        stageHost.append(choices);
+      }
+      render();
+    });
+  }
+
   function enhance() {
     renderCurriculumOverview();
+    mountProgressiveAssessment();
     mountPractice(document.querySelector(".academy-curriculum-detail"));
   }
 
   function observeLessons() {
     const host = document.querySelector("#academy-lessons");
     if (host && typeof MutationObserver === "function") {
-      const observer = new MutationObserver(enhance);
+      const observer = new MutationObserver(records => {
+        // Ignorer les mutations produites par les panneaux de progression et
+        // d'évaluation eux-mêmes afin d'éviter une boucle de remontage.
+        const hasExternalChange = records.some(record => {
+          const target = record.target.nodeType === 1
+            ? record.target
+            : record.target.parentElement;
+          return !target?.closest(
+            ".academy-progressive-assessment, .academy-curriculum-progress, .academy-practice"
+          );
+        });
+        if (hasExternalChange) enhance();
+      });
       observer.observe(host, { childList: true, subtree: true });
     }
     enhance();

@@ -1,0 +1,53 @@
+/* Real Chromium smoke test for the published Académie interface. */
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const { spawn } = require("node:child_process");
+
+(async () => {
+  const port = Number(process.env.PORT || 4173);
+  const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
+  const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
+  let browser;
+  try {
+    let ready = false;
+    for (let attempt = 0; attempt < 40; attempt += 1) {
+      try {
+        const response = await fetch(baseURL);
+        if (response.ok) { ready = true; break; }
+      } catch {}
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    assert.ok(ready, "Le serveur statique local doit démarrer.");
+    browser = await chromium.launch({ headless: true });
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    const pageErrors = [];
+    page.on("pageerror", error => pageErrors.push(error.message));
+    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+    await page.locator("#academy-btn").waitFor({ state: "visible" });
+    await page.locator("#academy-btn").click();
+    const modal = page.locator("#academy-modal");
+    await modal.waitFor({ state: "visible" });
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "false");
+    assert.equal(await modal.locator("[data-academy-level]").count(), 5);
+    for (const level of ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]) {
+      await modal.locator(`[data-academy-level="${level}"]`).click();
+      await page.waitForFunction(value => {
+        const active = document.querySelector("#academy-modal [data-academy-level].active");
+        return active && active.dataset.academyLevel === value;
+      }, level);
+    }
+    await modal.locator('[data-academy-level="debutant"]').click();
+    await page.locator("#academy-close").click();
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true");
+    assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false");
+    await page.locator("#academy-btn").click();
+    await modal.waitFor({ state: "visible" });
+    await modal.click({ position: { x: 3, y: 3 } });
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true");
+    assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
+    console.log("Academy Chromium mobile smoke: OK (open, five levels, close, reopen, backdrop close).");
+  } finally {
+    if (browser) await browser.close();
+    server.kill("SIGTERM");
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

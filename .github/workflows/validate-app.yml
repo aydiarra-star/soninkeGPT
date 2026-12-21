@@ -9,6 +9,7 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
@@ -16,6 +17,7 @@ on:
       - "tests/voice.test.cjs"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/ui.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
@@ -27,12 +29,14 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/ui.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
@@ -57,6 +61,7 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check academy-level-registry.js
           node --check academy-practice.js
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
@@ -80,3 +85,22 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+
+  browser-smoke:
+    # Playwright 1.58.2 does not support Ubuntu 26.04 yet.
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --prefix /tmp/soninke-playwright playwright@1.58.2
+          /tmp/soninke-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run real Chromium mobile smoke test
+        env:
+          NODE_PATH: /tmp/soninke-playwright/node_modules
+        run: node tests/academy.browser.test.cjs

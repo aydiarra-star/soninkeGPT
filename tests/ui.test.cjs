@@ -417,6 +417,31 @@ assert.equal(academyButton.classList.contains('active'), false,
   'Le bouton Académie ne doit plus rester actif après fermeture');
 assert.equal(academyButton.focused, true,
   'La fermeture doit rendre le focus au bouton qui a ouvert l’Académie');
+
+// La fermeture par clic sur le fond doit produire le même état accessible.
+academyButton.dispatch('click');
+assert.equal(academyDialog.classList.contains('visible'), true,
+  'La modale doit pouvoir être rouverte après une fermeture');
+academyDialog.dispatch('click', { target: academyDialog });
+assert.equal(academyDialog.classList.contains('visible'), false,
+  'Un clic sur le fond de la modale doit la fermer');
+assert.equal(academyDialog.getAttribute('aria-hidden'), 'true',
+  'La fermeture par le fond doit mettre à jour aria-hidden');
+assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
+  'La fermeture par le fond doit réinitialiser aria-expanded');
+assert.equal(academyButton.focused, true,
+  'La fermeture par le fond doit également rendre le focus au bouton Académie');
+
+// Si aucun élément interne n'est focalisable, Tab doit rester dans la boîte de dialogue.
+academyButton.dispatch('click');
+let tabPrevented = false;
+academyDialog.dispatch('keydown', {
+  key: 'Tab',
+  preventDefault() { tabPrevented = true; }
+});
+assert.equal(tabPrevented, true,
+  'La navigation Tab doit être interceptée lorsque la modale ne contient aucun contrôle focalisable');
+
 for (const id of ['academy-prev', 'academy-next', 'academy-quiz-next']) {
   assert(academyJs.includes(`$("#${id}")?.addEventListener("click"`),
     `La commande ${id} doit avoir un gestionnaire de clic`);
@@ -454,16 +479,18 @@ assert(approvedHomonymsRows.some(row => row.soninke === 'timi' && /jouer un inst
 const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
 
-/* 7. Les scripts de l’Académie doivent être rechargés après les correctifs runtime. */
-const academyMainScript = html.match(/<script src="academy\.js\?v=([^"]+)"/);
-const academyPracticeScript = html.match(/<script src="academy-practice\.js\?v=([^"]+)"/);
+/* 7. Les scripts de l’Académie doivent utiliser les ressources runtime actualisées. */
+const academyScriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+const academyMainScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy\.js\?v=([^&"]+)/)).find(Boolean);
+const academyPracticeScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy-practice\.js\?v=([^&"]+)/)).find(Boolean);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
 assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
-assert.equal((html.match(/<script src="academy\.js\?v=/g) || []).length, 1,
+assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy\.js\?v=/.test(src)).length, 1,
   'Le script principal de l’Académie doit être chargé une seule fois');
-assert.equal((html.match(/<script src="academy-practice\.js\?v=/g) || []).length, 1,
+assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy-practice\.js\?v=/.test(src)).length, 1,
   'Le script d’exercices de l’Académie doit être chargé une seule fois');
+
