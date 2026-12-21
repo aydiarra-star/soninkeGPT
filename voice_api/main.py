@@ -129,9 +129,18 @@ def chat(request: ChatRequest):
         )
 
     context_block = request.corpus_context.strip()
-    grammar_block = retrieve_grammar_context(user_message) if request.mode == "general" else ""
-    combined_context = "\n\n".join(part for part in (grammar_block, context_block) if part)
-    combined_context = combined_context[:MAX_CORPUS_CONTEXT_CHARS]
+    grammar_block = (
+        retrieve_grammar_context(user_message, max_chars=min(3600, MAX_CORPUS_CONTEXT_CHARS))
+        if request.mode == "general" else ""
+    )
+    remaining_context_chars = max(
+        0,
+        MAX_CORPUS_CONTEXT_CHARS - len(grammar_block) - (2 if grammar_block and context_block else 0),
+    )
+    bounded_corpus_context = context_block[:remaining_context_chars]
+    combined_context = "\n\n".join(
+        part for part in (grammar_block, bounded_corpus_context) if part
+    )
     system_prompt = mode_instructions
     if combined_context:
         system_prompt += (
