@@ -411,7 +411,7 @@
         }
         importInput.value="";
       });
-      contributionNode.addEventListener("click",event=>{
+      contributionNode.addEventListener("click",async event=>{
         const reviewButton=event.target.closest("[data-an-dutu-review]");
         const publicationButton=event.target.closest("[data-an-dutu-publication]");
         if(reviewButton || publicationButton){
