@@ -223,11 +223,13 @@
       '<button type="submit" class="btn-primary">Enregistrer mon brouillon</button><p id="an-dutu-contribution-status" role="status" aria-live="polite"></p></form><div id="an-dutu-contribution-list"></div></section>';
   }
   function renderContributionList(items) {
-    if (!items.length) return '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
-    return '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + items.length + ')</h5>' +
-      '<button type="button" class="btn-secondary" data-an-dutu-export>Exporter mes brouillons</button> ' +
+    const count = Array.isArray(items) ? items.length : 0;
+    const toolbar = '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + count + ')</h5>' +
+      '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons</button> ' +
       '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
-      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p></div><ul>' + items.map(item =>
+      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p></div>';
+    if (!count) return toolbar + '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
+    return toolbar + '<ul>' + items.map(item =>
       '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
       ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
     ).join("") + '</ul>';
