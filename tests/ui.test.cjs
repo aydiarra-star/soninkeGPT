@@ -381,18 +381,15 @@ assert.equal(academyButton.getAttribute('aria-expanded'), 'false',
   'Le bouton doit refléter la fermeture de la modale');
 assert.equal(academyButton.classList.contains('active'), false,
   'Le bouton Académie ne doit plus rester actif après fermeture');
-for (const [id, handler] of [
-  ['academy-prev', /\\$\\("#academy-prev"\\)\\?\\.addEventListener\\("click"/],
-  ['academy-next', /\\$\\("#academy-next"\\)\\?\\.addEventListener\\("click"/],
-  ['academy-quiz-next', /\\$\\("#academy-quiz-next"\\)\\?\\.addEventListener\\("click"/]
-]) {
-  assert.match(academyJs, handler, `La commande ${id} doit avoir un gestionnaire de clic`);
+for (const id of ['academy-prev', 'academy-next', 'academy-quiz-next']) {
+  assert(academyJs.includes(`$("#${id}")?.addEventListener("click"`),
+    `La commande ${id} doit avoir un gestionnaire de clic`);
 }
-assert.match(academyJs, /querySelectorAll\\("\\[data-academy-level\\]"\\)\\.forEach/,
+assert(academyJs.includes('document.querySelectorAll("[data-academy-level]")'),
   'Les sélecteurs de niveaux doivent être interactifs');
-assert.match(academyJs, /querySelector\\("#academy-lessons"\\)\\?\\.addEventListener\\("click"/,
+assert(academyJs.includes('$("#academy-lessons")?.addEventListener("click"'),
   'Les actions des leçons doivent être prises en charge par délégation');
-assert.match(academyJs, /querySelector\\("#academy-quiz-options"\\)\\?\\.addEventListener\\("click"/,
+assert(academyJs.includes('$("#academy-quiz-options")?.addEventListener("click"'),
   'Les réponses du quiz doivent être prises en charge par délégation');
 assert.match(academyJs, /modal\.classList\.add\("visible"\)/,
   "L'ouverture de l'Académie doit rendre sa modale visible");
