@@ -4431,7 +4431,7 @@ function renderFavorites() {
 }
 
 // ── Lexique Audio & Explorateur des 576 Audios Intégrés ──
-let dictDirection = "all";
+let dictDirection = "recent";
 
 function openDictionaryPanel(initialDir = null) {
   closeAllModals();
@@ -4497,17 +4497,76 @@ function renderDictResults() {
     return;
   }
 
-  const results = state.entries
+  const referenceItems = (state.referenceCorpusRecords || []).map((record) => ({
+    id: record.id,
+    soninke: record.soninke,
+    francais: record.french || "",
+    categorie: record.type || "corpus",
+    source: "Corpus validé du 22/12/2026",
+    statut: record.translationMissing ? "forme_validee_traduction_absente" : "valide_par_referent_linguistique",
+    isCandidate: false,
+    isReferenceRecord: true,
+    referenceType: record.type || "",
+    translationMissing: Boolean(record.translationMissing),
+    continuation: record.continuation || "",
+    referenceNotes: record.notes || "",
+    definition: record.type === "proverbe" ? (record.notes || "") : "",
+    variantes: "",
+  }));
+  const existingSenses = new Set(state.entries.map((entry) =>
+    normalizeLexicalKey(entry.soninke) + "|" + normalizeWord(entry.francais)
+  ));
+  const dictionaryEntries = [
+    ...(state.entries || []),
+    ...referenceItems.filter((entry) => {
+      const key = normalizeLexicalKey(entry.soninke) + "|" + normalizeWord(entry.francais);
+      if (existingSenses.has(key)) return false;
+      existingSenses.add(key);
+      return true;
+    }),
+  ];
+
+  const results = dictionaryEntries
     .filter((entry) => {
       if (isExcludedForm(entry.soninke)) return false;
       const snk = normalizeWord(entry.soninke);
       const fr = normalizeWord(entry.francais);
       const variants = normalizeWord(entry.variantes || "");
-      if (dictDirection === "snk") return !query || snk.includes(query) || variants.includes(query);
-      if (dictDirection === "fr") return !query || fr.includes(query);
-      return !query || snk.includes(query) || fr.includes(query) || variants.includes(query);
+      const extra = normalizeWord([
+        entry.definition || "",
+        entry.referenceNotes || "",
+        entry.continuation || "",
+      ].join(" "));
+      const category = normalizeWord([entry.categorie || "", entry.referenceType || ""].join(" "));
+      const isRecent = Boolean(entry.isReferenceRecord) || /2026-12-(18|19|22)/.test(entry.source || "");
+      if (dictDirection === "recent" && !isRecent) return false;
+      if (dictDirection === "snk") return !query || snk.includes(query) || variants.includes(query) || normalizeWord(entry.continuation || "").includes(query);
+      if (dictDirection === "fr") return !query || fr.includes(query) || extra.includes(query) || category.includes(query);
+      return !query || snk.includes(query) || fr.includes(query) || variants.includes(query) || extra.includes(query) || category.includes(query);
     })
-    .slice(0, MAX_DISPLAY);
+    .sort((a, b) => {
+      if (query) return scoreCorpusEntry(b, normalizeLexicalKey(query)) - scoreCorpusEntry(a, normalizeLexicalKey(query));
+      if (dictDirection === "recent") {
+        const priority = (entry) => {
+          const category = normalizeWord(entry.categorie || entry.referenceType || "");
+          if (category.includes("proverbe")) return 0;
+          if (category.includes("devinette")) return 1;
+          if (category.includes("expression")) return 2;
+          if (category.includes("vocabulaire")) return 3;
+          if (category.includes("salutation")) return 4;
+          if (category.includes("conjugaison")) return 5;
+          if (String(entry.source || "").includes("L57–L70")) return 6;
+          if (String(entry.source || "").includes("Variantes régionales")) return 7;
+          if (String(entry.source || "").includes("T–W")) return 8;
+          if (String(entry.source || "").includes("Lot lexical fourni")) return 9;
+          if (String(entry.source || "").includes("Mots soninké.docx")) return 10;
+          return 11;
+        };
+        return priority(a) - priority(b) || normalizeWord(a.soninke).localeCompare(normalizeWord(b.soninke), "fr");
+      }
+      return normalizeWord(a.soninke).localeCompare(normalizeWord(b.soninke), "fr");
+    })
+    .slice(0, dictDirection === "recent" && !query ? 100 : MAX_DISPLAY);
 
   if (!results.length) {
     container.innerHTML = `<div class="dict-empty">Aucun résultat dans le corpus.</div>`;
@@ -4516,7 +4575,11 @@ function renderDictResults() {
 
   container.innerHTML = results
     .map((e) => {
-      const att = attestationOf(e.soninke);
+      const att = e.isCandidate
+        ? { cls: "is-review", label: "À vérifier" }
+        : e.isReferenceRecord
+          ? { cls: "is-attested", label: e.translationMissing ? "Forme attestée · traduction non fournie" : "Validé dans le corpus" }
+          : attestationOf(e.soninke);
       const audio = att.audio || findAudioInfo(e.soninke);
       const fav = isFavorite(e.soninke, e.francais);
       const type = e.soninke.split(/\s+/).length > 1 ? "phrase" : "mot";
@@ -4526,11 +4589,15 @@ function renderDictResults() {
           <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(e.soninke)}">${ICONS.speaker}</button>
           <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(e.soninke)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
         </div>
-        <div class="dict-translation">${esc(e.francais)}</div>
-        ${e.definition ? `<div class="dict-definition">${esc(e.definition)}${/a_clarifier/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : ""}</div>` : ""}
+        <div class="dict-translation">${e.translationMissing || !e.francais ? "Traduction non fournie" : esc(e.francais)}</div>
+        ${e.definition ? `<div class="dict-definition">${e.isReferenceRecord && e.referenceType === "proverbe" ? "Explication : " : ""}${esc(e.definition)}${/a_clarifier/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : ""}</div>` : ""}
+        ${e.continuation ? `<div class="dict-definition">Suite transmise : ${esc(e.continuation)}</div>` : ""}
+        ${e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
+        ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
+        ${e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
           <span class="pair-badge ${att.cls}">${att.label}</span>
-          ${e.categorie ? `<span>${esc(e.categorie)}</span>` : ""}
+          ${e.categorie ? `<span>${esc(String(e.categorie).replace(/_/g, " "))}</span>` : ""}
         </div>
       </div>`;
     })
