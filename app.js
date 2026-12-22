@@ -3826,7 +3826,10 @@ function buildLocalCorpusContext(query) {
   const sources = [];
   for (const { record, score } of referenceMatches) {
     if (record.translationMissing || !record.french) {
-      lines.push(record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE | Forme soninké conservée: " + record.soninke +
+      const attestationLabel = record.type === "expression"
+        ? "EXPRESSION ATTESTÉE"
+        : record.type.toUpperCase() + " ATTESTÉ";
+      lines.push(attestationLabel + " — TRADUCTION NON FOURNIE | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
         " | Score: " + score + " | Statut: forme validée par le référent, sens non renseigné" +
         (record.notes ? " | Note/paradigme source: " + record.notes : ""));
