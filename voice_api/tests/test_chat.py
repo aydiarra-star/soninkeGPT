@@ -226,8 +226,8 @@ class StrictVoicePipelineTests(unittest.TestCase):
         import tempfile
         from pathlib import Path
         csv_content = (
-            "id;soninke;francais;categorie;source;statut;variantes\\n"
-            "1;Nawari;Merci;interjection;référent;valide_par_referent_linguistique;Nawarí|Nawari-variant\\n"
+            "id;soninke;francais;categorie;source;statut;variantes\n"
+            "1;Nawari;Merci;interjection;référent;valide_par_referent_linguistique;Nawarí|Nawari-variant\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "lexique.csv"
