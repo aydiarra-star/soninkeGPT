@@ -9,10 +9,12 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/reference-explanation-retrieval.test.cjs"
@@ -101,7 +103,9 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check academy-level-registry.js
           node --check academy-practice.js
+          node --check tests/academy.browser.test.cjs
           node --check tests/academy-practice.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
@@ -123,6 +127,7 @@ jobs:
           node tests/ui.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
+          node tests/academy.browser.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Reject unapproved duplicate lexicon headwords
@@ -145,6 +150,7 @@ jobs:
           test -s index.html
           grep -q 'src="app.js' index.html
           grep -q 'src="voice-config.js' index.html
+          grep -q 'src="academy-level-registry.js' index.html
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
