@@ -136,6 +136,19 @@ const assert = require("node:assert/strict");
         true,
         `Expected ${modal} to open after tapping ${button}`
       );
+      if (button === "#dictionary-btn") {
+        assert.equal(
+          await page.locator('.dict-filter[data-dir="recent"]').evaluate(el => el.classList.contains("active")),
+          true,
+          "The dictionary must open on the Nouveautés tab"
+        );
+        await page.locator("#dict-search").fill("wurundi");
+        const recentResult = await page.locator("#dict-results").innerText();
+        assert.match(recentResult, /N d'in sin wurundi/i, "The newly restored riddle must be visible in the dictionary");
+        assert.match(recentResult, /Une sueur/i, "The riddle's source answer must be displayed");
+        assert.match(recentResult, /À vérifier/i, "Documentary candidates must remain marked for review");
+        await page.locator("#dict-search").fill("");
+      }
       await page.locator(close).tap();
       assert.equal(
         await page.locator(modal).evaluate(el => el.classList.contains("visible")),
