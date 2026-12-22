@@ -38,7 +38,10 @@ async function getAvailablePort() {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     // Keep this UI smoke independent from full-corpus download and indexing.
-    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    const emptyCorpusResponse = async route => {
+      console.log("Academy corpus fixture:", route.request().url());
+      await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: "" });
+    };
     await page.route("**/data/**", emptyCorpusResponse);
     await page.route("**/reports/**", emptyCorpusResponse);
     await page.goto(baseURL, { waitUntil: "commit" });
