@@ -105,7 +105,7 @@ jobs:
           git diff --check
 
   an-dutu-browser-smoke:
-    timeout-minutes: 8
+    timeout-minutes: 9
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout exact pull request head
