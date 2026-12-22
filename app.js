@@ -3991,7 +3991,7 @@ async function sendMessage(text, opts = {}) {
     try { await state.dataReady; } catch {}
   }
 
-  const response = await generateConversationResponse(cleanText, conv);
+  // Une réponse pré-calculée par /api/voice doit être affichée telle quelle :\n  // ne pas la remplacer par un second appel au chat général.\n  const response = String(opts.precomputedAnswer || \"\").trim() ||\n    await generateConversationResponse(cleanText, conv);
   const pendingSession = { conv, fullText: response, messageCreated: false, timer: null };
   state.activeStream = pendingSession;
 
