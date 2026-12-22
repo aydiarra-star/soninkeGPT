@@ -3706,7 +3706,7 @@ function buildLocalCorpusContext(query) {
     grammarQueryTerms.add("pronoms");
   }
 
-  if (/\b(au présent|temps présent|présent progressif)\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("présent");
+  if (/\b(au present|temps present|present progressif)\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("present");
 
   if (/\b(action en cours|en train de|progressif|progressive)\b/u.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("action");
