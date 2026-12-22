@@ -1298,7 +1298,7 @@
     } catch {
       document.querySelectorAll(".modal-overlay.visible").forEach(node => node.classList.remove("visible"));
     }
-    if (typeof closeSidebar === "function" && document.getElementById("sidebar")) closeSidebar();
+    try { if (typeof closeSidebar === "function" && document.getElementById("sidebar") && document.getElementById("sidebar-overlay")) closeSidebar(); } catch {}
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");
     const academyButton = $("#academy-btn");
