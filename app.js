@@ -20,6 +20,7 @@ const MANIFEST_URL = "data/source/manifest-577-review.csv";
 const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
+const DOCUMENT_COLLISIONS_URL = "data/reports/triage-collisions-mots-document-2026-12-18.csv";
 const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
 const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
 const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
@@ -47,6 +48,7 @@ const state = {
   grammarRules: [],
   referenceCorpus: null,
   referenceCorpusRecords: [],
+  documentCollisionRecords: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -4708,6 +4710,7 @@ async function loadAllData() {
     auditCsv,
     candidatesCsv,
     documentCandidatesCsv,
+    documentCollisionsCsv,
     regionalVariantsCsv,
     l57l70Csv,
     lot18CandidatesCsv,
@@ -4732,6 +4735,7 @@ async function loadAllData() {
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(DOCUMENT_CANDIDATES_URL),
+    fetchTextSafe(DOCUMENT_COLLISIONS_URL),
     fetchTextSafe(REGIONAL_VARIANTS_URL),
     fetchTextSafe(L57_L70_URL),
     fetchTextSafe(LOT18_CANDIDATES_URL),
@@ -4759,6 +4763,7 @@ async function loadAllData() {
   state.referenceCorpus = referenceCorpusPayload && referenceCorpusPayload.metadata?.status === "validated_by_corpus_owner"
     ? referenceCorpusPayload : null;
   state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
+  state.documentCollisionRecords = parseCSV(documentCollisionsCsv, ";");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
