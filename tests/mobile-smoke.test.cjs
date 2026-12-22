@@ -64,7 +64,8 @@ async function getAvailablePort() {
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
     await page.emulateMedia({ media: "screen" });
-    // Intercept corpus files at the network layer: the mobile smoke validates
+    // corpusFixture: Intercept corpus files at the network layer so this UI smoke validates
+// real modules without parsing thousands of production lexicon rows.
     // real UI modules without parsing thousands of production lexicon rows.
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
