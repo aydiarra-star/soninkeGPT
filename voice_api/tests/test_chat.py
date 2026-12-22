@@ -222,6 +222,28 @@ class StrictVoicePipelineTests(unittest.TestCase):
         self.assertEqual(matches[0]["source"], "validation référent")
         self.assertIsNone(matches[0]["audio_url"])
 
+    def test_local_search_requires_exact_form_variant_or_gloss_match(self):
+        import tempfile
+        from pathlib import Path
+        csv_content = (
+            "id;soninke;francais;categorie;source;statut;variantes\\n"
+            "1;Nawari;Merci;interjection;référent;valide_par_referent_linguistique;Nawarí|Nawari-variant\\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lexique.csv"
+            path.write_text(csv_content, encoding="utf-8")
+            with patch("main._local_lexicon_path", return_value=path):
+                exact = __import__("main")._voice_search_local("Nawari")
+                variant = __import__("main")._voice_search_local("Nawari-variant")
+                gloss = __import__("main")._voice_search_local("Merci")
+                partial = __import__("main")._voice_search_local("Nawa")
+                shared_token = __import__("main")._voice_search_local("phrase avec Nawari")
+        self.assertEqual(len(exact), 1)
+        self.assertEqual(len(variant), 1)
+        self.assertEqual(len(gloss), 1)
+        self.assertEqual(partial, [])
+        self.assertEqual(shared_token, [])
+
     def test_local_search_accepts_composite_status_with_explicit_referent_validation(self):
         import tempfile
         from pathlib import Path
