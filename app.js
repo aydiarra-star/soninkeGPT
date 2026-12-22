@@ -4812,7 +4812,7 @@ async function loadAllData() {
         const key = normalizeWord(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
-        const matchedEntry = state.entries.find((entry) => normalizeWord(entry.soninke) === key);
+        const matchedEntry = state.attestationIndexes?.entriesByWord?.get(key)?.[0] || null;
         const validatedPronoun = matchedEntry &&
           matchedEntry.categorie === "pronom_personnel" &&
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
