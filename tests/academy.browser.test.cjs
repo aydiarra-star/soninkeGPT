@@ -57,6 +57,17 @@ const { spawn } = require("node:child_process");
     });
     assert.equal(reopened, true, "Le menu et l’Académie doivent pouvoir être rouverts.");
     await modal.waitFor({ state: "visible" });
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
+    assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false", "Escape doit refermer la fenêtre et réinitialiser ARIA.");
+    const reopenedForBackdrop = await page.evaluate(() => {
+      if (typeof openSidebar === "function") openSidebar();
+      const trigger = document.querySelector("#academy-btn");
+      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      return Boolean(trigger);
+    });
+    assert.equal(reopenedForBackdrop, true);
+    await modal.waitFor({ state: "visible" });
     await modal.click({ position: { x: 3, y: 3 } });
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
