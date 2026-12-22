@@ -22,6 +22,8 @@ on:
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "data/candidates/document-2026-12-18.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "tests/l57-l70-import.test.cjs"
       - "tests/document-candidate-import.test.cjs"
       - "scripts/check_doublons_lexique.py"
       - "tests/test_lexicon_batch_tw.py"
@@ -52,6 +54,8 @@ on:
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "data/candidates/document-2026-12-18.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "tests/l57-l70-import.test.cjs"
       - "tests/document-candidate-import.test.cjs"
       - "scripts/check_doublons_lexique.py"
       - "tests/test_lexicon_batch_tw.py"
@@ -105,6 +109,8 @@ jobs:
         run: python -m unittest tests/test_lexicon_batch_tw.py
       - name: Validate searchable documentary candidates
         run: node tests/document-candidate-import.test.cjs
+      - name: Validate L57-L70 validated and review-only vocabulary
+        run: node tests/l57-l70-import.test.cjs
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
