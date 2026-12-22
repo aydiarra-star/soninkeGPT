@@ -411,7 +411,15 @@
             fileInput.value="";
             return;
           }
-          const result=await mediaApi.saveAttachment(doc.defaultView && doc.defaultView.indexedDB,row.dataset.anDutuItem,file);
+          const indexedDB=doc.defaultView && doc.defaultView.indexedDB;
+          const existing=await mediaApi.getAttachment(indexedDB,row.dataset.anDutuItem);
+          if(existing) {
+            if(status) status.textContent="Un média est déjà associé à ce brouillon. Supprimez-le avant d’en ajouter un autre.";
+            fileInput.value="";
+            if(consent) consent.checked=false;
+            return;
+          }
+          const result=await mediaApi.saveAttachment(indexedDB,row.dataset.anDutuItem,file);
           if(status) status.textContent=result.saved ? "Média enregistré sur cet appareil uniquement. Aucun transfert ni publication." : result.error;
           const remove=row.querySelector("[data-an-dutu-media-remove]");
           if(remove) remove.hidden=!result.saved;
