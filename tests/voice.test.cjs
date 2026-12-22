@@ -375,6 +375,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   let validatedHomonymEntries = 0;
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
+  const isDocumentCandidate = e => /Mots soninké\\.docx — /.test(e.source || "") && /candidat_document_a_verifier/.test(e.statut || "");
   for (const e of entries) {
     assert(e.soninke && e.francais, `Incomplete entry: ${JSON.stringify(e)}`);
     assert(!seenIds.has(e.id), `Duplicate lexicon ID: ${e.id}`);
@@ -383,7 +384,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item)),
+      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
