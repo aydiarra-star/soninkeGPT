@@ -22,6 +22,8 @@ class LexiconIntegrityAuditTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        # L'allowlist a 23 lignes, mais « ti » contient aussi un sens distinct ;
+        # l'audit compte uniquement les 22 groupes de répétitions strictement identiques.
         self.assertIn("répétitions identiques archivées et autorisées : 22", result.stdout)
         self.assertIn("répétitions identiques non autorisées : 0", result.stdout)
         self.assertIn("homonymes conservés", result.stdout)
