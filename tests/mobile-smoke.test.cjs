@@ -93,21 +93,16 @@ async function getAvailablePort() {
     console.log("mobile-smoke: navigation committed");
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
     try {
-      await withTimeout(page.waitForFunction(() =>
-        document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
-      ), 20000, "application markup");
-    await withTimeout(page.waitForFunction(() =>
-      ["true", "error"].includes(document.documentElement.dataset.appReady)
-    ), 10000, "interactive application readiness");
-    const startup = await page.evaluate(() => ({
-      appReady: document.documentElement.dataset.appReady,
-      initStage: document.documentElement.dataset.appInitStage || null,
-      initError: document.documentElement.dataset.appInitError || null,
-      corpusReady: document.documentElement.dataset.corpusReady || null
-    }));
-    console.log("SoninkeGPT mobile startup:", JSON.stringify(startup));
-    assert.equal(startup.appReady, "true",
-      "L'interface doit être interactive sans attendre l'indexation complète du corpus. " + JSON.stringify(startup));
+      await withTimeout(page.locator("#message-input").waitFor({ state: "attached", timeout: 10000 }), 12000, "message input markup");
+      await withTimeout(page.locator("#an-dutu-btn").waitFor({ state: "attached", timeout: 10000 }), 12000, "An Dutu button markup");
+      const appReady = await page.locator("html").getAttribute("data-app-ready");
+      const initStage = await page.locator("html").getAttribute("data-app-init-stage");
+      const initError = await page.locator("html").getAttribute("data-app-init-error");
+      const corpusReady = await page.locator("html").getAttribute("data-corpus-ready");
+      const startup = { appReady, initStage, initError, corpusReady };
+      console.log("SoninkeGPT mobile startup:", JSON.stringify(startup));
+      assert.equal(appReady, "true",
+        "L'interface doit être interactive sans attendre l'indexation complète du corpus. " + JSON.stringify(startup));
     } catch (error) {
       let diagnostics = { url: page.url(), baseURL, pageErrors, consoleErrors, failedRequests };
       try {
@@ -152,10 +147,9 @@ async function getAvailablePort() {
       console.error("Mobile markup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
       throw error;
     }
-    await withTimeout(page.waitForFunction(() =>
-      window.SoninkeAnDutu && document.querySelector("#an-dutu-modal")
-      && document.querySelector("#an-dutu-btn")
-    ), 10000, "An Dutu module and markup");
+    await withTimeout(page.locator("#an-dutu-modal").waitFor({ state: "attached", timeout: 10000 }), 12000, "An Dutu modal markup");
+    const anDutuModuleReady = await page.evaluate(() => Boolean(window.SoninkeAnDutu));
+    assert.equal(anDutuModuleReady, true, "Le module An Dutu doit être chargé.");
     if (pageErrors.length || consoleErrors.length || failedRequests.length) {
       console.error("Mobile startup diagnostics:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }, null, 2));
     }
