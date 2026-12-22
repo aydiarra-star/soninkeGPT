@@ -24,12 +24,25 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 
 (async () => {
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ";")');
-  assert.equal(rows.length, 486, 'Les 485 entrées documentaires et la troisième devinette doivent être conservées');
+  assert.equal(rows.length, 489, 'Les 485 fiches extraites, la troisième devinette et les trois proverbes restaurés doivent être conservés');
   assert.equal(new Set(rows.map(row => row.id)).size, rows.length, 'Les identifiants documentaires doivent être uniques');
   assert(rows.every(row => /candidat_document_a_verifier/.test(row.statut)),
     'Aucune entrée documentaire ne doit être promue automatiquement');
   assert.equal(rows.filter(row => row.categorie === 'expression_devinette').length, 3,
     'Les trois devinettes du document doivent être présentes');
+  assert.equal(rows.filter(row => row.categorie === 'expression_proverbe').length, 32,
+    'Les 32 proverbes/citations uniques des pages 18 et 22 doivent être conservés');
+  for (const [id, soninke, francais] of [
+    ['DOC18-0487', 'Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya', "Celui qui n'aime pas les nœuds de corde ne doit pas porter un sac de nœuds"],
+    ['DOC18-0488', 'Soron ñan xawa tini an da nwujamu, xa nñinme ma xawa tini du da nwujamu', 'Ce sont les autres qui doivent te dire bonjour, non toi-même'],
+    ['DOC18-0489', "Sere d'i faaba taaxu bere baane kanma, ken lanti an faaba ñaana njoota", "S'asseoir avec son père à la même place ne fait pas de lui son égal"],
+  ]) {
+    const row = rows.find(item => item.id === id);
+    assert(row, 'Le proverbe source doit être restauré : ' + id);
+    assert.equal(row.soninke, soninke);
+    assert.equal(row.francais, francais);
+  }
+
   const riddle = rows.find(row => row.id === 'DOC18-0486');
   assert.equal(riddle.soninke, "N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?");
   assert.equal(riddle.francais, 'Une sueur (futten)');
@@ -70,7 +83,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'La troisième devinette restaurée doit rester candidate');
   const display = evaluate("formatEntryBullet(lookupTerm('faŋŋume').exact.find(entry => entry.soninke === 'faŋŋume'))");
   assert(/à vérifier/.test(display), 'L’affichage doit signaler explicitement la vérification requise');
-  console.log('Document import passed: 486 candidate records, 3 riddles, searchable index, and review-only attestation.');
+  console.log('Document import passed: 489 candidate records, 32 proverbs/citations, 3 riddles, searchable index, and review-only attestation.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
