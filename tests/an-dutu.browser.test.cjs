@@ -44,7 +44,17 @@ const { spawn } = require("node:child_process");
       return true;
     });
     assert.equal(triggerDispatched, true, "Le déclencheur An Dutu doit exister dans le DOM.");
-    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), { timeout: 5000 });
+    try {
+      await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), { timeout: 5000 });
+    } catch (error) {
+      const diagnostic = await page.evaluate(() => ({
+        api: Boolean(window.SoninkeAnDutu),
+        ariaExpanded: document.querySelector("#an-dutu-btn")?.getAttribute("aria-expanded"),
+        ariaHidden: document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden"),
+        modalVisible: document.querySelector("#an-dutu-modal")?.classList.contains("visible")
+      }));
+      throw new Error("An Dutu ne s'est pas ouvert : " + JSON.stringify({ diagnostic, pageErrors, cause: error.message }));
+    }
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false");
