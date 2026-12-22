@@ -3617,7 +3617,10 @@ function buildLocalCorpusContext(query) {
   const explicitlyTonedSoninkeTokens = new Set(soninkeTokens.filter((token) =>
     hasExplicitToneMark(token) && knownSoninkeTokens.has(normalizeSoninkeSearchKey(token))
   ));
-  const grammarQueryTerms = new Set(normalizedQuery.split(/[^\p{L}\p{M}]+/u).map((token) => normalizeWord(token)).filter(Boolean));
+  const grammarKey = (value) => String(value || "").normalize("NFD")
+    .replace(/\p{M}/gu, "").toLocaleLowerCase("fr").trim();
+  const grammarQueryTerms = new Set(rawQuery.split(/[^\p{L}\p{M}]+/u)
+    .map(grammarKey).filter(Boolean));
   if (!tokens.length && !soninkeTokens.length && !grammarQueryTerms.size) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
@@ -3769,7 +3772,7 @@ function buildLocalCorpusContext(query) {
   // indexés dans le fichier de règles confirmées peuvent déclencher un résultat.
   // Une correspondance partielle d'un seul mot générique n'est pas suffisante.
   const grammarMatches = (state.grammarRules || []).map((rule) => {
-    const indexedTerms = new Set((rule.terms || []).map((term) => normalizeWord(term)).filter(Boolean));
+    const indexedTerms = new Set((rule.terms || []).map(grammarKey).filter(Boolean));
     const matched = [...grammarQueryTerms].filter((term) =>
       indexedTerms.has(term) || [...indexedTerms].some((indexed) =>
         term.length >= 5 && indexed.length >= 5 && (indexed.startsWith(term) || term.startsWith(indexed))
