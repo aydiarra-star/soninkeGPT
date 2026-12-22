@@ -4844,6 +4844,10 @@ async function loadAllData() {
     if (sameSense) {
       appendNote(sameSense);
       if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
+        // Le référent confirme explicitement les deux emplois « se fatiguer »
+        // et « être fatigué » : rendre le second recherchable sans créer un
+        // homonyme artificiel ni perdre le libellé principal.
+        appendFrenchSynonym(sameSense, "Être fatigué");
         for (const entry of sameHeadword) {
           if (/être fatigué/i.test(entry.francais)) appendNote(entry);
         }
