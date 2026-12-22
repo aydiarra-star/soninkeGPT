@@ -78,8 +78,11 @@ async function getAvailablePort() {
     await page.route("**/reports/**", corpusFixture);
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", () => page.waitForFunction(() =>
-      window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"),
-      null, { timeout: 20000 }
+      window.SoninkeAnDutu
+      && document.documentElement.dataset.anDutuReady === "true"
+      && document.querySelector("#an-dutu-modal")
+      && document.querySelector("#an-dutu-btn"),
+      null, { timeout: 45000 }
     ));
     try {
       await step("interface interactive", () => page.waitForFunction(() =>
