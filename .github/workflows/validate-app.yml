@@ -16,6 +16,7 @@ on:
       - "an-dutu-media.js"
       - "tests/an-dutu.test.cjs"
       - "tests/an-dutu-media.test.cjs"
+      - "tests/an-dutu.browser.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -71,6 +72,7 @@ jobs:
           node --check academy-practice.js
           node --check an-dutu.js
           node --check an-dutu-media.js
+          node --check tests/an-dutu.browser.test.cjs
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/academy.test.cjs
@@ -96,3 +98,22 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+
+  an-dutu-browser-smoke:
+    timeout-minutes: 7
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout PR
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Playwright
+        run: |
+          npm install --prefix /tmp/soninke-playwright playwright@1.58.2
+          /tmp/soninke-playwright/node_modules/.bin/playwright install --with-deps chromium
+      - name: Run An Dutu Chromium mobile smoke test
+        env:
+          NODE_PATH: /tmp/soninke-playwright/node_modules
+        run: node tests/an-dutu.browser.test.cjs
