@@ -21,6 +21,7 @@ const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
 const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
+const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -4594,6 +4595,7 @@ async function loadAllData() {
     candidatesCsv,
     documentCandidatesCsv,
     regionalVariantsCsv,
+    l57l70Csv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4616,6 +4618,7 @@ async function loadAllData() {
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(DOCUMENT_CANDIDATES_URL),
     fetchTextSafe(REGIONAL_VARIANTS_URL),
+    fetchTextSafe(L57_L70_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -4766,7 +4769,45 @@ async function loadAllData() {
     }
   }
 
-  // 1 ter. Import documentaire du 18 décembre : conserver les 486 entrées
+  // 1 ter. Lot lexical L57–L70 fourni par le référent le 19 décembre.
+  // Les 109 lignes explicitement validées deviennent consultables comme telles ;
+  // les lignes fournies sans validation explicite restent consultables comme candidates.
+  for (const row of parseCSV(l57l70Csv, ",")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const validated = /^(?:valide_par_referent|valide_par_referent_linguistique)$/i
+      .test(String(row.validation_status || "").trim());
+    const key = normalizeLexicalKey(soninke);
+    const sameHeadword = entriesByHeadword.get(key) || [];
+    const sameSense = sameHeadword.find(entry =>
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    const incomingSource = "Lot lexical L57–L70 fourni par le référent — 2026-12-19";
+    if (sameSense) {
+      if (validated) {
+        Object.assign(sameSense, {
+          source: [...new Set([sameSense.source, incomingSource].filter(Boolean))].join(" | "),
+          statut: "valide_par_referent",
+          isCandidate: false,
+        });
+      }
+      continue;
+    }
+    pushEntry({
+      id: row.candidate_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie_proposee || "",
+      source: incomingSource,
+      statut: validated ? "valide_par_referent" : "candidat_l57_l70_a_verifier",
+      variantes: "",
+      exemple_original: row.notes || "",
+      isCandidate: !validated,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quater. Import documentaire du 18 décembre : conserver les 486 entrées
   // candidates séparément des validations, sans écraser un sens déjà connu.
   for (const row of parseCSV(documentCandidatesCsv, ";")) {
     const soninke = String(row.soninke || "").trim();
