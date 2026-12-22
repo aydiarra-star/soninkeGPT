@@ -55,7 +55,7 @@ async function getAvailablePort() {
     const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
-    await step("ouverture du menu mobile et activation An Dutu", async () => {
+    const activation = await step("ouverture du menu mobile et activation An Dutu", async () => {
       const result = await page.evaluate(() => {
         const sidebar = document.querySelector("#sidebar");
         const overlay = document.querySelector("#sidebar-overlay");
@@ -87,9 +87,10 @@ async function getAvailablePort() {
       assert.equal(result.modalDisplay, "flex", "La fenêtre An Dutu doit être effectivement visible en CSS.");
       assert.equal(result.expanded, "true", "Le déclencheur doit annoncer le panneau ouvert.");
       assert.equal(result.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
+      return result;
     });
-    assert.equal(result.categoryCount, 4, "Les quatre catégories doivent être présentes.");
-    assert.equal(result.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
+    assert.equal(activation.categoryCount, 4, "Les quatre catégories doivent être présentes.");
+    assert.equal(activation.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
 
     await step("filtre culture", () => page.evaluate(() => document.querySelector('#an-dutu-modal [data-an-dutu-category="culture"]').click()));
     const cultureFiltered = await page.evaluate(() => {
