@@ -55,10 +55,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const taSenses = taAttestation.entryMatches.map(entry => entry.francais);
   assert(taSenses.includes("Une fois") && taSenses.some(gloss => /jambe|pied/i.test(gloss)),
     "L'attestation de Ta doit exposer séparément ses deux sens validés");
-  assert.equal(taAttestation.entryMatches.length, 2,
-    "L'attestation de Ta doit conserver exactement les deux entrées lexicales distinctes");
-  assert(taAttestation.entryMatches.every(entry => /valide_par_referent/i.test(entry.statut)),
-    "Chaque sens de Ta doit conserver son statut individuel");
+  assert(taAttestation.entryMatches.length >= 3,
+    "L'attestation de Ta doit conserver les deux sens validés et toute entrée concurrente");
+  assert.equal(taAttestation.entryMatches.filter(entry => /valide_par_referent/i.test(entry.statut)).length, 2,
+    "Les deux sens de Ta doivent conserver leur statut validé sans promouvoir l'entrée externe");
+  assert(taAttestation.entryMatches.some(entry => /source_externe_a_verifier|atteste_source_externe/i.test(entry.statut)),
+    "L'entrée externe de Ta doit rester distincte et conserver son statut");
   assert.equal(taAttestation.entry.francais, "Membre inférieur, jambe + pied",
     "Le champ historique entry doit rester disponible pour compatibilité");
 
