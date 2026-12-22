@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
 // Le banc de couverture bilingue est exécuté avec la suite linguistique principale.
 require('./retrieval-evaluation.test.cjs');
+require('./approved-lexicon-recall-audit.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
 const sandbox = {
   console,
