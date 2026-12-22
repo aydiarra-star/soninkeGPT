@@ -39,6 +39,8 @@ const { spawn } = require("node:child_process");
     }));
     console.log("An Dutu Chromium DOM:", JSON.stringify(domState));
     assert.ok(domState.trigger && domState.modal, "Le document servi doit contenir le bouton et le panneau An Dutu.");
+    const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu && window.SoninkeAnDutu.init(document)));
+    assert.equal(initialized, true, "Le panneau An Dutu doit être initialisé dans le document.");
     const triggerDispatched = await page.evaluate(() => {
       const button = document.querySelector("#an-dutu-btn");
       if (!button) return false;
