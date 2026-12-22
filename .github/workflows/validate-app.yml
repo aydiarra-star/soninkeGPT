@@ -20,6 +20,9 @@ on:
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
+      - "data/source/liste-lexicale-validee-2026-10-25.csv"
+      - "data/source/lots-referent/2026-12-22-lot-T-W.md"
+      - "tests/test_lexicon_batch_tw.py"
       - "tests/test_reference_corpus_2026_12_22.py"
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
@@ -86,6 +89,8 @@ jobs:
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
+      - name: Validate owner-approved T-W lexicon batch
+        run: python -m unittest tests/test_lexicon_batch_tw.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
