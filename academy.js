@@ -893,7 +893,24 @@
     }
   };
 
-  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
+  // Exercices de repérage construits uniquement à partir des exemples déjà présents dans le module alphabet.
+  // Ils entraînent l’observation graphique sans inventer de syllabes ni de prononciations.
+  function buildReadingPractice() {
+    const alphabet = FOUNDATION_MODULES.find(module => module.id === "alphabet");
+    const graphemes = alphabet.sounds.map(([letter, sound, example, meaning]) => {
+      const index = example.toLocaleLowerCase().indexOf(letter.toLocaleLowerCase());
+      if (index < 0) return null;
+      return { letter, sound, example, meaning, before: example.slice(0, index), match: example.slice(index, index + letter.length), after: example.slice(index + letter.length) };
+    }).filter(Boolean);
+    return {
+      graphemes, longVowels: ["aa", "ee", "ii", "oo", "uu"], nasalVowels: ["an", "en", "in", "on", "un"],
+      lengthNote: "Compare les voyelles simples et doubles dans l’écriture; ne transforme pas une suite de lettres en mot sans exemple attesté.",
+      nasalNote: "Observe ces suites comme repères orthographiques; leur réalisation exacte s’apprend avec les enregistrements de référence disponibles.",
+      geminationNote: "Une consonne double se lit comme une consonne géminée; observe-la dans les formes du corpus sans créer d’exemple lexical.",
+      listeningNote: "Pour la durée et les tons, utilise uniquement les audios de référence associés aux formes complètes. Une différence de ton ne se déduit pas de l’orthographe seule."
+    };
+  }
+  return { LEVELS, LEVEL_LABELS, LEVEL_PATHWAYS, LEVEL_LESSON_PLANS, getLevelLessonPlan, LEVEL_LABELS, getLevelPathway, FOUNDATION_MODULES, buildReadingPractice, BEGINNER_CURRICULUM, GRAMMAR_LESSONS, CURRICULUM_FORM_SETS, matchCurriculumItems, audioGlossCompatible, ACTIVITIES, key, classifyEntry, academyEntryStatusEligible, buildLessons, gradeAnswer, audioCoverage, audioInstruction, availableActivities, createActivity, buildActivities, gradeActivity };
 });
 
 /* UI : attachée après le chargement du DOM et du corpus principal. */
@@ -1044,6 +1061,19 @@
         <p><strong>Repères de prononciation</strong></p>
         <table><thead><tr><th>Lettre</th><th>Prononciation</th><th>Exemple</th><th>Sens</th></tr></thead><tbody>${alphabet.sounds.map(([letter, sound, example, meaning]) => `<tr><th lang="snk">${esc(letter)}</th><td>${esc(sound)}</td><td lang="snk">${esc(example)}</td><td>${esc(meaning)}</td></tr>`).join("")}</tbody></table>
         <p class="setting-info">${esc(alphabet.note)}</p>
+        <section class="academy-reading-practice" aria-labelledby="academy-reading-practice-title">
+          <h4 id="academy-reading-practice-title">Atelier de lecture guidée</h4>
+          <p>Repère chaque lettre dans un exemple déjà présent dans le référentiel. La partie mise en évidence montre le graphème à observer.</p>
+          <div class="academy-grammar-table-wrap"><table><thead><tr><th>Lettre</th><th>Exemple validé</th><th>Sens</th></tr></thead><tbody>
+            ${globalThis.SoninkeAcademyCore.buildReadingPractice().graphemes.map(item => `<tr><th lang="snk">${esc(item.letter)}</th><td lang="snk">${esc(item.before)}<mark>${esc(item.match)}</mark>${esc(item.after)}</td><td>${esc(item.meaning)}</td></tr>`).join("")}
+          </tbody></table></div>
+          <h5>Voyelles longues</h5><p lang="snk">${globalThis.SoninkeAcademyCore.buildReadingPractice().longVowels.map(esc).join(" · ")}</p>
+          <p class="setting-info">${esc(globalThis.SoninkeAcademyCore.buildReadingPractice().lengthNote)}</p>
+          <h5>Repères de nasalisation</h5><p lang="snk">${globalThis.SoninkeAcademyCore.buildReadingPractice().nasalVowels.map(esc).join(" · ")}</p>
+          <p class="setting-info">${esc(globalThis.SoninkeAcademyCore.buildReadingPractice().nasalNote)}</p>
+          <p class="setting-info">${esc(globalThis.SoninkeAcademyCore.buildReadingPractice().geminationNote)}</p>
+          <p class="setting-info">${esc(globalThis.SoninkeAcademyCore.buildReadingPractice().listeningNote)}</p>
+        </section>
       </details>
       <details class="academy-lesson">
         <summary><strong>${esc(names.title)}</strong></summary>
