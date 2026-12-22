@@ -319,25 +319,29 @@
       console.info("[AnDutu] render:done");
     }
     function open() {
-      // Keep panel opening independent from app-wide modal helpers: these helpers
-      // also update unrelated navigation state and can stall the mobile smoke path.
+      console.info("[AnDutu] open:begin");
       doc.querySelectorAll(".modal-overlay.visible").forEach(node => {
         if (node !== modal) node.classList.remove("visible");
       });
+      console.info("[AnDutu] open:other-modals");
       const academyModal = doc.getElementById("academy-modal");
       if (academyModal) {
         academyModal.setAttribute("aria-hidden", "true");
         doc.getElementById("academy-btn")?.setAttribute("aria-expanded", "false");
       }
+      console.info("[AnDutu] open:academy");
       const sidebar = doc.getElementById("sidebar");
       const sidebarOverlay = doc.getElementById("sidebar-overlay");
       if (sidebar) sidebar.classList.remove("open");
       if (sidebarOverlay) sidebarOverlay.classList.remove("visible");
       if (doc.body) doc.body.style.overflow = "";
+      console.info("[AnDutu] open:sidebar");
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
+      console.info("[AnDutu] open:visible");
       close.focus({ preventScroll: true });
+      console.info("[AnDutu] open:focused");
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
