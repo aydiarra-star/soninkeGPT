@@ -44,15 +44,16 @@ const { spawn } = require("node:child_process");
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
     await step("ouverture du menu mobile", async () => {
-      await page.evaluate(() => {
-        if (typeof openSidebar === "function") openSidebar();
-        else document.querySelector("#sidebar")?.classList.add("open");
+      const menuState = await page.evaluate(() => {
+        const sidebar = document.querySelector("#sidebar");
+        if (!sidebar) return { exists: false, open: false, className: "" };
+        if (typeof window.openSidebar === "function") window.openSidebar();
+        else sidebar.classList.add("open");
+        return { exists: true, open: sidebar.classList.contains("open"), className: sidebar.className };
       });
-      await page.waitForFunction(() =>
-        document.querySelector("#sidebar")?.classList.contains("open"),
-        null,
-        { timeout: 10000 }
-      );
+      console.log("An Dutu mobile sidebar:", JSON.stringify(menuState));
+      assert.equal(menuState.exists, true, "Le menu latéral doit exister.");
+      assert.equal(menuState.open, true, "Le menu latéral doit être ouvert avant de sélectionner An Dutu.");
     });
     await step("ouverture", async () => {
       await page.locator("#an-dutu-btn").click({ timeout: 10000 });
