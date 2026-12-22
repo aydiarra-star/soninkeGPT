@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "description": "Jeu de rappel lexical à partir d'entrées explicitement marquées valide_par_referent_linguistique dans le lexique canonique. Les identifiants sont conservés pour audit interne ; les tests ne modifient pas les données.",
+  "source_file": "data/source/lexique-soninke-fr-base.csv",
+  "required_status": "valide_par_referent_linguistique",
+  "cases": [
+    {
+      "id": "SNK-LEX-0277",
+      "soninke": "Giya",
+      "french": "visage"
+    },
+    {
+      "id": "SNK-LEX-0283",
+      "soninke": "gnougnou",
+      "french": "lèvre"
+    },
+    {
+      "id": "SNK-LEX-0294",
+      "soninke": "xorré",
+      "french": "gorge"
+    },
+    {
+      "id": "SNK-LEX-1408",
+      "soninke": "fengeñe",
+      "french": "hanche"
+    },
+    {
+      "id": "SNK-LEX-1417",
+      "soninke": "ɲollenme",
+      "french": "mollet"
+    },
+    {
+      "id": "SNK-LEX-1418",
+      "soninke": "taxaane",
+      "french": "cheville"
+    },
+    {
+      "id": "SNK-LEX-1425",
+      "soninke": "faradinlenme",
+      "french": "rein"
+    },
+    {
+      "id": "SNK-LEX-2260",
+      "soninke": "gaagandaana",
+      "french": "vendeur, vendeuse"
+    },
+    {
+      "id": "SNK-LEX-2261",
+      "soninke": "gaagande",
+      "french": "vente"
+    },
+    {
+      "id": "SNK-LEX-2263",
+      "soninke": "gaagandifo",
+      "french": "article, marchandise"
+    },
+    {
+      "id": "SNK-LEX-2264",
+      "soninke": "gaara",
+      "french": "mentir / gare"
+    },
+    {
+      "id": "SNK-LEX-2266",
+      "soninke": "gaarante",
+      "french": "menteur"
+    },
+    {
+      "id": "SNK-LEX-2270",
+      "soninke": "gaatande",
+      "french": "tentation, épreuve, essai"
+    },
+    {
+      "id": "SNK-LEX-2277",
+      "soninke": "gaayinde",
+      "french": "puisement, puisage"
+    },
+    {
+      "id": "SNK-LEX-2280",
+      "soninke": "gabo",
+      "french": "augmenter, nombreux (devenir)"
+    },
+    {
+      "id": "SNK-LEX-2282",
+      "soninke": "gace",
+      "french": "honte, déshonneur, conscience mauvaise"
+    },
+    {
+      "id": "SNK-LEX-2515",
+      "soninke": "guruɲa",
+      "french": "bassin"
+    },
+    {
+      "id": "SNK-LEX-2574",
+      "soninke": "heela",
+      "french": "piège"
+    },
+    {
+      "id": "SNK-LEX-2585",
+      "soninke": "hinneye",
+      "french": "pitié"
+    },
+    {
+      "id": "SNK-LEX-2686",
+      "soninke": "jalli",
+      "french": "sauter"
+    },
+    {
+      "id": "SNK-LEX-2717",
+      "soninke": "janjure",
+      "french": "disparaître"
+    },
+    {
+      "id": "SNK-LEX-2790",
+      "soninke": "jidunfuure",
+      "french": "bateau"
+    },
+    {
+      "id": "SNK-LEX-2815",
+      "soninke": "jinge",
+      "french": "frontière"
+    },
+    {
+      "id": "SNK-LEX-2862",
+      "soninke": "joofe",
+      "french": "arriver"
+    },
+    {
+      "id": "SNK-LEX-2895",
+      "soninke": "julaaxu",
+      "french": "commerce"
+    },
+    {
+      "id": "SNK-LEX-2919",
+      "soninke": "juurande",
+      "french": "recueillement"
+    },
+    {
+      "id": "SNK-LEX-3017",
+      "soninke": "kanka",
+      "french": "aube"
+    },
+    {
+      "id": "SNK-LEX-3104",
+      "soninke": "kiide",
+      "french": "baobab"
+    },
+    {
+      "id": "SNK-LEX-3143",
+      "soninke": "kisinde",
+      "french": "salut"
+    },
+    {
+      "id": "SNK-LEX-3163",
+      "soninke": "kiɲeye",
+      "french": "arrivée"
+    },
+    {
+      "id": "SNK-LEX-3204",
+      "soninke": "kooro",
+      "french": "tarir"
+    },
+    {
+      "id": "SNK-LEX-3224",
+      "soninke": "korobinse",
+      "french": "sabot"
+    },
+    {
+      "id": "SNK-LEX-3268",
+      "soninke": "kuntuura",
+      "french": "sphère"
+    }
+  ]
+}

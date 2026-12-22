@@ -3538,7 +3538,9 @@ function chatTokens(value) {
 }
 
 function inferConversationalMode(message) {
+  if (!String(message || "").trim()) return null;
   const text = normalizeWord(message);
+  if (!text) return null;
   if (/\b(histoire|culture|tradition|traditions|empire|royaume|peuple soninke|origine des soninke|origine du peuple|heritage|patrimoine|genealogie|chronologie)\b/.test(text)) {
     return "culture_history";
   }
