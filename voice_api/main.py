@@ -55,7 +55,6 @@ class ChatRequest(BaseModel):
     # Caller supplies context retrieved from the validated local corpus.
     corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
     # References must be real records returned by the caller's retrieval layer.
-    sources: list[dict[str, str]] = Field(default_factory=list, max_length=10)
     web_search: bool = False
 
 
@@ -99,14 +98,14 @@ def chat(request: ChatRequest):
             "Si une phrase exacte n'existe pas et qu'aucune règle grammaticale attestée ne permet de la "
             "composer, donne les mots attestés séparément, nomme les éléments manquants et dis clairement "
             "que la phrase complète n'est pas confirmée. Ne présente jamais une phrase composée comme "
-            "attestée. Signale explicitement les statuts et la provenance quand ils sont fournis. "
+            "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Réponds en français pour l'explication et demande une validation humaine si nécessaire."
         )
     elif request.mode == "culture_history":
         mode_instructions = (
             "Tu es l'assistant Culture et Histoire de SoninkeGPT. Sépare clairement les informations "
-            "appuyées par le contexte fourni des connaissances générales incertaines. N'invente pas de "
-            "référence. Si aucune source n'est fournie, indique que les références doivent être vérifiées."
+            "établies, les traditions orales et les hypothèses incertaines. N'invente pas de faits. "
+            "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance."
         )
     else:
         mode_instructions = (
@@ -118,7 +117,8 @@ def chat(request: ChatRequest):
             "grammaire ou de formulation, n'utilise que les règles et exemples réellement présents dans le contexte. "
             "Distingue toujours les entrées validées, candidates, variantes et statuts inconnus. Le contexte peut "
             "être incomplet : ne conclus jamais qu'un mot n'existe pas simplement parce qu'il n'y figure pas. "
-            "N'invente pas de faits, de références, de mots, de traductions ni de règles grammaticales. "
+            "N'invente pas de faits, de mots, de traductions ni de règles grammaticales. "
+            "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Si les éléments fournis ne suffisent pas, explique précisément ce qui manque et demande une "
             "précision utile (phrase complète, sens visé ou variante régionale)."
         )
@@ -126,7 +126,7 @@ def chat(request: ChatRequest):
     context_block = request.corpus_context.strip()
     system_prompt = mode_instructions
     if context_block:
-        system_prompt += "\n\nContexte récupéré du corpus local (données, statuts et provenance) :\n" + context_block
+        system_prompt += "\n\nContexte linguistique récupéré du corpus local (formes, traductions et statuts de validation) :\n" + context_block
     else:
         system_prompt += (
             "\n\nAucun contexte du corpus n'a été fourni pour ce tour. Ne prétends pas avoir consulté "
@@ -180,13 +180,13 @@ def chat(request: ChatRequest):
             else: search_warning = "Recherche Web non configurée : ajoutez TAVILY_API_KEY ou BRAVE_SEARCH_API_KEY dans Render."
         except Exception as exc:
             print(f"Web search provider error: {type(exc).__name__}")
-            search_warning = "La recherche Web a échoué ; les faits ne sont pas vérifiés par des sources Web."
+            search_warning = "La vérification externe a échoué ; les faits doivent être présentés avec prudence."
     augmented_system_prompt = system_prompt
     if web_sources:
         augmented_system_prompt += "\n\nRésultats Web externes (ne validant pas la langue soninkée) :\n"
         for idx, source in enumerate(web_sources, start=1):
             augmented_system_prompt += "[" + str(idx) + "] " + source["title"] + " — " + source["url"] + "\n" + source.get("snippet", "") + "\n"
-        augmented_system_prompt += "\nCite les URL exactes. Distingue faits, interprétations et incertitudes. Une source Web ne valide jamais une forme soninkée."
+        augmented_system_prompt += "\nUtilise ces éléments uniquement comme contexte interne de vérification. Ne cite jamais d'URL, de source, de référence ou de nom de document dans la réponse. Distingue faits, interprétations et incertitudes. Une vérification externe ne valide jamais une forme soninkée."
     messages = [{"role": "system", "content": augmented_system_prompt}]
     messages.extend({"role": item.role, "content": item.content.strip()} for item in history)
     messages.append({"role": "user", "content": user_message})
@@ -215,13 +215,11 @@ def chat(request: ChatRequest):
     if not answer:
         if not groq_key: raise HTTPException(status_code=503, detail="Aucune clé Groq configurée. Ajoutez GROQ_API_KEY dans Render.")
         raise HTTPException(status_code=503, detail="Aucun fournisseur n’a pu répondre. Vérifiez les clés API et quotas dans Render.")
-    if request.web_search and not web_sources and not search_warning: search_warning = "Aucune source Web récupérée ; les faits doivent être vérifiés."
+    if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
     return {
         "answer": answer,
         "mode": request.mode,
-        "sources": request.sources,
-        "web_sources": web_sources,
         "web_search_requested": request.web_search,
         "web_search_enabled": web_search_enabled,
         "provider_used": provider_used,
