@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
+// Vérifie aussi la recherche par explication des proverbes validés.
+require('./reference-explanation-retrieval.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
 const sandbox = {
   console,
