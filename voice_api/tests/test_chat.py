@@ -222,6 +222,42 @@ class StrictVoicePipelineTests(unittest.TestCase):
         self.assertEqual(matches[0]["source"], "validation référent")
         self.assertIsNone(matches[0]["audio_url"])
 
+    def test_local_search_accepts_composite_status_with_explicit_referent_validation(self):
+        import tempfile
+        from pathlib import Path
+        csv_content = (
+            "id;soninke;francais;categorie;source;statut;variantes\\n"
+            "1;biyi;brûler;verbe;référent;fourni_par_referent;\\n"
+            "2;baaba;père;nom;référent;valide_par_referent;\\n"
+            "3;candidate;gloss;nom;source;valide_par_referent;candidat_dictionnaire_a_verifier\\n"
+            "4;validated;glose;nom;référent;fourni_par_referent;valide_par_referent\\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lexique.csv"
+            path.write_text(csv_content, encoding="utf-8")
+            with patch("main._local_lexicon_path", return_value=path):
+                matches = __import__("main")._voice_search_local("validated")
+        self.assertEqual(len(matches), 1)
+        self.assertEqual(matches[0]["word"], "validated")
+        self.assertEqual(matches[0]["attestation_status"], "fourni_par_referent;valide_par_referent")
+
+    def test_local_search_does_not_promote_referent_supplied_or_mixed_candidate_rows(self):
+        import tempfile
+        from pathlib import Path
+        csv_content = (
+            "id;soninke;francais;categorie;source;statut;variantes\\n"
+            "1;provided;glose;nom;référent;fourni_par_referent;\\n"
+            "2;mixed;glose;nom;référent;valide_par_referent;candidat_dictionnaire_a_verifier\\n"
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lexique.csv"
+            path.write_text(csv_content, encoding="utf-8")
+            with patch("main._local_lexicon_path", return_value=path):
+                matches = __import__("main")._voice_search_local("provided")
+                mixed = __import__("main")._voice_search_local("mixed")
+        self.assertEqual(matches, [])
+        self.assertEqual(mixed, [])
+
     def test_soninke_fails_closed_when_sil_endpoint_is_not_configured(self):
         with patch.dict(os.environ, {}, clear=True):
             response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
