@@ -315,23 +315,28 @@
       updateProgress();
     }
     function open() {
+      console.info('AN_DUTU_OPEN_BEGIN');
       ["academy-modal", "voice-modal", "settings-modal", "dictionary-modal", "favorites-modal"].forEach(id => {
         const panel = doc.getElementById(id);
         if (panel && panel !== modal) panel.classList.remove("visible");
       });
+      console.info("AN_DUTU_OPEN_PANELS");
       const academyModal = doc.getElementById("academy-modal");
       if (academyModal) {
         academyModal.setAttribute("aria-hidden", "true");
         doc.getElementById("academy-btn")?.setAttribute("aria-expanded", "false");
       }
+      console.info("AN_DUTU_OPEN_ACADEMY");
       const sidebar = doc.getElementById("sidebar");
       const sidebarOverlay = doc.getElementById("sidebar-overlay");
       if (sidebar) sidebar.classList.remove("open");
       if (sidebarOverlay) sidebarOverlay.classList.remove("visible");
       if (doc.body) doc.body.style.overflow = "";
+      console.info("AN_DUTU_OPEN_SIDEBAR");
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
+      console.info("AN_DUTU_OPEN_DONE");
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
