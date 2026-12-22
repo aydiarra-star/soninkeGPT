@@ -85,7 +85,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(tanpi.some(entry => norm(entry.francais).includes('se fatiguer')),
     'Le libellé principal « se fatiguer » doit être conservé');
   assert(tanpi.some(entry => String(entry.synonymes_fr || '').split(/[;,|]/)
-    .some(value => norm(value).includes('être fatigué'))),
+    .some(value => norm(value).includes(norm('être fatigué')))),
     'Le second emploi confirmé « être fatigué » doit être recherché comme synonyme explicite');
 
   const tawo = evaluate("lookupTerm('tawo').exact");
