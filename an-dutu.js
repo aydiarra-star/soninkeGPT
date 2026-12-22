@@ -333,11 +333,11 @@
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
-      if (typeof syncNavActiveState === "function") syncNavActiveState();
+      trigger.classList.add("active");
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
-      if(typeof syncNavActiveState==="function")syncNavActiveState();trigger.focus();
+      trigger.classList.remove("active");trigger.focus();
     }
     trigger.addEventListener("click",event=>{event.stopPropagation();open();});close.addEventListener("click",event=>{event.stopPropagation();dismiss();});
     modal.addEventListener("click",event=>{if(event.target===modal)dismiss();});
