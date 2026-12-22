@@ -39,8 +39,9 @@ const assert = require("node:assert/strict");
       document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
     ), 10000, "application markup");
     await withTimeout(page.waitForFunction(() =>
-      window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
-    ), 45000, "An Dutu module");
+      window.SoninkeAnDutu && document.querySelector("#an-dutu-modal")
+      && document.querySelector("#an-dutu-btn")
+    ), 10000, "An Dutu module and markup");
     if (pageErrors.length || consoleErrors.length || failedRequests.length) {
       console.error("Mobile startup diagnostics:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }, null, 2));
     }
