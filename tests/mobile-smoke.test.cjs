@@ -64,30 +64,23 @@ async function getAvailablePort() {
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
     await page.emulateMedia({ media: "screen" });
-    // This smoke covers navigation and local UI, not corpus throughput. Avoid
-    // downloading and synchronously indexing the complete lexicon in Chromium.
-    await page.addInitScript(() => {
-      const nativeFetch = window.fetch.bind(window);
-      window.__corpusFixtureCalls = [];
-      window.fetch = (input, init) => {
-        const requestUrl = typeof input === "string" ? input : input.url;
-        const url = new URL(requestUrl, window.location.href);
-        if (!/^\/(data|reports)\//.test(url.pathname)) return nativeFetch(input, init);
-        window.__corpusFixtureCalls.push(url.pathname);
-        let body = "";
-        let contentType = "text/plain; charset=utf-8";
-        if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
-          body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
-          contentType = "text/csv; charset=utf-8";
-        } else if (url.pathname.endsWith("/voice-memory.json")) {
-          body = JSON.stringify({ model: "fixture", audio: [], references: [] });
-          contentType = "application/json";
-        } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
-          body = JSON.stringify({ excluded: [] });
-          contentType = "application/json";
-        }
-        return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": contentType } }));
-      };
+    // Intercept corpus files at the network layer: the mobile smoke validates
+    // real UI modules without parsing thousands of production lexicon rows.
+    await page.route(/\\/(?:data|reports)\\//, async route => {
+      const url = new URL(route.request().url());
+      let body = "";
+      let contentType = "text/plain; charset=utf-8";
+      if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
+        body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
+        contentType = "text/csv; charset=utf-8";
+      } else if (url.pathname.endsWith("/voice-memory.json")) {
+        body = JSON.stringify({ model: "fixture", audio: [], references: [] });
+        contentType = "application/json";
+      } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
+        body = JSON.stringify({ excluded: [] });
+        contentType = "application/json";
+      }
+      await route.fulfill({ status: 200, contentType, body });
     });
     await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
