@@ -15,7 +15,10 @@ const lessons = academy.buildLessons([
 ], proof);
 
 assert.equal(lessons.length, 5);
-assert(lessons[0].items.some(item => item.form === "ji"), "Les formes courtes attestées sont au niveau débutant");
+assert(!lessons[0].items.some(item => item.form === "ji"),
+  "Une forme courte ne suffit pas à justifier son classement Débutant");
+assert(lessons[1].items.some(item => item.form === "ji"),
+  "Une entrée nominale sans niveau pédagogique explicite reste Élémentaire par prudence");
 assert(!lessons.flatMap(lesson => lesson.items).some(item => item.form === "mot-a-verifier"),
   "Une forme à vérifier ne doit pas être enseignée comme acquise");
 assert.equal(lessons.flatMap(lesson => lesson.items).filter(item => item.form === "ji").length, 1,
@@ -45,11 +48,18 @@ assert.equal(academy.audioInstruction("listen", "segments-partiels"), "Écoutez 
 assert.equal(academy.audioInstruction("repeat", "segments-partiels"), "Écoutez les segments audio disponibles (lecture partielle uniquement), puis répétez à voix haute.");
 
 assert.equal(academy.classifyEntry({ soninke: "i", categorie: "pronom_personnel" }), "debutant");
-assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "debutant");
+assert.equal(academy.classifyEntry({ soninke: "ji", categorie: "nom" }), "elementaire",
+  "La longueur d'un mot ne constitue pas un critère de difficulté pédagogique");
 assert.equal(academy.classifyEntry({ soninke: "xarannaana", categorie: "nom" }), "elementaire");
 assert.equal(academy.classifyEntry({ soninke: "forme", categorie: "adverbe" }), "intermediaire");
-assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "expression" }), "avance");
-assert.equal(academy.classifyEntry({ soninke: "phrase de quatre mots", categorie: "expression" }), "maitrise");
+assert.equal(academy.classifyEntry({ soninke: "an wouydiom", categorie: "expression" }), "elementaire",
+  "Une expression ne devient pas avancée sur sa seule longueur ou catégorie.");
+assert.equal(academy.classifyEntry({ soninke: "phrase de quatre mots", categorie: "expression" }), "elementaire",
+  "Une phrase longue ne devient pas maîtrise sans validation pédagogique explicite.");
+assert.equal(academy.classifyEntry({ soninke: "expression attestée", categorie: "expression", niveau: "avance" }), "elementaire",
+  "Une déclaration de niveau non inscrite au registre ne débloque pas Avancé.");
+assert.equal(academy.classifyEntry({ soninke: "proverbe attesté", categorie: "proverbe", niveau_academie: "maitrise" }), "elementaire",
+  "Une déclaration de niveau non inscrite au registre ne débloque pas Maîtrise.");
 
 
 const activityItem = { form: "an wouydiom", french: "bonjour", category: "expression" };
@@ -192,11 +202,16 @@ console.log("Academy tests: OK");
 
 
 assert.deepEqual(academy.LEVEL_PATHWAYS.map(pathway => pathway.id),
-  ["elementaire", "intermediaire", "avance", "maitrise"],
-  "Les quatre niveaux après le débutant doivent avoir un parcours défini");
+  ["debutant", "elementaire", "intermediaire", "avance", "maitrise"],
+  "Les cinq niveaux doivent avoir un parcours pédagogique défini");
+assert.ok(academy.getLevelPathway("debutant").purpose);
+assert.equal(academy.getLevelPathway("debutant").units.length, 6);
+assert.equal(academy.getLevelPathway("debutant").skills.length, 4);
+assert.ok(academy.getLevelPathway("debutant").successCriteria.length >= 3);
 assert.ok(academy.LEVEL_PATHWAYS.every(pathway =>
   pathway.purpose && pathway.entry && pathway.completion
-  && pathway.units.length >= 5 && pathway.skills.length >= 3),
+  && pathway.units.length >= 5 && pathway.skills.length >= 3
+  && Array.isArray(pathway.successCriteria) && pathway.successCriteria.length >= 3),
   "Chaque niveau doit préciser son objectif, ses prérequis, ses séquences et ses critères de validation");
 assert.equal(academy.getLevelPathway("elementaire").units.length, 6);
 assert.equal(academy.getLevelPathway("intermediaire").skills.length, 4);
@@ -225,6 +240,11 @@ const ambiguousLessons = academy.buildLessons([
 ], proof);
 assert(!ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "Tange-golle"));
 assert(ambiguousLessons.flatMap(lesson => lesson.items).some(item => item.form === "daga"));
+const missingStatusLessons = academy.buildLessons([
+  { id: "SNK-LEX-MISSING-STATUS", soninke: "forme-sans-statut", francais: "sens de test", categorie: "nom" }
+], proof);
+assert(!missingStatusLessons.flatMap(lesson => lesson.items).some(item => item.form === "forme-sans-statut"),
+  "Une ligne identifiée du lexique sans statut explicite ne doit pas devenir une leçon.");
 
 
 // Correspondance thématique par mots entiers : « eau » ne correspond pas à « lieu ».
@@ -236,6 +256,21 @@ const boundaryMatches = academy.matchCurriculumItems({ id: "unlisted-theme", ter
 ]);
 assert.deepEqual(boundaryMatches.map(item => item.form), ["eau-test"],
   "Le terme « eau » ne doit pas correspondre à la sous-chaîne de « lieu ».");
+
+// Le parcours Débutant ne doit jamais mélanger les entrées des niveaux supérieurs.
+const mixedLevelLessons = [
+  { id: "debutant", items: [{ form: "forme-debutant", french: "sens débutant" }] },
+  { id: "elementaire", items: [{ form: "forme-elementaire", french: "sens élémentaire" }] },
+  { id: "intermediaire", items: [{ form: "forme-intermediaire", french: "sens intermédiaire" }] },
+  { id: "avance", items: [{ form: "forme-avancee", french: "sens avancé" }] },
+  { id: "maitrise", items: [{ form: "forme-maitrise", french: "sens maîtrise" }] }
+];
+assert.deepEqual(academy.getBeginnerCurriculumItems(mixedLevelLessons), [
+  { form: "forme-debutant", french: "sens débutant" }
+]);
+assert.deepEqual(academy.getBeginnerCurriculumItems([
+  { id: "elementaire", items: [{ form: "hors-niveau", french: "sens" }] }
+]), [], "Aucune entrée d'un autre niveau ne doit alimenter le parcours Débutant.");
 
 // Les fiches de vocabulaire utilisent des listes explicites de formes du corpus.
 for (const id of ["people", "family", "home", "food", "market"]) {
@@ -264,6 +299,9 @@ assert.equal(academy.audioGlossCompatible("mil ou maïs bouilli", "mil ou maïs 
 
 // Les quatre niveaux supérieurs disposent chacun de dix unités structurées.
 assert.deepEqual(academy.LEVELS, ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]);
+assert.deepEqual(academy.LEVELS.map(level => academy.LEVEL_LABELS[level]),
+  ["Débutant", "Élémentaire", "Intermédiaire", "Avancé", "Maîtrise"],
+  "Chaque niveau doit disposer d’un libellé français complet pour l’interface.");
 for (const level of academy.LEVELS.slice(1)) {
   const units = academy.getLevelLessonPlan(level);
   assert.equal(units.length, 10, `Le niveau ${level} doit proposer dix unités détaillées`);
@@ -283,6 +321,61 @@ for (const level of academy.LEVELS.slice(1)) {
 assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
   "Le parcours débutant existant ne doit pas être remplacé par le nouveau programme");
 assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
+
+
+const registryEntry = { id: "fixture-level-001", soninke: "forme-fixture-longue", francais: "sens de test", categorie: "expression", statut: "valide_par_referent" };
+const validAdvanced = {
+  entryId: "fixture-level-001", level: "avance",
+  status: "valide_par_referent", evidence: "Validation pédagogique de test",
+  reviewedAt: "2026-12-21"
+};
+assert.equal(academy.classifyEntry(registryEntry), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, status: "propose" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, evidence: "" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, entryId: "another-id" }), "elementaire");
+assert.equal(academy.classifyEntry(registryEntry, validAdvanced), "avance");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, reviewedAt: "2026-99-99" }), "elementaire",
+  "Une date impossible ne doit pas valider une affectation pédagogique.");
+assert.equal(academy.classifyEntry(registryEntry, { ...validAdvanced, reviewedAt: "2026-02-30" }), "elementaire",
+  "Une date hors calendrier ne doit pas valider une affectation pédagogique.");
+assert.equal(academy.classifyEntry({ ...registryEntry, id: "fixture-level-002" }, {
+  ...validAdvanced, entryId: "fixture-level-002", level: "maitrise"
+}), "maitrise");
+assert.equal(academy.classifyEntry({ ...registryEntry, niveau_academie: "maitrise" }), "elementaire");
+const registryLessons = academy.buildLessons([registryEntry], proof, {
+  version: 1, assignments: [validAdvanced]
+});
+assert.equal(registryLessons.find(level => level.id === "avance").items[0].form,
+  registryEntry.soninke);
+assert.equal(academy.buildLessons([registryEntry], proof, {
+  version: 1, assignments: [{ ...validAdvanced, status: "a_revoir" }]
+}).find(level => level.id === "avance").items.length, 0);
+assert.equal(academy.buildLessons([registryEntry], proof, {
+  version: 1,
+  assignments: [
+    validAdvanced,
+    { ...validAdvanced, level: "maitrise", evidence: "Autre décision contradictoire" }
+  ]
+}).find(level => level.id === "avance").items.length, 0,
+  "Deux affectations pour le même identifiant doivent être bloquées, même si elles se contredisent.");
+
+
+// La progression ne compte que les formes encore présentes dans le corpus actif.
+const progressLessons = [
+  { id: "debutant", items: [{ form: "Forme-A" }, { form: "Forme-B" }] },
+  { id: "elementaire", items: [{ form: "Forme-A" }] },
+  { id: "avance", items: [{ form: "Forme-C" }] }
+];
+const progressSummary = academy.getProgressSummary(progressLessons, [
+  "debutant:forme-a", "elementaire:forme-a", "ancien-niveau:forme-z",
+  "debutant:forme-b"
+]);
+assert.deepEqual(progressSummary, { done: 3, total: 4 },
+  "Les formes acquises sont comptées par niveau et les anciennes entrées sont ignorées.");
+assert.deepEqual(academy.getProgressSummary(progressLessons, []), { done: 0, total: 4 });
+assert.deepEqual(academy.getProgressSummary([], ["debutant:forme-a"]), { done: 0, total: 0 });
+
+
 
 
 // Suivi individuel des unités des quatre niveaux supérieurs.
