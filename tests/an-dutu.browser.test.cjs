@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 
 (async () => {
-  const port = Number(process.env.PORT || 4174);
+  const port = Number(process.env.PORT || (20000 + (process.pid % 20000)));
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
@@ -13,7 +13,10 @@ const { spawn } = require("node:child_process");
     for (let attempt = 0; attempt < 40; attempt += 1) {
       try {
         const response = await fetch(baseURL);
-        if (response.ok) { ready = true; break; }
+        if (response.ok) {
+          const html = await response.text();
+          if (html.includes('id="menu-btn"') && html.includes('id="an-dutu-btn"')) { ready = true; break; }
+        }
       } catch {}
       await new Promise(resolve => setTimeout(resolve, 250));
     }
