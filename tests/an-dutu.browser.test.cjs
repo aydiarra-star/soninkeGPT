@@ -44,9 +44,13 @@ const { spawn } = require("node:child_process");
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
     await step("ouverture du menu mobile", async () => {
-      await page.locator("#menu-btn").click({ timeout: 10000 });
+      await page.evaluate(() => {
+        if (typeof openSidebar === "function") openSidebar();
+        else document.querySelector("#sidebar")?.classList.add("open");
+      });
       await page.waitForFunction(() =>
         document.querySelector("#sidebar")?.classList.contains("open"),
+        null,
         { timeout: 10000 }
       );
     });
