@@ -542,7 +542,7 @@
             const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
             if(status) status.textContent=result.error || result.restored + " média(s) restauré(s) localement. Aucun envoi ni publication.";
             if(!result.error) refreshMediaRows();
-          } catch { if(status) status.textContent="Archive illisible. Aucun média n’a été restauré."; }
+          } catch(error) { if(status) status.textContent=error.message || "Archive illisible. Aucun média n’a été restauré."; }
           consent.checked=false; importInput.value=""; return;
         }
         if(!event.target || event.target.id !== "an-dutu-import-file") return;
