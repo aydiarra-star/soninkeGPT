@@ -85,24 +85,14 @@ async function getAvailablePort() {
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", async () => {
-      const modal = page.locator("#an-dutu-modal");
-      const html = page.locator("html");
-      await modal.waitFor({ state: "attached", timeout: 20000 });
-      await page.waitForFunction(() => {
-        const root = document.documentElement;
-        return Boolean(root && root.getAttribute("data-an-dutu-ready") === "true");
-      }, null, { timeout: 20000 });
-      const diagnostics = {
-        modalCount: await modal.count(),
-        anDutuReady: await html.getAttribute("data-an-dutu-ready"),
-        scriptResponses
-      };
+      const modalCount = await page.locator("#an-dutu-modal").count();
+      const ready = await page.locator("html").getAttribute("data-an-dutu-ready");
+      const diagnostics = { modalCount, anDutuReady: ready, scriptResponses };
       console.log("An Dutu DOM diagnostics:", JSON.stringify(diagnostics));
-      assert.ok(diagnostics.modalCount > 0, "Le panneau An Dutu doit être présent dans le DOM : " + JSON.stringify(diagnostics));
-      assert.equal(diagnostics.anDutuReady, "true", "Le module An Dutu doit avoir terminé son initialisation : " + JSON.stringify(diagnostics));
+      assert.equal(modalCount, 1, "Le panneau An Dutu doit être présent dans le DOM.");
+      assert.equal(ready, "true", "Le module An Dutu doit avoir terminé son initialisation.");
     });
-    try {
-      await step("interface interactive", async () => {
+    await step("interface interactive", async () => {
         const startup = {
           appReady: await page.locator("html").getAttribute("data-app-ready"),
           initStage: await page.locator("html").getAttribute("data-app-init-stage"),
