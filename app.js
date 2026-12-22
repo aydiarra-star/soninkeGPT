@@ -310,11 +310,11 @@ function isEntryPending(entry) {
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
-    ? String(sample?.french || "Sens à vérifier") + " · source à vérifier avec le référent"
+    ? String(sample?.french || "Sens à vérifier") + " · statut candidat, validation à confirmer"
     : String(sample?.french || "Traduction non renseignée");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
-    out += "*Exemple conservé comme candidat : sa source n'a pas été revalidée indépendamment.*\n";
+    out += "*Exemple conservé comme candidat : sa validation linguistique reste à confirmer.*\n";
   }
   return out;
 }
@@ -2362,7 +2362,7 @@ function grammarAnswer(sourceText) {
   if (sampleHits.length || phraseHits.length) {
     let out = "";
     if (sampleHits.length) {
-      out += "**Phrase attestée dans le corpus — correspondances exactes et statuts de source**\n";
+      out += "**Phrase attestée dans le corpus — correspondances exactes et statuts de validation**\n";
       const seenSamples = new Set();
       for (const sample of sampleHits) {
         const pending = isSamplePending(sample);
@@ -2370,7 +2370,7 @@ function grammarAnswer(sourceText) {
         if (seenSamples.has(key)) continue;
         seenSamples.add(key);
         const label = pending
-          ? sample.french + " · source à vérifier avec le référent"
+          ? sample.french + " · statut candidat, validation à confirmer"
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
@@ -2527,9 +2527,6 @@ function formatEntryBullet(e, includeExample = false) {
   const related = state.relatedAudioByStem.get(normalizeWord(e.soninke));
   if (related && related.length && !findAudioInfo(e.soninke)) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
-  }
-  if (includeExample && e.exemple_original) {
-    out += `*Note du corpus : ${extractCleanExample(e.exemple_original)}*\n\n`;
   }
   return out;
 }
