@@ -145,7 +145,7 @@ const assert = require("node:assert/strict");
     );
     assert.match(cancelDialogMessage, /Aperçu de la sauvegarde JSON/);
     assert.match(cancelDialogMessage, /1 nouvelle/);
-    assert.match(cancelDialogMessage, /\\n1 nouvelle/, "L’aperçu doit afficher les lignes séparément.");
+    assert.match(cancelDialogMessage, /\n1 nouvelle/, "L’aperçu doit afficher les lignes séparément.");
     assert.equal(
       await page.evaluate(() => localStorage.getItem("soninkegpt.anDutu.contributions.v1")),
       null,
