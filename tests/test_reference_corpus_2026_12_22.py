@@ -49,6 +49,26 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
         self.assertEqual(kafu["paradigm"], "(Kappa)")
         self.assertIn("résidu", kafu["notes"])
 
+
+    def test_additional_validated_lexicon_t_u_w_is_complete(self):
+        expected = {"lexicon_t": 87, "lexicon_u": 1, "lexicon_w": 37}
+        for section, count in expected.items():
+            self.assertEqual(len(self.corpus[section]), count, section)
+            for item in self.corpus[section]:
+                self.assertTrue(item["soninke"].strip())
+                self.assertIn("french", item)
+        self.assertEqual(self.corpus["lexicon_t"][0]["soninke"], "Ta")
+        self.assertEqual(self.corpus["lexicon_t"][1]["soninke"], "Ta")
+        self.assertEqual(self.corpus["lexicon_t"][39]["soninke"], "Texe")
+        self.assertEqual(self.corpus["lexicon_t"][40]["soninke"], "Texe")
+        self.assertEqual(self.corpus["lexicon_t"][50]["soninke"], "Timi")
+        self.assertEqual(self.corpus["lexicon_t"][51]["soninke"], "Timi")
+        self.assertEqual(self.corpus["lexicon_t"][53]["french"], "")
+        self.assertEqual(self.corpus["lexicon_t"][68]["soninke"], "Toxo")
+        self.assertEqual(self.corpus["lexicon_t"][69]["soninke"], "Toxo")
+        self.assertEqual(self.corpus["lexicon_w"][35]["soninke"], "Wuyi")
+        self.assertEqual(self.corpus["lexicon_w"][36]["soninke"], "Wuyi")
+
     def test_greetings_and_responses_are_present(self):
         greetings = self.corpus["greetings"]
         self.assertEqual(len(greetings["singular"]), 4)

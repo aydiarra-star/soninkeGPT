@@ -3590,7 +3590,7 @@ function flattenValidatedReferenceCorpus(corpus) {
     for (const item of section?.forms || []) add("conjugaison", item.soninke, item.french, section.label || "");
   }
   for (const item of corpus.lexicon_k || []) add("lexique-K", item.soninke, item.french, item.paradigm || "", { letter: "K" });
-  for (const letter of ["m", "n", "ny", "o", "p"]) {
+  for (const letter of ["m", "n", "ny", "o", "p", "t", "u", "w"]) {
     for (const item of corpus["lexicon_" + letter] || []) add("lexique-" + letter.toUpperCase(), item.soninke, item.french, item.paradigm || "", { letter: letter.toUpperCase() });
   }
   return records;
