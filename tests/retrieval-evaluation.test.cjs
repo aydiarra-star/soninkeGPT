@@ -48,8 +48,8 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(grammar.includes('Série longue') || grammar.includes('série longue'),
     'Le contexte doit inclure les faits grammaticaux, pas seulement le titre');
   const candidatePhrase = evaluate('buildLocalCorpusContext("Tu as mangé le riz").context');
-  assert(candidatePhrase.includes('à vérifier') || candidatePhrase.includes('candidat'),
-    'Une phrase issue d’une source non revalidée doit rester explicitement candidate');
+  assert(candidatePhrase.includes('source not independently revalidated'),
+    'Une phrase issue d’une source non revalidée doit conserver son statut candidat dans le contexte interne');
   console.log('Retrieval benchmark passed: ' + frenchToSoninke + ' French→Soninke + ' +
     soninkeToFrench + ' Soninke→French + 4 short-query routing + grammar + candidate abstention');
 })().catch(error => {
