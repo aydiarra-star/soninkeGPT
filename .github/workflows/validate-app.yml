@@ -14,6 +14,7 @@ on:
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -36,6 +37,7 @@ on:
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -70,6 +72,7 @@ jobs:
           node --check an-dutu.js
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
+          node --check tests/mobile-smoke.test.cjs
           node --check tests/academy.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
@@ -92,3 +95,20 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+
+      - name: Run real mobile browser interaction smoke tests
+        timeout-minutes: 5
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.57.0
+          if command -v google-chrome >/dev/null 2>&1; then
+            echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          elif command -v google-chrome-stable >/dev/null 2>&1; then
+            echo "CHROME_BIN=$(command -v google-chrome-stable)" >> "$GITHUB_ENV"
+          else
+            npx playwright install chromium
+          fi
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/mobile-smoke.test.cjs
