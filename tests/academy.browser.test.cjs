@@ -37,7 +37,14 @@ async function getAvailablePort() {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
+    // Keep this UI smoke independent from full-corpus download and indexing.
+    await page.route("**/data/**", route => route.fulfill({
+      status: 404,
+      contentType: "text/plain; charset=utf-8",
+      body: "Corpus intentionally omitted from the Academy UI smoke test."
+    }));
+    await page.goto(baseURL, { waitUntil: "commit" });
+    await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
     await page.locator("#menu-btn").click();
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
     await page.locator("#academy-btn").scrollIntoViewIfNeeded();
