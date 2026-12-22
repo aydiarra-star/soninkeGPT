@@ -127,7 +127,6 @@ jobs:
           node tests/ui.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
-          node tests/academy.browser.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Reject unapproved duplicate lexicon headwords
@@ -170,6 +169,7 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+          node tests/academy.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
