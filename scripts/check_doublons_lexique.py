@@ -1,113 +1,150 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Vérifie qu'aucune forme du lexique principal n'est en double.
+"""Audite les répétitions, homonymes et renvois du lexique sans détruire les sources.
 
-Deux entrées sont considérées comme le MÊME mot si leur forme coïncide après
-normalisation de la casse, des accents vocaliques, des traits d'union, des
-apostrophes et des numéros d'homonyme (`baabo1` → `baabo`). Les lettres
-propres au soninké (ñ, ŋ, ɲ, ɓ, ɗ, ƴ, ɛ, ɔ) restent distinctes : *segeñe*
-« ongle » et *segene* « monter » ne sont pas des doublons.
-
-Usage :
-    python3 scripts/check_doublons_lexique.py            # sortie lisible
-    python3 scripts/check_doublons_lexique.py --csv R    # export CSV
-    python3 scripts/check_doublons_lexique.py --strict   # code retour 1 si doublon
-
-Le contrôle porte à la fois sur la colonne `soninke` et sur la colonne
-`variantes` : une forme déjà listée comme variante ne doit pas être réintroduite
-comme entrée principale.
+Les répétitions exactes déjà documentées sont autorisées par identifiants dans
+data/source/lexique-repetitions-autorisees-2026-12-22.csv. Toute nouvelle
+répétition exacte non répertoriée fait échouer --strict. Les homonymes (même
+forme principale, gloses distinctes) sont rapportés séparément et conservés.
+Les anomalies structurelles (ID absent/dupliqué ou forme principale absente)
+font également échouer --strict.
 """
-
 from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
 LEXIQUE = Path("data/source/lexique-soninke-fr-base.csv")
-LOT_TW_SOURCE = "Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"
-LOT_TW_STATUS = "valide_par_referent_linguistique"
+ALLOWLIST = Path("data/source/lexique-repetitions-autorisees-2026-12-22.csv")
 
 
 def charger_cle():
-    """Réutilise la normalisation du script d'import (une seule définition)."""
     chemin = Path(__file__).with_name("import_extraction_sans_doublons.py")
     spec = importlib.util.spec_from_file_location("_imp", chemin)
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"Impossible de charger la normalisation : {chemin}")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module.cle
 
 
+def normaliser_glose(texte: str) -> str:
+    """Normalise une glose uniquement pour comparaison ; la source reste intacte."""
+    texte = unicodedata.normalize("NFD", str(texte or "").casefold())
+    caracteres = []
+    for caractere in texte:
+        if unicodedata.combining(caractere):
+            continue
+        caracteres.append(caractere if caractere.isalnum() else " ")
+    return re.sub(r"\s+", " ", "".join(caracteres)).strip()
+
+
+def charger_autorisations():
+    with ALLOWLIST.open(encoding="utf-8", newline="") as fichier:
+        rows = csv.DictReader(fichier, delimiter=";")
+        return {
+            (row["cle_normalisee"].strip(), frozenset(
+                identifiant.strip() for identifiant in row["identifiants"].split("|") if identifiant.strip()
+            ))
+            for row in rows
+        }
+
+
+def auditer(lignes, cle, autorisations):
+    par_forme = defaultdict(list)
+    anomalies = []
+    ids = set()
+    for numero, ligne in enumerate(lignes, start=2):
+        identifiant = (ligne.get("id") or "").strip()
+        tete = (ligne.get("soninke") or "").strip()
+        if not identifiant:
+            anomalies.append(f"ligne {numero}: identifiant absent")
+        elif identifiant in ids:
+            anomalies.append(f"ligne {numero}: identifiant dupliqué {identifiant}")
+        else:
+            ids.add(identifiant)
+        if not tete:
+            anomalies.append(f"ligne {numero}: forme principale absente")
+            continue
+        for forme in [tete, *(ligne.get("variantes") or "").split(",")]:
+            if forme and forme.strip():
+                par_forme[cle(forme)].append((identifiant, forme.strip(), tete, ligne))
+
+    repetitions_autorisees, repetitions_non_autorisees, homonymes, renvois = [], [], [], []
+    for cle_forme, occurrences in par_forme.items():
+        tetes = [item for item in occurrences if cle(item[2]) == cle_forme]
+        ids_tetes = {item[0] for item in tetes if item[0]}
+        if len(ids_tetes) > 1:
+            gloses = {normaliser_glose(item[3].get("francais", "")) for item in tetes}
+            if len(gloses) > 1:
+                homonymes.append((cle_forme, occurrences))
+            else:
+                autorisation = (cle_forme, frozenset(ids_tetes))
+                groupe = (cle_forme, occurrences)
+                if autorisation in autorisations:
+                    repetitions_autorisees.append(groupe)
+                else:
+                    repetitions_non_autorisees.append(groupe)
+        elif len({item[0] for item in occurrences if item[0]}) > 1:
+            renvois.append((cle_forme, occurrences))
+    return repetitions_autorisees, repetitions_non_autorisees, homonymes, renvois, anomalies
+
+
 def main(argv: list[str]) -> int:
     cle = charger_cle()
-    with LEXIQUE.open(encoding="utf-8", newline="") as fh:
-        lignes = [l for l in csv.DictReader(fh, delimiter=";") if l.get("id")]
+    with LEXIQUE.open(encoding="utf-8", newline="") as fichier:
+        lignes = list(csv.DictReader(fichier, delimiter=";"))
+    autorisations = charger_autorisations()
+    autorisees, non_autorisees, homonymes, renvois, anomalies = auditer(lignes, cle, autorisations)
 
-    par_forme = defaultdict(list)      # clé -> entrées qui portent cette forme
-    for ligne in lignes:
-        for forme in [ligne["soninke"], *(ligne.get("variantes") or "").split(",")]:
-            if forme and forme.strip():
-                par_forme[cle(forme)].append({
-                    "id": ligne["id"],
-                    "forme": forme.strip(),
-                    "soninke": ligne["soninke"],
-                    "francais": ligne.get("francais", "").strip(),
-                    "source": ligne.get("source", ""),
-                    "statut": ligne.get("statut", ""),
-                })
-
-    doublons, renvois = [], []
-    for k, occurrences in par_forme.items():
-        tete = [o for o in occurrences if cle(o["soninke"]) == k]   # forme principale
-        if len({o["id"] for o in tete}) > 1:
-            # Le lot T–W a été validé explicitement et contient plusieurs
-            # homonymes/sens distincts. Autoriser ces groupes uniquement si
-            # chaque entrée du lot porte la provenance et le statut attendus,
-            # qu'il n'existe au plus qu'une entrée antérieure, et que les
-            # gloses du lot ne sont pas dupliquées entre elles.
-            tete_uniques = list({o["id"]: o for o in tete}.values())
-            lot = [o for o in tete_uniques if o["source"] == LOT_TW_SOURCE]
-            anciennes = [o for o in tete_uniques if o["source"] != LOT_TW_SOURCE]
-            gloses_lot = [o["francais"].casefold().strip() for o in lot]
-            lot_t_w_valide = (
-                bool(lot) and
-                len(anciennes) <= 1 and
-                all(o["statut"] == LOT_TW_STATUS for o in lot) and
-                len(gloses_lot) == len(set(gloses_lot))
-            )
-            if not lot_t_w_valide:
-                doublons.append((k, occurrences))          # vraie duplication
-        elif len({o["id"] for o in occurrences}) > 1:
-            renvois.append((k, occurrences))               # mot en variante ailleurs
-
-    print(f"{len(lignes)} entrées, {len(par_forme)} formes distinctes.")
-    print(f"  doublons d'entrée (même mot principal) : {len(doublons)}")
-    print(f"  formes citées en variante dans une autre entrée : {len(renvois)} "
-          f"(renvois, pas des doublons)")
-    for k, occ in sorted(doublons):
-        details = " ; ".join(f'{o["id"]} ({o["forme"]})' for o in occ)
-        print(f"  ⚠ {k} → {details}")
+    print(f"{len(lignes)} entrées analysées.")
+    print(f"  répétitions identiques archivées et autorisées : {len(autorisees)}")
+    print(f"  répétitions identiques non autorisées : {len(non_autorisees)}")
+    print(f"  homonymes conservés (même forme, gloses distinctes) : {len(homonymes)}")
+    print(f"  formes citées en variante dans une autre entrée : {len(renvois)} (renvois)")
+    print(f"  anomalies structurelles : {len(anomalies)}")
+    for cle_forme, occurrences in sorted(non_autorisees):
+        details = " ; ".join(f"{identifiant} ({forme})" for identifiant, forme, _, _ in occurrences)
+        print(f"  ERREUR répétition non autorisée : {cle_forme} → {details}")
+    for anomalie in anomalies:
+        print(f"  ERREUR : {anomalie}")
     if "--tout" in argv:
-        for k, occ in sorted(renvois):
-            details = " ; ".join(f'{o["id"]} ({o["forme"]})' for o in occ)
-            print(f"  · {k} → {details}")
-
+        for cle_forme, occurrences in sorted(homonymes):
+            details = " ; ".join(f"{identifiant} ({forme})" for identifiant, forme, _, _ in occurrences)
+            print(f"  ≈ {cle_forme} → {details} (homonymes conservés)")
+        for cle_forme, occurrences in sorted(renvois):
+            details = " ; ".join(f"{identifiant} ({forme})" for identifiant, forme, _, _ in occurrences)
+            print(f"  · {cle_forme} → {details}")
     if "--csv" in argv:
-        sortie = Path(argv[argv.index("--csv") + 1])
+        index = argv.index("--csv")
+        if index + 1 >= len(argv):
+            print("ERREUR : --csv exige un chemin de sortie.", file=sys.stderr)
+            return 2
+        sortie = Path(argv[index + 1])
         sortie.parent.mkdir(parents=True, exist_ok=True)
-        with sortie.open("w", encoding="utf-8", newline="") as fh:
-            w = csv.writer(fh, delimiter=";")
-            w.writerow(["cle_normalisee", "identifiants", "formes"])
-            for k, occ in sorted(doublons + renvois):
-                w.writerow([k, " | ".join(o["id"] for o in occ),
-                            " | ".join(o["forme"] for o in occ)])
+        with sortie.open("w", encoding="utf-8", newline="") as fichier:
+            writer = csv.writer(fichier, delimiter=";")
+            writer.writerow(["type", "cle_normalisee", "identifiants", "formes", "gloses"])
+            for type_audit, groupes in (
+                ("repetition_autorisee", autorisees),
+                ("repetition_non_autorisee", non_autorisees),
+                ("homonyme", homonymes),
+                ("renvoi", renvois),
+            ):
+                for cle_forme, occurrences in sorted(groupes):
+                    writer.writerow([
+                        type_audit, cle_forme,
+                        " | ".join(item[0] for item in occurrences),
+                        " | ".join(item[1] for item in occurrences),
+                        " | ".join(item[3].get("francais", "") for item in occurrences),
+                    ])
         print(f"rapport : {sortie}")
-
-    if "--strict" in argv and doublons:
-        return 1
-    return 0
+    return 1 if "--strict" in argv and (non_autorisees or anomalies) else 0
 
 
 if __name__ == "__main__":
