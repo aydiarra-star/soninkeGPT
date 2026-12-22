@@ -32,6 +32,23 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
             self.assertTrue(item["soninke"].strip())
             self.assertTrue(item["french"].strip())
 
+    def test_additional_validated_lexicon_m_to_p_is_complete(self):
+        expected = {"lexicon_m": 32, "lexicon_n": 8, "lexicon_ny": 37, "lexicon_o": 2, "lexicon_p": 6}
+        for section, count in expected.items():
+            self.assertEqual(len(self.corpus[section]), count, section)
+            for item in self.corpus[section]:
+                self.assertTrue(item["soninke"].strip())
+                self.assertTrue(item["french"].strip())
+        self.assertEqual(self.corpus["lexicon_m"][8]["french"], "Réponse des hommes à une salutation")
+        self.assertEqual(self.corpus["lexicon_ny"][28]["soninke"], "Ñiine")
+        self.assertEqual(self.corpus["lexicon_ny"][29]["soninke"], "Ñiine")
+        self.assertEqual(self.corpus["lexicon_p"][2]["french"], "Prix du transport, du billet")
+
+    def test_kafu_cleaned_residual_is_preserved(self):
+        kafu = next(item for item in self.corpus["lexicon_k"] if item["soninke"] == "Kafu")
+        self.assertEqual(kafu["paradigm"], "(Kappa)")
+        self.assertIn("résidu", kafu["notes"])
+
     def test_greetings_and_responses_are_present(self):
         greetings = self.corpus["greetings"]
         self.assertEqual(len(greetings["singular"]), 4)

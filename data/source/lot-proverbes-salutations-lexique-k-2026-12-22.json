@@ -454,7 +454,8 @@
     {
       "soninke": "Kafu",
       "french": "Ajouter, additionner",
-      "paradigm": "(Kappa) r"
+      "paradigm": "(Kappa)",
+      "notes": "Le résidu « r » de la notation précédente est explicitement nettoyé dans la validation du 2026-12-22."
     },
     {
       "soninke": "Kala",
@@ -867,6 +868,423 @@
       "soninke": "Kuyi",
       "french": "Rêver, songer",
       "paradigm": "(Kuyini)"
+    }
+  ],
+  "lexicon_m": [
+    {
+      "soninke": "Ma",
+      "french": "Prédicatif du parfait négatif des verbes intransitifs"
+    },
+    {
+      "soninke": "Ma",
+      "french": "Jusqu'à, jusqu'à ce que"
+    },
+    {
+      "soninke": "Ma",
+      "french": "Ou"
+    },
+    {
+      "soninke": "Ma",
+      "french": "Mère",
+      "paradigm": "(a, mamu)"
+    },
+    {
+      "soninke": "Maama",
+      "french": "Remercier",
+      "paradigm": "(maamana)"
+    },
+    {
+      "soninke": "Maana",
+      "french": "Cause, sens, signification",
+      "paradigm": "(a, nu)"
+    },
+    {
+      "soninke": "Maaño",
+      "french": "Jeune marié(e)",
+      "paradigm": "(u, maanunu)"
+    },
+    {
+      "soninke": "Maaro",
+      "french": "Riz",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Maharaba",
+      "french": "Réponse des hommes à une salutation",
+      "notes": "La source comporte la coquille « bommes » ; forme française transmise corrigée en « hommes »."
+    },
+    {
+      "soninke": "Makka",
+      "french": "Maïs",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Makka",
+      "french": "La Mecque"
+    },
+    {
+      "soninke": "Malacce",
+      "french": "Acide (adjectif)",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Malla",
+      "french": "Serpent",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Manankunme",
+      "french": "Fonds de commerce",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Mande",
+      "french": "Se saouler",
+      "paradigm": "(mandene)"
+    },
+    {
+      "soninke": "Mange",
+      "french": "Aristocrate guerrier et juriste traditionnel",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Manjare",
+      "french": "Cauri",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Manne ?",
+      "french": "Quoi ?"
+    },
+    {
+      "soninke": "Mannime ?",
+      "french": "Combien"
+    },
+    {
+      "soninke": "Mara",
+      "french": "Garder, conserver",
+      "paradigm": "(marana)"
+    },
+    {
+      "soninke": "Mara",
+      "french": "Grenier",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Marafa",
+      "french": "Fusil",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Mare",
+      "french": "Commander",
+      "paradigm": "(marene)"
+    },
+    {
+      "soninke": "Masala",
+      "french": "Discuter, causer",
+      "paradigm": "(Masalana)"
+    },
+    {
+      "soninke": "Maxa",
+      "french": "Prédicatif de l'impératif négatif"
+    },
+    {
+      "soninke": "Maxafo",
+      "french": "Condiment",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Maxanbaane",
+      "french": "Célibataire",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Maxañetu",
+      "french": "Parer, orner, décorer",
+      "paradigm": "(maxañette)"
+    },
+    {
+      "soninke": "Mba",
+      "french": "Réponse abrégée des hommes à une salutation"
+    },
+    {
+      "soninke": "Me",
+      "french": "L'un l'autre"
+    },
+    {
+      "soninke": "Mene",
+      "french": "Exclamation : pas mal !"
+    },
+    {
+      "soninke": "Menjanne",
+      "french": "Ami",
+      "paradigm": "(n,u)"
+    }
+  ],
+  "lexicon_n": [
+    {
+      "soninke": "Ni",
+      "french": "Prédicatif nominal ou adjectival"
+    },
+    {
+      "soninke": "Nimisi",
+      "french": "Regretter",
+      "paradigm": "(nimisini)"
+    },
+    {
+      "soninke": "No",
+      "french": "Là-bas"
+    },
+    {
+      "soninke": "Nooge",
+      "french": "Gauche"
+    },
+    {
+      "soninke": "Noqqu",
+      "french": "Endroit",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Noxo",
+      "french": "Intérieur, ventre",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Nta",
+      "french": "Prédicatif nominal locatif négatif"
+    },
+    {
+      "soninke": "Nuxunne",
+      "french": "Nez",
+      "paradigm": "(n,nu)"
+    }
+  ],
+  "lexicon_ny": [
+    {
+      "soninke": "Ña",
+      "french": "Faire",
+      "paradigm": "(ñana)"
+    },
+    {
+      "soninke": "Ña",
+      "french": "Devenir",
+      "paradigm": "(ñana)"
+    },
+    {
+      "soninke": "Ña",
+      "french": "Postposition : à, dans, pour"
+    },
+    {
+      "soninke": "Ñaaga",
+      "french": "Solliciter",
+      "paradigm": "(ñaagana)"
+    },
+    {
+      "soninke": "Ñaage",
+      "french": "Quémander, mendier",
+      "paradigm": "(ñaagene)"
+    },
+    {
+      "soninke": "Ñaala",
+      "french": "Écrevisse",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Ñaali",
+      "french": "Briller",
+      "paradigm": "(aalini)"
+    },
+    {
+      "soninke": "Ñaame",
+      "french": "Inondation",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñaara",
+      "french": "Grand griot (de grande renommée)",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Ñaaxame",
+      "french": "Dîner, repas de la nuit",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Ñaaye",
+      "french": "Prince",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñaamari",
+      "french": "Autoriser",
+      "paradigm": "(ñaamarini)"
+    },
+    {
+      "soninke": "Ñaaña",
+      "french": "Frire",
+      "paradigm": "(ñaañana)"
+    },
+    {
+      "soninke": "Ñama",
+      "french": "Finir quelque chose",
+      "paradigm": "(ñamana)"
+    },
+    {
+      "soninke": "Ñame",
+      "french": "Se terminer, se finir",
+      "paradigm": "(ñamene)"
+    },
+    {
+      "soninke": "Ñange",
+      "french": "Caméléon",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñanto",
+      "french": "Scorpion",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Ñaralleve",
+      "french": "Escarpement le long du lit principal d'un fleuve",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñariñanne",
+      "french": "Laid",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Ñaxa",
+      "french": "Fête, noces",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Ñaxali",
+      "french": "Se réjouir",
+      "paradigm": "(ñaxalini)"
+    },
+    {
+      "soninke": "Ñaxamala",
+      "french": "Artisans, gens de caste",
+      "paradigm": "(a, nu)"
+    },
+    {
+      "soninke": "Ñaxami",
+      "french": "Changer, échanger",
+      "paradigm": "(ñaxanmi)"
+    },
+    {
+      "soninke": "Ñaxe",
+      "french": "Poisson",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Ñeru",
+      "french": "7"
+    },
+    {
+      "soninke": "Ñi",
+      "french": "Prédicatif de l'imparfait"
+    },
+    {
+      "soninke": "Ñi",
+      "french": "Trouver",
+      "paradigm": "(ñini)"
+    },
+    {
+      "soninke": "Ñiime",
+      "french": "Veine, nerf, racine",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñiine",
+      "french": "Souris",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñiine",
+      "french": "Terre, sol",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Ñogome",
+      "french": "Dromadaire",
+      "paradigm": "(n,o)"
+    },
+    {
+      "soninke": "Ñoomi",
+      "french": "Beignet",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Ñuno",
+      "french": "Pantalon",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Ñunqume",
+      "french": "Chat sauvage",
+      "paradigm": "(n, u)"
+    },
+    {
+      "soninke": "Ñuumu",
+      "french": "Être gourmand",
+      "paradigm": "(ñuumunu)"
+    },
+    {
+      "soninke": "Ñuuñu",
+      "french": "Gueule, museau",
+      "paradigm": "(u, nu)"
+    },
+    {
+      "soninke": "Ñuunuñgille",
+      "french": "« Longue gueule », surnom du crocodile",
+      "paradigm": "(i,u)"
+    }
+  ],
+  "lexicon_o": [
+    {
+      "soninke": "O",
+      "french": "Nous"
+    },
+    {
+      "soninke": "Orege",
+      "french": "Thé",
+      "paradigm": "(i,)"
+    }
+  ],
+  "lexicon_p": [
+    {
+      "soninke": "Paaka",
+      "french": "Poignard",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Paasandifo",
+      "french": "Fer à repasser",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Paasi",
+      "french": "Prix du transport, du billet",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Paasoporo",
+      "french": "Passeport",
+      "paradigm": "(o, nu)"
+    },
+    {
+      "soninke": "Ponti",
+      "french": "Pointe, clou",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Poole",
+      "french": "Élastique",
+      "paradigm": "(i,u)"
     }
   ]
 }
