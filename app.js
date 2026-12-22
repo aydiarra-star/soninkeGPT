@@ -5429,10 +5429,13 @@ async function init() {
 
   try {
     await state.dataReady;
+    console.info("SONINKEGPT_TRACE init:corpus-resolved");
 
     // Le corpus est chargé : rafraîchir les statuts de validation affichés
     renderFavorites();
+    console.info("SONINKEGPT_TRACE init:after-favorites");
     renderMessages();
+    console.info("SONINKEGPT_TRACE init:after-messages");
     if (document.documentElement) document.documentElement.dataset.corpusReady = "true";
   } catch (error) {
     if (document.documentElement) document.documentElement.dataset.corpusReady = "error";
