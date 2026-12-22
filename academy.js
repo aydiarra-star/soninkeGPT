@@ -1298,7 +1298,7 @@
     } catch {
       document.querySelectorAll(".modal-overlay.visible").forEach(node => node.classList.remove("visible"));
     }
-    if (typeof closeSidebar === "function") closeSidebar();
+    if (typeof closeSidebar === "function" && document.getElementById("sidebar")) closeSidebar();
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");
     const academyButton = $("#academy-btn");
