@@ -9,7 +9,7 @@ Date : 2026-12-18
 - Entrées uniques après suppression des répétitions exactes : 892
 - Déjà présentes avec glose identique : 108
 - Correspondances avec gloses/sens divergents, isolées pour arbitrage : 293
-- Nouvelles entrées candidates extraites et conservées dans `data/candidates/document-2026-12-18.csv` : 485, plus une troisième devinette restaurée depuis la page 23, ainsi que trois proverbes omis de la page 18 du document (486 au total).
+- Nouvelles entrées candidates extraites et conservées dans `data/candidates/document-2026-12-18.csv` : 485, plus une troisième devinette restaurée depuis la page 23, ainsi que trois proverbes omis de la page 18 du document (489 au total).
 - Entrées explicitement marquées « à vérifier / à préciser » : 22 (à recompter après revue complète du document)
 - Formes uniques sans audio exact identifié dans le manifeste historique et la mémoire vocale : 485
 - Premier lot de génération préparé dans la file existante : 100 formes (workflow OmniVoice avec voix de référence, après fusion de cette PR).
