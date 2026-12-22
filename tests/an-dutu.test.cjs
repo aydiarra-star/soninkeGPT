@@ -310,7 +310,7 @@ class FakeIndexedDB {
   const sourceLocalStorage=makeLocalStorage();
   const sourceDeviceDB=new FakeIndexedDB();
   const sourceRecord=anDutu.saveContribution(sourceLocalStorage,{
-    category:"memoire",title:"Souvenir transmis entre générations",
+    category:"recit",title:"Souvenir transmis entre générations",
     story:"Ce témoignage décrit une mémoire familiale conservée et transmise oralement.",
     place:"Kayes",period:"Années 1980",consent:true
   });
