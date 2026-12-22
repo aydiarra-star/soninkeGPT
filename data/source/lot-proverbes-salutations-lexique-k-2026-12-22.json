@@ -1,0 +1,872 @@
+{
+  "metadata": {
+    "id": "soninke-reference-batch-2026-12-22",
+    "language": "soninke",
+    "target_language": "fr",
+    "status": "validated_by_corpus_owner",
+    "validation": "L’utilisateur a explicitement confirmé : « J’ai tout validé ». Conserver les formes et explications fournies sans correction silencieuse.",
+    "source": "Transmission directe du référent linguistique dans ChatGPT",
+    "date": "2026-12-22",
+    "integration_note": "Corpus de référence structuré. Ne pas présenter les éléments comme audio-validés ; aucun audio n’est fourni dans ce lot."
+  },
+  "proverbs": [
+    {
+      "soninke": "Sege tunguro na ñiiñe maxansefe",
+      "french": "Monter sur la termitière et médire de la terre",
+      "explanation": "Médire de quelqu’un devant ses proches."
+    },
+    {
+      "soninke": "Na Alla toxo kanmu, Jeriniten lenmen n'ta sokkinxayen yigana",
+      "french": "Tant que Dieu demeurera au ciel, le lionceau ne mangera pas d’herbe."
+    },
+    {
+      "soninke": "Ñogome suguu naxa",
+      "french": "Un dromadaire parmi les chèvres",
+      "explanation": "Contraste de taille ou d’âge."
+    },
+    {
+      "soninke": "Maxa an kitte ro yitten do i koromen naxa",
+      "french": "Ne mets pas le doigt entre l’arbre et l’écorce",
+      "explanation": "Ne pas s’immiscer entre proches."
+    },
+    {
+      "soninke": "Kine gana yinbe ro angha, an ni bakka a da minne ?",
+      "french": "Si le crocodile te met le feu, comment te vengeras-tu ?"
+    },
+    {
+      "soninke": "Angha na kori an maa ya an na an maama ya sugunu",
+      "french": "À défaut de pouvoir téter ta mère, tu t’adresseras à ta grand-mère."
+    },
+    {
+      "soninke": "Toron ti dullunte yi",
+      "french": "Ventre affamé n’a pas d’oreilles."
+    },
+    {
+      "soninke": "Maxa an kittidun ñexen wara ti an taadun ñexe",
+      "french": "Ne lâche pas ce que tu tiens en main pour ce que tu as sous le pied."
+    },
+    {
+      "soninke": "Fare ga na an' danpu, an'xa ga na a danpu : xa su ña faru",
+      "french": "Si un âne te donne une ruade et que tu la lui rends, vous devenez tous deux des ânes."
+    },
+    {
+      "soninke": "Gurudan ga dalla wo dalla jin noxo, a ra nta ñaana kine.",
+      "french": "Un bout de bois a beau séjourner dans l’eau, il ne deviendra jamais caïman."
+    },
+    {
+      "soninke": "Furen ŋa na muxu i waxarindaano ŋa, a do mexe ña telle laaxara ya.",
+      "french": "Quand un cadavre se cache de ceux qui devaient lui faire le bain mortuaire, il partira souillé dans l’autre monde."
+    },
+    {
+      "soninke": "Lemine nta mareene mukkunin ri koota.",
+      "french": "Ce n’est pas en présence des étrangers qu’il faut éduquer l’enfant."
+    },
+    {
+      "soninke": "Ke ken ni Faatuma dag'an maa xiri.",
+      "french": "C’est Fatouma qui va appeler ta mère."
+    },
+    {
+      "soninke": "An faaba ga da doroke xob'an da, duruxoto an jiiba muuru aya.",
+      "french": "Si ton père t’achète un boubou, il faut chercher une poche pour ton boubou."
+    },
+    {
+      "soninke": "Lenme ni kitaabe ya, a facari daana n'i maa ya yi.",
+      "french": "L’enfant est un livre ; son explication vient de sa mère."
+    },
+    {
+      "soninke": "Dullinte nta sange tu.",
+      "french": "Un affamé ne connaît pas la plaisanterie."
+    },
+    {
+      "soninke": "Yaxarin xoritinte nt'i kiina banna walla.",
+      "french": "Une femme pressée ne voit pas la richesse de son mari."
+    },
+    {
+      "soninke": "Ko xa do jeegi fo ni gajaaga lella dinmun ŋa?",
+      "french": "Avec qui Djégui partage-t-il le tam-tam le soir de Gadiaga ?"
+    },
+    {
+      "soninke": "An yirankanpe nga da taaxe tox'an da, an xa na sikke tox'a da.",
+      "french": "Si quelqu’un te laisse un point de respect, il faut le lui rendre."
+    },
+    {
+      "soninke": "Taa wa kille, tancinte wa kille, koota baane m'i ga gemu kille ndi.",
+      "french": "Un pied sur le chemin, un serpent sur le chemin : un jour ils se rencontreront."
+    },
+    {
+      "soninke": "Kitte be ga kuyen kinni, ken yan fasu ke be ga kuyen gemundini.",
+      "french": "La main qui donne vaut mieux que celle qui reçoit."
+    },
+    {
+      "soninke": "Sere wa gulla n giriran tu, x'an t'a xenura tu.",
+      "french": "On sait d’où viennent les pierres, mais on ne sait pas où elles s’en vont."
+    },
+    {
+      "soninke": "Tuŋa nta danbe tu, x'a wa lensire tu.",
+      "french": "L’exil ne connaît pas de patronyme, mais il connaît un patriote."
+    },
+    {
+      "soninke": "Kanme kutini n'i falle toxu nigije nya maxa.",
+      "french": "Après la pluie, le beau temps."
+    },
+    {
+      "soninke": "Yugusire toxo n'a tee nya tangana.",
+      "french": "Un héros : il suffit de son nom pour garder son champ."
+    },
+    {
+      "soninke": "Lenme ga n'i maa xasen wari, a tini baaba d'i xaalisi bonondi ya.",
+      "french": "Si un enfant a vu sa mère veiller, il dit que son père a gâté son argent."
+    },
+    {
+      "soninke": "Xana ndo xanaare nta baana.",
+      "french": "Un ami n’est pas comme un ennemi."
+    },
+    {
+      "soninke": "Wurudu naa nsu binne ya ni.",
+      "french": "Toutes les vaches de la nuit sont noires."
+    },
+    {
+      "soninke": "Lenki renmu ya ni xunbene xirisun wa.",
+      "french": "Les enfants d’aujourd’hui sont les sages de demain."
+    },
+    {
+      "soninke": "Mukke nga d'i jaatigi fenta, a daga koota yan tinto.",
+      "french": "Si un hôte gifle son maître, son retour est proche."
+    },
+    {
+      "soninke": "Xaaxon ga na siro, mullen xa sirono ya.",
+      "french": "Si l’hivernage est bon, la saison fraîche sera bonne."
+    },
+    {
+      "soninke": "Xaaxon ga na siro, nigijen xa sirono ya.",
+      "french": "Si l’hivernage est bon, la rosée sera bonne."
+    },
+    {
+      "soninke": "Ba saqe di xallen kitta saqen ya.",
+      "french": "Le Grand Oisif a eu sa part sur son lit."
+    },
+    {
+      "soninke": "Ma damu jarinten walla, a wo niana, xa ma demu a toxo n'mukku ke ni hassi daxu ya.",
+      "french": "Je n’ai jamais vu le lion, c’est possible ; mais n’en avoir jamais entendu parler relève de la jalousie."
+    },
+    {
+      "soninke": "Nakaton fili yaani me tarana.",
+      "french": "Seules deux vaches grasses se lèchent mutuellement (= qui se ressemblent s’assemblent)."
+    },
+    {
+      "soninke": "Ucce gabe an na menenŋen futon kita.",
+      "french": "Il faut beaucoup de temps pour obtenir du couscous de menenŋe (sésame)."
+    }
+  ],
+  "expressions": [
+    {
+      "soninke": "Soninke renme an xanne safa/ jeûne soninké ecrit ta langue",
+      "continuation": "gelli a wuyiye gunne ke/",
+      "note": "Transcription conservée telle que fournie ; segmentation et sens détaillé non ajoutés."
+    }
+  ],
+  "vocabulary": [
+    {
+      "soninke": "benne",
+      "french": "Poêle à frire"
+    },
+    {
+      "soninke": "baara",
+      "french": "Paille (variété de paille qui sert à couvrir les toits)"
+    },
+    {
+      "soninke": "funse",
+      "french": "Grain ; bouton (bourgeon)"
+    },
+    {
+      "soninke": "bantara",
+      "french": "Manioc"
+    },
+    {
+      "soninke": "fotondi",
+      "french": "Faire des photos"
+    },
+    {
+      "soninke": "ÑANTO",
+      "french": "Le scorpion"
+    },
+    {
+      "soninke": "ÑAATU",
+      "french": "Le nom de ta grand-mère"
+    },
+    {
+      "soninke": "XARANŊE",
+      "french": "La lecture"
+    },
+    {
+      "soninke": "A YE ŊAALINI",
+      "french": "Ça brille"
+    },
+    {
+      "soninke": "ÑAŊA",
+      "french": "Ordure"
+    },
+    {
+      "soninke": "MISIIDE",
+      "french": "Mosquée"
+    },
+    {
+      "soninke": "XAASE",
+      "french": "Vieux"
+    },
+    {
+      "soninke": "JAASI",
+      "french": "Machette"
+    },
+    {
+      "soninke": "BUUSI",
+      "french": "Pipi, uriner, urine"
+    },
+    {
+      "soninke": "JEXE",
+      "french": "Mouton"
+    },
+    {
+      "soninke": "SAAXE",
+      "french": "La mère"
+    },
+    {
+      "soninke": "SUXUBA",
+      "french": "Le matin"
+    },
+    {
+      "soninke": "SEXIRAAXU",
+      "french": "La confiance"
+    },
+    {
+      "soninke": "XURAANA",
+      "french": "Le Coran"
+    },
+    {
+      "soninke": "XALIBE",
+      "french": "Stylo"
+    },
+    {
+      "soninke": "JOOXE",
+      "french": "La toilette"
+    }
+  ],
+  "greetings": {
+    "category": "Kuuñindu — les salutations régulières",
+    "singular": [
+      {
+        "soninke": "An wujomu",
+        "french": "Bonjour"
+      },
+      {
+        "soninke": "Kira jomu",
+        "french": "Bonjour (après-midi)"
+      },
+      {
+        "soninke": "Lella",
+        "french": "Bonsoir"
+      },
+      {
+        "soninke": "Sunka",
+        "french": "Bonsoir (pendant la nuit)"
+      }
+    ],
+    "plural": [
+      {
+        "soninke": "Xa wujomu",
+        "french": "Bonjour"
+      },
+      {
+        "soninke": "Xa kira (xa kira jomu)",
+        "french": "Bonjour (après-midi)"
+      },
+      {
+        "soninke": "Xa lella",
+        "french": "Bonsoir"
+      },
+      {
+        "soninke": "Xa sunka",
+        "french": "Bonsoir (pendant la nuit)"
+      }
+    ],
+    "response_heading": "Kuuñinden jaabi — la réponse de la salutation",
+    "irregular_questions": [
+      {
+        "soninke": "An moxo (an ne kan moxo) (an xubaare)",
+        "french": "Comment vas-tu ?"
+      },
+      {
+        "soninke": "Xori tooran nt’an ŋa (xori baasun nt’an ŋa)",
+        "french": "Tu n’as rien de mal ? (Tu vas bien ?)"
+      },
+      {
+        "soninke": "Kaadunkon moxo? Kaadunkon xubaare?",
+        "french": "Comment va la famille ?"
+      },
+      {
+        "soninke": "Leminun moxo",
+        "french": "Comment vont les enfants ?"
+      }
+    ],
+    "irregular_responses": [
+      {
+        "soninke": "Tooran nt’in ŋa (baasu nt’in ŋa)",
+        "french": "Je n’ai rien de mal."
+      },
+      {
+        "soninke": "Toora su nt’i ya",
+        "french": "Ils n’ont rien de mal."
+      }
+    ]
+  },
+  "conjugation": {
+    "heading": "Gollun yillande — conjugaison des verbes en soninké",
+    "past": {
+      "label": "Exemple fourni : yige",
+      "forms": [
+        {
+          "soninke": "in yige",
+          "french": "J’ai mangé"
+        },
+        {
+          "soninke": "an yige",
+          "french": "Tu as mangé"
+        },
+        {
+          "soninke": "a yige",
+          "french": "Il/elle a mangé"
+        },
+        {
+          "soninke": "o yige",
+          "french": "Nous avons mangé"
+        },
+        {
+          "soninke": "xa yige",
+          "french": "Vous avez mangé"
+        },
+        {
+          "soninke": "i yige",
+          "french": "Ils/elles ont mangé"
+        }
+      ]
+    },
+    "present_and_near_future": {
+      "label": "Golli joppante (golli kurunba) — présent et futur proche",
+      "forms": [
+        {
+          "soninke": "in we yigene",
+          "french": "Je mange (je mangerai)"
+        },
+        {
+          "soninke": "an we yigene",
+          "french": "Tu manges (tu mangeras)"
+        },
+        {
+          "soninke": "a ye yigene",
+          "french": "Il/elle mange (il/elle mangera)"
+        },
+        {
+          "soninke": "o ye yigene",
+          "french": "Nous mangeons (nous mangerons)"
+        },
+        {
+          "soninke": "xa ye yigene",
+          "french": "Vous mangez (vous mangerez)"
+        },
+        {
+          "soninke": "i ye yigene",
+          "french": "Ils/elles mangent (ils/elles mangeront)"
+        }
+      ]
+    }
+  },
+  "lexicon_k": [
+    {
+      "soninke": "Ka",
+      "french": "Maison, concession de famille étendue",
+      "paradigm": "(a, kaanu)"
+    },
+    {
+      "soninke": "Ka",
+      "french": "Appellation de l’oncle, abréviation de Kaawu"
+    },
+    {
+      "soninke": "Ka",
+      "french": "Injurer",
+      "paradigm": "(Kana)"
+    },
+    {
+      "soninke": "Kaaduuro",
+      "french": "Zéro"
+    },
+    {
+      "soninke": "Kaafa",
+      "french": "Sabre",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Kaafiri",
+      "french": "Impie",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Kaane",
+      "french": "Devant, avant"
+    },
+    {
+      "soninke": "Kaara",
+      "french": "Côté",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kaara",
+      "french": "Chez"
+    },
+    {
+      "soninke": "Kaawa",
+      "french": "Sécher",
+      "paradigm": "(kaawana)"
+    },
+    {
+      "soninke": "Kaayiti",
+      "french": "Papier",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Kaba",
+      "french": "Interdire",
+      "paradigm": "(Kabana)"
+    },
+    {
+      "soninke": "Kabu",
+      "french": "9"
+    },
+    {
+      "soninke": "Kacce",
+      "french": "Corde",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kafo",
+      "french": "Association",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Kafu",
+      "french": "Ajouter, additionner",
+      "paradigm": "(Kappa) r"
+    },
+    {
+      "soninke": "Kala",
+      "french": "Mode"
+    },
+    {
+      "soninke": "Kalle",
+      "french": "La mort"
+    },
+    {
+      "soninke": "Kallengora",
+      "french": "Cousin, parent à plaisanterie",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kallu",
+      "french": "Beau-parent ou gendre",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Kama",
+      "french": "Patron, maître",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Kame",
+      "french": "100"
+    },
+    {
+      "soninke": "Kan ?",
+      "french": "Quel ?"
+    },
+    {
+      "soninke": "Kanbe",
+      "french": "Dent",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kanbu",
+      "french": "Croquer",
+      "paradigm": "(kanbunu)"
+    },
+    {
+      "soninke": "Kande",
+      "french": "Panier",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kanjaane",
+      "french": "Lapin",
+      "paradigm": "(Kanjan,u)"
+    },
+    {
+      "soninke": "Kanme",
+      "french": "Pluie",
+      "paradigm": "(Kan,u)"
+    },
+    {
+      "soninke": "Kanmu",
+      "french": "En haut"
+    },
+    {
+      "soninke": "Kanne",
+      "french": "Or",
+      "paradigm": "(Kan,u)"
+    },
+    {
+      "soninke": "Kanpe",
+      "french": "Aile",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kany",
+      "french": "Avoir peur",
+      "paradigm": "(Kanna)"
+    },
+    {
+      "soninke": "Kappallenma",
+      "french": "Compagnon",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kara",
+      "french": "Mourir",
+      "paradigm": "(Kalla)"
+    },
+    {
+      "soninke": "Karago",
+      "french": "5"
+    },
+    {
+      "soninke": "Karakataane",
+      "french": "Rhinocéros",
+      "paradigm": "(Karakatan,u)"
+    },
+    {
+      "soninke": "Karankare",
+      "french": "Jambe",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kare",
+      "french": "Traverser",
+      "paradigm": "(Karene)"
+    },
+    {
+      "soninke": "Kari",
+      "french": "Tuer",
+      "paradigm": "(Karini)"
+    },
+    {
+      "soninke": "Kasappe",
+      "french": "Épais, costaud, énorme",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Katu",
+      "french": "Frapper",
+      "paradigm": "(katta)"
+    },
+    {
+      "soninke": "Katu",
+      "french": "Réussir",
+      "paradigm": "(katta)"
+    },
+    {
+      "soninke": "Ke",
+      "french": "Celui-ci, ce, cette",
+      "paradigm": "(..,Ku)"
+    },
+    {
+      "soninke": "Ken",
+      "french": "Celui-là, ce, cette",
+      "paradigm": "(,Kun)"
+    },
+    {
+      "soninke": "Kengele",
+      "french": "Pintade",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Keti ?",
+      "french": "Est-ce que ?"
+    },
+    {
+      "soninke": "Kiide",
+      "french": "Baobab",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kiilu",
+      "french": "Esprit",
+      "paradigm": "(u,)"
+    },
+    {
+      "soninke": "Kiina",
+      "french": "Mari",
+      "paradigm": "(a,emu)"
+    },
+    {
+      "soninke": "Kiine",
+      "french": "Mari (terme de respect)"
+    },
+    {
+      "soninke": "Kiiti",
+      "french": "Juger",
+      "paradigm": "(kiitini)"
+    },
+    {
+      "soninke": "Kille",
+      "french": "Chemin",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kine",
+      "french": "Crocodile",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kinge",
+      "french": "Branche",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kini",
+      "french": "Donner",
+      "paradigm": "(Kinni)"
+    },
+    {
+      "soninke": "Kinnu",
+      "french": "Foyer",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Kiñe",
+      "french": "Arriver",
+      "paradigm": "(kinene)"
+    },
+    {
+      "soninke": "Kira",
+      "french": "Passer la journée",
+      "paradigm": "(Kirana)"
+    },
+    {
+      "soninke": "Kisima",
+      "french": "Grand-père",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Kisimare",
+      "french": "Petit-fils ou petite-fille",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kita",
+      "french": "Obtenir",
+      "paradigm": "(kitta)"
+    },
+    {
+      "soninke": "Kitaabe",
+      "french": "Livre",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kitte",
+      "french": "Bras + main",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kiye",
+      "french": "Soleil"
+    },
+    {
+      "soninke": "Kiye",
+      "french": "Pastèque"
+    },
+    {
+      "soninke": "Ko ?",
+      "french": "Qui ?"
+    },
+    {
+      "soninke": "Ko",
+      "french": "Dire",
+      "paradigm": "(Koo)"
+    },
+    {
+      "soninke": "Kobi",
+      "french": "Beau-frère : époux de la sœur ; belle-sœur : femme du frère (impliquant un rapport de plaisanterie)",
+      "paradigm": "(i,nu)"
+    },
+    {
+      "soninke": "Kocce",
+      "french": "Caillou",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kome",
+      "french": "Captif, esclave",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Konbe",
+      "french": "Sein, mamelle",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Konko",
+      "french": "Frapper (à une porte par ex.)",
+      "paradigm": "(Konkono)"
+    },
+    {
+      "soninke": "Konpe",
+      "french": "Chambre, bâtiment",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Konto",
+      "french": "Manquer",
+      "paradigm": "(kontono)"
+    },
+    {
+      "soninke": "Konimoxo",
+      "french": "Prononciation",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Koota",
+      "french": "Jour, date",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kora",
+      "french": "Hangar à palabre",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kore",
+      "french": "Ménage, cellule familiale",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kori",
+      "french": "Échouer, manquer",
+      "paradigm": "(Koriri)"
+    },
+    {
+      "soninke": "Koroosi",
+      "french": "Surveiller, faire attention",
+      "paradigm": "(Koroosini)"
+    },
+    {
+      "soninke": "Kotolle",
+      "french": "Coton",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kuddu",
+      "french": "Cuiller à métal",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Kuddullenme",
+      "french": "Petite cuiller à métal",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Kufune",
+      "french": "Bonnet, chapeau, coiffure",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Kuma",
+      "french": "Flamme",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kumi",
+      "french": "S’allumer",
+      "paradigm": "(Kumini)"
+    },
+    {
+      "soninke": "Kumu",
+      "french": "Allumer",
+      "paradigm": "(kunmu)"
+    },
+    {
+      "soninke": "Kundu",
+      "french": "Ainsi"
+    },
+    {
+      "soninke": "Kunke",
+      "french": "Épaule",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Kunne",
+      "french": "Trou, ravin, crevasse",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kunto",
+      "french": "Clitoris",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Kure",
+      "french": "Guerre",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Kufure",
+      "french": "Grand chapeau de paille",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kuttu",
+      "french": "Le reste, les autres"
+    },
+    {
+      "soninke": "Kutu",
+      "french": "Couper",
+      "paradigm": "(Kutunu)"
+    },
+    {
+      "soninke": "Kuume",
+      "french": "Échassier : marabout (?)",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kuuru",
+      "french": "Se taire",
+      "paradigm": "(Kuurunu)"
+    },
+    {
+      "soninke": "Kuuse",
+      "french": "Estomac",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Kuuto",
+      "french": "Varan",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Kuyi",
+      "french": "Offrir",
+      "paradigm": "(Kuyini)"
+    },
+    {
+      "soninke": "Kuyi",
+      "french": "Rêver, songer",
+      "paradigm": "(Kuyini)"
+    }
+  ]
+}
