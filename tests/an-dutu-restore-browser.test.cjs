@@ -41,6 +41,9 @@ const assert = require("node:assert/strict");
       contentType: "application/javascript; charset=utf-8",
       body: `
         document.addEventListener("DOMContentLoaded", () => {
+          if (!window.SoninkeAnDutu || !window.SoninkeAnDutu.init(document)) {
+            throw new Error("An Dutu runtime could not initialize its real DOM form.");
+          }
           const menu = document.querySelector("#menu-btn");
           const sidebar = document.querySelector("#sidebar");
           const openButton = document.querySelector("#an-dutu-btn");
