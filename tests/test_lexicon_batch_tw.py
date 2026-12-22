@@ -21,14 +21,17 @@ def batch_rows():
 
 
 class ApprovedTWBatchTests(unittest.TestCase):
-    def test_all_123_non_duplicate_rows_are_imported_and_validated(self):
+    def test_all_124_non_duplicate_rows_are_imported_and_validated(self):
         rows = batch_rows()
-        self.assertEqual(len(rows), 123)
+        self.assertEqual(len(rows), 124)
         self.assertEqual(
             [row["id"] for row in rows],
-            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702) if number != 5630],
+            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702)],
         )
         self.assertTrue(all(row["statut"] == BATCH_STATUS for row in rows))
+        unhun = next(row for row in rows if row["soninke"] == "Unhun")
+        self.assertEqual(unhun["francais"], "Murmure d'approbation dans une réunion")
+        self.assertEqual(unhun["id"], "SNK-LEX-5630")
 
     def test_homonyms_and_distinct_senses_are_preserved(self):
         by_word = {}
