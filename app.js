@@ -264,12 +264,7 @@ function indexedSoninkeMatches(kind, form) {
   const indexes = state.attestationIndexes;
   if (!indexes || indexes.entriesLength !== state.entries.length ||
       indexes.samplesLength !== state.samples.length) {
-    state.grammarRules = Array.isArray(grammarPayload?.rules) ? grammarPayload.rules.filter((rule) =>
-    rule && typeof rule.id === "string" && typeof rule.title === "string" &&
-    Array.isArray(rule.terms) && Array.isArray(rule.facts) && rule.facts.every((fact) => typeof fact === "string")
-  ) : [];
-  console.info("[SoninkeGPT startup] grammar rules indexed", state.grammarRules.length);
-  buildAttestationIndexes();
+    buildAttestationIndexes();
   }
   const currentIndexes = state.attestationIndexes;
   if (!indexes) {
@@ -4869,6 +4864,11 @@ async function loadAllData() {
     }
     state.samples = parsedSamples;
   }
+  state.grammarRules = Array.isArray(grammarPayload?.rules) ? grammarPayload.rules.filter((rule) =>
+    rule && typeof rule.id === "string" && typeof rule.title === "string" &&
+    Array.isArray(rule.terms) && Array.isArray(rule.facts) && rule.facts.every((fact) => typeof fact === "string")
+  ) : [];
+  console.info("[SoninkeGPT startup] grammar rules indexed", state.grammarRules.length);
   buildAttestationIndexes();
   console.info("[SoninkeGPT startup] samples indexed", state.samples.length, Math.round(Date.now() - startupStartedAt), "ms");
 
