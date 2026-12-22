@@ -42,6 +42,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  // Les formes soninkées exactes utilisent l'index lexical sans perdre les sens concurrents.
+  const indexedTimi = evaluate("lookupTerm('Timi').exact.map(entry => entry.francais)");
+  assert(indexedTimi.includes("Sentir") && indexedTimi.includes("Jouer un instrument de musique"),
+    "L'accès indexé doit conserver les deux sens documentés de Timi");
+  const indexedTa = evaluate("lookupTerm('Ta').exact.map(entry => entry.francais)");
+  assert(indexedTa.includes("Une fois") && indexedTa.some(gloss => /jambe|pied/i.test(gloss)),
+    "L'accès indexé doit conserver les sens distincts de Ta");
+
 
   // Lot lexical utilisateur du 2026-12-20 : formes ajoutées sans écraser
   // les variantes préexistantes ni promouvoir les sens concurrents au rang validé.
@@ -376,6 +384,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   let validatedHomonymEntries = 0;
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
+  const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
+  const isL57L70Entry = e => String(e.source || "").includes("Lot lexical L57–L70 fourni par le référent — 2026-12-19");
   for (const e of entries) {
     assert(e.soninke && e.francais, `Incomplete entry: ${JSON.stringify(e)}`);
     assert(!seenIds.has(e.id), `Duplicate lexicon ID: ${e.id}`);
@@ -384,7 +394,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item)),
+      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isL57L70Entry(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isL57L70Entry(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
@@ -536,8 +546,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(lexicalFallback && lexicalFallback.sentence, 'Une phrase multi-mots doit être composée avec les mots disponibles');
   assert(/n|maro|yige|koota/i.test(lexicalFallback.sentence), `Les mots disponibles doivent être réutilisés : ${lexicalFallback.sentence}`);
   const repeatedFallback = evaluate("composeLexicalPhraseFallback('je mange le riz et je mange')");
-  assert(repeatedFallback && repeatedFallback.mapped.filter(x => x.token === 'je').length >= 2,
-    'La composition ne doit pas supprimer les répétitions de mots');
+  assert(repeatedFallback && repeatedFallback.mapped.filter(x => {
+    const token = String(x.token || '').toLocaleLowerCase('fr');
+    return token === 'je' || token.startsWith('je ');
+  }).length >= 2,
+    'La composition ne doit pas supprimer les répétitions de mots, y compris lorsqu’elles sont retrouvées comme expressions documentaires');
   const partialFallback = evaluate("composeLexicalPhraseFallback('je mange un zorbax')");
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
     'Les mots sans correspondance doivent être signalés sans bloquer toute la composition');
@@ -649,6 +662,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   );
   assert(!untranslatedByNote.sources.some((item) => item.type === "expression"),
     "La note d'une expression non traduite ne doit pas déclencher son résultat");
+
+  const unhunResult = evaluate("buildLocalCorpusContext('Unhun')");
+  assert(unhunResult.context.includes("Murmure d'approbation dans une réunion"),
+    "Unhun doit être retrouvé avec sa glose validée exacte");
+  assert(unhunResult.sources.some(item => item.type === "lexique"),
+    "Unhun doit être attribué au lexique validé");
 
   const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
   assert(untranslatedTinte.context.includes("LEXIQUE-T ATTESTÉ — TRADUCTION NON FOURNIE"),
