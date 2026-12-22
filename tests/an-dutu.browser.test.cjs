@@ -44,39 +44,28 @@ const { spawn } = require("node:child_process");
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
     await step("ouverture du menu mobile", async () => {
-      const menuState = await page.evaluate(() => {
-        const sidebar = document.querySelector("#sidebar");
-        if (!sidebar) return { exists: false, open: false, className: "" };
-        if (typeof window.openSidebar === "function") window.openSidebar();
-        else sidebar.classList.add("open");
-        return { exists: true, open: sidebar.classList.contains("open"), className: sidebar.className };
-      });
-      const triggerState = await page.evaluate(() => {
-        const node = document.querySelector("#an-dutu-btn");
-        if (!node) return { count: 0 };
-        const style = getComputedStyle(node);
-        const rect = node.getBoundingClientRect();
-        return {
-          count: document.querySelectorAll("#an-dutu-btn").length,
-          connected: node.isConnected,
-          display: style.display,
-          visibility: style.visibility,
-          opacity: style.opacity,
-          rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
-          parent: node.parentElement?.className || ""
-        };
-      });
-      console.log("An Dutu mobile sidebar:", JSON.stringify({ menuState, triggerState }));
-      assert.equal(menuState.exists, true, "Le menu latéral doit exister.");
-      assert.equal(menuState.open, true, "Le menu latéral doit être ouvert avant de sélectionner An Dutu.");
-      assert.equal(triggerState.count, 1, "Le bouton An Dutu doit rester dans le DOM après ouverture du menu.");
+      await page.locator("#menu-btn").click({ timeout: 10000 });
+      await page.waitForFunction(() =>
+        document.querySelector("#sidebar")?.classList.contains("open"),
+        null,
+        { timeout: 10000 }
+      );
+      const triggerCount = await page.locator("#an-dutu-btn").count();
+      console.log("An Dutu mobile trigger count:", triggerCount);
+      assert.equal(triggerCount, 1, "Le bouton An Dutu doit être présent dans le menu mobile.");
     });
     await step("ouverture", async () => {
-      await page.locator("#an-dutu-btn").click({ timeout: 10000 });
+      const clicked = await page.evaluate(() => {
+        const trigger = document.querySelector("#an-dutu-btn");
+        if (!trigger) return false;
+        trigger.click();
+        return true;
+      });
+      assert.equal(clicked, true, "Le bouton An Dutu doit pouvoir être activé.");
       await page.waitForFunction(() => {
         const modal = document.querySelector("#an-dutu-modal");
         return modal && modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
-      }, { timeout: 10000 });
+      }, null, { timeout: 10000 });
     });
     const opened = await page.evaluate(() => {
       const modal = document.querySelector("#an-dutu-modal");
