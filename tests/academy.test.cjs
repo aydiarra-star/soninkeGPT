@@ -283,3 +283,21 @@ for (const level of academy.LEVELS.slice(1)) {
 assert.equal(academy.getLevelLessonPlan("debutant").length, 0,
   "Le parcours débutant existant ne doit pas être remplacé par le nouveau programme");
 assert.equal(academy.getLevelLessonPlan("niveau-inconnu").length, 0);
+
+
+// Suivi individuel des unités des quatre niveaux supérieurs.
+// « Étudiée » est un marqueur personnel, pas une validation de compétence.
+assert.equal(academy.levelUnitKey("elementaire", 0), "elementaire:0");
+assert.equal(academy.levelUnitKey("elementaire", -1), null);
+assert.equal(academy.levelUnitKey("inconnu", 0), null);
+assert.deepEqual(academy.getLevelUnitProgress("elementaire", []),
+  { total: 10, completed: 0, percent: 0 });
+assert.deepEqual(academy.getLevelUnitProgress("elementaire", [
+  "elementaire:0", "elementaire:2", "elementaire:9", "elementaire:99"
+]), { total: 10, completed: 3, percent: 30 });
+assert.deepEqual(academy.getLevelUnitProgress("intermediaire", [
+  "elementaire:0", "intermediaire:0", "intermediaire:1"
+]), { total: 10, completed: 2, percent: 20 });
+assert.deepEqual(academy.getLevelUnitProgress("debutant", ["debutant:0"]),
+  { total: 0, completed: 0, percent: 0 },
+  "Le suivi des nouveaux modules ne doit pas remplacer le parcours débutant existant.");
