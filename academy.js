@@ -783,12 +783,13 @@
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
-      if (!form || !french || seen.has(key(form)) || !academyEntryStatusEligible(entry)) continue;
+      const itemKey = `${key(form)}::${key(french)}`;
+      if (!form || !french || seen.has(itemKey) || !academyEntryStatusEligible(entry)) continue;
       if (typeof attest === "function") {
         const proof = attest(form);
         if (!proof || Number(proof.rank) < 3 || proof.level === "review" || proof.level === "unknown" || proof.level === "excluded") continue;
       }
-      seen.add(key(form));
+      seen.add(itemKey);
       eligible.push({
         form, french, category: String(entry.categorie || "vocabulaire"),
         level: classifyEntry(entry, assignments.get(String(entry.id))), source: "corpus"
