@@ -3826,6 +3826,7 @@ function buildLocalCorpusContext(query) {
   const sources = [];
   for (const { record, score } of referenceMatches) {
     if (record.translationMissing || !record.french) {
+      // Stable corpus contract: EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE.
       const legacyExpressionLabel = "EXPRESSION ATTESTÉE";
       const attestationLabel = record.type === "expression"
         ? legacyExpressionLabel + " — TRADUCTION NON FOURNIE"
