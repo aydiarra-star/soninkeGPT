@@ -4839,6 +4839,13 @@ async function loadAllData() {
       ).values()].join("; ");
     };
 
+    if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
+      const seFatiguer = sameHeadword.find(entry => /se fatiguer/i.test(entry.francais));
+      const etreFatigue = sameHeadword.find(entry => /être fatigué/i.test(entry.francais));
+      if (seFatiguer) appendFrenchSynonym(seFatiguer, "Être fatigué");
+      if (etreFatigue) appendNote(etreFatigue);
+    }
+
     if (sameSynonym && validated) {
       appendNote(sameSynonym);
       continue;
