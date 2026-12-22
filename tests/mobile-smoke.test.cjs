@@ -1,5 +1,18 @@
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
+const { spawn } = require("node:child_process");
+const net = require("node:net");
+
+async function getAvailablePort() {
+  return new Promise((resolve, reject) => {
+    const probe = net.createServer();
+    probe.once("error", reject);
+    probe.listen(0, "127.0.0.1", () => {
+      const port = probe.address().port;
+      probe.close(error => error ? reject(error) : resolve(port));
+    });
+  });
+}
 
 (async () => {
   const withTimeout = (promise, ms, label) => new Promise((resolve, reject) => {
@@ -9,16 +22,37 @@ const assert = require("node:assert/strict");
       error => { clearTimeout(timer); reject(error); },
     );
   });
-  console.log("mobile-smoke: launching Chromium");
-  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 20000, "Chromium launch");
-  console.log("mobile-smoke: Chromium launched");
-  const page = await withTimeout(browser.newPage({
+  let browser;
+  let server;
+  let baseURL = process.env.BASE_URL || "";
+  try {
+    if (!baseURL) {
+      const port = await getAvailablePort();
+      baseURL = "http://127.0.0.1:" + port + "/";
+      server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
+      let ready = false;
+      for (let attempt = 0; attempt < 40; attempt += 1) {
+        try {
+          const response = await fetch(baseURL);
+          if (response.ok) {
+            const html = await response.text();
+            if (/id="message-input"/.test(html) && /id="an-dutu-btn"/.test(html)) { ready = true; break; }
+          }
+        } catch {}
+        await new Promise(resolve => setTimeout(resolve, 250));
+      }
+      assert.ok(ready, "The mobile smoke static server must serve the expected application.");
+    }
+    console.log("mobile-smoke: launching Chromium");
+    browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 20000, "Chromium launch");
+    console.log("mobile-smoke: Chromium launched");
+    const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,
     hasTouch: true,
   }), 15000, "new page");
-  console.log("mobile-smoke: page created");
+    console.log("mobile-smoke: page created");
   page.setDefaultTimeout(8000);
   page.setDefaultNavigationTimeout(15000);
   const pageErrors = [];
@@ -30,7 +64,7 @@ const assert = require("node:assert/strict");
 
   try {
     await page.emulateMedia({ media: "screen" });
-    await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
+    await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
     // Wait for the app's local modules and visible composer, not the optional
     // remote corpus: An Dutu must remain testable even while corpus loading is pending.
@@ -156,6 +190,7 @@ const assert = require("node:assert/strict");
       new Promise(resolve => setTimeout(resolve, 5000)),
     ]);
     if (!closed) process.exit(process.exitCode || 1);
+    if (server) server.kill("SIGTERM");
   }
 })().catch(error => {
   console.error(error);
