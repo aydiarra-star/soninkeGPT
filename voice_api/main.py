@@ -54,7 +54,6 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
     corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
-    # References must be real records returned by the caller's retrieval layer.
     web_search: bool = False
 
 
@@ -98,7 +97,8 @@ def chat(request: ChatRequest):
             "Si une phrase exacte n'existe pas et qu'aucune règle grammaticale attestée ne permet de la "
             "composer, donne les mots attestés séparément, nomme les éléments manquants et dis clairement "
             "que la phrase complète n'est pas confirmée. Ne présente jamais une phrase composée comme "
-            "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
+            "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. "
+            "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Réponds en français pour l'explication et demande une validation humaine si nécessaire."
         )
     elif request.mode == "culture_history":
