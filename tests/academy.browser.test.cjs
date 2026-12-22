@@ -38,11 +38,9 @@ async function getAvailablePort() {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     // Keep this UI smoke independent from full-corpus download and indexing.
-    await page.route("**/data/**", route => route.fulfill({
-      status: 404,
-      contentType: "text/plain; charset=utf-8",
-      body: "Corpus intentionally omitted from the Academy UI smoke test."
-    }));
+    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    await page.route("**/data/**", emptyCorpusResponse);
+    await page.route("**/reports/**", emptyCorpusResponse);
     await page.goto(baseURL, { waitUntil: "commit" });
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
     await page.locator("#menu-btn").click();
