@@ -65,11 +65,9 @@ async function getAvailablePort() {
     await page.emulateMedia({ media: "screen" });
     // This smoke covers navigation and local UI, not corpus throughput. Avoid
     // downloading and synchronously indexing the complete lexicon in Chromium.
-    await page.route("**/data/**", route => route.fulfill({
-      status: 404,
-      contentType: "text/plain; charset=utf-8",
-      body: "Corpus intentionally omitted from the mobile UI smoke test."
-    }));
+    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    await page.route("**/data/**", emptyCorpusResponse);
+    await page.route("**/reports/**", emptyCorpusResponse);
     await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
