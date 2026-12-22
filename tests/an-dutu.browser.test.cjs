@@ -69,7 +69,7 @@ const { spawn } = require("node:child_process");
     const progressWorks = await page.evaluate(() => {
       const button = document.querySelector('#an-dutu-modal [data-an-dutu-read="assouan-nubie"]');
       const label = document.querySelector("#an-dutu-progress-label")?.innerText || "";
-      return button?.getAttribute("aria-pressed") === "true" && /1\\s*\\/\\s*10/.test(label);
+      return button?.getAttribute("aria-pressed") === "true" && /1\s*\/\s*10/.test(label);
     });
     assert.equal(progressWorks, true);
 
