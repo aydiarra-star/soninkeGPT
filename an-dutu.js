@@ -603,7 +603,10 @@
       readIds=readIds.includes(id)?readIds.filter(value=>value!==id):[...readIds,id];
       readIds=saveProgress(doc.defaultView&&doc.defaultView.localStorage,readIds);render();
     });
-    render();initializedDocuments.add(doc);return true;
+    render();
+    if(doc.documentElement) doc.documentElement.dataset.anDutuReady="true";
+    initializedDocuments.add(doc);
+    return true;
   }
   return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
 });
