@@ -50,6 +50,12 @@ async function getAvailablePort() {
     page.setDefaultTimeout(10000);
     page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
+    const scriptResponses = [];
+    page.on("response", response => {
+      if (/\.(?:js|html)(?:\?|$)/i.test(response.url())) {
+        scriptResponses.push({ url: response.url(), status: response.status() });
+      }
+    });
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_") || message.text().includes("SONINKEGPT_TRACE")) console.log("An Dutu browser trace:", message.text()); });
@@ -95,13 +101,19 @@ async function getAvailablePort() {
         assert.equal(startup.appReady, "true", "L'interface doit être prête avant le corpus : " + JSON.stringify(startup));
       });
     } catch (error) {
-      const diagnostics = await page.evaluate(() => ({
-        readyState: document.readyState,
-        appReady: document.documentElement.dataset.appReady || null,
-        corpusReady: document.documentElement.dataset.corpusReady || null,
-        appPresent: Boolean(document.querySelector("#app")),
-        scriptStates: [...document.scripts].map(script => ({ src: script.src, ready: script.readyState || "defer" }))
-      }));
+      const diagnostics = { scriptResponses: [...scriptResponses] };
+      try {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("DOM.enable");
+        const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
+        for (const selector of ["#app", "#message-input", "#an-dutu-modal", "#an-dutu-btn"]) {
+          const result = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector });
+          diagnostics[selector] = result.nodeId;
+        }
+        await cdp.detach();
+      } catch (cdpError) {
+        diagnostics.cdpError = cdpError.message;
+      }
       console.error("An Dutu startup diagnostics:", JSON.stringify({ diagnostics, pageErrors }, null, 2));
       throw error;
     }
