@@ -33,6 +33,26 @@ const assert = require("node:assert/strict");
   try {
     // Isoler le test de restauration des grands corpus : il vérifie les vrais
     // modules An Dutu sans bloquer le thread sur l'indexation lexicale complète.
+    // Le moteur principal charge et indexe le corpus complet ; ce test cible
+    // exclusivement An Dutu. Un petit adaptateur remplace uniquement le
+    // branchement global du menu, sans remplacer le vrai module An Dutu.
+    await page.route("**/app.js*", route => route.fulfill({
+      status: 200,
+      contentType: "application/javascript; charset=utf-8",
+      body: `
+        document.addEventListener("DOMContentLoaded", () => {
+          const menu = document.querySelector("#menu-btn");
+          const sidebar = document.querySelector("#sidebar");
+          const openButton = document.querySelector("#an-dutu-btn");
+          const modal = document.querySelector("#an-dutu-modal");
+          if (menu && sidebar) menu.addEventListener("click", () => sidebar.classList.add("open"));
+          if (openButton && modal) openButton.addEventListener("click", () => {
+            modal.classList.add("visible");
+            modal.setAttribute("aria-hidden", "false");
+          });
+        });
+      `
+    }));
     await page.route("**/data/**", async route => {
       const url = new URL(route.request().url());
       let body = "";
