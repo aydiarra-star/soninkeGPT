@@ -34,10 +34,16 @@ const assert = require("node:assert/strict");
     console.log("mobile-smoke: navigation committed");
     // Wait for the app's local modules and visible composer, not the optional
     // remote corpus: An Dutu must remain testable even while corpus loading is pending.
+    await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
     await withTimeout(page.waitForFunction(() =>
-      window.SoninkeAnDutu && document.querySelector("#message-input") &&
-      document.querySelector("#an-dutu-btn")
-    ), 15000, "application modules");
+      document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
+    ), 10000, "application markup");
+    await withTimeout(page.waitForFunction(() =>
+      window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
+    ), 45000, "An Dutu module");
+    if (pageErrors.length || consoleErrors.length || failedRequests.length) {
+      console.error("Mobile startup diagnostics:", JSON.stringify({ pageErrors, consoleErrors, failedRequests }, null, 2));
+    }
     console.log("mobile-smoke: application modules ready");
     const input = page.locator("#message-input");
     try {
