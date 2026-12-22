@@ -19,6 +19,7 @@ const NUMERATION_URL = "data/source/numeration-cardinale-candidates.csv";
 const MANIFEST_URL = "data/source/manifest-577-review.csv";
 const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
+const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -4590,6 +4591,7 @@ async function loadAllData() {
     manifestCsv,
     auditCsv,
     candidatesCsv,
+    documentCandidatesCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4610,6 +4612,7 @@ async function loadAllData() {
     fetchTextSafe(MANIFEST_URL),
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),
+    fetchTextSafe(DOCUMENT_CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -4712,6 +4715,33 @@ async function loadAllData() {
       const vk = normalizeLexicalKey(v);
       if (vk) seenVariants.add(vk);
     }
+  }
+
+  // 1 bis. Import documentaire du 18 décembre : conserver les 485 entrées
+  // candidates séparément des validations, sans écraser un sens déjà connu.
+  for (const row of parseCSV(documentCandidatesCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const lexicalKey = normalizeLexicalKey(soninke);
+    const sameSense = entries.find((entry) =>
+      normalizeLexicalKey(entry.soninke) === lexicalKey &&
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    if (sameSense) continue;
+    pushEntry({
+      id: row.id || row.source_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie || "",
+      source: row.source || "Mots soninké.docx — 2026-12-18",
+      statut: row.statut || "candidat_document_a_verifier",
+      variantes: row.variantes || "",
+      exemple_original: row.exemple_original || "",
+      definition: row.definition || "",
+      definitionStatut: row.definition_statut || "",
+      isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
   }
 
   // 2. Lot Tête & Visage
