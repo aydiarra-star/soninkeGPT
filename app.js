@@ -4840,10 +4840,13 @@ async function loadAllData() {
     };
 
     if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
-      const seFatiguer = sameHeadword.find(entry => /se fatiguer/i.test(entry.francais));
-      const etreFatigue = sameHeadword.find(entry => /être fatigué/i.test(entry.francais));
-      if (seFatiguer) appendFrenchSynonym(seFatiguer, "Être fatigué");
-      if (etreFatigue) appendNote(etreFatigue);
+      const tanpiEntries = entries.filter(entry =>
+        normalizeLexicalKey(entry.soninke) === key
+      );
+      for (const entry of tanpiEntries) {
+        appendFrenchSynonym(entry, "Être fatigué");
+        if (/être fatigué/i.test(entry.francais)) appendNote(entry);
+      }
     }
 
     if (sameSynonym && validated) {
