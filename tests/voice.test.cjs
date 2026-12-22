@@ -655,6 +655,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!untranslatedByNote.sources.some((item) => item.type === "expression"),
     "La note d'une expression non traduite ne doit pas déclencher son résultat");
 
+  const unhunResult = evaluate("buildLocalCorpusContext('Unhun')");
+  assert(unhunResult.context.includes("Murmure d'approbation dans une réunion"),
+    "Unhun doit être retrouvé avec sa glose validée exacte");
+  assert(unhunResult.sources.some(item => item.type === "lexicon"),
+    "Unhun doit être attribué au lexique validé");
+
   const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
   assert(untranslatedTinte.context.includes("LEXIQUE-T ATTESTÉ — TRADUCTION NON FOURNIE"),
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
