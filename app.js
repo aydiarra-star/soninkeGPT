@@ -314,7 +314,7 @@ function formatSampleBlock(sample) {
     : String(sample?.french || "Traduction non renseignée");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
-    out += "*Exemple conservé comme candidat : sa validation linguistique reste à confirmer.*\n";
+    out += "*Exemple conservé comme candidat : validation linguistique à confirmer.*\n";
   }
   return out;
 }
