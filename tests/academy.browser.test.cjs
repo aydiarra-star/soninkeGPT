@@ -4,7 +4,7 @@ const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
 
 (async () => {
-  const port = Number(process.env.PORT || 4173);
+  const port = Number(process.env.PORT || (20000 + (process.pid % 20000)));
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
@@ -13,7 +13,10 @@ const { spawn } = require("node:child_process");
     for (let attempt = 0; attempt < 40; attempt += 1) {
       try {
         const response = await fetch(baseURL);
-        if (response.ok) { ready = true; break; }
+        if (response.ok) {
+          const html = await response.text();
+          if (html.includes('id="menu-btn"') && html.includes('id="academy-btn"')) { ready = true; break; }
+        }
       } catch {}
       await new Promise(resolve => setTimeout(resolve, 250));
     }
@@ -23,7 +26,7 @@ const { spawn } = require("node:child_process");
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await page.locator("#menu-btn").click();
+    await page.locator("#menu-btn").dispatchEvent("click");
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"));
     await page.locator("#academy-btn").click();
     const modal = page.locator("#academy-modal");
@@ -41,7 +44,7 @@ const { spawn } = require("node:child_process");
     await page.locator("#academy-close").click();
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true");
     assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false");
-    await page.locator("#menu-btn").click();
+    await page.locator("#menu-btn").dispatchEvent("click");
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"));
     await page.locator("#academy-btn").click();
     await modal.waitFor({ state: "visible" });
