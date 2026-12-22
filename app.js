@@ -4499,6 +4499,52 @@ function renderDictResults() {
     return;
   }
 
+  if (dictDirection === "review") {
+    const reviewRecords = state.documentCollisionRecords || [];
+    const reviewFilterButton = document.querySelector('.dict-filter[data-dir="review"]');
+    if (reviewFilterButton) reviewFilterButton.textContent = `À arbitrer (${reviewRecords.length})`;
+    const filtered = reviewRecords
+      .filter((row) => {
+        if (!query) return true;
+        const searchable = normalizeWord([
+          row.soninke,
+          row.francais_document,
+          row.francais_lexique,
+          row.categorie_document,
+          row.classe_triage,
+          row.niveau_risque,
+          row.action_recommandee,
+          row.id_lexique,
+        ].join(" "));
+        return searchable.includes(query);
+      })
+      .sort((a, b) => Number(a.ordre_dans_rapport || 0) - Number(b.ordre_dans_rapport || 0));
+    if (!filtered.length) {
+      container.innerHTML = `<div class="dict-empty">Aucune collision à arbitrer pour cette recherche.</div>`;
+      return;
+    }
+    const displayed = filtered.slice(0, MAX_DISPLAY);
+    container.innerHTML = `
+      <div class="dict-review-summary">Affichage de ${displayed.length} fiche(s) sur ${filtered.length} résultat(s), parmi ${reviewRecords.length} collisions conservées. Ces gloses restent à arbitrer et ne sont pas des traductions validées.</div>
+      ` + displayed.map((row) => `
+        <div class="dict-card dict-collision-card" data-collision-id="${esc(row.ordre_dans_rapport || "")}">
+          <div class="dict-card-head">
+            <h4 lang="snk">${esc(row.soninke)}</h4>
+            <span class="pair-badge is-review">À arbitrer</span>
+          </div>
+          <div class="dict-translation"><strong>Glose du document :</strong> ${esc(row.francais_document)}</div>
+          <div class="dict-definition"><strong>Glose actuelle du lexique :</strong> ${esc(row.francais_lexique)}</div>
+          <div class="dict-meta">
+            <span>${esc(row.categorie_document)}</span>
+            <span>Classe : ${esc(String(row.classe_triage || "").replace(/_/g, " "))}</span>
+            <span>Risque : ${esc(row.niveau_risque)}</span>
+            <span>Action : ${esc(row.action_recommandee)}</span>
+            <span>Entrée actuelle : ${esc(row.id_lexique)}</span>
+          </div>
+        </div>`).join("");
+    return;
+  }
+
   const referenceItems = (state.referenceCorpusRecords || []).map((record) => ({
     id: record.id,
     soninke: record.soninke,
