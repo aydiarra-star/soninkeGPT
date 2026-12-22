@@ -20,6 +20,7 @@ const MANIFEST_URL = "data/source/manifest-577-review.csv";
 const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
+const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -4592,6 +4593,7 @@ async function loadAllData() {
     auditCsv,
     candidatesCsv,
     documentCandidatesCsv,
+    regionalVariantsCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4613,6 +4615,7 @@ async function loadAllData() {
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),
     fetchTextSafe(DOCUMENT_CANDIDATES_URL),
+    fetchTextSafe(REGIONAL_VARIANTS_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -4717,7 +4720,53 @@ async function loadAllData() {
     }
   }
 
-  // 1 bis. Import documentaire du 18 décembre : conserver les 485 entrées
+  // 1 bis. Variantes régionales confirmées par le référent (Sénégal/Mali).
+  // Les formes sont ajoutées comme variantes explicites et leurs gloses
+  // françaises comme synonymes uniquement lorsqu'elles ont été fournies.
+  for (const row of parseCSV(regionalVariantsCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    if (!soninke) continue;
+    const lexicalKey = normalizeLexicalKey(soninke);
+    const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
+    const existing = sameHeadword[0] || null;
+    if (existing) {
+      const variants = [
+        ...String(existing.variantes || "").split(/[;,|]/),
+        ...String(row.variantes || "").split(/[;,|]/),
+      ].map(value => String(value || "").trim()).filter(Boolean);
+      const uniqueVariants = [...new Map(
+        variants.map(value => [normalizeLexicalKey(value), value])
+      ).values()];
+      const synonyms = [
+        ...String(existing.synonymes_fr || "").split(/[;,|]/),
+        ...String(row.synonymes_fr || "").split(/[;,|]/),
+      ].map(value => String(value || "").trim()).filter(Boolean);
+      const uniqueSynonyms = [...new Map(
+        synonyms.map(value => [normalizeWord(value), value])
+      ).values()];
+      Object.assign(existing, {
+        variantes: uniqueVariants.join("; "),
+        synonymes_fr: uniqueSynonyms.join("; "),
+        source: [...new Set([existing.source, row.source].filter(Boolean))].join(" | "),
+        statut: row.statut || existing.statut,
+        isCandidate: false,
+      });
+    } else {
+      pushEntry({
+        id: row.id || uid(),
+        soninke,
+        francais: String(row.francais || "").trim(),
+        categorie: row.categorie || "",
+        source: row.source || "",
+        statut: row.statut || "a_verifier",
+        variantes: row.variantes || "",
+        synonymes_fr: row.synonymes_fr || "",
+        isCandidate: /a_verifier/i.test(row.statut || ""),
+      }, { checkVariants: false, allowHomonyms: true });
+    }
+  }
+
+  // 1 ter. Import documentaire du 18 décembre : conserver les 486 entrées
   // candidates séparément des validations, sans écraser un sens déjà connu.
   for (const row of parseCSV(documentCandidatesCsv, ";")) {
     const soninke = String(row.soninke || "").trim();
