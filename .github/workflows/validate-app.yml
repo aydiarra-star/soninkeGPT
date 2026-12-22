@@ -17,6 +17,8 @@ on:
       - "tests/retrieval-evaluation.test.cjs"
       - "tests/fixtures/retrieval-evaluation-v1.json"
       - "tests/grammar-context.test.cjs"
+      - "tests/grammar-query-guardrails.test.cjs"
+      - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
@@ -40,6 +42,8 @@ on:
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/grammar-context.test.cjs"
+      - "tests/grammar-query-guardrails.test.cjs"
+      - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "tests/test_reference_corpus_2026_12_22.py"
@@ -76,11 +80,13 @@ jobs:
           node --check tests/mobile-smoke.test.cjs
           node --check tests/academy.test.cjs
           node --check tests/grammar-context.test.cjs
+          node --check tests/grammar-query-guardrails.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
           node tests/retrieval-evaluation.test.cjs
           node tests/grammar-context.test.cjs
+          node tests/grammar-query-guardrails.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
