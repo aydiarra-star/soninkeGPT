@@ -32,7 +32,6 @@ const { spawn } = require("node:child_process");
     page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    page.on("console", message => console.log("Chromium console:", message.text()));
     await step("chargement", () => page.goto(baseURL, { waitUntil: "load" }));
     const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
