@@ -5339,6 +5339,9 @@ function initEvents() {
 
 // ── Initialisation ──
 async function init() {
+  const appRoot = $("#app");
+  if (document.documentElement) document.documentElement.dataset.appReady = "loading";
+  if (appRoot) appRoot.setAttribute("aria-busy", "true");
   initTheme();
   loadConversations();
   loadFavorites();
@@ -5361,11 +5364,19 @@ async function init() {
   updateFavoritesCount();
 
   state.dataReady = loadAllData();
-  await state.dataReady;
+  try {
+    await state.dataReady;
 
-  // Le corpus est chargé : rafraîchir les statuts de validation affichés
-  renderFavorites();
-  renderMessages();
+    // Le corpus est chargé : rafraîchir les statuts de validation affichés
+    renderFavorites();
+    renderMessages();
+    if (document.documentElement) document.documentElement.dataset.appReady = "true";
+  } catch (error) {
+    if (document.documentElement) document.documentElement.dataset.appReady = "error";
+    throw error;
+  } finally {
+    if (appRoot) appRoot.removeAttribute("aria-busy");
+  }
 }
 
 init();
