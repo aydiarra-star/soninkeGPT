@@ -15,6 +15,7 @@ on:
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/retrieval-evaluation.test.cjs"
+      - "tests/approved-lexicon-recall-audit.test.cjs"
       - "tests/fixtures/retrieval-evaluation-v1.json"
       - "tests/grammar-context.test.cjs"
       - "data/grammaire/grammar-retrieval.json"
@@ -33,6 +34,7 @@ on:
       - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
+      - "tests/approved-lexicon-recall-audit.test.cjs"
       - "app.js"
       - "index.html"
       - "voice-config.js"
@@ -75,6 +77,7 @@ jobs:
           node --check academy-practice.js
           node --check tests/academy-practice.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
+          node --check tests/approved-lexicon-recall-audit.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/mobile-smoke.test.cjs
           node --check tests/academy.test.cjs
@@ -83,6 +86,7 @@ jobs:
         run: |
           node tests/voice.test.cjs
           node tests/retrieval-evaluation.test.cjs
+          node tests/approved-lexicon-recall-audit.test.cjs
           node tests/grammar-context.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
