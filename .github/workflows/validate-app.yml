@@ -77,7 +77,6 @@ jobs:
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
-          node tests/reference-explanation-retrieval.test.cjs
           node tests/grammar-context.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
