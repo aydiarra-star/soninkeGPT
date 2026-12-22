@@ -622,22 +622,28 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
   // L'expression validée sans traduction n'est retrouvable que par sa forme,
   // jamais par la note descriptive ou une traduction reconstruite.
+  const referenceCorpusSource = JSON.parse(fs.readFileSync(
+    "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json", "utf8"
+  ));
+  const sourceExpression = referenceCorpusSource.expressions[0];
   const untranslatedExpressionRecord = evaluate("state.referenceCorpusRecords.find(record => record.type === 'expression')");
   assert(untranslatedExpressionRecord,
     "L'expression validée sans traduction doit être chargée depuis le corpus de référence");
-  const untranslatedExpression = evaluate("buildLocalCorpusContext('Soninke renme an xanne safa/ jeûne soninké ecrit ta langue')");
+  const untranslatedExpression = evaluate(
+    "buildLocalCorpusContext(" + JSON.stringify(sourceExpression.soninke) + ")"
+  );
   assert(untranslatedExpression.context.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"),
     "L'expression source doit être retrouvée avec son statut explicite ; contexte obtenu : " + untranslatedExpression.context);
-  assert(untranslatedExpression.context.includes("gelli a wuyiye gunne ke/"),
+  assert(untranslatedExpression.context.includes(sourceExpression.continuation),
     "La suite originale doit être conservée exactement");
-  assert(!/Français:\\s*jeûne soninké/i.test(untranslatedExpression.context),
-    "La partie descriptive de la transcription ne doit pas devenir une traduction");
-  const untranslatedByNote = evaluate("buildLocalCorpusContext('segmentation et sens détaillé non ajoutés')");
+  assert(!untranslatedExpression.context.includes(" | Français: "),
+    "Une expression sans glose ne doit pas recevoir de traduction");
+  const untranslatedByNote = evaluate(
+    "buildLocalCorpusContext(" + JSON.stringify(sourceExpression.note) + ")"
+  );
   assert(!untranslatedByNote.sources.some((item) => item.type === "expression"),
     "La note d'une expression non traduite ne doit pas déclencher son résultat");
 
-  // Une glose absente reste absente : le paradigme est consultable sans inventer
-  // de traduction pour Tinte.
   const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
   assert(untranslatedTinte.context.includes("LEXIQUE-T ATTESTÉ — TRADUCTION NON FOURNIE"),
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
