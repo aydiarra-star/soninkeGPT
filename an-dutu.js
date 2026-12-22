@@ -314,7 +314,7 @@
     }
     function open() {
       if(typeof closeAllModals==="function")closeAllModals();
-      if(typeof closeSidebar==="function")closeSidebar();
+      if(typeof closeSidebar==="function"&&doc.getElementById("sidebar"))closeSidebar();
       modal.classList.add("visible");modal.setAttribute("aria-hidden","false");trigger.setAttribute("aria-expanded","true");
       if(typeof syncNavActiveState==="function")syncNavActiveState();close.focus();
     }
