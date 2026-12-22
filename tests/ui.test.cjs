@@ -483,9 +483,12 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-10"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-11"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu-review.js?v=20261221-an-dutu-review-1"'), 'Le module de revue communautaire doit être chargé');
+assert(html.indexOf('src="an-dutu-review.js?v=20261221-an-dutu-review-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-11"'), 'Le module de revue doit être chargé avant An Dutu');
+
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
-assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-10"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-11"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
@@ -547,3 +550,7 @@ assert(anDutuKeyboardSource.includes('event.preventDefault();dismiss();'),
   'Escape doit fermer réellement An Dutu et restaurer le focus');
 assert(anDutuKeyboardSource.includes('modal.querySelectorAll'),
   'Le dialogue An Dutu doit contenir le focus clavier');
+
+assert(anDutuJs.includes('data-review-comment'), 'La revue communautaire doit permettre des commentaires locaux');
+assert(anDutuJs.includes('reviewApi.recordVersion'), 'Les modifications doivent alimenter l’historique local');
+assert(css.includes('.an-dutu-review-workspace') && css.includes('@media(max-width:600px)'), 'L’espace de revue doit être responsive');

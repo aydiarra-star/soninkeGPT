@@ -3,6 +3,8 @@ const assert = require("node:assert/strict");
 const anDutu = require("../an-dutu.js");
 const media = require("../an-dutu-media.js");
 const archive = require("../an-dutu-media-archive.js");
+const review = require("../an-dutu-review.js");
+globalThis.SoninkeAnDutuReview = review;
 globalThis.SoninkeAnDutuMedia = media;
 assert.equal(media.validateMediaFile({type:"image/jpeg",size:1024,slice(){}}).valid,true);
 assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0xff,0xd8,0xff,0xe0])), true);
@@ -77,7 +79,7 @@ assert.deepEqual(anDutu.scanContributionPrivacy({story:"Voir https://example.org
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"]);
 assert.equal(anDutu.scanContributionPrivacy({story:"Contact personne@example.org"}).hasPotentialPersonalData, true);
 assert.doesNotMatch(anDutu.renderContributionForm(), /personne@example\.org|https:\/\//, "Le formulaire ne doit contenir aucune donnée personnelle ni URL de contrôle");
-const memoryStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
+const memoryStorage = { data:new Map(), getItem(key){return this.data.has(key)?this.data.get(key):null;}, setItem(key,value){this.data.set(key,value);}, removeItem(key){this.data.delete(key);} };
 assert.equal(anDutu.saveContribution(memoryStorage,validMemory).saved,true);
 assert.equal(anDutu.readContributions(memoryStorage).length,1);
 assert.equal(anDutu.readContributions(memoryStorage)[0].publicationConsent,false);
@@ -139,6 +141,19 @@ const edited = anDutu.updateContribution(memoryStorage, savedRecord.id, {...vali
 assert.equal(edited.updated, true);
 assert.equal(anDutu.readContributions(memoryStorage)[0].title, "Recette familiale corrigée");
 assert.equal(anDutu.updateContribution(memoryStorage, "missing", validMemory).updated, false);
+review.recordVersion(memoryStorage, savedRecord.id, savedRecord, "Test");
+review.addComment(memoryStorage, savedRecord.id, {category:"question",text:"Confirmer la variante locale."});
+review.setStatus(memoryStorage, savedRecord.id, "en-revue", "Test");
+const exportedWithReview = JSON.parse(anDutu.exportContributions(anDutu.readContributions(memoryStorage), memoryStorage));
+assert.equal(exportedWithReview.reviewWorkspace.history.length, 1, "La sauvegarde doit inclure l’historique des versions.");
+assert.equal(exportedWithReview.reviewWorkspace.comments.length, 1, "La sauvegarde doit inclure les commentaires de revue.");
+assert.equal(exportedWithReview.reviewWorkspace.statuses.length, 1, "La sauvegarde doit inclure les états déclaratifs.");
+const reviewRestoreStorage = { value:null, data:new Map(), getItem(key){return this.data.has(key)?this.data.get(key):null;}, setItem(key,value){this.data.set(key,value);}, removeItem(key){this.data.delete(key);} };
+const reviewRestore = anDutu.importContributions(reviewRestoreStorage, JSON.stringify(exportedWithReview));
+assert.equal(reviewRestore.imported, 1);
+assert.equal(review.getRecordData(reviewRestoreStorage, savedRecord.id).history.length, 1);
+assert.equal(review.getRecordData(reviewRestoreStorage, savedRecord.id).comments.length, 1);
+assert.equal(review.getRecordData(reviewRestoreStorage, savedRecord.id).statuses.length, 1);
 const exported = JSON.parse(anDutu.exportContributions(anDutu.readContributions(memoryStorage)));
 assert.equal(exported.format, "soninkegpt-an-dutu-local-v1");
 assert.equal(exported.contributions.length, 1);
@@ -244,3 +259,5 @@ class FakeIndexedDB {
   process.exitCode = 1;
 });
 
+
+require("./an-dutu-review.test.cjs");

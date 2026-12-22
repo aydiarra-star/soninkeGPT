@@ -192,7 +192,7 @@
     catch { return { deleted: false, count: items.length }; }
     return { deleted: true, count: next.length };
   }
-  function exportContributions(items) {
+  function exportContributions(items, storage) {
     const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
       id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
       place: item.place, period: item.period, ingredients: item.ingredients, preparation: item.preparation,
@@ -202,7 +202,10 @@
       publicationAuthorized: item.publicationAuthorized === true, editorialReviewedAt: String(item.editorialReviewedAt || ""),
       publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
     }));
-    return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
+    const reviewApi=typeof globalThis!=="undefined"&&globalThis.SoninkeAnDutuReview;
+    const reviewStorage=storage||(typeof globalThis!=="undefined"&&globalThis.localStorage?globalThis.localStorage:null);
+    const reviewWorkspace=reviewApi?reviewApi.exportWorkspace(reviewStorage):null;
+    return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe, ...(reviewWorkspace?{reviewWorkspace}:{}) }, null, 2);
   }
   function importContributions(storage, payload) {
     if (typeof payload !== "string" || payload.length > 1000000) {
@@ -238,8 +241,17 @@
       });
     }
     if (!accepted.length) return { imported: 0, skipped, errors: [] };
+    const previous=storage.getItem(CONTRIBUTIONS_KEY);
     try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify([...existing, ...accepted])); }
     catch { return { imported: 0, skipped, errors: ["Restauration impossible sur cet appareil. Aucun brouillon n'a été ajouté."] }; }
+    const reviewApi=typeof globalThis!=="undefined"&&globalThis.SoninkeAnDutuReview;
+    if(reviewApi&&parsed.reviewWorkspace) {
+      const restored=reviewApi.restoreWorkspace(storage,parsed.reviewWorkspace,accepted.map(item=>item.id));
+      if(restored.error) {
+        try { if(previous===null) storage.removeItem(CONTRIBUTIONS_KEY); else storage.setItem(CONTRIBUTIONS_KEY,previous); } catch {}
+        return {imported:0,skipped,errors:[restored.error+" Aucun brouillon n’a été ajouté."]};
+      }
+    }
     return { imported: accepted.length, skipped, errors: [] };
   }
 
@@ -378,6 +390,8 @@
       function renderCatalog() {
         if(!list) return;
         list.innerHTML=renderContributionList(readContributions(storage),catalogFilters);
+        const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+        if(reviewApi) reviewApi.mount(list,storage);
         refreshMediaRows();
       }
       if(list) renderCatalog();
@@ -484,6 +498,16 @@
         importInput.value="";
       });
       contributionNode.addEventListener("click",async event=>{
+        const reviewSave=event.target.closest("[data-review-status-save]");
+        if(reviewSave) {
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview,id=reviewSave.dataset.reviewStatusSave;
+          const row=reviewSave.closest("[data-review-record]");
+          const statusSelect=row&&row.querySelector("[data-review-status]");
+          const note=row&&row.querySelector("[data-review-note]");
+          const result=reviewApi&&reviewApi.setStatus(storage,id,statusSelect&&statusSelect.value,"Relecteur local",note&&note.value);
+          if(result&&result.saved) renderCatalog();
+          return;
+        }
         const clearCatalog=event.target.closest("[data-an-dutu-catalog-clear]");
         if(clearCatalog) { catalogFilters={query:"",category:"",review:""}; renderCatalog(); return; }
         const reviewButton=event.target.closest("[data-an-dutu-review]");
@@ -495,6 +519,8 @@
           const reviewed=reviewButton ? reviewButton.dataset.reviewed!=="true" : current.editorialReview==="revue-locale-declaree";
           const publicationAuthorized=reviewButton && !reviewed ? false : publicationButton ? publicationButton.dataset.authorized!=="true" : current.publicationAuthorized===true;
           const result=setEditorialReview(storage,id,{reviewed,publicationAuthorized});
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+          if(result.updated&&reviewApi) reviewApi.setStatus(storage,id,reviewed?"revue-locale-declaree":"a-verifier","Relecteur local","État synchronisé avec le suivi éditorial de la fiche.");
           const status=contributionNode.querySelector("#an-dutu-contribution-status");
           if(status)status.textContent=result.updated ? "Suivi éditorial local mis à jour. Aucun contenu n’a été publié." : result.errors.join(" ");
           if(result.updated && list)renderCatalog();
@@ -519,7 +545,7 @@
         }
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
-          const payload=exportContributions(readContributions(storage));
+          const payload=exportContributions(readContributions(storage),storage);
           const blob=new Blob([payload],{type:"application/json;charset=utf-8"});
           const url=URL.createObjectURL(blob),link=doc.createElement("a");
           link.href=url;link.download="an-dutu-brouillons-locaux.json";link.click();URL.revokeObjectURL(url);
@@ -574,7 +600,11 @@
           const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
           if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
           const result=deleteContribution(storage,id);
-          if(result.deleted&&list) { renderCatalog(); }
+          if(result.deleted) {
+            const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+            if(reviewApi) reviewApi.deleteRecordData(storage,id);
+            if(list) renderCatalog();
+          }
         }
       });
       contributionNode.addEventListener("input",event=>{
@@ -585,6 +615,16 @@
         if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
       });
       contributionNode.addEventListener("submit",event=>{
+        if(event.target.matches("[data-review-comment]")) {
+          event.preventDefault();
+          const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+          const form=event.target,id=form.dataset.reviewComment;
+          const result=reviewApi&&reviewApi.addComment(storage,id,{category:form.elements.namedItem("category").value,author:form.elements.namedItem("author").value,text:form.elements.namedItem("text").value});
+          const status=form.querySelector('[role="status"]');
+          if(status) status.textContent=result&&result.saved?"Commentaire conservé localement.":(result&&result.error||"Module de revue indisponible.");
+          if(result&&result.saved) renderCatalog();
+          return;
+        }
         if(event.target.matches("[data-an-dutu-catalog-filter]")) {
           event.preventDefault();
           const form=event.target;
@@ -612,8 +652,15 @@
           publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
         };
         const editId=contributionNode.querySelector("#an-dutu-contribution-edit-id").value;
+        const previousRecord=editId?readContributions(storage).find(item=>item.id===editId):null;
         const result=editId ? updateContribution(storage,editId,value) : saveContribution(storage,value);
         const success=editId ? result.updated : result.saved;
+        const reviewApi=doc.defaultView&&doc.defaultView.SoninkeAnDutuReview;
+        if(success&&reviewApi) {
+          if(previousRecord) reviewApi.recordVersion(storage,editId,previousRecord,"Contributeur local");
+          reviewApi.recordVersion(storage,result.record.id,result.record,"Contributeur local");
+          reviewApi.setStatus(storage,result.record.id,"a-verifier","Système local",editId?"Contenu modifié : la revue précédente doit être reprise.":"Nouvelle fiche à vérifier.");
+        }
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
         if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)renderCatalog();}
