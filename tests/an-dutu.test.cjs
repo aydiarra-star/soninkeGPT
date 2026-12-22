@@ -73,6 +73,9 @@ assert.deepEqual(anDutu.scanContributionPrivacy("Un récit sans coordonnées per
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Contact : personne@example.org"}).findings, ["adresse e-mail"]);
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Voir https://example.org/album"}).findings, ["lien web"]);
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"]);
+assert.deepEqual(anDutu.scanContributionPrivacy({ingredients:"Contact : personne@example.org"}).findings, ["adresse e-mail"], "Les champs structurés d’une recette doivent aussi être contrôlés.");
+assert.deepEqual(anDutu.scanContributionPrivacy({technique:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"], "Les fiches de savoir-faire doivent aussi être contrôlées.");
+assert.deepEqual(anDutu.scanContributionPrivacy({context:"Voir https://example.org"}).findings, ["lien web"], "Le contexte de transmission doit aussi être contrôlé.");
 assert.equal(anDutu.scanContributionPrivacy({story:"Contact personne@example.org"}).hasPotentialPersonalData, true);
 assert.doesNotMatch(anDutu.renderContributionForm(), /personne@example\.org|https:\/\//, "Le formulaire ne doit contenir aucune donnée personnelle ni URL de contrôle");
 const memoryStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
