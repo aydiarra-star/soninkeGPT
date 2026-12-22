@@ -58,6 +58,8 @@ class ApprovedTWBatchTests(unittest.TestCase):
             rows = list(csv.DictReader(stream, delimiter=";"))
         tinne = next(row for row in rows if row["soninke"].casefold() == "tinne")
         self.assertEqual(tinne["francais"], "Derrière (d'un animal, d'une personne) ; tronc d'arbre")
+        self.assertEqual(tinne["categorie"], "particule")
+        self.assertEqual(tinne["statut"], BATCH_STATUS)
         self.assertEqual(tinne["variantes"], "n,u")
         self.assertIn("lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22", tinne["source"])
 
