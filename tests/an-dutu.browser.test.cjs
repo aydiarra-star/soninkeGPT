@@ -60,6 +60,17 @@ const { spawn } = require("node:child_process");
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false", null, { timeout: 5000 });
 
     console.log("An Dutu browser checkpoint: modal opened.");
+    const privacyWarning = await page.evaluate(() => {
+      const category = document.querySelector("#an-dutu-contribution-category");
+      const ingredients = document.querySelector("#an-dutu-ingredients");
+      if (!category || !ingredients) return "missing-fields";
+      category.value = "recette";
+      category.dispatchEvent(new Event("change", { bubbles: true }));
+      ingredients.value = "Contact personne@example.org";
+      ingredients.dispatchEvent(new Event("input", { bubbles: true }));
+      return document.querySelector("#an-dutu-privacy-status")?.textContent || "";
+    });
+    assert.match(privacyWarning, /adresse e-mail/i, "Le contrôle de confidentialité doit aussi surveiller les champs de recette.");
     assert.equal(await modal.locator("[data-an-dutu-category]").count(), 4);
     assert.equal(await modal.locator("#an-dutu-timeline li").count(), 7);
 
