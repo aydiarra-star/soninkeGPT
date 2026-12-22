@@ -66,6 +66,8 @@ on:
       - "tests/l57-l70-import.test.cjs"
       - "tests/document-candidate-import.test.cjs"
       - "scripts/check_doublons_lexique.py"
+      - "data/source/lexique-repetitions-autorisees-2026-12-22.csv"
+      - "tests/test_lexicon_integrity_audit.py"
       - "tests/test_lexicon_batch_tw.py"
       - "tests/test_reference_corpus_2026_12_22.py"
       - "tests/ui.test.cjs"
