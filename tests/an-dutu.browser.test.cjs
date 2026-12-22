@@ -133,6 +133,44 @@ async function getAvailablePort() {
     }));
     assert.equal(privacyWorks, true);
 
+    await step("enregistrement d’un brouillon local", async () => {
+      await page.locator("#an-dutu-contribution-category").selectOption("recit");
+      await page.locator("#an-dutu-contribution-title").fill("Test navigateur An Dutu");
+      await page.locator("#an-dutu-contribution-story").fill("Témoignage de test conservé localement pour valider l’ajout d’un média.");
+      await page.locator("#an-dutu-contribution-consent").check();
+      await page.locator("#an-dutu-contribution-form button[type=submit]").click();
+      await page.waitForFunction(() => document.querySelectorAll("#an-dutu-contribution-list [data-an-dutu-item]").length === 1,
+        null, { timeout: 10000 });
+    });
+    const mediaRecordId = await page.locator("#an-dutu-contribution-list [data-an-dutu-item]").first().getAttribute("data-an-dutu-item");
+    assert.ok(mediaRecordId, "Le brouillon local doit recevoir un identifiant stable.");
+
+    await step("ajout d’une photo locale", async () => {
+      const row = page.locator("#an-dutu-contribution-list [data-an-dutu-item]").first();
+      await row.locator("[data-an-dutu-media-consent]").check();
+      await row.locator("[data-an-dutu-media-file]").setInputFiles({
+        name: "photo-test.png",
+        mimeType: "image/png",
+        buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lZ8AAAAASUVORK5CYII=", "base64")
+      });
+      await page.waitForFunction(id => {
+        const row = [...document.querySelectorAll("#an-dutu-contribution-list [data-an-dutu-item]")]
+          .find(item => item.dataset.anDutuItem === id);
+        return row?.querySelector("[data-an-dutu-media-status]")?.textContent.includes("Média enregistré")
+          && Boolean(row.querySelector("[data-an-dutu-media-preview] img"));
+      }, mediaRecordId, { timeout: 10000 });
+    });
+
+    await step("suppression de la photo locale", async () => {
+      const row = page.locator("#an-dutu-contribution-list [data-an-dutu-item]").first();
+      await row.locator("[data-an-dutu-media-remove]").click();
+      await page.waitForFunction(id => {
+        const row = [...document.querySelectorAll("#an-dutu-contribution-list [data-an-dutu-item]")]
+          .find(item => item.dataset.anDutuItem === id);
+        return row?.querySelector("[data-an-dutu-media-status]")?.textContent.includes("Média supprimé de cet appareil");
+      }, mediaRecordId, { timeout: 10000 });
+    });
+
     await step("fermeture", () => page.evaluate(() => document.querySelector("#an-dutu-close").click()));
     const closed = await page.evaluate(() => {
       const modal = document.querySelector("#an-dutu-modal");
