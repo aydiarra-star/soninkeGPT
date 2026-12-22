@@ -73,6 +73,7 @@ async function getAvailablePort() {
           trigger: trigger.isConnected,
           modalOpen: Boolean(modal && modal.classList.contains("visible")
             && modal.getAttribute("aria-hidden") === "false"),
+          modalDisplay: modal ? getComputedStyle(modal).display : "missing",
           expanded: trigger.getAttribute("aria-expanded"),
           active: trigger.classList.contains("active")
         };
@@ -81,11 +82,10 @@ async function getAvailablePort() {
       assert.equal(result.sidebar, false, "L’ouverture d’An Dutu doit refermer le menu latéral mobile.");
       assert.equal(result.trigger, true, "Le bouton An Dutu doit exister.");
       assert.equal(result.modalOpen, true, "L’activation du bouton doit ouvrir An Dutu.");
+      assert.equal(result.modalDisplay, "flex", "La fenêtre An Dutu doit être effectivement visible en CSS.");
       assert.equal(result.expanded, "true", "Le déclencheur doit annoncer le panneau ouvert.");
       assert.equal(result.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
     });
-    await page.locator("#an-dutu-modal").waitFor({ state: "visible", timeout: 10000 });
-
     const categoryCount = await step("catégories", () => page.locator("#an-dutu-modal [data-an-dutu-category]").count());
     const timelineCount = await page.locator("#an-dutu-timeline li").count();
     assert.equal(categoryCount, 4);
