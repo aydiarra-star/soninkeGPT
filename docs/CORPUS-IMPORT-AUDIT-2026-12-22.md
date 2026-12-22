@@ -21,6 +21,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 
 - `toxo` = nom individuel ; `toxono` = laisser. La ligne applicative du lot T–W qui associait « laisser » à Toxo est corrigée vers Toxono ; l'archive source originale reste conservée et annotée.
 - `tawo` : « échauffer » et « avoir chaud / être chaud » sont traités comme un même emploi confirmé, pas comme deux entrées artificiellement séparées.
+- `tewo/tawo` : l'ancienne source externe associe `tawo` comme variante de `tewo`. Ce rattachement n'est pas confirmé par le référent ; il est conservé dans la source et signalé comme arbitrage, mais ne sert pas à faire remonter une seconde fiche pour `tawo`.
 - `taballe` : un seul instrument, avec deux usages documentés.
 - `timi` : « sentir » et « jouer d'un instrument » restent deux sens distincts.
 - `tanpi` : « se fatiguer » et « être fatigué » restent tous deux accessibles.
