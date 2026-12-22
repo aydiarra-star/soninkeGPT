@@ -113,5 +113,5 @@ jobs:
         env:
           NODE_PATH: /tmp/soninke-playwright/node_modules
         run: |
-          grep -q "emptyCorpusResponse" tests/academy.browser.test.cjs
+          grep -q "corpusFixture" tests/academy.browser.test.cjs
           node tests/academy.browser.test.cjs
