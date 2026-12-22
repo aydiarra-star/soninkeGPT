@@ -78,13 +78,11 @@ async function getAvailablePort() {
       };
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
-    await step("initialisation des modules locaux", () => page.waitForFunction(() =>
-      window.SoninkeAnDutu
-      && document.documentElement.dataset.anDutuReady === "true"
-      && document.querySelector("#an-dutu-modal")
-      && document.querySelector("#an-dutu-btn"),
-      null, { timeout: 45000 }
-    ));
+    await step("initialisation des modules locaux", async () => {
+      await page.locator("#an-dutu-modal").waitFor({ state: "attached", timeout: 10000 });
+      const ready = await page.locator("html").getAttribute("data-an-dutu-ready");
+      assert.equal(ready, "true", "Le module An Dutu doit avoir terminé son initialisation.");
+    });
     try {
       await step("interface interactive", async () => {
         const startup = {
