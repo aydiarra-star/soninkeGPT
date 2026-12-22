@@ -146,9 +146,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante « gomme » doit conserver le sens associé à noxo");
   assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
     "La même variante « gomme » doit aussi conserver le sens associé à gonme");
-  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
+  assert(ambiguousVariantContext.includes("Validation: à vérifier"),
     "Le statut de la relation source externe doit rester visible");
-  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
+  assert(ambiguousVariantContext.includes("Validation: à concilier"),
     "Le statut de la relation à concilier doit rester distinct et visible");
 
   // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
@@ -659,7 +659,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
   assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
     "La graphie source de Tinte doit être conservée exactement");
-  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
+  assert(untranslatedTinte.context.includes("Note linguistique: (a, o)"),
     "Le paradigme source doit rester visible sans être transformé en traduction");
   const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
   assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
