@@ -258,7 +258,7 @@
       const reviewed = item.editorialReview === "revue-locale-declaree";
       const authorized = reviewed && item.publicationAuthorized === true;
       return '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
-      ' · Brouillon local. <span>' + (reviewed ? 'Revue locale déclarée' : 'À vérifier') + '</span> · <span>' + (authorized ? 'Accord explicite de publication enregistré' : 'Publication non autorisée') + '</span> ' +
+      ' · Brouillon local, non publié. <span>' + (reviewed ? 'Revue locale déclarée' : 'À vérifier') + '</span> · <span>' + (authorized ? 'Accord explicite de publication enregistré' : 'Publication non autorisée') + '</span> ' +
       '<button type="button" class="btn-secondary" data-an-dutu-review="' + escapeHtml(item.id) + '" data-reviewed="' + (reviewed ? 'true' : 'false') + '">' + (reviewed ? 'Annuler la revue locale' : 'Déclarer la revue locale') + '</button> ' +
       (reviewed ? '<button type="button" class="btn-secondary" data-an-dutu-publication="' + escapeHtml(item.id) + '" data-authorized="' + (authorized ? 'true' : 'false') + '">' + (authorized ? 'Retirer l’accord enregistré' : 'Enregistrer l’accord explicite') + '</button> ' : '') +
       '<button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>';
