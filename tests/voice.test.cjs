@@ -623,7 +623,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // L'expression validée sans traduction n'est retrouvable que par sa forme,
   // jamais par la note descriptive ou une traduction reconstruite.
   const untranslatedExpression = evaluate("buildLocalCorpusContext('Soninke renme an xanne safa/ jeûne soninké ecrit ta langue')");
-  assert(untranslatedExpression.context.includes("EXPRESSION ATTESTÉ — TRADUCTION NON FOURNIE"),
+  assert(untranslatedExpression.context.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"),
     "L'expression source doit être retrouvée avec son statut explicite");
   assert(untranslatedExpression.context.includes("gelli a wuyiye gunne ke/"),
     "La suite originale doit être conservée exactement");
