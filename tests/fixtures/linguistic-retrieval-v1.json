@@ -85,6 +85,22 @@
       ]
     },
     {
+      "id": "present-tense",
+      "query": "Comment conjuguer au présent en soninké ?",
+      "includes": [
+        "Action en cours avec yi"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "present-adjective-not-grammar",
+      "query": "Je suis présent à la réunion.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
       "id": "learning-not-grammar",
       "query": "Je veux apprendre la langue soninké",
       "includes": [],
