@@ -483,12 +483,12 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-12"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le module An Dutu doit être chargé');
 assert(html.includes('src="an-dutu-review.js?v=20261221-an-dutu-review-1"'), 'Le module de revue communautaire doit être chargé');
-assert(html.indexOf('src="an-dutu-review.js?v=20261221-an-dutu-review-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-12"'), 'Le module de revue doit être chargé avant An Dutu');
+assert(html.indexOf('src="an-dutu-review.js?v=20261221-an-dutu-review-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le module de revue doit être chargé avant An Dutu');
 
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
-assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-12"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
@@ -497,16 +497,22 @@ assert(anDutuJs.includes('createObjectURL(metadata.blob)'), 'Les médias locaux 
 assert(anDutuJs.includes('Enregistrer une copie du média'), 'Une copie locale du média doit pouvoir être exportée');
 assert(html.includes('an-dutu-media-archive.js?v=20261221-an-dutu-archive-1'), 'Le module de sauvegarde média doit être chargé');
 assert(html.includes('an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1'), 'Le module de chiffrement des sauvegardes doit être chargé');
-assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-12"'), 'Le chiffrement doit être chargé avant An Dutu');
+assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le chiffrement doit être chargé avant An Dutu');
 assert(anDutuJs.includes('data-an-dutu-export-encrypted'), 'Une sauvegarde chiffrée doit être exportable depuis l’archive locale');
 assert(anDutuJs.includes('an-dutu-encrypted-import-file'), 'Une sauvegarde chiffrée doit pouvoir être restaurée');
 assert(anDutuJs.includes('decryptText') && anDutuJs.includes('encryptText'), 'Les opérations de restauration et d’export doivent passer par le module cryptographique');
 assert(anDutuJs.includes('12 caractères minimum'), 'La restauration doit demander la phrase secrète');
 
 assert(anDutuJs.includes('data-an-dutu-media-export'), 'L’export de médias doit être accessible depuis les brouillons');
+assert(anDutuJs.includes('data-an-dutu-media-export-encrypted'), 'Les médias doivent pouvoir être exportés dans une archive chiffrée');
+assert(anDutuJs.includes('an-dutu-media-encrypted-import-file'), 'Les archives média chiffrées doivent pouvoir être restaurées');
+assert(anDutuJs.includes('encryptBytes') && anDutuJs.includes('decryptBytes'), 'Les archives média doivent être chiffrées et déchiffrées via Web Crypto');
+assert(anDutuJs.includes('an-dutu-medias-locaux.tar.enc'), 'L’export média chiffré doit avoir une extension explicite');
+assert(anDutuJs.includes('TAR non chiffrée'), 'Le format média historique doit être clairement identifié comme non chiffré');
+
 assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médias doit être accessible depuis les brouillons');
 assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la restauration doivent demander un consentement distinct');
-assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
+assert(anDutuJs.includes('Archive TAR non chiffrée créée sur cet appareil. Préférez l’export média chiffré'), 'L’interface doit identifier le format historique comme non chiffré et recommander le format chiffré');
 assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
 assert(anDutuJs.includes('data-an-dutu-catalog-filter'), 'Le catalogue des mémoires doit proposer une recherche locale');
 assert(anDutuJs.includes('data-an-dutu-catalog-clear'), 'Les filtres du catalogue doivent pouvoir être réinitialisés');
