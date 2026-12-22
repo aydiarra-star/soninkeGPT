@@ -502,7 +502,15 @@
         if(deleteButton){
           const id=deleteButton.dataset.anDutuDelete;
           const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
-          if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
+          const indexedDB=doc.defaultView && doc.defaultView.indexedDB;
+          if(mediaApi && indexedDB) {
+            const mediaResult=await mediaApi.deleteAttachment(indexedDB,id);
+            if(!mediaResult.deleted) {
+              const status=contributionNode.querySelector("#an-dutu-contribution-status");
+              if(status) status.textContent="Le média local n’a pas pu être supprimé. Le brouillon est conservé pour éviter de laisser une pièce jointe orpheline.";
+              return;
+            }
+          }
           const result=deleteContribution(storage,id);
           if(result.deleted&&list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
         }
