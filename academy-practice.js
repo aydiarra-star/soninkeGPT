@@ -290,7 +290,18 @@
   function observeLessons() {
     const host = document.querySelector("#academy-lessons");
     if (host && typeof MutationObserver === "function") {
-      const observer = new MutationObserver(enhance);
+      const observer = new MutationObserver(records => {
+        // Ignorer les mutations créées par les panneaux de progression et
+        // d'exercice eux-mêmes : les observer provoquerait une boucle infinie
+        // enhance() -> replaceChildren() -> MutationObserver -> enhance().
+        const hasExternalChange = records.some(record => {
+          const target = record.target.nodeType === 1
+            ? record.target
+            : record.target.parentElement;
+          return !target?.closest(".academy-curriculum-progress, .academy-practice, .academy-progressive-assessment");
+        });
+        if (hasExternalChange) enhance();
+      });
       observer.observe(host, { childList: true, subtree: true });
     }
     enhance();
