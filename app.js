@@ -39,6 +39,7 @@ const MAX_DISPLAY = 100;
 const state = {
   entries: [],
   samples: [],
+  grammarRules: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -3763,7 +3764,31 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
-  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  // Récupération des règles grammaticales : seuls les termes explicitement
+  // indexés dans le fichier de règles confirmées peuvent déclencher un résultat.
+  // Une correspondance partielle d'un seul mot générique n'est pas suffisante.
+  const grammarQueryTerms = new Set(tokens.map((token) => normalizeWord(token)).filter(Boolean));
+  const grammarMatches = (state.grammarRules || []).map((rule) => {
+    const indexedTerms = new Set((rule.terms || []).map((term) => normalizeWord(term)).filter(Boolean));
+    const matched = [...grammarQueryTerms].filter((term) =>
+      indexedTerms.has(term) || [...indexedTerms].some((indexed) =>
+        term.length >= 5 && indexed.length >= 5 && (indexed.startsWith(term) || term.startsWith(indexed))
+      )
+    );
+    return { rule, score: matched.length, matched };
+  }).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score || String(a.rule.id).localeCompare(String(b.rule.id)))
+    .slice(0, 4);
+  for (const { rule, matched } of grammarMatches) {
+    const facts = (rule.facts || []).slice(0, 8).join(" ");
+    const examples = (rule.examples || []).slice(0, 6);
+    lines.push("RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
+      " | Éléments correspondants à la question : " + matched.join(", ") +
+      " | Règles : " + facts +
+      (examples.length ? " | Exemples présents dans les données : " + examples.join(" ; ") : ""));
+  }
+
+  return { context: lines.join("\\n").slice(0, 11500), sources: sources.slice(0, 10) };
 }
 
 function getConversationalApiBase() {
@@ -4469,6 +4494,7 @@ async function loadAllData() {
     voiceMemoryPayload,
     unmappedAudioPayload,
     guardPayload,
+    grammarPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4487,6 +4513,7 @@ async function loadAllData() {
     fetchJsonSafe(VOICE_MEMORY_URL),
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
+    fetchJsonSafe("data/grammaire/grammar-retrieval.json"),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
@@ -4768,6 +4795,12 @@ async function loadAllData() {
     }
     state.samples = parsedSamples;
   }
+  state.grammarRules = Array.isArray(grammarPayload?.rules)
+    ? grammarPayload.rules.filter((rule) => rule && typeof rule.id === "string" &&
+      typeof rule.title === "string" && Array.isArray(rule.terms) &&
+      Array.isArray(rule.facts) && rule.facts.every((fact) => typeof fact === "string"))
+    : [];
+  console.info("[SoninkeGPT startup] grammar rules indexed", state.grammarRules.length);
   buildAttestationIndexes();
   console.info("[SoninkeGPT startup] samples indexed", state.samples.length, Math.round(Date.now() - startupStartedAt), "ms");
 
