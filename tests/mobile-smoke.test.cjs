@@ -68,9 +68,30 @@ async function getAvailablePort() {
     // Wait for the app's local modules and visible composer, not the optional
     // remote corpus: An Dutu must remain testable even while corpus loading is pending.
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
-    await withTimeout(page.waitForFunction(() =>
-      document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
-    ), 10000, "application markup");
+    try {
+      await withTimeout(page.waitForFunction(() =>
+        document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
+      ), 10000, "application markup");
+    } catch (error) {
+      let diagnostics = { url: page.url(), baseURL };
+      try {
+        diagnostics = {
+          ...diagnostics,
+          ...(await page.evaluate(() => ({
+            readyState: document.readyState,
+            title: document.title,
+            messageInputCount: document.querySelectorAll("#message-input").length,
+            anDutuButtonCount: document.querySelectorAll("#an-dutu-btn").length,
+            bodyText: (document.body?.innerText || "").slice(0, 1200),
+            scripts: [...document.scripts].map(script => script.src)
+          })))
+        };
+      } catch (diagnosticError) {
+        diagnostics.diagnosticError = diagnosticError.message;
+      }
+      console.error("Mobile markup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
+      throw error;
+    }
     await withTimeout(page.waitForFunction(() =>
       window.SoninkeAnDutu && document.querySelector("#an-dutu-modal")
       && document.querySelector("#an-dutu-btn")
