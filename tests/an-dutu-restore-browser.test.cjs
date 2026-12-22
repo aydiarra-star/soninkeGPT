@@ -1,0 +1,101 @@
+const { chromium } = require("playwright");
+const assert = require("node:assert/strict");
+
+(async () => {
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
+  });
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true
+  });
+  page.setDefaultTimeout(10000);
+  const pageErrors = [];
+  page.on("pageerror", error => pageErrors.push(error.message));
+
+  try {
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() =>
+      window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
+    );
+
+    await page.locator("#menu-btn").tap();
+    await page.locator("#an-dutu-btn").tap();
+    const modal = page.locator("#an-dutu-modal");
+    await modal.waitFor({ state: "visible" });
+    assert.equal(await modal.getAttribute("aria-hidden"), "false");
+
+    const backup = {
+      format: "soninkegpt-an-dutu-local-v1",
+      exportedAt: "2026-12-22T00:00:00.000Z",
+      contributions: [{
+        id: "browser-restore-record",
+        category: "recette",
+        title: "Restauration navigateur",
+        story: "Souvenir familial détaillé utilisé pour vérifier la restauration locale dans un véritable navigateur Chromium.",
+        place: "Gidimaxa",
+        period: "Test navigateur",
+        consent: true,
+        publicationConsent: false,
+        ingredients: "Mil, eau et sel",
+        preparation: "Cuire doucement puis servir.",
+        createdAt: "2026-12-22T00:00:00.000Z"
+      }]
+    };
+    const restoreFile = {
+      name: "an-dutu-browser-restore.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(backup))
+    };
+    const restoreInput = page.locator("#an-dutu-import-file");
+    await restoreInput.waitFor({ state: "attached" });
+
+    const cancelDialogPromise = page.waitForEvent("dialog");
+    await restoreInput.setInputFiles(restoreFile);
+    const cancelDialog = await cancelDialogPromise;
+    assert.match(cancelDialog.message(), /Aperçu de la sauvegarde JSON/);
+    assert.match(cancelDialog.message(), /1 nouvelle/);
+    await cancelDialog.dismiss();
+    await page.waitForFunction(() =>
+      document.querySelector("#an-dutu-import-status")?.textContent.includes("Restauration annulée")
+    );
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("soninkegpt.anDutu.contributions.v1")),
+      null,
+      "Annuler la restauration ne doit écrire aucune fiche."
+    );
+
+    const confirmDialogPromise = page.waitForEvent("dialog");
+    await restoreInput.setInputFiles(restoreFile);
+    const confirmDialog = await confirmDialogPromise;
+    assert.match(confirmDialog.message(), /Aperçu de la sauvegarde JSON/);
+    await confirmDialog.accept();
+    await page.waitForFunction(() =>
+      document.querySelector("#an-dutu-import-status")?.textContent.includes("1 brouillon(s) restauré(s)")
+    );
+
+    const restoredRecords = await page.evaluate(() =>
+      JSON.parse(localStorage.getItem("soninkegpt.anDutu.contributions.v1") || "[]")
+    );
+    assert.equal(restoredRecords.length, 1);
+    assert.equal(restoredRecords[0].id, "browser-restore-record");
+    assert.equal(restoredRecords[0].status, "brouillon-local");
+    assert.equal(restoredRecords[0].editorialReview, "a-verifier");
+    assert.equal(restoredRecords[0].publicationAuthorized, false);
+    assert.equal(restoredRecords[0].publicationConsent, false);
+    assert.match(await page.locator("#an-dutu-contribution-list").innerText(), /Restauration navigateur/);
+    assert.deepEqual(pageErrors, [], "The browser restore flow must not produce uncaught JavaScript errors.");
+    console.log("An Dutu Chromium restore test passed: mobile preview, cancel without writes, confirm local draft only.");
+  } catch (error) {
+    try { await page.screenshot({ path: "an-dutu-restore-browser-failure.png", fullPage: true }); } catch {}
+    throw error;
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exit(1);
+});
