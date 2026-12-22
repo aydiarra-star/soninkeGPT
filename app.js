@@ -3872,7 +3872,9 @@ function buildLocalCorpusContext(query) {
     const rawEntryStatus = String(entry.statut || "");
     const status = /valide_par_referent|fourni_par_referent/i.test(rawEntryStatus)
       ? "validé par le référent"
-      : /a_concilier|concilier/i.test(rawEntryStatus)
+      : /\\bvalid[eé]\\b/i.test(rawEntryStatus)
+        ? "validé"
+        : /a_concilier|concilier/i.test(rawEntryStatus)
         ? "à concilier"
         : /a_clarifier/i.test(rawEntryStatus)
           ? "à clarifier"
