@@ -68,7 +68,7 @@ async function getAvailablePort() {
     // Wait for the app's local modules and visible composer, not the optional
     // remote corpus: An Dutu must remain testable even while corpus loading is pending.
     await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
-    await withTimeout(page.waitForFunction(() => document.documentElement.dataset.appReady === "true" || document.documentElement.dataset.appReady === "error"), 45000, "application corpus readiness");
+    await withTimeout(page.waitForFunction(() => document.documentElement.dataset.appReady === "true" || document.documentElement.dataset.appReady === "error", null, { timeout: 45000 }), 50000, "application corpus readiness");
     assert.equal(await page.evaluate(() => document.documentElement.dataset.appReady), "true", "The application corpus must finish loading.");
     try {
       await withTimeout(page.waitForFunction(() =>
