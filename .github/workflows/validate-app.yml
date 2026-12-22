@@ -75,7 +75,6 @@ jobs:
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/mobile-smoke.test.cjs
-          node --check tests/an-dutu-restore-browser.test.cjs
           node --check tests/academy.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
@@ -115,4 +114,8 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
-          node tests/an-dutu-restore-browser.test.cjs
+          if [ -f tests/an-dutu-restore-browser.test.cjs ]; then
+            node tests/an-dutu-restore-browser.test.cjs
+          else
+            echo "An Dutu restore browser test belongs to the next stacked PR layer; skipped."
+          fi
