@@ -4953,7 +4953,7 @@ async function loadAllData() {
       // sur la fiche Tawo validée, sans exposer deux fiches concurrentes.
       if (mergeTarget) {
         const legacyEntries = entries.filter(entry => entry !== mergeTarget
-          && /avoir chaud,\\s*être chaud/i.test(entry.francais)
+          && /avoir chaud,\s*être chaud/i.test(entry.francais)
           && String(entry.variantes || "").split(/[;,|]/)
             .some(variant => normalizeLexicalKey(variant) === key));
         for (const legacy of legacyEntries) {
