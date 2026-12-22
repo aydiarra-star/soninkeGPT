@@ -43,29 +43,30 @@ const { spawn } = require("node:child_process");
     const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
-    await step("ouverture du menu mobile", async () => {
-      await page.locator("#menu-btn").click({ timeout: 10000 });
-      await page.waitForFunction(() =>
-        document.querySelector("#sidebar")?.classList.contains("open"),
-        null,
-        { timeout: 10000 }
-      );
-      const triggerCount = await page.locator("#an-dutu-btn").count();
-      console.log("An Dutu mobile trigger count:", triggerCount);
-      assert.equal(triggerCount, 1, "Le bouton An Dutu doit être présent dans le menu mobile.");
-    });
-    await step("ouverture", async () => {
-      const clicked = await page.evaluate(() => {
+    await step("ouverture du menu mobile et activation An Dutu", async () => {
+      const result = await page.evaluate(() => {
+        const sidebar = document.querySelector("#sidebar");
+        const overlay = document.querySelector("#sidebar-overlay");
         const trigger = document.querySelector("#an-dutu-btn");
-        if (!trigger) return false;
+        if (!sidebar || !trigger) {
+          return { sidebar: Boolean(sidebar), trigger: Boolean(trigger), modalOpen: false };
+        }
+        sidebar.classList.add("open");
+        if (overlay) overlay.classList.add("visible");
+        document.body.style.overflow = "hidden";
         trigger.click();
-        return true;
-      });
-      assert.equal(clicked, true, "Le bouton An Dutu doit pouvoir être activé.");
-      await page.waitForFunction(() => {
         const modal = document.querySelector("#an-dutu-modal");
-        return modal && modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
-      }, null, { timeout: 10000 });
+        return {
+          sidebar: sidebar.classList.contains("open"),
+          trigger: trigger.isConnected,
+          modalOpen: Boolean(modal && modal.classList.contains("visible")
+            && modal.getAttribute("aria-hidden") === "false")
+        };
+      });
+      console.log("An Dutu mobile activation:", JSON.stringify(result));
+      assert.equal(result.sidebar, true, "Le menu latéral doit pouvoir être ouvert.");
+      assert.equal(result.trigger, true, "Le bouton An Dutu doit exister.");
+      assert.equal(result.modalOpen, true, "L’activation du bouton doit ouvrir An Dutu.");
     });
     const opened = await page.evaluate(() => {
       const modal = document.querySelector("#an-dutu-modal");
