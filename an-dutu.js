@@ -566,8 +566,8 @@
           if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
             result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
           if(list) renderCatalog();
-        } catch {
-          if(status) status.textContent="Lecture impossible. La sauvegarde n'a pas été modifiée.";
+        } catch(error) {
+          if(status) status.textContent=error.message || "Lecture impossible. La sauvegarde n'a pas été modifiée.";
         }
         importInput.value="";
       });
