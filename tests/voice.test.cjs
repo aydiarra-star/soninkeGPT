@@ -606,3 +606,4 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
+\nassert(source.includes('String(opts.precomputedAnswer ||'), \"La réponse vocale vérifiée doit être utilisée sans second appel au chat général\");\n
