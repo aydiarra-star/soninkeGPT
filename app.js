@@ -3697,7 +3697,7 @@ function buildLocalCorpusContext(query) {
   // Les mots français très fréquents ou ambigus ne doivent pas déclencher seuls une règle.
   // Ils ne sont réintroduits que dans une formulation grammaticale explicite ;
   // les requêtes de vocabulaire ordinaires restent traitées par le rappel lexical.
-  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "présent", "action", "cours", "sujet", "avenir"];
+  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "present", "action", "cours", "sujet", "avenir"];
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
