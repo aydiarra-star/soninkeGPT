@@ -508,12 +508,27 @@
         }
       });
       contributionNode.addEventListener("input",event=>{
-        if(!event.target || !["an-dutu-contribution-title","an-dutu-contribution-story","an-dutu-contribution-place","an-dutu-contribution-period"].includes(event.target.id)) return;
+        const fieldIds=["an-dutu-contribution-title","an-dutu-contribution-story","an-dutu-contribution-place","an-dutu-contribution-period","an-dutu-ingredients","an-dutu-preparation","an-dutu-materials","an-dutu-technique","an-dutu-recipe-variants","an-dutu-knowhow-variants","an-dutu-context"];
+        if(!event.target || !fieldIds.includes(event.target.id)) return;
+        const value={
+          title:contributionNode.querySelector("#an-dutu-contribution-title").value,
+          story:contributionNode.querySelector("#an-dutu-contribution-story").value,
+          place:contributionNode.querySelector("#an-dutu-contribution-place").value,
+          period:contributionNode.querySelector("#an-dutu-contribution-period").value,
+          ingredients:contributionNode.querySelector("#an-dutu-ingredients").value,
+          preparation:contributionNode.querySelector("#an-dutu-preparation").value,
+          materials:contributionNode.querySelector("#an-dutu-materials").value,
+          technique:contributionNode.querySelector("#an-dutu-technique").value,
+          variants:contributionNode.querySelector("#an-dutu-contribution-category").value==="recette"
+            ? contributionNode.querySelector("#an-dutu-recipe-variants").value
+            : contributionNode.querySelector("#an-dutu-knowhow-variants").value,
+          context:contributionNode.querySelector("#an-dutu-context").value
+        };
         const privacyNode=contributionNode.querySelector("#an-dutu-privacy-status");
-        const value={title:contributionNode.querySelector("#an-dutu-contribution-title").value,story:contributionNode.querySelector("#an-dutu-contribution-story").value,place:contributionNode.querySelector("#an-dutu-contribution-place").value,period:contributionNode.querySelector("#an-dutu-contribution-period").value};
         const scan=scanContributionPrivacy(value);
         if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
       });
+
       contributionNode.addEventListener("submit",event=>{
         if(event.target.id!=="an-dutu-contribution-form") return;
         event.preventDefault();
