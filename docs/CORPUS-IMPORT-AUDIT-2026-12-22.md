@@ -49,7 +49,7 @@ La CI doit couvrir :
 - les 123 lignes du lot T–W et les homonymes ;
 - le contrôle strict des doublons non autorisés ;
 - les 486 fiches documentaires, les trois devinettes et le statut candidat ;
-- les 138 lignes L57–L70, dont 109 validées et 29 à vérifier/incomplètes ;
+- les 138 lignes L57–L70 explicitement validées ;
 - les six paires régionales et leur recherche ;
 - les tests navigateur mobile.
 
