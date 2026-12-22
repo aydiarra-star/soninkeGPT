@@ -9,10 +9,12 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/reference-explanation-retrieval.test.cjs"
@@ -101,7 +103,9 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check academy-level-registry.js
           node --check academy-practice.js
+          node --check tests/academy.browser.test.cjs
           node --check tests/academy-practice.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
@@ -145,6 +149,7 @@ jobs:
           test -s index.html
           grep -q 'src="app.js' index.html
           grep -q 'src="voice-config.js' index.html
+          grep -q 'src="academy-level-registry.js' index.html
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
@@ -160,10 +165,14 @@ jobs:
           else
             npx playwright install chromium
           fi
+          # The Academy browser test launches Playwright's own Chromium binary,
+          # which is not provided by the system Chrome installation above.
+          npx playwright install chromium
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+          node tests/academy.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
