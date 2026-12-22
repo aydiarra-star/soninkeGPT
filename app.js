@@ -4923,6 +4923,28 @@ async function loadAllData() {
         appendFrenchSynonym(mergeTarget, synonym);
       }
       appendNote(mergeTarget);
+      if (formKey === "tawo") {
+        // Une ancienne source externe rattache aussi « tawo » à « tewo ».
+        // Le référent a confirmé le sens de Tawo, mais pas cette équivalence :
+        // conserver la trace candidate de tewo sans faire remonter sa glose
+        // comme une seconde fiche de Tawo.
+        for (const externalEntry of entries) {
+          if (externalEntry === mergeTarget) continue;
+          const variants = String(externalEntry.variantes || "").split(/[;,|]/)
+            .map(value => String(value || "").trim()).filter(Boolean);
+          const hasTawoVariant = variants.some(value =>
+            normalizeLexicalKey(value) === normalizeLexicalKey("tawo")
+          );
+          if (!hasTawoVariant || !/avoir chaud|être chaud/i.test(externalEntry.francais || "")) continue;
+          externalEntry.variantes = variants
+            .filter(value => normalizeLexicalKey(value) !== normalizeLexicalKey("tawo"))
+            .join("; ");
+          externalEntry.exemple_original = [
+            externalEntry.exemple_original,
+            "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
+          ].filter(Boolean).join("\\n");
+        }
+      }
       continue;
     }
 
