@@ -77,7 +77,7 @@ async function getAvailablePort() {
           expanded: trigger.getAttribute("aria-expanded"),
           active: trigger.classList.contains("active"),
           categoryCount: modal ? modal.querySelectorAll("[data-an-dutu-category]").length : 0,
-          timelineCount: doc.querySelectorAll("#an-dutu-timeline li").length
+          timelineCount: document.querySelectorAll("#an-dutu-timeline li").length
         };
       });
       console.log("An Dutu mobile activation:", JSON.stringify(result));
