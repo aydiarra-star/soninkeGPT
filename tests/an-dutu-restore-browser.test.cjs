@@ -36,10 +36,11 @@ const assert = require("node:assert/strict");
       }
       await route.fulfill({ status: 200, contentType, body });
     });
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "commit" });
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
     await page.waitForFunction(() =>
       window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
     );
+    await page.locator("#menu-btn").waitFor({ state: "visible", timeout: 15000 });
 
     await page.locator("#menu-btn").tap();
     await page.locator("#an-dutu-btn").tap();
