@@ -637,7 +637,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(untranslatedExpression.context.includes(sourceExpression.continuation),
     "La suite originale doit être conservée exactement");
   const untranslatedExpressionLine = untranslatedExpression.context
-    .split("\\n")
+    .split("\n")
     .find((line) => line.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"));
   assert(untranslatedExpressionLine && !untranslatedExpressionLine.includes(" | Français: "),
     "L'expression sans glose ne doit pas recevoir de traduction, même si d'autres résultats sont proposés");
