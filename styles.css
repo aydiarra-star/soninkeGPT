@@ -2562,3 +2562,22 @@ svg { display: block; flex-shrink: 0; }
 .an-dutu-search-label { font-size:13px; font-weight:650; }
 .an-dutu-search { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); }
 .an-dutu-search:focus { outline:2px solid var(--primary); outline-offset:2px; }
+
+
+/* ── Collecte des mémoires communautaires ── */
+.an-dutu-contribute { display:grid; gap:12px; padding:16px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface-soft); }
+.an-dutu-contribute h4 { margin:0; font-size:16px; }
+.an-dutu-contribute form { display:grid; gap:9px; }
+.an-dutu-contribute form > label { font-size:13px; font-weight:650; }
+.an-dutu-contribute input:not([type="checkbox"]), .an-dutu-contribute select, .an-dutu-contribute textarea { width:100%; min-height:44px; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:var(--surface); color:var(--text); font:inherit; }
+.an-dutu-contribute textarea { min-height:120px; resize:vertical; line-height:1.55; }
+.an-dutu-contribute input:focus-visible, .an-dutu-contribute select:focus-visible, .an-dutu-contribute textarea:focus-visible, .an-dutu-contribute button:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.an-dutu-contribute form > label:has(input[type="checkbox"]) { display:flex; align-items:flex-start; gap:9px; font-weight:500; line-height:1.5; }
+.an-dutu-contribute input[type="checkbox"] { width:18px; height:18px; flex:0 0 18px; margin:2px 0 0; accent-color:var(--primary); }
+.an-dutu-contribute form > p { margin:0; color:var(--text-muted); font-size:12px; line-height:1.55; }
+#an-dutu-contribution-list { font-size:13px; line-height:1.55; }
+#an-dutu-contribution-list ul { display:grid; gap:7px; padding-left:20px; }
+@media (max-width:600px) {
+  .an-dutu-contribute { padding:13px; }
+  .an-dutu-contribute button { width:100%; min-height:44px; }
+}

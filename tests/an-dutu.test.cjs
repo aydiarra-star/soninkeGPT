@@ -34,4 +34,21 @@ assert.match(anDutu.renderArticles("histoire", ["wagadu-ghana"]), /aria-pressed=
 assert.match(anDutu.renderArticles("culture", []), /Tresses ancestrales/);
 assert.doesNotMatch(anDutu.renderArticles("histoire", []), /https?:\/\//,
   "Les références et URL ne doivent pas apparaître dans l'interface publique");
-console.log("An Dutu history, timeline, editorial safeguards, categories and progress tests passed.");
+const validMemory = { category:"recette", title:"La recette de grand-mère", story:"Dans notre famille, cette recette se préparait lors des grandes réunions et se transmettait oralement.", place:"Gidimaxa", period:"Souvenir de mon enfance", consent:true, publicationConsent:false };
+assert.equal(anDutu.validateContribution(validMemory).valid, true);
+assert.equal(anDutu.validateContribution({...validMemory, consent:false}).valid, false);
+assert.equal(anDutu.validateContribution({...validMemory, story:"trop court"}).valid, false);
+assert.equal(anDutu.validateContribution({...validMemory, category:"inventé"}).valid, false);
+const memoryStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
+assert.equal(anDutu.saveContribution(memoryStorage,validMemory).saved,true);
+assert.equal(anDutu.readContributions(memoryStorage).length,1);
+assert.equal(anDutu.readContributions(memoryStorage)[0].publicationConsent,false);
+assert.match(anDutu.renderContributionForm(),/rien n’est envoyé ni publié automatiquement/i);
+assert.match(anDutu.renderContributionList(anDutu.readContributions(memoryStorage)),/non publié/i);
+
+assert.doesNotMatch(anDutu.renderContributionList([{title:"<img src=x onerror=alert(1)>",category:"recette"}]), /<img/,
+  "Un titre malveillant doit être échappé dans la liste des brouillons");
+const failingStorage = { getItem(){return null;}, setItem(){throw new Error("quota");} };
+assert.equal(anDutu.saveContribution(failingStorage,validMemory).saved,false);
+assert.match(anDutu.saveContribution(failingStorage,validMemory).errors[0],/Enregistrement impossible/);
+console.log("An Dutu history, timeline, editorial safeguards, categories, progress and community memory tests passed.");
