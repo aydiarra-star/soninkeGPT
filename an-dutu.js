@@ -307,41 +307,30 @@
       if(bar)bar.style.width=`${ARTICLES.length?readIds.length/ARTICLES.length*100:0}%`;
     }
     function render() {
-      console.info("[AnDutu] render:start", activeCategory);
       articlesNode.innerHTML=renderArticles(activeCategory,readIds,searchTerm);
-      console.info("[AnDutu] render:articles");
       categoriesNode.querySelectorAll("[data-an-dutu-category]").forEach(button=>{
         const selected=button.dataset.anDutuCategory===activeCategory;
         button.classList.toggle("active",selected);button.setAttribute("aria-pressed",selected?"true":"false");
       });
-      console.info("[AnDutu] render:categories");
       updateProgress();
-      console.info("[AnDutu] render:done");
     }
     function open() {
-      console.info("[AnDutu] open:begin");
       doc.querySelectorAll(".modal-overlay.visible").forEach(node => {
         if (node !== modal) node.classList.remove("visible");
       });
-      console.info("[AnDutu] open:other-modals");
       const academyModal = doc.getElementById("academy-modal");
       if (academyModal) {
         academyModal.setAttribute("aria-hidden", "true");
         doc.getElementById("academy-btn")?.setAttribute("aria-expanded", "false");
       }
-      console.info("[AnDutu] open:academy");
       const sidebar = doc.getElementById("sidebar");
       const sidebarOverlay = doc.getElementById("sidebar-overlay");
       if (sidebar) sidebar.classList.remove("open");
       if (sidebarOverlay) sidebarOverlay.classList.remove("visible");
       if (doc.body) doc.body.style.overflow = "";
-      console.info("[AnDutu] open:sidebar");
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
-      console.info("[AnDutu] open:visible");
-      close.focus({ preventScroll: true });
-      console.info("[AnDutu] open:focused");
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
@@ -587,16 +576,15 @@
     }
 
     categoriesNode.addEventListener("click",event=>{
-      console.info("[AnDutu] category:click:start");
       const button=event.target.closest("[data-an-dutu-category]");
       if(!button||!CATEGORIES.some(category=>category.id===button.dataset.anDutuCategory))return;
+      event.stopPropagation();
       activeCategory=button.dataset.anDutuCategory;
-      console.info("[AnDutu] category:accepted", activeCategory);
       render();
-      console.info("[AnDutu] category:done");
     });
     articlesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-read]");if(!button)return;
+      event.stopPropagation();
       const id=button.dataset.anDutuRead;
       readIds=readIds.includes(id)?readIds.filter(value=>value!==id):[...readIds,id];
       readIds=saveProgress(doc.defaultView&&doc.defaultView.localStorage,readIds);render();
