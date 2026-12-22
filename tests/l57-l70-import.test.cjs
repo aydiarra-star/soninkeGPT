@@ -93,6 +93,12 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Tawo doit conserver « échauffer » et « avoir chaud/être chaud » comme un même emploi');
   assert.equal(tawo.filter(entry => /Avoir chaud, être chaud/i.test(entry.francais)).length, 0,
     'Tawo ne doit pas être scindé artificiellement en deux fiches');
+  const tewo = evaluate("lookupTerm('tewo').exact");
+  assert(tewo.some(entry => entry.soninke === 'Tawo'
+    && String(entry.synonymes_fr || '').includes('Avoir chaud, être chaud')),
+    'La graphie source tewo doit rester recherchable sur la fiche Tawo consolidée');
+  assert.equal(tewo.filter(entry => /Avoir chaud, être chaud/i.test(entry.francais)).length, 0,
+    'La graphie tewo ne doit pas recréer la fiche source séparée après consolidation');
   const timi = evaluate("lookupTerm('timi').exact").map(entry => norm(entry.francais));
   assert(timi.some(value => value.includes('sentir')) && timi.some(value => value.includes('jouer un instrument')),
     'Les deux sens distincts de timi doivent rester visibles');
