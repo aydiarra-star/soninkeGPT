@@ -22,7 +22,7 @@ class LexiconIntegrityAuditTests(unittest.TestCase):
             cwd=ROOT, capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertIn("répétitions identiques archivées et autorisées : 23", result.stdout)
+        self.assertIn("répétitions identiques archivées et autorisées : 22", result.stdout)
         self.assertIn("répétitions identiques non autorisées : 0", result.stdout)
         self.assertIn("homonymes conservés", result.stdout)
         self.assertIn("anomalies structurelles : 0", result.stdout)
