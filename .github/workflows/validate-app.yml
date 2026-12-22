@@ -117,6 +117,7 @@ jobs:
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
+          grep -q "emptyCorpusResponse" tests/mobile-smoke.test.cjs
           node tests/mobile-smoke.test.cjs
           if [ -f tests/an-dutu-restore-browser.test.cjs ]; then
             node tests/an-dutu-restore-browser.test.cjs
