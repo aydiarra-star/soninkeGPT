@@ -406,7 +406,7 @@ class FakeIndexedDB {
   const dispatchRestoreChange=async (ui,id,file)=>{
     const handler=ui.contribution.listeners.change;
     assert.equal(typeof handler,"function","Le gestionnaire DOM de restauration doit être installé.");
-    await handler({target:{id,files:[file],value:""}});
+    await handler({target:{id,files:[file],value:"",matches:()=>false}});
   };
   const uiPayload=plainTextBackup;
   const uiEncryptedText=encryptedTextBackup;
