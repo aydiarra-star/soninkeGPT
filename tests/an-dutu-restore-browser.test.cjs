@@ -97,6 +97,9 @@ const assert = require("node:assert/strict");
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
     assert.equal(await modal.getAttribute("aria-hidden"), "false");
+    await page.locator("#an-dutu-contribution").waitFor({ state: "attached" });
+    await page.locator("#an-dutu-import-file").waitFor({ state: "attached" });
+    assert.equal(await page.locator("#an-dutu-contribution h4").textContent(), "Transmettre une mémoire");
 
     const modalBounds = await modal.boundingBox();
     assert(modalBounds && modalBounds.width <= 390, "An Dutu restore dialog must fit a 390px mobile viewport.");
