@@ -63,6 +63,8 @@ class ApprovedTWBatchTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("homonymes conservés", result.stdout)
+        self.assertIn("confirmations de même sens", result.stdout)
+        self.assertIn("doublons strictement identiques", result.stdout)
 
         rows = batch_rows()
         waxe = [row["francais"] for row in rows if row["soninke"] == "Waxe"]
