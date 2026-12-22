@@ -3621,6 +3621,12 @@ function buildLocalCorpusContext(query) {
     .replace(/\p{M}/gu, "").toLocaleLowerCase("fr").trim();
   const grammarQueryTerms = new Set(rawQuery.split(/[^\p{L}\p{M}]+/u)
     .map(grammarKey).filter(Boolean));
+  // Les formulations françaises courantes sont reliées explicitement aux
+  // libellés grammaticaux attestés, sans élargir le contenu des règles.
+  if (/\bpronoms?\b|\bpersonnels?\b/u.test(grammarKey(rawQuery))) {
+    grammarQueryTerms.add("pronom");
+    grammarQueryTerms.add("pronoms");
+  }
   if (!tokens.length && !soninkeTokens.length && !grammarQueryTerms.size) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
