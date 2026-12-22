@@ -42,6 +42,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  // Les formes soninkées exactes utilisent l'index lexical sans perdre les sens concurrents.
+  const indexedTimi = evaluate("lookupTerm('Timi').exact.map(entry => entry.francais)");
+  assert(indexedTimi.includes("Sentir") && indexedTimi.includes("Jouer un instrument de musique"),
+    "L'accès indexé doit conserver les deux sens documentés de Timi");
+  const indexedTa = evaluate("lookupTerm('Ta').exact.map(entry => entry.francais)");
+  assert(indexedTa.includes("Une fois") && indexedTa.some(gloss => /jambe|pied/i.test(gloss)),
+    "L'accès indexé doit conserver les sens distincts de Ta");
+
 
   // Lot lexical utilisateur du 2026-12-20 : formes ajoutées sans écraser
   // les variantes préexistantes ni promouvoir les sens concurrents au rang validé.
