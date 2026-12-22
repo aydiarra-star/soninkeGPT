@@ -2232,7 +2232,10 @@ svg { display: block; flex-shrink: 0; }
     bottom: 0;
     width: 280px;
     min-width: 280px;
-    overflow: visible;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-right-color: var(--line);
     transform: translateX(-100%);
     transition: transform var(--transition-normal);
