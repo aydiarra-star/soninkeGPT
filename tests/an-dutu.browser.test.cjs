@@ -64,26 +64,26 @@ async function getAvailablePort() {
     assert.equal(initialState.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
 
     const activation = await step("ouverture du menu mobile et activation An Dutu", async () => {
-      const result = await page.evaluate(() => {
+      await page.evaluate(() => {
         const sidebar = document.querySelector("#sidebar");
         const overlay = document.querySelector("#sidebar-overlay");
-        const trigger = document.querySelector("#an-dutu-btn");
-        if (!sidebar || !trigger) {
-          return { sidebar: Boolean(sidebar), trigger: Boolean(trigger), modalOpen: false };
-        }
-        sidebar.classList.add("open");
+        if (sidebar) sidebar.classList.add("open");
         if (overlay) overlay.classList.add("visible");
         document.body.style.overflow = "hidden";
-        trigger.click();
+      });
+      await page.locator("#an-dutu-btn").click({ force: true, timeout: 10000 });
+      const result = await page.evaluate(() => {
+        const sidebar = document.querySelector("#sidebar");
+        const trigger = document.querySelector("#an-dutu-btn");
         const modal = document.querySelector("#an-dutu-modal");
         return {
-          sidebar: sidebar.classList.contains("open"),
-          trigger: trigger.isConnected,
+          sidebar: Boolean(sidebar && sidebar.classList.contains("open")),
+          trigger: Boolean(trigger && trigger.isConnected),
           modalOpen: Boolean(modal && modal.classList.contains("visible")
             && modal.getAttribute("aria-hidden") === "false"),
           modalDisplay: modal ? getComputedStyle(modal).display : "missing",
-          expanded: trigger.getAttribute("aria-expanded"),
-          active: trigger.classList.contains("active")
+          expanded: trigger?.getAttribute("aria-expanded"),
+          active: trigger?.classList.contains("active")
         };
       });
       console.log("An Dutu mobile activation:", JSON.stringify(result));
