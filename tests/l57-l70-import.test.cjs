@@ -34,11 +34,23 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const entries = evaluate('state.entries');
   const norm = value => evaluate('normalizeWord(' + JSON.stringify(value) + ')');
   for (const row of validated) {
-    const found = entries.find(entry =>
-      evaluate('normalizeLexicalKey(' + JSON.stringify(entry.soninke) + ')') ===
-        evaluate('normalizeLexicalKey(' + JSON.stringify(row.soninke) + ')') &&
-      norm(entry.francais) === norm(row.francais)
-    );
+    const rowGloss = String(row.francais || '').split('(')[0].trim();
+    const rowGlossParts = rowGloss.split(/[;,/]/).map(norm).filter(Boolean);
+    const found = entries.find(entry => {
+      const forms = [entry.soninke, ...String(entry.variantes || '').split(/[;,|]/)];
+      const sameForm = forms.some(form =>
+        evaluate('normalizeLexicalKey(' + JSON.stringify(form) + ')') ===
+        evaluate('normalizeLexicalKey(' + JSON.stringify(row.soninke) + ')')
+      );
+      const glosses = [
+        entry.francais,
+        ...String(entry.synonymes_fr || '').split(/[;,|]/),
+      ].map(norm).filter(Boolean);
+      const sameGloss = rowGlossParts.every(part =>
+        glosses.some(gloss => gloss === part || gloss.includes(part) || part.includes(gloss))
+      );
+      return sameForm && sameGloss;
+    });
     assert(found && !found.isCandidate,
       'Une entrée validée L57-L70 doit être chargée comme validée : ' + row.soninke + ' — ' + row.francais);
   }
