@@ -4839,6 +4839,23 @@ async function loadAllData() {
       ).values()].join("; ");
     };
 
+    // Tanpi : la validation du référent confirme explicitement les deux
+    // emplois. Traiter ce cas avant le raccourci sameSynonym pour que la
+    // relation soit toujours enregistrée sur la fiche « Se fatiguer ».
+    if (soninke.toLocaleLowerCase("fr") === "tanpi" && validated && /deux emplois/i.test(note)) {
+      const canonicalTanpi = sameSense ||
+        sameHeadword.find(entry => /se fatiguer/i.test(entry.francais)) ||
+        sameHeadword.find(entry => /être fatigué/i.test(entry.francais));
+      if (canonicalTanpi) {
+        if (!/se fatiguer/i.test(canonicalTanpi.francais)) {
+          canonicalTanpi.francais = francais;
+        }
+        appendFrenchSynonym(canonicalTanpi, "Être fatigué");
+        appendNote(canonicalTanpi);
+        continue;
+      }
+    }
+
     if (sameSynonym && validated) {
       appendNote(sameSynonym);
       continue;
@@ -4846,15 +4863,6 @@ async function loadAllData() {
 
     if (sameSense) {
       appendNote(sameSense);
-      if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
-        // Le référent confirme explicitement les deux emplois « se fatiguer »
-        // et « être fatigué » : rendre le second recherchable sans créer un
-        // homonyme artificiel ni perdre le libellé principal.
-        appendFrenchSynonym(sameSense, "Être fatigué");
-        for (const entry of sameHeadword) {
-          if (/être fatigué/i.test(entry.francais)) appendNote(entry);
-        }
-      }
       continue;
     }
 
