@@ -309,7 +309,10 @@
       '</select><label for="an-dutu-catalog-review">État de revue</label><select id="an-dutu-catalog-review" name="review"><option value="">Tous les états</option><option value="a-verifier"'+(options.review==="a-verifier"?' selected':'')+'>À vérifier</option><option value="revue-locale-declaree"'+(options.review==="revue-locale-declaree"?' selected':'')+'>Revue locale déclarée</option><option value="autorise-publication"'+(options.review==="autorise-publication"?' selected':'')+'>Accord de publication enregistré</option></select>'+
       '<button type="submit" class="btn-secondary">Rechercher</button><button type="button" class="btn-secondary" data-an-dutu-catalog-clear>Effacer les filtres</button></form>'+
       '<p class="setting-info" role="status" aria-live="polite">'+visible.length+' fiche(s) affichée(s) sur '+count+'. Recherche et filtres effectués sur cet appareil.</p>'+
-      '<button type="button" class="btn-secondary" data-an-dutu-export'+(count?'':' disabled')+'>Exporter mes brouillons (JSON)</button> '+
+      '<button type="button" class="btn-secondary" data-an-dutu-export-encrypted'+(count?'':' disabled')+'>Exporter une sauvegarde chiffrée</button> '+
+      '<label class="btn-secondary" for="an-dutu-encrypted-import-file">Restaurer une sauvegarde chiffrée</label><input id="an-dutu-encrypted-import-file" type="file" accept="application/json,.json" hidden>'+
+      '<p class="setting-info">La sauvegarde chiffrée protège les textes, les commentaires et l’historique. Choisissez une phrase secrète longue et conservez-la séparément : elle ne peut pas être récupérée.</p>'+
+      '<button type="button" class="btn-secondary" data-an-dutu-export'+(count?'':' disabled')+'>Exporter mes brouillons (JSON non chiffré)</button> '+
       '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>'+
       '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>'+
       '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> '+
@@ -462,6 +465,24 @@
           updateStructuredFields();
           return;
         }
+        if(event.target && event.target.id === "an-dutu-encrypted-import-file") {
+          const importInput=event.target, file=importInput.files && importInput.files[0];
+          const status=contributionNode.querySelector("#an-dutu-import-status");
+          const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
+          if(!file) return;
+          if(file.size > 2000000) { if(status) status.textContent="Fichier chiffré trop volumineux : limite de 2 Mo."; importInput.value=""; return; }
+          if(!cryptoApi) { if(status) status.textContent="Le module de chiffrement est indisponible."; importInput.value=""; return; }
+          const password=doc.defaultView.prompt("Saisissez la phrase secrète de cette sauvegarde (12 caractères minimum).");
+          if(password===null) { importInput.value=""; return; }
+          try {
+            const plaintext=await cryptoApi.decryptText(await file.text(),password);
+            const result=importContributions(storage,plaintext);
+            if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
+              result.imported+" brouillon(s) restauré(s) ; "+result.skipped+" entrée(s) ignorée(s).";
+            if(!result.errors.length) renderCatalog();
+          } catch(error) { if(status) status.textContent=error.message || "Déchiffrement impossible. Aucun brouillon n’a été importé."; }
+          importInput.value=""; return;
+        }
         if(event.target && event.target.id === "an-dutu-media-import-file") {
           const importInput=event.target, file=importInput.files && importInput.files[0];
           const status=contributionNode.querySelector("#an-dutu-media-archive-status");
@@ -542,6 +563,26 @@
             if(status) status.textContent="Archive média créée sur cet appareil. Conservez-la en lieu sûr ; elle n’est pas chiffrée.";
           } catch(error) { if(status) status.textContent=error.message || "Export local impossible."; }
           consent.checked=false; return;
+        }
+        const encryptedExportButton=event.target.closest("[data-an-dutu-export-encrypted]");
+        if(encryptedExportButton) {
+          const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
+          const status=contributionNode.querySelector("#an-dutu-import-status");
+          if(!cryptoApi) { if(status) status.textContent="Le module de chiffrement est indisponible."; return; }
+          const password=doc.defaultView.prompt("Créez une phrase secrète de 12 caractères minimum. Elle sera nécessaire pour restaurer la sauvegarde.");
+          if(password===null) return;
+          const confirmation=doc.defaultView.prompt("Confirmez la phrase secrète.");
+          if(confirmation===null) return;
+          if(password!==confirmation) { if(status) status.textContent="Les deux phrases secrètes ne correspondent pas. Aucun fichier créé."; return; }
+          try {
+            const payload=exportContributions(readContributions(storage),storage);
+            const encrypted=await cryptoApi.encryptText(payload,password);
+            const blob=new Blob([encrypted],{type:"application/json;charset=utf-8"});
+            const url=doc.defaultView.URL.createObjectURL(blob),link=doc.createElement("a");
+            link.href=url;link.download="an-dutu-sauvegarde-chiffree.json";link.click();doc.defaultView.URL.revokeObjectURL(url);
+            if(status) status.textContent="Sauvegarde chiffrée créée localement. Gardez votre phrase secrète : elle ne peut pas être réinitialisée.";
+          } catch(error) { if(status) status.textContent=error.message || "Chiffrement impossible. Aucun fichier créé."; }
+          return;
         }
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
