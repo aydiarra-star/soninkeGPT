@@ -1583,6 +1583,10 @@ function lookupTerm(term) {
   const directKey = normalizeWord(term);
   const directLexicalKey = normalizeLexicalKey(term);
 
+  if (!state.attestationIndexes || state.attestationIndexes.entriesLength !== state.entries.length) {
+    buildAttestationIndexes();
+  }
+
   // Recherche directe indexée des formes soninkées et de leurs variantes.
   // Le balayage complet reste nécessaire pour les requêtes françaises,
   // mais il est inutile pour une forme soninkée déjà présente dans l'index.
