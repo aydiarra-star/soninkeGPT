@@ -66,6 +66,7 @@ jobs:
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/academy.test.cjs
+          node --check tests/academy.browser.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
@@ -87,6 +88,7 @@ jobs:
           git diff --check
 
   browser-smoke:
+    timeout-minutes: 5
     # Playwright 1.58.2 does not support Ubuntu 26.04 yet.
     runs-on: ubuntu-24.04
     steps:
