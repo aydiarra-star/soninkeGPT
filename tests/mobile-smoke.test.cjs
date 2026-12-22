@@ -32,36 +32,13 @@ const assert = require("node:assert/strict");
     await page.emulateMedia({ media: "screen" });
     await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
-    // The full reference corpus is fetched asynchronously. Wait for its status
-    // to leave the loading state before measuring tap responsiveness.
-    console.log("mobile-smoke: waiting for corpus status");
-    try {
-      await withTimeout(page.waitForFunction(() => {
-        const status = document.querySelector("#corpus-status");
-        return status && !/chargement/i.test(status.textContent || "");
-      }, null, { timeout: 0 }), 45000, "corpus status");
-      console.log("mobile-smoke: corpus ready");
-    } catch (error) {
-      const diagnostics = await Promise.race([
-        page.evaluate(() => ({
-          readyState: document.readyState,
-          corpusStatus: document.querySelector("#corpus-status")?.textContent,
-          appScript: [...document.scripts].map(script => script.src).filter(src => /app\.js|voice-config|academy/.test(src)),
-          resources: performance.getEntriesByType("resource").map(entry => entry.name).filter(name => /app\.js|voice-config|academy|data\//.test(name)).slice(-40),
-          appShell: (() => { const el=document.querySelector("#app"); const r=el?.getBoundingClientRect(); return {display:el&&getComputedStyle(el).display,rect:r&&{x:r.x,y:r.y,width:r.width,height:r.height}}; })(),
-        })),
-        new Promise(resolve => setTimeout(() => resolve({ diagnosticsTimedOut: true }), 5000)),
-      ]);
-      try {
-        await Promise.race([
-          page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }),
-          new Promise(resolve => setTimeout(resolve, 5000)),
-        ]);
-      } catch {}
-      console.error("Corpus startup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
-      throw error;
-    }
-    console.log("mobile-smoke: corpus status check complete");
+    // Wait for the app's local modules and visible composer, not the optional
+    // remote corpus: An Dutu must remain testable even while corpus loading is pending.
+    await withTimeout(page.waitForFunction(() =>
+      window.SoninkeAnDutu && document.querySelector("#message-input") &&
+      document.querySelector("#an-dutu-btn")
+    ), 15000, "application modules");
+    console.log("mobile-smoke: application modules ready");
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
