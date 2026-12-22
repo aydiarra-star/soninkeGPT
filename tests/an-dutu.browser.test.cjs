@@ -52,7 +52,7 @@ async function getAvailablePort() {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
-    page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
+    page.on("console", message => { if (message.text().includes("AN_DUTU_") || message.text().includes("SONINKEGPT_TRACE")) console.log("An Dutu browser trace:", message.text()); });
     // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
     const corpusFixture = async route => {
       const url = new URL(route.request().url());
