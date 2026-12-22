@@ -2501,3 +2501,31 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-unit p { margin: 7px 0; line-height: 1.5; }
 .academy-level-unit .setting-info { font-size: 13px; }
 @media (max-width: 600px) { .academy-level-unit { padding: 12px; } }
+
+/* Mobile: preserve attested Soninke forms without horizontal overflow. */
+.soninke-pair,
+.pair-snk-row,
+.pair-snk-block {
+  min-width: 0;
+  max-width: 100%;
+}
+.pair-snk-row {
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.pair-snk-block {
+  flex: 1 1 100%;
+}
+.pair-snk {
+  display: block;
+  max-width: 100%;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  hyphens: none;
+  line-height: 1.55;
+}
+@media (max-width: 480px) {
+  .soninke-pair { min-width: 0; }
+  .pair-snk { font-size: 18px; line-height: 1.6; }
+}

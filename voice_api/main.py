@@ -7,7 +7,12 @@ local files, and Soninke forms must retain their supplied validation status.
 from __future__ import annotations
 
 import os
+import csv
 import json
+import re
+import unicodedata
+from pathlib import Path
+import httpx
 import urllib.parse
 import urllib.request
 import urllib.error
@@ -64,10 +69,14 @@ def health():
     return {
         "service": APP_NAME,
         "status": "ok",
-        "transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "transcription_configured": bool(os.getenv("SONINKE_STT_URL") or os.getenv("GROQ_API_KEY")),
+        "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),
+        "groq_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "lexicon_configured": _local_lexicon_path().is_file(),
         "chat_configured": bool(os.getenv("GROQ_API_KEY")),
-        "provider": "groq",
-        "note": "Groq est le fournisseur unique du chat et de la transcription ; le contexte lexical doit être transmis explicitement par le client.",
+        "provider": "sil-soninke+groq-fr-en+local-lexicon",
+        "note": "SIL transcrit le soninké ; Whisper Groq est réservé au français et à l'anglais ; le lexique attesté est lu depuis le dépôt local.",
+
     }
 
 
@@ -320,3 +329,186 @@ async def process_voice(
         "transcribed": bool(transcript),
         "warning": "La reconnaissance du soninké peut être imparfaite : vérifiez le texte avant de l'envoyer.",
     }
+
+VOICE_SYSTEM_PROMPT = """Tu es SoninkeGPT, assistant spécialisé dans la langue soninké.
+RÈGLES NON NÉGOCIABLES :
+- Le corpus validé transmis dans ce tour est la seule preuve autorisant à qualifier une forme de soninkée attestée.
+- N'invente jamais de mot, traduction, variante, phrase, conjugaison, règle, prononciation ou provenance.
+- N'emprunte et ne mélange jamais de lexique bambara, peul/pulaar, wolof, mandingue ou d'une autre langue.
+- Une ressemblance phonétique ou une sortie STT n'est jamais une preuve lexicale.
+- Respecte les graphies du corpus. Distingue une entrée validée d'une forme incertaine.
+- Si le corpus ne permet pas de confirmer le sens demandé, dis explicitement que tu ne peux pas le confirmer.
+- N'assemble jamais des mots isolés en phrase prétendument correcte sans attestation grammaticale.
+- Un audio prouve seulement qu'un enregistrement existe ; il ne prouve pas à lui seul la traduction ou la grammaticalité.
+- Réponds en français pour les explications, sauf demande explicite contraire.
+"""
+
+async def _voice_sil_transcribe(data: bytes, filename: str, content_type: str) -> str:
+    endpoint = os.getenv("SONINKE_STT_URL", "").strip()
+    if not endpoint:
+        raise HTTPException(status_code=503, detail="Le moteur STT soninké n'est pas configuré sur Render.")
+    headers = {}
+    token = os.getenv("SONINKE_STT_TOKEN", "").strip()
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        async with httpx.AsyncClient(timeout=httpx.Timeout(120.0, connect=15.0)) as client:
+            response = await client.post(endpoint, headers=headers,
+                files={"file": (filename, data, content_type or "application/octet-stream")})
+        response.raise_for_status()
+        payload = response.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        print(f"Soninke STT provider error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="Le moteur de transcription soninké est indisponible.") from None
+    transcript = str(payload.get("text") or payload.get("transcription") or "").strip()
+    if not transcript:
+        raise HTTPException(status_code=422, detail="Le moteur soninké n'a retourné aucune transcription.")
+    return transcript
+
+
+def _voice_groq_transcribe(data: bytes, filename: str, content_type: str, language: str) -> str:
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
+    try:
+        client = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1")
+        result = client.audio.transcriptions.create(
+            model=os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo"),
+            file=(filename, BytesIO(data), content_type or "application/octet-stream"),
+            language=language, temperature=0, response_format="json")
+        transcript = str(getattr(result, "text", "") or "").strip()
+    except Exception as exc:
+        print(f"Groq transcription provider error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="La transcription française/anglaise a échoué.") from None
+    if not transcript:
+        raise HTTPException(status_code=422, detail="Aucune transcription exploitable.")
+    return transcript
+
+
+VALIDATED_LEXICON_STATUSES = {
+    "valide_par_referent_linguistique",
+    "valide_par_referent",
+    "validation_referent_utilisateur",
+}
+
+
+def _local_lexicon_path() -> Path:
+    configured = os.getenv("SONINKE_LEXICON_PATH", "").strip()
+    if configured:
+        return Path(configured).expanduser()
+    return Path(__file__).resolve().parents[1] / "data" / "source" / "lexique-soninke-fr-base.csv"
+
+
+def _normalise_lexical_text(value: str) -> str:
+    value = unicodedata.normalize("NFC", str(value or "")).casefold().strip()
+    return " ".join(value.split())
+
+
+def _voice_search_local(query: str) -> list[dict]:
+    """Search only explicitly validated lexical rows in the repository CSV."""
+    path = _local_lexicon_path()
+    if not path.is_file():
+        raise HTTPException(status_code=503, detail="Le lexique local est introuvable sur le serveur ; aucune recherche externe de secours n'est utilisée.")
+    query_norm = _normalise_lexical_text(query)
+    if not query_norm:
+        return []
+    matches: list[dict] = []
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as stream:
+            reader = csv.DictReader(stream, delimiter=";")
+            required = {"soninke", "francais", "source", "statut", "variantes"}
+            if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
+                raise HTTPException(status_code=503, detail="Le format du lexique local n'est pas reconnu.")
+            for row in reader:
+                raw_status = _normalise_lexical_text(row.get("statut", ""))
+                statuses = {part.strip() for part in raw_status.split(";") if part.strip()}
+                # A row is admissible only when it contains an explicit validation
+                # status and no unresolved/candidate/external status. The neutral
+                # provenance marker "fourni_par_referent" may accompany validation.
+                if not statuses or not (statuses & VALIDATED_LEXICON_STATUSES):
+                    continue
+                if statuses - VALIDATED_LEXICON_STATUSES - {"fourni_par_referent"}:
+                    continue
+                status = ";".join(sorted(statuses))
+                word = str(row.get("soninke") or "").strip()
+                gloss = str(row.get("francais") or "").strip()
+                if not word or not gloss:
+                    continue
+                variants = [
+                    part.strip()
+                    for part in re.split(r"[,;|]", str(row.get("variantes") or ""))
+                    if part.strip()
+                ]
+                # Voice matching must be exact: a shared syllable/token inside a
+                # longer utterance is not evidence that the utterance is this word.
+                accepted_forms = {_normalise_lexical_text(item) for item in [word, *variants]}
+                exact_form_match = query_norm in accepted_forms
+                exact_gloss_match = query_norm == _normalise_lexical_text(gloss)
+                if not (exact_form_match or exact_gloss_match):
+                    continue
+                matches.append({
+                    "word": word,
+                    "gloss": gloss,
+                    "source": str(row.get("source") or "").strip(),
+                    "attestation_status": status,
+                    "audio_url": None,
+                })
+                if len(matches) >= 12:
+                    break
+    except UnicodeDecodeError:
+        raise HTTPException(status_code=503, detail="Le lexique local ne peut pas être décodé en UTF-8.") from None
+    except OSError:
+        raise HTTPException(status_code=503, detail="Impossible de lire le lexique local.") from None
+    return matches
+
+
+@app.post("/api/voice")
+async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en"] = Form("snk")):
+    """MediaRecorder -> language-specific STT -> validated local lexicon -> Groq."""
+    content_type = (file.content_type or "").lower()
+    if not (content_type.startswith("audio/") or content_type in ("video/webm", "application/octet-stream")):
+        raise HTTPException(status_code=415, detail="Format audio non pris en charge.")
+    data = await file.read(MAX_AUDIO_BYTES + 1)
+    if not data:
+        raise HTTPException(status_code=400, detail="Le fichier audio est vide.")
+    if len(data) > MAX_AUDIO_BYTES:
+        raise HTTPException(status_code=413, detail="Enregistrement trop volumineux (limite 20 Mo).")
+    filename = (file.filename or "soninkegpt-audio.webm").replace("/", "_").replace("\\", "_")
+    if not re.search(r"\.(wav|mp3|mp4|m4a|webm|ogg|mpeg|mpga)$", filename, re.IGNORECASE):
+        filename += ".webm"
+
+    transcript = (await _voice_sil_transcribe(data, filename, content_type)
+                  if language == "snk"
+                  else _voice_groq_transcribe(data, filename, content_type, language))
+    matches = _voice_search_local(transcript)
+    if not matches:
+        return {"transcript": transcript,
+                "answer": "Je ne dispose pas d'une attestation suffisante dans le corpus soninké pour confirmer cette forme ou son sens.",
+                "matches": [], "audio_url": None, "corpus_verified": False, "language": language}
+
+    context = "\n".join(
+        f"Forme attestée : {x['word']}\nGlose enregistrée : {x['gloss']}\n"
+        f"Statut lexical : {x['attestation_status']}\nSource : {x['source'] or 'non renseignée'}"
+        for x in matches
+    )
+    messages = [
+        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\n\nENTRÉES VALIDÉES DU CORPUS :\n" + context},
+        {"role": "user", "content": "Transcription reconnue : " + transcript +
+         "\nExplique uniquement ce que ces attestations permettent réellement de confirmer."}]
+    api_key = os.getenv("GROQ_API_KEY", "").strip()
+    if not api_key:
+        raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
+    try:
+        result = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1").chat.completions.create(
+            model=os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
+            messages=messages, temperature=0, max_completion_tokens=700)
+        answer = str(result.choices[0].message.content or "").strip()
+    except Exception as exc:
+        print(f"Groq voice answer error: {type(exc).__name__}")
+        raise HTTPException(status_code=502, detail="La génération de la réponse a échoué.") from None
+    if not answer:
+        raise HTTPException(status_code=502, detail="La génération n'a retourné aucune réponse.")
+    return {"transcript": transcript, "answer": answer, "matches": matches,
+            "audio_url": None, "corpus_verified": True, "language": language,
+            "stt_model": "sil-ai/wav2vec2-bloom-speech-snk" if language == "snk"
+                        else os.getenv("GROQ_TRANSCRIPTION_MODEL", "whisper-large-v3-turbo")}
