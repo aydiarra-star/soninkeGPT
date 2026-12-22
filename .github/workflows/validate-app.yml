@@ -111,4 +111,6 @@ jobs:
       - name: Run real Chromium mobile smoke test
         env:
           NODE_PATH: /tmp/soninke-playwright/node_modules
-        run: node tests/academy.browser.test.cjs
+        run: |
+          grep -q "emptyCorpusResponse" tests/academy.browser.test.cjs
+          node tests/academy.browser.test.cjs
