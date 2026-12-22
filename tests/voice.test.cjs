@@ -600,5 +600,54 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
+
+  // ── Banc de robustesse bilingue : rappel, ambiguïté et abstention ──
+  const benchmarkCases = [
+    ["professeur", "Xaranmoxo"],
+    ["bicyclette", "Welo"],
+    ["mardi", "Talaata"],
+    ["Ñiine", "Ñiine"]
+  ];
+  let benchmarkHits = 0;
+  for (const [query, expectedForm] of benchmarkCases) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(query) + ")");
+    assert(result.context.includes("Soninké: " + expectedForm),
+      "Le banc bilingue doit retrouver la forme attestée pour « " + query + " »");
+    assert(result.sources.length > 0 && result.sources.length <= 10,
+      "Chaque résultat doit exposer au moins une source et respecter le plafond de 10");
+    benchmarkHits += 1;
+  }
+  assert.equal(benchmarkHits, benchmarkCases.length,
+    "Tous les cas positifs attestés du banc doivent être retrouvés");
+
+  // L'expression validée sans traduction n'est retrouvable que par sa forme,
+  // jamais par la note descriptive ou une traduction reconstruite.
+  const untranslatedExpression = evaluate("buildLocalCorpusContext('Soninke renme an xanne safa/ jeûne soninké ecrit ta langue')");
+  assert(untranslatedExpression.context.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"),
+    "L'expression source doit être retrouvée avec son statut explicite");
+  assert(untranslatedExpression.context.includes("gelli a wuyiye gunne ke/"),
+    "La suite originale doit être conservée exactement");
+  assert(!/Français:\\s*jeûne soninké/i.test(untranslatedExpression.context),
+    "La partie descriptive de la transcription ne doit pas devenir une traduction");
+  const untranslatedByNote = evaluate("buildLocalCorpusContext('segmentation et sens détaillé non ajoutés')");
+  assert(!untranslatedByNote.context.includes("EXPRESSION ATTESTÉE"),
+    "La note d'une expression non traduite ne doit pas servir de glose");
+
+  // Une glose absente reste absente : le paradigme est consultable sans inventer
+  // de traduction pour Tinte.
+  const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
+  assert(untranslatedTinte.context.includes("Tinte"),
+    "La forme Tinte doit rester retrouvable");
+  assert(/Glose absente dans l'extrait|french:\\s*$/i.test(untranslatedTinte.context),
+    "Tinte doit conserver l'absence de glose sans traduction inventée");
+
+  // Une requête inconnue doit rester sans résultat plutôt que recevoir une
+  // correspondance approximative fabriquée.
+  const unknownQuery = evaluate("buildLocalCorpusContext('zorbaxqzx')");
+  assert.equal(unknownQuery.context, "",
+    "Une requête sans correspondance ne doit pas produire de résultat inventé");
+  assert.equal(unknownQuery.sources.length, 0,
+    "Une requête inconnue ne doit déclarer aucune source");
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
