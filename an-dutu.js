@@ -315,8 +315,9 @@
       updateProgress();
     }
     function open() {
-      doc.querySelectorAll(".modal-overlay.visible").forEach(node => {
-        if (node !== modal) node.classList.remove("visible");
+      ["academy-modal", "voice-modal", "settings-modal", "dictionary-modal", "favorites-modal"].forEach(id => {
+        const panel = doc.getElementById(id);
+        if (panel && panel !== modal) panel.classList.remove("visible");
       });
       const academyModal = doc.getElementById("academy-modal");
       if (academyModal) {
