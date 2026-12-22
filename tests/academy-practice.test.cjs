@@ -4,6 +4,46 @@ const practice = require("../academy-practice.js");
 assert.equal(practice.normalize("  ÉCOLE   "), "école");
 assert.equal(practice.grade(" EAU ", "eau"), true);
 assert.equal(practice.grade("eaux", "eau"), false);
+
+const numberQuestions = practice.buildNumberQuestions([
+  { value: "0", forms: ["xafu", "duuro"], french: "zéro", status: "à confirmer" },
+  { value: "1", forms: ["baane"], french: "un" },
+  { value: "2", forms: ["fillo"], variants: ["filli", "hillo"], french: "deux" },
+  { value: "2", forms: ["fillo"], french: "deux" },
+  { value: "10", forms: ["tanmu"], french: "dix" },
+  { value: "100", forms: ["kame"], variants: ["keme"], french: "cent" }
+]);
+assert.deepEqual(numberQuestions.map(question => question.type), [
+  "digit-to-soninke", "french-to-soninke",
+  "digit-to-soninke", "french-to-soninke",
+  "digit-to-soninke", "french-to-soninke",
+  "digit-to-soninke", "french-to-soninke"
+]);
+assert.deepEqual(numberQuestions.map(question => question.expected),
+  ["baane", "baane", "fillo", "fillo", "tanmu", "tanmu", "kame", "kame"]);
+assert.equal(numberQuestions.some(question => question.prompt === "0"), false,
+  "Le zéro non confirmé ne doit jamais être évalué");
+assert.equal(numberQuestions.some(question => ["filli", "hillo", "keme"].includes(question.expected)), false,
+  "Les variantes restent informatives et ne remplacent pas la forme principale dans le corrigé");
+const numberReview = practice.buildNumberReviewQuestions([
+  { value: "2", form: "fillo", french: "deux" },
+  { value: "2", form: "fillo", french: "deux" },
+  { value: "10", form: "tanmu", french: "dix" },
+  { value: "0", form: "xafu", french: "zéro" },
+  { value: "3", form: "", french: "trois" }
+]);
+assert.deepEqual(numberReview.map(question => question.type), [
+  "digit-to-soninke", "french-to-soninke",
+  "digit-to-soninke", "french-to-soninke"
+]);
+assert.deepEqual(numberReview.map(question => question.expected),
+  ["fillo", "fillo", "tanmu", "tanmu"]);
+assert.equal(numberReview.some(question => question.value === "0"), false,
+  "Le zéro non confirmé reste exclu de la révision");
+assert.equal(numberReview.filter(question => question.value === "2").length, 2,
+  "Une erreur répétée sur le même nombre ne doit apparaître qu'une fois dans la révision");
+assert.equal(practice.buildNumberQuestions([], 10).length, 0);
+
 assert.equal(practice.grade("ŋ", "n"), false,
   "Les lettres soninkées distinctives ne doivent pas être normalisées entre elles");
 
