@@ -54,11 +54,9 @@ async function getAvailablePort() {
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
     // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
-    await page.route("**/data/**", route => route.fulfill({
-      status: 404,
-      contentType: "text/plain; charset=utf-8",
-      body: "Corpus intentionally omitted from the An Dutu UI smoke test."
-    }));
+    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    await page.route("**/data/**", emptyCorpusResponse);
+    await page.route("**/reports/**", emptyCorpusResponse);
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", () => page.waitForFunction(() =>
       window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"),
