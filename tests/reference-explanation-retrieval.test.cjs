@@ -40,13 +40,13 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   evaluate(`state.referenceCorpusRecords.push({
     id: 'benchmark-non-proverb-note',
     type: 'vocabulaire',
-    soninke: 'qzáritest-note-fixture',
-    french: 'objet neutre fixture',
-    notes: 'qzáritest-explication-secrete-fixture'
+    soninke: 'zqrmnonsenseword',
+    french: 'objet neutre',
+    notes: 'qzáritestexplicationsecrete'
   })`);
-  const metadataOnlyQuery = evaluate('buildLocalCorpusContext("qzáritest-explication-secrete-fixture").context');
+  const metadataOnlyQuery = evaluate('buildLocalCorpusContext("qzáritestexplicationsecrete").context');
   assert(
-    !metadataOnlyQuery.includes('qzáritest-note-fixture'),
+    !metadataOnlyQuery.includes('zqrmnonsenseword'),
     'Une note non explicative de vocabulaire ne doit pas devenir un sens recherchable'
   );
   evaluate('state.referenceCorpusRecords.pop()');
