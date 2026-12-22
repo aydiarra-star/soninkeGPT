@@ -64,7 +64,7 @@ const { spawn } = require("node:child_process");
         };
       });
       console.log("An Dutu mobile activation:", JSON.stringify(result));
-      assert.equal(result.sidebar, true, "Le menu latéral doit pouvoir être ouvert.");
+      assert.equal(result.sidebar, false, "L’ouverture d’An Dutu doit refermer le menu latéral mobile.");
       assert.equal(result.trigger, true, "Le bouton An Dutu doit exister.");
       assert.equal(result.modalOpen, true, "L’activation du bouton doit ouvrir An Dutu.");
     });
