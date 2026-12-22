@@ -37,7 +37,14 @@ const { spawn } = require("node:child_process");
     }));
     console.log("An Dutu Chromium DOM:", JSON.stringify(domState));
     assert.ok(domState.trigger && domState.modal, "Le document servi doit contenir le bouton et le panneau An Dutu.");
-    await page.locator("#an-dutu-btn").dispatchEvent("click");
+    const triggerDispatched = await page.evaluate(() => {
+      const button = document.querySelector("#an-dutu-btn");
+      if (!button) return false;
+      button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      return true;
+    });
+    assert.equal(triggerDispatched, true, "Le déclencheur An Dutu doit exister dans le DOM.");
+    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), { timeout: 5000 });
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false");
