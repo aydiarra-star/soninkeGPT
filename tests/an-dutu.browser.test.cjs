@@ -84,6 +84,7 @@ async function getAvailablePort() {
       };
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
+    try {
     await step("initialisation des modules locaux", async () => {
       const modalCount = await page.locator("#an-dutu-modal").count();
       const ready = await page.locator("html").getAttribute("data-an-dutu-ready");
