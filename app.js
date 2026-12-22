@@ -9,6 +9,8 @@
    - Favoris : mots, phrases et expressions à réécouter
    ============================================ */
 
+console.info("SONINKEGPT_TRACE app-script-start");
+
 // ── Constants ──
 const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
@@ -5339,11 +5341,13 @@ function initEvents() {
 
 // ── Initialisation ──
 async function init() {
+  console.info("SONINKEGPT_TRACE app-init-start");
   const appRoot = $("#app");
   if (document.documentElement) document.documentElement.dataset.appReady = "loading";
   if (appRoot) appRoot.setAttribute("aria-busy", "true");
   const markInitStage = stage => {
     if (document.documentElement) document.documentElement.dataset.appInitStage = stage;
+    console.info("SONINKEGPT_TRACE init-stage:" + stage);
   };
   markInitStage("theme");
   initTheme();
