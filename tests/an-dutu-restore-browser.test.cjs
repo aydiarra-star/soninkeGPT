@@ -28,6 +28,10 @@ const assert = require("node:assert/strict");
     await modal.waitFor({ state: "visible" });
     assert.equal(await modal.getAttribute("aria-hidden"), "false");
 
+    const modalBounds = await modal.boundingBox();
+    assert(modalBounds && modalBounds.width <= 390, "An Dutu restore dialog must fit a 390px mobile viewport.");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), true,
+      "The restore flow must not introduce horizontal overflow on mobile.");
     const backup = {
       format: "soninkegpt-an-dutu-local-v1",
       exportedAt: "2026-12-22T00:00:00.000Z",
