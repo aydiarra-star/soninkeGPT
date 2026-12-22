@@ -3746,14 +3746,14 @@ function buildLocalCorpusContext(query) {
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
   const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\\s,;]+(?:et\\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
-  if (/\\bpronoms?\\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
+  if (/\bpronoms?\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("pronom");
     grammarQueryTerms.add("pronoms");
   }
 
-  if (/\\b(au present|temps present|present progressif)\\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("present");
+  if (/\b(au present|temps present|present progressif)\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("present");
 
-  if (/\\b(action en cours|en train de|progressif|progressive)\\b/u.test(grammarNormalizedQuery)) {
+  if (/\b(action en cours|en train de|progressif|progressive)\b/u.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("action");
     grammarQueryTerms.add("cours");
     grammarQueryTerms.add("progressif");
