@@ -636,8 +636,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "L'expression source doit être retrouvée avec son statut explicite ; contexte obtenu : " + untranslatedExpression.context);
   assert(untranslatedExpression.context.includes(sourceExpression.continuation),
     "La suite originale doit être conservée exactement");
-  assert(!untranslatedExpression.context.includes(" | Français: "),
-    "Une expression sans glose ne doit pas recevoir de traduction");
+  const untranslatedExpressionLine = untranslatedExpression.context
+    .split("\\n")
+    .find((line) => line.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"));
+  assert(untranslatedExpressionLine && !untranslatedExpressionLine.includes(" | Français: "),
+    "L'expression sans glose ne doit pas recevoir de traduction, même si d'autres résultats sont proposés");
   const untranslatedByNote = evaluate(
     "buildLocalCorpusContext(" + JSON.stringify(sourceExpression.note) + ")"
   );
