@@ -37,6 +37,7 @@ on:
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -57,6 +58,8 @@ jobs:
     steps:
       - name: Checkout pull request revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
