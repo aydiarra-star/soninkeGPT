@@ -51,9 +51,25 @@ const { spawn } = require("node:child_process");
         else sidebar.classList.add("open");
         return { exists: true, open: sidebar.classList.contains("open"), className: sidebar.className };
       });
-      console.log("An Dutu mobile sidebar:", JSON.stringify(menuState));
+      const triggerState = await page.evaluate(() => {
+        const node = document.querySelector("#an-dutu-btn");
+        if (!node) return { count: 0 };
+        const style = getComputedStyle(node);
+        const rect = node.getBoundingClientRect();
+        return {
+          count: document.querySelectorAll("#an-dutu-btn").length,
+          connected: node.isConnected,
+          display: style.display,
+          visibility: style.visibility,
+          opacity: style.opacity,
+          rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+          parent: node.parentElement?.className || ""
+        };
+      });
+      console.log("An Dutu mobile sidebar:", JSON.stringify({ menuState, triggerState }));
       assert.equal(menuState.exists, true, "Le menu latéral doit exister.");
       assert.equal(menuState.open, true, "Le menu latéral doit être ouvert avant de sélectionner An Dutu.");
+      assert.equal(triggerState.count, 1, "Le bouton An Dutu doit rester dans le DOM après ouverture du menu.");
     });
     await step("ouverture", async () => {
       await page.locator("#an-dutu-btn").click({ timeout: 10000 });
