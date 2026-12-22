@@ -275,9 +275,13 @@
   function renderContributionList(items) {
     const count = Array.isArray(items) ? items.length : 0;
     const toolbar = '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + count + ')</h5>' +
-      '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons</button> ' +
-      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
-      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p></div>';
+      '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons (JSON)</button> ' +
+      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
+      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>' +
+      '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> ' +
+      '<button type="button" class="btn-secondary" data-an-dutu-media-export' + (count ? '' : ' disabled') + '>Exporter les médias (archive TAR)</button> ' +
+      '<label class="btn-secondary" for="an-dutu-media-import-file">Restaurer les médias (archive TAR)</label><input id="an-dutu-media-import-file" type="file" accept=".tar,application/x-tar" hidden>' +
+      '<p id="an-dutu-media-archive-status" role="status" aria-live="polite">La sauvegarde média est séparée du JSON. Restaurez d’abord les brouillons JSON sur cet appareil.</p></div>';
     if (!count) return toolbar + '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
     return toolbar + '<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>' + items.map(item => {
       const reviewed = item.editorialReview === "revue-locale-declaree";
@@ -438,6 +442,22 @@
           updateStructuredFields();
           return;
         }
+        if(event.target && event.target.id === "an-dutu-media-import-file") {
+          const importInput=event.target, file=importInput.files && importInput.files[0];
+          const status=contributionNode.querySelector("#an-dutu-media-archive-status");
+          const consent=contributionNode.querySelector("[data-an-dutu-archive-consent]");
+          const archiveApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMediaArchive;
+          if(!file) return;
+          if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à la restauration locale des médias."; importInput.value=""; return; }
+          if(file.size > 150 * 1024 * 1024) { if(status) status.textContent="Archive trop volumineuse : limite de 150 Mo."; importInput.value=""; consent.checked=false; return; }
+          if(!archiveApi) { if(status) status.textContent="Le module d’archive média est indisponible."; importInput.value=""; consent.checked=false; return; }
+          try {
+            const result=await archiveApi.restoreToStorage(indexedDB,await file.arrayBuffer(),readContributions(storage));
+            if(status) status.textContent=result.error || result.restored + " média(s) restauré(s) localement. Aucun envoi ni publication.";
+            if(!result.error) refreshMediaRows();
+          } catch { if(status) status.textContent="Archive illisible. Aucun média n’a été restauré."; }
+          consent.checked=false; importInput.value=""; return;
+        }
         if(!event.target || event.target.id !== "an-dutu-import-file") return;
         const importInput=event.target, file=importInput.files && importInput.files[0];
         const status=contributionNode.querySelector("#an-dutu-import-status");
@@ -473,6 +493,22 @@
           return;
         }
 
+        const mediaExportButton=event.target.closest("[data-an-dutu-media-export]");
+        if(mediaExportButton) {
+          const consent=contributionNode.querySelector("[data-an-dutu-archive-consent]");
+          const status=contributionNode.querySelector("#an-dutu-media-archive-status");
+          const archiveApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMediaArchive;
+          if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à l’export local des médias."; return; }
+          if(!archiveApi) { if(status) status.textContent="Le module d’archive média est indisponible."; consent.checked=false; return; }
+          try {
+            const blob=await archiveApi.exportFromStorage(indexedDB,readContributions(storage));
+            const url=doc.defaultView.URL.createObjectURL(blob),link=doc.createElement("a");
+            link.href=url;link.download="an-dutu-medias-locaux.tar";link.click();
+            doc.defaultView.URL.revokeObjectURL(url);
+            if(status) status.textContent="Archive média créée sur cet appareil. Conservez-la en lieu sûr ; elle n’est pas chiffrée.";
+          } catch(error) { if(status) status.textContent=error.message || "Export local impossible."; }
+          consent.checked=false; return;
+        }
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
           const payload=exportContributions(readContributions(storage));

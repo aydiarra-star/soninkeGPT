@@ -126,5 +126,5 @@
     return bytes < 1024 * 1024 ? Math.ceil(bytes / 1024) + " Ko" : (bytes / (1024 * 1024)).toFixed(1) + " Mo";
   }
 
-  return { DB_NAME, DB_VERSION, STORE_NAME, MAX_IMAGE_BYTES, MAX_AUDIO_BYTES, ALLOWED_TYPES, validateMediaFile, matchesSignature, saveAttachment, getAttachment, deleteAttachment, formatSize };
+  return { DB_NAME, DB_VERSION, STORE_NAME, MAX_IMAGE_BYTES, MAX_AUDIO_BYTES, ALLOWED_TYPES, validateMediaFile, matchesSignature, openDatabase, saveAttachment, getAttachment, deleteAttachment, formatSize };
 });

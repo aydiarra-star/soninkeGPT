@@ -483,15 +483,21 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-6"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-7"'), 'Le module An Dutu doit être chargé');
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
-assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-6"'), 'Le module de médias doit être chargé avant An Dutu');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-7"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
 assert(anDutuJs.includes('saveAttachment'), 'Le média doit être enregistré dans le stockage local dédié');
 assert(anDutuJs.includes('createObjectURL(metadata.blob)'), 'Les médias locaux doivent pouvoir être prévisualisés ou écoutés après rechargement');
 assert(anDutuJs.includes('Enregistrer une copie du média'), 'Une copie locale du média doit pouvoir être exportée');
+assert(html.includes('an-dutu-media-archive.js?v=20261221-an-dutu-archive-1'), 'Le module de sauvegarde média doit être chargé');
+assert(anDutuJs.includes('data-an-dutu-media-export'), 'L’export de médias doit être accessible depuis les brouillons');
+assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médias doit être accessible depuis les brouillons');
+assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la restauration doivent demander un consentement distinct');
+assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
+assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
 
 
 // La fermeture globale synchronise aussi l'accessibilité du panneau An Dutu.
