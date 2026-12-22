@@ -13,7 +13,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 | `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 138 entrées explicitement validées chargées comme validées |
 | `data/candidates/lot-referent-2026-12-18.csv` | 69 formes | Toutes conservées et recherchables au statut `a_verifier` ; aucun rapprochement phonétique automatique |
 | `data/source/variantes-regionales-validees-2026-12-19.csv` | 6 paires | Les deux graphies restent recherchables ; variantes et gloses confirmées sont conservées |
-| `data/candidates/document-2026-12-18.csv` | 486 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée ; 42 salutations, 29 proverbes/citations et 3 devinettes ; statut candidat |
+| `data/candidates/document-2026-12-18.csv` | 489 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée + trois proverbes retrouvés aux pages 18 et 22 ; 42 salutations, 32 proverbes/citations et 3 devinettes ; statut candidat |
 | `data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json` | Lot de référence du 22/12 | Proverbes, expressions, salutations, vocabulaire, conjugaison et lexique K déjà validés |
 | `data/grammaire/grammar-retrieval.json` | 8 groupes de règles | Contexte grammatical indexé ; les règles non confirmées restent signalées |
 
@@ -30,7 +30,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 - `xobo` = acheter ; `gaga` = vendre.
 - Les 69 formes du lot du 18/12 restent consultables comme candidates, notamment les expressions de salutations et les formes proches à arbitrer (`saxufo/suxufo`, `faaba-tugunne`, `maharaba`, `mba`).
 - Les variantes régionales `bundanne/bundanŋe`, `xarallenme/xarallenma`, `xaranne/xaranŋe`, `xarannaana/xaranŋaana`, `gacce/gace` et `gaga/gage` restent liées sans imposer une graphie unique.
-- Les devinettes du document du 18/12 sont au nombre de trois. La troisième, sur la sueur (`futten`), est conservée comme candidate à vérifier.
+- Les devinettes du document du 18/12 sont au nombre de trois. Trois proverbes omis lors de l'extraction initiale ont également été restaurés depuis la page 18 : `Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya`, `Soron ñan xawa tini an da nwujamu, xa nñinme ma xawa tini du da nwujamu` et `Sere d'i faaba taaxu bere baane kanma, ken lanti an faaba ñaana njoota`. La troisième, sur la sueur (`futten`), est conservée comme candidate à vérifier.
 
 ## Règles de qualité
 
@@ -48,7 +48,7 @@ La CI doit couvrir :
 - les tests linguistiques/audio et le banc bilingue ;
 - les 124 lignes du lot T–W intégrées au lexique principal, plus `Tinne` déjà présent dans la liste validée, et les homonymes ;
 - le contrôle strict des doublons non autorisés ;
-- les 486 fiches documentaires, les trois devinettes et le statut candidat ;
+- les 489 fiches documentaires, les 32 proverbes/citations, les trois devinettes et le statut candidat ;
 - les 138 lignes L57–L70 explicitement validées ;
 - les six paires régionales et leur recherche ;
 - les tests navigateur mobile.
