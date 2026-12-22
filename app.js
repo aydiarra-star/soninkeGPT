@@ -4793,7 +4793,7 @@ async function loadAllData() {
   }
 
   // 1 ter. Lot lexical L57–L70 fourni par le référent le 19 décembre.
-  // Les 109 lignes explicitement validées deviennent consultables comme telles ;
+  // Les 138 lignes explicitement validées deviennent consultables comme telles ;
   // les lignes fournies sans validation explicite restent consultables comme candidates.
   for (const row of parseCSV(l57l70Csv, ",")) {
     const soninke = String(row.soninke || "").trim();
