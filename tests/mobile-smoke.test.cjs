@@ -120,6 +120,18 @@ async function getAvailablePort() {
       } catch (diagnosticError) {
         diagnostics.diagnosticError = diagnosticError.message;
       }
+      // Lire le DOM via le protocole Chromium, même si le thread JavaScript est bloqué.
+      try {
+        const cdp = await page.context().newCDPSession(page);
+        await cdp.send("DOM.enable");
+        const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
+        const input = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#message-input" });
+        const anButton = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#an-dutu-btn" });
+        diagnostics.cdpMarkup = { messageInputNodeId: input.nodeId, anDutuButtonNodeId: anButton.nodeId };
+        await cdp.detach();
+      } catch (cdpError) {
+        diagnostics.cdpError = cdpError.message;
+      }
       // Isoler le script qui monopolise éventuellement le thread principal.
       for (const mode of ["app-only", "all-scripts"]) {
         let probe;
