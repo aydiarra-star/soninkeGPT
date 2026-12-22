@@ -310,7 +310,7 @@ function isEntryPending(entry) {
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
-    ? String(sample?.french || "Sens à vérifier") + " · statut candidat, validation à confirmer"
+    ? String(sample?.french || "Sens à vérifier") + " · validation linguistique à confirmer (statut candidat)"
     : String(sample?.french || "Traduction non renseignée");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
@@ -2323,7 +2323,7 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
   if (result.mapped && result.mapped.length) {
     out += "**Mots/expression retrouvés dans le lexique**\n";
     for (const item of result.mapped.slice(0, currentLevel().maxEntries)) {
-      const status = item.entry && item.entry.statut ? " · statut : " + item.entry.statut : "";
+      const status = item.entry ? (isEntryPending(item.entry) ? " · validation à vérifier" : " · validation confirmée") : "";
       const phraseStatus = item.phrase && isPhrasebookPending(item.phrase)
         ? " · correspondance à vérifier avec le référent"
         : "";
@@ -2370,12 +2370,12 @@ function grammarAnswer(sourceText) {
         if (seenSamples.has(key)) continue;
         seenSamples.add(key);
         const label = pending
-          ? sample.french + " · statut candidat, validation à confirmer"
+          ? sample.french + " · validation linguistique à confirmer (statut candidat)"
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
           ? "*Cet exemple est conservé comme candidat; sa source n'a pas été revalidée indépendamment.*\n"
-          : "*Phrase enregistrée dans le corpus; le statut de la source reste distinct de la validation de prononciation des audios.*\n";
+          : "*Phrase enregistrée dans le corpus; sa validation linguistique reste distincte de celle de la prononciation des audios.*\n";
       }
       out += "\n";
     }
