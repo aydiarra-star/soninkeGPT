@@ -22,7 +22,15 @@ on:
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
+      - "data/candidates/dictionnaire-soninke-extrait-review-2026-12-22.csv"
+      - "data/candidates/document-collisions-review-2026-12-22.csv"
+      - "data/reports/audit-dictionnaire-soninke-extrait-787-2026-12-22.md"
+      - "tests/dictionary-review-import.test.cjs"
       - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/dictionnaire-soninke-extrait-review-2026-12-22.csv"
+      - "data/candidates/document-collisions-review-2026-12-22.csv"
+      - "data/reports/audit-dictionnaire-soninke-extrait-787-2026-12-22.md"
+      - "tests/dictionary-review-import.test.cjs"
       - "data/candidates/lot-referent-2026-12-18.csv"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
@@ -120,6 +128,8 @@ jobs:
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
         run: node tests/document-candidate-import.test.cjs
+      - name: Validate dictionary excerpt and unresolved document collisions
+        run: node tests/dictionary-review-import.test.cjs
       - name: Validate L57-L70 validated and review-only vocabulary
         run: node tests/l57-l70-import.test.cjs
       - name: Validate December 18 review-only lexical candidates
