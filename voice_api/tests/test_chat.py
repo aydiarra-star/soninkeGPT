@@ -229,8 +229,8 @@ class StrictVoicePipelineTests(unittest.TestCase):
             "id;soninke;francais;categorie;source;statut;variantes\\n"
             "1;biyi;brûler;verbe;référent;fourni_par_referent;\\n"
             "2;baaba;père;nom;référent;valide_par_referent;\\n"
-            "3;candidate;gloss;nom;source;valide_par_referent;candidat_dictionnaire_a_verifier\\n"
-            "4;validated;glose;nom;référent;fourni_par_referent;valide_par_referent\\n"
+            "3;candidate;gloss;nom;source;\\"valide_par_referent;candidat_dictionnaire_a_verifier\\";\\n"
+            "4;validated;glose;nom;référent;\\"fourni_par_referent;valide_par_referent\\";\\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "lexique.csv"
@@ -247,7 +247,7 @@ class StrictVoicePipelineTests(unittest.TestCase):
         csv_content = (
             "id;soninke;francais;categorie;source;statut;variantes\\n"
             "1;provided;glose;nom;référent;fourni_par_referent;\\n"
-            "2;mixed;glose;nom;référent;valide_par_referent;candidat_dictionnaire_a_verifier\\n"
+            "2;mixed;glose;nom;référent;\\"valide_par_referent;candidat_dictionnaire_a_verifier\\";\\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "lexique.csv"
