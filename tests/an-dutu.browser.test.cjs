@@ -54,28 +54,29 @@ async function getAvailablePort() {
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_") || message.text().includes("SONINKEGPT_TRACE")) console.log("An Dutu browser trace:", message.text()); });
     // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
-    const corpusFixture = async route => {
-      const url = new URL(route.request().url());
-      if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
-        await route.fulfill({
-          status: 200,
-          contentType: "text/csv; charset=utf-8",
-          body: "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;"
-        });
-        return;
-      }
-      if (url.pathname.endsWith("/voice-memory.json")) {
-        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ model: "fixture", audio: [], references: [] }) });
-        return;
-      }
-      if (url.pathname.endsWith("/non-soninke-forms.json")) {
-        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ excluded: [] }) });
-        return;
-      }
-      await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: "" });
-    };
-    await page.route("**/data/**", corpusFixture);
-    await page.route("**/reports/**", corpusFixture);
+    await page.addInitScript(() => {
+      const nativeFetch = window.fetch.bind(window);
+      window.__corpusFixtureCalls = [];
+      window.fetch = (input, init) => {
+        const requestUrl = typeof input === "string" ? input : input.url;
+        const url = new URL(requestUrl, window.location.href);
+        if (!/^\/(data|reports)\//.test(url.pathname)) return nativeFetch(input, init);
+        window.__corpusFixtureCalls.push(url.pathname);
+        let body = "";
+        let contentType = "text/plain; charset=utf-8";
+        if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
+          body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
+          contentType = "text/csv; charset=utf-8";
+        } else if (url.pathname.endsWith("/voice-memory.json")) {
+          body = JSON.stringify({ model: "fixture", audio: [], references: [] });
+          contentType = "application/json";
+        } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
+          body = JSON.stringify({ excluded: [] });
+          contentType = "application/json";
+        }
+        return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": contentType } }));
+      };
+    });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", () => page.waitForFunction(() =>
       window.SoninkeAnDutu
