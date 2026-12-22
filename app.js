@@ -4777,7 +4777,7 @@ async function loadAllData() {
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
     const snk = String(entry.soninke || "").trim();
     const fr = String(entry.francais || "").trim();
-    if (!snk || !fr) return;
+    if (!snk || (!fr && !entry.translationMissing)) return;
     const snkKey = normalizeLexicalKey(snk);
     if (!snkKey) return;
     if (!allowHomonyms && seenHeadwords.has(snkKey)) return;
