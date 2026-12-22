@@ -421,9 +421,16 @@ def _voice_search_local(query: str) -> list[dict]:
             if not reader.fieldnames or not required.issubset(set(reader.fieldnames)):
                 raise HTTPException(status_code=503, detail="Le format du lexique local n'est pas reconnu.")
             for row in reader:
-                status = _normalise_lexical_text(row.get("statut", ""))
-                if status not in VALIDATED_LEXICON_STATUSES:
+                raw_status = _normalise_lexical_text(row.get("statut", ""))
+                statuses = {part.strip() for part in raw_status.split(";") if part.strip()}
+                # A row is admissible only when it contains an explicit validation
+                # status and no unresolved/candidate/external status. The neutral
+                # provenance marker "fourni_par_referent" may accompany validation.
+                if not statuses or not (statuses & VALIDATED_LEXICON_STATUSES):
                     continue
+                if statuses - VALIDATED_LEXICON_STATUSES - {"fourni_par_referent"}:
+                    continue
+                status = ";".join(sorted(statuses))
                 word = str(row.get("soninke") or "").strip()
                 gloss = str(row.get("francais") or "").strip()
                 if not word or not gloss:
