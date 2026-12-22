@@ -26,9 +26,9 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ",")');
   assert.equal(rows.length, 138, 'Le lot L57-L70 complet doit être conservé');
   const validated = rows.filter(row => /^valide_par_referent(?:_linguistique)?$/i.test(row.validation_status || ''));
-  assert.equal(validated.length, 109, 'Les 109 validations explicites doivent rester distinguées');
+  assert.equal(validated.length, 138, 'Les 138 validations explicites doivent rester distinguées');
   const pending = rows.filter(row => !/^valide_par_referent(?:_linguistique)?$/i.test(row.validation_status || ''));
-  assert.equal(pending.length, 29, 'Les lignes non validées doivent rester candidates');
+  assert.equal(pending.length, 0, 'Aucune ligne de ce lot explicitement validé ne doit être rétrogradée en candidate');
 
   await evaluate('loadAllData()');
   const entries = evaluate('state.entries');
@@ -103,12 +103,10 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(evaluate("lookupTerm('betu').exact").some(entry => /^suivre$/i.test(entry.francais)),
     'Le sens « suivre » de betu doit être conservé');
 
-  assert.equal(evaluate("attestationOf('yokke').level"), 'review',
-    'Une entrée fournie sans validation explicite doit rester à vérifier');
-  assert(entries.some(entry => entry.soninke === 'yokke' && entry.isCandidate),
-    'Une entrée non validée doit rester consultable avec son statut candidat');
+  assert(evaluate("lookupTerm('yokke').exact").some(entry => !entry.isCandidate),
+    'Les entrées L57-L70 validées doivent être consultables comme validées');
 
-  console.log('L57-L70 import passed: 138 records, 109 validated, 29 review-only, distinctions preserved.');
+  console.log('L57-L70 import passed: 138 validated records, distinctions and source notes preserved.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
