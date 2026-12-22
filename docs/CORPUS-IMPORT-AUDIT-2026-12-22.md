@@ -13,7 +13,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 | `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 138 entrées explicitement validées chargées comme validées |
 | `data/candidates/lot-referent-2026-12-18.csv` | 69 formes | Toutes conservées et recherchables au statut `a_verifier` ; aucun rapprochement phonétique automatique |
 | `data/source/variantes-regionales-validees-2026-12-19.csv` | 6 paires | Les deux graphies restent recherchables ; variantes et gloses confirmées sont conservées |
-| `data/candidates/document-2026-12-18.csv` | 486 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée ; statut candidat |
+| `data/candidates/document-2026-12-18.csv` | 486 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée ; 42 salutations, 29 proverbes/citations et 3 devinettes ; statut candidat |
 | `data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json` | Lot de référence du 22/12 | Proverbes, expressions, salutations, vocabulaire, conjugaison et lexique K déjà validés |
 | `data/grammaire/grammar-retrieval.json` | 8 groupes de règles | Contexte grammatical indexé ; les règles non confirmées restent signalées |
 
