@@ -483,12 +483,12 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261222-an-dutu-restore-1"'), 'Le module An Dutu doit être chargé');
 assert(html.includes('src="an-dutu-review.js?v=20261221-an-dutu-review-1"'), 'Le module de revue communautaire doit être chargé');
-assert(html.indexOf('src="an-dutu-review.js?v=20261221-an-dutu-review-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le module de revue doit être chargé avant An Dutu');
+assert(html.indexOf('src="an-dutu-review.js?v=20261221-an-dutu-review-1"') < html.indexOf('src="an-dutu.js?v=20261222-an-dutu-restore-1"'), 'Le module de revue doit être chargé avant An Dutu');
 
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
-assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261222-an-dutu-restore-1"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
@@ -497,7 +497,7 @@ assert(anDutuJs.includes('createObjectURL(metadata.blob)'), 'Les médias locaux 
 assert(anDutuJs.includes('Enregistrer une copie du média'), 'Une copie locale du média doit pouvoir être exportée');
 assert(html.includes('an-dutu-media-archive.js?v=20261221-an-dutu-archive-1'), 'Le module de sauvegarde média doit être chargé');
 assert(html.includes('an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1'), 'Le module de chiffrement des sauvegardes doit être chargé');
-assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-13"'), 'Le chiffrement doit être chargé avant An Dutu');
+assert(html.indexOf('src="an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1"') < html.indexOf('src="an-dutu.js?v=20261222-an-dutu-restore-1"'), 'Le chiffrement doit être chargé avant An Dutu');
 assert(anDutuJs.includes('data-an-dutu-export-encrypted'), 'Une sauvegarde chiffrée doit être exportable depuis l’archive locale');
 assert(anDutuJs.includes('an-dutu-encrypted-import-file'), 'Une sauvegarde chiffrée doit pouvoir être restaurée');
 assert(anDutuJs.includes('decryptText') && anDutuJs.includes('encryptText'), 'Les opérations de restauration et d’export doivent passer par le module cryptographique');
