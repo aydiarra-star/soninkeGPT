@@ -11,6 +11,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 | Lot T–W du 22/12 | 123 lignes ajoutées | 123 lignes conservées ; les homonymes explicites restent distincts ; Tinte conserve sa glose absente |
 | `data/source/liste-lexicale-validee-2026-10-25.csv` | 80 lignes | Chargement des validations explicites |
 | `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 109 entrées validées chargées comme validées ; 29 entrées non validées/incomplètes restent candidates |
+| `data/candidates/lot-referent-2026-12-18.csv` | 69 formes | Toutes conservées et recherchables au statut `a_verifier` ; aucun rapprochement phonétique automatique |
 | `data/source/variantes-regionales-validees-2026-12-19.csv` | 6 paires | Les deux graphies restent recherchables ; variantes et gloses confirmées sont conservées |
 | `data/candidates/document-2026-12-18.csv` | 486 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée ; statut candidat |
 | `data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json` | Lot de référence du 22/12 | Proverbes, expressions, salutations, vocabulaire, conjugaison et lexique K déjà validés |
@@ -25,6 +26,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 - `tanpi` : « se fatiguer » et « être fatigué » restent tous deux accessibles.
 - `betu`, `boore` et `buusu` conservent leurs sens multiples sans écrasement.
 - `xobo` = acheter ; `gaga` = vendre.
+- Les 69 formes du lot du 18/12 restent consultables comme candidates, notamment les expressions de salutations et les formes proches à arbitrer (`saxufo/suxufo`, `faaba-tugunne`, `maharaba`, `mba`).
 - Les variantes régionales `bundanne/bundanŋe`, `xarallenme/xarallenma`, `xaranne/xaranŋe`, `xarannaana/xaranŋaana`, `gacce/gace` et `gaga/gage` restent liées sans imposer une graphie unique.
 - Les devinettes du document du 18/12 sont au nombre de trois. La troisième, sur la sueur (`futten`), est conservée comme candidate à vérifier.
 
