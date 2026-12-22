@@ -30,13 +30,11 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 
   await evaluate('loadAllData()');
   const entries = evaluate('state.entries');
-  for (const id of ['LOT18-SNK-001', 'LOT18-SNK-002', 'LOT18-SNK-066', 'LOT18-SNK-068', 'LOT18-SNK-069']) {
-    const row = rows.find(item => item.candidate_id === id);
-    assert(row, 'Ligne source absente : ' + id);
-    const entry = entries.find(item => item.id === id);
+  for (const row of rows) {
+    const entry = entries.find(item => item.id === row.candidate_id);
     assert(entry && entry.isCandidate && entry.statut === 'a_verifier',
       'La forme doit être indexée comme candidate : ' + row.soninke);
-    assert(evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact').some(item => item.id === id),
+    assert(evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact').some(item => item.id === row.candidate_id),
       'La recherche exacte doit retrouver la forme candidate : ' + row.soninke);
     assert.equal(evaluate('attestationOf(' + JSON.stringify(row.soninke) + ').level'), 'review',
       'La forme non validée doit rester à vérifier : ' + row.soninke);
