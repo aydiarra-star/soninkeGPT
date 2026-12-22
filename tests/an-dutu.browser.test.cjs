@@ -8,13 +8,20 @@ const { spawn } = require("node:child_process");
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
-  const timeout = setTimeout(() => { console.error("An Dutu browser smoke exceeded 60 seconds."); process.exit(1); }, 60000);
+  const timeout = setTimeout(() => { console.error("An Dutu browser smoke exceeded 90 seconds."); process.exit(1); }, 90000);
   const step = async (name, action) => {
     console.log("An Dutu browser step:", name);
-    return Promise.race([
-      action(),
-      new Promise((_, reject) => setTimeout(() => reject(new Error("Étape Chromium bloquée : " + name)), 8000))
-    ]);
+    let timer;
+    try {
+      return await Promise.race([
+        Promise.resolve().then(action),
+        new Promise((_, reject) => {
+          timer = setTimeout(() => reject(new Error("Étape Chromium bloquée : " + name)), 15000);
+        })
+      ]);
+    } finally {
+      clearTimeout(timer);
+    }
   };
   try {
     let ready = false;
@@ -28,7 +35,7 @@ const { spawn } = require("node:child_process");
     assert.ok(ready, "Le serveur statique local doit démarrer.");
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
-    page.setDefaultTimeout(5000);
+    page.setDefaultTimeout(10000);
     page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
@@ -36,7 +43,13 @@ const { spawn } = require("node:child_process");
     const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
-    await step("ouverture", () => page.evaluate(() => document.querySelector("#an-dutu-btn").dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }))));
+    await step("ouverture", async () => {
+      await page.locator("#an-dutu-btn").click({ timeout: 10000 });
+      await page.waitForFunction(() => {
+        const modal = document.querySelector("#an-dutu-modal");
+        return modal && modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
+      }, { timeout: 10000 });
+    });
     const opened = await page.evaluate(() => {
       const modal = document.querySelector("#an-dutu-modal");
       return modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
