@@ -2,6 +2,8 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
+// Le test de recherche par explication vérifie le corpus de proverbes validé.
+require('./reference-explanation-retrieval.test.cjs');
 // Le banc de couverture bilingue est exécuté avec la suite linguistique principale.
 require('./retrieval-evaluation.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
