@@ -5,6 +5,7 @@
   if (typeof document !== "undefined") api.init(document);
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
+  const initializedDocuments = new WeakSet();
   const PROGRESS_KEY = "soninkegpt.anDutu.read.v1";
   const CONTRIBUTIONS_KEY = "soninkegpt.anDutu.contributions.v1";
   const CONTRIBUTION_CATEGORIES = ["recit","recette","coiffure","artisanat","langue","autre"];
@@ -290,6 +291,7 @@
   }
 
   function init(doc) {
+    if (!doc || initializedDocuments.has(doc)) return Boolean(doc);
     const modal=doc.getElementById("an-dutu-modal"), trigger=doc.getElementById("an-dutu-btn"), close=doc.getElementById("an-dutu-close");
     const articlesNode=doc.getElementById("an-dutu-articles"), categoriesNode=doc.getElementById("an-dutu-categories");
     const timelineNode=doc.getElementById("an-dutu-timeline");
@@ -552,7 +554,7 @@
       readIds=readIds.includes(id)?readIds.filter(value=>value!==id):[...readIds,id];
       readIds=saveProgress(doc.defaultView&&doc.defaultView.localStorage,readIds);render();
     });
-    render();return true;
+    render();initializedDocuments.add(doc);return true;
   }
   return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
 });
