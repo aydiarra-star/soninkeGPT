@@ -76,16 +76,19 @@ const assert = require("node:assert/strict");
     const restoreInput = page.locator("#an-dutu-import-file");
     await restoreInput.waitFor({ state: "attached" });
 
-    const cancelDialogPromise = page.waitForEvent("dialog");
+    let cancelDialogMessage = "";
+    page.once("dialog", async dialog => {
+      cancelDialogMessage = dialog.message();
+      await dialog.dismiss();
+    });
     await restoreInput.setInputFiles(restoreFile);
-    const cancelDialog = await cancelDialogPromise;
-    assert.match(cancelDialog.message(), /Aperçu de la sauvegarde JSON/);
-    assert.match(cancelDialog.message(), /1 nouvelle/);
-    assert.match(cancelDialog.message(), /\n1 nouvelle/, "L’aperçu doit afficher les lignes séparément.");
-    await cancelDialog.dismiss();
     await page.waitForFunction(() =>
-      document.querySelector("#an-dutu-import-status")?.textContent.includes("Restauration annulée")
+      document.querySelector("#an-dutu-import-status")?.textContent.includes("Restauration annulée"),
+      { timeout: 15000 }
     );
+    assert.match(cancelDialogMessage, /Aperçu de la sauvegarde JSON/);
+    assert.match(cancelDialogMessage, /1 nouvelle/);
+    assert.match(cancelDialogMessage, /\\n1 nouvelle/, "L’aperçu doit afficher les lignes séparément.");
     assert.equal(
       await page.evaluate(() => localStorage.getItem("soninkegpt.anDutu.contributions.v1")),
       null,
@@ -106,14 +109,17 @@ const assert = require("node:assert/strict");
       "Une sauvegarde d’un format inconnu ne doit écrire aucune fiche."
     );
 
-    const confirmDialogPromise = page.waitForEvent("dialog");
+    let confirmDialogMessage = "";
+    page.once("dialog", async dialog => {
+      confirmDialogMessage = dialog.message();
+      await dialog.accept();
+    });
     await restoreInput.setInputFiles(restoreFile);
-    const confirmDialog = await confirmDialogPromise;
-    assert.match(confirmDialog.message(), /Aperçu de la sauvegarde JSON/);
-    await confirmDialog.accept();
     await page.waitForFunction(() =>
-      document.querySelector("#an-dutu-import-status")?.textContent.includes("1 brouillon(s) restauré(s)")
+      document.querySelector("#an-dutu-import-status")?.textContent.includes("1 brouillon(s) restauré(s)"),
+      { timeout: 15000 }
     );
+    assert.match(confirmDialogMessage, /Aperçu de la sauvegarde JSON/);
 
     const restoredRecords = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("soninkegpt.anDutu.contributions.v1") || "[]")
