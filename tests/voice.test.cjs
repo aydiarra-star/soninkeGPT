@@ -658,7 +658,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const unhunResult = evaluate("buildLocalCorpusContext('Unhun')");
   assert(unhunResult.context.includes("Murmure d'approbation dans une réunion"),
     "Unhun doit être retrouvé avec sa glose validée exacte");
-  assert(unhunResult.sources.some(item => item.type === "lexicon"),
+  assert(unhunResult.sources.some(item => item.type === "lexique"),
     "Unhun doit être attribué au lexique validé");
 
   const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
