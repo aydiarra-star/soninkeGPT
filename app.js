@@ -3788,7 +3788,7 @@ function buildLocalCorpusContext(query) {
       (examples.length ? " | Exemples présents dans les données : " + examples.join(" ; ") : ""));
   }
 
-  return { context: lines.join("\\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  return { context: lines.join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
 }
 
 function getConversationalApiBase() {
