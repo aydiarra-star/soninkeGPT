@@ -68,6 +68,7 @@ async function getAvailablePort() {
     // downloading and synchronously indexing the complete lexicon in Chromium.
     const corpusFixture = async route => {
       const url = new URL(route.request().url());
+      console.log("MOBILE_CORPUS_FIXTURE", url.pathname);
       if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
         await route.fulfill({
           status: 200,
