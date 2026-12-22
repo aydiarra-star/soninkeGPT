@@ -8,6 +8,7 @@ const { spawn } = require("node:child_process");
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
+  const timeout = setTimeout(() => { console.error("An Dutu browser smoke exceeded 90 seconds."); process.exit(1); }, 90000);
   try {
     let ready = false;
     for (let attempt = 0; attempt < 40; attempt += 1) {
@@ -39,15 +40,12 @@ const { spawn } = require("node:child_process");
     }));
     console.log("An Dutu Chromium DOM:", JSON.stringify(domState));
     assert.ok(domState.trigger && domState.modal, "Le document servi doit contenir le bouton et le panneau An Dutu.");
-    const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu && window.SoninkeAnDutu.init(document)));
-    assert.equal(initialized, true, "Le panneau An Dutu doit être initialisé dans le document.");
-    const triggerDispatched = await page.evaluate(() => {
-      const button = document.querySelector("#an-dutu-btn");
-      if (!button) return false;
-      button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return true;
-    });
-    assert.equal(triggerDispatched, true, "Le déclencheur An Dutu doit exister dans le DOM.");
+    const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu));
+    assert.equal(initialized, true, "Le module An Dutu doit être chargé dans le document.");
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#an-dutu-btn").click();
+    console.log("An Dutu browser checkpoint: menu and trigger clicked.");
     try {
       await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     } catch (error) {
@@ -63,21 +61,26 @@ const { spawn } = require("node:child_process");
     await modal.waitFor({ state: "visible" });
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false", null, { timeout: 5000 });
 
+    console.log("An Dutu browser checkpoint: modal opened.");
     assert.equal(await modal.locator("[data-an-dutu-category]").count(), 4);
     assert.equal(await modal.locator("#an-dutu-timeline li").count(), 7);
 
+    console.log("An Dutu browser checkpoint: initial structure verified.");
     await modal.locator('[data-an-dutu-category="culture"]').click();
     await page.waitForFunction(() => document.querySelector('#an-dutu-categories [data-an-dutu-category="culture"]')?.getAttribute("aria-pressed") === "true", null, { timeout: 5000 });
     assert.match(await modal.locator("#an-dutu-articles").innerText(), /Tresses ancestrales/i);
 
+    console.log("An Dutu browser checkpoint: category filtering verified.");
     await modal.locator('[data-an-dutu-category="histoire"]').click();
     await modal.locator("#an-dutu-search").fill("Assouan");
     await page.waitForFunction(() => document.querySelector("#an-dutu-articles")?.innerText.includes("Assouan"), null, { timeout: 5000 });
+    console.log("An Dutu browser checkpoint: search verified.");
     const readButton = modal.locator('[data-an-dutu-read="assouan-nubie"]');
     await readButton.click();
     assert.equal(await readButton.getAttribute("aria-pressed"), "true");
     assert.match(await modal.locator("#an-dutu-progress-label").innerText(), /1\s*\/\s*10/);
 
+    console.log("An Dutu browser checkpoint: reading progress verified.");
     await page.locator("#an-dutu-close").click();
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#an-dutu-btn").getAttribute("aria-expanded"), "false");
@@ -85,6 +88,7 @@ const { spawn } = require("node:child_process");
     console.log("An Dutu Chromium mobile smoke: OK (open, categories, timeline, search, reading progress, close).");
   } finally {
     if (browser) await browser.close();
+    clearTimeout(timeout);
     server.kill("SIGTERM");
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
