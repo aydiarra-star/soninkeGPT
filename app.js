@@ -263,6 +263,7 @@ function indexedSoninkeMatches(kind, form) {
   if (!indexes || indexes.entriesLength !== state.entries.length ||
       indexes.samplesLength !== state.samples.length) {
     buildAttestationIndexes();
+  console.info("SONINKEGPT_TRACE corpus-stage:attestation-indexes", state.entries.length, state.samples.length);
   }
   const currentIndexes = state.attestationIndexes;
   if (!indexes) {
@@ -4547,6 +4548,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:base", entries.length);
   // 2. Lot Tête & Visage
   for (const row of parseCSV(headFaceCsv, ",")) {
     pushEntry({
@@ -4562,6 +4564,7 @@ async function loadAllData() {
     });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:head-face", entries.length);
   // 3. Fiches de validation du référent
   for (const csvText of [fiche1Csv, fiche4Csv]) {
     for (const row of parseCSV(csvText, ";")) {
@@ -4583,6 +4586,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:validation-fiches", entries.length);
   // 4. Revue d'enrichissement & renvois du dictionnaire soninké
   for (const row of parseCSV(revueCsv, ";")) {
     const soninke = (row.lemme || "").replace(/\d+$/, "").trim();
@@ -4620,6 +4624,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:review-and-referrals", entries.length);
   // 5. Candidats externes (jours de la semaine, pronoms, formes tonales CNRS, Soninkara, Dicosoninke)
   for (const row of parseCSV(candidatesCsv, ",")) {
     pushEntry({
@@ -4635,6 +4640,7 @@ async function loadAllData() {
     });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:external-candidates", entries.length);
   // 6. Homonymes explicitement arbitrés : garder chaque sens distinct, même à clé normalisée identique.
   for (const row of parseCSV(homonymsCsv, ";")) {
     pushEntry({
@@ -4652,6 +4658,7 @@ async function loadAllData() {
     }, { checkVariants: false, allowHomonyms: true });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:homonyms", entries.length);
   // 7. Pronoms personnels explicitement validés par le référent linguistique.
   // Mettre à jour la glose du lemme existant sans créer de doublon; ajouter les formes absentes.
   for (const row of parseCSV(pronounsCsv, ";")) {
@@ -4679,6 +4686,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:pronouns", entries.length);
   // 8. Liste lexicale validée par le référent, après contrôle des doublons du lexique de base.
   // Met à jour les candidats de même forme; conserve les homonymes déjà validés en ajoutant le sens distinct.
   for (const row of parseCSV(validatedListCsv, ";")) {
@@ -4717,6 +4725,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:validated-list", entries.length);
   // 9. Numération cardinale confirmée par le référent (variantes conservées).
   // Le comptage monétaire reste distinct et n'est pas importé dans cette table.
   for (const row of parseCSV(numerationCsv, ";")) {
@@ -4760,6 +4769,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:numeration", entries.length);
   state.entries = entries;
 
   // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
@@ -4814,6 +4824,7 @@ async function loadAllData() {
       }
     }
     state.audioList = audioList;
+    console.info("SONINKEGPT_TRACE corpus-stage:manifest-audio", audioList.length);
   }
 
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
@@ -4896,7 +4907,9 @@ async function loadAllData() {
     }
   } catch {}
 
+  console.info("SONINKEGPT_TRACE corpus-stage:before-status", state.entries.length, state.audioList.length);
   updateCorpusStatus();
+  console.info("SONINKEGPT_TRACE corpus-stage:complete");
 }
 
 function updateCorpusStatus() {
