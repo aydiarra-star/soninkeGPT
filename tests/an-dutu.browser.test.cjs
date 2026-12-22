@@ -25,8 +25,18 @@ const { spawn } = require("node:child_process");
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-
+    await page.goto(baseURL, { waitUntil: "load" });
+    const domState = await page.evaluate(() => ({
+      url: location.href,
+      title: document.title,
+      trigger: Boolean(document.querySelector("#an-dutu-btn")),
+      modal: Boolean(document.querySelector("#an-dutu-modal")),
+      sidebar: Boolean(document.querySelector("#sidebar")),
+      script: Boolean(document.querySelector('script[src^="an-dutu.js"]')),
+      bodyStart: document.body ? document.body.innerHTML.slice(0, 500) : ""
+    }));
+    console.log("An Dutu Chromium DOM:", JSON.stringify(domState));
+    assert.ok(domState.trigger && domState.modal, "Le document servi doit contenir le bouton et le panneau An Dutu.");
     await page.locator("#an-dutu-btn").dispatchEvent("click");
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
