@@ -34,5 +34,9 @@ assert(!app.includes("sa source n'a pas été revalidée indépendamment"),
   'Le statut candidat doit être formulé sans exposer la provenance');
 assert(!app.includes('Note du corpus :'),
   'Les notes d’import ne doivent pas être exposées comme notes linguistiques publiques');
+assert(!app.includes('statut de la source'),
+  'Les réponses locales ne doivent pas exposer les statuts de provenance');
+assert(!app.includes(' · statut : '),
+  'Les statuts bruts du registre ne doivent pas être affichés tels quels');
 
 console.log('Public response privacy tests passed');
