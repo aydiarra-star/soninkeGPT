@@ -24,6 +24,22 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 (async () => {
   await evaluate('loadAllData()');
 
+  const referenceCorpus = JSON.parse(fs.readFileSync(
+    'data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json', 'utf8'
+  ));
+  assert.equal(referenceCorpus.proverbs.length, 36, 'Les 36 proverbes fournis doivent être conservés');
+  for (const proverb of referenceCorpus.proverbs) {
+    const context = evaluate('buildLocalCorpusContext(' + JSON.stringify(proverb.french) + ').context');
+    assert(context.includes('Soninké: ' + proverb.soninke),
+      'Chaque proverbe doit être retrouvable par sa formulation française : ' + proverb.french);
+  }
+  const suppliedExpression = referenceCorpus.expressions[0];
+  const expressionContext = evaluate('buildLocalCorpusContext(' + JSON.stringify(suppliedExpression.soninke) + ').context');
+  assert(expressionContext.includes('EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE'),
+    'L’expression transmise sans traduction doit rester explicitement non traduite');
+  assert(expressionContext.includes(suppliedExpression.continuation),
+    'La suite exacte de l’expression doit être conservée');
+
   const explanationQuery = 'médire de quelqu’un devant ses proches';
   const explanationContext = evaluate('buildLocalCorpusContext(' + JSON.stringify(explanationQuery) + ').context');
   assert(
