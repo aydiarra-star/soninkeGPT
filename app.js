@@ -11,6 +11,7 @@
 
 // ── Constants ──
 const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
+const REFERENCE_CORPUS_URL = "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
 const PRONOUNS_URL = "data/source/pronoms-personnels-valides-2026-10-25.csv";
 const VALIDATED_LIST_URL = "data/source/liste-lexicale-validee-2026-10-25.csv";
@@ -39,6 +40,8 @@ const MAX_DISPLAY = 100;
 const state = {
   entries: [],
   samples: [],
+  referenceCorpus: null,
+  referenceCorpusRecords: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -3551,6 +3554,36 @@ function inferConversationalMode(message) {
   return "general";
 }
 
+function flattenValidatedReferenceCorpus(corpus) {
+  if (!corpus || corpus.metadata?.status !== "validated_by_corpus_owner") return [];
+  const records = [];
+  const add = (type, soninke, french, notes = "") => {
+    const form = String(soninke || "").trim();
+    const gloss = String(french || "").trim();
+    if (!form || !gloss) return;
+    records.push({
+      id: "reference-" + type + "-" + records.length,
+      type,
+      soninke: form,
+      french: gloss,
+      notes: String(notes || "").trim()
+    });
+  };
+  for (const item of corpus.proverbs || []) add("proverbe", item.soninke, item.french, item.explanation || "");
+  for (const item of corpus.expressions || []) add("expression", item.soninke, item.french || "", item.continuation || item.note || "");
+  for (const item of corpus.vocabulary || []) add("vocabulaire", item.soninke, item.french);
+  const greetings = corpus.greetings || {};
+  for (const group of ["singular", "plural", "irregular_questions", "irregular_responses"]) {
+    for (const item of greetings[group] || []) add("salutation", item.soninke, item.french, group);
+  }
+  const conjugation = corpus.conjugation || {};
+  for (const section of [conjugation.past, conjugation.present_and_near_future]) {
+    for (const item of section?.forms || []) add("conjugaison", item.soninke, item.french, section.label || "");
+  }
+  for (const item of corpus.lexicon_k || []) add("lexique-K", item.soninke, item.french, item.paradigm || "");
+  return records;
+}
+
 function buildLocalCorpusContext(query) {
   const rawQuery = String(query || "").trim();
   const normalizedQuery = normalizeWord(rawQuery).replace(/[?.!…]+$/, "").trim();
@@ -3592,6 +3625,7 @@ function buildLocalCorpusContext(query) {
     ...state.entries.flatMap((entry) => [entry.soninke, entry.variantes]),
     ...state.samples.map((sample) => sample.soninke),
     ...PHRASEBOOK.flatMap((phrase) => [phrase.snk, ...(phrase.alt || [])]),
+    ...(state.referenceCorpusRecords || []).map((record) => record.soninke),
     ...(state.audioList || []).map((audio) => audio.text)
   ].filter(Boolean).flatMap((value) =>
     String(value).split(/[;,|\n]+/).map((part) =>
@@ -3718,8 +3752,22 @@ function buildLocalCorpusContext(query) {
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 24);
 
+  const referenceMatches = (state.referenceCorpusRecords || []).map((record) => ({
+    record,
+    score: (exactFrench(record.french) ? 1200 : 0) +
+      soninkeExactScore([record.soninke]) +
+      scoreText([record.french, record.notes || ""], [record.soninke])
+  })).filter((item) => item.score > 0)
+    .sort((a, b) => b.score - a.score).slice(0, 18);
+
   const lines = [];
   const sources = [];
+  for (const { record, score } of referenceMatches) {
+    lines.push(record.type.toUpperCase() + " VALIDÉ PAR LE RÉFÉRENT | Soninké: " + record.soninke +
+      " | Français: " + record.french + " | Score: " + score +
+      " | Statut: validé par le référent | Notes: " + (record.notes || "aucune"));
+    sources.push({ type: record.type, id: record.id, label: record.soninke + " — " + record.french, status: "validé par le référent" });
+  }
   for (const { sample, score } of sampleMatches) {
     lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
       " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
@@ -4469,6 +4517,7 @@ async function loadAllData() {
     voiceMemoryPayload,
     unmappedAudioPayload,
     guardPayload,
+    referenceCorpusPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4487,11 +4536,16 @@ async function loadAllData() {
     fetchJsonSafe(VOICE_MEMORY_URL),
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
+    fetchJsonSafe(REFERENCE_CORPUS_URL),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
   }
   console.info("[SoninkeGPT startup] resources loaded", Math.round(Date.now() - startupStartedAt), "ms");
+
+  state.referenceCorpus = referenceCorpusPayload && referenceCorpusPayload.metadata?.status === "validated_by_corpus_owner"
+    ? referenceCorpusPayload : null;
+  state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
