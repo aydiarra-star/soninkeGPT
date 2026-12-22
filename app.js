@@ -3557,20 +3557,29 @@ function inferConversationalMode(message) {
 function flattenValidatedReferenceCorpus(corpus) {
   if (!corpus || corpus.metadata?.status !== "validated_by_corpus_owner") return [];
   const records = [];
-  const add = (type, soninke, french, notes = "") => {
+  const add = (type, soninke, french, notes = "", extra = {}) => {
     const form = String(soninke || "").trim();
     const gloss = String(french || "").trim();
-    if (!form || !gloss) return;
+    // Les expressions transmises sans traduction restent consultables comme
+    // attestations brutes ; aucune glose n'est déduite des notes.
+    if (!form || (!gloss && type !== "expression")) return;
     records.push({
       id: "reference-" + type + "-" + records.length,
       type,
       soninke: form,
       french: gloss,
-      notes: String(notes || "").trim()
+      notes: String(notes || "").trim(),
+      ...extra
     });
   };
   for (const item of corpus.proverbs || []) add("proverbe", item.soninke, item.french, item.explanation || "");
-  for (const item of corpus.expressions || []) add("expression", item.soninke, item.french || "", item.continuation || item.note || "");
+  for (const item of corpus.expressions || []) add(
+    "expression",
+    item.soninke,
+    item.french || "",
+    item.note || "",
+    { continuation: String(item.continuation || "").trim() }
+  );
   for (const item of corpus.vocabulary || []) add("vocabulaire", item.soninke, item.french);
   const greetings = corpus.greetings || {};
   for (const group of ["singular", "plural", "irregular_questions", "irregular_responses"]) {
@@ -3625,7 +3634,7 @@ function buildLocalCorpusContext(query) {
     ...state.entries.flatMap((entry) => [entry.soninke, entry.variantes]),
     ...state.samples.map((sample) => sample.soninke),
     ...PHRASEBOOK.flatMap((phrase) => [phrase.snk, ...(phrase.alt || [])]),
-    ...(state.referenceCorpusRecords || []).map((record) => record.soninke),
+    ...(state.referenceCorpusRecords || []).flatMap((record) => [record.soninke, record.continuation || ""]),
     ...(state.audioList || []).map((audio) => audio.text)
   ].filter(Boolean).flatMap((value) =>
     String(value).split(/[;,|\n]+/).map((part) =>
@@ -3752,17 +3761,33 @@ function buildLocalCorpusContext(query) {
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 24);
 
-  const referenceMatches = (state.referenceCorpusRecords || []).map((record) => ({
-    record,
-    score: (exactFrench(record.french) ? 1200 : 0) +
-      soninkeExactScore([record.soninke]) +
-      scoreText([record.french, record.notes || ""], [record.soninke])
-  })).filter((item) => item.score > 0)
+  const referenceMatches = (state.referenceCorpusRecords || []).map((record) => {
+    const soninkeValues = [record.soninke, record.continuation || ""];
+    const isUntranslatedExpression = record.type === "expression" && !record.french;
+    return {
+      record,
+      score: isUntranslatedExpression
+        // Une expression sans traduction ne correspond qu'à sa forme source,
+        // jamais aux mots de sa note descriptive.
+        ? soninkeExactScore(soninkeValues)
+        : (exactFrench(record.french) ? 1200 : 0) +
+          soninkeExactScore(soninkeValues) +
+          scoreText([record.french], soninkeValues)
+    };
+  }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 18);
 
   const lines = [];
   const sources = [];
   for (const { record, score } of referenceMatches) {
+    if (record.type === "expression" && !record.french) {
+      lines.push("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE | Forme soninké conservée: " + record.soninke +
+        (record.continuation ? " | Suite transmise: " + record.continuation : "") +
+        " | Score: " + score + " | Statut: validé par le référent, sens non renseigné" +
+        (record.notes ? " | Note: " + record.notes : ""));
+      sources.push({ type: record.type, id: record.id, label: record.soninke + (record.continuation ? " — " + record.continuation : ""), status: "forme validée ; traduction non fournie" });
+      continue;
+    }
     lines.push(record.type.toUpperCase() + " VALIDÉ PAR LE RÉFÉRENT | Soninké: " + record.soninke +
       " | Français: " + record.french + " | Score: " + score +
       " | Statut: validé par le référent | Notes: " + (record.notes || "aucune"));
