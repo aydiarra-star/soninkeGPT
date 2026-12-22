@@ -34,7 +34,23 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert.equal(riddle.soninke, "N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?");
   assert.equal(riddle.francais, 'Une sueur (futten)');
 
+  const regionalCsv = fs.readFileSync('data/source/variantes-regionales-validees-2026-12-19.csv', 'utf8');
+  const regionalRows = evaluate('parseCSV(' + JSON.stringify(regionalCsv) + ', ";")');
+  assert.equal(regionalRows.length, 6, 'Les six paires régionales confirmées doivent être conservées');
+  assert(regionalRows.every(row => row.statut === 'valide_par_referent_linguistique'),
+    'Les variantes régionales confirmées doivent conserver leur statut explicite');
+
   await evaluate('loadAllData()');
+  for (const row of regionalRows) {
+    const variant = String(row.variantes || '').split(/[;,|]/)[0].trim();
+    const matches = evaluate('lookupTerm(' + JSON.stringify(variant) + ').exact');
+    assert(matches.some(entry => entry.soninke === row.soninke),
+      'La variante régionale doit être recherchable : ' + variant);
+    assert.equal(evaluate('attestationOf(' + JSON.stringify(variant) + ').level'), 'referent',
+      'La variante explicitement confirmée doit être attestée : ' + variant);
+  }
+  assert(evaluate('lookupTerm("apprenti").exact').some(entry => entry.soninke === 'xarallenma'),
+    'Les gloses françaises explicitement fournies doivent être recherchables');
   const entries = evaluate('state.entries');
   const searchable = entries.filter(entry => String(entry.source || '').startsWith('Mots soninké.docx — '));
   assert(searchable.length >= 400, 'Les candidats du document doivent être chargés dans l’index applicatif');
