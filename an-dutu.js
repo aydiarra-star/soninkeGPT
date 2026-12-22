@@ -352,7 +352,7 @@
       if(event.shiftKey&&doc.activeElement===first){event.preventDefault();last.focus();}
       else if(!event.shiftKey&&doc.activeElement===last){event.preventDefault();first.focus();}
     });
-    searchNode.addEventListener("input", () => { searchTerm=searchNode.value; render(); });
+    searchNode.addEventListener("input", () => { console.info("AN_DUTU_SEARCH_BEGIN"); searchTerm=searchNode.value; render(); console.info("AN_DUTU_SEARCH_END"); });
 
     if (contributionNode) {
       const storage=doc.defaultView&&doc.defaultView.localStorage;
