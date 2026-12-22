@@ -86,17 +86,16 @@ async function getAvailablePort() {
       null, { timeout: 45000 }
     ));
     try {
-      await step("interface interactive", () => page.waitForFunction(() =>
-        ["true", "error"].includes(document.documentElement.dataset.appReady), null, { timeout: 10000 }
-      ));
-      const startup = await page.evaluate(() => ({
-        appReady: document.documentElement.dataset.appReady,
-        initStage: document.documentElement.dataset.appInitStage || null,
-        initError: document.documentElement.dataset.appInitError || null,
-        corpusReady: document.documentElement.dataset.corpusReady || null
-      }));
-      console.log("An Dutu interactive shell:", JSON.stringify(startup));
-      assert.equal(startup.appReady, "true", "L'interface doit être prête avant le corpus : " + JSON.stringify(startup));
+      await step("interface interactive", async () => {
+        const startup = {
+          appReady: await page.locator("html").getAttribute("data-app-ready"),
+          initStage: await page.locator("html").getAttribute("data-app-init-stage"),
+          initError: await page.locator("html").getAttribute("data-app-init-error"),
+          corpusReady: await page.locator("html").getAttribute("data-corpus-ready")
+        };
+        console.log("An Dutu interactive shell:", JSON.stringify(startup));
+        assert.equal(startup.appReady, "true", "L'interface doit être prête avant le corpus : " + JSON.stringify(startup));
+      });
     } catch (error) {
       const diagnostics = await page.evaluate(() => ({
         readyState: document.readyState,
