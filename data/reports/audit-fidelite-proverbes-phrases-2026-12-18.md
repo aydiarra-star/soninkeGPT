@@ -47,3 +47,14 @@ La page 23 du document source contient une troisième devinette qui n'était pas
 - **Statut :** `candidat_document_a_verifier` ; la forme et la réponse sont conservées sans promotion automatique.
 
 Le registre documentaire comporte donc désormais trois devinettes, même si l'extraction candidate initiale n'en comptait que deux.
+
+
+## Complétude complémentaire — page 18 du document source
+
+Trois proverbes présents dans la page 18 n'étaient pas dans les 29 lignes de proverbes/citations extraites initialement. Ils ont été ajoutés au registre documentaire avec le statut candidat, sans promotion automatique :
+
+- Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya — Celui qui n'aime pas les nœuds de corde ne doit pas porter un sac de nœuds.
+- Soron ñan xawa tini an da nwujamu, xa nñinme ma xawa tini du da nwujamu — Ce sont les autres qui doivent te dire bonjour, non toi-même.
+- Sere d'i faaba taaxu bere baane kanma, ken lanti an faaba ñaana njoota — S'asseoir avec son père à la même place ne fait pas de lui son égal.
+
+Les 32 proverbes/citations uniques et les trois devinettes sont maintenant présents dans le registre candidat et la file audio de revue. Les quatre formes restaurées restent à valider pour leur prononciation ; aucun audio n'a été associé ou validé automatiquement.
