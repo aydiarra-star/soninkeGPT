@@ -636,10 +636,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // Une glose absente reste absente : le paradigme est consultable sans inventer
   // de traduction pour Tinte.
   const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
-  assert(untranslatedTinte.context.includes("Tinte"),
-    "La forme Tinte doit rester retrouvable");
-  assert(/Glose absente dans l'extrait|french:\\s*$/i.test(untranslatedTinte.context),
-    "Tinte doit conserver l'absence de glose sans traduction inventée");
+  assert(untranslatedTinte.context.includes("LEXIQUE-T ATTESTÉ — TRADUCTION NON FOURNIE"),
+    "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
+  assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
+    "La graphie source de Tinte doit être conservée exactement");
+  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
+    "Le paradigme source doit rester visible sans être transformé en traduction");
+  const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
+  assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
+    "Le paradigme d'une entrée sans glose ne doit pas servir de traduction");
 
   // Une requête inconnue doit rester sans résultat plutôt que recevoir une
   // correspondance approximative fabriquée.
