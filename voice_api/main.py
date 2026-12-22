@@ -412,7 +412,6 @@ def _voice_search_local(query: str) -> list[dict]:
     query_norm = _normalise_lexical_text(query)
     if not query_norm:
         return []
-    query_terms = set(re.findall(r"\w+", query_norm, flags=re.UNICODE))
     matches: list[dict] = []
     try:
         with path.open("r", encoding="utf-8-sig", newline="") as stream:
