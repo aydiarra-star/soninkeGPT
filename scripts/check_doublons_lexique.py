@@ -67,8 +67,9 @@ def main(argv: list[str]) -> int:
             # chaque entrée du lot porte la provenance et le statut attendus,
             # qu'il n'existe au plus qu'une entrée antérieure, et que les
             # gloses du lot ne sont pas dupliquées entre elles.
-            lot = [o for o in tete if o["source"] == LOT_TW_SOURCE]
-            anciennes = [o for o in tete if o["source"] != LOT_TW_SOURCE]
+            tete_uniques = list({o["id"]: o for o in tete}.values())
+            lot = [o for o in tete_uniques if o["source"] == LOT_TW_SOURCE]
+            anciennes = [o for o in tete_uniques if o["source"] != LOT_TW_SOURCE]
             gloses_lot = [o["francais"].casefold().strip() for o in lot]
             lot_t_w_valide = (
                 bool(lot) and
