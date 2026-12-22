@@ -85,22 +85,20 @@ async function getAvailablePort() {
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", async () => {
-      const cdp = await page.context().newCDPSession(page);
-      await cdp.send("DOM.enable");
-      const { root } = await cdp.send("DOM.getDocument", { depth: -1 });
-      const modal = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#an-dutu-modal" });
-      const htmlNode = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: "html" });
-      const attrs = htmlNode.nodeId
-        ? await cdp.send("DOM.getAttributes", { nodeId: htmlNode.nodeId })
-        : { attributes: [] };
-      const attributeMap = Object.fromEntries(
-        Array.from({ length: attrs.attributes.length / 2 }, (_, index) =>
-          [attrs.attributes[index * 2], attrs.attributes[index * 2 + 1]])
-      );
-      const diagnostics = { modalNodeId: modal.nodeId, anDutuReady: attributeMap["data-an-dutu-ready"] || null, scriptResponses };
+      const modal = page.locator("#an-dutu-modal");
+      const html = page.locator("html");
+      await modal.waitFor({ state: "attached", timeout: 20000 });
+      await page.waitForFunction(() => {
+        const root = document.documentElement;
+        return Boolean(root && root.getAttribute("data-an-dutu-ready") === "true");
+      }, null, { timeout: 20000 });
+      const diagnostics = {
+        modalCount: await modal.count(),
+        anDutuReady: await html.getAttribute("data-an-dutu-ready"),
+        scriptResponses
+      };
       console.log("An Dutu DOM diagnostics:", JSON.stringify(diagnostics));
-      await cdp.detach();
-      assert.notEqual(modal.nodeId, 0, "Le panneau An Dutu doit être présent dans le DOM : " + JSON.stringify(diagnostics));
+      assert.ok(diagnostics.modalCount > 0, "Le panneau An Dutu doit être présent dans le DOM : " + JSON.stringify(diagnostics));
       assert.equal(diagnostics.anDutuReady, "true", "Le module An Dutu doit avoir terminé son initialisation : " + JSON.stringify(diagnostics));
     });
     try {
