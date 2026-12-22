@@ -30,6 +30,7 @@ vm.runInContext(appSource.replace(/init\(\);\s*$/, ''), sandbox);
   let negativeChecks = 0;
   for (const testCase of benchmark.cases) {
     const context = evaluate('buildLocalCorpusContext(' + JSON.stringify(testCase.query) + ').context');
+    assert(context.length <= 11500, '[' + testCase.id + '] le contexte doit respecter le plafond de 11 500 caractères');
     for (const expected of testCase.includes) {
       assert(context.includes(expected), '[' + testCase.id + '] règle attendue absente : ' + expected);
       positiveChecks += 1;
