@@ -68,6 +68,7 @@ async function getAvailablePort() {
     // real UI modules without parsing thousands of production lexicon rows.
     await page.route(/\/(?:data|reports)\//, async route => {
       const url = new URL(route.request().url());
+      if (!url.pathname.startsWith("/data/") && !url.pathname.startsWith("/reports/")) return route.continue();
       let body = "";
       let contentType = "text/plain; charset=utf-8";
       if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
