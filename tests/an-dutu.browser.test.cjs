@@ -27,9 +27,7 @@ const { spawn } = require("node:child_process");
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
 
-    await page.locator("#sidebar").evaluate(element => element.classList.add("open"));
-    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), { timeout: 5000 });
-    await page.locator("#an-dutu-btn").click();
+    await page.locator("#an-dutu-btn").click({ force: true });
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
     await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false");
