@@ -478,8 +478,8 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
         raise HTTPException(status_code=400, detail="Le fichier audio est vide.")
     if len(data) > MAX_AUDIO_BYTES:
         raise HTTPException(status_code=413, detail="Enregistrement trop volumineux (limite 20 Mo).")
-    filename = (file.filename or "soninkegpt-audio.webm").replace("/", "_").replace("\\\\", "_")
-    if not re.search(r"\\.(wav|mp3|mp4|m4a|webm|ogg|mpeg|mpga)$", filename, re.IGNORECASE):
+    filename = (file.filename or "soninkegpt-audio.webm").replace("/", "_").replace(chr(92), "_")
+    if not re.search(r"\.(wav|mp3|mp4|m4a|webm|ogg|mpeg|mpga)$", filename, re.IGNORECASE):
         filename += ".webm"
 
     transcript = (
