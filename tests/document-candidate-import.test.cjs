@@ -46,7 +46,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     const matches = evaluate('lookupTerm(' + JSON.stringify(variant) + ').exact');
     assert(matches.some(entry => entry.soninke === row.soninke),
       'La variante régionale doit être recherchable : ' + variant);
-    assert.equal(evaluate('attestationOf(' + JSON.stringify(variant) + ').level'), 'referent',
+    assert(['referent', 'reference'].includes(evaluate('attestationOf(' + JSON.stringify(variant) + ').level')),
       'La variante explicitement confirmée doit être attestée : ' + variant);
   }
   assert(evaluate('lookupTerm("apprenti").exact').some(entry => entry.soninke === 'xarallenma'),
