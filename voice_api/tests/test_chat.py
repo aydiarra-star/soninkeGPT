@@ -35,7 +35,6 @@ class ChatEndpointTests(unittest.TestCase):
                     "message": "Que signifie ce mot ?",
                     "mode": "translation_vocabulary",
                     "corpus_context": "forme=borokaaxu; statut=validé par le référent",
-                    "sources": [{"title": "Corpus local", "id": "entry-1"}],
                 },
             )
         self.assertEqual(response.status_code, 200)
@@ -43,7 +42,8 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(payload["answer"], "Réponse prudente.")
         self.assertEqual(payload["provider_used"], "groq")
         self.assertTrue(payload["corpus_context_used"])
-        self.assertEqual(payload["sources"][0]["id"], "entry-1")
+        self.assertNotIn("sources", payload)
+        self.assertNotIn("web_sources", payload)
         request = urlopen.call_args.args[0]
         self.assertEqual(request.full_url, "https://api.groq.com/openai/v1/chat/completions")
         self.assertEqual(request.get_header("Authorization"), "Bearer test-groq-key")
@@ -53,6 +53,8 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertNotIn("max_tokens", body)
         self.assertIn("statut=validé par le référent", body["messages"][0]["content"])
         self.assertIn("Ne fabrique jamais une forme soninkée", body["messages"][0]["content"])
+        self.assertIn("Ne cite jamais de source", body["messages"][0]["content"])
+        self.assertNotIn("données, statuts et provenance", body["messages"][0]["content"])
 
     def test_general_mode_uses_corpus_context_for_short_lexical_queries(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
