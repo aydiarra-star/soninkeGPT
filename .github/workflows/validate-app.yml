@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+      - "an-dutu/**"
+      - "academy/**"
     paths:
       - "app.js"
       - "index.html"
