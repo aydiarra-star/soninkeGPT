@@ -40,8 +40,8 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
                 self.assertTrue(item["soninke"].strip())
                 self.assertTrue(item["french"].strip())
         self.assertEqual(self.corpus["lexicon_m"][8]["french"], "Réponse des hommes à une salutation")
+        self.assertEqual(self.corpus["lexicon_ny"][28]["soninke"], "Ñiine")
         self.assertEqual(self.corpus["lexicon_ny"][29]["soninke"], "Ñiine")
-        self.assertEqual(self.corpus["lexicon_ny"][30]["soninke"], "Ñiine")
         self.assertEqual(self.corpus["lexicon_p"][2]["french"], "Prix du transport, du billet")
 
     def test_kafu_cleaned_residual_is_preserved(self):
