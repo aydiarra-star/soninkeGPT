@@ -3816,7 +3816,11 @@ function buildLocalCorpusContext(query) {
         ? soninkeExactScore(soninkeValues)
         : (exactFrench(record.french) ? 1200 : 0) +
           soninkeExactScore(soninkeValues) +
-          scoreText([record.french], soninkeValues)
+          // Seules les explications de proverbes sont des champs sémantiques ; les autres notes restent exclues.
+          scoreText(
+            record.type === "proverbe" ? [record.french, record.notes] : [record.french],
+            soninkeValues
+          )
     };
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 18);
