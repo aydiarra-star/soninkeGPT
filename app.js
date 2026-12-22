@@ -4633,6 +4633,7 @@ async function loadAllData() {
   // Index lexical keys while entries are added. Repeated linear scans here
   // made startup quadratic as the validated corpus grew.
   const entriesByLexicalKey = new Map();
+  const entriesByHeadword = new Map();
   const findEntryByLexicalKey = (key) => entriesByLexicalKey.get(key) || null;
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
     const snk = String(entry.soninke || "").trim();
@@ -4646,6 +4647,8 @@ async function loadAllData() {
     const normalizedEntry = { ...entry, soninke: snk, francais: fr };
     entries.push(normalizedEntry);
     if (!entriesByLexicalKey.has(snkKey)) entriesByLexicalKey.set(snkKey, normalizedEntry);
+    if (!entriesByHeadword.has(snkKey)) entriesByHeadword.set(snkKey, []);
+    entriesByHeadword.get(snkKey).push(normalizedEntry);
   };
 
   // 1. Lexique principal de référence.
@@ -4671,7 +4674,7 @@ async function loadAllData() {
       isCandidate: /a_verifier/i.test(row.statut || ""),
     };
     const lexicalKey = normalizeLexicalKey(incoming.soninke);
-    const sameHeadword = entries.filter((entry) => normalizeLexicalKey(entry.soninke) === lexicalKey);
+    const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
     if (isExplicitlyValidatedLexicalStatus(incoming.statut) && sameHeadword.length) {
       const sameSense = sameHeadword.find((entry) =>
         normalizeWord(entry.francais) === normalizeWord(incoming.francais)
