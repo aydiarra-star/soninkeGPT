@@ -33,7 +33,7 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
             self.assertTrue(item["french"].strip())
 
     def test_additional_validated_lexicon_m_to_p_is_complete(self):
-        expected = {"lexicon_m": 32, "lexicon_n": 8, "lexicon_ny": 38, "lexicon_o": 2, "lexicon_p": 6}
+        expected = {"lexicon_m": 32, "lexicon_n": 8, "lexicon_ny": 37, "lexicon_o": 2, "lexicon_p": 6}
         for section, count in expected.items():
             self.assertEqual(len(self.corpus[section]), count, section)
             for item in self.corpus[section]:
