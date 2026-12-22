@@ -7,6 +7,8 @@ on:
     paths:
       - "app.js"
       - "index.html"
+      - "styles.css"
+      - "styles.css"
       - "voice-config.js"
       - "academy.js"
       - "academy-level-registry.js"
