@@ -3835,12 +3835,16 @@ function buildLocalCorpusContext(query) {
         : record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE";
       lines.push(attestationLabel + " | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
+        (record.type.startsWith("lexique-") && record.notes ? " | Paradigme: " + record.notes : "") +
         " | Score: " + score + " | Validation: confirmée dans le corpus, sens non renseigné");
       sources.push({ type: record.type, id: record.id, label: record.soninke + (record.continuation ? " — " + record.continuation : ""), status: "forme validée ; traduction non fournie" });
       continue;
     }
     lines.push(record.type.toUpperCase() + " | Soninké: " + record.soninke +
       " | Français: " + record.french + " | Score: " + score +
+      (record.type === "proverbe" && record.notes ? " | Explication: " + record.notes : "") +
+      (record.type === "conjugaison" && record.notes ? " | Temps: " + record.notes : "") +
+      (record.type.startsWith("lexique-") && record.notes ? " | Paradigme: " + record.notes : "") +
       " | Validation: confirmée dans le corpus");
     sources.push({ type: record.type, id: record.id, label: record.soninke + " — " + record.french, status: "validé par le référent" });
   }
