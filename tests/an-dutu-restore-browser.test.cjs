@@ -62,6 +62,7 @@ const assert = require("node:assert/strict");
     const cancelDialog = await cancelDialogPromise;
     assert.match(cancelDialog.message(), /Aperçu de la sauvegarde JSON/);
     assert.match(cancelDialog.message(), /1 nouvelle/);
+    assert.match(cancelDialog.message(), /\n1 nouvelle/, "L’aperçu doit afficher les lignes séparément.");
     await cancelDialog.dismiss();
     await page.waitForFunction(() =>
       document.querySelector("#an-dutu-import-status")?.textContent.includes("Restauration annulée")
