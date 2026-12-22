@@ -69,10 +69,10 @@ def health():
     return {
         "service": APP_NAME,
         "status": "ok",
-        "transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "transcription_configured": bool(os.getenv("GROQ_API_KEY") or os.getenv("SONINKE_STT_URL")),\n        "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),\n        "french_english_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
         "chat_configured": bool(os.getenv("GROQ_API_KEY")),
-        "provider": "groq",
-        "note": "Groq est le fournisseur unique du chat et de la transcription ; le contexte lexical doit être transmis explicitement par le client.",
+        "provider": "SIL pour le soninké ; Groq pour le français et l’anglais",
+        "note": "Le STT soninké nécessite SONINKE_STT_URL ; Groq assure le chat et la transcription française/anglaise.",
     }
 
 
