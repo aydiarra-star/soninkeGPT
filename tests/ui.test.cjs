@@ -467,3 +467,28 @@ assert.equal((html.match(/<script src="academy\.js\?v=/g) || []).length, 1,
   'Le script principal de l’Académie doit être chargé une seule fois');
 assert.equal((html.match(/<script src="academy-practice\.js\?v=/g) || []).length, 1,
   'Le script d’exercices de l’Académie doit être chargé une seule fois');
+
+
+// 7. Contrat structurel de l'espace culturel An Dutu.
+const anDutuModal = extractElementById(html, 'an-dutu-modal');
+assert(anDutuModal, 'La fenêtre An Dutu doit exister');
+assert(html.includes('id="an-dutu-btn" data-open-panel="an-dutu-modal"'),
+  'An Dutu doit être accessible depuis la navigation latérale');
+assert(anDutuModal.includes('aria-labelledby="an-dutu-title" tabindex="-1"'),
+  'Le dialogue An Dutu doit avoir un titre accessible et être focalisable');
+for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-articles','an-dutu-progress-label','an-dutu-progress-bar']) {
+  assert(anDutuModal.includes('id="' + id + '"'), 'Élément An Dutu requis : ' + id);
+}
+for (const category of ['histoire','memoire','culture','aujourdhui']) {
+  assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
+}
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-1"'), 'Le module An Dutu doit être chargé');
+assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
+
+
+// La fermeture globale synchronise aussi l'accessibilité du panneau An Dutu.
+const closeAllPanelsSource = js.slice(js.indexOf('function closeAllModals()'), js.indexOf('function openVoicePanel()'));
+assert(closeAllPanelsSource.includes('anDutuModal.setAttribute("aria-hidden", "true")'),
+  'La fermeture globale doit masquer An Dutu aux technologies d’assistance');
+assert(closeAllPanelsSource.includes('$("#an-dutu-btn")?.setAttribute("aria-expanded", "false")'),
+  'La fermeture globale doit réinitialiser aria-expanded du bouton An Dutu');

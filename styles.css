@@ -2505,3 +2505,31 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-unit.is-complete { border-color: var(--primary); background: var(--surface-soft); }
 .academy-unit-toggle { margin-top: 8px; }
 .academy-unit-toggle[aria-pressed="true"] { border-color: var(--primary); color: var(--primary-ink); }
+
+
+/* ── An Dutu : mémoire et cultures soninkées ── */
+.an-dutu-modal { max-width: 860px; }
+.an-dutu-body { display:flex; flex-direction:column; gap:16px; }
+.an-dutu-intro, .an-dutu-progress { padding:14px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface-soft); }
+.an-dutu-intro p { margin:0 0 8px; line-height:1.6; }
+.an-dutu-intro p:last-child { margin-bottom:0; }
+.an-dutu-progress { display:grid; grid-template-columns:1fr auto; gap:8px 14px; align-items:center; }
+.an-dutu-progress span { color:var(--text-muted); font-size:12px; }
+.an-dutu-progress .academy-progress-track { grid-column:1 / -1; margin-top:0; }
+.an-dutu-categories { display:flex; flex-wrap:wrap; gap:8px; }
+.an-dutu-category { min-height:42px; padding:8px 13px; border:1px solid var(--line); border-radius:999px; color:var(--text-muted); font-size:13px; }
+.an-dutu-category.active { border-color:var(--primary); background:var(--primary-soft); color:var(--primary-ink); }
+.an-dutu-articles { display:grid; gap:12px; }
+.an-dutu-article { padding:16px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface); }
+.an-dutu-article h4 { margin:0 0 8px; font-size:16px; }
+.an-dutu-article p { margin:8px 0; line-height:1.6; color:var(--text-muted); }
+.an-dutu-article .an-dutu-status { display:inline-flex; margin-bottom:8px; padding:4px 8px; border-radius:999px; background:var(--surface-soft); color:var(--text-muted); font-size:11px; font-weight:650; }
+.an-dutu-article.is-read { border-color:var(--primary); }
+.an-dutu-read { min-height:40px; margin-top:6px; padding:8px 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:12px; font-weight:650; }
+.an-dutu-editorial { padding:12px; border-left:3px solid var(--primary); background:var(--surface-soft); color:var(--text-muted); font-size:12px; line-height:1.6; }
+@media (max-width:600px) {
+  .an-dutu-progress { grid-template-columns:1fr; }
+  .an-dutu-categories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .an-dutu-category { border-radius:var(--radius-sm); }
+  .an-dutu-article { padding:13px; }
+}

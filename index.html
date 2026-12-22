@@ -43,6 +43,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 5.5 12 3l9 2.5v13L12 21l-9-2.5z"/><path d="M12 3v18M3 5.5l9 2.5 9-2.5"/></svg>
         <span class="sidebar-action-label">Académie Soninké</span>
       </button>
+      <button type="button" class="sidebar-action" id="an-dutu-btn" data-open-panel="an-dutu-modal" aria-controls="an-dutu-modal" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M8 3.8 6.5 2.5M16 3.8l1.5-1.3"/></svg>
+        <span class="sidebar-action-label">An Dutu</span>
+      </button>
       <button type="button" class="sidebar-action" id="dictionary-btn" data-open-panel="dictionary-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span class="sidebar-action-label">Lexique Audio</span>
@@ -461,6 +465,36 @@
   </div>
 </div>
 
+<!-- An Dutu : mémoire historique et culturelle soninkée -->
+<div class="modal-overlay" id="an-dutu-modal" aria-hidden="true">
+  <div class="modal modal-wide an-dutu-modal" role="dialog" aria-modal="true" aria-labelledby="an-dutu-title" tabindex="-1">
+    <div class="modal-header">
+      <div><h3 id="an-dutu-title">An Dutu</h3><p class="setting-info">Connais-toi toi-même · Histoire, mémoire et cultures soninkées</p></div>
+      <button type="button" class="modal-close" id="an-dutu-close" aria-label="Fermer An Dutu">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body an-dutu-body">
+      <section class="an-dutu-intro">
+        <p><strong>Se connaître, c'est connaître sa mémoire.</strong> An Dutu explore les récits, les traces historiques, les langues, les gestes et les savoir-faire transmis au fil des générations.</p>
+        <p class="setting-info">Les récits oraux, les recherches historiques et les pratiques locales sont distingués. Une tradition mérite d'être transmise sans être présentée comme une preuve archéologique.</p>
+      </section>
+      <section class="an-dutu-progress" aria-live="polite">
+        <strong>Mon parcours de découverte</strong><span id="an-dutu-progress-label">0 thème exploré</span>
+        <div class="academy-progress-track"><span id="an-dutu-progress-bar"></span></div>
+      </section>
+      <div id="an-dutu-categories" class="an-dutu-categories" role="group" aria-label="Thèmes d'An Dutu">
+        <button type="button" class="an-dutu-category active" data-an-dutu-category="histoire" aria-pressed="true">Histoire</button>
+        <button type="button" class="an-dutu-category" data-an-dutu-category="memoire" aria-pressed="false">Mémoire orale</button>
+        <button type="button" class="an-dutu-category" data-an-dutu-category="culture" aria-pressed="false">Culture & traditions</button>
+        <button type="button" class="an-dutu-category" data-an-dutu-category="aujourdhui" aria-pressed="false">Aujourd'hui</button>
+      </div>
+      <div id="an-dutu-articles" class="an-dutu-articles" aria-live="polite"></div>
+      <p class="an-dutu-editorial">Les coiffures, recettes, noms, récits et usages peuvent varier selon les villages, les familles, les générations et les régions. Les contributions de la communauté seront recueillies et vérifiées avant d'être présentées comme des faits généraux.</p>
+    </div>
+  </div>
+</div>
+
 <!-- Onglet 4 : Paramètres -->
 <div class="modal-overlay" id="settings-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Paramètres">
@@ -559,5 +593,6 @@
   <script src="app.js?v=20261221-academy-a11y-2" defer></script>
   <script src="academy.js?v=20261221-academy-runtime-3" defer></script>
   <script src="academy-practice.js?v=20261221-academy-runtime-3" defer></script>
+  <script src="an-dutu.js?v=20261221-an-dutu-1" defer></script>
 </body>
 </html>
