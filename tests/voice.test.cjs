@@ -602,5 +602,70 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('N wa maro ke yigene').level"), 'composed');
   assert.equal(evaluate("attestationOf('N daga saxa').level"), 'composed');
 
+
+  // ── Banc de robustesse bilingue : rappel, ambiguïté et abstention ──
+  const benchmarkCases = [
+    ["professeur", "Xaranmoxo"],
+    ["bicyclette", "Welo"],
+    ["mardi", "Talaata"],
+    ["Ñiine", "Ñiine"]
+  ];
+  let benchmarkHits = 0;
+  for (const [query, expectedForm] of benchmarkCases) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(query) + ")");
+    assert(result.context.includes("Soninké: " + expectedForm),
+      "Le banc bilingue doit retrouver la forme attestée pour « " + query + " »");
+    assert(result.sources.length > 0 && result.sources.length <= 10,
+      "Chaque résultat doit exposer au moins une source et respecter le plafond de 10");
+    benchmarkHits += 1;
+  }
+  assert.equal(benchmarkHits, benchmarkCases.length,
+    "Tous les cas positifs attestés du banc doivent être retrouvés");
+
+  // L'expression validée sans traduction n'est retrouvable que par sa forme,
+  // jamais par la note descriptive ou une traduction reconstruite.
+  const referenceCorpusSource = JSON.parse(fs.readFileSync(
+    "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json", "utf8"
+  ));
+  const sourceExpression = referenceCorpusSource.expressions[0];
+  const untranslatedExpressionRecord = evaluate("state.referenceCorpusRecords.find(record => record.type === 'expression')");
+  assert(untranslatedExpressionRecord,
+    "L'expression validée sans traduction doit être chargée depuis le corpus de référence");
+  const untranslatedExpression = evaluate(
+    "buildLocalCorpusContext(" + JSON.stringify(sourceExpression.soninke) + ")"
+  );
+  assert(untranslatedExpression.context.includes("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"),
+    "L'expression source doit être retrouvée avec son statut explicite ; contexte obtenu : " + untranslatedExpression.context);
+  assert(untranslatedExpression.context.includes(sourceExpression.continuation),
+    "La suite originale doit être conservée exactement");
+  assert.equal(untranslatedExpressionRecord.french, "",
+    "L'expression source doit rester sans glose française dans l'index");
+  assert.equal(untranslatedExpressionRecord.translationMissing, true,
+    "L'index doit signaler explicitement l'absence de traduction");
+  const untranslatedByNote = evaluate(
+    "buildLocalCorpusContext(" + JSON.stringify(sourceExpression.note) + ")"
+  );
+  assert(!untranslatedByNote.sources.some((item) => item.type === "expression"),
+    "La note d'une expression non traduite ne doit pas déclencher son résultat");
+
+  const untranslatedTinte = evaluate("buildLocalCorpusContext('Tinte')");
+  assert(untranslatedTinte.context.includes("LEXIQUE-T ATTESTÉ — TRADUCTION NON FOURNIE"),
+    "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
+  assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
+    "La graphie source de Tinte doit être conservée exactement");
+  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
+    "Le paradigme source doit rester visible sans être transformé en traduction");
+  const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
+  assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
+    "Le paradigme d'une entrée sans glose ne doit pas servir de traduction");
+
+  // Une requête inconnue doit rester sans résultat plutôt que recevoir une
+  // correspondance approximative fabriquée.
+  const unknownQuery = evaluate("buildLocalCorpusContext('zorbaxqzx')");
+  assert.equal(unknownQuery.context, "",
+    "Une requête sans correspondance ne doit pas produire de résultat inventé");
+  assert.equal(unknownQuery.sources.length, 0,
+    "Une requête inconnue ne doit déclarer aucune source");
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();

@@ -89,7 +89,8 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
         self.assertIn("non ajouté", expression["note"])
         self.assertNotIn("french", expression)
         app_source = (Path(__file__).resolve().parents[1] / "app.js").read_text(encoding="utf-8")
-        self.assertIn("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE", app_source)
+        self.assertIn('const legacyExpressionLabel = "EXPRESSION ATTESTÉE";', app_source)
+        self.assertIn('legacyExpressionLabel + " — TRADUCTION NON FOURNIE"', app_source)
         self.assertIn("forme validée ; traduction non fournie", app_source)
 
 
