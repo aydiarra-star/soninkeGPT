@@ -179,6 +179,84 @@
         "maxa daga",
         "xa guiri"
       ]
+    },
+    {
+      "id": "verb-negation",
+      "title": "Négation verbale",
+      "terms": [
+        "négation",
+        "negation",
+        "négatif",
+        "negatif",
+        "ne pas",
+        "futur",
+        "passé",
+        "temps",
+        "marqueur",
+        "n'ti",
+        "n'taxa",
+        "maxa"
+      ],
+      "facts": [
+        "L'impératif négatif utilise le marqueur maxa ; l'exemple confirmé est maxa daga.",
+        "La négation du futur proche utilise le marqueur n'ti rini avant le verbe ; l'exemple confirmé est anke n'ti rini daga.",
+        "Une variante confirmée utilise n'taxa rini ; l'exemple fourni est anke n'taxa rini daga.",
+        "La construction de négation du passé est documentée avec maxa ; aucune forme supplémentaire n'est déduite."
+      ],
+      "examples": [
+        "maxa daga",
+        "anke n'ti rini daga",
+        "anke n'taxa rini daga"
+      ]
+    },
+    {
+      "id": "request-na",
+      "title": "Demande avec le marqueur na",
+      "terms": [
+        "demande",
+        "demander",
+        "requête",
+        "souhait",
+        "na",
+        "objet",
+        "verbe",
+        "action"
+      ],
+      "facts": [
+        "Le marqueur na est documenté pour exprimer une demande.",
+        "L'exemple sans objet fourni est a na yige.",
+        "Un autre exemple fourni est anke na n'sefe.",
+        "La demande avec objet est documentée avec na ; l'exemple fourni est a na maro n'yiga."
+      ],
+      "examples": [
+        "a na yige",
+        "anke na n'sefe",
+        "a na maro n'yiga"
+      ]
+    },
+    {
+      "id": "imminent-action",
+      "title": "Action imminente",
+      "terms": [
+        "imminent",
+        "imminence",
+        "sur",
+        "point",
+        "bientôt",
+        "prochainement",
+        "futur",
+        "avenir",
+        "action",
+        "commencer"
+      ],
+      "facts": [
+        "La construction imminente est documentée avec le marqueur fayi rini placé avant le verbe.",
+        "L'exemple confirmé fourni est nke fayi rini daga.",
+        "Cette construction est distinguée du futur lointain, qui utilise rini seul, et du futur proche yi rini."
+      ],
+      "examples": [
+        "nke fayi rini daga"
+      ]
     }
   ]
 }
