@@ -69,7 +69,9 @@ def health():
     return {
         "service": APP_NAME,
         "status": "ok",
-        "transcription_configured": bool(os.getenv("GROQ_API_KEY") or os.getenv("SONINKE_STT_URL")),\n        "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),\n        "french_english_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
+        "transcription_configured": bool(os.getenv("GROQ_API_KEY") or os.getenv("SONINKE_STT_URL")),
+        "soninke_transcription_configured": bool(os.getenv("SONINKE_STT_URL")),
+        "french_english_transcription_configured": bool(os.getenv("GROQ_API_KEY")),
         "chat_configured": bool(os.getenv("GROQ_API_KEY")),
         "provider": "SIL pour le soninké ; Groq pour le français et l’anglais",
         "note": "Le STT soninké nécessite SONINKE_STT_URL ; Groq assure le chat et la transcription française/anglaise.",
@@ -131,10 +133,15 @@ def chat(request: ChatRequest):
     context_block = request.corpus_context.strip()
     system_prompt = mode_instructions
     if context_block:
-        system_prompt += "\n\nContexte récupéré du corpus local (données, statuts et provenance) :\n" + context_block
+        system_prompt += "
+
+Contexte récupéré du corpus local (données, statuts et provenance) :
+" + context_block
     else:
         system_prompt += (
-            "\n\nAucun contexte du corpus n'a été fourni pour ce tour. Ne prétends pas avoir consulté "
+            "
+
+Aucun contexte du corpus n'a été fourni pour ce tour. Ne prétends pas avoir consulté "
             "le lexique local et n'affirme pas qu'une forme soninkée est validée."
         )
 
@@ -188,10 +195,16 @@ def chat(request: ChatRequest):
             search_warning = "La recherche Web a échoué ; les faits ne sont pas vérifiés par des sources Web."
     augmented_system_prompt = system_prompt
     if web_sources:
-        augmented_system_prompt += "\n\nRésultats Web externes (ne validant pas la langue soninkée) :\n"
+        augmented_system_prompt += "
+
+Résultats Web externes (ne validant pas la langue soninkée) :
+"
         for idx, source in enumerate(web_sources, start=1):
-            augmented_system_prompt += "[" + str(idx) + "] " + source["title"] + " — " + source["url"] + "\n" + source.get("snippet", "") + "\n"
-        augmented_system_prompt += "\nCite les URL exactes. Distingue faits, interprétations et incertitudes. Une source Web ne valide jamais une forme soninkée."
+            augmented_system_prompt += "[" + str(idx) + "] " + source["title"] + " — " + source["url"] + "
+" + source.get("snippet", "") + "
+"
+        augmented_system_prompt += "
+Cite les URL exactes. Distingue faits, interprétations et incertitudes. Une source Web ne valide jamais une forme soninkée."
     messages = [{"role": "system", "content": augmented_system_prompt}]
     messages.extend({"role": item.role, "content": item.content.strip()} for item in history)
     messages.append({"role": "user", "content": user_message})
@@ -495,18 +508,26 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
             "matches": [], "audio_url": None, "corpus_verified": False, "language": language,
         }
 
-    context = "\n".join(
-        f"Forme attestée : {item['word']}\nGlose enregistrée : {item['gloss']}\n"
-        f"Statut lexical : {item['attestation_status']}\nSource : {item['source'] or 'non renseignée'}"
+    context = "
+".join(
+        f"Forme attestée : {item['word']}
+Glose enregistrée : {item['gloss']}
+"
+        f"Statut lexical : {item['attestation_status']}
+Source : {item['source'] or 'non renseignée'}"
         for item in matches
     )
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
     messages = [
-        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\n\nENTRÉES VALIDÉES DU CORPUS :\n" + context},
+        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "
+
+ENTRÉES VALIDÉES DU CORPUS :
+" + context},
         {"role": "user", "content": "Transcription reconnue : " + transcript +
-         "\nExplique uniquement ce que ces attestations permettent réellement de confirmer."},
+         "
+Explique uniquement ce que ces attestations permettent réellement de confirmer."},
     ]
     try:
         result = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1").chat.completions.create(
