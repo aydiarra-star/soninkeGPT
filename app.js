@@ -4420,16 +4420,21 @@ async function copyToClipboard(text) {
 
 // ── Chargement unifié de TOUTES les données du dépôt ──
 async function fetchTextSafe(url) {
+  console.info("SONINKEGPT_TRACE fetch-text:start:" + url);
   // Une ressource statique lente ou inaccessible ne doit pas bloquer indéfiniment
   // la disponibilité du corpus et les premières interactions de l'application.
   const controller = typeof AbortController === "function" ? new AbortController() : null;
+  console.info("SONINKEGPT_TRACE fetch-text:controller:" + url);
   const timeoutId = controller && typeof setTimeout === "function"
     ? setTimeout(() => controller.abort(), 10000)
     : null;
+  console.info("SONINKEGPT_TRACE fetch-text:timeout:" + url);
   try {
-    const r = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+    const request = controller
+      ? fetch(url, { signal: controller.signal })
+      : fetch(url);
+    console.info("SONINKEGPT_TRACE fetch-text:dispatched:" + url);
+    const r = await request;
     return r.ok ? await r.text() : "";
   } catch {
     return "";
@@ -4439,14 +4444,19 @@ async function fetchTextSafe(url) {
 }
 
 async function fetchJsonSafe(url) {
+  console.info("SONINKEGPT_TRACE fetch-json:start:" + url);
   const controller = typeof AbortController === "function" ? new AbortController() : null;
+  console.info("SONINKEGPT_TRACE fetch-json:controller:" + url);
   const timeoutId = controller && typeof setTimeout === "function"
     ? setTimeout(() => controller.abort(), 10000)
     : null;
+  console.info("SONINKEGPT_TRACE fetch-json:timeout:" + url);
   try {
-    const response = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+    const request = controller
+      ? fetch(url, { signal: controller.signal })
+      : fetch(url);
+    console.info("SONINKEGPT_TRACE fetch-json:dispatched:" + url);
+    const response = await request;
     return response.ok ? await response.json() : null;
   } catch {
     return null;
@@ -4456,6 +4466,7 @@ async function fetchJsonSafe(url) {
 }
 
 async function loadAllData() {
+  console.info("SONINKEGPT_TRACE corpus-load:start");
   const [
     baseCsv,
     manifestCsv,
@@ -4493,6 +4504,7 @@ async function loadAllData() {
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
   ]);
+  console.info("SONINKEGPT_TRACE corpus-load:all-fetches-resolved");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
