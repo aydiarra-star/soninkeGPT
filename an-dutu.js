@@ -334,6 +334,7 @@
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
       trigger.classList.add("active");
+      console.info("AN_DUTU_OPEN_END");
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
