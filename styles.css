@@ -1784,6 +1784,21 @@ svg { display: block; flex-shrink: 0; }
   overflow-y: auto;
 }
 
+.dict-review-summary {
+  grid-column: 1 / -1;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+  background: var(--surface);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.dict-collision-card {
+  border-style: dashed;
+}
+
 .dict-card {
   padding: 13px 14px;
   border: 1px solid var(--line);

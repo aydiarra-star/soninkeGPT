@@ -148,6 +148,16 @@ const assert = require("node:assert/strict");
         assert.match(recentResult, /Une sueur/i, "The riddle's source answer must be displayed");
         assert.match(recentResult, /À vérifier/i, "Documentary candidates must remain marked for review");
         await page.locator("#dict-search").fill("");
+        await page.locator('.dict-filter[data-dir="review"]').tap();
+        await page.locator("#dict-search").fill("Lella");
+        const collisionResult = await page.locator("#dict-results").innerText();
+        assert.match(collisionResult, /Bonjour \(l'après-midi\)/i,
+          "The document's conflicting gloss must be visible in the review-only tab");
+        assert.match(collisionResult, /bonsoir.*salutation de l'après-midi/i,
+          "The current lexicon gloss must be shown alongside the document gloss");
+        assert.match(collisionResult, /À arbitrer/i,
+          "Collision records must be explicitly marked as requiring arbitration");
+        await page.locator("#dict-search").fill("");
       }
       await page.locator(close).tap();
       assert.equal(
