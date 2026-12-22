@@ -93,6 +93,11 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Tawo doit conserver « échauffer » et « avoir chaud/être chaud » comme un même emploi');
   assert.equal(tawo.filter(entry => /Avoir chaud, être chaud/i.test(entry.francais)).length, 0,
     'Tawo ne doit pas être scindé artificiellement en deux fiches');
+  const tewo = evaluate("lookupTerm('tewo').exact");
+  assert(tewo.some(entry => entry.soninke === 'tewo' && entry.isCandidate),
+    'La forme tewo reste conservée comme candidate distincte');
+  assert(!tewo.some(entry => String(entry.variantes || '').split(/[;,|]/).some(value => norm(value) === 'tawo')),
+    'Le rattachement externe tewo/tawo non confirmé ne doit plus fusionner les deux recherches');
   const timi = evaluate("lookupTerm('timi').exact").map(entry => norm(entry.francais));
   assert(timi.some(value => value.includes('sentir')) && timi.some(value => value.includes('jouer un instrument')),
     'Les deux sens distincts de timi doivent rester visibles');
