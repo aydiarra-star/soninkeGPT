@@ -57,6 +57,8 @@ class LexiconIntegrityAuditTests(unittest.TestCase):
         module = load_audit_module()
         self.assertEqual(module.normaliser_glose("École, étude !"), "ecole etude")
         self.assertEqual(module.normaliser_glose("S'affoler, devenir fou"), "s affoler devenir fou")
+        self.assertNotEqual(module.normaliser_glose("niño"), module.normaliser_glose("nino"),
+            "Le tilde de ñ ne doit pas être effacé pendant l'audit des gloses")
 
 
 if __name__ == "__main__":
