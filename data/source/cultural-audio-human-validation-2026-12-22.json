@@ -1,0 +1,272 @@
+{
+  "version": 1,
+  "language": "soninke",
+  "validation_date": "2026-12-22",
+  "validation_scope": "human_pronunciation_review_only",
+  "validation_authority": "explicit_user_confirmation_in_chat",
+  "source_workflow": {
+    "run_id": 51076410232,
+    "commit": "a7e9da2d7eb8d63995839ef99473353625cd5bae",
+    "artifact_id": 17561460964,
+    "artifact_name": "soninkegpt-proverbes-devinettes-expressions-audios",
+    "artifact_sha256": "08facd2aa822147c45058ef5e0520d85a83c0a1543f945e8a3e6b26bc8091937",
+    "generated_count": 41,
+    "generation_failures": 0
+  },
+  "counts": {
+    "proverb": 36,
+    "expression": 2,
+    "riddle": 3,
+    "total": 41
+  },
+  "audio_status": "human_pronunciation_validated",
+  "textual_status_policy": "Audio validation does not validate or promote source text. Riddles retain candidate_document_to_verify status.",
+  "items": [
+    {
+      "id": "proverb-01",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-02",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-03",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-04",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-05",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-06",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-07",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-08",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-09",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-10",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-11",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-12",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-13",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-14",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-15",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-16",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-17",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-18",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-19",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-20",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-21",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-22",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-23",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-24",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-25",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-26",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-27",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-28",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-29",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-30",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-31",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-32",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-33",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-34",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-35",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "proverb-36",
+      "category": "proverb",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "expression-01",
+      "category": "expression",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "expression-02",
+      "category": "expression",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "validated_by_corpus_owner"
+    },
+    {
+      "id": "DOC18-0473",
+      "category": "riddle",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "candidate_document_to_verify"
+    },
+    {
+      "id": "DOC18-0474",
+      "category": "riddle",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "candidate_document_to_verify"
+    },
+    {
+      "id": "DOC18-0486",
+      "category": "riddle",
+      "audio_status": "human_pronunciation_validated",
+      "textual_status": "candidate_document_to_verify"
+    }
+  ]
+}
