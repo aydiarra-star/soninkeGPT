@@ -59,46 +59,45 @@ async function getAvailablePort() {
     page.on("pageerror", error => pageErrors.push(error.message));
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_") || message.text().includes("SONINKEGPT_TRACE")) console.log("An Dutu browser trace:", message.text()); });
-    // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
-    await page.addInitScript(() => {
-      const nativeFetch = window.fetch.bind(window);
-      window.__corpusFixtureCalls = [];
-      window.fetch = (input, init) => {
-        const requestUrl = typeof input === "string" ? input : input.url;
-        const url = new URL(requestUrl, window.location.href);
-        if (!/^\/(data|reports)\//.test(url.pathname)) return nativeFetch(input, init);
-        window.__corpusFixtureCalls.push(url.pathname);
-        let body = "";
-        let contentType = "text/plain; charset=utf-8";
-        if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
-          body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
-          contentType = "text/csv; charset=utf-8";
-        } else if (url.pathname.endsWith("/voice-memory.json")) {
-          body = JSON.stringify({ model: "fixture", audio: [], references: [] });
-          contentType = "application/json";
-        } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
-          body = JSON.stringify({ excluded: [] });
-          contentType = "application/json";
-        }
-        return Promise.resolve(new Response(body, { status: 200, headers: { "Content-Type": contentType } }));
-      };
+    // Intercept corpus files at the network layer so the UI smoke never downloads
+    // or indexes the production lexicon in Chromium.
+    await page.route(/\\/(?:data|reports)\\//, async route => {
+      const url = new URL(route.request().url());
+      let body = "";
+      let contentType = "text/plain; charset=utf-8";
+      if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
+        body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
+        contentType = "text/csv; charset=utf-8";
+      } else if (url.pathname.endsWith("/voice-memory.json")) {
+        body = JSON.stringify({ model: "fixture", audio: [], references: [] });
+        contentType = "application/json";
+      } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
+        body = JSON.stringify({ excluded: [] });
+        contentType = "application/json";
+      }
+      await route.fulfill({ status: 200, contentType, body });
+    });
+    let moduleReadyResolve;
+    const moduleReadySignal = new Promise(resolve => { moduleReadyResolve = resolve; });
+    page.on("console", message => {
+      if (message.text().includes("AN_DUTU_MODULE_INIT_RESULT true true")) moduleReadyResolve(message.text());
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", async () => {
-      await page.waitForFunction(() => {
-        const root = document.documentElement;
-        return Boolean(root && root.getAttribute("data-an-dutu-ready") === "true");
-      }, null, { timeout: 20000 });
+      const signal = await Promise.race([
+        moduleReadySignal,
+        new Promise((_, reject) => setTimeout(() => reject(new Error("Le module An Dutu n'a pas émis son signal d'initialisation.")), 20000))
+      ]);
       const diagnostics = await page.evaluate(() => ({
         readyState: document.readyState,
         anDutuReady: document.documentElement?.getAttribute("data-an-dutu-ready") || null,
         modalCount: document.querySelectorAll("#an-dutu-modal").length,
-        triggerCount: document.querySelectorAll("#an-dutu-btn").length,
-        bodyStart: (document.body?.innerHTML || "").slice(0, 1800)
+        triggerCount: document.querySelectorAll("#an-dutu-btn").length
       }));
-      console.log("An Dutu DOM diagnostics:", JSON.stringify({ ...diagnostics, scriptResponses }));
-      assert.equal(diagnostics.modalCount, 1, "Le panneau An Dutu doit être présent après initialisation : " + JSON.stringify(diagnostics));
-      assert.equal(diagnostics.triggerCount, 1, "Le bouton An Dutu doit être présent après initialisation : " + JSON.stringify(diagnostics));
+      console.log("An Dutu DOM diagnostics:", JSON.stringify({ signal, ...diagnostics, scriptResponses }));
+      assert.equal(diagnostics.anDutuReady, "true", "Le module doit confirmer son initialisation : " + JSON.stringify(diagnostics));
+      assert.equal(diagnostics.modalCount, 1, "Le panneau An Dutu doit être présent : " + JSON.stringify(diagnostics));
+      assert.equal(diagnostics.triggerCount, 1, "Le bouton An Dutu doit être présent : " + JSON.stringify(diagnostics));
     });
     const initialState = await step("initialisation", () => page.evaluate(() => {
       console.info("AN_DUTU_EVAL_BEGIN");
