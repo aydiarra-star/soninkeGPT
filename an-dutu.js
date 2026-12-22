@@ -149,7 +149,7 @@
     const checked = validateContribution(input);
     if (!checked.valid) return { saved: false, errors: checked.errors };
     const items = readContributions(storage);
-    const record = { ...checked.contribution, id: "memoire-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), status: "brouillon-local", createdAt: new Date().toISOString() };
+    const record = { ...checked.contribution, id: "memoire-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8), status: "brouillon-local", editorialReview: "a-verifier", publicationAuthorized: false, editorialReviewedAt: null, publicationAuthorizedAt: null, createdAt: new Date().toISOString() };
     try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify([...items, record])); }
     catch { return { saved: false, errors: ["Enregistrement impossible sur cet appareil."] }; }
     return { saved: true, record, count: items.length + 1 };
@@ -160,9 +160,22 @@
     const items = readContributions(storage), index = items.findIndex(item => item.id === id);
     if (index < 0) return { updated: false, errors: ["Brouillon introuvable sur cet appareil."] };
     const next = items.slice();
-    next[index] = { ...next[index], ...checked.contribution, status: "brouillon-local" };
+    next[index] = { ...next[index], ...checked.contribution, status: "brouillon-local", editorialReview: "a-verifier", publicationAuthorized: false, editorialReviewedAt: null, publicationAuthorizedAt: null };
     try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify(next)); }
     catch { return { updated: false, errors: ["Modification impossible sur cet appareil."] }; }
+    return { updated: true, record: next[index] };
+  }
+  function setEditorialReview(storage, id, input) {
+    const items = readContributions(storage), index = items.findIndex(item => item.id === id);
+    if (index < 0) return { updated: false, errors: ["Brouillon introuvable sur cet appareil."] };
+    const value = input && typeof input === "object" ? input : {};
+    const reviewed = value.reviewed === true;
+    const publicationAuthorized = value.publicationAuthorized === true;
+    if (publicationAuthorized && !reviewed) return { updated: false, errors: ["Une autorisation de publication ne peut être enregistrée avant la revue éditoriale locale."] };
+    const next = items.slice();
+    next[index] = { ...next[index], editorialReview: reviewed ? "revue-locale-declaree" : "a-verifier", publicationAuthorized: reviewed && publicationAuthorized, editorialReviewedAt: reviewed ? new Date().toISOString() : null, publicationAuthorizedAt: reviewed && publicationAuthorized ? new Date().toISOString() : null };
+    try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify(next)); }
+    catch { return { updated: false, errors: ["Suivi éditorial impossible sur cet appareil."] }; }
     return { updated: true, record: next[index] };
   }
   function deleteContribution(storage, id) {
@@ -177,7 +190,7 @@
     const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
       id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
       place: item.place, period: item.period, createdAt: String(item.createdAt || ""),
-      status: "brouillon-local", consent: true, publicationConsent: item.publicationConsent === true
+      status: "brouillon-local", editorialReview: item.editorialReview === "revue-locale-declaree" ? "revue-locale-declaree" : "a-verifier", publicationAuthorized: item.publicationAuthorized === true, editorialReviewedAt: String(item.editorialReviewedAt || ""), publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
     }));
     return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
   }
@@ -210,7 +223,7 @@
       known.add(id);
       const timestamp = Date.parse(source.createdAt);
       accepted.push({
-        ...checked.contribution, id, status: "brouillon-local",
+        ...checked.contribution, id, status: "brouillon-local", editorialReview: "a-verifier", publicationAuthorized: false, editorialReviewedAt: null, publicationAuthorizedAt: null,
         createdAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : new Date().toISOString()
       });
     }
@@ -241,10 +254,15 @@
       '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
       '<p id="an-dutu-import-status" role="status" aria-live="polite"></p></div>';
     if (!count) return toolbar + '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
-    return toolbar + '<ul>' + items.map(item =>
-      '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
-      ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
-    ).join("") + '</ul>';
+    return toolbar + '<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>' + items.map(item => {
+      const reviewed = item.editorialReview === "revue-locale-declaree";
+      const authorized = reviewed && item.publicationAuthorized === true;
+      return '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
+      ' · Brouillon local, non publié. <span>' + (reviewed ? 'Revue locale déclarée' : 'À vérifier') + '</span> · <span>' + (authorized ? 'Accord explicite de publication enregistré' : 'Publication non autorisée') + '</span> ' +
+      '<button type="button" class="btn-secondary" data-an-dutu-review="' + escapeHtml(item.id) + '" data-reviewed="' + (reviewed ? 'true' : 'false') + '">' + (reviewed ? 'Annuler la revue locale' : 'Déclarer la revue locale') + '</button> ' +
+      (reviewed ? '<button type="button" class="btn-secondary" data-an-dutu-publication="' + escapeHtml(item.id) + '" data-authorized="' + (authorized ? 'true' : 'false') + '">' + (authorized ? 'Retirer l’accord enregistré' : 'Enregistrer l’accord explicite') + '</button> ' : '') +
+      '<button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>';
+    }).join("") + '</ul>';
   }
 
   function init(doc) {
@@ -319,6 +337,21 @@
         importInput.value="";
       });
       contributionNode.addEventListener("click",event=>{
+        const reviewButton=event.target.closest("[data-an-dutu-review]");
+        const publicationButton=event.target.closest("[data-an-dutu-publication]");
+        if(reviewButton || publicationButton){
+          const id=(reviewButton || publicationButton).dataset[reviewButton ? "anDutuReview" : "anDutuPublication"];
+          const current=readContributions(storage).find(item=>item.id===id);
+          if(!current)return;
+          const reviewed=reviewButton ? reviewButton.dataset.reviewed!=="true" : current.editorialReview==="revue-locale-declaree";
+          const publicationAuthorized=reviewButton && !reviewed ? false : publicationButton ? publicationButton.dataset.authorized!=="true" : current.publicationAuthorized===true;
+          const result=setEditorialReview(storage,id,{reviewed,publicationAuthorized});
+          const status=contributionNode.querySelector("#an-dutu-contribution-status");
+          if(status)status.textContent=result.updated ? "Suivi éditorial local mis à jour. Aucun contenu n’a été publié." : result.errors.join(" ");
+          if(result.updated && list)list.innerHTML=renderContributionList(readContributions(storage));
+          return;
+        }
+
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
           const payload=exportContributions(readContributions(storage));
@@ -389,5 +422,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
 });
