@@ -61,7 +61,7 @@ async function getAvailablePort() {
     page.on("console", message => { if (message.text().includes("AN_DUTU_") || message.text().includes("SONINKEGPT_TRACE")) console.log("An Dutu browser trace:", message.text()); });
     // Intercept corpus files at the network layer so the UI smoke never downloads
     // or indexes the production lexicon in Chromium.
-    await page.route(/\/(?:data|reports)\//, async route => {
+    await page.route("**/*", async route => {
       const url = new URL(route.request().url());
       if (!url.pathname.startsWith("/data/") && !url.pathname.startsWith("/reports/")) return route.continue();
       let body = "";
