@@ -6,17 +6,23 @@ const assert = require("node:assert/strict");
     headless: true,
     ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
   });
-  const page = await browser.newPage({
+  const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
     isMobile: true,
-    hasTouch: true
+    hasTouch: true,
+    serviceWorkers: "block"
   });
+  const page = await context.newPage();
   page.setDefaultTimeout(10000);
   const pageErrors = [];
+  const consoleErrors = [];
   const scriptResponses = [];
   const failedRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("console", message => {
+    if (message.type() === "error") consoleErrors.push(message.text());
+  });
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "" }));
   page.on("response", response => {
     try {
@@ -52,8 +58,17 @@ const assert = require("node:assert/strict");
         window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
       , null, { timeout: 20000 });
     } catch (error) {
-      const diagnostics = await page.evaluate(() => ({ readyState: document.readyState, scripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, type: script.type })), title: document.title, menuPresent: Boolean(document.querySelector("#menu-btn")), runtimeType: typeof window.SoninkeAnDutu }));
-      throw new Error(`An Dutu runtime did not load. Diagnostics: ${JSON.stringify(diagnostics)}. Script responses: ${JSON.stringify(scriptResponses)}. Failed requests: ${JSON.stringify(failedRequests)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
+      const diagnostics = await Promise.race([
+        page.evaluate(() => ({
+          readyState: document.readyState,
+          scripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, type: script.type })),
+          title: document.title,
+          menuPresent: Boolean(document.querySelector("#menu-btn")),
+          runtimeType: typeof window.SoninkeAnDutu
+        })),
+        new Promise(resolve => setTimeout(() => resolve({ unavailable: "main thread did not answer diagnostic evaluation within 3s" }), 3000))
+      ]);
+      throw new Error(`An Dutu runtime did not load. Diagnostics: ${JSON.stringify(diagnostics)}. Script responses: ${JSON.stringify(scriptResponses)}. Failed requests: ${JSON.stringify(failedRequests)}. Console errors: ${JSON.stringify(consoleErrors)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
     }
     await page.locator("#menu-btn").waitFor({ state: "visible", timeout: 15000 });
 
