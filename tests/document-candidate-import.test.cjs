@@ -51,6 +51,15 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert.equal(riddle.soninke, "N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?");
   assert.equal(riddle.francais, 'Une sueur (futten)');
 
+  const audioQueueCsv = fs.readFileSync('data/source/audio-queue-mots-document-2026-12-18.csv', 'utf8');
+  const audioQueueRows = evaluate('parseCSV(' + JSON.stringify(audioQueueCsv) + ', ";")');
+  assert.equal(audioQueueRows.length, 489, 'La file audio doit couvrir les 489 fiches documentaires');
+  for (const id of ['DOC18-0486', 'DOC18-0487', 'DOC18-0488', 'DOC18-0489']) {
+    const row = rows.find(item => item.id === id);
+    assert(audioQueueRows.some(item => item.soninke === row.soninke && item.validation_audio === 'non_valide'),
+      'Chaque devinette/proverbe restauré doit entrer dans la file audio sans validation automatique : ' + id);
+  }
+
   const regionalCsv = fs.readFileSync('data/source/variantes-regionales-validees-2026-12-19.csv', 'utf8');
   const regionalRows = evaluate('parseCSV(' + JSON.stringify(regionalCsv) + ', ";")');
   assert.equal(regionalRows.length, 6, 'Les six paires régionales confirmées doivent être conservées');
