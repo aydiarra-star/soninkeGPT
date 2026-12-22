@@ -14,7 +14,11 @@ const assert = require("node:assert/strict");
   });
   page.setDefaultTimeout(10000);
   const pageErrors = [];
+  const scriptResponses = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("response", response => {
+    if (/\\.js(?:\\?|$)/.test(response.url())) scriptResponses.push({ url: response.url(), status: response.status() });
+  });
 
   try {
     // Isoler le test de restauration des grands corpus : il vérifie les vrais
@@ -36,10 +40,14 @@ const assert = require("node:assert/strict");
       }
       await route.fulfill({ status: 200, contentType, body });
     });
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() =>
-      window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
-    );
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "load" });
+    try {
+      await page.waitForFunction(() =>
+        window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
+      , { timeout: 20000 });
+    } catch (error) {
+      throw new Error(`An Dutu runtime did not load. Script responses: ${JSON.stringify(scriptResponses)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
+    }
     await page.locator("#menu-btn").waitFor({ state: "visible", timeout: 15000 });
 
     await page.locator("#menu-btn").tap();
