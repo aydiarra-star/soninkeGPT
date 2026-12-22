@@ -168,6 +168,31 @@
       "id": "SNK-LEX-3268",
       "soninke": "kuntuura",
       "french": "sphère"
+    },
+    {
+      "id": "SNK-LEX-5580",
+      "soninke": "Taafiya",
+      "french": "Éventail"
+    },
+    {
+      "id": "SNK-LEX-5584",
+      "soninke": "Taalibe",
+      "french": "Étudiant coranique"
+    },
+    {
+      "id": "SNK-LEX-5598",
+      "soninke": "Tangi",
+      "french": "Pêcher"
+    },
+    {
+      "id": "SNK-LEX-5696",
+      "soninke": "Wuro",
+      "french": "Nuit"
+    },
+    {
+      "id": "SNK-LEX-5699",
+      "soninke": "Wutu",
+      "french": "Prendre"
     }
   ]
 }
