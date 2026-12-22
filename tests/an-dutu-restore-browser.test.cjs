@@ -17,7 +17,26 @@ const assert = require("node:assert/strict");
   page.on("pageerror", error => pageErrors.push(error.message));
 
   try {
-    await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded" });
+    // Isoler le test de restauration des grands corpus : il vérifie les vrais
+    // modules An Dutu sans bloquer le thread sur l'indexation lexicale complète.
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (!url.pathname.startsWith("/data/") && !url.pathname.startsWith("/reports/")) return route.continue();
+      let body = "";
+      let contentType = "text/plain; charset=utf-8";
+      if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
+        body = ["id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut", "fixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;"].join("\\n");
+        contentType = "text/csv; charset=utf-8";
+      } else if (url.pathname.endsWith("/voice-memory.json")) {
+        body = JSON.stringify({ model: "fixture", audio: [], references: [] });
+        contentType = "application/json";
+      } else if (url.pathname.endsWith("/non-soninke-forms.json")) {
+        body = JSON.stringify({ excluded: [] });
+        contentType = "application/json";
+      }
+      await route.fulfill({ status: 200, contentType, body });
+    });
+    await page.goto("http://127.0.0.1:4173/", { waitUntil: "commit" });
     await page.waitForFunction(() =>
       window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
     );
