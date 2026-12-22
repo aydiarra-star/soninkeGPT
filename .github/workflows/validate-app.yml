@@ -14,6 +14,7 @@ on:
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
       - "tests/mobile-smoke.test.cjs"
       - "tests/an-dutu-restore-browser.test.cjs"
       - "styles.css"
@@ -58,8 +59,10 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout pull request revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -72,6 +75,7 @@ jobs:
           node --check academy-assessment.js
           node --check academy-practice.js
           node --check an-dutu.js
+          if [ -f tests/an-dutu-restore-browser.test.cjs ]; then node --check tests/an-dutu-restore-browser.test.cjs; fi
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/mobile-smoke.test.cjs
