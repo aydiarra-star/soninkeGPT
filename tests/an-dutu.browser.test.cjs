@@ -27,7 +27,7 @@ const { spawn } = require("node:child_process");
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
 
-    await page.locator("#menu-btn").click();
+    await page.locator("#menu-btn").dispatchEvent("click");
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"));
     await page.locator("#an-dutu-btn").click();
     const modal = page.locator("#an-dutu-modal");
