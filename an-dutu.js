@@ -315,13 +315,25 @@
       updateProgress();
     }
     function open() {
-      try { if(typeof closeAllModals==="function")closeAllModals(); } catch {}
-      try {
-        if(typeof closeSidebar==="function"&&doc.getElementById("sidebar")&&doc.getElementById("sidebar-overlay"))closeSidebar();
-      } catch {}
-      modal.classList.add("visible");modal.setAttribute("aria-hidden","false");trigger.setAttribute("aria-expanded","true");
-      try { if(typeof syncNavActiveState==="function")syncNavActiveState(); } catch {}
-      close.focus();
+      // Keep panel opening independent from app-wide modal helpers: these helpers
+      // also update unrelated navigation state and can stall the mobile smoke path.
+      doc.querySelectorAll(".modal-overlay.visible").forEach(node => {
+        if (node !== modal) node.classList.remove("visible");
+      });
+      const academyModal = doc.getElementById("academy-modal");
+      if (academyModal) {
+        academyModal.setAttribute("aria-hidden", "true");
+        doc.getElementById("academy-btn")?.setAttribute("aria-expanded", "false");
+      }
+      const sidebar = doc.getElementById("sidebar");
+      const sidebarOverlay = doc.getElementById("sidebar-overlay");
+      if (sidebar) sidebar.classList.remove("open");
+      if (sidebarOverlay) sidebarOverlay.classList.remove("visible");
+      if (doc.body) doc.body.style.overflow = "";
+      modal.classList.add("visible");
+      modal.setAttribute("aria-hidden", "false");
+      trigger.setAttribute("aria-expanded", "true");
+      close.focus({ preventScroll: true });
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
