@@ -653,7 +653,7 @@ function initTheme() {
   try {
     applyTheme(saved);
   } catch {
-    document.documentElement.setAttribute("data-theme", "light");
+    if (document.documentElement) document.documentElement.setAttribute("data-theme", "light");
   }
 }
 
