@@ -2,9 +2,21 @@
 const assert = require("node:assert/strict");
 const { chromium } = require("playwright");
 const { spawn } = require("node:child_process");
+const net = require("node:net");
+
+async function getAvailablePort() {
+  return new Promise((resolve, reject) => {
+    const probe = net.createServer();
+    probe.once("error", reject);
+    probe.listen(0, "127.0.0.1", () => {
+      const port = probe.address().port;
+      probe.close(error => error ? reject(error) : resolve(port));
+    });
+  });
+}
 
 (async () => {
-  const port = Number(process.env.PORT || (20000 + (process.pid % 20000)));
+  const port = Number(process.env.PORT || await getAvailablePort());
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
