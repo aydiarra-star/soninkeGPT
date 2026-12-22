@@ -335,7 +335,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("source à vérifier avec le référent"),
+  assert(grammarSampleReply.includes("validation linguistique reste à confirmer"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
