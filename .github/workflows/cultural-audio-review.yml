@@ -7,6 +7,12 @@ on:
       - "scripts/generate_cultural_audio.py"
       - ".github/workflows/cultural-audio-review.yml"
       - "tests/test_cultural_audio_queue.py"
+  pull_request:
+    paths:
+      - "data/source/cultural-audio-review-queue-2026-12-22.json"
+      - "scripts/generate_cultural_audio.py"
+      - ".github/workflows/cultural-audio-review.yml"
+      - "tests/test_cultural_audio_queue.py"
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,7 +20,21 @@ concurrency:
   group: soninkegpt-cultural-audio-review
   cancel-in-progress: false
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate exact queue, statuses and generation plan
+        run: |
+          python -m py_compile scripts/generate_cultural_audio.py
+          python -m unittest discover -s tests -p 'test_cultural_audio_queue.py'
+          python scripts/generate_cultural_audio.py --plan-only
   generate:
+    if: github.event_name != 'pull_request'
+    needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 360
     steps:
@@ -22,11 +42,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Validate exact queue and statuses
-        run: |
-          python -m py_compile scripts/generate_cultural_audio.py
-          python -m unittest discover -s tests -p 'test_cultural_audio_queue.py'
-          python scripts/generate_cultural_audio.py --plan-only
       - name: Cache OmniVoice model
         uses: actions/cache@v4
         with:
