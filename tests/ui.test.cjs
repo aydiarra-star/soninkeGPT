@@ -78,6 +78,10 @@ const dictModal = extractElementById(html, 'dictionary-modal');
 assert(dictModal && dictModal.includes('Écouter la voix de référence'), 'Lexique Audio doit contenir « Écouter la voix de référence »');
 assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveautés'),
   'Le dictionnaire doit ouvrir un onglet Nouveautés pour les dernières entrées');
+assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
+  'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
+assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),
+  'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
   'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
