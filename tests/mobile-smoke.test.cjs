@@ -94,6 +94,11 @@ async function getAvailablePort() {
       await withTimeout(page.waitForFunction(() =>
         document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
       ), 20000, "application markup");
+    await withTimeout(page.waitForFunction(() =>
+      document.documentElement.dataset.appReady === "true"
+    ), 10000, "interactive application readiness");
+    assert.equal(await page.evaluate(() => document.documentElement.dataset.appReady), "true",
+      "L'interface doit être interactive sans attendre l'indexation complète du corpus.");
     } catch (error) {
       let diagnostics = { url: page.url(), baseURL, pageErrors, consoleErrors, failedRequests };
       try {
