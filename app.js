@@ -3563,14 +3563,17 @@ function flattenValidatedReferenceCorpus(corpus) {
   const add = (type, soninke, french, notes = "", extra = {}) => {
     const form = String(soninke || "").trim();
     const gloss = String(french || "").trim();
-    // Les expressions transmises sans traduction restent consultables comme
-    // attestations brutes ; aucune glose n'est déduite des notes.
-    if (!form || (!gloss && type !== "expression")) return;
+    // Les expressions et entrées lexicales validées sans glose restent
+    // consultables comme attestations brutes ; aucune traduction n'est déduite
+    // du paradigme ou des notes.
+    const mayRemainUntranslated = type === "expression" || type.startsWith("lexique-");
+    if (!form || (!gloss && !mayRemainUntranslated)) return;
     records.push({
       id: "reference-" + type + "-" + records.length,
       type,
       soninke: form,
       french: gloss,
+      translationMissing: !gloss,
       notes: String(notes || "").trim(),
       ...extra
     });
@@ -3805,12 +3808,12 @@ function buildLocalCorpusContext(query) {
 
   const referenceMatches = (state.referenceCorpusRecords || []).map((record) => {
     const soninkeValues = [record.soninke, record.continuation || ""];
-    const isUntranslatedExpression = record.type === "expression" && !record.french;
+    const hasNoTranslation = record.translationMissing || !record.french;
     return {
       record,
-      score: isUntranslatedExpression
-        // Une expression sans traduction ne correspond qu'à sa forme source,
-        // jamais aux mots de sa note descriptive.
+      score: hasNoTranslation
+        // Une entrée sans glose ne correspond qu'à sa forme source,
+        // jamais aux mots de son paradigme ou de ses notes.
         ? soninkeExactScore(soninkeValues)
         : (exactFrench(record.french) ? 1200 : 0) +
           soninkeExactScore(soninkeValues) +
@@ -3822,11 +3825,11 @@ function buildLocalCorpusContext(query) {
   const lines = [];
   const sources = [];
   for (const { record, score } of referenceMatches) {
-    if (record.type === "expression" && !record.french) {
-      lines.push("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE | Forme soninké conservée: " + record.soninke +
+    if (record.translationMissing || !record.french) {
+      lines.push(record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
-        " | Score: " + score + " | Statut: validé par le référent, sens non renseigné" +
-        (record.notes ? " | Note: " + record.notes : ""));
+        " | Score: " + score + " | Statut: forme validée par le référent, sens non renseigné" +
+        (record.notes ? " | Note/paradigme source: " + record.notes : ""));
       sources.push({ type: record.type, id: record.id, label: record.soninke + (record.continuation ? " — " + record.continuation : ""), status: "forme validée ; traduction non fournie" });
       continue;
     }
