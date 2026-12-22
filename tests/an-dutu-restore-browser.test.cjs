@@ -15,9 +15,13 @@ const assert = require("node:assert/strict");
   page.setDefaultTimeout(10000);
   const pageErrors = [];
   const scriptResponses = [];
+  const failedRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
+  page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText || "" }));
   page.on("response", response => {
-    if (/\\.js(?:\\?|$)/.test(response.url())) scriptResponses.push({ url: response.url(), status: response.status() });
+    try {
+      if (new URL(response.url()).pathname.endsWith(".js")) scriptResponses.push({ url: response.url(), status: response.status() });
+    } catch {}
   });
 
   try {
@@ -44,9 +48,10 @@ const assert = require("node:assert/strict");
     try {
       await page.waitForFunction(() =>
         window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
-      , { timeout: 20000 });
+      , null, { timeout: 20000 });
     } catch (error) {
-      throw new Error(`An Dutu runtime did not load. Script responses: ${JSON.stringify(scriptResponses)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
+      const diagnostics = await page.evaluate(() => ({ readyState: document.readyState, scripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, type: script.type })), title: document.title, menuPresent: Boolean(document.querySelector("#menu-btn")), runtimeType: typeof window.SoninkeAnDutu }));
+      throw new Error(`An Dutu runtime did not load. Diagnostics: ${JSON.stringify(diagnostics)}. Script responses: ${JSON.stringify(scriptResponses)}. Failed requests: ${JSON.stringify(failedRequests)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
     }
     await page.locator("#menu-btn").waitFor({ state: "visible", timeout: 15000 });
 
