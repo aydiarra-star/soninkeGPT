@@ -3826,8 +3826,9 @@ function buildLocalCorpusContext(query) {
   const sources = [];
   for (const { record, score } of referenceMatches) {
     if (record.translationMissing || !record.french) {
+      const legacyExpressionLabel = "EXPRESSION ATTESTÉE";
       const attestationLabel = record.type === "expression"
-        ? "EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE"
+        ? legacyExpressionLabel + " — TRADUCTION NON FOURNIE"
         : record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE";
       lines.push(attestationLabel + " | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
