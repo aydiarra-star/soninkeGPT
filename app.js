@@ -4948,6 +4948,44 @@ async function loadAllData() {
     }
     if (formKey === "tawo") {
       mergeTarget = sameHeadword.find(entry => /échauffer/i.test(entry.francais));
+      // « tewo » est déjà une entrée source dont « tawo » est une variante.
+      // Le référent a confirmé le même emploi : consolider les deux formes
+      // sur la fiche Tawo validée, sans exposer deux fiches concurrentes.
+      if (mergeTarget) {
+        const legacyEntries = entries.filter(entry => entry !== mergeTarget
+          && /avoir chaud,\\s*être chaud/i.test(entry.francais)
+          && String(entry.variantes || "").split(/[;,|]/)
+            .some(variant => normalizeLexicalKey(variant) === key));
+        for (const legacy of legacyEntries) {
+          appendFrenchSynonym(mergeTarget, legacy.francais);
+          const mergedVariants = [
+            ...String(mergeTarget.variantes || "").split(/[;,|]/),
+            legacy.soninke,
+            ...String(legacy.variantes || "").split(/[;,|]/),
+          ].map(value => String(value || "").trim())
+            .filter(value => value && normalizeLexicalKey(value) !== key);
+          mergeTarget.variantes = [...new Map(
+            mergedVariants.map(value => [normalizeLexicalKey(value), value])
+          ).values()].join("; ");
+          mergeTarget.source = [...new Set(
+            [mergeTarget.source, legacy.source].filter(Boolean)
+          )].join(" | ");
+          if (!mergeTarget.categorie) mergeTarget.categorie = legacy.categorie || "";
+          if (!mergeTarget.exemple_original) mergeTarget.exemple_original = legacy.exemple_original || "";
+          const legacyIndex = entries.indexOf(legacy);
+          if (legacyIndex >= 0) entries.splice(legacyIndex, 1);
+          for (const [indexedKey, indexedEntries] of entriesByHeadword.entries()) {
+            if (indexedEntries.includes(legacy)) {
+              const next = indexedEntries.filter(entry => entry !== legacy);
+              if (!next.includes(mergeTarget)) next.push(mergeTarget);
+              entriesByHeadword.set(indexedKey, next);
+            }
+          }
+          for (const [indexedKey, indexedEntry] of entriesByLexicalKey.entries()) {
+            if (indexedEntry === legacy) entriesByLexicalKey.set(indexedKey, mergeTarget);
+          }
+        }
+      }
     } else if (formKey === "taballe") {
       mergeTarget = sameHeadword.find(entry => /grand tambour de cérémonie/i.test(entry.francais));
     } else if (formKey === "timi") {
