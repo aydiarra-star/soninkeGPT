@@ -1,4 +1,6 @@
 import csv
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 
@@ -19,14 +21,17 @@ def batch_rows():
 
 
 class ApprovedTWBatchTests(unittest.TestCase):
-    def test_all_123_non_duplicate_rows_are_imported_and_validated(self):
+    def test_all_124_non_duplicate_rows_are_imported_and_validated(self):
         rows = batch_rows()
-        self.assertEqual(len(rows), 123)
+        self.assertEqual(len(rows), 124)
         self.assertEqual(
             [row["id"] for row in rows],
-            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702) if number != 5630],
+            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702)],
         )
         self.assertTrue(all(row["statut"] == BATCH_STATUS for row in rows))
+        unhun = next(row for row in rows if row["soninke"] == "Unhun")
+        self.assertEqual(unhun["francais"], "Murmure d'approbation dans une réunion")
+        self.assertEqual(unhun["id"], "SNK-LEX-5630")
 
     def test_homonyms_and_distinct_senses_are_preserved(self):
         by_word = {}
@@ -49,6 +54,13 @@ class ApprovedTWBatchTests(unittest.TestCase):
         self.assertEqual(tinte["variantes"], "a, o")
         self.assertEqual(long_life["variantes"], "i,")
         self.assertEqual(next(row for row in rows if row["soninke"] == "Ta")["variantes"], "a, taanu")
+
+    def test_strict_duplicate_audit_accepts_only_approved_distinct_t_w_senses(self):
+        result = subprocess.run(
+            [sys.executable, "scripts/check_doublons_lexique.py", "--strict"],
+            cwd=ROOT, text=True, capture_output=True, check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def test_tinne_updates_existing_validated_list_without_duplicate(self):
         with LEXICON.open(encoding="utf-8", newline="") as stream:
