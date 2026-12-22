@@ -253,9 +253,26 @@ function buildAttestationIndexes() {
     }
     return index;
   };
+  const createEntryFormIndex = (normalize) => {
+    const index = new Map();
+    for (const entry of state.entries || []) {
+      const forms = [
+        entry?.soninke,
+        ...String(entry?.variantes || "").split(/[;,|]/),
+      ];
+      for (const form of forms) {
+        const key = normalize(form);
+        if (!key) continue;
+        if (!index.has(key)) index.set(key, []);
+        const matches = index.get(key);
+        if (!matches.includes(entry)) matches.push(entry);
+      }
+    }
+    return index;
+  };
   state.attestationIndexes = {
-    entriesByWord: createIndex(state.entries, "soninke", normalizeWord),
-    entriesByLexical: createIndex(state.entries, "soninke", normalizeLexicalKey),
+    entriesByWord: createEntryFormIndex(normalizeWord),
+    entriesByLexical: createEntryFormIndex(normalizeLexicalKey),
     samplesByWord: createIndex(state.samples, "soninke", normalizeWord),
     samplesByLexical: createIndex(state.samples, "soninke", normalizeLexicalKey),
     entriesLength: state.entries.length,
