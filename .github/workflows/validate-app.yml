@@ -89,6 +89,8 @@ jobs:
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
+      - name: Reject unapproved duplicate lexicon headwords
+        run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate owner-approved T-W lexicon batch
         run: python -m unittest tests/test_lexicon_batch_tw.py
       - name: Validate searchable documentary candidates
