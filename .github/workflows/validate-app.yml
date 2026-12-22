@@ -165,6 +165,9 @@ jobs:
           else
             npx playwright install chromium
           fi
+          # The Academy browser test launches Playwright's own Chromium binary,
+          # which is not provided by the system Chrome installation above.
+          npx playwright install chromium
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
