@@ -336,7 +336,7 @@
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
       if(typeof syncNavActiveState==="function")syncNavActiveState();trigger.focus();
     }
-    trigger.addEventListener("click",open);close.addEventListener("click",dismiss);
+    trigger.addEventListener("click",event=>{event.stopPropagation();open();});close.addEventListener("click",event=>{event.stopPropagation();dismiss();});
     modal.addEventListener("click",event=>{if(event.target===modal)dismiss();});
     modal.addEventListener("keydown",event=>{
       if(event.key==="Escape"&&modal.classList.contains("visible")){event.preventDefault();dismiss();return;}
