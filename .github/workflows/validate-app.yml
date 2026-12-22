@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "academy/beginner-progressive-assessments"
     paths:
       - "app.js"
       - "index.html"
