@@ -35,3 +35,15 @@ Le proverbe SNK-LEX-6039 (« Kanmen ga na kuti, a ni falle ») reste marqué com
 ## Limites
 
 Ces corrections rétablissent le contenu du document et corrigent des catégories manifestement incompatibles avec les gloses. Elles ne constituent pas une validation linguistique indépendante du soninké. Les formes restent au statut candidat_document_a_verifier.
+
+
+## Correction de complétude — 22 décembre 2026
+
+La page 23 du document source contient une troisième devinette qui n'était pas présente dans les deux lignes initialement extraites :
+
+- **Énoncé :** N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?
+- **Réponse fournie :** Une sueur (futten).
+- **Conservation :** `DOC18-0486` dans `data/candidates/document-2026-12-18.csv`.
+- **Statut :** `candidat_document_a_verifier` ; la forme et la réponse sont conservées sans promotion automatique.
+
+Le registre documentaire comporte donc désormais trois devinettes, même si l'extraction candidate initiale n'en comptait que deux.
