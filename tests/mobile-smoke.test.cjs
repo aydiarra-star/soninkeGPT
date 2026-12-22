@@ -66,7 +66,7 @@ async function getAvailablePort() {
     await page.emulateMedia({ media: "screen" });
     // Intercept corpus files at the network layer: the mobile smoke validates
     // real UI modules without parsing thousands of production lexicon rows.
-    await page.route(/\\/(?:data|reports)\\//, async route => {
+    await page.route(/\/(?:data|reports)\//, async route => {
       const url = new URL(route.request().url());
       let body = "";
       let contentType = "text/plain; charset=utf-8";
