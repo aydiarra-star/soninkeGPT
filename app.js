@@ -382,7 +382,7 @@ function attestationOf(form) {
       : isEntryPending(entry)
         ? "review"
         : "corpus";
-    return { level, ...ATTESTATION[level], entry, audio: findAudioInfo(form) };
+    return { level, ...ATTESTATION[level], entry, entryMatches: [...entryMatches], audio: findAudioInfo(form) };
   }
 
   // 2. Livret d'expressions

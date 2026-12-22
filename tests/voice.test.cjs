@@ -50,6 +50,25 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(indexedTa.includes("Une fois") && indexedTa.some(gloss => /jambe|pied/i.test(gloss)),
     "L'accès indexé doit conserver les sens distincts de Ta");
 
+  // L'API d'attestation expose tous les sens correspondants sans les concaténer.
+  const taAttestation = evaluate("attestationOf('Ta')");
+  const taSenses = taAttestation.entryMatches.map(entry => entry.francais);
+  assert(taSenses.includes("Une fois") && taSenses.some(gloss => /jambe|pied/i.test(gloss)),
+    "L'attestation de Ta doit exposer séparément ses deux sens validés");
+  assert(taAttestation.entryMatches.length >= 3,
+    "L'attestation de Ta doit conserver les deux sens validés et toute entrée concurrente");
+  assert(taAttestation.entryMatches.filter(entry => /valide_par_referent/i.test(entry.statut)).length >= 2,
+    "Les deux sens validés de Ta doivent rester validés, variantes comprises");
+  assert(taAttestation.entryMatches.some(entry => /source_externe_a_verifier|atteste_source_externe/i.test(entry.statut)),
+    "L'entrée externe de Ta doit rester distincte et conserver son statut");
+  assert.equal(taAttestation.entry.francais, "Membre inférieur, jambe + pied",
+    "Le champ historique entry doit rester disponible pour compatibilité");
+
+  const tiAttestation = evaluate("attestationOf('Ti')");
+  const tiSenses = tiAttestation.entryMatches.map(entry => entry.francais);
+  assert(tiSenses.includes("Dire") && tiSenses.some(gloss => /instrument/i.test(gloss)),
+    "L'attestation de Ti doit exposer séparément « Dire » et « Avec (instrument) »");
+
 
   // Lot lexical utilisateur du 2026-12-20 : formes ajoutées sans écraser
   // les variantes préexistantes ni promouvoir les sens concurrents au rang validé.
