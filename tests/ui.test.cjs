@@ -76,6 +76,15 @@ assert(voiceModal.includes('Traduis cette phrase') && voiceModal.includes('Prés
 
 const dictModal = extractElementById(html, 'dictionary-modal');
 assert(dictModal && dictModal.includes('Écouter la voix de référence'), 'Lexique Audio doit contenir « Écouter la voix de référence »');
+assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveautés'),
+  'Le dictionnaire doit ouvrir un onglet Nouveautés pour les dernières entrées');
+const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
+assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
+  'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
+assert(dictionaryRenderer.includes('dictDirection === "recent"'),
+  'Le filtre Nouveautés doit isoler les lots récemment intégrés');
+assert(dictionaryRenderer.includes('Traduction non fournie'),
+  'Les expressions sans glose doivent rester visibles sans traduction inventée');
 assert(dictModal.includes('Apprenez la langue') && dictModal.includes('Écoutez la prononciation authentique'), 'Lexique Audio doit regrouper apprentissage et écoute authentique');
 assert(dictModal.includes('Apprends-moi 5 mots'), 'Lexique Audio doit inclure les modules de vocabulaire');
 
