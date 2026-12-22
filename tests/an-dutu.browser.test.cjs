@@ -52,8 +52,14 @@ async function getAvailablePort() {
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await step("chargement", () => page.goto(baseURL, { waitUntil: "load" }));
-    const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
-    assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
+    const initialState = await step("initialisation", () => page.evaluate(() => ({
+      initialized: Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn")),
+      categoryCount: document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length,
+      timelineCount: document.querySelectorAll("#an-dutu-timeline li").length
+    })));
+    assert.equal(initialState.initialized, true, "Le module An Dutu doit être initialisé.");
+    assert.equal(initialState.categoryCount, 4, "Les quatre catégories doivent être présentes.");
+    assert.equal(initialState.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
 
     const activation = await step("ouverture du menu mobile et activation An Dutu", async () => {
       const result = await page.evaluate(() => {
@@ -75,9 +81,7 @@ async function getAvailablePort() {
             && modal.getAttribute("aria-hidden") === "false"),
           modalDisplay: modal ? getComputedStyle(modal).display : "missing",
           expanded: trigger.getAttribute("aria-expanded"),
-          active: trigger.classList.contains("active"),
-          categoryCount: modal ? modal.querySelectorAll("[data-an-dutu-category]").length : 0,
-          timelineCount: document.querySelectorAll("#an-dutu-timeline li").length
+          active: trigger.classList.contains("active")
         };
       });
       console.log("An Dutu mobile activation:", JSON.stringify(result));
@@ -89,9 +93,6 @@ async function getAvailablePort() {
       assert.equal(result.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
       return result;
     });
-    assert.equal(activation.categoryCount, 4, "Les quatre catégories doivent être présentes.");
-    assert.equal(activation.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
-
     await step("filtre culture", () => page.evaluate(() => document.querySelector('#an-dutu-modal [data-an-dutu-category="culture"]').click()));
     const cultureFiltered = await page.evaluate(() => {
       const modal = document.querySelector("#an-dutu-modal");
