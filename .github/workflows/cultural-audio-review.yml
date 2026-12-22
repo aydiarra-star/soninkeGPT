@@ -25,7 +25,7 @@ jobs:
       - name: Validate exact queue and statuses
         run: |
           python -m py_compile scripts/generate_cultural_audio.py
-          python -m unittest tests/test_cultural_audio_queue.py
+          python -m unittest discover -s tests -p 'test_cultural_audio_queue.py'
           python scripts/generate_cultural_audio.py --plan-only
       - name: Cache OmniVoice model
         uses: actions/cache@v4
