@@ -45,10 +45,15 @@ class ValidatedReferenceCorpusTests(unittest.TestCase):
         self.assertEqual(len(conjugation["present_and_near_future"]["forms"]), 6)
 
     def test_expression_is_preserved_without_invented_translation(self):
+        self.assertEqual(len(self.corpus["expressions"]), 1)
         expression = self.corpus["expressions"][0]
         self.assertIn("Soninke renme", expression["soninke"])
         self.assertIn("gelli a wuyiye gunne ke/", expression["continuation"])
         self.assertIn("non ajouté", expression["note"])
+        self.assertNotIn("french", expression)
+        app_source = (Path(__file__).resolve().parents[1] / "app.js").read_text(encoding="utf-8")
+        self.assertIn("EXPRESSION ATTESTÉE — TRADUCTION NON FOURNIE", app_source)
+        self.assertIn("forme validée ; traduction non fournie", app_source)
 
 
 if __name__ == "__main__":
