@@ -567,3 +567,19 @@ assert(anDutuKeyboardSource.includes('modal.querySelectorAll'),
 assert(anDutuJs.includes('data-review-comment'), 'La revue communautaire doit permettre des commentaires locaux');
 assert(anDutuJs.includes('reviewApi.recordVersion'), 'Les modifications doivent alimenter l’historique local');
 assert(css.includes('.an-dutu-review-workspace') && css.includes('@media(max-width:600px)'), 'L’espace de revue doit être responsive');
+
+
+// Parcours de restauration An Dutu : aperçu et confirmation avant toute mutation.
+const restoreEncryptedTextHandler = anDutuJs.slice(anDutuJs.indexOf('event.target.id === "an-dutu-encrypted-import-file"'), anDutuJs.indexOf('event.target.id === "an-dutu-media-encrypted-import-file"'));
+assert(restoreEncryptedTextHandler.includes('const preview=importContributions(previewStorage,plaintext)'), 'La sauvegarde chiffrée doit être prévalidée sur un stockage temporaire');
+assert(restoreEncryptedTextHandler.indexOf('doc.defaultView.confirm(previewMessage)') < restoreEncryptedTextHandler.indexOf('importContributions(storage,plaintext)'), 'La confirmation doit précéder toute écriture dans le stockage réel');
+assert(restoreEncryptedTextHandler.includes('nouvelle(s) fiche(s)') && restoreEncryptedTextHandler.includes('entrée(s) ignorée(s)'), 'L’aperçu texte doit indiquer les fiches nouvelles et les entrées ignorées');
+const restoreEncryptedMediaHandler = anDutuJs.slice(anDutuJs.indexOf('event.target.id === "an-dutu-media-encrypted-import-file"'), anDutuJs.indexOf('event.target.id === "an-dutu-media-import-file"'));
+assert(restoreEncryptedMediaHandler.includes('archiveApi.parseArchive(archiveBytes)'), 'L’archive média doit être intégralement analysée avant restauration');
+assert(restoreEncryptedMediaHandler.indexOf('doc.defaultView.confirm(previewMessage)') < restoreEncryptedMediaHandler.indexOf('archiveApi.restoreToStorage'), 'La confirmation doit précéder toute écriture IndexedDB');
+assert(restoreEncryptedMediaHandler.includes('if(orphaned)'), 'Une archive avec des médias sans fiche correspondante doit être refusée avant confirmation');
+const restoreLegacyTextHandler = anDutuJs.slice(anDutuJs.indexOf('event.target.id !== "an-dutu-import-file"'), anDutuJs.indexOf('contributionNode.addEventListener("click"'));
+assert(restoreLegacyTextHandler.indexOf('doc.defaultView.confirm(previewMessage)') < restoreLegacyTextHandler.indexOf('importContributions(storage,payload)'), 'Le JSON historique doit aussi demander confirmation avant écriture');
+assert(restoreLegacyTextHandler.includes('brouillon non publié'), 'La restauration historique doit rappeler le statut non publié');
+const restoreLegacyMediaHandler = anDutuJs.slice(anDutuJs.indexOf('event.target.id === "an-dutu-media-import-file"'), anDutuJs.indexOf('event.target.id !== "an-dutu-import-file"'));
+assert(restoreLegacyMediaHandler.indexOf('doc.defaultView.confirm(previewMessage)') < restoreLegacyMediaHandler.indexOf('archiveApi.restoreToStorage'), 'Le TAR historique doit aussi demander confirmation avant écriture');
