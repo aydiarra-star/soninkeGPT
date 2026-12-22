@@ -85,21 +85,20 @@ async function getAvailablePort() {
     });
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", async () => {
-      const modal = page.locator("#an-dutu-modal");
-      const html = page.locator("html");
-      await modal.waitFor({ state: "attached", timeout: 20000 });
       await page.waitForFunction(() => {
         const root = document.documentElement;
         return Boolean(root && root.getAttribute("data-an-dutu-ready") === "true");
       }, null, { timeout: 20000 });
-      const diagnostics = {
-        modalCount: await modal.count(),
-        anDutuReady: await html.getAttribute("data-an-dutu-ready"),
-        scriptResponses
-      };
-      console.log("An Dutu DOM diagnostics:", JSON.stringify(diagnostics));
-      assert.ok(diagnostics.modalCount > 0, "Le panneau An Dutu doit être présent dans le DOM : " + JSON.stringify(diagnostics));
-      assert.equal(diagnostics.anDutuReady, "true", "Le module An Dutu doit avoir terminé son initialisation : " + JSON.stringify(diagnostics));
+      const diagnostics = await page.evaluate(() => ({
+        readyState: document.readyState,
+        anDutuReady: document.documentElement?.getAttribute("data-an-dutu-ready") || null,
+        modalCount: document.querySelectorAll("#an-dutu-modal").length,
+        triggerCount: document.querySelectorAll("#an-dutu-btn").length,
+        bodyStart: (document.body?.innerHTML || "").slice(0, 1800)
+      }));
+      console.log("An Dutu DOM diagnostics:", JSON.stringify({ ...diagnostics, scriptResponses }));
+      assert.equal(diagnostics.modalCount, 1, "Le panneau An Dutu doit être présent après initialisation : " + JSON.stringify(diagnostics));
+      assert.equal(diagnostics.triggerCount, 1, "Le bouton An Dutu doit être présent après initialisation : " + JSON.stringify(diagnostics));
     });
     const initialState = await step("initialisation", () => page.evaluate(() => {
       console.info("AN_DUTU_EVAL_BEGIN");
