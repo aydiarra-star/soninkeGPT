@@ -2374,7 +2374,7 @@ function grammarAnswer(sourceText) {
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
-          ? "*Cet exemple est conservé comme candidat; sa source n'a pas été revalidée indépendamment.*\n"
+          ? "*Cet exemple est conservé comme candidat; sa validation linguistique reste à confirmer.*\n"
           : "*Phrase enregistrée dans le corpus; sa validation linguistique reste distincte de celle de la prononciation des audios.*\n";
       }
       out += "\n";
