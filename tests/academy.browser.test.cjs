@@ -26,13 +26,15 @@ const { spawn } = require("node:child_process");
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    const opened = await page.evaluate(() => {
-      if (typeof openSidebar === "function") openSidebar();
-      const trigger = document.querySelector("#academy-btn");
-      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return { triggerExists: Boolean(trigger), sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")) };
-    });
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").click();
+    const opened = await page.evaluate(() => ({
+      triggerExists: Boolean(document.querySelector("#academy-btn")),
+      sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open"))
+    }));
     assert.equal(opened.triggerExists, true, "Le déclencheur Académie doit exister.");
+    assert.equal(opened.sidebarOpen, true, "Le menu mobile doit être ouvert avant de sélectionner l'Académie.");
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     const modal = page.locator("#academy-modal");
     await modal.waitFor({ state: "visible" });
@@ -49,24 +51,19 @@ const { spawn } = require("node:child_process");
     await page.evaluate(() => document.querySelector("#academy-close")?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window })));
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false");
-    const reopened = await page.evaluate(() => {
-      if (typeof openSidebar === "function") openSidebar();
-      const trigger = document.querySelector("#academy-btn");
-      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return Boolean(trigger);
-    });
-    assert.equal(reopened, true, "Le menu et l’Académie doivent pouvoir être rouverts.");
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").click();
+    const reopened = await page.locator("#academy-btn").count();
+    assert.equal(reopened, 1, "Le menu et l’Académie doivent pouvoir être rouverts.");
     await modal.waitFor({ state: "visible" });
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false", "Escape doit refermer la fenêtre et réinitialiser ARIA.");
-    const reopenedForBackdrop = await page.evaluate(() => {
-      if (typeof openSidebar === "function") openSidebar();
-      const trigger = document.querySelector("#academy-btn");
-      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return Boolean(trigger);
-    });
-    assert.equal(reopenedForBackdrop, true);
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").click();
+    assert.equal(await page.locator("#academy-btn").count(), 1);
     await modal.waitFor({ state: "visible" });
     await page.evaluate(() => document.querySelector("#academy-modal")?.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window })));
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
