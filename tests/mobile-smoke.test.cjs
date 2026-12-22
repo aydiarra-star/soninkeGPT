@@ -62,7 +62,6 @@ async function getAvailablePort() {
   page.on("console", message => { if (message.type() === "error" || /SoninkeGPT startup/.test(message.text())) consoleErrors.push(message.text()); });
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
-  try {
     await page.emulateMedia({ media: "screen" });
     await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
@@ -184,12 +183,14 @@ async function getAvailablePort() {
   } finally {
     // A renderer stuck in a long synchronous task can also make browser.close()
     // wait forever. Bound cleanup so CI reports the original startup failure.
-    let closed = false;
-    await Promise.race([
-      browser.close().then(() => { closed = true; }),
-      new Promise(resolve => setTimeout(resolve, 5000)),
-    ]);
-    if (!closed) process.exit(process.exitCode || 1);
+    if (browser) {
+      let closed = false;
+      await Promise.race([
+        browser.close().then(() => { closed = true; }),
+        new Promise(resolve => setTimeout(resolve, 5000)),
+      ]);
+      if (!closed) process.exit(process.exitCode || 1);
+    }
     if (server) server.kill("SIGTERM");
   }
 })().catch(error => {
