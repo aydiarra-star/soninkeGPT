@@ -76,8 +76,10 @@ def confirmation_ou_homonymie_validee(occurrences: list[dict]) -> bool:
     Pour un même sens, un couple (une ligne T–W validée + une ligne antérieure
     non validée) est une confirmation que le chargeur sait fusionner. Toute
     autre répétition du même sens reste bloquante. Les sens distincts du lot
-    validé sont conservés comme homonymes.
+    validé sont conservés comme homonymes. Une même ligne peut apparaître deux
+    fois si sa variante répète sa propre forme : elle n'est comptée qu'une fois.
     """
+    occurrences = list({row["id"]: row for row in occurrences}.values())
     if not any(
         row.get("source", "").strip() == BATCH_SOURCE
         and statut_valide(row.get("statut", ""))
