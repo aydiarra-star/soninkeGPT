@@ -333,6 +333,7 @@
       modal.classList.add("visible");
       modal.setAttribute("aria-hidden", "false");
       trigger.setAttribute("aria-expanded", "true");
+      if (typeof syncNavActiveState === "function") syncNavActiveState();
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
