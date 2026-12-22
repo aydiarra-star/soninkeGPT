@@ -65,7 +65,12 @@
     const answer = String(expected || "").trim();
     const pool = unique.filter(value => normalize(value) !== normalize(answer));
     const offset = pool.length ? index % pool.length : 0;
-    return [answer, ...pool.slice(offset).concat(pool.slice(0, offset)).slice(0, size - 1)];
+    const distractors = pool.slice(offset).concat(pool.slice(0, offset)).slice(0, Math.max(0, size - 1));
+    // Ne pas placer systématiquement la bonne réponse en première position :
+    // l'ordre est déterministe pour garder les tests reproductibles.
+    const answerPosition = distractors.length ? index % (distractors.length + 1) : 0;
+    distractors.splice(answerPosition, 0, answer);
+    return distractors;
   }
 
   function buildProgressiveAssessments(foundations, options = {}) {
