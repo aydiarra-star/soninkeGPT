@@ -382,7 +382,10 @@ class FakeIndexedDB {
       ["#an-dutu-contribution-list",list],
       ["#an-dutu-import-status",importStatus],
       ["#an-dutu-media-archive-status",mediaStatus],
-      ["[data-an-dutu-archive-consent]",consent]
+      ["[data-an-dutu-archive-consent]",consent],
+      ["#an-dutu-contribution-category",new RestoreUiNode("an-dutu-contribution-category")],
+      ["#an-dutu-recipe-fields",new RestoreUiNode("an-dutu-recipe-fields")],
+      ["#an-dutu-knowhow-fields",new RestoreUiNode("an-dutu-knowhow-fields")]
     ]);
     const defaultView={
       localStorage:storage,indexedDB:db,
