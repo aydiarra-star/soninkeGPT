@@ -27,10 +27,10 @@ const shuffledAnswerPositions = practice.buildProgressiveAssessments([
   { id: "numbers", numbers: [
     { value: "1", forms: ["baane"], french: "un" },
     { value: "2", forms: ["fillo"], french: "deux" },
-    { value: "3", forms: ["sik圹"], french: "trois" }
+    { value: "3", forms: ["fixture-three"], french: "trois" }
   ] }
 ]).flatMap(stage => stage.questions).map(question =>
-  question.options.findIndex(option => practice.isCorrect(option, question.expected)));
+  question.options.findIndex(option => option === question.expected));
 assert.ok(shuffledAnswerPositions.some(position => position > 0),
   "La bonne réponse ne doit pas toujours apparaître en première position.");
 const ambiguousQuestions = practice.buildQuestions([
