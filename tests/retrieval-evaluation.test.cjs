@@ -21,6 +21,7 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 const evaluate = expression => vm.runInContext(expression, sandbox);
+const lexicalKey = value => evaluate('normalizeLexicalKey(' + JSON.stringify(value) + ')');
 
 (async () => {
   await evaluate('loadAllData()');
@@ -32,7 +33,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       'Rappel français→soninké manqué pour ' + item.id + ' (' + item.french + ' → ' + item.soninke + ')');
     frenchToSoninke++;
     const exact = evaluate('lookupTerm(' + JSON.stringify(item.soninke) + ').exact');
-    assert(exact.some(entry => entry.soninke === item.soninke && entry.francais.includes(item.french)),
+    assert(exact.some(entry => lexicalKey(entry.soninke) === lexicalKey(item.soninke) && entry.francais.includes(item.french)),
       'Rappel soninké→français manqué pour ' + item.id + ' (' + item.soninke + ' → ' + item.french + ')');
     soninkeToFrench++;
   }
