@@ -370,6 +370,7 @@ class FakeIndexedDB {
     focus(){}
   }
   function makeRestoreUi(storage,db,confirmAnswer) {
+    globalThis.indexedDB=db;
     const ids=["an-dutu-modal","an-dutu-btn","an-dutu-close","an-dutu-articles","an-dutu-categories","an-dutu-timeline","an-dutu-search","an-dutu-contribution"];
     const nodes=new Map(ids.map(id=>[id,new RestoreUiNode(id)]));
     const contribution=nodes.get("an-dutu-contribution");
