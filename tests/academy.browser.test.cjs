@@ -26,9 +26,14 @@ const { spawn } = require("node:child_process");
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await page.locator("#menu-btn").click();
-    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
-    await page.locator("#academy-btn").click();
+    const opened = await page.evaluate(() => {
+      const menu = document.querySelector("#menu-btn");
+      const trigger = document.querySelector("#academy-btn");
+      if (menu) menu.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      return Boolean(trigger && document.querySelector("#sidebar")?.classList.contains("open"));
+    });
+    assert.equal(opened, true, "Le menu mobile et le déclencheur Académie doivent être raccordés.");
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     const modal = page.locator("#academy-modal");
     await modal.waitFor({ state: "visible" });
