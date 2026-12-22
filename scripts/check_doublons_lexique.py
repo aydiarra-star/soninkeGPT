@@ -45,7 +45,7 @@ def normaliser_glose(texte: str) -> str:
 
     texte = unicodedata.normalize("NFD", str(texte or "").casefold())
     texte = "".join(c for c in texte if not unicodedata.combining(c))
-    return re.sub(r"\\s+", " ", re.sub(r"[^a-z0-9 ]", " ", texte)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]", " ", texte)).strip()
 
 
 def main(argv: list[str]) -> int:
@@ -99,7 +99,7 @@ def main(argv: list[str]) -> int:
         with sortie.open("w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["cle_normalisee", "identifiants", "formes"])
-            for k, occ in sorted(doublons + renvois):
+            for k, occ in sorted(doublons + homonymes + renvois):
                 w.writerow([k, " | ".join(o[0] for o in occ),
                             " | ".join(o[1] for o in occ)])
         print(f"rapport : {sortie}")
