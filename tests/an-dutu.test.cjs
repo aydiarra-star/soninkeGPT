@@ -321,7 +321,7 @@ class FakeIndexedDB {
   assert.equal(review.setStatus(sourceLocalStorage,sourceId,"en-revue","Test restauration","Revue à poursuivre").saved,true);
   const mediaBytes=Uint8Array.from([0xff,0xd8,0xff,0xe0,0x10,0x20,0x30,0x40]);
   const sourceFile={name:"memoire-famille.jpg",type:"image/jpeg",size:mediaBytes.length,
-    slice(_start,end,type){return {type:type||this.type,size:end,arrayBuffer:async()=>mediaBytes.buffer.slice(mediaBytes.byteOffset,mediaBytes.byteOffset+mediaBytes.byteLength)};}};
+    slice(start=0,end=this.size,type=this.type){return new Blob([mediaBytes.slice(start,end)],{type});}};
   assert.equal((await media.saveAttachment(sourceDeviceDB,sourceId,sourceFile)).saved,true);
   const sourceRecords=anDutu.readContributions(sourceLocalStorage);
   const plainTextBackup=anDutu.exportContributions(sourceRecords,sourceLocalStorage);
