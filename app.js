@@ -3869,6 +3869,7 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
   }
   for (const { entry, score } of entryMatches) {
+    // Normaliser les accents et séparateurs avant de produire un libellé public sans provenance.
     const rawEntryStatus = String(entry.statut || "");
     const normalizedEntryStatus = normalizeWord(rawEntryStatus);
     const status = normalizedEntryStatus.includes("valide_par_referent") ||
