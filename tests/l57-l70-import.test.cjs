@@ -81,9 +81,12 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(taballe.some(entry => /même instrument, avec deux usages/i.test(entry.exemple_original || '')),
     'Les deux usages du même instrument doivent rester documentés');
 
-  const tanpi = evaluate("lookupTerm('tanpi').exact").map(entry => norm(entry.francais));
-  assert(tanpi.some(value => value.includes('se fatiguer')) && tanpi.some(value => value.includes('être fatigué')),
-    'Les deux emplois de tanpi doivent être conservés');
+  const tanpi = evaluate("lookupTerm('tanpi').exact");
+  assert(tanpi.some(entry => norm(entry.francais).includes('se fatiguer')),
+    'Le libellé principal « se fatiguer » doit être conservé');
+  assert(tanpi.some(entry => String(entry.synonymes_fr || '').split(/[;,|]/)
+    .some(value => norm(value).includes('être fatigué'))),
+    'Le second emploi confirmé « être fatigué » doit être recherché comme synonyme explicite');
 
   const tawo = evaluate("lookupTerm('tawo').exact");
   assert(tawo.some(entry => String(entry.synonymes_fr || '').includes('Avoir chaud, être chaud')),
