@@ -24,6 +24,8 @@ assert(!api.includes('Cite les URL exactes'),
   'Le modèle ne doit pas recevoir de consigne de citation publique');
 assert(api.includes('Ne cite jamais de source'),
   'Le modèle doit recevoir une consigne explicite de non-citation');
+assert(app.includes('normalizedEntryStatus.startsWith("valide")'),
+  'Les statuts accentués doivent être normalisés avant leur présentation');
 assert(api.includes('formes, traductions et statuts de validation'),
   'Le contexte interne doit être décrit sans provenance documentaire');
 
