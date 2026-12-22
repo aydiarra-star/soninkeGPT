@@ -67,7 +67,7 @@ async function getAvailablePort() {
       let body = "";
       let contentType = "text/plain; charset=utf-8";
       if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
-        body = "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;";
+        body = ["id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut", "fixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;"].join("\n");
         contentType = "text/csv; charset=utf-8";
       } else if (url.pathname.endsWith("/voice-memory.json")) {
         body = JSON.stringify({ model: "fixture", audio: [], references: [] });
