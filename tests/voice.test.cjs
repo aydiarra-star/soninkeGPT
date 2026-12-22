@@ -359,6 +359,52 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(sentenceRecall.includes("une possibilité parmi plusieurs formes"),
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
+  // Banc de recherche français → soninké : uniquement des correspondances déjà attestées.
+  // Les formes attendues proviennent du livret ou des assertions de corpus existantes.
+  const retrievalBenchmark = [
+    { query: "professeur", expected: "Xaranmoxo", source: "lexique validé" },
+    { query: "bicyclette", expected: "Welo", source: "lexique validé" },
+    { query: "mardi", expected: "Talaata", source: "lexique validé" },
+    { query: "bonjour maman", expected: "an wouydiom ma", source: "phrasebook" },
+    { query: "merci", expected: "nawari", source: "phrasebook" },
+    { query: "au revoir", expected: "oyi waxati", source: "phrasebook" },
+    { query: "eau", expected: "ji", source: "phrasebook" },
+    { query: "riz", expected: "maro", source: "phrasebook" }
+  ];
+  let benchmarkHits = 0;
+  for (const item of retrievalBenchmark) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(item.query) + ")");
+    assert(result.context.includes("Soninké: " + item.expected),
+      "Banc français→soninké : « " + item.query + " » doit retrouver la forme attestée " + item.expected);
+    benchmarkHits++;
+  }
+  // Les homonymes/variantes concurrentes sont comptés comme ambiguïtés,
+  // jamais comme une autorisation de choisir arbitrairement une traduction.
+  const ambiguityCases = [
+    { query: "gomme", expectedForms: ["noxo", "gonme"] },
+    { query: "bogu", expectedForms: ["bugu", "bukku"] }
+  ];
+  let benchmarkAmbiguities = 0;
+  for (const item of ambiguityCases) {
+    const result = evaluate("buildLocalCorpusContext(" + JSON.stringify(item.query) + ").context");
+    for (const form of item.expectedForms) {
+      assert(result.includes("Soninké: " + form),
+        "Banc ambiguïté : « " + item.query + " » doit conserver la relation " + form);
+    }
+    benchmarkAmbiguities++;
+  }
+  // Une requête inconnue doit rester sans correspondance exacte : aucun mot
+  // soninké de substitution ne doit être fabriqué par le banc de test.
+  const unknownFrenchQuery = "zzq terme français inexistant 84721";
+  assert.equal(evaluate("lookupTerm(" + JSON.stringify(unknownFrenchQuery) + ").exact.length"), 0,
+    "Une requête absente du lexique ne doit pas produire de traduction exacte inventée");
+  assert.equal(evaluate("lookupPhrasebook(" + JSON.stringify(unknownFrenchQuery) + ").length"), 0,
+    "Une requête absente du livret ne doit pas produire de phrase inventée");
+  const benchmarkNoResults = 1;
+  console.log("BANC RECHERCHE FR→SNK : " + benchmarkHits + "/" + retrievalBenchmark.length +
+    " correspondances attestées ; " + benchmarkAmbiguities + "/" + ambiguityCases.length +
+    " cas ambigus préservés ; " + benchmarkNoResults + " cas sans résultat contrôlé.");
+  
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
