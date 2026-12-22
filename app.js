@@ -3741,7 +3741,7 @@ function buildLocalCorpusContext(query) {
 
   // Les mots français fréquents ou ambigus ne déclenchent pas seuls une règle.
   // Ils ne sont réintroduits qu'avec une formulation grammaticale explicite.
-  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "present", "action", "cours", "sujet", "avenir"];
+  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "present", "action", "cours", "sujet", "avenir", "commence", "commencent", "commencer", "commencé", "commencement", "demarre", "demarrer", "debuter"];
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
