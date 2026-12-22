@@ -4783,6 +4783,10 @@ async function loadAllData() {
     const sameSense = sameHeadword.find(entry =>
       normalizeWord(entry.francais) === normalizeWord(francais)
     );
+    const sameSynonym = sameHeadword.find(entry =>
+      String(entry.synonymes_fr || "").split(/[;,|]/)
+        .some(value => normalizeWord(value) === normalizeWord(francais))
+    );
     const variantTarget = entries.find(entry =>
       String(entry.variantes || "").split(/[;,|]/)
         .some(value => normalizeLexicalKey(value) === key)
@@ -4813,6 +4817,11 @@ async function loadAllData() {
     if (variantTarget) {
       appendFrenchSynonym(variantTarget, francais);
       appendNote(variantTarget);
+      continue;
+    }
+
+    if (sameSynonym && validated) {
+      appendNote(sameSynonym);
       continue;
     }
 
