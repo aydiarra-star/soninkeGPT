@@ -4812,10 +4812,9 @@ async function loadAllData() {
       String(entry.synonymes_fr || "").split(/[;,|]/)
         .some(value => normalizeWord(value) === normalizeWord(francais))
     );
-    const variantTarget = entries.find(entry =>
-      String(entry.variantes || "").split(/[;,|]/)
-        .some(value => normalizeLexicalKey(value) === key)
-    );
+    // Une forme fournie et validée reste une entrée consultable à part entière.
+    // Ne jamais la fusionner uniquement parce qu'une source externe la cite
+    // comme variante : les relations confirmées sont gérées par le registre dédié.
     const incomingSource = "Lot lexical L57–L70 fourni par le référent — 2026-12-19";
     const note = String(row.notes || "");
     const appendNote = (entry) => {
@@ -4836,14 +4835,6 @@ async function loadAllData() {
         synonyms.map(value => [normalizeWord(value), value])
       ).values()].join("; ");
     };
-
-    // Les variantes régionales sont déjà reliées à leur forme principale :
-    // conserver une seule fiche et rendre les deux graphies recherchables.
-    if (variantTarget) {
-      appendFrenchSynonym(variantTarget, francais);
-      appendNote(variantTarget);
-      continue;
-    }
 
     if (sameSynonym && validated) {
       appendNote(sameSynonym);
