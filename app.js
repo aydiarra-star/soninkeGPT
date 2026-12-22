@@ -4357,12 +4357,14 @@ function renderDictResults() {
 function openSidebar() {
   $("#sidebar").classList.add("open");
   $("#sidebar-overlay").classList.add("visible");
+  $("#menu-btn")?.setAttribute("aria-expanded", "true");
   document.body.style.overflow = "hidden";
 }
 
 function closeSidebar() {
   $("#sidebar").classList.remove("open");
   $("#sidebar-overlay").classList.remove("visible");
+  $("#menu-btn")?.setAttribute("aria-expanded", "false");
   document.body.style.overflow = "";
 }
 
