@@ -482,8 +482,8 @@
             const previewStorage={getItem:key=>key===CONTRIBUTIONS_KEY?storage.getItem(key):null,setItem:(key,value)=>{if(key===CONTRIBUTIONS_KEY)previewStorage.value=value;},removeItem:()=>{},value:null};
             const preview=importContributions(previewStorage,plaintext);
             if(preview.errors.length) throw new Error(preview.errors.join(" "));
-            const previewMessage="Aperçu de la sauvegarde chiffrée\\n"+preview.imported+" nouvelle(s) fiche(s)\\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\\n\\nAucun contenu ne sera publié. Confirmer la restauration locale ?";
-            if(status) status.textContent=previewMessage.replace(/\\n/g," · ");
+            const previewMessage="Aperçu de la sauvegarde chiffrée\n"+preview.imported+" nouvelle(s) fiche(s)\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\n\nAucun contenu ne sera publié. Confirmer la restauration locale ?";
+            if(status) status.textContent=previewMessage.replace(/\n/g," · ");
             if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
             const result=importContributions(storage,plaintext);
             if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
@@ -512,8 +512,8 @@
             const known=new Set(readContributions(storage).map(record=>record.id));
             const orphaned=entries.filter(entry=>!known.has(entry.recordId)).length;
             if(orphaned) throw new Error("Aperçu impossible : "+orphaned+" média(s) sans fiche correspondante. Restaurez d’abord les brouillons.");
-            const previewMessage="Aperçu de l’archive média chiffrée\\n"+entries.length+" média(s) à restaurer\\nToutes les associations avec les fiches locales sont présentes.\\n\\nConfirmer la restauration locale ? Aucun envoi ni publication.";
-            if(status) status.textContent=previewMessage.replace(/\\n/g," · ");
+            const previewMessage="Aperçu de l’archive média chiffrée\n"+entries.length+" média(s) à restaurer\nToutes les associations avec les fiches locales sont présentes.\n\nConfirmer la restauration locale ? Aucun envoi ni publication.";
+            if(status) status.textContent=previewMessage.replace(/\n/g," · ");
             if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
             const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
             if(status) status.textContent=result.error || result.restored+" média(s) restauré(s) localement depuis l’archive chiffrée. Aucun envoi ni publication.";
@@ -536,8 +536,8 @@
             const known=new Set(readContributions(storage).map(record=>record.id));
             const orphaned=entries.filter(entry=>!known.has(entry.recordId)).length;
             if(orphaned) throw new Error("Aperçu impossible : "+orphaned+" média(s) sans fiche correspondante. Restaurez d’abord les brouillons.");
-            const previewMessage="Aperçu de l’archive TAR historique (non chiffrée)\\n"+entries.length+" média(s) à restaurer\\nToutes les associations avec les fiches locales sont présentes.\\n\\nConfirmer la restauration locale ?";
-            if(status) status.textContent=previewMessage.replace(/\\n/g," · ");
+            const previewMessage="Aperçu de l’archive TAR historique (non chiffrée)\n"+entries.length+" média(s) à restaurer\nToutes les associations avec les fiches locales sont présentes.\n\nConfirmer la restauration locale ?";
+            if(status) status.textContent=previewMessage.replace(/\n/g," · ");
             if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
             const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
             if(status) status.textContent=result.error || result.restored + " média(s) restauré(s) localement. Aucun envoi ni publication.";
@@ -559,8 +559,8 @@
           const previewStorage={getItem:key=>key===CONTRIBUTIONS_KEY?storage.getItem(key):null,setItem:(key,value)=>{if(key===CONTRIBUTIONS_KEY)previewStorage.value=value;},removeItem:()=>{},value:null};
           const preview=importContributions(previewStorage,payload);
           if(preview.errors.length) throw new Error(preview.errors.join(" "));
-          const previewMessage="Aperçu de la sauvegarde JSON\\n"+preview.imported+" nouvelle(s) fiche(s)\\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\\n\\nLes fiches resteront en brouillon non publié. Confirmer la restauration locale ?";
-          if(status) status.textContent=previewMessage.replace(/\\n/g," · ");
+          const previewMessage="Aperçu de la sauvegarde JSON\n"+preview.imported+" nouvelle(s) fiche(s)\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\n\nLes fiches resteront en brouillon non publié. Confirmer la restauration locale ?";
+          if(status) status.textContent=previewMessage.replace(/\n/g," · ");
           if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
           const result=importContributions(storage,payload);
           if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
