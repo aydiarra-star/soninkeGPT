@@ -3767,7 +3767,7 @@ function buildLocalCorpusContext(query) {
   // Récupération des règles grammaticales : seuls les termes explicitement
   // indexés dans le fichier de règles confirmées peuvent déclencher un résultat.
   // Une correspondance partielle d'un seul mot générique n'est pas suffisante.
-  const grammarQueryTerms = new Set(normalizedQuery.split(/[^\\p{L}\\p{M}]+/u).map((token) => normalizeWord(token)).filter(Boolean));
+  const grammarQueryTerms = new Set(normalizedQuery.split(/[^\p{L}\p{M}]+/u).map((token) => normalizeWord(token)).filter(Boolean));
   const grammarMatches = (state.grammarRules || []).map((rule) => {
     const indexedTerms = new Set((rule.terms || []).map((term) => normalizeWord(term)).filter(Boolean));
     const matched = [...grammarQueryTerms].filter((term) =>
