@@ -23,6 +23,8 @@ const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
 const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
 const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
 const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
+const DICTIONARY_EXCERPT_REVIEW_URL = "data/candidates/dictionnaire-soninke-extrait-review-2026-12-22.csv";
+const DOCUMENT_COLLISIONS_REVIEW_URL = "data/candidates/document-collisions-review-2026-12-22.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -2554,7 +2556,7 @@ function findSimilarEntries(term, limit = 5) {
 
 function formatEntryBullet(e, includeExample = false) {
   if (!e || isExcludedForm(e.soninke)) return "";
-  const parts = [e.francais];
+  const parts = [e.translationMissing || !e.francais ? "TRADUCTION NON FOURNIE" : e.francais];
   if (e.categorie) parts.push(`(${e.categorie})`);
   if (isEntryPending(e)) parts.push("à vérifier");
   let out = soninkeBlock(e.soninke, parts.filter(Boolean).join(" · "));
@@ -4711,6 +4713,8 @@ async function loadAllData() {
     regionalVariantsCsv,
     l57l70Csv,
     lot18CandidatesCsv,
+    dictionaryExcerptReviewCsv,
+    documentCollisionsReviewCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4735,6 +4739,8 @@ async function loadAllData() {
     fetchTextSafe(REGIONAL_VARIANTS_URL),
     fetchTextSafe(L57_L70_URL),
     fetchTextSafe(LOT18_CANDIDATES_URL),
+    fetchTextSafe(DICTIONARY_EXCERPT_REVIEW_URL),
+    fetchTextSafe(DOCUMENT_COLLISIONS_REVIEW_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -5077,6 +5083,64 @@ async function loadAllData() {
       definition: row.definition || "",
       definitionStatut: row.definition_statut || "",
       isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quater. Extrait du dictionnaire de référence : conserver les formes
+  // absentes du lexique actif comme candidates, sans promouvoir les gloses.
+  for (const row of parseCSV(dictionaryExcerptReviewCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    if (!soninke) continue;
+    const francais = String(row.francais || "").trim();
+    const source = row.source || "Dictionnaire soninké.docx — extrait à comparer — 2026-12-22";
+    const sourceId = String(row.source_lemma || row.id || "");
+    const sameSense = entries.find((entry) =>
+      normalizeLexicalKey(entry.soninke) === normalizeLexicalKey(soninke) &&
+      normalizeWord(entry.francais) === normalizeWord(francais) &&
+      entry.source === source
+    );
+    if (sameSense) continue;
+    pushEntry({
+      id: row.id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie || "dictionnaire_source_a_comparer",
+      source,
+      statut: "candidat_dictionnaire_a_verifier",
+      variantes: row.variantes || "",
+      translationMissing: String(row.translation_missing || "").toLowerCase() === "true" || !francais,
+      isCandidate: true,
+      sourceLemma: sourceId,
+      sourceParagraph: row.paragraph || "",
+      sourceText: row.source_text || "",
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quinquies. Collisions documentaires : indexer les deux propositions
+  // sans fusionner la glose du document avec celle déjà présente au lexique.
+  for (const row of parseCSV(documentCollisionsReviewCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const id = String(row.id || uid());
+    const source = row.source || "Mots soninké.docx — collision à arbitrer — 2026-12-18";
+    const alreadyLoaded = entries.some((entry) => entry.id === id);
+    if (alreadyLoaded) continue;
+    pushEntry({
+      id,
+      soninke,
+      francais,
+      categorie: row.categorie || "collision_document_a_arbitrer",
+      source,
+      statut: "candidat_document_a_arbitrer",
+      isCandidate: true,
+      translationMissing: false,
+      existingGloss: row.existing_gloss || "",
+      existingLexiconId: row.existing_id || "",
+      triageClass: row.triage_class || "",
+      riskLevel: row.risk_level || "",
+      recommendedAction: row.recommended_action || "",
+      sourceIndex: row.source_index || "",
     }, { checkVariants: false, allowHomonyms: true });
   }
 
