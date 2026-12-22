@@ -81,9 +81,21 @@ async function getAvailablePort() {
       window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"),
       null, { timeout: 20000 }
     ));
-    await step("interface interactive", () => page.waitForFunction(() =>
-      document.documentElement.dataset.appReady === "true", null, { timeout: 10000 }
-    ));
+    try {
+      await step("interface interactive", () => page.waitForFunction(() =>
+        document.documentElement.dataset.appReady === "true", null, { timeout: 10000 }
+      ));
+    } catch (error) {
+      const diagnostics = await page.evaluate(() => ({
+        readyState: document.readyState,
+        appReady: document.documentElement.dataset.appReady || null,
+        corpusReady: document.documentElement.dataset.corpusReady || null,
+        appPresent: Boolean(document.querySelector("#app")),
+        scriptStates: [...document.scripts].map(script => ({ src: script.src, ready: script.readyState || "defer" }))
+      }));
+      console.error("An Dutu startup diagnostics:", JSON.stringify({ diagnostics, pageErrors }, null, 2));
+      throw error;
+    }
     const initialState = await step("initialisation", () => page.evaluate(() => ({
       initialized: Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn")),
       categoryCount: document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length,
