@@ -5342,9 +5342,16 @@ async function init() {
   const appRoot = $("#app");
   if (document.documentElement) document.documentElement.dataset.appReady = "loading";
   if (appRoot) appRoot.setAttribute("aria-busy", "true");
+  const markInitStage = stage => {
+    if (document.documentElement) document.documentElement.dataset.appInitStage = stage;
+  };
+  markInitStage("theme");
   initTheme();
+  markInitStage("conversations");
   loadConversations();
+  markInitStage("favorites");
   loadFavorites();
+  markInitStage("guard");
   loadGuard();
 
   try {
@@ -5352,16 +5359,20 @@ async function init() {
     state.level = LEVELS[savedLevel] ? savedLevel : "debutant";
   } catch { state.level = "debutant"; }
   setLevel(state.level, false);
+  markInitStage("level");
 
   try { state.voiceReplies = localStorage.getItem(VOICE_PREF_KEY) !== "0"; } catch {}
   syncVoiceReplyUI();
+  markInitStage("voice-ui");
 
   initEvents();
+  markInitStage("events");
   updateSendButton();
   renderConversationList();
   renderMessages();
   renderFavorites();
   updateFavoritesCount();
+  markInitStage("initial-render");
 
   // L'interface interactive ne doit pas attendre le téléchargement et
   // l'indexation de tout le corpus linguistique. Le corpus poursuit son
@@ -5370,6 +5381,7 @@ async function init() {
   if (document.documentElement) {
     document.documentElement.dataset.appReady = "true";
     document.documentElement.dataset.corpusReady = "loading";
+    document.documentElement.dataset.appInitStage = "shell-ready";
   }
   if (appRoot) appRoot.setAttribute("aria-busy", "false");
 
@@ -5388,4 +5400,11 @@ async function init() {
   }
 }
 
-init();
+init().catch(error => {
+  if (document.documentElement) {
+    document.documentElement.dataset.appReady = "error";
+    document.documentElement.dataset.corpusReady = "error";
+    document.documentElement.dataset.appInitError = String(error?.message || error);
+  }
+  console.error("SoninkeGPT startup failed:", error);
+});
