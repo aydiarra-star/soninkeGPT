@@ -218,7 +218,7 @@ vm.runInContext(`
 
 const orthographicMatch = vm.runInContext("buildLocalCorpusContext('khari')", sandbox);
 assert(orthographicMatch.context.includes('Soninké: xari'), 'Une variante orthographique documentée doit retrouver la forme originale');
-assert(orthographicMatch.context.includes('Validation: validé'), 'Le statut de validation doit être conservé sans provenance');
+assert(orthographicMatch.context.includes('Validation: validé'), 'Le statut de validation doit être conservé');
 assert.equal(orthographicMatch.sources[0].id, 'retrieval-exact', 'La correspondance exacte doit remonter en premier');
 
 const frenchExactMatch = vm.runInContext("buildLocalCorpusContext('pierre')", sandbox);
@@ -228,7 +228,7 @@ const multiWordMatch = vm.runInContext("buildLocalCorpusContext('pierre noire')"
 assert(multiWordMatch.context.includes('Soninké: xari'), 'Une recherche française multi-mots doit exploiter la définition');
 
 const candidateMatch = vm.runInContext("buildLocalCorpusContext('xaraxu')", sandbox);
-assert(candidateMatch.context.includes('Validation: à vérifier'), 'Une entrée candidate doit garder son statut non validé sans exposer de provenance');
+assert(candidateMatch.context.includes('Validation: à vérifier'), 'Une entrée candidate doit garder son statut non validé');
 
 const shortPrefix = vm.runInContext("buildLocalCorpusContext('xar')", sandbox);
 assert(!shortPrefix.context.includes('Soninké: xari'), 'Un préfixe court ne doit pas créer un faux rapprochement lexical');
