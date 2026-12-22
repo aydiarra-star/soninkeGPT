@@ -1583,14 +1583,15 @@ function lookupTerm(term) {
   const directKey = normalizeWord(term);
   const directLexicalKey = normalizeLexicalKey(term);
 
-  if (!state.attestationIndexes || state.attestationIndexes.entriesLength !== state.entries.length) {
-    buildAttestationIndexes();
-  }
-
+  // N'utiliser l'index rapide que s'il correspond à la taille courante.
+  // Si des fixtures ou une mise à jour ajoutent des entrées après l'indexation,
+  // le balayage complet ci-dessous reste le chemin de repli sans reconstruction
+  // coûteuse à chaque mutation.
+  const indexIsCurrent = state.attestationIndexes?.entriesLength === state.entries.length;
   // Recherche directe indexée des formes soninkées et de leurs variantes.
-  // Le balayage complet reste nécessaire pour les requêtes françaises,
-  // mais il est inutile pour une forme soninkée déjà présente dans l'index.
-  const indexedExact = state.attestationIndexes?.entriesByLexical?.get(directLexicalKey);
+  const indexedExact = indexIsCurrent
+    ? state.attestationIndexes?.entriesByLexical?.get(directLexicalKey)
+    : null;
   if (Array.isArray(indexedExact) && indexedExact.length) {
     const exact = indexedExact
       .filter(entry => entry && !isExcludedForm(entry.soninke))
