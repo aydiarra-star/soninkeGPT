@@ -86,6 +86,8 @@ jobs:
           grep -q 'src="app.js' index.html
           grep -q 'src="voice-config.js' index.html
           grep -q 'src="academy.js' index.html
+          grep -q 'src="academy-level-registry.js' index.html
+          test -s tests/academy.browser.test.cjs
           grep -q 'id="academy-btn"' index.html
           git diff --check
 
