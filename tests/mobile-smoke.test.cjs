@@ -95,10 +95,17 @@ async function getAvailablePort() {
         document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
       ), 20000, "application markup");
     await withTimeout(page.waitForFunction(() =>
-      document.documentElement.dataset.appReady === "true"
+      ["true", "error"].includes(document.documentElement.dataset.appReady)
     ), 10000, "interactive application readiness");
-    assert.equal(await page.evaluate(() => document.documentElement.dataset.appReady), "true",
-      "L'interface doit être interactive sans attendre l'indexation complète du corpus.");
+    const startup = await page.evaluate(() => ({
+      appReady: document.documentElement.dataset.appReady,
+      initStage: document.documentElement.dataset.appInitStage || null,
+      initError: document.documentElement.dataset.appInitError || null,
+      corpusReady: document.documentElement.dataset.corpusReady || null
+    }));
+    console.log("SoninkeGPT mobile startup:", JSON.stringify(startup));
+    assert.equal(startup.appReady, "true",
+      "L'interface doit être interactive sans attendre l'indexation complète du corpus. " + JSON.stringify(startup));
     } catch (error) {
       let diagnostics = { url: page.url(), baseURL, pageErrors, consoleErrors, failedRequests };
       try {
