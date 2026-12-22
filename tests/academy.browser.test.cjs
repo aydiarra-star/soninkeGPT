@@ -26,7 +26,14 @@ const { spawn } = require("node:child_process");
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    await page.locator("#academy-btn").dispatchEvent("click");
+    const triggerDispatched = await page.evaluate(() => {
+      const button = document.querySelector("#academy-btn");
+      if (!button) return false;
+      button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      return true;
+    });
+    assert.equal(triggerDispatched, true, "Le déclencheur Académie doit exister dans le DOM.");
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), { timeout: 5000 });
     const modal = page.locator("#academy-modal");
     await modal.waitFor({ state: "visible" });
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "false");
