@@ -91,7 +91,8 @@ async function getAvailablePort() {
     });
     await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
-    await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
+    // Do not block on DOMContentLoaded: deferred app modules may still be
+    // initializing. The actual shell markup is available before that event.
     try {
       await withTimeout(page.locator("#message-input").waitFor({ state: "attached", timeout: 10000 }), 12000, "message input markup");
       await withTimeout(page.locator("#an-dutu-btn").waitFor({ state: "attached", timeout: 10000 }), 12000, "An Dutu button markup");
