@@ -73,18 +73,18 @@ async function getAvailablePort() {
         document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
       ), 10000, "application markup");
     } catch (error) {
-      let diagnostics = { url: page.url(), baseURL };
+      let diagnostics = { url: page.url(), baseURL, pageErrors, consoleErrors, failedRequests };
       try {
         diagnostics = {
           ...diagnostics,
-          ...(await page.evaluate(() => ({
+          ...(await withTimeout(page.evaluate(() => ({
             readyState: document.readyState,
             title: document.title,
             messageInputCount: document.querySelectorAll("#message-input").length,
             anDutuButtonCount: document.querySelectorAll("#an-dutu-btn").length,
             bodyText: (document.body?.innerText || "").slice(0, 1200),
             scripts: [...document.scripts].map(script => script.src)
-          })))
+          })), 3000, "mobile markup diagnostics"))
         };
       } catch (diagnosticError) {
         diagnostics.diagnosticError = diagnosticError.message;
