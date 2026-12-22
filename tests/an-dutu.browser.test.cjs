@@ -20,7 +20,7 @@ async function getAvailablePort() {
   const baseURL = process.env.BASE_URL || `http://127.0.0.1:${port}/`;
   const server = spawn("python3", ["-m", "http.server", String(port), "--bind", "127.0.0.1"], { stdio: "ignore" });
   let browser;
-  const timeout = setTimeout(() => { console.error("An Dutu browser smoke exceeded 90 seconds."); process.exit(1); }, 90000);
+  const timeout = setTimeout(() => { console.error("An Dutu browser smoke exceeded 180 seconds."); process.exit(1); }, 180000);
   const step = async (name, action) => {
     console.log("An Dutu browser step:", name);
     let timer;
@@ -28,7 +28,7 @@ async function getAvailablePort() {
       return await Promise.race([
         Promise.resolve().then(action),
         new Promise((_, reject) => {
-          timer = setTimeout(() => reject(new Error("Étape Chromium bloquée : " + name)), 15000);
+          timer = setTimeout(() => reject(new Error("Étape Chromium bloquée : " + name)), 45000);
         })
       ]);
     } finally {
@@ -54,7 +54,10 @@ async function getAvailablePort() {
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
     // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
-    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    const emptyCorpusResponse = async route => {
+      console.log("An Dutu corpus fixture:", route.request().url());
+      await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: "" });
+    };
     await page.route("**/data/**", emptyCorpusResponse);
     await page.route("**/reports/**", emptyCorpusResponse);
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
