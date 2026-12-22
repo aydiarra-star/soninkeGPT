@@ -15,6 +15,8 @@ on:
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
+      - "tests/test_reference_corpus_2026_12_22.py"
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
@@ -33,6 +35,8 @@ on:
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
+      - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
+      - "tests/test_reference_corpus_2026_12_22.py"
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
@@ -70,6 +74,8 @@ jobs:
           node tests/ui.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
+      - name: Validate owner-approved Soninke reference corpus
+        run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
