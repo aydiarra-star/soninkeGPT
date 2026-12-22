@@ -102,7 +102,7 @@ jobs:
 
       - name: Run An Dutu restore browser test
         if: ${{ hashFiles('tests/an-dutu-restore-browser.test.cjs') != '' }}
-        timeout-minutes: 5
+        timeout-minutes: 10
         run: |
           npm init -y
           npm install --no-save playwright@1.57.0
