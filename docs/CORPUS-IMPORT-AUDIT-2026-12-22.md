@@ -8,7 +8,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 | Source | Volume | Traitement |
 |---|---:|---|
 | `data/source/lexique-soninke-fr-base.csv` | Lexique principal | Chargement principal ; homonymes et sens distincts conservés |
-| Lot T–W du 22/12 | 123 lignes ajoutées | 123 lignes conservées ; les homonymes explicites restent distincts ; Tinte conserve sa glose absente |
+| Lot T–W du 22/12 | 124 entrées | 124 entrées conservées ; les homonymes explicites restent distincts ; Tinte conserve sa glose absente |
 | `data/source/liste-lexicale-validee-2026-10-25.csv` | 80 lignes | Chargement des validations explicites |
 | `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 138 entrées explicitement validées chargées comme validées |
 | `data/candidates/lot-referent-2026-12-18.csv` | 69 formes | Toutes conservées et recherchables au statut `a_verifier` ; aucun rapprochement phonétique automatique |
