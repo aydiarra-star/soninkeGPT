@@ -5363,17 +5363,26 @@ async function init() {
   renderFavorites();
   updateFavoritesCount();
 
+  // L'interface interactive ne doit pas attendre le téléchargement et
+  // l'indexation de tout le corpus linguistique. Le corpus poursuit son
+  // chargement en arrière-plan après que les contrôles sont opérationnels.
   state.dataReady = loadAllData();
+  if (document.documentElement) {
+    document.documentElement.dataset.appReady = "true";
+    document.documentElement.dataset.corpusReady = "loading";
+  }
+  if (appRoot) appRoot.setAttribute("aria-busy", "false");
+
   try {
     await state.dataReady;
 
     // Le corpus est chargé : rafraîchir les statuts de validation affichés
     renderFavorites();
     renderMessages();
-    if (document.documentElement) document.documentElement.dataset.appReady = "true";
+    if (document.documentElement) document.documentElement.dataset.corpusReady = "true";
   } catch (error) {
-    if (document.documentElement) document.documentElement.dataset.appReady = "error";
-    throw error;
+    if (document.documentElement) document.documentElement.dataset.corpusReady = "error";
+    console.error("SoninkeGPT corpus loading failed:", error);
   } finally {
     if (appRoot) appRoot.setAttribute("aria-busy", "false");
   }
