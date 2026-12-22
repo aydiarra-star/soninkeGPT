@@ -90,9 +90,9 @@ class StrictVoicePipelineTests(unittest.TestCase):
 
     def test_local_search_requires_exact_form_variant_or_gloss_and_excludes_candidates(self):
         csv_content = (
-            "id;soninke;francais;categorie;source;statut;variantes\\n"
-            "1;Nawari;Merci;interjection;référent;valide_par_referent_linguistique;Nawarí|Nawari-variant\\n"
-            "2;candidate;candidate gloss;nom;source à vérifier;candidat_dictionnaire_a_verifier;\\n"
+            "id;soninke;francais;categorie;source;statut;variantes\n"
+            "1;Nawari;Merci;interjection;référent;valide_par_referent_linguistique;Nawarí|Nawari-variant\n"
+            "2;candidate;candidate gloss;nom;source à vérifier;candidat_dictionnaire_a_verifier;\n"
         )
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "lexique.csv"
