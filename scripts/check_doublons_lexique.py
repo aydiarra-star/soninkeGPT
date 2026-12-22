@@ -37,7 +37,7 @@ def normaliser_glose(texte: str) -> str:
     """Normalise une glose uniquement pour comparaison ; la source reste intacte."""
     texte = unicodedata.normalize("NFD", str(texte or "").casefold())
     caracteres = []
-    accents_francais = {"\\u0300", "\\u0301", "\\u0302"}
+    accents_francais = {chr(0x0300), chr(0x0301), chr(0x0302)}
     for caractere in texte:
         # Retirer les accents français usuels, mais préserver les signes
         # distinctifs soninkés, notamment le tilde de ñ.
@@ -48,7 +48,7 @@ def normaliser_glose(texte: str) -> str:
         else:
             caracteres.append(" ")
     normalise = unicodedata.normalize("NFC", "".join(caracteres))
-    return re.sub(r"\\s+", " ", normalise).strip()
+    return re.sub(r"\s+", " ", normalise).strip()
 
 
 def charger_autorisations():
