@@ -5406,7 +5406,20 @@ async function init() {
   // L'interface interactive ne doit pas attendre le téléchargement et
   // l'indexation de tout le corpus linguistique. Le corpus poursuit son
   // chargement en arrière-plan après que les contrôles sont opérationnels.
-  state.dataReady = loadAllData();
+  // Attendre DOMContentLoaded avant de lancer les lectures et l'indexation du
+  // corpus : les autres modules defer (Académie, An Dutu, médias) doivent
+  // terminer leur initialisation avant le travail de données.
+  state.dataReady = new Promise((resolve, reject) => {
+    const startCorpusLoad = () => {
+      if (document.documentElement) document.documentElement.dataset.corpusReady = "loading";
+      loadAllData().then(resolve, reject);
+    };
+    if (document.readyState === "complete") {
+      setTimeout(startCorpusLoad, 0);
+    } else {
+      document.addEventListener("DOMContentLoaded", startCorpusLoad, { once: true });
+    }
+  });
   if (document.documentElement) {
     document.documentElement.dataset.appReady = "true";
     document.documentElement.dataset.corpusReady = "loading";
