@@ -355,6 +355,160 @@ class FakeIndexedDB {
   assert.equal(destinationMedia.type,"image/jpeg");
   assert.deepEqual(new Uint8Array(await destinationMedia.blob.arrayBuffer()),mediaBytes);
   assert.equal(review.getRecordData(destinationLocalStorage,sourceId).comments[0].text,"Préciser le contexte de transmission.");
+
+  // Parcours d'interface réel au niveau des gestionnaires DOM : annulation et confirmation.
+  class RestoreUiNode {
+    constructor(id="") {
+      this.id=id; this.value=""; this.textContent=""; this.innerHTML=""; this.checked=false;
+      this.hidden=false; this.files=[]; this.dataset={}; this.style={}; this.listeners={};
+      this.classList={add(){},remove(){},contains(){return false;},toggle(){return false;}};
+    }
+    addEventListener(type,handler){this.listeners[type]=handler;}
+    querySelector(selector){return this.children && this.children.get(selector) || null;}
+    querySelectorAll(){return [];}
+    setAttribute(){}
+    focus(){}
+  }
+  function makeRestoreUi(storage,db,confirmAnswer) {
+    globalThis.indexedDB=db;
+    const ids=["an-dutu-modal","an-dutu-btn","an-dutu-close","an-dutu-articles","an-dutu-categories","an-dutu-timeline","an-dutu-search","an-dutu-contribution"];
+    const nodes=new Map(ids.map(id=>[id,new RestoreUiNode(id)]));
+    const contribution=nodes.get("an-dutu-contribution");
+    const list=new RestoreUiNode("an-dutu-contribution-list");
+    const importStatus=new RestoreUiNode("an-dutu-import-status");
+    const mediaStatus=new RestoreUiNode("an-dutu-media-archive-status");
+    const consent=new RestoreUiNode("an-dutu-archive-consent");
+    contribution.children=new Map([
+      ["#an-dutu-contribution-list",list],
+      ["#an-dutu-import-status",importStatus],
+      ["#an-dutu-media-archive-status",mediaStatus],
+      ["[data-an-dutu-archive-consent]",consent],
+      ["#an-dutu-contribution-category",new RestoreUiNode("an-dutu-contribution-category")],
+      ["#an-dutu-recipe-fields",new RestoreUiNode("an-dutu-recipe-fields")],
+      ["#an-dutu-knowhow-fields",new RestoreUiNode("an-dutu-knowhow-fields")]
+    ]);
+    const defaultView={
+      localStorage:storage,indexedDB:db,
+      SoninkeAnDutuReview:review,SoninkeAnDutuMedia:media,
+      SoninkeAnDutuMediaArchive:archive,
+      SoninkeAnDutuBackupCrypto:{
+        decryptText:(value,password)=>backupCrypto.decryptText(value,password,webcrypto),
+        decryptBytes:(value,password)=>backupCrypto.decryptBytes(value,password,webcrypto)
+      },
+      prompt:()=>"Phrase secrète de sauvegarde 2026!",
+      confirm:()=>confirmAnswer.value
+    };
+    const doc={
+      defaultView,activeElement:null,
+      getElementById:id=>nodes.get(id)||null,
+      createElement:tag=>new RestoreUiNode(tag)
+    };
+    assert.equal(anDutu.init(doc),true,"Le module An Dutu doit initialiser le parcours d’interface simulé.");
+    return {nodes,contribution,list,importStatus,mediaStatus,consent,defaultView};
+  }
+  const dispatchRestoreChange=async (ui,id,file)=>{
+    const handler=ui.contribution.listeners.change;
+    assert.equal(typeof handler,"function","Le gestionnaire DOM de restauration doit être installé.");
+    await handler({target:{id,files:[file],value:"",matches:()=>false}});
+  };
+  const uiPayload=plainTextBackup;
+  const uiEncryptedText=encryptedTextBackup;
+  const cancelTextStorage=makeLocalStorage();
+  const cancelTextAnswer={value:false};
+  const cancelTextUi=makeRestoreUi(cancelTextStorage,new FakeIndexedDB(),cancelTextAnswer);
+  await dispatchRestoreChange(cancelTextUi,"an-dutu-encrypted-import-file",{
+    size:uiEncryptedText.length,text:async()=>uiEncryptedText
+  });
+  assert.equal(anDutu.readContributions(cancelTextStorage).length,0,
+    "Annuler la restauration chiffrée doit laisser le stockage texte strictement inchangé.");
+  assert.match(cancelTextUi.importStatus.textContent,/annulée/i);
+  assert.match(cancelTextUi.importStatus.textContent,/Aucune donnée modifiée/i);
+
+  const confirmTextStorage=makeLocalStorage();
+  const confirmTextAnswer={value:true};
+  const confirmTextUi=makeRestoreUi(confirmTextStorage,new FakeIndexedDB(),confirmTextAnswer);
+  await dispatchRestoreChange(confirmTextUi,"an-dutu-encrypted-import-file",{
+    size:uiEncryptedText.length,text:async()=>uiEncryptedText
+  });
+  assert.equal(anDutu.readContributions(confirmTextStorage).length,1,
+    "Confirmer la restauration chiffrée doit importer la fiche après l’aperçu.");
+  assert.equal(anDutu.readContributions(confirmTextStorage)[0].publicationAuthorized,false);
+  assert.match(confirmTextUi.importStatus.textContent,/Tout reste local et non publié/i);
+
+  const legacyTextStorage=makeLocalStorage();
+  const legacyTextUi=makeRestoreUi(legacyTextStorage,new FakeIndexedDB(),{value:false});
+  await dispatchRestoreChange(legacyTextUi,"an-dutu-import-file",{
+    size:uiPayload.length,text:async()=>uiPayload
+  });
+  assert.equal(anDutu.readContributions(legacyTextStorage).length,0,
+    "Annuler le JSON historique doit laisser le stockage texte inchangé.");
+  const legacyTextConfirmStorage=makeLocalStorage();
+  const legacyTextConfirmUi=makeRestoreUi(legacyTextConfirmStorage,new FakeIndexedDB(),{value:true});
+  await dispatchRestoreChange(legacyTextConfirmUi,"an-dutu-import-file",{
+    size:uiPayload.length,text:async()=>uiPayload
+  });
+  assert.equal(anDutu.readContributions(legacyTextConfirmStorage).length,1,
+    "Confirmer le JSON historique doit restaurer la fiche.");
+
+  const mediaUiStorage=makeLocalStorage();
+  assert.equal(anDutu.importContributions(mediaUiStorage,plainTextBackup).imported,1);
+  const mediaUiDbCancel=new FakeIndexedDB();
+  const mediaUiCancel=makeRestoreUi(mediaUiStorage,mediaUiDbCancel,{value:false});
+  mediaUiCancel.consent.checked=true;
+  const encryptedMediaArray=encryptedMediaBackup.buffer.slice(
+    encryptedMediaBackup.byteOffset,encryptedMediaBackup.byteOffset+encryptedMediaBackup.byteLength
+  );
+  await dispatchRestoreChange(mediaUiCancel,"an-dutu-media-encrypted-import-file",{
+    size:encryptedMediaBackup.byteLength,arrayBuffer:async()=>encryptedMediaArray
+  });
+  assert.equal(mediaUiDbCancel.records.size,0,
+    "Annuler l’archive média chiffrée doit empêcher toute écriture IndexedDB.");
+  assert.match(mediaUiCancel.mediaStatus.textContent,/annulée/i);
+  assert.equal(mediaUiCancel.consent.checked,false,"Le consentement média doit être réinitialisé après annulation.");
+
+  const mediaUiDbConfirm=new FakeIndexedDB();
+  const mediaUiConfirm=makeRestoreUi(mediaUiStorage,mediaUiDbConfirm,{value:true});
+  mediaUiConfirm.consent.checked=true;
+  await dispatchRestoreChange(mediaUiConfirm,"an-dutu-media-encrypted-import-file",{
+    size:encryptedMediaBackup.byteLength,arrayBuffer:async()=>encryptedMediaArray
+  });
+  assert.equal(mediaUiDbConfirm.records.size,1,
+    "Confirmer l’archive média chiffrée doit restaurer le média dans IndexedDB.");
+  assert.match(mediaUiConfirm.mediaStatus.textContent,/Aucun envoi ni publication/i);
+
+  const legacyMediaDbCancel=new FakeIndexedDB();
+  const legacyMediaCancel=makeRestoreUi(mediaUiStorage,legacyMediaDbCancel,{value:false});
+  legacyMediaCancel.consent.checked=true;
+  const legacyTarBytes=await mediaArchiveBlob.arrayBuffer();
+  await dispatchRestoreChange(legacyMediaCancel,"an-dutu-media-import-file",{
+    size:legacyTarBytes.byteLength,arrayBuffer:async()=>legacyTarBytes
+  });
+  assert.equal(legacyMediaDbCancel.records.size,0,
+    "Annuler l’archive TAR historique doit empêcher toute écriture IndexedDB.");
+  const legacyMediaDbConfirm=new FakeIndexedDB();
+  const legacyMediaConfirm=makeRestoreUi(mediaUiStorage,legacyMediaDbConfirm,{value:true});
+  legacyMediaConfirm.consent.checked=true;
+  await dispatchRestoreChange(legacyMediaConfirm,"an-dutu-media-import-file",{
+    size:legacyTarBytes.byteLength,arrayBuffer:async()=>legacyTarBytes
+  });
+  assert.equal(legacyMediaDbConfirm.records.size,1,
+    "Confirmer l’archive TAR historique doit restaurer le média.");
+
+  const orphanDb=new FakeIndexedDB();
+  const orphanUi=makeRestoreUi(mediaUiStorage,orphanDb,{value:true});
+  orphanUi.consent.checked=true;
+  const orphanArchive=await archive.buildArchive([{
+    recordId:"fiche-inexistante",blob:new Blob([mediaBytes],{type:"image/jpeg"}),
+    name:"orphelin.jpg",type:"image/jpeg",kind:"image",size:mediaBytes.length
+  }]);
+  const orphanBytes=await orphanArchive.arrayBuffer();
+  await dispatchRestoreChange(orphanUi,"an-dutu-media-import-file",{
+    size:orphanBytes.byteLength,arrayBuffer:async()=>orphanBytes
+  });
+  assert.equal(orphanDb.records.size,0,"Une archive média orpheline doit être refusée avant confirmation et écriture.");
+  assert.match(orphanUi.mediaStatus.textContent,/sans fiche correspondante/i);
+  console.log("An Dutu restore UI runtime interaction tests passed: encrypted/legacy text and media, cancel/confirm, orphan rejection, no writes before confirmation.");
+
   console.log("An Dutu complete encrypted new-device restore: blank local storage, contribution, review history/comments/statuses, encrypted media association and publication safeguards passed.");
   console.log("An Dutu IndexedDB media save, read, delete, archive export/restore, association and integrity checks passed.");
 })().catch(error => {
