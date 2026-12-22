@@ -435,14 +435,17 @@ def _voice_search_local(query: str) -> list[dict]:
                 gloss = str(row.get("francais") or "").strip()
                 if not word or not gloss:
                     continue
-                variants = [part.strip() for part in re.split(r"[,|]", str(row.get("variantes") or "")) if part.strip()]
-                lexical_terms = set()
-                for item in [word, *variants]:
-                    lexical_terms.update(re.findall(r"\w+", _normalise_lexical_text(item), flags=re.UNICODE))
-                exact = _normalise_lexical_text(word) == query_norm
-                token_match = bool(query_terms & lexical_terms)
-                french_match = query_norm == _normalise_lexical_text(gloss)
-                if not (exact or token_match or french_match):
+                variants = [
+                    part.strip()
+                    for part in re.split(r"[,;|]", str(row.get("variantes") or ""))
+                    if part.strip()
+                ]
+                # Voice matching must be exact: a shared syllable/token inside a
+                # longer utterance is not evidence that the utterance is this word.
+                accepted_forms = {_normalise_lexical_text(item) for item in [word, *variants]}
+                exact_form_match = query_norm in accepted_forms
+                exact_gloss_match = query_norm == _normalise_lexical_text(gloss)
+                if not (exact_form_match or exact_gloss_match):
                     continue
                 matches.append({
                     "word": word,
