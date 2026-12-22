@@ -58,7 +58,9 @@ const { spawn } = require("node:child_process");
       const searchWorks = modal.querySelector("#an-dutu-articles")?.innerText.includes("Assouan");
       const readButton = modal.querySelector('[data-an-dutu-read="assouan-nubie"]');
       if (readButton) readButton.click();
-      const progressWorks = readButton?.getAttribute("aria-pressed") === "true" && /1\s*\/\s*10/.test(modal.querySelector("#an-dutu-progress-label")?.innerText || "");
+      const updatedReadButton = modal.querySelector('[data-an-dutu-read="assouan-nubie"]');
+      const progressLabel = modal.querySelector("#an-dutu-progress-label")?.innerText || "";
+      const progressWorks = updatedReadButton?.getAttribute("aria-pressed") === "true" && /1\s*\/\s*10/.test(progressLabel);
       const categoryField = document.querySelector("#an-dutu-contribution-category");
       const ingredients = document.querySelector("#an-dutu-ingredients");
       if (categoryField && ingredients) {
@@ -82,7 +84,7 @@ const { spawn } = require("node:child_process");
     assert.equal(smoke.privacyWorks, true);
     assert.equal(smoke.closed, true);
     console.log("An Dutu Chromium mobile smoke:", JSON.stringify(smoke));
-        assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
+    assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
     console.log("An Dutu Chromium mobile smoke: OK (open, categories, timeline, search, reading progress, close).");
   } finally {
     clearTimeout(timeout);
