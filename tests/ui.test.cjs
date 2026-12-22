@@ -483,9 +483,9 @@ for (const id of ['an-dutu-title','an-dutu-close','an-dutu-categories','an-dutu-
 for (const category of ['histoire','memoire','culture','aujourdhui']) {
   assert(anDutuModal.includes('data-an-dutu-category="' + category + '"'), 'Catégorie An Dutu requise : ' + category);
 }
-assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-7"'), 'Le module An Dutu doit être chargé');
+assert(html.includes('src="an-dutu.js?v=20261221-an-dutu-10"'), 'Le module An Dutu doit être chargé');
 assert(css.includes('.an-dutu-article') && css.includes('@media (max-width:600px)'), 'An Dutu doit être responsive');
-assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-7"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
+assert(html.indexOf('src="an-dutu-media.js?v=20261221-an-dutu-media-2"') < html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') && html.indexOf('src="an-dutu-media-archive.js?v=20261221-an-dutu-archive-1"') < html.indexOf('src="an-dutu.js?v=20261221-an-dutu-10"'), 'Les modules de médias puis d’archive doivent être chargés avant An Dutu');
 assert(html.includes('src="an-dutu-media.js?v=20261221-an-dutu-media-2"'), 'Le module de médias An Dutu doit être chargé');
 assert(anDutuJs.includes('data-an-dutu-media-consent'), 'Le stockage média doit avoir un consentement distinct');
 assert(anDutuJs.includes('data-an-dutu-media-file'), 'Les fiches doivent permettre de sélectionner un média local');
@@ -498,6 +498,16 @@ assert(anDutuJs.includes('an-dutu-media-import-file'), 'La restauration de médi
 assert(anDutuJs.includes('data-an-dutu-archive-consent'), 'L’export et la restauration doivent demander un consentement distinct');
 assert(anDutuJs.includes('Conservez-la en lieu sûr ; elle n’est pas chiffrée'), 'L’interface doit préciser que l’archive locale n’est pas chiffrée');
 assert(anDutuJs.includes('Restaurez d’abord les brouillons JSON'), 'L’interface doit expliquer l’ordre de restauration des brouillons et des médias');
+assert(anDutuJs.includes('data-an-dutu-catalog-filter'), 'Le catalogue des mémoires doit proposer une recherche locale');
+assert(anDutuJs.includes('data-an-dutu-catalog-clear'), 'Les filtres du catalogue doivent pouvoir être réinitialisés');
+assert(anDutuJs.includes('id=\"an-dutu-catalog-category\"'), 'Le catalogue doit filtrer par type de mémoire');
+assert(anDutuJs.includes('id=\"an-dutu-catalog-review\"'), 'Le catalogue doit distinguer les états de revue');
+assert(anDutuJs.includes('filterContributionRecords'), 'Les filtres doivent être appliqués par une fonction dédiée et testable');
+assert(anDutuJs.includes('Recherche et filtres effectués sur cet appareil'), 'La confidentialité locale du catalogue doit être explicitée');
+assert(anDutuJs.includes('an-dutu-memory-detail'), 'Chaque fiche doit proposer une consultation détaillée');
+assert(anDutuJs.includes('Consulter la mémoire'), 'La consultation détaillée doit être accessible dans le catalogue');
+assert(css.includes('.an-dutu-memory-detail-content') && css.includes('overflow-wrap:anywhere'), 'Le contenu détaillé doit rester lisible et ne pas déborder sur mobile');
+assert(css.includes('.an-dutu-catalog-filters') && css.includes('grid-template-columns:1fr'), 'Les filtres du catalogue doivent rester utilisables sur mobile');
 
 
 // La fermeture globale synchronise aussi l'accessibilité du panneau An Dutu.

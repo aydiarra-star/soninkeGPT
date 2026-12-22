@@ -266,31 +266,62 @@
       '<p class="setting-info">Ne saisissez pas de coordonnées privées ni de secrets familiaux. La seconde case ne vaut pas autorisation de publication.</p>' + '<p class="setting-info" id="an-dutu-privacy-status" role="status" aria-live="polite">Vérification locale de confidentialité : aucun envoi n’est effectué.</p>' +
       '<button type="submit" class="btn-primary">Enregistrer mon brouillon</button><p id="an-dutu-contribution-status" role="status" aria-live="polite"></p></form><div id="an-dutu-contribution-list"></div></section>';
   }
-  function renderContributionList(items) {
-    const count = Array.isArray(items) ? items.length : 0;
-    const toolbar = '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + count + ')</h5>' +
-      '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons (JSON)</button> ' +
-      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
-      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>' +
-      '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> ' +
-      '<button type="button" class="btn-secondary" data-an-dutu-media-export' + (count ? '' : ' disabled') + '>Exporter les médias (archive TAR)</button> ' +
-      '<label class="btn-secondary" for="an-dutu-media-import-file">Restaurer les médias (archive TAR)</label><input id="an-dutu-media-import-file" type="file" accept=".tar,application/x-tar" hidden>' +
+  function filterContributionRecords(items, filters) {
+    const source=Array.isArray(items)?items:[];
+    const options=filters && typeof filters==="object" ? filters : {};
+    const query=normalizeSearch(options.query).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    const category=CONTRIBUTION_CATEGORIES.includes(options.category)?options.category:"";
+    const review=["a-verifier","revue-locale-declaree","autorise-publication"].includes(options.review)?options.review:"";
+    return source.filter(item=>{
+      if(category && item.category!==category) return false;
+      const reviewed=item.editorialReview==="revue-locale-declaree";
+      const authorized=reviewed && item.publicationAuthorized===true;
+      if(review==="a-verifier" && reviewed) return false;
+      if(review==="revue-locale-declaree" && (!reviewed || authorized)) return false;
+      if(review==="autorise-publication" && !authorized) return false;
+      if(!query) return true;
+      const haystack=normalizeSearch([item.title,item.story,item.place,item.period,item.category,item.ingredients,item.preparation,item.materials,item.technique,item.variants,item.context].join(" ")).normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+      return haystack.includes(query);
+    });
+  }
+  function renderContributionList(items, filters) {
+    const all=Array.isArray(items)?items:[];
+    const options=filters && typeof filters==="object"?filters:{};
+    const visible=filterContributionRecords(all,options);
+    const count=all.length;
+    const toolbar='<div class="an-dutu-draft-tools"><h5>Archive communautaire locale ('+count+' fiche(s))</h5>'+
+      '<form data-an-dutu-catalog-filter class="an-dutu-catalog-filters" role="search">'+
+      '<label for="an-dutu-catalog-query">Rechercher dans les mémoires</label><input id="an-dutu-catalog-query" name="query" type="search" maxlength="120" value="'+escapeHtml(options.query||'')+'" placeholder="Titre, récit, village, époque, savoir-faire…">'+
+      '<label for="an-dutu-catalog-category">Type de mémoire</label><select id="an-dutu-catalog-category" name="category"><option value="">Tous les types</option>'+
+      CONTRIBUTION_CATEGORIES.map(category=>'<option value="'+category+'"'+(options.category===category?' selected':'')+'>'+({recit:"Récits",recette:"Recettes",coiffure:"Coiffures",artisanat:"Artisanat",langue:"Langue",autre:"Autres mémoires"}[category])+'</option>').join("")+
+      '</select><label for="an-dutu-catalog-review">État de revue</label><select id="an-dutu-catalog-review" name="review"><option value="">Tous les états</option><option value="a-verifier"'+(options.review==="a-verifier"?' selected':'')+'>À vérifier</option><option value="revue-locale-declaree"'+(options.review==="revue-locale-declaree"?' selected':'')+'>Revue locale déclarée</option><option value="autorise-publication"'+(options.review==="autorise-publication"?' selected':'')+'>Accord de publication enregistré</option></select>'+
+      '<button type="submit" class="btn-secondary">Rechercher</button><button type="button" class="btn-secondary" data-an-dutu-catalog-clear>Effacer les filtres</button></form>'+
+      '<p class="setting-info" role="status" aria-live="polite">'+visible.length+' fiche(s) affichée(s) sur '+count+'. Recherche et filtres effectués sur cet appareil.</p>'+
+      '<button type="button" class="btn-secondary" data-an-dutu-export'+(count?'':' disabled')+'>Exporter mes brouillons (JSON)</button> '+
+      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde de brouillons (JSON)</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>'+
+      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p>'+
+      '<label><input type="checkbox" data-an-dutu-archive-consent> J’autorise l’export ou la restauration locale des médias joints à mes brouillons.</label> '+
+      '<button type="button" class="btn-secondary" data-an-dutu-media-export'+(count?'':' disabled')+'>Exporter les médias (archive TAR)</button> '+
+      '<label class="btn-secondary" for="an-dutu-media-import-file">Restaurer les médias (archive TAR)</label><input id="an-dutu-media-import-file" type="file" accept=".tar,application/x-tar" hidden>'+
       '<p id="an-dutu-media-archive-status" role="status" aria-live="polite">La sauvegarde média est séparée du JSON. Restaurez d’abord les brouillons JSON sur cet appareil.</p></div>';
-    if (!count) return toolbar + '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
-    return toolbar + '<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>' + items.map(item => {
-      const reviewed = item.editorialReview === "revue-locale-declaree";
-      const authorized = reviewed && item.publicationAuthorized === true;
-      return '<li data-an-dutu-item="' + escapeHtml(item.id) + '"><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
-      ' · Brouillon local, non publié. <span>' + (reviewed ? 'Revue locale déclarée' : 'À vérifier') + '</span> · <span>' + (authorized ? 'Accord explicite de publication enregistré' : 'Publication non autorisée') + '</span> ' +
-      '<button type="button" class="btn-secondary" data-an-dutu-review="' + escapeHtml(item.id) + '" data-reviewed="' + (reviewed ? 'true' : 'false') + '">' + (reviewed ? 'Annuler la revue locale' : 'Déclarer la revue locale') + '</button> ' +
-      (reviewed ? '<button type="button" class="btn-secondary" data-an-dutu-publication="' + escapeHtml(item.id) + '" data-authorized="' + (authorized ? 'true' : 'false') + '">' + (authorized ? 'Retirer l’accord enregistré' : 'Enregistrer l’accord explicite') + '</button> ' : '') +
-      '<button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button>' +
-      '<div class="an-dutu-media-tools"><label><input type="checkbox" data-an-dutu-media-consent> J’autorise le stockage local du média sélectionné pour ce brouillon.</label>' +
-      '<label for="an-dutu-media-' + escapeHtml(item.id) + '">Ajouter une photo ou un témoignage audio</label>' +
-      '<input id="an-dutu-media-' + escapeHtml(item.id) + '" type="file" data-an-dutu-media-file accept="image/jpeg,image/png,image/webp,audio/webm,audio/ogg,audio/mp4,audio/mpeg,audio/wav,audio/x-wav">' +
-      '<p role="status" aria-live="polite" data-an-dutu-media-status>Un média maximum par fiche. Les fichiers ne sont pas inclus dans la sauvegarde JSON.</p>' +
+    if(!count) return toolbar+'<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
+    if(!visible.length) return toolbar+'<p class="setting-info">Aucune mémoire ne correspond à ces filtres. Les fiches enregistrées restent intactes.</p>';
+    return toolbar+'<p class="setting-info">Suivi éditorial local : les statuts ci-dessous sont des déclarations enregistrées sur cet appareil. Ils ne constituent ni une vérification indépendante ni une publication.</p><ul>'+visible.map(item=>{
+      const reviewed=item.editorialReview==="revue-locale-declaree";
+      const authorized=reviewed && item.publicationAuthorized===true;
+      const details=[["Lieu ou communauté",item.place],["Époque ou génération",item.period],["Ingrédients et quantités",item.ingredients],["Étapes de préparation",item.preparation],["Matériaux et outils",item.materials],["Gestes et technique",item.technique],["Variantes familiales ou locales",item.variants],["Contexte de transmission",item.context]].filter(entry=>String(entry[1]||"").trim()).map(entry=>'<div><dt>'+escapeHtml(entry[0])+'</dt><dd>'+escapeHtml(entry[1])+'</dd></div>').join("");
+      return '<li data-an-dutu-item="'+escapeHtml(item.id)+'"><strong>'+escapeHtml(item.title)+'</strong> — '+escapeHtml(item.category)+
+      '<details class="an-dutu-memory-detail"><summary>Consulter la mémoire</summary><div class="an-dutu-memory-detail-content"><p>'+escapeHtml(item.story)+'</p><dl>'+details+'</dl></div></details>'+
+      ' · Brouillon local, non publié. <span>'+(reviewed?'Revue locale déclarée':'À vérifier')+'</span> · <span>'+(authorized?'Accord explicite de publication enregistré':'Publication non autorisée')+'</span> '+
+      '<button type="button" class="btn-secondary" data-an-dutu-review="'+escapeHtml(item.id)+'" data-reviewed="'+(reviewed?'true':'false')+'">'+(reviewed?'Annuler la revue locale':'Déclarer la revue locale')+'</button> '+
+      (reviewed?'<button type="button" class="btn-secondary" data-an-dutu-publication="'+escapeHtml(item.id)+'" data-authorized="'+(authorized?'true':'false')+'">'+(authorized?'Retirer l’accord enregistré':'Enregistrer l’accord explicite')+'</button> ':'')+
+      '<button type="button" class="btn-secondary" data-an-dutu-edit="'+escapeHtml(item.id)+'">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="'+escapeHtml(item.id)+'">Supprimer</button>'+
+      '<div class="an-dutu-media-tools"><label><input type="checkbox" data-an-dutu-media-consent> J’autorise le stockage local du média sélectionné pour ce brouillon.</label>'+
+      '<label for="an-dutu-media-'+escapeHtml(item.id)+'">Ajouter une photo ou un témoignage audio</label>'+
+      '<input id="an-dutu-media-'+escapeHtml(item.id)+'" type="file" data-an-dutu-media-file accept="image/jpeg,image/png,image/webp,audio/webm,audio/ogg,audio/mp4,audio/mpeg,audio/wav,audio/x-wav">'+
+      '<p role="status" aria-live="polite" data-an-dutu-media-status>Un média maximum par fiche. Les fichiers ne sont pas inclus dans la sauvegarde JSON.</p>'+
       '<div data-an-dutu-media-preview></div><button type="button" class="btn-secondary" data-an-dutu-media-remove hidden>Supprimer le média local</button></div></li>';
-    }).join("") + '</ul>';
+    }).join("")+'</ul>';
   }
 
   function init(doc) {
@@ -343,7 +374,13 @@
     if (contributionNode) {
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
-      if(list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
+      let catalogFilters={query:"",category:"",review:""};
+      function renderCatalog() {
+        if(!list) return;
+        list.innerHTML=renderContributionList(readContributions(storage),catalogFilters);
+        refreshMediaRows();
+      }
+      if(list) renderCatalog();
       function refreshMediaRows() {
         const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
         const indexedDB=doc.defaultView && doc.defaultView.indexedDB;
@@ -440,13 +477,15 @@
           const result=importContributions(storage, await file.text());
           if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
             result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
-          if(list) list.innerHTML=renderContributionList(readContributions(storage));
+          if(list) renderCatalog();
         } catch {
           if(status) status.textContent="Lecture impossible. La sauvegarde n'a pas été modifiée.";
         }
         importInput.value="";
       });
       contributionNode.addEventListener("click",async event=>{
+        const clearCatalog=event.target.closest("[data-an-dutu-catalog-clear]");
+        if(clearCatalog) { catalogFilters={query:"",category:"",review:""}; renderCatalog(); return; }
         const reviewButton=event.target.closest("[data-an-dutu-review]");
         const publicationButton=event.target.closest("[data-an-dutu-publication]");
         if(reviewButton || publicationButton){
@@ -458,7 +497,7 @@
           const result=setEditorialReview(storage,id,{reviewed,publicationAuthorized});
           const status=contributionNode.querySelector("#an-dutu-contribution-status");
           if(status)status.textContent=result.updated ? "Suivi éditorial local mis à jour. Aucun contenu n’a été publié." : result.errors.join(" ");
-          if(result.updated && list)list.innerHTML=renderContributionList(readContributions(storage));
+          if(result.updated && list)renderCatalog();
           return;
         }
 
@@ -535,7 +574,7 @@
           const mediaApi=doc.defaultView && doc.defaultView.SoninkeAnDutuMedia;
           if(mediaApi) await mediaApi.deleteAttachment(doc.defaultView && doc.defaultView.indexedDB,id);
           const result=deleteContribution(storage,id);
-          if(result.deleted&&list) { list.innerHTML=renderContributionList(readContributions(storage)); refreshMediaRows(); }
+          if(result.deleted&&list) { renderCatalog(); }
         }
       });
       contributionNode.addEventListener("input",event=>{
@@ -546,6 +585,13 @@
         if(privacyNode) privacyNode.textContent=scan.hasPotentialPersonalData ? "Attention : ce brouillon semble contenir " + scan.findings.join(", ") + ". Vérifiez et retirez ces informations si elles ne sont pas indispensables. Le contrôle reste sur cet appareil." : "Vérification locale : aucune coordonnée personnelle évidente détectée. Cela ne garantit pas l’absence de données sensibles.";
       });
       contributionNode.addEventListener("submit",event=>{
+        if(event.target.matches("[data-an-dutu-catalog-filter]")) {
+          event.preventDefault();
+          const form=event.target;
+          catalogFilters={query:form.elements.namedItem("query").value.slice(0,120),category:form.elements.namedItem("category").value,review:form.elements.namedItem("review").value};
+          renderCatalog();
+          return;
+        }
         if(event.target.id!=="an-dutu-contribution-form") return;
         event.preventDefault();
         const value={
@@ -570,7 +616,7 @@
         const success=editId ? result.updated : result.saved;
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
-        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)list.innerHTML=renderContributionList(readContributions(storage));}
+        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)renderCatalog();}
       });
     }
 
@@ -587,5 +633,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,filterContributionRecords,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,scanContributionPrivacy,setEditorialReview,renderArticles,renderTimeline,init};
 });
