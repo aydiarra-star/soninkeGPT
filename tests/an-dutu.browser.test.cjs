@@ -58,7 +58,7 @@ const { spawn } = require("node:child_process");
       const searchWorks = modal.querySelector("#an-dutu-articles")?.innerText.includes("Assouan");
       const readButton = modal.querySelector('[data-an-dutu-read="assouan-nubie"]');
       if (readButton) readButton.click();
-      const progressWorks = readButton?.getAttribute("aria-pressed") === "true" && /1\\s*\\/\\s*10/.test(modal.querySelector("#an-dutu-progress-label")?.innerText || "");
+      const progressWorks = readButton?.getAttribute("aria-pressed") === "true" && /1\s*\/\s*10/.test(modal.querySelector("#an-dutu-progress-label")?.innerText || "");
       const categoryField = document.querySelector("#an-dutu-contribution-category");
       const ingredients = document.querySelector("#an-dutu-ingredients");
       if (categoryField && ingredients) {
