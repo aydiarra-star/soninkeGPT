@@ -1286,5 +1286,624 @@
       "french": "Élastique",
       "paradigm": "(i,u)"
     }
+  ],
+  "lexicon_t": [
+    {
+      "soninke": "Ta",
+      "french": "Membre intérieur, jambe + pied",
+      "paradigm": "(a, taanu)"
+    },
+    {
+      "soninke": "Ta",
+      "french": "Une fois",
+      "paradigm": "(a, taanu)"
+    },
+    {
+      "soninke": "Taafiya",
+      "french": "Éventail",
+      "paradigm": "(a, nu)"
+    },
+    {
+      "soninke": "Taage",
+      "french": "Molaire",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taagumanse",
+      "french": "Indice, signe, trace",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taali",
+      "french": "Proverbe",
+      "paradigm": "(i, nu)"
+    },
+    {
+      "soninke": "Taalibe",
+      "french": "Étudiant coranique",
+      "paradigm": "(i,o)"
+    },
+    {
+      "soninke": "Taane",
+      "french": "Enclume",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taarixu",
+      "french": "Chronique historique",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Taata",
+      "french": "Appellation d'un aîné"
+    },
+    {
+      "soninke": "Taaxaade",
+      "french": "Siège, chaise, …",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taaxu",
+      "french": "S'installer, s'asseoir",
+      "paradigm": "(taaxunu)"
+    },
+    {
+      "soninke": "Taballe",
+      "french": "Grand tambour de cérémonie (guerres, couronnement, …)",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taga",
+      "french": "Construire",
+      "paradigm": "(tagana)"
+    },
+    {
+      "soninke": "Tage",
+      "french": "Forgeron",
+      "paradigm": "(a, o)"
+    },
+    {
+      "soninke": "Talaata",
+      "french": "Mardi",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Tamare",
+      "french": "Datte",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tana",
+      "french": "Autre",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Tanbaxodoone",
+      "french": "Escargot",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Tanbo",
+      "french": "Crédit, emprunt, dette",
+      "paradigm": "(o, nu)"
+    },
+    {
+      "soninke": "Tangi",
+      "french": "Pêcher",
+      "paradigm": "(tangini)"
+    },
+    {
+      "soninke": "Tanmu",
+      "french": "10"
+    },
+    {
+      "soninke": "Tanpi",
+      "french": "Se fatiguer",
+      "paradigm": "(tanpini)"
+    },
+    {
+      "soninke": "Tanxulle",
+      "french": "Hérisson",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tarallenma",
+      "french": "Compagnon",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Tawo",
+      "french": "Échauffer",
+      "paradigm": "(tawono)"
+    },
+    {
+      "soninke": "Tawoyi",
+      "french": "Chauffer, avoir la fièvre",
+      "paradigm": "(tawoyini)"
+    },
+    {
+      "soninke": "Taxa",
+      "french": "Couvrir",
+      "paradigm": "(taxana)"
+    },
+    {
+      "soninke": "Taxaade",
+      "french": "Couvercle",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Taxandi",
+      "french": "Diviser",
+      "paradigm": "(taxandini)"
+    },
+    {
+      "soninke": "Taye",
+      "french": "Droite"
+    },
+    {
+      "soninke": "Te",
+      "french": "Champ",
+      "paradigm": "(te, tenu)"
+    },
+    {
+      "soninke": "Teleno",
+      "french": "Aller tout droit",
+      "paradigm": "(telenono)"
+    },
+    {
+      "soninke": "Telle",
+      "french": "Aller, partir (temps de l'inaccompli seulement)"
+    },
+    {
+      "soninke": "Tene",
+      "french": "Front",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tenenne",
+      "french": "Lundi"
+    },
+    {
+      "soninke": "Teppu",
+      "french": "Chaussure",
+      "paradigm": "(u, nu)"
+    },
+    {
+      "soninke": "Tere",
+      "french": "Marcher",
+      "paradigm": "(terene)"
+    },
+    {
+      "soninke": "Terinka",
+      "french": "Écouter",
+      "paradigm": "(terinkana)"
+    },
+    {
+      "soninke": "Texe",
+      "french": "Natte",
+      "paradigm": "(i,o)"
+    },
+    {
+      "soninke": "Texe",
+      "french": "Fermer",
+      "paradigm": "(ne)"
+    },
+    {
+      "soninke": "Texi",
+      "french": "Être fermé",
+      "paradigm": "(texini)"
+    },
+    {
+      "soninke": "Texu",
+      "french": "Tousser",
+      "paradigm": "(texunu)"
+    },
+    {
+      "soninke": "Teyinne",
+      "french": "Co-épouse"
+    },
+    {
+      "soninke": "Ti",
+      "french": "Dire",
+      "paradigm": "(tini)"
+    },
+    {
+      "soninke": "Ti",
+      "french": "Avec (instrument)"
+    },
+    {
+      "soninke": "Tibille",
+      "french": "Girafe",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tifi",
+      "french": "Planter, faire des plantations",
+      "paradigm": "(tifini)"
+    },
+    {
+      "soninke": "Tifi",
+      "french": "Planter quelque chose (transitif)",
+      "paradigm": "(tippi)"
+    },
+    {
+      "soninke": "Tiide",
+      "french": "Fumée, vapeur",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Timi",
+      "french": "Sentir",
+      "paradigm": "(timini)"
+    },
+    {
+      "soninke": "Timi",
+      "french": "Jouer un instrument de musique",
+      "paradigm": "(tinmi)"
+    },
+    {
+      "soninke": "Tinne",
+      "french": "Derrière d'un animal, d'une personne, tronc d'arbre",
+      "paradigm": "(n,u)"
+    },
+    {
+      "soninke": "Tinte",
+      "french": "",
+      "paradigm": "(a, o)",
+      "notes": "Glose absente dans l'extrait transmis ; aucune traduction ajoutée."
+    },
+    {
+      "soninke": "Tirindi",
+      "french": "Demander",
+      "paradigm": "(tirindini)"
+    },
+    {
+      "soninke": "Tiye",
+      "french": "Viande",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Toge",
+      "french": "Cuisse",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tone",
+      "french": "Amende",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tonge",
+      "french": "Houe",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Toni",
+      "french": "Avaler",
+      "paradigm": "(tonini)"
+    },
+    {
+      "soninke": "Tonnu",
+      "french": "Vérité",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Toora",
+      "french": "Peine, gêne",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Toore",
+      "french": "Trône, autorité",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Toore",
+      "french": "Tresse",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Toori",
+      "french": "Introniser",
+      "paradigm": "(toorini)"
+    },
+    {
+      "soninke": "Tooro",
+      "french": "Gêner",
+      "paradigm": "(toorono)"
+    },
+    {
+      "soninke": "Tooxe",
+      "french": "Venin, poisson",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Toro",
+      "french": "Oreille",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Toxo",
+      "french": "Laisser",
+      "paradigm": "(toqqo)"
+    },
+    {
+      "soninke": "Toxo",
+      "french": "Prénom d'une personne, nom d'une chose, d'un animal",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Tu",
+      "french": "Savoir, connaître",
+      "paradigm": "(tu)"
+    },
+    {
+      "soninke": "Tubaabu",
+      "french": "Européen, Blanc",
+      "paradigm": "(u,nu)"
+    },
+    {
+      "soninke": "Tuga",
+      "french": "Payer",
+      "paradigm": "(tugana)"
+    },
+    {
+      "soninke": "Tugume",
+      "french": "Cadet",
+      "paradigm": "(a,u)"
+    },
+    {
+      "soninke": "Tuhuumar",
+      "french": "Se reposer",
+      "paradigm": "(tuhuumana)"
+    },
+    {
+      "soninke": "Tulle",
+      "french": "Abeille",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tumu",
+      "french": "6"
+    },
+    {
+      "soninke": "Tumuja",
+      "french": "Gibier",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Tunka",
+      "french": "Roi",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Tunsi",
+      "french": "Accompagner",
+      "paradigm": "(tunsini)"
+    },
+    {
+      "soninke": "Tuntu",
+      "french": "Soufflet de forge",
+      "paradigm": "(u, nu)"
+    },
+    {
+      "soninke": "Turo",
+      "french": "Figuier",
+      "paradigm": "(u,u)"
+    },
+    {
+      "soninke": "Tuune",
+      "french": "Chacal",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tuure",
+      "french": "Éléphant",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Tuuri",
+      "french": "S'affoler, devenir fou, étourdi",
+      "paradigm": "(tuurini)"
+    },
+    {
+      "soninke": "Tuurinte",
+      "french": "Étourdi, fou",
+      "paradigm": "(a, o)"
+    },
+    {
+      "soninke": "Tuwaaxu",
+      "french": "Connaissance, savoir",
+      "paradigm": "(u, nu)"
+    }
+  ],
+  "lexicon_u": [
+    {
+      "soninke": "Unhun",
+      "french": "Murmure d'approbation dans une réunion"
+    }
+  ],
+  "lexicon_w": [
+    {
+      "soninke": "Wa",
+      "french": "Prédicatif du présent"
+    },
+    {
+      "soninke": "Waaga",
+      "french": "L'année prochaine"
+    },
+    {
+      "soninke": "Waare",
+      "french": "Béer",
+      "paradigm": "(waarene)"
+    },
+    {
+      "soninke": "Waari",
+      "french": "Voyager en parlant d'un marabout (terme de respect)",
+      "paradigm": "(waarini)"
+    },
+    {
+      "soninke": "Wacca",
+      "french": "Tout de suite"
+    },
+    {
+      "soninke": "Walaade",
+      "french": "Navette du tisserand",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Walaha",
+      "french": "Tablette d'élève d'école coranique",
+      "paradigm": "(a, nu)"
+    },
+    {
+      "soninke": "Wallahi",
+      "french": "Au nom de Dieu"
+    },
+    {
+      "soninke": "Wandalle",
+      "french": "Canard",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Wanqi",
+      "french": "Laver",
+      "paradigm": "(wanqini)"
+    },
+    {
+      "soninke": "Wara",
+      "french": "Laisser",
+      "paradigm": "(walla)"
+    },
+    {
+      "soninke": "Wari",
+      "french": "Voir",
+      "paradigm": "(walla)"
+    },
+    {
+      "soninke": "Warijaxe",
+      "french": "Chance",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Watte",
+      "french": "Maladie",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Waxande",
+      "french": "Caisse, cantine",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Waxante",
+      "french": "Fou",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Waxari",
+      "french": "Faire la toilette funèbre",
+      "paradigm": "(waxalli)"
+    },
+    {
+      "soninke": "Waxati",
+      "french": "Moment, instant",
+      "paradigm": "(i, nu)"
+    },
+    {
+      "soninke": "Waxe",
+      "french": "Folie",
+      "paradigm": "(a,o)"
+    },
+    {
+      "soninke": "Waxe",
+      "french": "S'affoler, devenir fou",
+      "paradigm": "(waxene fou)"
+    },
+    {
+      "soninke": "Wecci",
+      "french": "Changer, échanger (monnaies par ex.)",
+      "paradigm": "(weccini)"
+    },
+    {
+      "soninke": "Weere",
+      "french": "Verre",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Welo",
+      "french": "Bicyclette",
+      "paradigm": "(o, nu)"
+    },
+    {
+      "soninke": "Woto",
+      "french": "Automobile",
+      "paradigm": "(o,nu)"
+    },
+    {
+      "soninke": "Woyi",
+      "french": "Vanner (avec un van)",
+      "paradigm": "(woyini)"
+    },
+    {
+      "soninke": "Wu",
+      "french": "Pleurer",
+      "paradigm": "(wunu)"
+    },
+    {
+      "soninke": "Wujjuune",
+      "french": "Millier",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Wulle",
+      "french": "Chien",
+      "paradigm": "(i,u)"
+    },
+    {
+      "soninke": "Wulluha",
+      "french": "Prière facultative de 9 heures du matin, cette heure",
+      "paradigm": "(a,nu)"
+    },
+    {
+      "soninke": "Wuno",
+      "french": "Pantalon",
+      "paradigm": "(u, wunonu)"
+    },
+    {
+      "soninke": "Wuñi",
+      "french": "Ouvrir",
+      "paradigm": "(wuñini)"
+    },
+    {
+      "soninke": "Wuro",
+      "french": "Nuit",
+      "paradigm": "(o,u)"
+    },
+    {
+      "soninke": "Wuru",
+      "french": "Courir",
+      "paradigm": "(wurunu)"
+    },
+    {
+      "soninke": "Wurugi",
+      "french": "Faire rayonner, resplendir",
+      "paradigm": "(wurugini)"
+    },
+    {
+      "soninke": "Wutu",
+      "french": "Prendre",
+      "paradigm": "(wuttu)"
+    },
+    {
+      "soninke": "Wuyi",
+      "french": "Passer la nuit",
+      "paradigm": "(wuyini)"
+    },
+    {
+      "soninke": "Wuyi",
+      "french": "Longue vie",
+      "paradigm": "(i, )"
+    }
   ]
 }
