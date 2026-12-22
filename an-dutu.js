@@ -307,12 +307,16 @@
       if(bar)bar.style.width=`${ARTICLES.length?readIds.length/ARTICLES.length*100:0}%`;
     }
     function render() {
+      console.info("[AnDutu] render:start", activeCategory);
       articlesNode.innerHTML=renderArticles(activeCategory,readIds,searchTerm);
+      console.info("[AnDutu] render:articles");
       categoriesNode.querySelectorAll("[data-an-dutu-category]").forEach(button=>{
         const selected=button.dataset.anDutuCategory===activeCategory;
         button.classList.toggle("active",selected);button.setAttribute("aria-pressed",selected?"true":"false");
       });
+      console.info("[AnDutu] render:categories");
       updateProgress();
+      console.info("[AnDutu] render:done");
     }
     function open() {
       // Keep panel opening independent from app-wide modal helpers: these helpers
@@ -579,9 +583,13 @@
     }
 
     categoriesNode.addEventListener("click",event=>{
+      console.info("[AnDutu] category:click:start");
       const button=event.target.closest("[data-an-dutu-category]");
       if(!button||!CATEGORIES.some(category=>category.id===button.dataset.anDutuCategory))return;
-      activeCategory=button.dataset.anDutuCategory;render();
+      activeCategory=button.dataset.anDutuCategory;
+      console.info("[AnDutu] category:accepted", activeCategory);
+      render();
+      console.info("[AnDutu] category:done");
     });
     articlesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-read]");if(!button)return;
