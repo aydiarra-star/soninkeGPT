@@ -3736,8 +3736,28 @@ function buildLocalCorpusContext(query) {
     hasExplicitToneMark(token) && knownSoninkeTokens.has(normalizeSoninkeSearchKey(token))
   ));
   const grammarKey = (value) => String(value || "").normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr").trim();
+  const grammarNormalizedQuery = grammarKey(rawQuery);
   const grammarQueryTerms = new Set(rawQuery.split(/[^\p{L}\p{M}]+/u).map(grammarKey).filter(Boolean));
-  if (/\bpronoms?\b|\bpersonnels?\b/u.test(grammarKey(rawQuery))) { grammarQueryTerms.add("pronom"); grammarQueryTerms.add("pronoms"); }
+
+  // Les mots français fréquents ou ambigus ne déclenchent pas seuls une règle.
+  // Ils ne sont réintroduits qu'avec une formulation grammaticale explicite.
+  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "present", "action", "cours", "sujet", "avenir", "commence", "commencent", "commencer", "commencé", "commencement", "demarre", "demarrer"];
+  for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
+
+  const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
+  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\\s,;]+(?:et\\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
+  if (/\bpronoms?\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
+    grammarQueryTerms.add("pronom");
+    grammarQueryTerms.add("pronoms");
+  }
+
+  if (/\b(au present|temps present|present progressif)\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("present");
+
+  if (/\b(action en cours|en train de|progressif|progressive)\b/u.test(grammarNormalizedQuery)) {
+    grammarQueryTerms.add("action");
+    grammarQueryTerms.add("cours");
+    grammarQueryTerms.add("progressif");
+  }
   if (!tokens.length && !soninkeTokens.length && !grammarQueryTerms.size) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
