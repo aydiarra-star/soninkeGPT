@@ -3696,7 +3696,7 @@ function buildLocalCorpusContext(query) {
 
   // Les mots français très fréquents ne doivent pas déclencher seuls une règle.
   // Ils ne sont réintroduits que dans une formulation grammaticale explicite.
-  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "action", "cours", "sujet", "avenir"];
+  const broadGrammarTerms = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles", "personne", "temps", "présent", "action", "cours", "sujet", "avenir"];
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
@@ -3705,6 +3705,8 @@ function buildLocalCorpusContext(query) {
     grammarQueryTerms.add("pronom");
     grammarQueryTerms.add("pronoms");
   }
+
+  if (/\b(au présent|temps présent|présent progressif)\b/u.test(grammarNormalizedQuery)) grammarQueryTerms.add("présent");
 
   if (/\b(action en cours|en train de|progressif|progressive)\b/u.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("action");
