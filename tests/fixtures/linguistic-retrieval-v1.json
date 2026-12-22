@@ -123,6 +123,22 @@
       "excludes": [
         "RÈGLE GRAMMATICALE INDEXÉE"
       ]
+    },
+    {
+      "id": "ordinary-course-not-grammar",
+      "query": "Le cours commence à neuf heures.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "ordinary-person-not-grammar",
+      "query": "Cette personne arrive demain.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
     }
   ]
 }
