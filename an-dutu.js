@@ -588,11 +588,13 @@
     }
 
     categoriesNode.addEventListener("click",event=>{
+      console.info("AN_DUTU_CATEGORY_BEGIN");
       const button=event.target.closest("[data-an-dutu-category]");
       if(!button||!CATEGORIES.some(category=>category.id===button.dataset.anDutuCategory))return;
       event.stopPropagation();
       activeCategory=button.dataset.anDutuCategory;
       render();
+      console.info("AN_DUTU_CATEGORY_END");
     });
     articlesNode.addEventListener("click",event=>{
       const button=event.target.closest("[data-an-dutu-read]");if(!button)return;
