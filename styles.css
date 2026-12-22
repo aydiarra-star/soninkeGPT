@@ -2509,6 +2509,7 @@ svg { display: block; flex-shrink: 0; }
 
 /* ── An Dutu : mémoire et cultures soninkées ── */
 .an-dutu-modal { max-width: 860px; }
+#an-dutu-modal { backdrop-filter:none; -webkit-backdrop-filter:none; }
 .an-dutu-body { display:flex; flex-direction:column; gap:16px; }
 .an-dutu-intro, .an-dutu-progress { padding:14px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface-soft); }
 .an-dutu-intro p { margin:0 0 8px; line-height:1.6; }

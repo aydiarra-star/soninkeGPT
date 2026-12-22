@@ -18,7 +18,7 @@ const sandbox = {
   },
 };
 vm.createContext(sandbox);
-vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
+vm.runInContext(source.replace(/init\(\)(?:\.catch\(error => \{[\s\S]*?\}\))?;\s*$/, ''), sandbox);
 vm.runInContext(`
 state.audioByWord.set(normalizeWord('daga'), {url:'audio/daga.wav'});
 state.audioByWord.set(normalizeWord('goli'), {url:'audio/goli.wav'});

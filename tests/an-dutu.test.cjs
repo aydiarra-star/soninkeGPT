@@ -1,6 +1,29 @@
 "use strict";
 const assert = require("node:assert/strict");
 const anDutu = require("../an-dutu.js");
+const media = require("../an-dutu-media.js");
+assert.equal(media.validateMediaFile({type:"image/jpeg",size:1024,slice(){}}).valid,true);
+assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0xff,0xd8,0xff,0xe0])), true);
+assert.equal(media.matchesSignature("image/png", Uint8Array.from([0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a])), true);
+assert.equal(media.matchesSignature("image/webp", Uint8Array.from([0x52,0x49,0x46,0x46,0,0,0,0,0x57,0x45,0x42,0x50])), true);
+assert.equal(media.matchesSignature("audio/wav", Uint8Array.from([0x52,0x49,0x46,0x46,0,0,0,0,0x57,0x41,0x56,0x45])), true);
+assert.equal(media.matchesSignature("audio/ogg", Uint8Array.from([0x4f,0x67,0x67,0x53])), true);
+assert.equal(media.matchesSignature("audio/webm", Uint8Array.from([0x1a,0x45,0xdf,0xa3])), true);
+assert.equal(media.matchesSignature("audio/mp4", Uint8Array.from([0,0,0,0,0x66,0x74,0x79,0x70])), true);
+assert.equal(media.matchesSignature("audio/mpeg", Uint8Array.from([0x49,0x44,0x33,0,0])), true);
+assert.equal(media.matchesSignature("audio/mpeg", Uint8Array.from([0xff,0xfb,0x90,0x64])), true);
+assert.equal(media.matchesSignature("audio/ogg", Uint8Array.from([0x52,0x49,0x46,0x46])), false);
+assert.equal(media.matchesSignature("image/jpeg", Uint8Array.from([0x89,0x50,0x4e,0x47])), false);
+assert.equal(media.validateMediaFile({type:"image/svg+xml",size:1024,slice(){}}).valid,false);
+assert.equal(media.validateMediaFile({type:"application/javascript",size:100,slice(){}}).valid,false);
+assert.equal(media.validateMediaFile({type:"image/png",size:media.MAX_IMAGE_BYTES+1,slice(){}}).valid,false);
+assert.equal(media.validateMediaFile({type:"audio/wav",size:media.MAX_AUDIO_BYTES+1,slice(){}}).valid,false);
+assert.equal(media.validateMediaFile({type:"audio/webm",size:2048,slice(){}}).kind,"audio");
+assert.equal(media.validateMediaFile({type:"image/webp",size:0,slice(){}}).valid,false);
+assert.equal(media.validateMediaFile(null).valid,false);
+assert.equal(media.formatSize(2048),"2 Ko");
+assert.equal(media.formatSize(1048576),"1.0 Mo");
+
 assert.equal(anDutu.CATEGORIES.length, 4);
 assert.equal(anDutu.ARTICLES.length, 10);
 assert.equal(anDutu.TIMELINE.length, 7);
@@ -50,6 +73,9 @@ assert.deepEqual(anDutu.scanContributionPrivacy("Un récit sans coordonnées per
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Contact : personne@example.org"}).findings, ["adresse e-mail"]);
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Voir https://example.org/album"}).findings, ["lien web"]);
 assert.deepEqual(anDutu.scanContributionPrivacy({story:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"]);
+assert.deepEqual(anDutu.scanContributionPrivacy({ingredients:"Contact : personne@example.org"}).findings, ["adresse e-mail"], "Les champs structurés d’une recette doivent aussi être contrôlés.");
+assert.deepEqual(anDutu.scanContributionPrivacy({technique:"Téléphone : +221 77 123 45 67"}).findings, ["numéro de téléphone possible"], "Les fiches de savoir-faire doivent aussi être contrôlées.");
+assert.deepEqual(anDutu.scanContributionPrivacy({context:"Voir https://example.org"}).findings, ["lien web"], "Le contexte de transmission doit aussi être contrôlé.");
 assert.equal(anDutu.scanContributionPrivacy({story:"Contact personne@example.org"}).hasPotentialPersonalData, true);
 assert.doesNotMatch(anDutu.renderContributionForm(), /personne@example\.org|https:\/\//, "Le formulaire ne doit contenir aucune donnée personnelle ni URL de contrôle");
 const memoryStorage = { value:null, getItem(){return this.value;}, setItem(_key,value){this.value=value;} };
@@ -121,3 +147,56 @@ assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, t
 assert.equal(anDutu.readContributions(memoryStorage).length, 0);
 assert.equal(anDutu.deleteContribution(memoryStorage, savedRecord.id).deleted, false);
 console.log("An Dutu history, timeline, editorial safeguards, categories, progress and community memory tests passed.");
+
+class FakeIndexedDB {
+  constructor() { this.records = new Map(); this.created = false; }
+  open() {
+    const request = { result: null };
+    const db = {
+      objectStoreNames: { contains: () => this.created },
+      createObjectStore: () => { this.created = true; },
+      transaction: () => {
+        const tx = { objectStore: () => ({
+          put: item => { this.records.set(item.recordId, item); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); },
+          get: key => { const req = {}; queueMicrotask(() => { req.result = this.records.get(key); req.onsuccess && req.onsuccess(); }); return req; },
+          delete: key => { this.records.delete(key); queueMicrotask(() => tx.oncomplete && tx.oncomplete()); }
+        }) };
+        return tx;
+      },
+      close: () => {}
+    };
+    request.result = db;
+    queueMicrotask(() => {
+      if (!this.created && request.onupgradeneeded) request.onupgradeneeded();
+      if (request.onsuccess) request.onsuccess();
+    });
+    return request;
+  }
+}
+(async () => {
+  const indexedDB = new FakeIndexedDB();
+  const bytes = Uint8Array.from([0xff, 0xd8, 0xff, 0xe0]);
+  const imageFile = {
+    name: "souvenir.jpg", type: "image/jpeg", size: bytes.length,
+    slice(_start, end, type) {
+      return { type: type || this.type, size: end, arrayBuffer: async () => bytes.buffer };
+    }
+  };
+  const savedMedia = await media.saveAttachment(indexedDB, "memoire-test-1", imageFile);
+  assert.equal(savedMedia.saved, true, "Un média valide doit être conservé dans IndexedDB.");
+  const storedMedia = await media.getAttachment(indexedDB, "memoire-test-1");
+  assert.equal(storedMedia.name, "souvenir.jpg");
+  assert.equal(storedMedia.kind, "image");
+  assert.equal(storedMedia.size, 4);
+  const removedMedia = await media.deleteAttachment(indexedDB, "memoire-test-1");
+  assert.equal(removedMedia.deleted, true);
+  assert.equal(await media.getAttachment(indexedDB, "memoire-test-1"), null);
+  const fakeSpoofed = {...imageFile, type:"image/png"};
+  const rejectedMedia = await media.saveAttachment(indexedDB, "memoire-test-2", fakeSpoofed);
+  assert.equal(rejectedMedia.saved, false, "Un fichier dont la signature ne correspond pas au MIME doit être refusé.");
+  console.log("An Dutu IndexedDB media save, read, delete and signature checks passed.");
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
+
