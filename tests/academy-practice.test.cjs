@@ -19,6 +19,20 @@ assert.deepEqual(questions.map(question => question.type),
 assert.deepEqual(questions.slice(0, 2).map(question => question.expected), ["eau", "ji"]);
 assert.equal(practice.buildQuestions([], 10).length, 0);
 assert.equal(practice.buildQuestions([{ form: "mot", french: "mot" }], 1).length, 2);
+const shuffledAnswerPositions = practice.buildProgressiveAssessments([
+  { id: "alphabet", sounds: [
+    ["a", "a", "Alla", "Dieu"], ["ɲ", "gn / ny", "ɲogome", "chameau"],
+    ["ŋ", "ng", "fanŋe", "fleuve"], ["b", "b", "barama", "marmite"]
+  ] },
+  { id: "numbers", numbers: [
+    { value: "1", forms: ["baane"], french: "un" },
+    { value: "2", forms: ["fillo"], french: "deux" },
+    { value: "3", forms: ["sik圹"], french: "trois" }
+  ] }
+]).flatMap(stage => stage.questions).map(question =>
+  question.options.findIndex(option => practice.isCorrect(option, question.expected)));
+assert.ok(shuffledAnswerPositions.some(position => position > 0),
+  "La bonne réponse ne doit pas toujours apparaître en première position.");
 const ambiguousQuestions = practice.buildQuestions([
   { form: "saxa", french: "marché" },
   { form: "jaati", french: "marché" },
