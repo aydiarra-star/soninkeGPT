@@ -313,10 +313,13 @@
       updateProgress();
     }
     function open() {
-      if(typeof closeAllModals==="function")closeAllModals();
-      if(typeof closeSidebar==="function"&&doc.getElementById("sidebar"))closeSidebar();
+      try { if(typeof closeAllModals==="function")closeAllModals(); } catch {}
+      try {
+        if(typeof closeSidebar==="function"&&doc.getElementById("sidebar")&&doc.getElementById("sidebar-overlay"))closeSidebar();
+      } catch {}
       modal.classList.add("visible");modal.setAttribute("aria-hidden","false");trigger.setAttribute("aria-expanded","true");
-      if(typeof syncNavActiveState==="function")syncNavActiveState();close.focus();
+      try { if(typeof syncNavActiveState==="function")syncNavActiveState(); } catch {}
+      close.focus();
     }
     function dismiss() {
       modal.classList.remove("visible");modal.setAttribute("aria-hidden","true");trigger.setAttribute("aria-expanded","false");
