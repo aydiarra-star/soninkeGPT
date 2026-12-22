@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const anDutuJs = fs.readFileSync('an-dutu.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -334,7 +336,6 @@ assert.match(css, /\.academy-lesson\s*\{[^}]*grid-template-columns:\s*minmax\(0,
 
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
@@ -459,7 +460,7 @@ const academyMainScript = html.match(/<script src="academy\.js\?v=([^"]+)"/);
 const academyPracticeScript = html.match(/<script src="academy-practice\.js\?v=([^"]+)"/);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
-assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
+assert.equal(academyMainScript[1], '20261221-academy-runtime-4',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
@@ -492,3 +493,34 @@ assert(closeAllPanelsSource.includes('anDutuModal.setAttribute("aria-hidden", "t
   'La fermeture globale doit masquer An Dutu aux technologies d’assistance');
 assert(closeAllPanelsSource.includes('$("#an-dutu-btn")?.setAttribute("aria-expanded", "false")'),
   'La fermeture globale doit réinitialiser aria-expanded du bouton An Dutu');
+
+
+// Evaluations progressives des niveaux supérieurs.
+assert(html.includes('src="academy-assessment.js?v=20261221-assessment-1"'),
+  'Le module d’évaluation doit être chargé après l’Académie');
+assert(academyJs.includes('mountLevelAssessment(host, items)'),
+  'Le rendu de l’Académie doit monter l’évaluation du niveau actif');
+assert(academyJs.includes('data-level-assessment'),
+  'Les niveaux supérieurs doivent exposer un conteneur d’évaluation');
+assert(academyJs.includes('Aucune forme suffisamment attestée'),
+  'Les niveaux sans données ne doivent pas fabriquer de questions');
+assert(css.includes('.academy-level-assessment') && css.includes('@media (max-width:600px)'),
+  'Les évaluations doivent être lisibles sur mobile');
+
+
+// Chronologie historique An Dutu.
+assert(html.includes('id="an-dutu-timeline"'), 'La chronologie An Dutu doit être présente');
+assert(anDutuJs.includes('timelineNode.innerHTML=renderTimeline()'), 'La chronologie doit être alimentée');
+assert(css.includes('.an-dutu-timeline-item'), 'La chronologie doit être mise en forme');
+
+
+assert(html.includes('id="an-dutu-search"'), 'An Dutu doit proposer une recherche dans les thèmes');
+assert(anDutuJs.includes('searchNode.addEventListener("input"'), 'La recherche An Dutu doit filtrer les articles pendant la saisie');
+
+
+// An Dutu ferme réellement son dialogue à Escape et maintient le focus dans la fenêtre.
+const anDutuKeyboardSource = anDutuJs.slice(anDutuJs.indexOf('modal.addEventListener("keydown"'), anDutuJs.indexOf('searchNode.addEventListener'));
+assert(anDutuKeyboardSource.includes('event.preventDefault();dismiss();'),
+  'Escape doit fermer réellement An Dutu et restaurer le focus');
+assert(anDutuKeyboardSource.includes('modal.querySelectorAll'),
+  'Le dialogue An Dutu doit contenir le focus clavier');
