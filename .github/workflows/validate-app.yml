@@ -21,11 +21,17 @@ on:
       - "tests/grammar-context.test.cjs"
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "tests/test_lexicon_integrity_audit.py"
+      - "data/source/soninke-samples.jsonl"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "data/source/liste-lexicale-validee-2026-10-25.csv"
       - "data/source/lots-referent/2026-12-22-lot-T-W.md"
       - "tests/test_lexicon_batch_tw.py"
       - "tests/test_reference_corpus_2026_12_22.py"
+      - "scripts/check_doublons_lexique.py"
+      - "tests/test_lexicon_integrity_audit.py"
+      - "data/source/soninke-samples.jsonl"
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
@@ -96,6 +102,8 @@ jobs:
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Validate owner-approved T-W lexicon batch
         run: python -m unittest tests/test_lexicon_batch_tw.py
+      - name: Audit lexicon repetitions and homonyms without deleting source rows
+        run: python -m unittest tests/test_lexicon_integrity_audit.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
