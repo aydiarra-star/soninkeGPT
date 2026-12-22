@@ -23,6 +23,8 @@ const { spawn } = require("node:child_process");
     assert.ok(ready, "Le serveur statique local doit démarrer.");
     browser = await chromium.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
+    page.setDefaultTimeout(5000);
+    page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "load" });
@@ -45,7 +47,7 @@ const { spawn } = require("node:child_process");
     });
     assert.equal(triggerDispatched, true, "Le déclencheur An Dutu doit exister dans le DOM.");
     try {
-      await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), { timeout: 5000 });
+      await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     } catch (error) {
       const diagnostic = await page.evaluate(() => ({
         api: Boolean(window.SoninkeAnDutu),
@@ -57,25 +59,25 @@ const { spawn } = require("node:child_process");
     }
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
-    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false");
+    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "false", null, { timeout: 5000 });
 
     assert.equal(await modal.locator("[data-an-dutu-category]").count(), 4);
     assert.equal(await modal.locator("#an-dutu-timeline li").count(), 7);
 
     await modal.locator('[data-an-dutu-category="culture"]').click();
-    await page.waitForFunction(() => document.querySelector('#an-dutu-categories [data-an-dutu-category="culture"]')?.getAttribute("aria-pressed") === "true");
+    await page.waitForFunction(() => document.querySelector('#an-dutu-categories [data-an-dutu-category="culture"]')?.getAttribute("aria-pressed") === "true", null, { timeout: 5000 });
     assert.match(await modal.locator("#an-dutu-articles").innerText(), /Tresses ancestrales/i);
 
     await modal.locator('[data-an-dutu-category="histoire"]').click();
     await modal.locator("#an-dutu-search").fill("Assouan");
-    await page.waitForFunction(() => document.querySelector("#an-dutu-articles")?.innerText.includes("Assouan"));
+    await page.waitForFunction(() => document.querySelector("#an-dutu-articles")?.innerText.includes("Assouan"), null, { timeout: 5000 });
     const readButton = modal.locator('[data-an-dutu-read="assouan-nubie"]');
     await readButton.click();
     assert.equal(await readButton.getAttribute("aria-pressed"), "true");
     assert.match(await modal.locator("#an-dutu-progress-label").innerText(), /1\s*\/\s*10/);
 
     await page.locator("#an-dutu-close").click();
-    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "true");
+    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#an-dutu-btn").getAttribute("aria-expanded"), "false");
     assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
     console.log("An Dutu Chromium mobile smoke: OK (open, categories, timeline, search, reading progress, close).");
