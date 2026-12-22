@@ -69,7 +69,19 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(regionalRows.every(row => row.statut === 'valide_par_referent_linguistique'),
     'Les variantes régionales confirmées doivent conserver leur statut explicite');
 
+  const collisionCsv = fs.readFileSync('data/reports/triage-collisions-mots-document-2026-12-18.csv', 'utf8');
+  const collisionRows = evaluate('parseCSV(' + JSON.stringify(collisionCsv) + ', ";")');
+  assert.equal(collisionRows.length, 293, 'Les 293 collisions document/lexique doivent rester conservées dans le registre d’arbitrage');
+  assert.equal(new Set(collisionRows.map(row => row.soninke)).size, 286,
+    'Les sept formes répétées du registre doivent rester distinctes par leur ligne source');
+
   await evaluate('loadAllData()');
+  const loadedCollisions = evaluate('state.documentCollisionRecords');
+  assert.equal(loadedCollisions.length, 293, 'Les 293 collisions doivent être chargées dans le registre consultable');
+  assert.equal(loadedCollisions[0].soninke, 'Lella');
+  assert.equal(loadedCollisions[0].francais_document, "Bonjour (l'après-midi)");
+  assert(loadedCollisions[0].francais_lexique.includes("bonsoir"),
+    'La glose actuelle du lexique doit rester visible à côté de la glose documentaire');
   for (const row of regionalRows) {
     const variant = String(row.variantes || '').split(/[;,|]/)[0].trim();
     const matches = evaluate('lookupTerm(' + JSON.stringify(variant) + ').exact');
