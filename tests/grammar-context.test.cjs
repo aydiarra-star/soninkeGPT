@@ -12,7 +12,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
   const evaluate = expression => vm.runInContext(expression, sandbox);
-  assert.equal(evaluate('state.grammarRules.length'), 8, 'Les huit groupes doivent être chargés');
+  assert.equal(evaluate('state.grammarRules.length'), 11, 'Les onze groupes grammaticaux doivent être chargés');
   const pronouns = evaluate("buildLocalCorpusContext('Explique les pronoms personnels').context");
   assert(pronouns.includes('Séries de pronoms personnels') && pronouns.includes('nke (1sg)') && pronouns.includes('i (3pl)'));
   const particles = evaluate("buildLocalCorpusContext('Comment fonctionne la particule avant le verbe ?').context");
@@ -25,6 +25,23 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert(pastObject.includes('Passé avec objet') && pastObject.includes('di') && pastObject.includes('da'));
   const imperative = evaluate("buildLocalCorpusContext('Comment faire un impératif négatif au pluriel ?').context");
   assert(imperative.includes('Impératif') && imperative.includes('maxa') && imperative.includes('xa guiri'));
+
+  const futureNegation = evaluate("buildLocalCorpusContext('Comment former la négation du futur proche ?').context");
+  assert(futureNegation.includes('Négation verbale') && futureNegation.includes("n'ti rini") && futureNegation.includes("n'taxa rini"));
+  const request = evaluate("buildLocalCorpusContext('Comment exprimer une demande avec un objet ?').context");
+  assert(request.includes('Demande avec le marqueur na') && request.includes('a na maro n\'yiga'));
+  const imminent = evaluate("buildLocalCorpusContext('Comment exprimer une action sur le point de commencer ?').context");
+  assert(imminent.includes('Action imminente') && imminent.includes('nke fayi rini daga'));
+
+  const negativeFuture = evaluate("buildLocalCorpusContext('Comment exprimer le futur proche à la forme négative ?').context");
+  assert(negativeFuture.includes('Futur proche') && negativeFuture.includes('Négation verbale'),
+    'Une paraphrase au féminin doit retrouver futur proche et négation');
+  const requestParaphrase = evaluate("buildLocalCorpusContext('Peux-tu formuler une requête avec un complément ?').context");
+  assert(requestParaphrase.includes('Demande avec le marqueur na'),
+    'Une paraphrase avec requête et complément doit retrouver la construction avec na');
+  const imminentParaphrase = evaluate("buildLocalCorpusContext('Quelle construction exprime une action qui va débuter ?').context");
+  assert(imminentParaphrase.includes('Action imminente'),
+    'Une paraphrase avec débuter doit retrouver la construction imminente');
   const irrelevant = evaluate("buildLocalCorpusContext('bonjour').context");
   assert(!irrelevant.includes('RÈGLE GRAMMATICALE INDEXÉE'));
   assert(evaluate("buildLocalCorpusContext('pronoms').sources.length <= 10"));
