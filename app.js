@@ -3617,7 +3617,8 @@ function buildLocalCorpusContext(query) {
   const explicitlyTonedSoninkeTokens = new Set(soninkeTokens.filter((token) =>
     hasExplicitToneMark(token) && knownSoninkeTokens.has(normalizeSoninkeSearchKey(token))
   ));
-  if (!tokens.length && !soninkeTokens.length) return { context: "", sources: [] };
+  const grammarQueryTerms = new Set(normalizedQuery.split(/[^\p{L}\p{M}]+/u).map((token) => normalizeWord(token)).filter(Boolean));
+  if (!tokens.length && !soninkeTokens.length && !grammarQueryTerms.size) return { context: "", sources: [] };
 
   // Les variantes documentées élargissent le rappel sans écraser la forme originale.
   const wordSet = (value) => new Set(normalizeWord(value || "").split(/[^\p{L}\p{M}\d]+/u).filter(Boolean));
@@ -3767,7 +3768,6 @@ function buildLocalCorpusContext(query) {
   // Récupération des règles grammaticales : seuls les termes explicitement
   // indexés dans le fichier de règles confirmées peuvent déclencher un résultat.
   // Une correspondance partielle d'un seul mot générique n'est pas suffisante.
-  const grammarQueryTerms = new Set(normalizedQuery.split(/[^\p{L}\p{M}]+/u).map((token) => normalizeWord(token)).filter(Boolean));
   const grammarMatches = (state.grammarRules || []).map((rule) => {
     const indexedTerms = new Set((rule.terms || []).map((term) => normalizeWord(term)).filter(Boolean));
     const matched = [...grammarQueryTerms].filter((term) =>
