@@ -43,13 +43,14 @@ const { spawn } = require("node:child_process");
     const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu));
     assert.equal(initialized, true, "Le module An Dutu doit être chargé dans le document.");
     const opened = await page.evaluate(() => {
-      if (typeof openSidebar === "function") openSidebar();
+      const menu = document.querySelector("#menu-btn");
       const trigger = document.querySelector("#an-dutu-btn");
+      if (menu) menu.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
       if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return { triggerExists: Boolean(trigger), sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")) };
+      return { menuExists: Boolean(menu), triggerExists: Boolean(trigger), sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")), modalVisible: Boolean(document.querySelector("#an-dutu-modal")?.classList.contains("visible")) };
     });
     assert.equal(opened.triggerExists, true, "Le déclencheur An Dutu doit exister.");
-    console.log("An Dutu browser checkpoint: sidebar state " + JSON.stringify(opened));
+    console.log("An Dutu browser checkpoint: activation state " + JSON.stringify({ ...opened, pageErrors }));
     try {
       await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     } catch (error) {
@@ -102,8 +103,8 @@ const { spawn } = require("node:child_process");
     assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
     console.log("An Dutu Chromium mobile smoke: OK (open, categories, timeline, search, reading progress, close).");
   } finally {
-    if (browser) await browser.close();
     clearTimeout(timeout);
+    if (browser) await Promise.race([browser.close(), new Promise(resolve => setTimeout(resolve, 3000))]);
     server.kill("SIGTERM");
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });
