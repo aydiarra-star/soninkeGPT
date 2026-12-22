@@ -653,8 +653,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
   assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
     "La graphie source de Tinte doit être conservée exactement");
-  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
-    "Le paradigme source doit rester visible sans être transformé en traduction");
+  assert(untranslatedTinte.context.includes("Paradigme: (a, o)"),
+    "Le paradigme morphologique doit rester disponible sans être présenté comme une traduction");
+  assert(!untranslatedTinte.context.includes("Provenance:") &&
+    !untranslatedTinte.context.includes("Note/paradigme source:"),
+    "Les métadonnées de provenance ne doivent pas apparaître dans le contexte");
   const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
   assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
     "Le paradigme d'une entrée sans glose ne doit pas servir de traduction");
