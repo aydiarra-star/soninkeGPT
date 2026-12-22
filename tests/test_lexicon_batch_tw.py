@@ -63,6 +63,7 @@ class ApprovedTWBatchTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn("homonymes conservés", result.stdout)
+        self.assertIn("répétitions identiques conservées dans les sources", result.stdout)
         self.assertIn("confirmations de même sens", result.stdout)
         self.assertIn("doublons strictement identiques", result.stdout)
 
