@@ -74,6 +74,32 @@ class LexiconDuplicatePolicyTests(unittest.TestCase):
         self.assertEqual(len(duplicates), 1)
         self.assertEqual(confirmations, 0)
 
+    def test_repeated_variant_on_same_row_is_not_counted_as_second_entry(self):
+        rows = [
+            self.row("A", "tu", "connaître", "source_externe_a_verifier"),
+            self.row(
+                "B", "Tu", "Savoir, connaître",
+                "valide_par_referent_linguistique", BATCH_SOURCE
+            ),
+        ]
+        rows[1]["variantes"] = "tu"
+        duplicates, _, confirmations = analyser_lignes(rows)
+        self.assertEqual(duplicates, [])
+        self.assertEqual(confirmations, 1)
+
+    def test_real_main_lexicon_passes_strict_duplicate_analysis(self):
+        import csv
+        from pathlib import Path
+
+        lexicon = Path(__file__).resolve().parents[1] / "data/source/lexique-soninke-fr-base.csv"
+        with lexicon.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter=";"))
+        duplicates, _, _ = analyser_lignes(rows)
+        self.assertEqual(
+            duplicates, [],
+            "Le lexique réellement publié doit passer le contrôle strict sans doublon non résolu",
+        )
+
     def test_multiple_old_duplicates_are_not_hidden_by_one_approval(self):
         rows = [
             self.row("A", "wuru", "courir", "source_externe_a_verifier"),
