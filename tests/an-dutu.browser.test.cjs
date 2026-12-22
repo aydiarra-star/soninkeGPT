@@ -72,6 +72,12 @@ const { spawn } = require("node:child_process");
       return modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
     });
     assert.equal(opened, true, "Le panneau An Dutu doit s’ouvrir.");
+    const activeNavigation = await page.evaluate(() => ({
+      expanded: document.querySelector("#an-dutu-btn")?.getAttribute("aria-expanded"),
+      active: document.querySelector("#an-dutu-btn")?.classList.contains("active")
+    }));
+    assert.equal(activeNavigation.expanded, "true", "Le déclencheur doit annoncer le panneau ouvert.");
+    assert.equal(activeNavigation.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
 
     const categoryCount = await step("catégories", () => page.evaluate(() => document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length));
     const timelineCount = await page.evaluate(() => document.querySelectorAll("#an-dutu-timeline li").length);
