@@ -5375,7 +5375,7 @@ async function init() {
     if (document.documentElement) document.documentElement.dataset.appReady = "error";
     throw error;
   } finally {
-    if (appRoot) appRoot.removeAttribute("aria-busy");
+    if (appRoot) appRoot.setAttribute("aria-busy", "false");
   }
 }
 
