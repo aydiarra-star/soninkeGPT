@@ -2,7 +2,12 @@
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
   if (root) root.SoninkeAnDutu = api;
-  if (typeof document !== "undefined") api.init(document);
+  if (typeof document !== "undefined") {
+    console.info("AN_DUTU_MODULE_START", document.readyState);
+    const initialized = api.init(document);
+    console.info("AN_DUTU_MODULE_INIT_RESULT", initialized,
+      document.documentElement && document.documentElement.dataset.anDutuReady);
+  }
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
   const initializedDocuments = new WeakSet();
