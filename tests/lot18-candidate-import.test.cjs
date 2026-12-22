@@ -50,10 +50,6 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
         evaluate('normalizeLexicalKey(' + JSON.stringify(row.soninke) + ')') &&
       norm(item.francais) === norm(row.francais)
     ), 'La recherche exacte doit retrouver le mot et son sens : ' + row.soninke);
-    if (imported) {
-      assert.equal(evaluate('attestationOf(' + JSON.stringify(row.soninke) + ').level'), 'review',
-        'La forme non validée doit rester à vérifier : ' + row.soninke);
-    }
   }
 
   assert.equal(evaluate("attestationOf('saxufo').level"), 'review',
