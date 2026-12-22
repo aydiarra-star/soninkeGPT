@@ -1565,6 +1565,18 @@ function splitSenses(francais) {
 function lookupTerm(term) {
   const directKey = normalizeWord(term);
   const directLexicalKey = normalizeLexicalKey(term);
+
+  // Recherche directe indexée des formes soninkées et de leurs variantes.
+  // Le balayage complet reste nécessaire pour les requêtes françaises,
+  // mais il est inutile pour une forme soninkée déjà présente dans l'index.
+  const indexedExact = state.attestationIndexes?.entriesByLexical?.get(directLexicalKey);
+  if (Array.isArray(indexedExact) && indexedExact.length) {
+    const exact = indexedExact
+      .filter(entry => entry && !isExcludedForm(entry.soninke))
+      .sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
+    return { exact: exact.slice(0, 10), starts: [], contains: [] };
+  }
+
   const exactToneDirect = [];
   const forms = candidateWordForms(term);
   const ortho = normalizeSoninkeOrtho(term);
