@@ -72,6 +72,20 @@ const assert = require("node:assert/strict");
       "Annuler la restauration ne doit écrire aucune fiche."
     );
 
+    await restoreInput.setInputFiles({
+      name: "an-dutu-invalid-backup.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify({ format: "format-inconnu", contributions: [] }))
+    });
+    await page.waitForFunction(() =>
+      document.querySelector("#an-dutu-import-status")?.textContent.includes("sauvegarde An Dutu reconnue")
+    );
+    assert.equal(
+      await page.evaluate(() => localStorage.getItem("soninkegpt.anDutu.contributions.v1")),
+      null,
+      "Une sauvegarde d’un format inconnu ne doit écrire aucune fiche."
+    );
+
     const confirmDialogPromise = page.waitForEvent("dialog");
     await restoreInput.setInputFiles(restoreFile);
     const confirmDialog = await confirmDialogPromise;
