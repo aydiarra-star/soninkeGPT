@@ -40,6 +40,7 @@ async function getAvailablePort() {
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
     await page.locator("#menu-btn").click();
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").scrollIntoViewIfNeeded();
     await page.locator("#academy-btn").click();
     const opened = await page.evaluate(() => ({
       triggerExists: Boolean(document.querySelector("#academy-btn")),
