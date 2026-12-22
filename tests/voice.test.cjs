@@ -661,6 +661,25 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
     "Le paradigme d'une entrée sans glose ne doit pas servir de traduction");
 
+  // Les trois devinettes du document fourni le 18 décembre restent
+  // consultables dans le corpus d'exemples, avec un statut candidat explicite.
+  const ownerRiddles = evaluate(
+    "state.samples.filter(sample => String(sample.id || '').startsWith('user-doc-riddle-2026-12-18-'))"
+  );
+  assert.equal(ownerRiddles.length, 3,
+    "Les trois devinettes du document fourni doivent être conservées");
+  assert(ownerRiddles.every(sample => /candidate/.test(sample.project_status || "")),
+    "Les devinettes documentaires ne doivent pas être promues comme traductions validées");
+  const riddleSearch = evaluate("buildLocalCorpusContext('sourcils')");
+  assert(riddleSearch.context.includes("Yittitin gabe wa jiilagen na"),
+    "La première devinette doit être retrouvable par sa réponse française");
+  assert(riddleSearch.context.includes("Validation: à vérifier"),
+    "La devinette doit afficher son statut candidat");
+
+  const sweatRiddleSearch = evaluate("buildLocalCorpusContext('sueur')");
+  assert(sweatRiddleSearch.context.includes("N d'in sin wurundi n'a wurundi"),
+    "La troisième devinette ne doit pas être oubliée et doit être retrouvable");
+
   // Une requête inconnue doit rester sans résultat plutôt que recevoir une
   // correspondance approximative fabriquée.
   const unknownQuery = evaluate("buildLocalCorpusContext('zorbaxqzx')");
