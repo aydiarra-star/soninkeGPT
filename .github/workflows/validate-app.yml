@@ -21,7 +21,6 @@ on:
       - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "tests/test_reference_corpus_2026_12_22.py"
-      - "data/source/lexique-soninke-fr-base.csv"
       - "data/source/liste-lexicale-validee-2026-10-25.csv"
       - "data/source/lots-referent/2026-12-22-lot-T-W.md"
       - "tests/test_lexicon_batch_tw.py"
