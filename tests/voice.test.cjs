@@ -5,6 +5,12 @@ const source = fs.readFileSync('app.js', 'utf8');
 // Le banc de couverture bilingue est exécuté avec la suite linguistique principale.
 require('./retrieval-evaluation.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
+assert(source.includes('fetch(apiBase + "/api/voice"'), "Le MediaRecorder doit transmettre le Blob au endpoint vocal strict");
+assert(source.includes('formData.append("language", language)'), "La langue choisie doit être transmise au backend");
+assert(source.includes("const serverApiBase = getConversationalApiBase();"), "La reconnaissance navigateur ne doit pas remplacer le STT serveur");
+assert(source.includes("deliverVoiceTurn(typedOrSpoken, voiceUrl, audioBlob)"), "Le Blob audio doit être conservé jusqu'à la transcription serveur");
+assert(/^\s*const response = String\(opts\.precomputedAnswer \|\| ""\)\.trim\(\) \|\|\s*$/m.test(source),
+  "La réponse pré-calculée doit être une instruction JavaScript exécutable, pas du texte dans un commentaire");
 const sandbox = {
   console,
   document: { querySelector: () => null, querySelectorAll: () => [] },
@@ -140,9 +146,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante « gomme » doit conserver le sens associé à noxo");
   assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
     "La même variante « gomme » doit aussi conserver le sens associé à gonme");
-  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
+  assert(ambiguousVariantContext.includes("Validation: à vérifier"),
     "Le statut de la relation source externe doit rester visible");
-  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
+  assert(ambiguousVariantContext.includes("Validation: à concilier"),
     "Le statut de la relation à concilier doit rester distinct et visible");
 
   // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
@@ -653,7 +659,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
   assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
     "La graphie source de Tinte doit être conservée exactement");
-  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
+  assert(untranslatedTinte.context.includes("Note linguistique: (a, o)"),
     "Le paradigme source doit rester visible sans être transformé en traduction");
   const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
   assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),
@@ -668,4 +674,56 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une requête inconnue ne doit déclarer aucune source");
 
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
+  // ── Routage vocal : conserver le texte si le Blob manque ──
+  const voiceInput = { value: "" };
+  const voiceSubmissions = [];
+  sandbox.$ = selector => selector === "#message-input" ? voiceInput : null;
+  sandbox.autoResize = () => {};
+  sandbox.updateSendButton = () => {};
+  sandbox.showVoiceStatus = () => {};
+  sandbox.submitMessage = (...args) => { voiceSubmissions.push(args); };
+  sandbox.getConversationalApiBase = () => "";
+  await evaluate("deliverVoiceTurn('transcription navigateur', null, null)");
+  assert.equal(voiceSubmissions.length, 1,
+    "Une transcription existante doit rejoindre le chat même si aucun Blob audio n'est disponible");
+  assert.equal(voiceSubmissions[0][0], "transcription navigateur");
+  assert.equal(voiceSubmissions[0][1].forceVoiceReply, true);
+  assert.equal("precomputedAnswer" in voiceSubmissions[0][1], false);
+
+  // ── Une phrase sans correspondance exacte doit rejoindre le chat normal ──
+  voiceSubmissions.length = 0;
+  sandbox.getConversationalApiBase = () => "https://api.example.test";
+  sandbox.FormData = class { append() {} };
+  sandbox.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      transcript: "question complète en soninké",
+      answer: "Attestation exacte non trouvée.",
+      matches: [],
+      corpus_verified: false
+    })
+  });
+  await evaluate("deliverVoiceTurn('', null, { size: 12, type: 'audio/webm' })");
+  assert.equal(voiceSubmissions.length, 1);
+  assert.equal(voiceSubmissions[0][0], "question complète en soninké");
+  assert.equal(voiceSubmissions[0][1].forceVoiceReply, true);
+  assert.equal("precomputedAnswer" in voiceSubmissions[0][1], false,
+    "Une abstention du module lexical ne doit pas remplacer le chat général");
+
+  // ── Une réponse lexicale validée est conservée sans exposer de provenance ──
+  voiceSubmissions.length = 0;
+  sandbox.fetch = async () => ({
+    ok: true,
+    json: async () => ({
+      transcript: "Nawari",
+      answer: "Le corpus confirme cette forme.",
+      matches: [{ word: "Nawari", gloss: "Merci", source: "référent interne" }],
+      corpus_verified: true
+    })
+  });
+  await evaluate("deliverVoiceTurn('', null, { size: 12, type: 'audio/webm' })");
+  assert.equal(voiceSubmissions.length, 1);
+  assert(voiceSubmissions[0][1].precomputedAnswer.includes("Nawari : Merci"));
+  assert(!voiceSubmissions[0][1].precomputedAnswer.includes("référent interne"));
+
 })();

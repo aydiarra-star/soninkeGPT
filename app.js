@@ -1193,16 +1193,19 @@ function finishVoiceSession() {
     state.recorder = null;
     rec.onstop = () => {
       let voiceUrl = null;
-      if (state.recordChunks.length > 0 && typeof Blob !== "undefined" && typeof URL !== "undefined" && URL.createObjectURL) {
+      let audioBlob = null;
+      if (state.recordChunks.length > 0 && typeof Blob !== "undefined") {
         try {
-          const blob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/mp4" });
-          if (blob.size > 0) voiceUrl = URL.createObjectURL(blob);
+          audioBlob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/mp4" });
+          if (audioBlob.size > 0 && typeof URL !== "undefined" && URL.createObjectURL) {
+            voiceUrl = URL.createObjectURL(audioBlob);
+          }
         } catch {}
       }
       state.recordChunks = [];
       cleanupVoiceResources();
       hideVoiceStatus();
-      deliverVoiceTurn(typedOrSpoken, voiceUrl);
+      deliverVoiceTurn(typedOrSpoken, voiceUrl, audioBlob);
     };
     try {
       rec.stop();
@@ -1212,71 +1215,92 @@ function finishVoiceSession() {
 
   cleanupVoiceResources();
   hideVoiceStatus();
-  deliverVoiceTurn(typedOrSpoken, null);
+  deliverVoiceTurn(typedOrSpoken, null, null);
 }
 
-async function deliverVoiceTurn(transcript, voiceNoteUrl) {
-  let cleanText = String(transcript || "").trim();
-
-  // Si la reconnaissance du navigateur n'a rien transcrit, tenter l'ASR serveur
-  // configuré dans voice-config.js. Aucun secret API n'est stocké dans le frontend.
+async function deliverVoiceTurn(transcript, voiceNoteUrl, audioBlob) {
+  const cleanTranscript = String(transcript || "").trim();
   const apiBase = getConversationalApiBase();
-  if (voiceNoteUrl && apiBase) {
-    try {
-      showVoiceStatus("Transcription vocale en cours…", 0, false);
-      const audioResponse = await fetch(voiceNoteUrl);
-      if (!audioResponse.ok) throw new Error("audio_unavailable");
-      const audioBlob = await audioResponse.blob();
-      const extension = audioBlob.type.includes("mp4") ? "m4a"
-        : audioBlob.type.includes("ogg") ? "ogg"
-        : audioBlob.type.includes("wav") ? "wav"
-        : audioBlob.type.includes("mpeg") ? "mp3" : "webm";
-      const formData = new FormData();
-      formData.append("file", audioBlob, `soninkegpt-utterance.${extension}`);
-      // Transmettre au moteur les formes soninkées du lexique actuellement chargé.
-      // La liste se met à jour avec le corpus : pas besoin de coder chaque nouveau mot à la main.
-      const lexiconHints = Array.isArray(state.entries)
-        ? [...new Set(state.entries.map((entry) => String(entry?.soninke || "").trim()).filter((word) => word && word.length <= 80))]
-        : [];
-      formData.append("vocabulary", lexiconHints.join(String.fromCharCode(10)).slice(0, 50000));
-      const response = await fetch(`${apiBase}/api/process-voice`, {
-        method: "POST",
-        body: formData,
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.detail || "transcription_failed");
-      const serverTranscript = String(payload.text || "").trim();
-      if (serverTranscript) cleanText = serverTranscript;
-      if (cleanText) {
-        const input = $("#message-input");
-        if (input) {
-          input.value = cleanText;
-          autoResize(input);
-          updateSendButton();
-        }
-        showVoiceStatus(
-          `Transcription : « ${cleanText} ». Vérifiez-la ; envoi de la question…`,
-          2200,
-          false
-        );
-      }
-    } catch (error) {
-      const detail = String(error?.message || "");
-      showVoiceStatus(
-        detail && !["audio_unavailable", "transcription_failed", "Failed to fetch"].includes(detail)
-          ? detail
-          : "La transcription serveur est indisponible. Vous pouvez saisir votre phrase au clavier.",
-        4200
-      );
+  const input = $("#message-input");
+  const setTranscript = (value) => {
+    if (input) {
+      input.value = value;
+      autoResize(input);
+      updateSendButton();
     }
+  };
+  const sendTranscriptToChat = (value) => {
+    setTranscript(value);
+    showVoiceStatus("Transcription : « " + value + " »", 2600, false);
+    submitMessage(value, { voiceNoteUrl, forceVoiceReply: true });
+  };
+
+  // Préserver une transcription déjà obtenue même si MediaRecorder ou l'API
+  // vocale n'a pas fourni de Blob exploitable.
+  if (!audioBlob || !audioBlob.size || !apiBase) {
+    if (cleanTranscript) {
+      sendTranscriptToChat(cleanTranscript);
+      return;
+    }
+    showVoiceStatus(
+      "Aucun enregistrement audio disponible. Réessayez ou écrivez votre message.",
+      4200
+    );
+    return;
   }
 
-  if (cleanText) {
-    submitMessage(cleanText, { forceVoiceReply: true, voiceNoteUrl });
-  } else if (voiceNoteUrl) {
-    sendRecordedVoiceMessage(voiceNoteUrl);
-  } else {
-    showVoiceStatus("Aucun son détecté. Parlez près du micro ou écrivez votre question.", 3200);
+  try {
+    showVoiceStatus("Transcription et vérification du lexique en cours…", 0, false);
+    const mime = audioBlob.type || "audio/webm";
+    const extension = mime.includes("mp4") ? "m4a"
+      : mime.includes("ogg") ? "ogg"
+      : mime.includes("wav") ? "wav" : "webm";
+    const formData = new FormData();
+    formData.append("file", audioBlob, "soninkegpt-utterance." + extension);
+    const language = ["snk", "fr", "en"].includes(window.SONINKEGPT_VOICE_LANGUAGE)
+      ? window.SONINKEGPT_VOICE_LANGUAGE : "snk";
+    formData.append("language", language);
+    const response = await fetch(apiBase + "/api/voice", {
+      method: "POST",
+      body: formData
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.detail || "Le service vocal est indisponible.");
+    const cleanText = String(payload.transcript || "").trim();
+    if (!cleanText) throw new Error("Aucune transcription obtenue.");
+    setTranscript(cleanText);
+    showVoiceStatus("Transcription : « " + cleanText + " »", 2600, false);
+
+    // Une correspondance exacte validée peut fournir une réponse déjà vérifiée.
+    // Sinon, transmettre la transcription au chat normal : une phrase ou une
+    // question ne doit pas être rejetée parce qu'elle n'est pas un mot isolé.
+    const groundedAnswer = String(payload.answer || "").trim();
+    if (payload.corpus_verified === true && groundedAnswer) {
+      let answer = groundedAnswer;
+      if (Array.isArray(payload.matches) && payload.matches.length) {
+        answer += "\n\n**Formes attestées retrouvées :**\n";
+        answer += payload.matches.map((item) =>
+          "- " + String(item.word || "") + " : " + String(item.gloss || "")
+        ).join("\n");
+      }
+      submitMessage(cleanText, {
+        precomputedAnswer: answer,
+        voiceNoteUrl,
+        forceVoiceReply: false
+      });
+    } else {
+      submitMessage(cleanText, { voiceNoteUrl, forceVoiceReply: true });
+    }
+  } catch (error) {
+    console.error("SoninkeGPT voice error:", error);
+    if (cleanTranscript) {
+      sendTranscriptToChat(cleanTranscript);
+      return;
+    }
+    showVoiceStatus(
+      String(error && error.message || "La transcription serveur a échoué. Vous pouvez saisir votre message au clavier."),
+      5000
+    );
   }
 }
 
@@ -1331,7 +1355,7 @@ async function startListening() {
   // Quand l’API serveur est configurée, ne pas laisser la reconnaissance du navigateur
   // (forcée en fr-FR) afficher/valider une transcription française à la place du soninké.
   // On enregistre l’audio puis on confie la transcription au backend.
-  const serverApiBase = String(window.SONINKEGPT_API_BASE || "").trim();
+  const serverApiBase = getConversationalApiBase();
   const SR = serverApiBase ? null : getSpeechRecognition();
   if (SR && state.listening) {
     try {
@@ -3835,27 +3859,31 @@ function buildLocalCorpusContext(query) {
         : record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE";
       lines.push(attestationLabel + " | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
-        " | Score: " + score + " | Statut: forme validée par le référent, sens non renseigné" +
-        (record.notes ? " | Note/paradigme source: " + record.notes : ""));
+        " | Score: " + score + " | Validation: confirmée dans le corpus, sens non renseigné" +
+        (record.notes ? " | Note linguistique: " + record.notes : ""));
       sources.push({ type: record.type, id: record.id, label: record.soninke + (record.continuation ? " — " + record.continuation : ""), status: "forme validée ; traduction non fournie" });
       continue;
     }
-    lines.push(record.type.toUpperCase() + " VALIDÉ PAR LE RÉFÉRENT | Soninké: " + record.soninke +
+    lines.push(record.type.toUpperCase() + " | Soninké: " + record.soninke +
       " | Français: " + record.french + " | Score: " + score +
-      " | Statut: validé par le référent | Notes: " + (record.notes || "aucune"));
+      " | Validation: confirmée dans le corpus" +
+      (record.notes ? " | Note linguistique: " + record.notes : ""));
     sources.push({ type: record.type, id: record.id, label: record.soninke + " — " + record.french, status: "validé par le référent" });
   }
   for (const { sample, score } of sampleMatches) {
-    lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
+    const rawSampleStatus = String(sample.project_status || sample.status || "");
+    const sampleValidation = /valide_par_referent|validated_by_referent/i.test(rawSampleStatus)
+      ? "validé par le référent"
+      : isSamplePending(sample) ? "à vérifier" : "statut conservé";
+    lines.push("PHRASE/EXEMPLE | Soninké: " + (sample.soninke || "") +
       " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
-      " | Statut source: " + (sample.project_status || "non renseigné") +
-      " | Provenance: " + (sample.source || "non renseignée"));
+      " | Validation: " + sampleValidation);
     sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
-      " | Note/provenance: " + (phrase.note || "non renseignée"));
+      " | Validation: " + (isPhrasebookPending(phrase) ? "à vérifier" : "statut conservé"));
     sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
   }
   // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
@@ -3870,22 +3898,32 @@ function buildLocalCorpusContext(query) {
   for (const { audio, score } of audioMatches) {
     lines.push("AUDIO LIÉ À UNE FORME | Soninké: " + audio.text +
       " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
-      " | URL: " + audio.url + " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
+      " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
       " | Statut de prononciation: " + (audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné") +
       " | Score de recherche: " + score +
       " | Règle: l'audio atteste seulement la prononciation, pas la traduction.");
     sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
   }
   for (const { entry, score } of entryMatches) {
-    const status = String(entry.statut || "statut non renseigné");
+    const rawEntryStatus = String(entry.statut || "");
+    const normalizedEntryStatus = normalizeWord(rawEntryStatus);
+    const status = normalizedEntryStatus.includes("valide_par_referent") ||
+      normalizedEntryStatus.includes("valide par le referent") ||
+      normalizedEntryStatus.includes("fourni_par_referent")
+      ? "validé par le référent"
+      : normalizedEntryStatus.startsWith("valide")
+        ? "validé"
+        : normalizedEntryStatus.includes("concilier")
+          ? "à concilier"
+          : normalizedEntryStatus.includes("clarifier")
+            ? "à clarifier"
+            : isEntryPending(entry) ? "à vérifier" : "statut conservé";
     lines.push("LEXIQUE | Soninké: " + entry.soninke + " | Français: " + entry.francais +
-      " | Score de recherche: " + score + " | Statut: " + status +
+      " | Score de recherche: " + score + " | Validation: " + status +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
-      " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
-      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : "") +
-      (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
+      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
@@ -3931,20 +3969,12 @@ async function generateConversationResponse(message, conversation) {
         mode,
         history,
         corpus_context: retrieved.context,
-        sources: retrieved.sources,
         web_search: mode === "culture_history"
       })
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
-    if (Array.isArray(payload.web_sources) && payload.web_sources.length) {
-      const links = payload.web_sources
-        .filter((source) => source && /^https?:\/\//i.test(String(source.url || "")))
-        .slice(0, 5)
-        .map((source) => "- [" + String(source.title || source.url).replace(/[\[\]]/g, "") + "](" + String(source.url) + ")");
-      if (links.length) answer += "\n\n**Sources Web :**\n" + links.join("\n");
-    }
     if (payload.warning) answer += "\n\n*Précaution : " + String(payload.warning) + "*";
     return answer;
   } catch {
@@ -4007,7 +4037,10 @@ async function sendMessage(text, opts = {}) {
     try { await state.dataReady; } catch {}
   }
 
-  const response = await generateConversationResponse(cleanText, conv);
+  // Une réponse pré-calculée par /api/voice doit être affichée telle quelle :
+  // ne pas la remplacer par un second appel au chat général.
+  const response = String(opts.precomputedAnswer || "").trim() ||
+    await generateConversationResponse(cleanText, conv);
   const pendingSession = { conv, fullText: response, messageCreated: false, timer: null };
   state.activeStream = pendingSession;
 
