@@ -96,11 +96,16 @@ async function getAvailablePort() {
       console.error("An Dutu startup diagnostics:", JSON.stringify({ diagnostics, pageErrors }, null, 2));
       throw error;
     }
-    const initialState = await step("initialisation", () => page.evaluate(() => ({
-      initialized: Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn")),
-      categoryCount: document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length,
-      timelineCount: document.querySelectorAll("#an-dutu-timeline li").length
-    })));
+    const initialState = await step("initialisation", () => page.evaluate(() => {
+      console.info("AN_DUTU_EVAL_BEGIN");
+      const initialized = Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"));
+      console.info("AN_DUTU_EVAL_MARKUP", initialized);
+      const categoryCount = document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length;
+      console.info("AN_DUTU_EVAL_CATEGORIES", categoryCount);
+      const timelineCount = document.querySelectorAll("#an-dutu-timeline li").length;
+      console.info("AN_DUTU_EVAL_TIMELINE", timelineCount);
+      return { initialized, categoryCount, timelineCount };
+    }));
     assert.equal(initialState.initialized, true, "Le module An Dutu doit être initialisé.");
     assert.equal(initialState.categoryCount, 4, "Les quatre catégories doivent être présentes.");
     assert.equal(initialState.timelineCount, 7, "Les sept étapes de la frise doivent être présentes.");
