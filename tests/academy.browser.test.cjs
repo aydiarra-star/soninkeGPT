@@ -26,17 +26,13 @@ const { spawn } = require("node:child_process");
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
     await page.goto(baseURL, { waitUntil: "domcontentloaded" });
-    const triggerDispatched = await page.evaluate(() => {
-      const button = document.querySelector("#academy-btn");
-      if (!button) return false;
-      button.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return true;
-    });
-    assert.equal(triggerDispatched, true, "Le déclencheur Académie doit exister dans le DOM.");
-    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), { timeout: 5000 });
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").click();
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     const modal = page.locator("#academy-modal");
     await modal.waitFor({ state: "visible" });
-    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "false");
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "false", null, { timeout: 5000 });
     assert.equal(await modal.locator("[data-academy-level]").count(), 5);
     for (const level of ["debutant", "elementaire", "intermediaire", "avance", "maitrise"]) {
       await modal.locator(`[data-academy-level="${level}"]`).click();
@@ -47,12 +43,14 @@ const { spawn } = require("node:child_process");
     }
     await modal.locator('[data-academy-level="debutant"]').click();
     await page.locator("#academy-close").click();
-    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true");
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false");
-    await page.locator("#academy-btn").dispatchEvent("click");
+    await page.locator("#menu-btn").click();
+    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
+    await page.locator("#academy-btn").click();
     await modal.waitFor({ state: "visible" });
     await modal.click({ position: { x: 3, y: 3 } });
-    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true");
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.deepEqual(pageErrors, [], "Aucune exception JavaScript ne doit survenir pendant le parcours.");
     console.log("Academy Chromium mobile smoke: OK (open, five levels, close, reopen, backdrop close).");
   } finally {
