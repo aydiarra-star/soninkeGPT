@@ -662,12 +662,15 @@
     for (const entry of Array.isArray(entries) ? entries : []) {
       const form = String(entry && (entry.soninke || entry.snk) || "").trim();
       const french = String(entry && (entry.francais || entry.fr) || "").trim();
-      if (!form || !french || seen.has(key(form)) || !academyEntryStatusEligible(entry)) continue;
+      const identity = key(form) + "|" + key(french);
+      if (!form || !french || seen.has(identity) || !academyEntryStatusEligible(entry)) continue;
       if (typeof attest === "function") {
         const proof = attest(form);
         if (!proof || Number(proof.rank) < 3 || proof.level === "review" || proof.level === "unknown" || proof.level === "excluded") continue;
       }
-      seen.add(key(form));
+      // Dédupliquer uniquement les répétitions forme + sens strictement identiques.
+      // Un même lemme portant plusieurs sens validés doit rester visible dans l'Académie.
+      seen.add(identity);
       eligible.push({
         form, french, category: String(entry.categorie || "vocabulaire"),
         level: classifyEntry(entry), source: "corpus"

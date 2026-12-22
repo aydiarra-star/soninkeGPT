@@ -19,7 +19,18 @@ assert(lessons[0].items.some(item => item.form === "ji"), "Les formes courtes at
 assert(!lessons.flatMap(lesson => lesson.items).some(item => item.form === "mot-a-verifier"),
   "Une forme à vérifier ne doit pas être enseignée comme acquise");
 assert.equal(lessons.flatMap(lesson => lesson.items).filter(item => item.form === "ji").length, 1,
-  "Les doublons lexicaux doivent être éliminés");
+  "Les répétitions du même lemme et du même sens doivent être éliminées");
+
+const homonymLessons = academy.buildLessons([
+  { soninke: "taga", francais: "bâtir", categorie: "verbe", statut: "valide_par_referent_linguistique" },
+  { soninke: "taga", francais: "construire", categorie: "verbe", statut: "valide_par_referent_linguistique" },
+  { soninke: "taga", francais: "bâtir", categorie: "verbe", statut: "valide_par_referent_linguistique" }
+], proof);
+assert.deepEqual(
+  homonymLessons.flatMap(lesson => lesson.items).filter(item => item.form === "taga").map(item => item.french),
+  ["bâtir", "construire"],
+  "L'Académie doit conserver les sens distincts d'un homonyme et dédupliquer seulement les répétitions identiques."
+);
 assert.equal(academy.gradeAnswer(" Eau ", "eau"), true);
 assert.equal(academy.gradeAnswer("eaux", "eau"), false);
 assert.equal(academy.audioCoverage("mot", () => false, () => false, () => false), "indisponible");
