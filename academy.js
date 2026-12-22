@@ -1427,7 +1427,13 @@
       if (event.target === modal) closeAcademy();
     });
     modal?.addEventListener("keydown", event => {
-      if (event.key !== "Tab" || !modal.classList.contains("visible")) return;
+      if (!modal.classList.contains("visible")) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeAcademy();
+        return;
+      }
+      if (event.key !== "Tab") return;
       const focusable = Array.from(modal.querySelectorAll(
         'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
       )).filter(element => !element.closest("[hidden]") && element.getAttribute("aria-hidden") !== "true");
