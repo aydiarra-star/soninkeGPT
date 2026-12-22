@@ -205,7 +205,7 @@ async function getAvailablePort() {
       await page.waitForFunction(id => {
         const row = [...document.querySelectorAll("#an-dutu-contribution-list [data-an-dutu-item]")]
           .find(item => item.dataset.anDutuItem === id);
-        return row?.querySelector("[data-an-dutu-media-status]")?.textContent.includes("Média enregistré")
+        return row?.querySelector("[data-an-dutu-media-status]")?.textContent.includes("enregistré localement")
           && Boolean(row.querySelector("[data-an-dutu-media-preview] img"));
       }, mediaRecordId, { timeout: 10000 });
     });
