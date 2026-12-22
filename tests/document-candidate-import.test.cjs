@@ -30,6 +30,10 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Aucune entrée documentaire ne doit être promue automatiquement');
   assert.equal(rows.filter(row => row.categorie === 'expression_devinette').length, 3,
     'Les trois devinettes du document doivent être présentes');
+  const restoredProverbs = rows.filter(row => /^DOC18-048[789]$/.test(row.id));
+  assert.equal(restoredProverbs.length, 3, 'Les trois proverbes documentaires restaurés doivent être présents');
+  assert(restoredProverbs.every(row => row.categorie === 'expression_proverbe' && /candidat_document_a_verifier/.test(row.statut)),
+    'Les trois proverbes restaurés doivent rester candidats à vérifier');
   assert.equal(rows.filter(row => row.categorie === 'expression_proverbe').length, 32,
     'Les 32 proverbes/citations uniques des pages 18 et 22 doivent être conservés');
   for (const [id, soninke, francais] of [
@@ -81,6 +85,14 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'La recherche exacte doit exposer le statut candidat');
   assert.equal(evaluate("attestationOf(\"N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?\").level"), 'review',
     'La troisième devinette restaurée doit rester candidate');
+  const proverbQuery = "Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya";
+  const proverbMatches = evaluate('lookupTerm(' + JSON.stringify(proverbQuery) + ').exact');
+  assert(proverbMatches.some(entry => entry.soninke === proverbQuery && /candidat_document_a_verifier/.test(entry.statut)),
+    'Le proverbe restauré doit être retrouvable par sa forme exacte sans être promu');
+  const proverbFrench = "Celui qui n'aime pas les nœuds de corde ne doit pas porter un sac de nœuds";
+  assert(evaluate('lookupTerm(' + JSON.stringify(proverbFrench) + ').exact')
+    .some(entry => entry.soninke === proverbQuery),
+    'Le proverbe restauré doit être retrouvable par son explication française');
   const display = evaluate("formatEntryBullet(lookupTerm('faŋŋume').exact.find(entry => entry.soninke === 'faŋŋume'))");
   assert(/à vérifier/.test(display), 'L’affichage doit signaler explicitement la vérification requise');
   console.log('Document import passed: 489 candidate records, 32 proverbs/citations, 3 riddles, searchable index, and review-only attestation.');
