@@ -3870,15 +3870,16 @@ function buildLocalCorpusContext(query) {
   }
   for (const { entry, score } of entryMatches) {
     const rawEntryStatus = String(entry.statut || "");
-    const status = /valide_par_referent|fourni_par_referent/i.test(rawEntryStatus)
+    const normalizedEntryStatus = normalizeWord(rawEntryStatus);
+    const status = /valide[_\\s]+par[_\\s]+referent|fourni[_\\s]+par[_\\s]+referent/.test(normalizedEntryStatus)
       ? "validé par le référent"
-      : /\bvalid[eé]\b/i.test(rawEntryStatus)
+      : /^valide(?:\\s|$)/.test(normalizedEntryStatus)
         ? "validé"
-        : /a_concilier|concilier/i.test(rawEntryStatus)
-        ? "à concilier"
-        : /a_clarifier/i.test(rawEntryStatus)
-          ? "à clarifier"
-          : isEntryPending(entry) ? "à vérifier" : "statut conservé";
+        : /a_concilier|concilier/.test(normalizedEntryStatus)
+          ? "à concilier"
+          : /a_clarifier/.test(normalizedEntryStatus)
+            ? "à clarifier"
+            : isEntryPending(entry) ? "à vérifier" : "statut conservé";
     lines.push("LEXIQUE | Soninké: " + entry.soninke + " | Français: " + entry.francais +
       " | Score de recherche: " + score + " | Validation: " + status +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
