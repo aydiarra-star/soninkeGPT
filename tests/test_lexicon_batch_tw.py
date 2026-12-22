@@ -50,6 +50,24 @@ class ApprovedTWBatchTests(unittest.TestCase):
         self.assertEqual(long_life["variantes"], "i,")
         self.assertEqual(next(row for row in rows if row["soninke"] == "Ta")["variantes"], "a, taanu")
 
+    def test_strict_duplicate_audit_preserves_distinct_homonyms(self):
+        import subprocess
+        import sys
+
+        result = subprocess.run(
+            [sys.executable, "scripts/check_doublons_lexique.py", "--strict"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn("homonymes conservés", result.stdout)
+
+        rows = batch_rows()
+        waxe = [row["francais"] for row in rows if row["soninke"] == "Waxe"]
+        self.assertEqual(waxe, ["Folie", "S'affoler, devenir fou"])
+
     def test_tinne_updates_existing_validated_list_without_duplicate(self):
         with LEXICON.open(encoding="utf-8", newline="") as stream:
             base_rows = list(csv.DictReader(stream, delimiter=";"))
