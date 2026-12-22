@@ -4641,6 +4641,7 @@ async function loadAllData() {
   // Index lexical keys while entries are added. Repeated linear scans here
   // made startup quadratic as the validated corpus grew.
   const entriesByLexicalKey = new Map();
+  const entriesByHeadword = new Map();
   const findEntryByLexicalKey = (key) => entriesByLexicalKey.get(key) || null;
   const pushEntry = (entry, { checkVariants = true, allowHomonyms = false } = {}) => {
     const snk = String(entry.soninke || "").trim();
@@ -4654,28 +4655,57 @@ async function loadAllData() {
     const normalizedEntry = { ...entry, soninke: snk, francais: fr };
     entries.push(normalizedEntry);
     if (!entriesByLexicalKey.has(snkKey)) entriesByLexicalKey.set(snkKey, normalizedEntry);
+    if (!entriesByHeadword.has(snkKey)) entriesByHeadword.set(snkKey, []);
+    entriesByHeadword.get(snkKey).push(normalizedEntry);
   };
 
-  // 1. Lexique principal de référence (dédoublonné et enrichi)
+  // 1. Lexique principal de référence.
+  // Une entrée explicitement validée ne doit pas être écartée parce qu'un
+  // candidat ou un autre sens du même lemme est déjà présent : fusionner le
+  // même sens, conserver séparément les acceptions distinctes.
+  const isExplicitlyValidatedLexicalStatus = (status) =>
+    /(?:^|[;|,])\\s*(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)\\s*(?:$|[;|,])/i.test(String(status || ""));
   for (const row of parseCSV(baseCsv, ";")) {
-    pushEntry(
-      {
-        id: row.id || uid(),
-        soninke: row.soninke,
-        francais: row.francais,
-        categorie: row.categorie,
-        source: row.source,
-        statut: row.statut,
-        variantes: row.variantes,
-        exemple_original: row.exemple_original,
-        definition: row.definition || "",
-        definitionStatut: row.definition_statut || "",
-        // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
-        synonymes_fr: row.synonymes_fr || "",
-        isCandidate: /a_verifier/i.test(row.statut || ""),
-      },
-      { checkVariants: false }
-    );
+    const incoming = {
+      id: row.id || uid(),
+      soninke: row.soninke,
+      francais: row.francais,
+      categorie: row.categorie,
+      source: row.source,
+      statut: row.statut,
+      variantes: row.variantes,
+      exemple_original: row.exemple_original,
+      definition: row.definition || "",
+      definitionStatut: row.definition_statut || "",
+      // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
+      synonymes_fr: row.synonymes_fr || "",
+      isCandidate: /a_verifier/i.test(row.statut || ""),
+    };
+    const lexicalKey = normalizeLexicalKey(incoming.soninke);
+    const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
+    if (isExplicitlyValidatedLexicalStatus(incoming.statut) && sameHeadword.length) {
+      const sameSense = sameHeadword.find((entry) =>
+        normalizeWord(entry.francais) === normalizeWord(incoming.francais)
+      );
+      if (sameSense) {
+        const mergedVariants = [
+          ...String(sameSense.variantes || "").split(/[;,|]/),
+          ...String(incoming.variantes || "").split(/[;,|]/),
+        ].map((value) => String(value || "").trim()).filter(Boolean);
+        const uniqueVariants = [...new Map(
+          mergedVariants.map((value) => [normalizeLexicalKey(value), value])
+        ).values()];
+        Object.assign(sameSense, incoming, {
+          id: sameSense.id || incoming.id,
+          variantes: uniqueVariants.join("; "),
+          isCandidate: false,
+        });
+      } else {
+        pushEntry(incoming, { checkVariants: false, allowHomonyms: true });
+      }
+    } else {
+      pushEntry(incoming, { checkVariants: false });
+    }
   }
   for (const e of entries) {
     for (const v of String(e.variantes || "").split(/[;,|]/)) {
