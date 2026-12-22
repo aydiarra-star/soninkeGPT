@@ -117,6 +117,12 @@
       story: String(value.story || "").trim().slice(0, 5000),
       place: String(value.place || "").trim().slice(0, 100),
       period: String(value.period || "").trim().slice(0, 100),
+      ingredients: String(value.ingredients || "").trim().slice(0, 1500),
+      preparation: String(value.preparation || "").trim().slice(0, 2500),
+      materials: String(value.materials || "").trim().slice(0, 1500),
+      technique: String(value.technique || "").trim().slice(0, 2500),
+      variants: String(value.variants || "").trim().slice(0, 1500),
+      context: String(value.context || "").trim().slice(0, 1000),
       consent: value.consent === true,
       publicationConsent: value.publicationConsent === true
     };
@@ -189,8 +195,12 @@
   function exportContributions(items) {
     const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
       id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
-      place: item.place, period: item.period, createdAt: String(item.createdAt || ""),
-      status: "brouillon-local", editorialReview: item.editorialReview === "revue-locale-declaree" ? "revue-locale-declaree" : "a-verifier", publicationAuthorized: item.publicationAuthorized === true, editorialReviewedAt: String(item.editorialReviewedAt || ""), publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
+      place: item.place, period: item.period, ingredients: item.ingredients, preparation: item.preparation,
+      materials: item.materials, technique: item.technique, variants: item.variants, context: item.context,
+      createdAt: String(item.createdAt || ""), status: "brouillon-local",
+      editorialReview: item.editorialReview === "revue-locale-declaree" ? "revue-locale-declaree" : "a-verifier",
+      publicationAuthorized: item.publicationAuthorized === true, editorialReviewedAt: String(item.editorialReviewedAt || ""),
+      publicationAuthorizedAt: String(item.publicationAuthorizedAt || ""), consent: true, publicationConsent: item.publicationConsent === true
     }));
     return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
   }
@@ -241,7 +251,16 @@
       '<label for="an-dutu-contribution-title">Titre</label><input id="an-dutu-contribution-title" maxlength="100" required>' +
       '<label for="an-dutu-contribution-place">Village, région ou communauté (facultatif)</label><input id="an-dutu-contribution-place" maxlength="100">' +
       '<label for="an-dutu-contribution-period">Époque ou génération (facultatif)</label><input id="an-dutu-contribution-period" maxlength="100">' +
-      '<label for="an-dutu-contribution-story">Votre témoignage</label><textarea id="an-dutu-contribution-story" rows="5" maxlength="5000" required></textarea>' +
+      '<label for="an-dutu-contribution-story">Votre témoignage ou description</label><textarea id="an-dutu-contribution-story" rows="5" maxlength="5000" required></textarea>' +
+      '<fieldset id="an-dutu-recipe-fields" hidden><legend>Fiche recette (facultative)</legend>' +
+      '<label for="an-dutu-ingredients">Ingrédients et quantités</label><textarea id="an-dutu-ingredients" rows="3" maxlength="1500"></textarea>' +
+      '<label for="an-dutu-preparation">Étapes de préparation</label><textarea id="an-dutu-preparation" rows="4" maxlength="2500"></textarea>' +
+      '<label for="an-dutu-recipe-variants">Variantes familiales ou locales</label><textarea id="an-dutu-recipe-variants" rows="3" maxlength="1500"></textarea></fieldset>' +
+      '<fieldset id="an-dutu-knowhow-fields" hidden><legend>Fiche savoir-faire (facultative)</legend>' +
+      '<label for="an-dutu-materials">Matériaux, outils ou ingrédients utilisés</label><textarea id="an-dutu-materials" rows="3" maxlength="1500"></textarea>' +
+      '<label for="an-dutu-technique">Gestes et étapes de réalisation</label><textarea id="an-dutu-technique" rows="4" maxlength="2500"></textarea>' +
+      '<label for="an-dutu-knowhow-variants">Variantes selon les familles ou les lieux</label><textarea id="an-dutu-knowhow-variants" rows="3" maxlength="1500"></textarea></fieldset>' +
+      '<label for="an-dutu-context">Contexte de transmission (facultatif)</label><textarea id="an-dutu-context" rows="2" maxlength="1000" placeholder="Occasion, personne qui transmet, contexte familial…"></textarea>' +
       '<label><input id="an-dutu-contribution-consent" type="checkbox" required> J’accepte d’enregistrer ce brouillon sur cet appareil.</label>' +
       '<label><input id="an-dutu-publication-consent" type="checkbox"> J’accepte que l’équipe me recontacte pour demander séparément une autorisation de publication.</label>' +
       '<p class="setting-info">Ne saisissez pas de coordonnées privées ni de secrets familiaux. La seconde case ne vaut pas autorisation de publication.</p>' + '<p class="setting-info" id="an-dutu-privacy-status" role="status" aria-live="polite">Vérification locale de confidentialité : aucun envoi n’est effectué.</p>' +
@@ -316,7 +335,19 @@
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
       if(list) list.innerHTML=renderContributionList(readContributions(storage));
+      function updateStructuredFields() {
+        const category=contributionNode.querySelector("#an-dutu-contribution-category").value;
+        const recipe=contributionNode.querySelector("#an-dutu-recipe-fields");
+        const knowhow=contributionNode.querySelector("#an-dutu-knowhow-fields");
+        if(recipe) recipe.hidden=category!=="recette";
+        if(knowhow) knowhow.hidden=!(category==="coiffure" || category==="artisanat");
+      }
+      updateStructuredFields();
       contributionNode.addEventListener("change", async event => {
+        if(event.target && event.target.id === "an-dutu-contribution-category") {
+          updateStructuredFields();
+          return;
+        }
         if(!event.target || event.target.id !== "an-dutu-import-file") return;
         const importInput=event.target, file=importInput.files && importInput.files[0];
         const status=contributionNode.querySelector("#an-dutu-import-status");
@@ -366,10 +397,18 @@
           if(!record)return;
           contributionNode.querySelector("#an-dutu-contribution-edit-id").value=record.id;
           contributionNode.querySelector("#an-dutu-contribution-category").value=record.category;
+          updateStructuredFields();
           contributionNode.querySelector("#an-dutu-contribution-title").value=record.title;
           contributionNode.querySelector("#an-dutu-contribution-place").value=record.place;
           contributionNode.querySelector("#an-dutu-contribution-period").value=record.period;
           contributionNode.querySelector("#an-dutu-contribution-story").value=record.story;
+          contributionNode.querySelector("#an-dutu-ingredients").value=record.ingredients || "";
+          contributionNode.querySelector("#an-dutu-preparation").value=record.preparation || "";
+          contributionNode.querySelector("#an-dutu-materials").value=record.materials || "";
+          contributionNode.querySelector("#an-dutu-technique").value=record.technique || "";
+          contributionNode.querySelector("#an-dutu-recipe-variants").value=record.category === "recette" ? (record.variants || "") : "";
+          contributionNode.querySelector("#an-dutu-knowhow-variants").value=record.category !== "recette" ? (record.variants || "") : "";
+          contributionNode.querySelector("#an-dutu-context").value=record.context || "";
           contributionNode.querySelector("#an-dutu-contribution-consent").checked=record.consent;
           contributionNode.querySelector("#an-dutu-publication-consent").checked=record.publicationConsent;
           contributionNode.querySelector("#an-dutu-contribution-title").focus();
@@ -397,6 +436,14 @@
           place:contributionNode.querySelector("#an-dutu-contribution-place").value,
           period:contributionNode.querySelector("#an-dutu-contribution-period").value,
           story:contributionNode.querySelector("#an-dutu-contribution-story").value,
+          ingredients:contributionNode.querySelector("#an-dutu-ingredients").value,
+          preparation:contributionNode.querySelector("#an-dutu-preparation").value,
+          materials:contributionNode.querySelector("#an-dutu-materials").value,
+          technique:contributionNode.querySelector("#an-dutu-technique").value,
+          variants:contributionNode.querySelector("#an-dutu-contribution-category").value === "recette"
+            ? contributionNode.querySelector("#an-dutu-recipe-variants").value
+            : contributionNode.querySelector("#an-dutu-knowhow-variants").value,
+          context:contributionNode.querySelector("#an-dutu-context").value,
           consent:contributionNode.querySelector("#an-dutu-contribution-consent").checked,
           publicationConsent:contributionNode.querySelector("#an-dutu-publication-consent").checked
         };
@@ -405,7 +452,7 @@
         const success=editId ? result.updated : result.saved;
         const status=contributionNode.querySelector("#an-dutu-contribution-status");
         if(status) status.textContent=success ? (editId ? "Brouillon modifié sur cet appareil. Il reste non publié." : "Brouillon enregistré sur cet appareil. Il n’a pas été transmis ni publié.") : result.errors.join(" ");
-        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";if(list)list.innerHTML=renderContributionList(readContributions(storage));}
+        if(success){event.target.reset();contributionNode.querySelector("#an-dutu-contribution-edit-id").value="";updateStructuredFields();if(list)list.innerHTML=renderContributionList(readContributions(storage));}
       });
     }
 
