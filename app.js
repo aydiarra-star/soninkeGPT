@@ -5434,8 +5434,9 @@ async function init() {
     // Le corpus est chargé : rafraîchir les statuts de validation affichés
     renderFavorites();
     console.info("SONINKEGPT_TRACE init:after-favorites");
-    renderMessages();
-    console.info("SONINKEGPT_TRACE init:after-messages");
+    // Messages were already rendered before corpus loading; do not rebuild
+    // the entire conversation DOM on corpus completion. This keeps the mobile
+    // interface responsive while preserving the initial conversation view.
     if (document.documentElement) document.documentElement.dataset.corpusReady = "true";
   } catch (error) {
     if (document.documentElement) document.documentElement.dataset.corpusReady = "error";
