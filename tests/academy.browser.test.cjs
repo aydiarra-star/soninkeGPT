@@ -31,10 +31,12 @@ const { spawn } = require("node:child_process");
     await page.locator("#academy-btn").click();
     const opened = await page.evaluate(() => ({
       triggerExists: Boolean(document.querySelector("#academy-btn")),
-      sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open"))
+      sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")),
+      menuExpanded: document.querySelector("#menu-btn")?.getAttribute("aria-expanded")
     }));
     assert.equal(opened.triggerExists, true, "Le déclencheur Académie doit exister.");
-    assert.equal(opened.sidebarOpen, true, "Le menu mobile doit être ouvert avant de sélectionner l'Académie.");
+    assert.equal(opened.sidebarOpen, false, "Le panneau Académie doit refermer le menu mobile.");
+    assert.equal(opened.menuExpanded, "false", "L'état ARIA du menu doit être refermé avec le panneau.");
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     const modal = page.locator("#academy-modal");
     await modal.waitFor({ state: "visible" });
