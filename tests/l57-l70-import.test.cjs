@@ -49,11 +49,17 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       const sameGloss = rowGlossParts.every(part =>
         glosses.some(gloss => gloss === part || gloss.includes(part) || part.includes(gloss))
       );
-      return sameForm && sameGloss;
+      return sameForm && sameGloss && !entry.isCandidate &&
+        /valide_par_referent/i.test(entry.statut || "");
     });
-    assert(found && !found.isCandidate,
+    assert(found,
       'Une entrée validée L57-L70 doit être chargée comme validée : ' + row.soninke + ' — ' + row.francais);
   }
+
+  const taaxaadeTop = evaluate("lookupTerm('taaxaade').exact[0]");
+  assert(taaxaadeTop && !taaxaadeTop.isCandidate &&
+    /valide_par_referent/i.test(taaxaadeTop.statut || ""),
+    'La forme validée doit être prioritaire sur une entrée externe candidate homographe');
 
   for (const [form, gloss] of [
     ['taane', 'Enclume'],
