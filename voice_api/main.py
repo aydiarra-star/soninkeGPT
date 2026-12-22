@@ -495,18 +495,18 @@ async def voice(file: UploadFile = File(...), language: Literal["snk", "fr", "en
             "matches": [], "audio_url": None, "corpus_verified": False, "language": language,
         }
 
-    context = "\\n".join(
-        f"Forme attestée : {item['word']}\\nGlose enregistrée : {item['gloss']}\\n"
-        f"Statut lexical : {item['attestation_status']}\\nSource : {item['source'] or 'non renseignée'}"
+    context = "\n".join(
+        f"Forme attestée : {item['word']}\nGlose enregistrée : {item['gloss']}\n"
+        f"Statut lexical : {item['attestation_status']}\nSource : {item['source'] or 'non renseignée'}"
         for item in matches
     )
     api_key = os.getenv("GROQ_API_KEY", "").strip()
     if not api_key:
         raise HTTPException(status_code=503, detail="GROQ_API_KEY n'est pas configurée.")
     messages = [
-        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\\n\\nENTRÉES VALIDÉES DU CORPUS :\\n" + context},
+        {"role": "system", "content": VOICE_SYSTEM_PROMPT + "\n\nENTRÉES VALIDÉES DU CORPUS :\n" + context},
         {"role": "user", "content": "Transcription reconnue : " + transcript +
-         "\\nExplique uniquement ce que ces attestations permettent réellement de confirmer."},
+         "\nExplique uniquement ce que ces attestations permettent réellement de confirmer."},
     ]
     try:
         result = OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1").chat.completions.create(
