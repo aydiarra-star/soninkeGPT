@@ -133,23 +133,29 @@ async function getAvailablePort() {
         diagnostics.cdpError = cdpError.message;
       }
       // Isoler le script qui monopolise éventuellement le thread principal.
-      for (const mode of ["app-only", "all-scripts"]) {
+      const scriptProbes = [
+        ["app-only", "**/app.js*"],
+        ["academy", "**/academy.js*"],
+        ["academy-assessment", "**/academy-assessment.js*"],
+        ["academy-practice", "**/academy-practice.js*"],
+        ["an-dutu", "**/an-dutu.js*"],
+        ["an-dutu-media", "**/an-dutu-media.js*"],
+        ["all-scripts", "**/*.js*"]
+      ];
+      for (const [mode, blockedScript] of scriptProbes) {
         let probe;
         try {
           probe = await browser.newPage({ viewport: { width: 390, height: 844 } });
-          if (mode === "app-only") {
-            await probe.route("**/app.js*", route => route.abort());
-          } else {
-            await probe.route("**/*.js*", route => route.abort());
-          }
-          await probe.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 15000 });
-          const result = await withTimeout(probe.evaluate(() => ({
-            readyState: document.readyState,
-            messageInput: Boolean(document.querySelector("#message-input")),
-            anDutuButton: Boolean(document.querySelector("#an-dutu-btn")),
-            scriptCount: document.scripts.length
-          })), 5000, mode + " markup probe");
-          diagnostics[mode] = result;
+          await probe.route(blockedScript, route => route.abort());
+          await probe.goto(baseURL, { waitUntil: "commit", timeout: 8000 });
+          await probe.waitForLoadState("domcontentloaded", { timeout: 2500 }).catch(() => {});
+          const cdpProbe = await probe.context().newCDPSession(probe);
+          await cdpProbe.send("DOM.enable");
+          const { root } = await cdpProbe.send("DOM.getDocument", { depth: -1 });
+          const input = await cdpProbe.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#message-input" });
+          const anButton = await cdpProbe.send("DOM.querySelector", { nodeId: root.nodeId, selector: "#an-dutu-btn" });
+          diagnostics[mode] = { messageInputNodeId: input.nodeId, anDutuButtonNodeId: anButton.nodeId };
+          await cdpProbe.detach();
         } catch (probeError) {
           diagnostics[mode] = { error: probeError.message };
         } finally {
