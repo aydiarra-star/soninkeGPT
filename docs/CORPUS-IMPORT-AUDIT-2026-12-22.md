@@ -24,7 +24,9 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 - `taballe` : un seul instrument, avec deux usages documentés.
 - `timi` : « sentir » et « jouer d'un instrument » restent deux sens distincts.
 - `tanpi` : « se fatiguer » et « être fatigué » restent tous deux accessibles.
-- `betu`, `boore` et `buusu` conservent leurs sens multiples sans écrasement.
+- Les sens confirmés `xobo` = acheter, `gaga` = vendre, `bange` (naître/éclater/créer) et `bagandi` (engendrer/aider à mettre bas/faire sortir) sont indexés sans écraser les autres formes.
+- `betu` (suivre), `boore` (se déshabiller / tourterelle-pigeon) et `buusu` (effeuiller / tirer vers dehors) conservent leurs sens multiples sans écrasement.
+- `barama` (marmite), `bera` (place de village), `taballe` (même instrument, deux usages) et les deux emplois de `tanpi` sont conservés.
 - `xobo` = acheter ; `gaga` = vendre.
 - Les 69 formes du lot du 18/12 restent consultables comme candidates, notamment les expressions de salutations et les formes proches à arbitrer (`saxufo/suxufo`, `faaba-tugunne`, `maharaba`, `mba`).
 - Les variantes régionales `bundanne/bundanŋe`, `xarallenme/xarallenma`, `xaranne/xaranŋe`, `xarannaana/xaranŋaana`, `gacce/gace` et `gaga/gage` restent liées sans imposer une graphie unique.
