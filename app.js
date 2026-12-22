@@ -4799,6 +4799,7 @@ async function loadAllData() {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
+    const incomingGloss = normalizeWord(francais);
     const validated = /^(?:valide_par_referent|valide_par_referent_linguistique)$/i
       .test(String(row.validation_status || "").trim());
     const key = normalizeLexicalKey(soninke);
