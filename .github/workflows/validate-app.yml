@@ -34,6 +34,7 @@ on:
       - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
+      - "tests/approved-lexicon-recall-audit.test.cjs"
       - "app.js"
       - "index.html"
       - "voice-config.js"
