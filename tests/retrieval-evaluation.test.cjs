@@ -42,6 +42,14 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const tangi = evaluate('lookupTerm("Tangi").exact').find(entry => entry.francais.toLocaleLowerCase("fr") === "pêcher");
   assert(tangi && !tangi.isCandidate && /valide_par_referent_linguistique/.test(tangi.statut),
     "La validation de Tangi doit promouvoir le même sens candidat sans le perdre");
+  const approvedTWEntries = evaluate('state.entries.filter(entry => String(entry.source || "").includes("Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"))');
+  assert.equal(approvedTWEntries.length, 122,
+    "Les 122 entrées T–W avec glose doivent être chargées dans le lexique consultable");
+  for (const entry of approvedTWEntries) {
+    const exact = evaluate('lookupTerm(' + JSON.stringify(entry.soninke) + ').exact');
+    assert(exact.some(result => result.id === entry.id),
+      "La forme soninkée T–W doit retrouver son entrée validée : " + entry.id + " (" + entry.soninke + ")");
+  }
   for (const query of ['visage', 'Giya', 'baobab', 'kiide']) {
     assert.equal(evaluate('inferConversationalMode(' + JSON.stringify(query) + ')'), 'general',
       'Une requête courte doit accéder au mode conversationnel : ' + query);
