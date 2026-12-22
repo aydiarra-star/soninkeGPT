@@ -14,6 +14,7 @@ on:
       - "academy-practice.js"
       - "an-dutu.js"
       - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
@@ -54,7 +55,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout main
+      - name: Checkout pull request revision
         uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -71,6 +72,7 @@ jobs:
           node --check tests/academy-practice.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/academy.test.cjs
+          node --check tests/an-dutu-restore-browser.test.cjs
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
@@ -92,3 +94,15 @@ jobs:
           grep -q 'src="academy.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
+
+      - name: Run An Dutu restore browser test
+        if: ${{ hashFiles('tests/an-dutu-restore-browser.test.cjs') != '' }}
+        timeout-minutes: 5
+        run: |
+          npm init -y
+          npm install --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/an-dutu-restore-browser.test.cjs
