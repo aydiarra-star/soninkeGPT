@@ -4653,7 +4653,7 @@ async function loadAllData() {
   // candidat ou un autre sens du même lemme est déjà présent : fusionner le
   // même sens, conserver séparément les acceptions distinctes.
   const isExplicitlyValidatedLexicalStatus = (status) =>
-    /(?:^|[;|,])\\s*(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)\\s*(?:$|[;|,])/i.test(String(status || ""));
+    /(?:^|[;|,])\s*(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)\s*(?:$|[;|,])/i.test(String(status || ""));
   for (const row of parseCSV(baseCsv, ";")) {
     const incoming = {
       id: row.id || uid(),
