@@ -52,6 +52,11 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(evaluate('lookupTerm("apprenti").exact').some(entry => entry.soninke === 'xarallenma'),
     'Les gloses françaises explicitement fournies doivent être recherchables');
   const entries = evaluate('state.entries');
+  for (const row of rows) {
+    const result = evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact');
+    assert(result.length > 0,
+      'Chaque forme du document doit être retrouvable par sa graphie exacte : ' + row.soninke);
+  }
   const searchable = entries.filter(entry => String(entry.source || '').startsWith('Mots soninké.docx — '));
   assert(searchable.length >= 400, 'Les candidats du document doivent être chargés dans l’index applicatif');
   assert(searchable.some(entry => entry.soninke === 'faŋŋume'),
