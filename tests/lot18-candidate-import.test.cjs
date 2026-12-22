@@ -30,14 +30,30 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 
   await evaluate('loadAllData()');
   const entries = evaluate('state.entries');
+  const norm = value => evaluate('normalizeWord(' + JSON.stringify(value) + ')');
   for (const row of rows) {
-    const entry = entries.find(item => item.id === row.candidate_id);
-    assert(entry && entry.isCandidate && entry.statut === 'a_verifier',
-      'La forme doit être indexée comme candidate : ' + row.soninke);
-    assert(evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact').some(item => item.id === row.candidate_id),
-      'La recherche exacte doit retrouver la forme candidate : ' + row.soninke);
-    assert.equal(evaluate('attestationOf(' + JSON.stringify(row.soninke) + ').level'), 'review',
-      'La forme non validée doit rester à vérifier : ' + row.soninke);
+    const imported = entries.find(item => item.id === row.candidate_id);
+    const exactExisting = entries.find(item =>
+      evaluate('normalizeLexicalKey(' + JSON.stringify(item.soninke) + ')') ===
+        evaluate('normalizeLexicalKey(' + JSON.stringify(row.soninke) + ')') &&
+      norm(item.francais) === norm(row.francais)
+    );
+    const entry = imported || exactExisting;
+    assert(entry, 'La forme doit être indexée, sans dupliquer un sens déjà présent : ' + row.soninke);
+    if (imported) {
+      assert(imported.isCandidate && imported.statut === 'a_verifier',
+        'Une nouvelle forme non validée doit rester candidate : ' + row.soninke);
+    }
+    const result = evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact');
+    assert(result.some(item =>
+      evaluate('normalizeLexicalKey(' + JSON.stringify(item.soninke) + ')') ===
+        evaluate('normalizeLexicalKey(' + JSON.stringify(row.soninke) + ')') &&
+      norm(item.francais) === norm(row.francais)
+    ), 'La recherche exacte doit retrouver le mot et son sens : ' + row.soninke);
+    if (imported) {
+      assert.equal(evaluate('attestationOf(' + JSON.stringify(row.soninke) + ').level'), 'review',
+        'La forme non validée doit rester à vérifier : ' + row.soninke);
+    }
   }
 
   assert.equal(evaluate("attestationOf('saxufo').level"), 'review',
