@@ -51,7 +51,7 @@ async function getAvailablePort() {
     page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
-    page.on("console", message => { if (message.text().includes("AN_DUTU_OPEN")) console.log("An Dutu browser trace:", message.text()); });
+    page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
     await step("chargement", () => page.goto(baseURL, { waitUntil: "load" }));
     const initialState = await step("initialisation", () => page.evaluate(() => ({
       initialized: Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn")),
