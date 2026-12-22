@@ -3,6 +3,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
 // Le banc de couverture bilingue est exécuté avec la suite linguistique principale.
+require('./reference-explanation-retrieval.test.cjs');
 require('./retrieval-evaluation.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
 const sandbox = {
@@ -140,9 +141,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La variante « gomme » doit conserver le sens associé à noxo");
   assert(ambiguousVariantContext.includes("Soninké: gonme | Français: estomac"),
     "La même variante « gomme » doit aussi conserver le sens associé à gonme");
-  assert(ambiguousVariantContext.includes("Statut: atteste_source_externe"),
+  assert(ambiguousVariantContext.includes("Validation: à vérifier"),
     "Le statut de la relation source externe doit rester visible");
-  assert(ambiguousVariantContext.includes("Statut: atteste_selon_referent_a_concilier"),
+  assert(ambiguousVariantContext.includes("Validation: à concilier"),
     "Le statut de la relation à concilier doit rester distinct et visible");
 
   // Une définition peut avoir un statut de validation distinct de celui de l'entrée.
@@ -312,13 +313,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
     "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
   const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
-  assert(sampleStatusReply.includes("à vérifier avec le référent"),
+  assert(sampleStatusReply.includes("correspondance à vérifier avec le référent"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(lexicalSampleReply.includes("source à vérifier avec le référent"),
+  assert(lexicalSampleReply.includes("validation linguistique à confirmer"),
     "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
-  assert(phraseSampleReply.includes("source à vérifier avec le référent"),
+  assert(phraseSampleReply.includes("validation linguistique à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
   const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
   assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
@@ -335,7 +336,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("source à vérifier avec le référent"),
+  assert(grammarSampleReply.includes("validation linguistique reste à confirmer"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
@@ -654,7 +655,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La forme Tinte doit être retrouvable comme entrée lexicale sans traduction");
   assert(untranslatedTinte.context.includes("Forme soninké conservée: Tinte"),
     "La graphie source de Tinte doit être conservée exactement");
-  assert(untranslatedTinte.context.includes("Note/paradigme source: (a, o)"),
+  assert(untranslatedTinte.context.includes("Paradigme: (a, o)"),
     "Le paradigme source doit rester visible sans être transformé en traduction");
   const untranslatedByParadigm = evaluate("buildLocalCorpusContext('(a, o)')");
   assert(!untranslatedByParadigm.context.includes("LEXIQUE-T ATTESTÉ"),

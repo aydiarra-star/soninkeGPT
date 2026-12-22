@@ -310,11 +310,11 @@ function isEntryPending(entry) {
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
-    ? String(sample?.french || "Sens à vérifier") + " · source à vérifier avec le référent"
+    ? String(sample?.french || "Sens à vérifier") + " · validation linguistique à confirmer (statut candidat)"
     : String(sample?.french || "Traduction non renseignée");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
-    out += "*Exemple conservé comme candidat : sa source n'a pas été revalidée indépendamment.*\n";
+    out += "*Exemple conservé comme candidat : validation linguistique à confirmer.*\n";
   }
   return out;
 }
@@ -2323,7 +2323,7 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
   if (result.mapped && result.mapped.length) {
     out += "**Mots/expression retrouvés dans le lexique**\n";
     for (const item of result.mapped.slice(0, currentLevel().maxEntries)) {
-      const status = item.entry && item.entry.statut ? " · statut : " + item.entry.statut : "";
+      const status = item.entry ? (isEntryPending(item.entry) ? " · validation à vérifier" : " · validation confirmée") : "";
       const phraseStatus = item.phrase && isPhrasebookPending(item.phrase)
         ? " · correspondance à vérifier avec le référent"
         : "";
@@ -2362,7 +2362,7 @@ function grammarAnswer(sourceText) {
   if (sampleHits.length || phraseHits.length) {
     let out = "";
     if (sampleHits.length) {
-      out += "**Phrase attestée dans le corpus — correspondances exactes et statuts de source**\n";
+      out += "**Phrase attestée dans le corpus — correspondances exactes et statuts de validation**\n";
       const seenSamples = new Set();
       for (const sample of sampleHits) {
         const pending = isSamplePending(sample);
@@ -2370,12 +2370,12 @@ function grammarAnswer(sourceText) {
         if (seenSamples.has(key)) continue;
         seenSamples.add(key);
         const label = pending
-          ? sample.french + " · source à vérifier avec le référent"
+          ? sample.french + " · validation linguistique à confirmer (statut candidat)"
           : sample.french;
         out += soninkeBlock(sample.soninke, label, "phrase");
         out += pending
-          ? "*Cet exemple est conservé comme candidat; sa source n'a pas été revalidée indépendamment.*\n"
-          : "*Phrase enregistrée dans le corpus; le statut de la source reste distinct de la validation de prononciation des audios.*\n";
+          ? "*Cet exemple est conservé comme candidat; sa validation linguistique reste à confirmer.*\n"
+          : "*Phrase enregistrée dans le corpus; sa validation linguistique reste distincte de celle de la prononciation des audios.*\n";
       }
       out += "\n";
     }
@@ -2527,9 +2527,6 @@ function formatEntryBullet(e, includeExample = false) {
   const related = state.relatedAudioByStem.get(normalizeWord(e.soninke));
   if (related && related.length && !findAudioInfo(e.soninke)) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
-  }
-  if (includeExample && e.exemple_original) {
-    out += `*Note du corpus : ${extractCleanExample(e.exemple_original)}*\n\n`;
   }
   return out;
 }
@@ -3819,7 +3816,11 @@ function buildLocalCorpusContext(query) {
         ? soninkeExactScore(soninkeValues)
         : (exactFrench(record.french) ? 1200 : 0) +
           soninkeExactScore(soninkeValues) +
-          scoreText([record.french], soninkeValues)
+          // Seules les explications de proverbes sont des champs sémantiques ; les autres notes restent exclues.
+          scoreText(
+            record.type === "proverbe" ? [record.french, record.notes] : [record.french],
+            soninkeValues
+          )
     };
   }).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 18);
@@ -3835,27 +3836,33 @@ function buildLocalCorpusContext(query) {
         : record.type.toUpperCase() + " ATTESTÉ — TRADUCTION NON FOURNIE";
       lines.push(attestationLabel + " | Forme soninké conservée: " + record.soninke +
         (record.continuation ? " | Suite transmise: " + record.continuation : "") +
-        " | Score: " + score + " | Statut: forme validée par le référent, sens non renseigné" +
-        (record.notes ? " | Note/paradigme source: " + record.notes : ""));
+        (record.type.startsWith("lexique-") && record.notes ? " | Paradigme: " + record.notes : "") +
+        " | Score: " + score + " | Validation: confirmée dans le corpus, sens non renseigné");
       sources.push({ type: record.type, id: record.id, label: record.soninke + (record.continuation ? " — " + record.continuation : ""), status: "forme validée ; traduction non fournie" });
       continue;
     }
-    lines.push(record.type.toUpperCase() + " VALIDÉ PAR LE RÉFÉRENT | Soninké: " + record.soninke +
+    lines.push(record.type.toUpperCase() + " | Soninké: " + record.soninke +
       " | Français: " + record.french + " | Score: " + score +
-      " | Statut: validé par le référent | Notes: " + (record.notes || "aucune"));
+      (record.type === "proverbe" && record.notes ? " | Explication: " + record.notes : "") +
+      (record.type === "conjugaison" && record.notes ? " | Temps: " + record.notes : "") +
+      (record.type.startsWith("lexique-") && record.notes ? " | Paradigme: " + record.notes : "") +
+      " | Validation: confirmée dans le corpus");
     sources.push({ type: record.type, id: record.id, label: record.soninke + " — " + record.french, status: "validé par le référent" });
   }
   for (const { sample, score } of sampleMatches) {
-    lines.push("PHRASE/EXEMPLE ATTESTÉ | Soninké: " + (sample.soninke || "") +
+    const rawSampleStatus = String(sample.project_status || sample.status || "");
+    const sampleValidation = /valide_par_referent|validated_by_referent/i.test(rawSampleStatus)
+      ? "validé par le référent"
+      : isSamplePending(sample) ? "à vérifier" : "statut conservé";
+    lines.push("PHRASE/EXEMPLE | Soninké: " + (sample.soninke || "") +
       " | Français: " + (sample.french || "") + " | Score de recherche: " + score +
-      " | Statut source: " + (sample.project_status || "non renseigné") +
-      " | Provenance: " + (sample.source || "non renseignée"));
+      " | Validation: " + sampleValidation);
     sources.push({ type: "exemple", id: String(sample.id || ""), label: (sample.soninke || "") + " — " + (sample.french || ""), status: sample.project_status || "non renseigné" });
   }
   for (const { phrase, score } of phraseMatches) {
     lines.push("PHRASEBOOK | Soninké: " + phrase.snk + " | Français: " + phrase.fr +
       " | Score de recherche: " + score + " | Variantes: " + ((phrase.alt || []).join(", ") || "aucune indiquée") +
-      " | Note/provenance: " + (phrase.note || "non renseignée"));
+      " | Validation: " + (isPhrasebookPending(phrase) ? "à vérifier" : "statut conservé"));
     sources.push({ type: "phrasebook", label: phrase.snk + " — " + phrase.fr, status: "source locale; statut selon note" });
   }
   // L'audio sert à vérifier la prononciation d'une forme retrouvée, jamais à
@@ -3870,22 +3877,32 @@ function buildLocalCorpusContext(query) {
   for (const { audio, score } of audioMatches) {
     lines.push("AUDIO LIÉ À UNE FORME | Soninké: " + audio.text +
       " | Français associé (à vérifier selon le statut): " + (audio.francais || "non renseigné") +
-      " | URL: " + audio.url + " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
+      " | Type: " + (audio.kind || (audio.generated ? "généré" : "non renseigné")) +
       " | Statut de prononciation: " + (audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné") +
       " | Score de recherche: " + score +
       " | Règle: l'audio atteste seulement la prononciation, pas la traduction.");
     sources.push({ type: "audio", id: String(audio.id || ""), label: audio.text + (audio.francais ? " — " + audio.francais : ""), status: audio.pronunciation_status || audio.validation_status || audio.status || "non renseigné" });
   }
   for (const { entry, score } of entryMatches) {
-    const status = String(entry.statut || "statut non renseigné");
+    const rawEntryStatus = String(entry.statut || "");
+    const normalizedEntryStatus = normalizeWord(rawEntryStatus);
+    const status = normalizedEntryStatus.includes("valide_par_referent") ||
+      normalizedEntryStatus.includes("valide par le referent") ||
+      normalizedEntryStatus.includes("fourni_par_referent")
+      ? "validé par le référent"
+      : normalizedEntryStatus.startsWith("valide")
+        ? "validé"
+        : normalizedEntryStatus.includes("concilier")
+          ? "à concilier"
+          : normalizedEntryStatus.includes("clarifier")
+            ? "à clarifier"
+            : isEntryPending(entry) ? "à vérifier" : "statut conservé";
     lines.push("LEXIQUE | Soninké: " + entry.soninke + " | Français: " + entry.francais +
-      " | Score de recherche: " + score + " | Statut: " + status +
+      " | Score de recherche: " + score + " | Validation: " + status +
       " | Catégorie: " + (entry.categorie || "non renseignée") +
-      " | Provenance: " + (entry.source || "non renseignée") +
       (entry.variantes ? " | Variantes: " + entry.variantes : "") +
       (entry.definition ? " | Définition (" + (entry.definitionStatut || "statut non renseigné") + "): " + entry.definition : "") +
-      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : "") +
-      (entry.exemple_original ? " | Exemple/source: " + entry.exemple_original : ""));
+      (entry.synonymes_fr ? " | Synonymes français attestés: " + (Array.isArray(entry.synonymes_fr) ? entry.synonymes_fr.join(", ") : entry.synonymes_fr) : ""));
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
@@ -3931,20 +3948,12 @@ async function generateConversationResponse(message, conversation) {
         mode,
         history,
         corpus_context: retrieved.context,
-        sources: retrieved.sources,
         web_search: mode === "culture_history"
       })
     });
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
-    if (Array.isArray(payload.web_sources) && payload.web_sources.length) {
-      const links = payload.web_sources
-        .filter((source) => source && /^https?:\/\//i.test(String(source.url || "")))
-        .slice(0, 5)
-        .map((source) => "- [" + String(source.title || source.url).replace(/[\[\]]/g, "") + "](" + String(source.url) + ")");
-      if (links.length) answer += "\n\n**Sources Web :**\n" + links.join("\n");
-    }
     if (payload.warning) answer += "\n\n*Précaution : " + String(payload.warning) + "*";
     return answer;
   } catch {
