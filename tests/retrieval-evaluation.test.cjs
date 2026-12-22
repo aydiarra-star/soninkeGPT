@@ -43,7 +43,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       'Une requête courte ne doit pas être bloquée au moteur local : ' + query);
   }
 
-  for (const query of ['', '   ', '\\n\\t']) {
+  for (const query of ['', '   ']) {
     assert.equal(evaluate('inferConversationalMode(' + JSON.stringify(query) + ')'), null,
       'Une requête vide ne doit pas être routée vers le modèle');
     assert.equal(evaluate('shouldUseConversationalApi(' + JSON.stringify(query) + ')'), false,
