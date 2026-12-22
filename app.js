@@ -4862,6 +4862,13 @@ async function loadAllData() {
     // fiche existante au lieu de créer une fausse acception supplémentaire.
     let mergeTarget = null;
     const formKey = soninke.toLocaleLowerCase("fr");
+    if (!["barama", "betu", "boore", "buusu"].includes(formKey) && validated) {
+      mergeTarget = sameHeadword.find(entry => {
+        const existingGloss = normalizeWord(entry.francais);
+        return existingGloss && incomingGloss &&
+          (existingGloss.includes(incomingGloss) || incomingGloss.includes(existingGloss));
+      }) || null;
+    }
     if (formKey === "tawo") {
       mergeTarget = sameHeadword.find(entry => /échauffer/i.test(entry.francais));
     } else if (formKey === "taballe") {
