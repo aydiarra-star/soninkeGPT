@@ -124,6 +124,30 @@ async function getAvailablePort() {
       } catch (diagnosticError) {
         diagnostics.diagnosticError = diagnosticError.message;
       }
+      // Isoler le script qui monopolise éventuellement le thread principal.
+      for (const mode of ["app-only", "all-scripts"]) {
+        let probe;
+        try {
+          probe = await browser.newPage({ viewport: { width: 390, height: 844 } });
+          if (mode === "app-only") {
+            await probe.route("**/app.js*", route => route.abort());
+          } else {
+            await probe.route("**/*.js*", route => route.abort());
+          }
+          await probe.goto(baseURL, { waitUntil: "domcontentloaded", timeout: 15000 });
+          const result = await withTimeout(probe.evaluate(() => ({
+            readyState: document.readyState,
+            messageInput: Boolean(document.querySelector("#message-input")),
+            anDutuButton: Boolean(document.querySelector("#an-dutu-btn")),
+            scriptCount: document.scripts.length
+          })), 5000, mode + " markup probe");
+          diagnostics[mode] = result;
+        } catch (probeError) {
+          diagnostics[mode] = { error: probeError.message };
+        } finally {
+          if (probe) await probe.close().catch(() => {});
+        }
+      }
       console.error("Mobile markup diagnostics:", JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests }, null, 2));
       throw error;
     }
