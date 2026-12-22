@@ -72,28 +72,22 @@ async function getAvailablePort() {
           sidebar: sidebar.classList.contains("open"),
           trigger: trigger.isConnected,
           modalOpen: Boolean(modal && modal.classList.contains("visible")
-            && modal.getAttribute("aria-hidden") === "false")
+            && modal.getAttribute("aria-hidden") === "false"),
+          expanded: trigger.getAttribute("aria-expanded"),
+          active: trigger.classList.contains("active")
         };
       });
       console.log("An Dutu mobile activation:", JSON.stringify(result));
       assert.equal(result.sidebar, false, "L’ouverture d’An Dutu doit refermer le menu latéral mobile.");
       assert.equal(result.trigger, true, "Le bouton An Dutu doit exister.");
       assert.equal(result.modalOpen, true, "L’activation du bouton doit ouvrir An Dutu.");
+      assert.equal(result.expanded, "true", "Le déclencheur doit annoncer le panneau ouvert.");
+      assert.equal(result.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
     });
-    const opened = await page.evaluate(() => {
-      const modal = document.querySelector("#an-dutu-modal");
-      return modal.classList.contains("visible") && modal.getAttribute("aria-hidden") === "false";
-    });
-    assert.equal(opened, true, "Le panneau An Dutu doit s’ouvrir.");
-    const activeNavigation = await page.evaluate(() => ({
-      expanded: document.querySelector("#an-dutu-btn")?.getAttribute("aria-expanded"),
-      active: document.querySelector("#an-dutu-btn")?.classList.contains("active")
-    }));
-    assert.equal(activeNavigation.expanded, "true", "Le déclencheur doit annoncer le panneau ouvert.");
-    assert.equal(activeNavigation.active, true, "Le déclencheur An Dutu doit refléter l'état actif.");
+    await page.locator("#an-dutu-modal").waitFor({ state: "visible", timeout: 10000 });
 
-    const categoryCount = await step("catégories", () => page.evaluate(() => document.querySelectorAll("#an-dutu-modal [data-an-dutu-category]").length));
-    const timelineCount = await page.evaluate(() => document.querySelectorAll("#an-dutu-timeline li").length);
+    const categoryCount = await step("catégories", () => page.locator("#an-dutu-modal [data-an-dutu-category]").count());
+    const timelineCount = await page.locator("#an-dutu-timeline li").count();
     assert.equal(categoryCount, 4);
     assert.equal(timelineCount, 7);
 
