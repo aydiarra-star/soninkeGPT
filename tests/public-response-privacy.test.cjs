@@ -28,5 +28,11 @@ assert(app.includes('normalizedEntryStatus.startsWith("valide")'),
   'Les statuts accentués doivent être normalisés avant leur présentation');
 assert(api.includes('formes, traductions et statuts de validation'),
   'Le contexte interne doit être décrit sans provenance documentaire');
+assert(!app.includes('source à vérifier avec le référent'),
+  'Les réponses locales ne doivent pas afficher de provenance de source');
+assert(!app.includes("sa source n'a pas été revalidée indépendamment"),
+  'Le statut candidat doit être formulé sans exposer la provenance');
+assert(!app.includes('Note du corpus :'),
+  'Les notes d’import ne doivent pas être exposées comme notes linguistiques publiques');
 
 console.log('Public response privacy tests passed');
