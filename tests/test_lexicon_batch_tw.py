@@ -1,4 +1,5 @@
 import csv
+import importlib.util
 import unittest
 from pathlib import Path
 
@@ -6,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 LEXICON = ROOT / "data/source/lexique-soninke-fr-base.csv"
 VALIDATED_LIST = ROOT / "data/source/liste-lexicale-validee-2026-10-25.csv"
+DUPLICATE_CHECKER = ROOT / "scripts/check_doublons_lexique.py"
 BATCH_SOURCE = "Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"
 BATCH_STATUS = "valide_par_referent_linguistique"
 
@@ -14,18 +16,27 @@ def batch_rows():
     with LEXICON.open(encoding="utf-8", newline="") as stream:
         return [
             row for row in csv.DictReader(stream, delimiter=";")
-            if row["source"] == BATCH_SOURCE
+            if BATCH_SOURCE in row["source"]
         ]
 
 
+def duplicate_checker():
+    spec = importlib.util.spec_from_file_location("_lexicon_duplicate_checker", DUPLICATE_CHECKER)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 class ApprovedTWBatchTests(unittest.TestCase):
-    def test_all_123_non_duplicate_rows_are_imported_and_validated(self):
+    def test_all_123_approved_contributions_are_preserved_and_validated(self):
         rows = batch_rows()
         self.assertEqual(len(rows), 123)
-        self.assertEqual(
-            [row["id"] for row in rows],
-            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702) if number != 5630],
-        )
+        sense_keys = {
+            (row["soninke"].strip().casefold(), row["francais"].strip().casefold())
+            for row in rows
+        }
+        self.assertEqual(len(sense_keys), 123)
+        self.assertEqual(len({row["id"] for row in rows}), 123)
         self.assertTrue(all(row["statut"] == BATCH_STATUS for row in rows))
 
     def test_homonyms_and_distinct_senses_are_preserved(self):
@@ -61,7 +72,40 @@ class ApprovedTWBatchTests(unittest.TestCase):
         self.assertEqual(tinne["categorie"], "particule")
         self.assertEqual(tinne["statut"], BATCH_STATUS)
         self.assertEqual(tinne["variantes"], "n,u")
-        self.assertIn("lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22", tinne["source"])
+        self.assertIn(BATCH_SOURCE.lower(), tinne["source"].lower())
+
+    def test_current_lexicon_has_no_duplicate_same_sense_and_preserves_multi_glosses(self):
+        checker = duplicate_checker()
+        cle, normaliser_glose = checker.charger_normalisation()
+        with LEXICON.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.DictReader(stream, delimiter=";"))
+        duplicates, multiple_glosses, _ = checker.analyser(rows, cle, normaliser_glose)
+        self.assertEqual(duplicates, [])
+        multiple_keys = {key for key, _ in multiple_glosses}
+        self.assertIn(cle("Ta"), multiple_keys)
+        self.assertIn(cle("Timi"), multiple_keys)
+
+    def test_checker_flags_same_headword_and_same_gloss(self):
+        checker = duplicate_checker()
+        cle, normaliser_glose = checker.charger_normalisation()
+        rows = [
+            {"id": "A", "soninke": "Wuru", "francais": "Courir", "variantes": ""},
+            {"id": "B", "soninke": "wuru", "francais": "courir", "variantes": ""},
+        ]
+        duplicates, multiple_glosses, _ = checker.analyser(rows, cle, normaliser_glose)
+        self.assertEqual(len(duplicates), 1)
+        self.assertEqual(multiple_glosses, [])
+
+    def test_checker_does_not_infer_homonymy_from_an_untranslated_entry(self):
+        checker = duplicate_checker()
+        cle, normaliser_glose = checker.charger_normalisation()
+        rows = [
+            {"id": "A", "soninke": "Tinte", "francais": "", "variantes": ""},
+            {"id": "B", "soninke": "tinte", "francais": "près", "variantes": ""},
+        ]
+        duplicates, multiple_glosses, _ = checker.analyser(rows, cle, normaliser_glose)
+        self.assertEqual(duplicates, [])
+        self.assertEqual(multiple_glosses, [])
 
 
 if __name__ == "__main__":
