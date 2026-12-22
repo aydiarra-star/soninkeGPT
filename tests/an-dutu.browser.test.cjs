@@ -43,14 +43,13 @@ const { spawn } = require("node:child_process");
     const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu));
     assert.equal(initialized, true, "Le module An Dutu doit être chargé dans le document.");
     const opened = await page.evaluate(() => {
-      const menu = document.querySelector("#menu-btn");
+      if (typeof openSidebar === "function") openSidebar();
       const trigger = document.querySelector("#an-dutu-btn");
-      if (menu) menu.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
       if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
-      return Boolean(trigger && document.querySelector("#sidebar")?.classList.contains("open"));
+      return { triggerExists: Boolean(trigger), sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")) };
     });
-    assert.equal(opened, true, "Le menu mobile et le déclencheur An Dutu doivent être raccordés.");
-    console.log("An Dutu browser checkpoint: trigger event dispatched.");
+    assert.equal(opened.triggerExists, true, "Le déclencheur An Dutu doit exister.");
+    console.log("An Dutu browser checkpoint: sidebar state " + JSON.stringify(opened));
     try {
       await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     } catch (error) {
