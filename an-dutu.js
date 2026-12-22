@@ -130,7 +130,7 @@
   }
   function scanContributionPrivacy(input) {
     const value = input && typeof input === "object" ? input : { story: input };
-    const text = [value.title, value.story, value.place, value.period].filter(part => typeof part === "string").join("\n");
+    const text = [value.title, value.story, value.place, value.period, value.ingredients, value.preparation, value.materials, value.technique, value.variants, value.context].filter(part => typeof part === "string").join("\n");
     const findings = [];
     if (/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(text)) findings.push("adresse e-mail");
     if (/(?:https?:\/\/|www\.)\S+/i.test(text)) findings.push("lien web");
