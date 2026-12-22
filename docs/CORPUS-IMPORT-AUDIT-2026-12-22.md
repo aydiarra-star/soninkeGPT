@@ -1,0 +1,52 @@
+# Audit de consolidation du corpus SoninkeGPT — 22 décembre 2026
+
+## Objectif
+Réunir dans l'index applicatif les données linguistiques fournies et validées par le référent au fil des conversations, sans confondre les données validées avec les éléments à vérifier, sans écraser les homonymes et sans inventer de traduction.
+
+## Sources intégrées ou chargées par l'application
+
+| Source | Volume | Traitement |
+|---|---:|---|
+| `data/source/lexique-soninke-fr-base.csv` | Lexique principal | Chargement principal ; homonymes et sens distincts conservés |
+| Lot T–W du 22/12 | 123 lignes ajoutées | 123 lignes conservées ; les homonymes explicites restent distincts ; Tinte conserve sa glose absente |
+| `data/source/liste-lexicale-validee-2026-10-25.csv` | 80 lignes | Chargement des validations explicites |
+| `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 109 entrées validées chargées comme validées ; 29 entrées non validées/incomplètes restent candidates |
+| `data/source/variantes-regionales-validees-2026-12-19.csv` | 6 paires | Les deux graphies restent recherchables ; variantes et gloses confirmées sont conservées |
+| `data/candidates/document-2026-12-18.csv` | 486 fiches | 485 fiches extraites du document « Mots soninké.docx » + troisième devinette restaurée ; statut candidat |
+| `data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json` | Lot de référence du 22/12 | Proverbes, expressions, salutations, vocabulaire, conjugaison et lexique K déjà validés |
+| `data/grammaire/grammar-retrieval.json` | 8 groupes de règles | Contexte grammatical indexé ; les règles non confirmées restent signalées |
+
+## Corrections et distinctions protégées
+
+- `toxo` = nom individuel ; `toxono` = laisser. La ligne applicative du lot T–W qui associait « laisser » à Toxo est corrigée vers Toxono ; l'archive source originale reste conservée et annotée.
+- `tawo` : « échauffer » et « avoir chaud / être chaud » sont traités comme un même emploi confirmé, pas comme deux entrées artificiellement séparées.
+- `taballe` : un seul instrument, avec deux usages documentés.
+- `timi` : « sentir » et « jouer d'un instrument » restent deux sens distincts.
+- `tanpi` : « se fatiguer » et « être fatigué » restent tous deux accessibles.
+- `betu`, `boore` et `buusu` conservent leurs sens multiples sans écrasement.
+- `xobo` = acheter ; `gaga` = vendre.
+- Les variantes régionales `bundanne/bundanŋe`, `xarallenme/xarallenma`, `xaranne/xaranŋe`, `xarannaana/xaranŋaana`, `gacce/gace` et `gaga/gage` restent liées sans imposer une graphie unique.
+- Les devinettes du document du 18/12 sont au nombre de trois. La troisième, sur la sueur (`futten`), est conservée comme candidate à vérifier.
+
+## Règles de qualité
+
+1. Une entrée explicitement validée est consultable comme validée.
+2. Une entrée seulement fournie ou extraite d'un document reste consultable comme candidate et affiche son statut.
+3. Une entrée sans glose reste retrouvable par sa forme source, mais n'est jamais traduite par invention.
+4. Un homonyme ou une acception distincte n'est pas fusionné avec un autre sens.
+5. Les variantes sont recherchables sans remplacer les graphies originales.
+6. Les notes de provenance et de validation restent conservées.
+7. Les audios attestent la prononciation seulement ; ils ne valident pas automatiquement une traduction.
+
+## Vérifications automatisées
+
+La CI doit couvrir :
+- les tests linguistiques/audio et le banc bilingue ;
+- les 123 lignes du lot T–W et les homonymes ;
+- le contrôle strict des doublons non autorisés ;
+- les 486 fiches documentaires, les trois devinettes et le statut candidat ;
+- les 138 lignes L57–L70, dont 109 validées et 29 à vérifier/incomplètes ;
+- les six paires régionales et leur recherche ;
+- les tests navigateur mobile.
+
+Ce manifeste décrit la consolidation prévue par les fichiers et les tests ; un déploiement n'est considéré comme terminé qu'après réussite du workflow de publication Pages.
