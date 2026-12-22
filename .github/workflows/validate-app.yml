@@ -14,6 +14,8 @@ on:
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
+      - "tests/retrieval-evaluation.test.cjs"
+      - "tests/fixtures/retrieval-evaluation-v1.json"
       - "tests/grammar-context.test.cjs"
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lexique-soninke-fr-base.csv"
@@ -69,6 +71,7 @@ jobs:
           node --check academy.js
           node --check academy-practice.js
           node --check tests/academy-practice.test.cjs
+          node --check tests/retrieval-evaluation.test.cjs
           node --check tests/ui.test.cjs
           node --check tests/mobile-smoke.test.cjs
           node --check tests/academy.test.cjs
@@ -76,6 +79,7 @@ jobs:
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
+          node tests/retrieval-evaluation.test.cjs
           node tests/grammar-context.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
