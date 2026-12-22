@@ -9,6 +9,8 @@
    - Favoris : mots, phrases et expressions à réécouter
    ============================================ */
 
+console.info("SONINKEGPT_TRACE app-script-start");
+
 // ── Constants ──
 const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
@@ -261,6 +263,7 @@ function indexedSoninkeMatches(kind, form) {
   if (!indexes || indexes.entriesLength !== state.entries.length ||
       indexes.samplesLength !== state.samples.length) {
     buildAttestationIndexes();
+  console.info("SONINKEGPT_TRACE corpus-stage:attestation-indexes", state.entries.length, state.samples.length);
   }
   const currentIndexes = state.attestationIndexes;
   if (!indexes) {
@@ -653,7 +656,7 @@ function initTheme() {
   try {
     applyTheme(saved);
   } catch {
-    document.documentElement.setAttribute("data-theme", "light");
+    if (document.documentElement) document.documentElement.setAttribute("data-theme", "light");
   }
 }
 
@@ -4418,16 +4421,21 @@ async function copyToClipboard(text) {
 
 // ── Chargement unifié de TOUTES les données du dépôt ──
 async function fetchTextSafe(url) {
+  console.info("SONINKEGPT_TRACE fetch-text:start:" + url);
   // Une ressource statique lente ou inaccessible ne doit pas bloquer indéfiniment
   // la disponibilité du corpus et les premières interactions de l'application.
   const controller = typeof AbortController === "function" ? new AbortController() : null;
+  console.info("SONINKEGPT_TRACE fetch-text:controller:" + url);
   const timeoutId = controller && typeof setTimeout === "function"
     ? setTimeout(() => controller.abort(), 10000)
     : null;
+  console.info("SONINKEGPT_TRACE fetch-text:timeout:" + url);
   try {
-    const r = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+    const request = controller
+      ? fetch(url, { signal: controller.signal })
+      : fetch(url);
+    console.info("SONINKEGPT_TRACE fetch-text:dispatched:" + url);
+    const r = await request;
     return r.ok ? await r.text() : "";
   } catch {
     return "";
@@ -4437,14 +4445,19 @@ async function fetchTextSafe(url) {
 }
 
 async function fetchJsonSafe(url) {
+  console.info("SONINKEGPT_TRACE fetch-json:start:" + url);
   const controller = typeof AbortController === "function" ? new AbortController() : null;
+  console.info("SONINKEGPT_TRACE fetch-json:controller:" + url);
   const timeoutId = controller && typeof setTimeout === "function"
     ? setTimeout(() => controller.abort(), 10000)
     : null;
+  console.info("SONINKEGPT_TRACE fetch-json:timeout:" + url);
   try {
-    const response = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+    const request = controller
+      ? fetch(url, { signal: controller.signal })
+      : fetch(url);
+    console.info("SONINKEGPT_TRACE fetch-json:dispatched:" + url);
+    const response = await request;
     return response.ok ? await response.json() : null;
   } catch {
     return null;
@@ -4454,6 +4467,7 @@ async function fetchJsonSafe(url) {
 }
 
 async function loadAllData() {
+  console.info("SONINKEGPT_TRACE corpus-load:start");
   const [
     baseCsv,
     manifestCsv,
@@ -4491,6 +4505,7 @@ async function loadAllData() {
     fetchJsonSafe("data/unmapped-audio.json"),
     fetchJsonSafe(GUARD_URL),
   ]);
+  console.info("SONINKEGPT_TRACE corpus-load:all-fetches-resolved");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
@@ -4533,6 +4548,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:base", entries.length);
   // 2. Lot Tête & Visage
   for (const row of parseCSV(headFaceCsv, ",")) {
     pushEntry({
@@ -4548,6 +4564,7 @@ async function loadAllData() {
     });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:head-face", entries.length);
   // 3. Fiches de validation du référent
   for (const csvText of [fiche1Csv, fiche4Csv]) {
     for (const row of parseCSV(csvText, ";")) {
@@ -4569,6 +4586,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:validation-fiches", entries.length);
   // 4. Revue d'enrichissement & renvois du dictionnaire soninké
   for (const row of parseCSV(revueCsv, ";")) {
     const soninke = (row.lemme || "").replace(/\d+$/, "").trim();
@@ -4606,6 +4624,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:review-and-referrals", entries.length);
   // 5. Candidats externes (jours de la semaine, pronoms, formes tonales CNRS, Soninkara, Dicosoninke)
   for (const row of parseCSV(candidatesCsv, ",")) {
     pushEntry({
@@ -4621,6 +4640,7 @@ async function loadAllData() {
     });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:external-candidates", entries.length);
   // 6. Homonymes explicitement arbitrés : garder chaque sens distinct, même à clé normalisée identique.
   for (const row of parseCSV(homonymsCsv, ";")) {
     pushEntry({
@@ -4638,6 +4658,7 @@ async function loadAllData() {
     }, { checkVariants: false, allowHomonyms: true });
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:homonyms", entries.length);
   // 7. Pronoms personnels explicitement validés par le référent linguistique.
   // Mettre à jour la glose du lemme existant sans créer de doublon; ajouter les formes absentes.
   for (const row of parseCSV(pronounsCsv, ";")) {
@@ -4665,6 +4686,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:pronouns", entries.length);
   // 8. Liste lexicale validée par le référent, après contrôle des doublons du lexique de base.
   // Met à jour les candidats de même forme; conserve les homonymes déjà validés en ajoutant le sens distinct.
   for (const row of parseCSV(validatedListCsv, ";")) {
@@ -4703,6 +4725,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:validated-list", entries.length);
   // 9. Numération cardinale confirmée par le référent (variantes conservées).
   // Le comptage monétaire reste distinct et n'est pas importé dans cette table.
   for (const row of parseCSV(numerationCsv, ";")) {
@@ -4746,6 +4769,7 @@ async function loadAllData() {
     }
   }
 
+  console.info("SONINKEGPT_TRACE corpus-stage:numeration", entries.length);
   state.entries = entries;
 
   // 6. Phrases parallèles soninké–français (soninke-samples.jsonl)
@@ -4800,6 +4824,7 @@ async function loadAllData() {
       }
     }
     state.audioList = audioList;
+    console.info("SONINKEGPT_TRACE corpus-stage:manifest-audio", audioList.length);
   }
 
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
@@ -4812,7 +4837,7 @@ async function loadAllData() {
         const key = normalizeWord(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
-        const matchedEntry = state.entries.find((entry) => normalizeWord(entry.soninke) === key);
+        const matchedEntry = state.attestationIndexes?.entriesByWord?.get(key)?.[0] || null;
         const validatedPronoun = matchedEntry &&
           matchedEntry.categorie === "pronom_personnel" &&
           /valide_par_referent_linguistique/.test(matchedEntry.statut || "");
@@ -4882,7 +4907,9 @@ async function loadAllData() {
     }
   } catch {}
 
+  console.info("SONINKEGPT_TRACE corpus-stage:before-status", state.entries.length, state.audioList.length);
   updateCorpusStatus();
+  console.info("SONINKEGPT_TRACE corpus-stage:complete");
 }
 
 function updateCorpusStatus() {
@@ -5339,9 +5366,21 @@ function initEvents() {
 
 // ── Initialisation ──
 async function init() {
+  console.info("SONINKEGPT_TRACE app-init-start");
+  const appRoot = $("#app");
+  if (document.documentElement) document.documentElement.dataset.appReady = "loading";
+  if (appRoot) appRoot.setAttribute("aria-busy", "true");
+  const markInitStage = stage => {
+    if (document.documentElement) document.documentElement.dataset.appInitStage = stage;
+    console.info("SONINKEGPT_TRACE init-stage:" + stage);
+  };
+  markInitStage("theme");
   initTheme();
+  markInitStage("conversations");
   loadConversations();
+  markInitStage("favorites");
   loadFavorites();
+  markInitStage("guard");
   loadGuard();
 
   try {
@@ -5349,23 +5388,69 @@ async function init() {
     state.level = LEVELS[savedLevel] ? savedLevel : "debutant";
   } catch { state.level = "debutant"; }
   setLevel(state.level, false);
+  markInitStage("level");
 
   try { state.voiceReplies = localStorage.getItem(VOICE_PREF_KEY) !== "0"; } catch {}
   syncVoiceReplyUI();
+  markInitStage("voice-ui");
 
   initEvents();
+  markInitStage("events");
   updateSendButton();
   renderConversationList();
   renderMessages();
   renderFavorites();
   updateFavoritesCount();
+  markInitStage("initial-render");
 
-  state.dataReady = loadAllData();
-  await state.dataReady;
+  // L'interface interactive ne doit pas attendre le téléchargement et
+  // l'indexation de tout le corpus linguistique. Le corpus poursuit son
+  // chargement en arrière-plan après que les contrôles sont opérationnels.
+  // Attendre DOMContentLoaded avant de lancer les lectures et l'indexation du
+  // corpus : les autres modules defer (Académie, An Dutu, médias) doivent
+  // terminer leur initialisation avant le travail de données.
+  state.dataReady = new Promise((resolve, reject) => {
+    const startCorpusLoad = () => {
+      if (document.documentElement) document.documentElement.dataset.corpusReady = "loading";
+      loadAllData().then(resolve, reject);
+    };
+    if (document.readyState === "complete") {
+      setTimeout(startCorpusLoad, 0);
+    } else {
+      document.addEventListener("DOMContentLoaded", startCorpusLoad, { once: true });
+    }
+  });
+  if (document.documentElement) {
+    document.documentElement.dataset.appReady = "true";
+    document.documentElement.dataset.corpusReady = "loading";
+    document.documentElement.dataset.appInitStage = "shell-ready";
+  }
+  if (appRoot) appRoot.setAttribute("aria-busy", "false");
 
-  // Le corpus est chargé : rafraîchir les statuts de validation affichés
-  renderFavorites();
-  renderMessages();
+  try {
+    await state.dataReady;
+    console.info("SONINKEGPT_TRACE init:corpus-resolved");
+
+    // Le corpus est chargé : rafraîchir les statuts de validation affichés
+    renderFavorites();
+    console.info("SONINKEGPT_TRACE init:after-favorites");
+    // Messages were already rendered before corpus loading; do not rebuild
+    // the entire conversation DOM on corpus completion. This keeps the mobile
+    // interface responsive while preserving the initial conversation view.
+    if (document.documentElement) document.documentElement.dataset.corpusReady = "true";
+  } catch (error) {
+    if (document.documentElement) document.documentElement.dataset.corpusReady = "error";
+    console.error("SoninkeGPT corpus loading failed:", error);
+  } finally {
+    if (appRoot) appRoot.setAttribute("aria-busy", "false");
+  }
 }
 
-init();
+init().catch(error => {
+  if (document.documentElement) {
+    document.documentElement.dataset.appReady = "error";
+    document.documentElement.dataset.corpusReady = "error";
+    document.documentElement.dataset.appInitError = String(error?.message || error);
+  }
+  console.error("SoninkeGPT startup failed:", error);
+});

@@ -299,6 +299,63 @@ class FakeIndexedDB {
   await assert.rejects(backupCrypto.encryptBytes(mediaPlain,"trop court",webcrypto),/12 à 256 caractères/i);
   console.log("An Dutu encrypted binary media archive AES-GCM/PBKDF2 round-trip, wrong-password, tamper and format checks passed.");
 
+
+  // Parcours complet de restauration sur un stockage vierge (simulation isolée d’un nouvel appareil).
+  const makeLocalStorage = () => ({
+    data:new Map(),
+    getItem(key){return this.data.has(key)?this.data.get(key):null;},
+    setItem(key,value){this.data.set(key,String(value));},
+    removeItem(key){this.data.delete(key);}
+  });
+  const sourceLocalStorage=makeLocalStorage();
+  const sourceDeviceDB=new FakeIndexedDB();
+  const sourceRecord=anDutu.saveContribution(sourceLocalStorage,{
+    category:"recit",title:"Souvenir transmis entre générations",
+    story:"Ce témoignage décrit une mémoire familiale conservée et transmise oralement.",
+    place:"Kayes",period:"Années 1980",consent:true
+  });
+  assert.equal(sourceRecord.saved,true,"Le scénario source doit créer une fiche locale valide.");
+  const sourceId=sourceRecord.record.id;
+  assert.equal(review.recordVersion(sourceLocalStorage,sourceId,sourceRecord.record,"Test restauration").saved,true);
+  assert.equal(review.addComment(sourceLocalStorage,sourceId,{category:"precision",text:"Préciser le contexte de transmission."}).saved,true);
+  assert.equal(review.setStatus(sourceLocalStorage,sourceId,"en-revue","Test restauration","Revue à poursuivre").saved,true);
+  const mediaBytes=Uint8Array.from([0xff,0xd8,0xff,0xe0,0x10,0x20,0x30,0x40]);
+  const sourceFile={name:"memoire-famille.jpg",type:"image/jpeg",size:mediaBytes.length,
+    slice(start=0,end=this.size,type=this.type){return new Blob([mediaBytes.slice(start,end)],{type});}};
+  assert.equal((await media.saveAttachment(sourceDeviceDB,sourceId,sourceFile)).saved,true);
+  const sourceRecords=anDutu.readContributions(sourceLocalStorage);
+  const plainTextBackup=anDutu.exportContributions(sourceRecords,sourceLocalStorage);
+  const encryptedTextBackup=await backupCrypto.encryptText(plainTextBackup,secret,webcrypto);
+  const mediaArchiveBlob=await archive.exportFromStorage(sourceDeviceDB,sourceRecords);
+  const encryptedMediaBackup=await backupCrypto.encryptBytes(await mediaArchiveBlob.arrayBuffer(),secret,webcrypto);
+
+  const destinationLocalStorage=makeLocalStorage();
+  const destinationDeviceDB=new FakeIndexedDB();
+  assert.equal(anDutu.readContributions(destinationLocalStorage).length,0,"Le stockage de destination doit être vierge avant restauration.");
+  const decryptedTextBackup=await backupCrypto.decryptText(encryptedTextBackup,secret,webcrypto);
+  const textRestore=anDutu.importContributions(destinationLocalStorage,decryptedTextBackup);
+  assert.equal(textRestore.imported,1,"La fiche doit être restaurée sur le stockage vierge.");
+  assert.equal(textRestore.skipped,0);
+  const destinationRecords=anDutu.readContributions(destinationLocalStorage);
+  assert.equal(destinationRecords[0].id,sourceId,"L’identifiant de fiche doit rester stable pour rattacher le média.");
+  assert.equal(destinationRecords[0].title,"Souvenir transmis entre générations");
+  assert.equal(destinationRecords[0].status,"brouillon-local");
+  assert.equal(destinationRecords[0].editorialReview,"a-verifier","Une restauration ne doit pas rétablir une validation éditoriale de confiance.");
+  assert.equal(destinationRecords[0].publicationAuthorized,false,"Une restauration ne doit jamais autoriser automatiquement la publication.");
+  const restoredReview=review.getRecordData(destinationLocalStorage,sourceId);
+  assert.equal(restoredReview.history.length,1,"L’historique doit être restauré avec la fiche.");
+  assert.equal(restoredReview.comments.length,1,"Les commentaires doivent être restaurés avec la fiche.");
+  assert.equal(restoredReview.statuses.length,1,"Les états de revue doivent être restaurés avec la fiche.");
+  const decryptedMediaBackup=await backupCrypto.decryptBytes(encryptedMediaBackup,secret,webcrypto);
+  const completeMediaRestore=await archive.restoreToStorage(destinationDeviceDB,decryptedMediaBackup,destinationRecords);
+  assert.equal(completeMediaRestore.restored,1,"Le média doit être restauré dans le stockage isolé du nouvel appareil.");
+  assert.equal(completeMediaRestore.error,undefined);
+  const destinationMedia=await media.getAttachment(destinationDeviceDB,sourceId);
+  assert.equal(destinationMedia.name,"memoire-famille.jpg");
+  assert.equal(destinationMedia.type,"image/jpeg");
+  assert.deepEqual(new Uint8Array(await destinationMedia.blob.arrayBuffer()),mediaBytes);
+  assert.equal(review.getRecordData(destinationLocalStorage,sourceId).comments[0].text,"Préciser le contexte de transmission.");
+  console.log("An Dutu complete encrypted new-device restore: blank local storage, contribution, review history/comments/statuses, encrypted media association and publication safeguards passed.");
   console.log("An Dutu IndexedDB media save, read, delete, archive export/restore, association and integrity checks passed.");
 })().catch(error => {
   console.error(error);
