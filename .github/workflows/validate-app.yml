@@ -110,4 +110,10 @@ jobs:
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
-          node tests/an-dutu-restore-browser.test.cjs
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:4173/ >/dev/null; then break; fi
+            if ! kill -0 "$SERVER_PID" 2>/dev/null; then cat /tmp/soninkegpt-http.log; exit 1; fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:4173/ >/dev/null || { cat /tmp/soninkegpt-http.log; exit 1; }
+          timeout 120s node tests/an-dutu-restore-browser.test.cjs
