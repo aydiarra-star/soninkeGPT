@@ -32,7 +32,6 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     'Les huit règles explicitement indexées doivent être chargées');
 
   const pronouns = evaluate("buildLocalCorpusContext('Explique les pronoms personnels').context");
-  console.log('DEBUG pronoun context:', pronouns);
   assert(pronouns.includes('Séries de pronoms personnels'),
     'Une question sur les pronoms doit récupérer la règle correspondante');
   assert(pronouns.includes('nke (1sg)') && pronouns.includes('i (3pl)'),
