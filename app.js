@@ -1615,6 +1615,9 @@ function lookupTerm(term) {
     }
   }
 
+  // Même les correspondances lexicales exactes sans diacritiques doivent
+  // classer une validation référent au-dessus d'un candidat homographe.
+  exactToneDirect.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   exactDirect.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   exactStemmed.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   starts.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
