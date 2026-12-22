@@ -258,6 +258,14 @@ class StrictVoicePipelineTests(unittest.TestCase):
         self.assertEqual(matches, [])
         self.assertEqual(mixed, [])
 
+    def test_repository_lexicon_uses_real_validation_statuses(self):
+        matches = __import__("main")._voice_search_local("Giya")
+        self.assertTrue(matches)
+        self.assertEqual(matches[0]["word"], "Giya")
+        self.assertIn("valide_par_referent_linguistique", matches[0]["attestation_status"])
+        # A supplied-only row is not promoted to a validated attestation.
+        self.assertEqual(__import__("main")._voice_search_local("ri"), [])
+
     def test_soninke_fails_closed_when_sil_endpoint_is_not_configured(self):
         with patch.dict(os.environ, {}, clear=True):
             response = self.client.post("/api/voice", files=self.audio, data={"language": "snk"})
