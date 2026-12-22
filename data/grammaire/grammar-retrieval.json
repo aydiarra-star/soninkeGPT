@@ -187,15 +187,21 @@
         "négation",
         "negation",
         "négatif",
+        "négative",
         "negatif",
-        "ne pas",
+        "negative",
+        "ne",
+        "pas",
         "futur",
         "passé",
         "temps",
         "marqueur",
         "n'ti",
         "n'taxa",
-        "maxa"
+        "maxa",
+        "non",
+        "refus",
+        "refuser"
       ],
       "facts": [
         "L'impératif négatif utilise le marqueur maxa ; l'exemple confirmé est maxa daga.",
@@ -220,7 +226,11 @@
         "na",
         "objet",
         "verbe",
-        "action"
+        "action",
+        "complement",
+        "complément",
+        "formuler",
+        "politesse"
       ],
       "facts": [
         "Le marqueur na est documenté pour exprimer une demande.",
@@ -247,7 +257,10 @@
         "futur",
         "avenir",
         "action",
-        "commencer"
+        "commencer",
+        "débuter",
+        "démarrer",
+        "imminente"
       ],
       "facts": [
         "La construction imminente est documentée avec le marqueur fayi rini placé avant le verbe.",
