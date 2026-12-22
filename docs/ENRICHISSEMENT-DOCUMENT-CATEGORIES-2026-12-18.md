@@ -4,12 +4,12 @@ Date : 2026-12-18
 
 ## Bilan de l'extraction
 
-**État de l'intégration applicative au 22 décembre 2026 :** les 486 fiches candidates sont conservées dans un fichier séparé et chargées par l'application avec un statut de revue. Les entrées validées du lexique principal ne sont pas écrasées. Les 293 collisions sont maintenues dans un registre d'arbitrage.
+**État de l'intégration applicative au 22 décembre 2026 :** les 489 fiches candidates sont conservées dans un fichier séparé et chargées par l'application avec un statut de revue. Les entrées validées du lexique principal ne sont pas écrasées. Les 293 collisions sont maintenues dans un registre d'arbitrage.
 - Entrées brutes extraites : 925
 - Entrées uniques après suppression des répétitions exactes : 892
 - Déjà présentes avec glose identique : 108
 - Correspondances avec gloses/sens divergents, isolées pour arbitrage : 293
-- Nouvelles entrées candidates extraites et conservées dans `data/candidates/document-2026-12-18.csv` : 485, plus une troisième devinette restaurée depuis la page 23 du document (486 au total).
+- Nouvelles entrées candidates extraites et conservées dans `data/candidates/document-2026-12-18.csv` : 485, plus une troisième devinette restaurée depuis la page 23, ainsi que trois proverbes omis de la page 18 du document (486 au total).
 - Entrées explicitement marquées « à vérifier / à préciser » : 22 (à recompter après revue complète du document)
 - Formes uniques sans audio exact identifié dans le manifeste historique et la mémoire vocale : 485
 - Premier lot de génération préparé dans la file existante : 100 formes (workflow OmniVoice avec voix de référence, après fusion de cette PR).
