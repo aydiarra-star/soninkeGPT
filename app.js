@@ -4783,17 +4783,80 @@ async function loadAllData() {
     const sameSense = sameHeadword.find(entry =>
       normalizeWord(entry.francais) === normalizeWord(francais)
     );
+    const variantTarget = entries.find(entry =>
+      String(entry.variantes || "").split(/[;,|]/)
+        .some(value => normalizeLexicalKey(value) === key)
+    );
     const incomingSource = "Lot lexical L57–L70 fourni par le référent — 2026-12-19";
-    if (sameSense) {
+    const note = String(row.notes || "");
+    const appendNote = (entry) => {
+      const notes = [entry.exemple_original, note].filter(Boolean);
+      entry.exemple_original = [...new Set(notes)].join("\n");
+      entry.source = [...new Set([entry.source, incomingSource].filter(Boolean))].join(" | ");
       if (validated) {
-        Object.assign(sameSense, {
-          source: [...new Set([sameSense.source, incomingSource].filter(Boolean))].join(" | "),
-          statut: "valide_par_referent",
-          isCandidate: false,
-        });
+        entry.statut = "valide_par_referent";
+        entry.isCandidate = false;
+      }
+    };
+    const appendFrenchSynonym = (entry, value) => {
+      const synonyms = [
+        ...String(entry.synonymes_fr || "").split(/[;,|]/),
+        String(value || "").trim(),
+      ].filter(Boolean);
+      entry.synonymes_fr = [...new Map(
+        synonyms.map(value => [normalizeWord(value), value])
+      ).values()].join("; ");
+    };
+
+    // Les variantes régionales sont déjà reliées à leur forme principale :
+    // conserver une seule fiche et rendre les deux graphies recherchables.
+    if (variantTarget) {
+      appendFrenchSynonym(variantTarget, francais);
+      appendNote(variantTarget);
+      continue;
+    }
+
+    if (sameSense) {
+      appendNote(sameSense);
+      if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
+        for (const entry of sameHeadword) {
+          if (/être fatigué/i.test(entry.francais)) appendNote(entry);
+        }
       }
       continue;
     }
+
+    // Confirmations de sens déjà représentés dans le lexique : enrichir la
+    // fiche existante au lieu de créer une fausse acception supplémentaire.
+    let mergeTarget = null;
+    const formKey = soninke.toLocaleLowerCase("fr");
+    if (formKey === "tawo") {
+      mergeTarget = sameHeadword.find(entry => /échauffer/i.test(entry.francais));
+    } else if (formKey === "taballe") {
+      mergeTarget = sameHeadword.find(entry => /grand tambour de cérémonie/i.test(entry.francais));
+    } else if (formKey === "timi") {
+      mergeTarget = sameHeadword.find(entry => /jouer.*instrument/i.test(entry.francais));
+    } else if (formKey === "toxo") {
+      mergeTarget = sameHeadword.find(entry => /prénom|nom d'une personne|nom individuel/i.test(entry.francais));
+    } else if (formKey === "bange" || formKey === "bagandi") {
+      mergeTarget = sameHeadword.find(entry => entry.isCandidate || /a_verifier|candidate/i.test(entry.statut || ""));
+    }
+
+    if (mergeTarget && validated) {
+      const synonym = formKey === "tawo"
+        ? francais.split("(")[0].trim()
+        : formKey === "timi"
+          ? francais.split("(")[0].trim()
+          : formKey === "taballe"
+            ? ""
+            : francais;
+      if (synonym && normalizeWord(synonym) !== normalizeWord(mergeTarget.francais)) {
+        appendFrenchSynonym(mergeTarget, synonym);
+      }
+      appendNote(mergeTarget);
+      continue;
+    }
+
     pushEntry({
       id: row.candidate_id || uid(),
       soninke,
@@ -4802,11 +4865,11 @@ async function loadAllData() {
       source: incomingSource,
       statut: validated ? "valide_par_referent" : "candidat_l57_l70_a_verifier",
       variantes: "",
-      exemple_original: row.notes || "",
+      exemple_original: note,
       isCandidate: !validated,
     }, { checkVariants: false, allowHomonyms: true });
   }
-
+  
   // 1 quater. Import documentaire du 18 décembre : conserver les 486 entrées
   // candidates séparément des validations, sans écraser un sens déjà connu.
   for (const row of parseCSV(documentCandidatesCsv, ";")) {
