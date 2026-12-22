@@ -22,6 +22,7 @@ const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
 const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
 const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
 const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
+const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -4616,6 +4617,7 @@ async function loadAllData() {
     documentCandidatesCsv,
     regionalVariantsCsv,
     l57l70Csv,
+    lot18CandidatesCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4639,6 +4641,7 @@ async function loadAllData() {
     fetchTextSafe(DOCUMENT_CANDIDATES_URL),
     fetchTextSafe(REGIONAL_VARIANTS_URL),
     fetchTextSafe(L57_L70_URL),
+    fetchTextSafe(LOT18_CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -4899,7 +4902,32 @@ async function loadAllData() {
     }, { checkVariants: false, allowHomonyms: true });
   }
   
-  // 1 quater. Import documentaire du 18 décembre : conserver les 486 entrées
+  // 1 quater. Lot lexical fourni le 18 décembre : les 69 formes restent
+  // consultables comme candidates, sans rattachement phonétique automatique.
+  const exactSourceForm = value => String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr");
+  for (const row of parseCSV(lot18CandidatesCsv, ",")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const duplicate = entries.find(entry =>
+      exactSourceForm(entry.soninke) === exactSourceForm(soninke) &&
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    if (duplicate) continue;
+    pushEntry({
+      id: row.candidate_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie_proposee || "",
+      source: "Lot lexical fourni par le référent — 2026-12-18",
+      statut: row.validation_status || "a_verifier",
+      variantes: "",
+      exemple_original: row.notes || "",
+      isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quinquies. Import documentaire du 18 décembre : conserver les 486 entrées
   // candidates séparément des validations, sans écraser un sens déjà connu.
   for (const row of parseCSV(documentCandidatesCsv, ";")) {
     const soninke = String(row.soninke || "").trim();
