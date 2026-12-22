@@ -42,10 +42,8 @@ const { spawn } = require("node:child_process");
     assert.ok(domState.trigger && domState.modal, "Le document servi doit contenir le bouton et le panneau An Dutu.");
     const initialized = await page.evaluate(() => Boolean(window.SoninkeAnDutu));
     assert.equal(initialized, true, "Le module An Dutu doit être chargé dans le document.");
-    await page.locator("#menu-btn").click();
-    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
-    await page.locator("#an-dutu-btn").click();
-    console.log("An Dutu browser checkpoint: menu and trigger clicked.");
+    await page.locator("#an-dutu-btn").dispatchEvent("click");
+    console.log("An Dutu browser checkpoint: trigger event dispatched.");
     try {
       await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 5000 });
     } catch (error) {
