@@ -50,17 +50,17 @@ def main(argv: list[str]) -> int:
         for forme in [ligne["soninke"], *(ligne.get("variantes") or "").split(",")]:
             if forme and forme.strip():
                 par_forme[cle(forme)].append({
-                "id": ligne["id"],
-                "forme": forme.strip(),
-                "soninke": ligne["soninke"],
-                "francais": ligne.get("francais", "").strip(),
-                "source": ligne.get("source", ""),
-                "statut": ligne.get("statut", ""),
-            })
+                    "id": ligne["id"],
+                    "forme": forme.strip(),
+                    "soninke": ligne["soninke"],
+                    "francais": ligne.get("francais", "").strip(),
+                    "source": ligne.get("source", ""),
+                    "statut": ligne.get("statut", ""),
+                })
 
     doublons, renvois = [], []
     for k, occurrences in par_forme.items():
-        tete = [o for o in occurrences if cle(o[2]) == k]   # forme principale
+        tete = [o for o in occurrences if cle(o["soninke"]) == k]   # forme principale
         if len({o["id"] for o in tete}) > 1:
             # Le lot T–W a été validé explicitement et contient plusieurs
             # homonymes/sens distincts. Autoriser ces groupes uniquement si
@@ -90,7 +90,7 @@ def main(argv: list[str]) -> int:
         print(f"  ⚠ {k} → {details}")
     if "--tout" in argv:
         for k, occ in sorted(renvois):
-            details = " ; ".join(f"{i} ({f})" for i, f, _ in occ)
+            details = " ; ".join(f'{o["id"]} ({o["forme"]})' for o in occ)
             print(f"  · {k} → {details}")
 
     if "--csv" in argv:
