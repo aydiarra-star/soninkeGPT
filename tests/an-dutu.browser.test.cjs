@@ -155,6 +155,22 @@ async function getAvailablePort() {
       }, mediaRecordId, { timeout: 10000 });
     });
 
+    await step("protection contre le remplacement silencieux d’un média", async () => {
+      const row = page.locator("#an-dutu-contribution-list [data-an-dutu-item]").first();
+      await row.locator("[data-an-dutu-media-consent]").check();
+      await row.locator("[data-an-dutu-media-file]").setInputFiles({
+        name: "second-photo-test.png",
+        mimeType: "image/png",
+        buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/lZ8AAAAASUVORK5CYII=", "base64")
+      });
+      await page.waitForFunction(id => {
+        const row = [...document.querySelectorAll("#an-dutu-contribution-list [data-an-dutu-item]")]
+          .find(item => item.dataset.anDutuItem === id);
+        return row?.querySelector("[data-an-dutu-media-status]")?.textContent.includes("Supprimez-le avant")
+          && row.querySelector("[data-an-dutu-media-preview] img");
+      }, mediaRecordId, { timeout: 10000 });
+    });
+
     await step("suppression de la photo locale", async () => {
       const row = page.locator("#an-dutu-contribution-list [data-an-dutu-item]").first();
       await row.locator("[data-an-dutu-media-remove]").click();
