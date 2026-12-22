@@ -8,7 +8,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 | Source | Volume | Traitement |
 |---|---:|---|
 | `data/source/lexique-soninke-fr-base.csv` | Lexique principal | Chargement principal ; homonymes et sens distincts conservés |
-| Lot T–W du 22/12 | 124 entrées | 124 entrées conservées ; les homonymes explicites restent distincts ; Tinte conserve sa glose absente |
+| Lot T–W du 22/12 | 125 formes/entrées fournies | 124 lignes intégrées au lexique principal ; `Tinne` est déjà conservé dans la liste lexicale validée (80 lignes), sans doublon ; les homonymes explicites restent distincts ; `Tinte` conserve sa glose absente |
 | `data/source/liste-lexicale-validee-2026-10-25.csv` | 80 lignes | Chargement des validations explicites |
 | `data/candidates/lot-l57-l70-2026-12-19.csv` | 138 lignes | 138 entrées explicitement validées chargées comme validées |
 | `data/candidates/lot-referent-2026-12-18.csv` | 69 formes | Toutes conservées et recherchables au statut `a_verifier` ; aucun rapprochement phonétique automatique |
@@ -46,7 +46,7 @@ Réunir dans l'index applicatif les données linguistiques fournies et validées
 
 La CI doit couvrir :
 - les tests linguistiques/audio et le banc bilingue ;
-- les 123 lignes du lot T–W et les homonymes ;
+- les 124 lignes du lot T–W intégrées au lexique principal, plus `Tinne` déjà présent dans la liste validée, et les homonymes ;
 - le contrôle strict des doublons non autorisés ;
 - les 486 fiches documentaires, les trois devinettes et le statut candidat ;
 - les 138 lignes L57–L70 explicitement validées ;
