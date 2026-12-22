@@ -7,9 +7,9 @@ SNK-LEX-0005;yige;manger;verbe;liste_referent;fourni_par_referent;;;Manger.;redi
 SNK-LEX-0006;mini;boire;verbe;liste_referent;fourni_par_referent;mìní;;Boire, absorber un liquide par la bouche.;redigee_a_valider
 SNK-LEX-0007;wori;voir;verbe;liste_referent;fourni_par_referent;;;Voir, percevoir par les yeux.;redigee_a_valider
 SNK-LEX-0008;safa;écrire;verbe;liste_referent;fourni_par_referent;;;Écrire, tracer des signes d'écriture.;redigee_a_valider
-SNK-LEX-0009;wutu;prendre;verbe;liste_referent;fourni_par_referent;;;Prendre, saisir, se saisir de.;redigee_a_valider
+SNK-LEX-0009;wutu;Prendre;verbe;liste_referent | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wuttu;;Prendre, saisir, se saisir de.;redigee_a_valider
 SNK-LEX-0010;goli;travailler;verbe;liste_referent;fourni_par_referent;;;Travailler, accomplir un travail.;redigee_a_valider
-SNK-LEX-0011;wuru;courir;verbe;liste_referent;fourni_par_referent;;;Courir, se déplacer rapidement.;redigee_a_valider
+SNK-LEX-0011;wuru;Courir;verbe;liste_referent | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wurunu;;Courir, se déplacer rapidement.;redigee_a_valider
 SNK-LEX-0012;diambe;abandonner;verbe;liste_referent;fourni_par_referent;;;Abandonner quelqu'un ou une entreprise, laisser sans secours.;redigee_a_valider
 SNK-LEX-0013;duŋe;accepter, être d'accord, obéir / accepter de faire une action;verbe;"liste_referent; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"fourni_par_referent;candidat_dictionnaire_a_verifier";;;Accepter, consentir à ce qui est proposé.;redigee_a_valider
 SNK-LEX-0014;tuntchi;accompagner;verbe;liste_referent;fourni_par_referent;;;Accompagner quelqu'un.;redigee_a_valider
@@ -66,7 +66,7 @@ SNK-LEX-0064;fixorondi;empirer;verbe;liste_referent;fourni_par_referent;fisorond
 SNK-LEX-0065;tuyi;informer;verbe;liste_referent;fourni_par_referent;;;Informer, faire savoir.;redigee_a_valider
 SNK-LEX-0066;suxe;jalouser;verbe;liste_referent;fourni_par_referent;;;Jalouser, éprouver de la jalousie envers quelqu'un.;redigee_a_valider
 SNK-LEX-0067;fita;jeter;verbe;liste_referent;fourni_par_referent;;;Jeter, se défaire de quelque chose en le lançant.;redigee_a_valider
-SNK-LEX-0068;wara;laisser;verbe;liste_referent;fourni_par_referent;;;Laisser, ne pas emporter, ne pas empêcher.;redigee_a_valider
+SNK-LEX-0068;wara;Laisser;verbe;liste_referent | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;walla;;Laisser, ne pas emporter, ne pas empêcher.;redigee_a_valider
 SNK-LEX-0069;fitta;jeter, lancer;verbe;"liste_referent; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"fourni_par_referent;candidat_dictionnaire_a_verifier";;;Lancer, projeter avec force.;redigee_a_valider
 SNK-LEX-0070;fanqe;lutter / lutte;verbe;"liste_referent; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"fourni_par_referent;candidat_dictionnaire_a_verifier";;;Lutter, se battre contre quelqu'un ou quelque chose.;redigee_a_valider
 SNK-LEX-0071;waran;lâcher;verbe;liste_referent;fourni_par_referent;;;Lâcher, relâcher ce que l'on tenait.;redigee_a_valider
@@ -80,7 +80,7 @@ SNK-LEX-0078;batu;obéir / réunion, assemblée / marabatu / obéir, adorer / de
 SNK-LEX-0079;mungu;oublier;verbe;liste_referent;fourni_par_referent;;;Oublier, perdre le souvenir de quelque chose.;redigee_a_valider
 SNK-LEX-0080;yampa;pardonner;verbe;liste_referent;fourni_par_referent;;;Pardonner, remettre une faute.;redigee_a_valider
 SNK-LEX-0081;simme;penser;verbe;liste_referent;fourni_par_referent;;;Penser, réfléchir.;redigee_a_valider
-SNK-LEX-0082;wu;pleurer;verbe;liste_referent;fourni_par_referent;;;Pleurer, verser des larmes.;redigee_a_valider
+SNK-LEX-0082;wu;Pleurer;verbe;liste_referent | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wunu;;Pleurer, verser des larmes.;redigee_a_valider
 SNK-LEX-0083;gunudi;plier;verbe;liste_referent;fourni_par_referent;;;Plier, courber ce qui était droit.;redigee_a_valider
 SNK-LEX-0084;dufintandi;plonger;verbe;liste_referent;fourni_par_referent;;;Plonger, s'enfoncer dans un liquide.;redigee_a_valider
 SNK-LEX-0085;wutundi;porter;verbe;liste_referent;fourni_par_referent;;;Porter, avoir sur soi et transporter.;redigee_a_valider
@@ -751,7 +751,7 @@ SNK-LEX-0724;kini;donner;verbe;CNRS lexique des verbes;source_externe_a_verifier
 SNK-LEX-0725;daaba;animal domestique (vache, cheval, etc.);nom;"CNRS lexique des noms; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"source_externe_a_verifier;candidat_dictionnaire_a_verifier";dáabà;;Animal, bête domestique ou d'élevage.;redigee_a_valider
 SNK-LEX-0726;gunduho;animal sauvage;nom;CNRS lexique des noms;source_externe_a_verifier;;;Animal sauvage, bête de brousse.;redigee_a_valider
 SNK-LEX-0727;yelinŋe;oiseau;nom;"CNRS lexique des noms;CNRS LGIDF lexique";source_externe_a_verifier;yelinge;;Oiseau.;redigee_a_valider
-SNK-LEX-0728;wulle;chien;nom;CNRS lexique des noms;source_externe_a_verifier;;;Chien.;redigee_a_valider
+SNK-LEX-0728;wulle;Chien;nom;CNRS lexique des noms | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;;Chien.;redigee_a_valider
 SNK-LEX-0729;duune;pou;nom;CNRS lexique des noms;valide_par_referent;duñe;;Pou (insecte parasite).;redigee_a_valider
 SNK-LEX-0730;samaqqe;serpent;nom;CNRS lexique des noms;source_externe_a_verifier;;;Serpent.;redigee_a_valider
 SNK-LEX-0731;quudo;ver, larve;nom;CNRS lexique des noms;source_externe_a_verifier;;;Ver, larve.;redigee_a_valider
@@ -767,7 +767,7 @@ SNK-LEX-0740;huuge;fleur;nom;CNRS lexique des noms;source_externe_a_verifier;;;F
 SNK-LEX-0741;sokke;herbe;nom;CNRS lexique des noms;source_externe_a_verifier;;;Herbe, végétation herbacée.;redigee_a_valider
 SNK-LEX-0742;kacce;corde;nom;CNRS lexique des noms;source_externe_a_verifier;;;Corde, lien tressé.;redigee_a_valider
 SNK-LEX-0743;hate;peau;nom;Référent 2026-10-24 | CNRS LGIDF;atteste_source_externe;;Peau : forme attestée.;"Peau recouvrant le corps de l'être humain ou de l'animal ; cuir.";redigee_a_valider
-SNK-LEX-0744;tiye;viande;nom;Référent 2026-10-24 | CNRS LGIDF;atteste_source_externe;;Viande : forme attestée.;Viande, chair comestible.;redigee_a_valider
+SNK-LEX-0744;tiye;Viande;nom;Référent 2026-10-24 | CNRS LGIDF | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;Viande : forme attestée.;Viande, chair comestible.;redigee_a_valider
 SNK-LEX-0745;hore;sang;nom;CNRS lexique des noms;source_externe_a_verifier;;;Sang.;redigee_a_valider
 SNK-LEX-0746;qotte;os;nom;CNRS lexique des noms;source_externe_a_verifier;;;Os du squelette.;redigee_a_valider
 SNK-LEX-0747;katoye;graisse;nom;CNRS lexique des noms;source_externe_a_verifier;;;Graisse animale, matière grasse.;redigee_a_valider
@@ -809,7 +809,7 @@ SNK-LEX-0784;togi;chasser (gibier);verbe;CNRS lexique des verbes;source_externe_
 SNK-LEX-0785;kutu;couper;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Couper.;redigee_a_valider
 SNK-LEX-0786;qini;nager;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Nager.;redigee_a_valider
 SNK-LEX-0787;kanpi;voler (dans l’air);verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Voler dans l'air, en parlant d'un oiseau.;redigee_a_valider
-SNK-LEX-0788;tere;marcher;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Marcher, aller à pied.;redigee_a_valider
+SNK-LEX-0788;tere;Marcher;verbe;CNRS lexique des verbes | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;terene;;Marcher, aller à pied.;redigee_a_valider
 SNK-LEX-0789;taaxu;s’asseoir;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;S'asseoir.;redigee_a_valider
 SNK-LEX-0790;giri;se lever;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Se lever.;redigee_a_valider
 SNK-LEX-0791;quuse;tourner;verbe;CNRS lexique des verbes;source_externe_a_verifier;;;Tourner.;redigee_a_valider
@@ -832,7 +832,7 @@ SNK-LEX-0807;tamu;dix;nombre;CNRS lexique des quantitatifs et numéraux;source_e
 SNK-LEX-0808;gaba;beaucoup;quantitatif;CNRS lexique des quantitatifs et numéraux;source_externe_a_verifier;;;Beaucoup, en grand nombre ou en grande quantité.;redigee_a_valider
 SNK-LEX-0809;honne;peu;quantitatif;CNRS lexique des quantitatifs et numéraux;source_externe_a_verifier;;;Peu, en petite quantité.;redigee_a_valider
 SNK-LEX-0810;yogonu;quelques;quantitatif;CNRS lexique des quantitatifs et numéraux;source_externe_a_verifier;;;Quelques, quelques-uns, certains.;redigee_a_valider
-SNK-LEX-0811;tana;autre;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Autre, différent.;redigee_a_valider
+SNK-LEX-0811;tana;Autre;adjectif;CNRS lexique des adjectifs | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, nu;;Autre, différent.;redigee_a_valider
 SNK-LEX-0812;qoore;grand;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Grand, de grande taille ou d'âge avancé, aîné.;redigee_a_valider
 SNK-LEX-0813;giile;long;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Long, de grande longueur ou de grande taille.;redigee_a_valider
 SNK-LEX-0814;tehete;large, épais;adjectif;"CNRS lexique des adjectifs;CNRS/LGIDF — Lexique des adjectifs";source_externe_a_verifier;tehetee;;Large, épais.;redigee_a_valider
@@ -898,7 +898,7 @@ SNK-LEX-0873;waxi;frère, sœur;nom;Soninké structure et corpus;source_externe_
 SNK-LEX-0874;maro;riz;nom;Soninké structure et corpus;source_externe_a_verifier;;;Riz.;redigee_a_valider
 SNK-LEX-0875;xobo;acheter;verbe;Soninké structure et corpus;source_externe_a_verifier;;;Acheter.;redigee_a_valider
 SNK-LEX-0876;mula;vouloir;verbe;Soninké structure et corpus;source_externe_a_verifier;;;Vouloir, désirer.;redigee_a_valider
-SNK-LEX-0877;ti;dire;verbe;LGIDF CNRS lexique des verbes;source_externe_a_verifier;;;Dire.;redigee_a_valider
+SNK-LEX-0877;ti;Dire;verbe;LGIDF CNRS lexique des verbes | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tini;;Dire.;redigee_a_valider
 SNK-LEX-0878;huute;souffler;verbe;LGIDF CNRS lexique des verbes;source_externe_a_verifier;;;Souffler.;redigee_a_valider
 SNK-LEX-0879;suha;poignarder;verbe;LGIDF CNRS lexique des verbes;source_externe_a_verifier;;;Poignarder.;redigee_a_valider
 SNK-LEX-0880;koosi;gratter;verbe;LGIDF CNRS lexique des verbes;source_externe_a_verifier;;;Gratter.;redigee_a_valider
@@ -1417,7 +1417,7 @@ SNK-LEX-1411;segenantonbe;coude;membre_superieur;Référent 2026-10-24;fourni_pa
 SNK-LEX-1412;kittinxanne;poignet;membre_superieur;Référent 2026-10-24 | analyse morphologique du référent;atteste_selon_referent_a_verifier;Kit-qasse;"Poignet. Comparaison proposée : kittinxanne / kitun qanne, littéralement « cou de la main »; qasse rapproché de xanne/qanne « cou ». Analyse compositionnelle plausible, forme Kit-qasse à harmoniser avec le référent.";Poignet (littéralement « cou de la main »).;redigee_a_valider
 SNK-LEX-1413;doronme;doigt, orteil / panaris;membre_superieur;"Référent 2026-10-24; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"fourni_par_referent_a_verifier;candidat_dictionnaire_a_verifier";;"Forme ajoutée par le référent; vérification indépendante encore nécessaire.";Doigt de la main.;redigee_a_valider
 SNK-LEX-1414;tanxare;jambe;membre_inferieur;Référent 2026-10-24;fourni_par_referent_a_verifier;;"Forme ajoutée par le référent; vérification indépendante encore nécessaire.";Jambe (membre inférieur).;redigee_a_valider
-SNK-LEX-1415;toge;cuisse;membre_inferieur;Référent 2026-10-24 | Langues d’Afrique Activities;atteste_source_externe;"togue; togota";Togue ou togota attesté pour cuisse.;Cuisse.;redigee_a_valider
+SNK-LEX-1415;toge;Cuisse;membre_inferieur;Référent 2026-10-24 | Langues d’Afrique Activities | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;togue, togota, i, u;Togue ou togota attesté pour cuisse.;Cuisse.;redigee_a_valider
 SNK-LEX-1416;xurungo;genou;membre_inferieur;Référent 2026-10-24 | Langues d’Afrique Activities | Soninkara;atteste_source_externe;;Xurungo attesté pour genou.;Genou.;redigee_a_valider
 SNK-LEX-1417;ɲollenme;mollet;membre_inferieur;Référent linguistique (validation utilisateur) 2026-10-24;valide_par_referent_linguistique;;Forme validée par le référent linguistique.;Mollet.;redigee_a_valider
 SNK-LEX-1418;taxaane;cheville;membre_inferieur;Référent linguistique (validation utilisateur) 2026-10-24;valide_par_referent_linguistique;;Forme validée par le référent linguistique.;Cheville.;redigee_a_valider
@@ -3815,7 +3815,7 @@ SNK-LEX-3812;sadaxindinnoqu;autel;nom;Dictionnaire soninké SIL/IPS, lettres L�
 SNK-LEX-3813;soxubanlaqe;matinée;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1565,L2859,L4471,L4477 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-3814;soxubanyige;prendre le petit déjeuner;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1567,L4473,L4479,L8326,L8336 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-3815;tansaqa;pas;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1573,L4465,L4803,L5088 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-3816;tanxulle;hérisson;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1575,L4805,L5092 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-3816;tanxulle;Hérisson;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;"Lignes source: L1575,L4805,L5092 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-3817;tunkanyugo;roi;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;tunkayugo;"Lignes source: L1577,L5980,L5988,L8564 | Audit: NOUVEAU_RECUPERE_PIPELINE; confiance: haute";;
 SNK-LEX-3818;xarinlenme;la clef;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1579,L6982 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-3819;yugunyaxare;homme efféminé;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L1581,L8568,L8580 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4596,11 +4596,11 @@ SNK-LEX-4593;tanmise;caprin, terme collectif pour des moutons et des chèvres / 
 SNK-LEX-4594;taage;molaire arrière;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4811 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4595;taagumansa;marquer, décrire;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4813 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4596;taagumanse;marque, référence, signe / désigné;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;tagumanse;"Lignes source: L4815,L4817 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
-SNK-LEX-4597;taali;proverbe;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4819 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4597;taali;Proverbe;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, nu;"Lignes source: L4819 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4598;taamandi;enjamber;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4821 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4599;taamaxi;espérer en;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4823 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4600;taamaxindi;faire espérer;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4825 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
-SNK-LEX-4601;taane;enclume;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4827 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4601;taane;Enclume;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;"Lignes source: L4827 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4602;taanu;souvent;adverbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4829 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4603;taara;concubine de la caste des esclaves;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4831 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4604;taaretaare;"exclamation de joie qui veut dire ""que Dieu soit loué""";interjection;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4833 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
@@ -4634,7 +4634,7 @@ SNK-LEX-4631;tagandaana;maçon, constructeur;nom;Dictionnaire soninké SIL/IPS, 
 SNK-LEX-4632;tagandiwarekoota;jour de repos;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4923 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4633;taganxulle;orfèvre;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4925 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4634;tagaye;mur / la nature humaine;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4927,L4929 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4635;tage;forgeron;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4931 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4635;tage;Forgeron;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, o;"Lignes source: L4931 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4636;tageexanne;destin;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4933 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4637;tagefo;créature;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4935 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4638;tagga;couteau pointu à la lame épaisse;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4937 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4648,7 +4648,7 @@ SNK-LEX-4645;tallan;de plus en plus;adverbe;Dictionnaire soninké SIL/IPS, lettr
 SNK-LEX-4646;talli;transplanter pour combler les espaces vides du champ;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4969 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4647;tamare;datte, palmier dattier;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;temere;"Lignes source: L4975 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4648;Tanba;C’est une appellation des noms chronologiques que les Soninkés donnent à un garçon qui est né après l’ainé;nom propre;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4983 | Audit: NOUVEAU_RECUPERE_PIPELINE; confiance: haute";;
-SNK-LEX-4649;tanbaxodoone;escargot;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4985 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4649;tanbaxodoone;Escargot;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;n, u;"Lignes source: L4985 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4650;tanbekko;les pas;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4987 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4651;tanbo;dette;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4989 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4652;tanbu;réclamer son dû à;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L4991 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4657,7 +4657,7 @@ SNK-LEX-4654;tangandaana;protecteur, gardien;nom;Dictionnaire soninké SIL/IPS, 
 SNK-LEX-4655;tangandi;apprendre par coeur;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5005,L5013 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4656;tangaado;talisman protecteur;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5007 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4657;tangaana;pêcheur;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5009 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4658;tangi;pêcher;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5015 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4658;tangi;Pêcher;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tangini;"Lignes source: L5015 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4659;Tanja;patronyme soninké;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5017 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4660;tanji;urine / uriner;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5019,L5021 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4661;Tanjigoora;patronyme soninké;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5023 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4736,7 +4736,7 @@ SNK-LEX-4733;tera;marcher;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, au
 SNK-LEX-4734;teranlenma;voyageur;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5334 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4735;terebexu;sarcler;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5340 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4736;tereme;arranger;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5342 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4737;terinka;écouter;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5346 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4737;terinka;Écouter;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;terinkana;"Lignes source: L5346 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4738;terinke;écouter, être écouté / attendre;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5348,L5350 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
 SNK-LEX-4739;tetu;filtrer;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5356 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4740;tewo;avoir chaud, être chaud;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;du tewu, tawo;"Lignes source: L5360 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4813,7 +4813,7 @@ SNK-LEX-4810;tonga;ballon, balle;nom;Dictionnaire soninké SIL/IPS, lettres L–
 SNK-LEX-4811;tonge;houe, bêche, daba;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5642 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4812;tongi;attacher les pattes d'un animal quand on le tue ou quand on le cautérise;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5644 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4813;tongore;petit melon sauvage (non-comestible);nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5646 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4814;toni;avaler;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5648,L5650 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4814;toni;Avaler;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tonini;"Lignes source: L5648,L5650 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4815;tonme;être rabougri;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5652 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4816;tonŋe;amende / association;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5654,L5656 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4817;tonŋu;vérité;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L5658 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4918,12 +4918,12 @@ SNK-LEX-4915;tuubu;pardon, conversion, reconversion, repentance;nom;Dictionnaire
 SNK-LEX-4916;tuudo;caïlcédrat;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6056 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4917;tuuge;avoir confiance en Dieu;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6064 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4918;tuuma;se reposer;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6066 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4919;tuune;chacal;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6068 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4919;tuune;Chacal;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;"Lignes source: L6068 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4920;tuuri;être fou, être avide / la folie, l'avidité;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6074,L6076 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4921;tuurinte;un fou, une folle;adjectif;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6078,L6080 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
 SNK-LEX-4922;tuwatu;groupe de volailles qui volent;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6088 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4923;tuxa;roche calcaire;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;toxa;"Lignes source: L6096 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-4924;waaga;l'année prochaine;adverbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6108 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4924;waaga;L'année prochaine;adverbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;"Lignes source: L6108 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4925;waagi;frère;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6110 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4926;waajibi;être obligatoire / obliger, forcer / devoir, obligation;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6112,L6114,L6116 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4927;waaju;prêcher;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6118 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4959,7 +4959,7 @@ SNK-LEX-4956;wallare;terre sablonneuse;nom;Dictionnaire soninké SIL/IPS, lettre
 SNK-LEX-4957;wallaxa;tablette, planchette à écrire, ardoise;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6204 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4958;wanasaara;un européen, un blanc / le mot coranique pour désigner les Chrétiens, disciples du Nazaréen;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6212,L6214 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4959;wandaana;poisson noir et long, 1,5m;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6216 | Audit: NOUVEAU_RECUPERE_PIPELINE; confiance: haute";;
-SNK-LEX-4960;wandalle;canard;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6218 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4960;wandalle;Canard;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;"Lignes source: L6218 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4961;wande;autrui;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6220 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4962;wandoone;petit poisson (10cm) avec la queue divisée;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6222 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4963;wanga;éviter (un obstacle);verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6224 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -4991,7 +4991,7 @@ SNK-LEX-4988;wase;suffire;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, au
 SNK-LEX-4989;wasi;conseiller;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6326 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4990;wasu;se vanter, se moquer de / testament, faire / testament;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6332,L6334 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
 SNK-LEX-4991;wati;tomber malade;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6336 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
-SNK-LEX-4992;watte;maladie;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6338 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-4992;watte;Maladie;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, u;"Lignes source: L6338 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4993;watunte;un malade;adjectif;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6344 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
 SNK-LEX-4994;watu;faire mal à;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6346 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-4995;watundi;rendre malade;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6348 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
@@ -5046,7 +5046,7 @@ SNK-LEX-5043;wurebagandi;mettre à l'épreuve, tempter, tester;verbe;Dictionnair
 SNK-LEX-5044;wurewutu;soulever, remuer;verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6538 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-5045;wuri;hier soir, la nuit dernière;adverbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6540 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-5046;wurime;avant-hier nuit;adverbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6542 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
-SNK-LEX-5047;wuro;nuit;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6544 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
+SNK-LEX-5047;wuro;Nuit;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;o, u;"Lignes source: L6544 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-5048;wurundi;conduire, piloter / filer (du coton);verbe;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6556,L6558 | Audit: CORRIGE_PIPELINE_PRET; confiance: haute";;
 SNK-LEX-5049;wurunte;courant, courrier;adjectif;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6560 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
 SNK-LEX-5050;wurunwuro;tourbillon, tornade;nom;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Lignes source: L6562 | Audit: VALIDE_PRET_POUR_INTEGRATION; confiance: haute";;
@@ -5569,134 +5569,111 @@ SNK-LEX-5566;Xulunjuumu fanŋen;Mer Rouge;expression;Dictionnaire soninké SIL/I
 SNK-LEX-5567;xunbu muumuyi;poisson noir avec des moustaches courtes;expression;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Locution attestée; lignes source: L7748 | Audit: LOCUTION_VALIDE; confiance: haute";;
 SNK-LEX-5568;yaaxen bogu;finir, régler;expression;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Locution attestée; lignes source: L8012,L8014,L8020 | Audit: LOCUTION_CORRIGEE; confiance: haute";;
 SNK-LEX-5569;yaaxen ro;menacer;expression;Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25;source_externe_a_verifier;;"Locution attestée; lignes source: L8016,L8018,L8022 | Audit: LOCUTION_VALIDE; confiance: haute";;
-SNK-LEX-5570;fankalalle;"Eczéma / affection dermatologique";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5571;fankaleele;"Eczéma / affection dermatologique";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5572;fanqalaane;"Eczéma / affection dermatologique";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5573;faqiile;"Conscience, intelligence";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5574;faqire;"Pauvre, indigent";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5575;faragi;"Soulagement, joie";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5576;faranxansi;"Gratte";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5577;faranxansiye;"Grattage";;"Lot lexical communiqué et validé par le référent, 2026-12-20";"valide_par_referent_linguistique";;;;
-SNK-LEX-5578;Ta;"Membre inférieur, jambe + pied";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, taanu";;;
-SNK-LEX-5579;Ta;"Une fois";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, taanu";;;
-SNK-LEX-5580;Taafiya;"Éventail";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, nu";;;
-SNK-LEX-5581;Taage;"Molaire";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5582;Taagumanse;"Indice, signe, trace";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5583;Taali;"Proverbe";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i, nu";;;
-SNK-LEX-5584;Taalibe;"Étudiant coranique";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,o";;;
-SNK-LEX-5585;Taane;"Enclume";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5586;Taarixu;"Chronique historique";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u,nu";;;
-SNK-LEX-5587;Taata;"Appellation d'un aîné";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5588;Taaxaade;"Siège, chaise, …";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5589;Taaxu;"S'installer, s'asseoir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"taaxunu";;;
-SNK-LEX-5590;Taballe;"Grand tambour de cérémonie (guerres, couronnement, …)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5591;Taga;"Construire";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tagana";;;
-SNK-LEX-5592;Tage;"Forgeron";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, o";;;
-SNK-LEX-5593;Talaata;"Mardi";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,nu";;;
-SNK-LEX-5594;Tamare;"Datte";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5595;Tana;"Autre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,nu";;;
-SNK-LEX-5596;Tanbaxodoone;"Escargot";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"n,u";;;
-SNK-LEX-5597;Tanbo;"Crédit, emprunt, dette";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"o, nu";;;
-SNK-LEX-5598;Tangi;"Pêcher";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tangini";;;
-SNK-LEX-5599;Tanmu;"10";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5600;Tanpi;"Se fatiguer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tanpini";;;
-SNK-LEX-5601;Tanxulle;"Hérisson";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5602;Tarallenma;"Compagnon";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5603;Taye;"Droite";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5604;Tawo;"Échauffer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tawono";;;
-SNK-LEX-5605;Tawoyi;"Chauffer, avoir la fièvre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tawoyini";;;
-SNK-LEX-5606;Taxa;"Couvrir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"taxana";;;
-SNK-LEX-5607;Taxaade;"Couvercle";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5608;Taxandi;"Diviser";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"taxandini";;;
-SNK-LEX-5609;Te;"Champ";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"te, tenu";;;
-SNK-LEX-5610;Teleno;"Aller tout droit";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"telenono";;;
-SNK-LEX-5611;Telle;"Aller, partir (temps de l'inaccompli seulement)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5612;Tene;"Front";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5613;Tenenne;"Lundi";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5614;Teppu;"Chaussure";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u, nu";;;
-SNK-LEX-5615;Tere;"Marcher";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"terene";;;
-SNK-LEX-5616;Terinka;"Écouter";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"terinkana";;;
-SNK-LEX-5617;Texe;"Natte";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,o";;;
-SNK-LEX-5618;Texe;"Fermer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"ne";;;
-SNK-LEX-5619;Texi;"Être fermé";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"texini";;;
-SNK-LEX-5620;Texu;"Tousser";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"texunu";;;
-SNK-LEX-5621;Teyinne;"Co-épouse";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5622;Ti;"Dire";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tini";;;
-SNK-LEX-5623;Ti;"Avec (instrument)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5624;Tibille;"Girafe";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5625;Tifi;"Planter, faire des plantations";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tifini";;;
-SNK-LEX-5626;Tifi;"Planter quelque chose (transitif)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tippi";;;
-SNK-LEX-5627;Tiide;"Fumée, vapeur";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5628;Timi;"Sentir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"timini";;;
-SNK-LEX-5629;Timi;"Jouer un instrument de musique";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tinmi";;;
-SNK-LEX-5631;Tinte;;;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, o";;;
-SNK-LEX-5632;Tirindi;"Demander";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tirindini";;;
-SNK-LEX-5633;Tiye;"Viande";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5634;Toge;"Cuisse";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5635;Tone;"Amende";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5636;Tonge;"Houe";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5637;Toni;"Avaler";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tonini";;;
-SNK-LEX-5638;Tonnu;"Vérité";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u,nu";;;
-SNK-LEX-5639;Toora;"Peine, gêne";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5640;Toore;"Trône, autorité";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5641;Toore;"Tresse";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5642;Toori;"Introniser";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"toorini";;;
-SNK-LEX-5643;Tooro;"Gêner";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"toorono";;;
-SNK-LEX-5644;Tooxe;"Venin, poisson";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5645;Toro;"Oreille";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u,u";;;
-SNK-LEX-5646;Toxo;"Laisser";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"toqqo";;;
-SNK-LEX-5647;Toxo;"Prénom d'une personne, nom d'une chose, d'un animal";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"o,nu";;;
-SNK-LEX-5648;Tu;"Savoir, connaître";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tu";;;
-SNK-LEX-5649;Tubaabu;"Européen, Blanc";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u,nu";;;
-SNK-LEX-5650;Tuga;"Payer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tugana";;;
-SNK-LEX-5651;Tugume;"Cadet";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,u";;;
-SNK-LEX-5652;Tuhuumar;"Se reposer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tuhuumana";;;
-SNK-LEX-5653;Tulle;"Abeille";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5654;Tumu;"6";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5655;Tumuja;"Gibier";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5656;Tunka;"Roi";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,nu";;;
-SNK-LEX-5657;Tunsi;"Accompagner";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tunsini";;;
-SNK-LEX-5658;Tuntu;"Soufflet de forge";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u, nu";;;
-SNK-LEX-5659;Turo;"Figuier";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u,u";;;
-SNK-LEX-5660;Tuune;"Chacal";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5661;Tuure;"Éléphant";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5662;Tuuri;"S'affoler, devenir fou, étourdi";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"tuurini";;;
-SNK-LEX-5663;Tuurinte;"Étourdi, fou";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, o";;;
-SNK-LEX-5664;Tuwaaxu;"Connaissance, savoir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u, nu";;;
-SNK-LEX-5665;Wa;"Prédicatif du présent";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5666;Waaga;"L'année prochaine";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5667;Waare;"Béer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"waarene";;;
-SNK-LEX-5668;Waari;"Voyager en parlant d'un marabout (terme de respect)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"waarini";;;
-SNK-LEX-5669;Wacca;"Tout de suite";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5670;Walaade;"Navette du tisserand";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5671;Walaha;"Tablette d'élève d'école coranique";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a, nu";;;
-SNK-LEX-5672;Wallahi;"Au nom de Dieu";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"";;;
-SNK-LEX-5673;Wandalle;"Canard";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5674;Wanqi;"Laver";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wanqini";;;
-SNK-LEX-5675;Wara;"Laisser";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"walla";;;
-SNK-LEX-5676;Wari;"Voir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"walla";;;
-SNK-LEX-5677;Warijaxe;"Chance";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5678;Watte;"Maladie";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5679;Waxande;"Caisse, cantine";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5680;Waxante;"Fou";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5681;Waxari;"Faire la toilette funèbre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"waxalli";;;
-SNK-LEX-5682;Waxati;"Moment, instant";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i, nu";;;
-SNK-LEX-5683;Waxe;"Folie";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,o";;;
-SNK-LEX-5684;Waxe;"S'affoler, devenir fou";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"waxene fou";;;
-SNK-LEX-5685;Wecci;"Changer, échanger (monnaies par ex.)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"weccini";;;
-SNK-LEX-5686;Weere;"Verre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5687;Welo;"Bicyclette";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"o, nu";;;
-SNK-LEX-5688;Woto;"Automobile";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"o,nu";;;
-SNK-LEX-5689;Woyi;"Vanner (avec un van)";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"woyini";;;
-SNK-LEX-5690;Wu;"Pleurer";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wunu";;;
-SNK-LEX-5691;Wujjuune;"Millier";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5692;Wulle;"Chien";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,u";;;
-SNK-LEX-5693;Wulluha;"Prière facultative de 9 heures du matin, cette heure";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"a,nu";;;
-SNK-LEX-5694;Wuno;"Pantalon";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"u, wunonu";;;
-SNK-LEX-5695;Wuñi;"Ouvrir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wuñini";;;
-SNK-LEX-5696;Wuro;"Nuit";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"o,u";;;
-SNK-LEX-5697;Wuru;"Courir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wurunu";;;
-SNK-LEX-5698;Wurugi;"Faire rayonner, resplendir";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wurugini";;;
-SNK-LEX-5699;Wutu;"Prendre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wuttu";;;
-SNK-LEX-5700;Wuyi;"Passer la nuit";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wuyini";;;
-SNK-LEX-5701;Wuyi;"Longue vie";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,";;;
+SNK-LEX-5570;fankalalle;Eczéma / affection dermatologique;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5571;fankaleele;Eczéma / affection dermatologique;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5572;fanqalaane;Eczéma / affection dermatologique;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5573;faqiile;Conscience, intelligence;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5574;faqire;Pauvre, indigent;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5575;faragi;Soulagement, joie;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5576;faranxansi;Gratte;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5577;faranxansiye;Grattage;;Lot lexical communiqué et validé par le référent, 2026-12-20;valide_par_referent_linguistique;;;;
+SNK-LEX-5578;Ta;Membre inférieur, jambe + pied;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, taanu;;;
+SNK-LEX-5579;Ta;Une fois;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, taanu;;;
+SNK-LEX-5580;Taafiya;Éventail;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, nu;;;
+SNK-LEX-5581;Taage;Molaire;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5582;Taagumanse;Indice, signe, trace;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5584;Taalibe;Étudiant coranique;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,o;;;
+SNK-LEX-5586;Taarixu;Chronique historique;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u,nu;;;
+SNK-LEX-5587;Taata;Appellation d'un aîné;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5588;Taaxaade;Siège, chaise, …;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5589;Taaxu;S'installer, s'asseoir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;taaxunu;;;
+SNK-LEX-5590;Taballe;Grand tambour de cérémonie (guerres, couronnement, …);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5591;Taga;Construire;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tagana;;;
+SNK-LEX-5593;Talaata;Mardi;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,nu;;;
+SNK-LEX-5594;Tamare;Datte;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5597;Tanbo;Crédit, emprunt, dette;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;o, nu;;;
+SNK-LEX-5599;Tanmu;10;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5600;Tanpi;Se fatiguer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tanpini;;;
+SNK-LEX-5602;Tarallenma;Compagnon;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5603;Taye;Droite;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5604;Tawo;Échauffer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tawono;;;
+SNK-LEX-5605;Tawoyi;Chauffer, avoir la fièvre;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tawoyini;;;
+SNK-LEX-5606;Taxa;Couvrir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;taxana;;;
+SNK-LEX-5607;Taxaade;Couvercle;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5608;Taxandi;Diviser;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;taxandini;;;
+SNK-LEX-5609;Te;Champ;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;te, tenu;;;
+SNK-LEX-5610;Teleno;Aller tout droit;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;telenono;;;
+SNK-LEX-5611;Telle;Aller, partir (temps de l'inaccompli seulement);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5612;Tene;Front;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5613;Tenenne;Lundi;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5614;Teppu;Chaussure;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u, nu;;;
+SNK-LEX-5617;Texe;Natte;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,o;;;
+SNK-LEX-5618;Texe;Fermer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;ne;;;
+SNK-LEX-5619;Texi;Être fermé;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;texini;;;
+SNK-LEX-5620;Texu;Tousser;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;texunu;;;
+SNK-LEX-5621;Teyinne;Co-épouse;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5623;Ti;Avec (instrument);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5624;Tibille;Girafe;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5625;Tifi;Planter, faire des plantations;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tifini;;;
+SNK-LEX-5626;Tifi;Planter quelque chose (transitif);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tippi;;;
+SNK-LEX-5627;Tiide;Fumée, vapeur;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5628;Timi;Sentir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;timini;;;
+SNK-LEX-5629;Timi;Jouer un instrument de musique;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tinmi;;;
+SNK-LEX-5631;Tinte;;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, o;;;
+SNK-LEX-5632;Tirindi;Demander;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tirindini;;;
+SNK-LEX-5635;Tone;Amende;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5636;Tonge;Houe;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5638;Tonnu;Vérité;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u,nu;;;
+SNK-LEX-5639;Toora;Peine, gêne;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5640;Toore;Trône, autorité;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5641;Toore;Tresse;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5642;Toori;Introniser;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;toorini;;;
+SNK-LEX-5643;Tooro;Gêner;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;toorono;;;
+SNK-LEX-5644;Tooxe;Venin, poisson;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5645;Toro;Oreille;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u,u;;;
+SNK-LEX-5646;Toxo;Laisser;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;toqqo;;;
+SNK-LEX-5647;Toxo;Prénom d'une personne, nom d'une chose, d'un animal;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;o,nu;;;
+SNK-LEX-5648;Tu;Savoir, connaître;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tu;;;
+SNK-LEX-5649;Tubaabu;Européen, Blanc;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u,nu;;;
+SNK-LEX-5650;Tuga;Payer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tugana;;;
+SNK-LEX-5651;Tugume;Cadet;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,u;;;
+SNK-LEX-5652;Tuhuumar;Se reposer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tuhuumana;;;
+SNK-LEX-5653;Tulle;Abeille;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5654;Tumu;6;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5655;Tumuja;Gibier;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5656;Tunka;Roi;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,nu;;;
+SNK-LEX-5657;Tunsi;Accompagner;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tunsini;;;
+SNK-LEX-5658;Tuntu;Soufflet de forge;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u, nu;;;
+SNK-LEX-5659;Turo;Figuier;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u,u;;;
+SNK-LEX-5661;Tuure;Éléphant;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5662;Tuuri;S'affoler, devenir fou, étourdi;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;tuurini;;;
+SNK-LEX-5663;Tuurinte;Étourdi, fou;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, o;;;
+SNK-LEX-5664;Tuwaaxu;Connaissance, savoir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u, nu;;;
+SNK-LEX-5665;Wa;Prédicatif du présent;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5667;Waare;Béer;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;waarene;;;
+SNK-LEX-5668;Waari;Voyager en parlant d'un marabout (terme de respect);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;waarini;;;
+SNK-LEX-5669;Wacca;Tout de suite;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5670;Walaade;Navette du tisserand;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5671;Walaha;Tablette d'élève d'école coranique;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a, nu;;;
+SNK-LEX-5672;Wallahi;Au nom de Dieu;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;;;;
+SNK-LEX-5674;Wanqi;Laver;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wanqini;;;
+SNK-LEX-5676;Wari;Voir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;walla;;;
+SNK-LEX-5677;Warijaxe;Chance;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5679;Waxande;Caisse, cantine;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5680;Waxante;Fou;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5681;Waxari;Faire la toilette funèbre;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;waxalli;;;
+SNK-LEX-5682;Waxati;Moment, instant;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i, nu;;;
+SNK-LEX-5683;Waxe;Folie;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,o;;;
+SNK-LEX-5684;Waxe;S'affoler, devenir fou;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;waxene fou;;;
+SNK-LEX-5685;Wecci;Changer, échanger (monnaies par ex.);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;weccini;;;
+SNK-LEX-5686;Weere;Verre;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5687;Welo;Bicyclette;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;o, nu;;;
+SNK-LEX-5688;Woto;Automobile;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;o,nu;;;
+SNK-LEX-5689;Woyi;Vanner (avec un van);;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;woyini;;;
+SNK-LEX-5691;Wujjuune;Millier;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,u;;;
+SNK-LEX-5693;Wulluha;Prière facultative de 9 heures du matin, cette heure;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;a,nu;;;
+SNK-LEX-5694;Wuno;Pantalon;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;u, wunonu;;;
+SNK-LEX-5695;Wuñi;Ouvrir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wuñini;;;
+SNK-LEX-5698;Wurugi;Faire rayonner, resplendir;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wurugini;;;
+SNK-LEX-5700;Wuyi;Passer la nuit;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;wuyini;;;
+SNK-LEX-5701;Wuyi;Longue vie;;Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22;valide_par_referent_linguistique;i,;;;
