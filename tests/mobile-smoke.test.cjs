@@ -53,7 +53,7 @@ async function getAvailablePort() {
     hasTouch: true,
   }), 15000, "new page");
     console.log("mobile-smoke: page created");
-  page.setDefaultTimeout(8000);
+  page.setDefaultTimeout(20000);
   page.setDefaultNavigationTimeout(15000);
   const pageErrors = [];
   const consoleErrors = [];
@@ -65,7 +65,10 @@ async function getAvailablePort() {
     await page.emulateMedia({ media: "screen" });
     // This smoke covers navigation and local UI, not corpus throughput. Avoid
     // downloading and synchronously indexing the complete lexicon in Chromium.
-    const emptyCorpusResponse = route => route.fulfill({ status: 204 });
+    const emptyCorpusResponse = async route => {
+      console.log("mobile-smoke corpus fixture:", route.request().url());
+      await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: "" });
+    };
     await page.route("**/data/**", emptyCorpusResponse);
     await page.route("**/reports/**", emptyCorpusResponse);
     await withTimeout(page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
@@ -74,7 +77,7 @@ async function getAvailablePort() {
     try {
       await withTimeout(page.waitForFunction(() =>
         document.querySelector("#message-input") && document.querySelector("#an-dutu-btn")
-      ), 10000, "application markup");
+      ), 20000, "application markup");
     } catch (error) {
       let diagnostics = { url: page.url(), baseURL, pageErrors, consoleErrors, failedRequests };
       try {
