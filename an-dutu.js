@@ -167,10 +167,49 @@
     const safe = (Array.isArray(items) ? items : []).filter(item => validateContribution(item).valid).map(item => ({
       id: String(item.id || ""), category: item.category, title: item.title, story: item.story,
       place: item.place, period: item.period, createdAt: String(item.createdAt || ""),
-      status: "brouillon-local", publicationConsent: item.publicationConsent === true
+      status: "brouillon-local", consent: true, publicationConsent: item.publicationConsent === true
     }));
     return JSON.stringify({ format: "soninkegpt-an-dutu-local-v1", exportedAt: new Date().toISOString(), contributions: safe }, null, 2);
   }
+  function importContributions(storage, payload) {
+    if (typeof payload !== "string" || payload.length > 1000000) {
+      return { imported: 0, skipped: 0, errors: ["Fichier trop volumineux ou illisible."] };
+    }
+    let parsed;
+    try { parsed = JSON.parse(payload); }
+    catch { return { imported: 0, skipped: 0, errors: ["Fichier JSON invalide."] }; }
+    if (!parsed || parsed.format !== "soninkegpt-an-dutu-local-v1" || !Array.isArray(parsed.contributions)) {
+      return { imported: 0, skipped: 0, errors: ["Ce fichier n'est pas une sauvegarde An Dutu reconnue."] };
+    }
+    if (parsed.contributions.length > 500) {
+      return { imported: 0, skipped: 0, errors: ["La sauvegarde dépasse la limite de 500 brouillons."] };
+    }
+    const existing = readContributions(storage), known = new Set(existing.map(item => item.id));
+    const accepted = [];
+    let skipped = 0;
+    for (const source of parsed.contributions) {
+      const checked = validateContribution(source);
+      if (!checked.valid) { skipped++; continue; }
+      const rawId = typeof source.id === "string" ? source.id : "";
+      const validId = /^[a-zA-Z0-9_-]{1,80}$/.test(rawId);
+      if (validId && known.has(rawId)) { skipped++; continue; }
+      const id = validId
+        ? rawId
+        : "memoire-import-" + Date.now().toString(36) + "-" + accepted.length.toString(36);
+      if (known.has(id)) { skipped++; continue; }
+      known.add(id);
+      const timestamp = Date.parse(source.createdAt);
+      accepted.push({
+        ...checked.contribution, id, status: "brouillon-local",
+        createdAt: Number.isFinite(timestamp) ? new Date(timestamp).toISOString() : new Date().toISOString()
+      });
+    }
+    if (!accepted.length) return { imported: 0, skipped, errors: [] };
+    try { storage.setItem(CONTRIBUTIONS_KEY, JSON.stringify([...existing, ...accepted])); }
+    catch { return { imported: 0, skipped, errors: ["Restauration impossible sur cet appareil. Aucun brouillon n'a été ajouté."] }; }
+    return { imported: accepted.length, skipped, errors: [] };
+  }
+
   function renderContributionForm() {
     return '<section class="an-dutu-contribute"><h4>Transmettre une mémoire</h4>' +
       '<p class="setting-info">Déposez un récit, une recette ou un savoir-faire. Le contenu reste sur cet appareil : rien n’est envoyé ni publié automatiquement.</p>' +
@@ -186,9 +225,13 @@
       '<button type="submit" class="btn-primary">Enregistrer mon brouillon</button><p id="an-dutu-contribution-status" role="status" aria-live="polite"></p></form><div id="an-dutu-contribution-list"></div></section>';
   }
   function renderContributionList(items) {
-    if (!items.length) return '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
-    return '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + items.length + ')</h5>' +
-      '<button type="button" class="btn-secondary" data-an-dutu-export>Exporter mes brouillons</button></div><ul>' + items.map(item =>
+    const count = Array.isArray(items) ? items.length : 0;
+    const toolbar = '<div class="an-dutu-draft-tools"><h5>Mes brouillons locaux (' + count + ')</h5>' +
+      '<button type="button" class="btn-secondary" data-an-dutu-export' + (count ? '' : ' disabled') + '>Exporter mes brouillons</button> ' +
+      '<label class="btn-secondary" for="an-dutu-import-file">Restaurer une sauvegarde</label><input id="an-dutu-import-file" type="file" accept="application/json,.json" hidden>' +
+      '<p id="an-dutu-import-status" role="status" aria-live="polite"></p></div>';
+    if (!count) return toolbar + '<p class="setting-info">Aucun brouillon enregistré sur cet appareil.</p>';
+    return toolbar + '<ul>' + items.map(item =>
       '<li><strong>' + escapeHtml(item.title) + '</strong> — ' + escapeHtml(item.category) +
       ' · Brouillon local, non publié. <button type="button" class="btn-secondary" data-an-dutu-edit="' + escapeHtml(item.id) + '">Modifier</button> <button type="button" class="btn-secondary" data-an-dutu-delete="' + escapeHtml(item.id) + '">Supprimer</button></li>'
     ).join("") + '</ul>';
@@ -245,6 +288,26 @@
       const storage=doc.defaultView&&doc.defaultView.localStorage;
       const list=contributionNode.querySelector("#an-dutu-contribution-list");
       if(list) list.innerHTML=renderContributionList(readContributions(storage));
+      contributionNode.addEventListener("change", async event => {
+        if(!event.target || event.target.id !== "an-dutu-import-file") return;
+        const importInput=event.target, file=importInput.files && importInput.files[0];
+        const status=contributionNode.querySelector("#an-dutu-import-status");
+        if(!file) return;
+        if(file.size > 1000000) {
+          if(status) status.textContent="Fichier trop volumineux : limite de 1 Mo.";
+          importInput.value="";
+          return;
+        }
+        try {
+          const result=importContributions(storage, await file.text());
+          if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
+            result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
+          if(list) list.innerHTML=renderContributionList(readContributions(storage));
+        } catch {
+          if(status) status.textContent="Lecture impossible. La sauvegarde n'a pas été modifiée.";
+        }
+        importInput.value="";
+      });
       contributionNode.addEventListener("click",event=>{
         const exportButton=event.target.closest("[data-an-dutu-export]");
         if(exportButton){
@@ -309,5 +372,5 @@
     });
     render();return true;
   }
-  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
+  return {PROGRESS_KEY,CONTRIBUTIONS_KEY,CONTRIBUTION_CATEGORIES,CATEGORIES,TIMELINE,ARTICLES,normalizeSearch,getArticles,getArticle,readProgress,saveProgress,sanitizeContribution,validateContribution,readContributions,saveContribution,updateContribution,deleteContribution,exportContributions,importContributions,renderContributionForm,renderContributionList,renderArticles,renderTimeline,init};
 });
