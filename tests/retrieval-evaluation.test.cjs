@@ -42,6 +42,13 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     assert.equal(evaluate('shouldUseConversationalApi(' + JSON.stringify(query) + ')'), true,
       'Une requête courte ne doit pas être bloquée au moteur local : ' + query);
   }
+
+  for (const query of ['', '   ', '\\n\\t']) {
+    assert.equal(evaluate('inferConversationalMode(' + JSON.stringify(query) + ')'), null,
+      'Une requête vide ne doit pas être routée vers le modèle');
+    assert.equal(evaluate('shouldUseConversationalApi(' + JSON.stringify(query) + ')'), false,
+      'Une requête vide ne doit pas déclencher un appel API inutile');
+  }
   const grammar = evaluate('buildLocalCorpusContext("Explique les pronoms personnels").context');
   assert(grammar.includes('Séries de pronoms personnels'),
     'La question sur les pronoms doit retrouver la règle grammaticale indexée');
