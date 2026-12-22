@@ -19,6 +19,10 @@ const NUMERATION_URL = "data/source/numeration-cardinale-candidates.csv";
 const MANIFEST_URL = "data/source/manifest-577-review.csv";
 const AUDIO_AUDIT_URL = "reports/audio-transfer-audit.csv";
 const CANDIDATES_URL = "data/candidates/external-lexicon-candidates.csv";
+const DOCUMENT_CANDIDATES_URL = "data/candidates/document-2026-12-18.csv";
+const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
+const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
+const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -250,9 +254,23 @@ function buildAttestationIndexes() {
     }
     return index;
   };
+  const createEntryFormIndex = (normalize) => {
+    const index = new Map();
+    for (const entry of state.entries || []) {
+      const forms = [entry?.soninke, ...String(entry?.variantes || "").split(/[;,|]/)];
+      for (const form of forms) {
+        const key = normalize(form);
+        if (!key) continue;
+        if (!index.has(key)) index.set(key, []);
+        const matches = index.get(key);
+        if (!matches.includes(entry)) matches.push(entry);
+      }
+    }
+    return index;
+  };
   state.attestationIndexes = {
-    entriesByWord: createIndex(state.entries, "soninke", normalizeWord),
-    entriesByLexical: createIndex(state.entries, "soninke", normalizeLexicalKey),
+    entriesByWord: createEntryFormIndex(normalizeWord),
+    entriesByLexical: createEntryFormIndex(normalizeLexicalKey),
     samplesByWord: createIndex(state.samples, "soninke", normalizeWord),
     samplesByLexical: createIndex(state.samples, "soninke", normalizeLexicalKey),
     entriesLength: state.entries.length,
@@ -1611,6 +1629,7 @@ function lookupTerm(term) {
     }
   }
 
+  exactToneDirect.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   exactDirect.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   exactStemmed.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
   starts.sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
@@ -4599,6 +4618,10 @@ async function loadAllData() {
     manifestCsv,
     auditCsv,
     candidatesCsv,
+    documentCandidatesCsv,
+    regionalVariantsCsv,
+    l57l70Csv,
+    lot18CandidatesCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -4619,6 +4642,10 @@ async function loadAllData() {
     fetchTextSafe(MANIFEST_URL),
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),
+    fetchTextSafe(DOCUMENT_CANDIDATES_URL),
+    fetchTextSafe(REGIONAL_VARIANTS_URL),
+    fetchTextSafe(L57_L70_URL),
+    fetchTextSafe(LOT18_CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -4721,6 +4748,217 @@ async function loadAllData() {
       const vk = normalizeLexicalKey(v);
       if (vk) seenVariants.add(vk);
     }
+  }
+
+  // 1 bis. Variantes régionales confirmées par le référent (Sénégal/Mali).
+  // Les formes sont ajoutées comme variantes explicites et leurs gloses
+  // françaises comme synonymes uniquement lorsqu'elles ont été fournies.
+  for (const row of parseCSV(regionalVariantsCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    if (!soninke) continue;
+    const lexicalKey = normalizeLexicalKey(soninke);
+    const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
+    const existing = sameHeadword[0] || null;
+    if (existing) {
+      const variants = [
+        ...String(existing.variantes || "").split(/[;,|]/),
+        ...String(row.variantes || "").split(/[;,|]/),
+      ].map(value => String(value || "").trim()).filter(Boolean);
+      const uniqueVariants = [...new Map(
+        variants.map(value => [normalizeLexicalKey(value), value])
+      ).values()];
+      const synonyms = [
+        ...String(existing.synonymes_fr || "").split(/[;,|]/),
+        ...String(row.synonymes_fr || "").split(/[;,|]/),
+      ].map(value => String(value || "").trim()).filter(Boolean);
+      const uniqueSynonyms = [...new Map(
+        synonyms.map(value => [normalizeWord(value), value])
+      ).values()];
+      Object.assign(existing, {
+        variantes: uniqueVariants.join("; "),
+        synonymes_fr: uniqueSynonyms.join("; "),
+        source: [...new Set([existing.source, row.source].filter(Boolean))].join(" | "),
+        statut: row.statut || existing.statut,
+        isCandidate: false,
+      });
+    } else {
+      pushEntry({
+        id: row.id || uid(),
+        soninke,
+        francais: String(row.francais || "").trim(),
+        categorie: row.categorie || "",
+        source: row.source || "",
+        statut: row.statut || "a_verifier",
+        variantes: row.variantes || "",
+        synonymes_fr: row.synonymes_fr || "",
+        isCandidate: /a_verifier/i.test(row.statut || ""),
+      }, { checkVariants: false, allowHomonyms: true });
+    }
+  }
+
+  // 1 ter. Lot lexical L57–L70 fourni par le référent le 19 décembre.
+  // Les 138 lignes explicitement validées deviennent consultables comme telles ;
+  // les lignes fournies sans validation explicite restent consultables comme candidates.
+  for (const row of parseCSV(l57l70Csv, ",")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const incomingGloss = normalizeWord(francais);
+    const validated = /^(?:valide_par_referent|valide_par_referent_linguistique)$/i
+      .test(String(row.validation_status || "").trim());
+    const key = normalizeLexicalKey(soninke);
+    const sameHeadword = entriesByHeadword.get(key) || [];
+    const sameSense = sameHeadword.find(entry =>
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    const sameSynonym = sameHeadword.find(entry =>
+      String(entry.synonymes_fr || "").split(/[;,|]/)
+        .some(value => normalizeWord(value) === normalizeWord(francais))
+    );
+    // Une forme fournie et validée reste une entrée consultable à part entière.
+    // Ne jamais la fusionner uniquement parce qu'une source externe la cite
+    // comme variante : les relations confirmées sont gérées par le registre dédié.
+    const incomingSource = "Lot lexical L57–L70 fourni par le référent — 2026-12-19";
+    const note = String(row.notes || "");
+    const appendNote = (entry) => {
+      const notes = [entry.exemple_original, note].filter(Boolean);
+      entry.exemple_original = [...new Set(notes)].join("\n");
+      entry.source = [...new Set([entry.source, incomingSource].filter(Boolean))].join(" | ");
+      if (validated) {
+        entry.statut = "valide_par_referent";
+        entry.isCandidate = false;
+      }
+    };
+    const appendFrenchSynonym = (entry, value) => {
+      const synonyms = [
+        ...String(entry.synonymes_fr || "").split(/[;,|]/),
+        String(value || "").trim(),
+      ].filter(Boolean);
+      entry.synonymes_fr = [...new Map(
+        synonyms.map(value => [normalizeWord(value), value])
+      ).values()].join("; ");
+    };
+
+    if (sameSynonym && validated) {
+      appendNote(sameSynonym);
+      continue;
+    }
+
+    if (sameSense) {
+      appendNote(sameSense);
+      if (soninke.toLocaleLowerCase("fr") === "tanpi" && /deux emplois/.test(note)) {
+        // Le référent confirme explicitement les deux emplois « se fatiguer »
+        // et « être fatigué » : rendre le second recherchable sans créer un
+        // homonyme artificiel ni perdre le libellé principal.
+        appendFrenchSynonym(sameSense, "Être fatigué");
+        for (const entry of sameHeadword) {
+          if (/être fatigué/i.test(entry.francais)) appendNote(entry);
+        }
+      }
+      continue;
+    }
+
+    // Confirmations de sens déjà représentés dans le lexique : enrichir la
+    // fiche existante au lieu de créer une fausse acception supplémentaire.
+    let mergeTarget = null;
+    const formKey = soninke.toLocaleLowerCase("fr");
+    if (!["barama", "betu", "boore", "buusu"].includes(formKey) && validated) {
+      mergeTarget = sameHeadword.find(entry => {
+        const existingGloss = normalizeWord(entry.francais);
+        return existingGloss && incomingGloss &&
+          (existingGloss.includes(incomingGloss) || incomingGloss.includes(existingGloss));
+      }) || null;
+    }
+    if (formKey === "tawo") {
+      mergeTarget = sameHeadword.find(entry => /échauffer/i.test(entry.francais));
+    } else if (formKey === "taballe") {
+      mergeTarget = sameHeadword.find(entry => /grand tambour de cérémonie/i.test(entry.francais));
+    } else if (formKey === "timi") {
+      mergeTarget = sameHeadword.find(entry => /jouer.*instrument/i.test(entry.francais));
+    } else if (formKey === "toxo") {
+      mergeTarget = sameHeadword.find(entry => /prénom|nom d'une personne|nom individuel/i.test(entry.francais));
+    } else if (formKey === "bange" || formKey === "bagandi") {
+      mergeTarget = sameHeadword.find(entry => entry.isCandidate || /a_verifier|candidate/i.test(entry.statut || ""));
+    }
+
+    if (mergeTarget && validated) {
+      const synonym = formKey === "tawo"
+        ? francais.split("(")[0].trim()
+        : formKey === "timi"
+          ? francais.split("(")[0].trim()
+          : formKey === "taballe"
+            ? ""
+            : francais;
+      if (synonym && normalizeWord(synonym) !== normalizeWord(mergeTarget.francais)) {
+        appendFrenchSynonym(mergeTarget, synonym);
+      }
+      appendNote(mergeTarget);
+      continue;
+    }
+
+    pushEntry({
+      id: row.candidate_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie_proposee || "",
+      source: incomingSource,
+      statut: validated ? "valide_par_referent" : "candidat_l57_l70_a_verifier",
+      variantes: "",
+      exemple_original: note,
+      isCandidate: !validated,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+  
+  // 1 quater. Lot lexical fourni le 18 décembre : les 69 formes restent
+  // consultables comme candidates, sans rattachement phonétique automatique.
+  const exactSourceForm = value => String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr");
+  for (const row of parseCSV(lot18CandidatesCsv, ",")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const duplicate = entries.find(entry =>
+      exactSourceForm(entry.soninke) === exactSourceForm(soninke) &&
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    if (duplicate) continue;
+    pushEntry({
+      id: row.candidate_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie_proposee || "",
+      source: "Lot lexical fourni par le référent — 2026-12-18",
+      statut: row.validation_status || "a_verifier",
+      variantes: "",
+      exemple_original: row.notes || "",
+      isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quinquies. Import documentaire du 18 décembre : conserver les 486 entrées
+  // candidates séparément des validations, sans écraser un sens déjà connu.
+  for (const row of parseCSV(documentCandidatesCsv, ";")) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const lexicalKey = normalizeLexicalKey(soninke);
+    const sameSense = entries.find((entry) =>
+      normalizeLexicalKey(entry.soninke) === lexicalKey &&
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    if (sameSense) continue;
+    pushEntry({
+      id: row.id || row.source_id || uid(),
+      soninke,
+      francais,
+      categorie: row.categorie || "",
+      source: row.source || "Mots soninké.docx — 2026-12-18",
+      statut: row.statut || "candidat_document_a_verifier",
+      variantes: row.variantes || "",
+      exemple_original: row.exemple_original || "",
+      definition: row.definition || "",
+      definitionStatut: row.definition_statut || "",
+      isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
   }
 
   // 2. Lot Tête & Visage

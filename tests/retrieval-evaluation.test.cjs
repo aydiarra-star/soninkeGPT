@@ -40,7 +40,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(taSenses.includes("Membre inférieur, jambe + pied") && taSenses.includes("Une fois"),
     "Les deux sens validés de Ta doivent rester consultables");
   const tangi = evaluate('lookupTerm("Tangi").exact').find(entry => entry.francais.toLocaleLowerCase("fr") === "pêcher");
-  assert(tangi && !tangi.isCandidate && /valide_par_referent_linguistique/.test(tangi.statut),
+  assert(tangi && !tangi.isCandidate && /valide_par_referent(?:_linguistique)?/.test(tangi.statut),
     "La validation de Tangi doit promouvoir le même sens candidat sans le perdre");
   for (const query of ['visage', 'Giya', 'baobab', 'kiide']) {
     assert.equal(evaluate('inferConversationalMode(' + JSON.stringify(query) + ')'), 'general',
