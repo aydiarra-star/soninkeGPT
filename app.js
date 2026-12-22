@@ -3797,7 +3797,12 @@ function buildLocalCorpusContext(query) {
       (examples.length ? " | Exemples présents dans les données : " + examples.join(" ; ") : ""));
   }
 
-  // Les règles ciblées doivent rester dans le contexte même lorsque les résultats\n  // lexicaux/exemples sont nombreux : le plafond de caractères ne doit pas les\n  // éliminer silencieusement en les laissant à la fin du bloc.\n  const grammarLines = lines.filter((line) => line.startsWith("RÈGLE GRAMMATICALE INDEXÉE | "));\n  const otherLines = lines.filter((line) => !line.startsWith("RÈGLE GRAMMATICALE INDEXÉE | "));\n  return { context: [...grammarLines, ...otherLines].join("\\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  // Les règles ciblées doivent rester dans le contexte même lorsque les résultats
+  // lexicaux/exemples sont nombreux : le plafond de caractères ne doit pas les
+  // éliminer silencieusement en les laissant à la fin du bloc.
+  const grammarLines = lines.filter((line) => line.startsWith("RÈGLE GRAMMATICALE INDEXÉE | "));
+  const otherLines = lines.filter((line) => !line.startsWith("RÈGLE GRAMMATICALE INDEXÉE | "));
+  return { context: [...grammarLines, ...otherLines].join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
 }
 
 function getConversationalApiBase() {
