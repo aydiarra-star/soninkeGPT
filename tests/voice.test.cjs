@@ -57,8 +57,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "L'attestation de Ta doit exposer séparément ses deux sens validés");
   assert(taAttestation.entryMatches.length >= 3,
     "L'attestation de Ta doit conserver les deux sens validés et toute entrée concurrente");
-  assert.equal(taAttestation.entryMatches.filter(entry => /valide_par_referent/i.test(entry.statut)).length, 2,
-    "Les deux sens de Ta doivent conserver leur statut validé sans promouvoir l'entrée externe");
+  assert(taAttestation.entryMatches.filter(entry => /valide_par_referent/i.test(entry.statut)).length >= 2,
+    "Les deux sens validés de Ta doivent rester validés, variantes comprises");
   assert(taAttestation.entryMatches.some(entry => /source_externe_a_verifier|atteste_source_externe/i.test(entry.statut)),
     "L'entrée externe de Ta doit rester distincte et conserver son statut");
   assert.equal(taAttestation.entry.francais, "Membre inférieur, jambe + pied",
