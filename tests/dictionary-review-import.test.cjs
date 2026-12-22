@@ -18,7 +18,7 @@ const sandbox = {
   },
 };
 vm.createContext(sandbox);
-vm.runInContext(appSource.replace(/init\\(\\);\\s*$/, ''), sandbox);
+vm.runInContext(appSource.replace(/init\(\);\s*$/, ''), sandbox);
 const evaluate = expression => vm.runInContext(expression, sandbox);
 
 (async () => {
