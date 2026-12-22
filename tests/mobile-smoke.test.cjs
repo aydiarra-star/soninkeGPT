@@ -60,7 +60,7 @@ async function getAvailablePort() {
   const failedRequests = [];
   page.on("pageerror", error => pageErrors.push(error.message));
   page.on("dialog", async dialog => { console.log("mobile-smoke dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
-  page.on("console", message => { if (message.type() === "error" || /SoninkeGPT startup/.test(message.text())) consoleErrors.push(message.text()); });
+  page.on("console", message => { if (message.type() === "error" || /SoninkeGPT startup|SONINKEGPT_TRACE/.test(message.text())) consoleErrors.push(message.text()); });
   page.on("requestfailed", request => failedRequests.push({ url: request.url(), error: request.failure()?.errorText }));
 
     await page.emulateMedia({ media: "screen" });
