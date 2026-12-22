@@ -67,6 +67,30 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(tanpi.some(value => value.includes('se fatiguer')) && tanpi.some(value => value.includes('être fatigué')),
     'Les deux emplois de tanpi doivent être conservés');
 
+  const tawo = evaluate("lookupTerm('tawo').exact");
+  assert(tawo.some(entry => String(entry.synonymes_fr || '').includes('Avoir chaud, être chaud')),
+    'Tawo doit conserver « échauffer » et « avoir chaud/être chaud » comme un même emploi');
+  assert.equal(tawo.filter(entry => /Avoir chaud, être chaud/i.test(entry.francais)).length, 0,
+    'Tawo ne doit pas être scindé artificiellement en deux fiches');
+  const timi = evaluate("lookupTerm('timi').exact").map(entry => norm(entry.francais));
+  assert(timi.some(value => value.includes('sentir')) && timi.some(value => value.includes('jouer un instrument')),
+    'Les deux sens distincts de timi doivent rester visibles');
+  const toxo = evaluate("lookupTerm('toxo').exact");
+  assert(toxo.some(entry => /nom individuel|prénom/i.test(entry.francais)),
+    'Toxo doit garder le sens « nom individuel »');
+  assert(!toxo.some(entry => /^laisser$/i.test(entry.francais)),
+    'Toxo ne doit pas recevoir le sens « laisser »');
+  assert(evaluate("lookupTerm('toxono').exact").some(entry => /^laisser$/i.test(entry.francais)),
+    'Toxono doit porter le sens « laisser »');
+  assert(evaluate("lookupTerm('xobo').exact").some(entry => /^acheter$/i.test(entry.francais)),
+    'Xobo doit être confirmé comme « acheter »');
+  assert(evaluate("lookupTerm('boore').exact").some(entry => /se déshabiller/i.test(entry.francais)),
+    'Le sens verbal de boore doit être conservé à côté de l’animal');
+  assert(evaluate("lookupTerm('buusu').exact").some(entry => /effeuiller/i.test(entry.francais)),
+    'Le sens « effeuiller » de buusu doit être conservé');
+  assert(evaluate("lookupTerm('betu').exact").some(entry => /^suivre$/i.test(entry.francais)),
+    'Le sens « suivre » de betu doit être conservé');
+
   assert.equal(evaluate("attestationOf('yokke').level"), 'review',
     'Une entrée fournie sans validation explicite doit rester à vérifier');
   assert(entries.some(entry => entry.soninke === 'yokke' && entry.isCandidate),
