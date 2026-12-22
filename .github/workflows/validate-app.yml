@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "an-dutu/full-device-restore-validation-v1"
     paths:
       - "app.js"
       - "index.html"
