@@ -45,7 +45,7 @@ class ApprovedTWBatchTests(unittest.TestCase):
         rows = batch_rows()
         tinte = next(row for row in rows if row["soninke"] == "Tinte")
         long_life = next(row for row in rows if row["soninke"] == "Wuyi" and row["francais"] == "Longue vie")
-        self.assertEqual(tinte["francais"], "")
+        self.assertEqual(tinte["francais"], "(glose absente dans l'extrait)")
         self.assertEqual(tinte["variantes"], "a, o")
         self.assertEqual(long_life["variantes"], "i,")
         self.assertEqual(next(row for row in rows if row["soninke"] == "Ta")["variantes"], "a, taanu")
