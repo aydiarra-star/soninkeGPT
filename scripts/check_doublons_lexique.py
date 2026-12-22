@@ -99,7 +99,7 @@ def main(argv: list[str]) -> int:
         with sortie.open("w", encoding="utf-8", newline="") as fh:
             w = csv.writer(fh, delimiter=";")
             w.writerow(["cle_normalisee", "identifiants", "formes"])
-            for k, occ in sorted(doublons + homonymes + renvois):
+            for k, occ in sorted(doublons + homonymes + confirmations + renvois):
                 w.writerow([k, " | ".join(o[0] for o in occ),
                             " | ".join(o[1] for o in occ)])
         print(f"rapport : {sortie}")
