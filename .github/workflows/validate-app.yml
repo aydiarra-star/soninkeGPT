@@ -24,6 +24,8 @@ on:
       - "data/candidates/document-2026-12-18.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "tests/lot18-candidate-import.test.cjs"
       - "tests/l57-l70-import.test.cjs"
       - "tests/document-candidate-import.test.cjs"
       - "scripts/check_doublons_lexique.py"
@@ -56,6 +58,8 @@ on:
       - "data/candidates/document-2026-12-18.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "tests/lot18-candidate-import.test.cjs"
       - "tests/l57-l70-import.test.cjs"
       - "tests/document-candidate-import.test.cjs"
       - "scripts/check_doublons_lexique.py"
@@ -113,6 +117,8 @@ jobs:
         run: node tests/document-candidate-import.test.cjs
       - name: Validate L57-L70 validated and review-only vocabulary
         run: node tests/l57-l70-import.test.cjs
+      - name: Validate December 18 review-only lexical candidates
+        run: node tests/lot18-candidate-import.test.cjs
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
