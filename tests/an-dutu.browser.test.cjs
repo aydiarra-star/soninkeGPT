@@ -51,6 +51,7 @@ async function getAvailablePort() {
     page.setDefaultNavigationTimeout(10000);
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));
+    page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
     await step("chargement", () => page.goto(baseURL, { waitUntil: "load" }));
     const initialState = await step("initialisation", () => page.evaluate(() => ({
