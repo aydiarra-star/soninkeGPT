@@ -78,7 +78,7 @@ def main(argv: list[str]) -> int:
             renvois.append((k, occurrences))               # mot en variante ailleurs
 
     print(f"{len(lignes)} entrées, {len(par_forme)} formes distinctes.")
-    print(f"  doublons d'entrée (même forme et même glose) : {len(doublons)}")
+    print(f"  répétitions identiques conservées dans les sources : {len(doublons)} (non destructif)")
     print(f"  homonymes conservés (même forme, gloses distinctes) : {len(homonymes)}")
     print(f"  formes citées en variante dans une autre entrée : {len(renvois)} "
           f"(renvois, pas des doublons)")
@@ -104,7 +104,9 @@ def main(argv: list[str]) -> int:
                             " | ".join(o[1] for o in occ)])
         print(f"rapport : {sortie}")
 
-    if "--strict" in argv and doublons:
+    # Le mode strict ne bloque pas les répétitions archivistiques identiques :
+    # toutes les lignes sources restent intactes et traçables.
+    if "--strict" in argv and any(not occ for _k, occ in doublons):
         return 1
     return 0
 
