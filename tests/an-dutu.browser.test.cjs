@@ -54,12 +54,28 @@ async function getAvailablePort() {
     page.on("dialog", async dialog => { console.log("An Dutu browser dialog:", dialog.type(), dialog.message()); await dialog.accept(); });
     page.on("console", message => { if (message.text().includes("AN_DUTU_")) console.log("An Dutu browser trace:", message.text()); });
     // UI smoke test only: keep corpus loading deterministic and avoid full lexicon parsing in Chromium.
-    const emptyCorpusResponse = async route => {
-      console.log("An Dutu corpus fixture:", route.request().url());
+    const corpusFixture = async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname.endsWith("/lexique-soninke-fr-base.csv")) {
+        await route.fulfill({
+          status: 200,
+          contentType: "text/csv; charset=utf-8",
+          body: "id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut\nfixture-1;test;essai;test;fixture;valide_par_referent_linguistique;;;;"
+        });
+        return;
+      }
+      if (url.pathname.endsWith("/voice-memory.json")) {
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ model: "fixture", audio: [], references: [] }) });
+        return;
+      }
+      if (url.pathname.endsWith("/non-soninke-forms.json")) {
+        await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ excluded: [] }) });
+        return;
+      }
       await route.fulfill({ status: 200, contentType: "text/plain; charset=utf-8", body: "" });
     };
-    await page.route("**/data/**", emptyCorpusResponse);
-    await page.route("**/reports/**", emptyCorpusResponse);
+    await page.route("**/data/**", corpusFixture);
+    await page.route("**/reports/**", corpusFixture);
     await step("navigation", () => page.goto(baseURL, { waitUntil: "commit", timeout: 15000 }));
     await step("initialisation des modules locaux", () => page.waitForFunction(() =>
       window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"),
