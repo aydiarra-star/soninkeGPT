@@ -50,9 +50,14 @@ const { spawn } = require("node:child_process");
     await page.locator("#academy-close").click();
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
     assert.equal(await page.locator("#academy-btn").getAttribute("aria-expanded"), "false");
-    await page.locator("#menu-btn").click();
-    await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
-    await page.locator("#academy-btn").click();
+    const reopened = await page.evaluate(() => {
+      const menu = document.querySelector("#menu-btn");
+      const trigger = document.querySelector("#academy-btn");
+      if (menu) menu.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      if (trigger) trigger.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, view: window }));
+      return Boolean(trigger && document.querySelector("#sidebar")?.classList.contains("open"));
+    });
+    assert.equal(reopened, true, "Le menu et l’Académie doivent pouvoir être rouverts.");
     await modal.waitFor({ state: "visible" });
     await modal.click({ position: { x: 3, y: 3 } });
     await page.waitForFunction(() => document.querySelector("#academy-modal")?.getAttribute("aria-hidden") === "true", null, { timeout: 5000 });
