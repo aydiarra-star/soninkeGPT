@@ -43,6 +43,13 @@ const { spawn } = require("node:child_process");
     const initialized = await step("initialisation", () => page.evaluate(() => Boolean(window.SoninkeAnDutu && document.querySelector("#an-dutu-modal") && document.querySelector("#an-dutu-btn"))));
     assert.equal(initialized, true, "Le module An Dutu doit être initialisé.");
 
+    await step("ouverture du menu mobile", async () => {
+      await page.locator("#menu-btn").click({ timeout: 10000 });
+      await page.waitForFunction(() =>
+        document.querySelector("#sidebar")?.classList.contains("open"),
+        { timeout: 10000 }
+      );
+    });
     await step("ouverture", async () => {
       await page.locator("#an-dutu-btn").click({ timeout: 10000 });
       await page.waitForFunction(() => {
