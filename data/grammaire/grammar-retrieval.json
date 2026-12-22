@@ -1,0 +1,184 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "pronoun-series",
+      "title": "Séries de pronoms personnels",
+      "terms": [
+        "pronom",
+        "pronoms",
+        "personne",
+        "personnels",
+        "sujet",
+        "je",
+        "tu",
+        "il",
+        "elle",
+        "nous",
+        "vous",
+        "ils",
+        "elles"
+      ],
+      "facts": [
+        "Deux séries sont distinguées : longue et diminutive.",
+        "Série longue : nke (1sg), anke (2sg), ake (3sg), oku (1pl), xaku (2pl), iku (3pl).",
+        "Série diminutive : n (1sg), an (2sg), a (3sg), o (1pl), xa (2pl), i (3pl).",
+        "Les pronoms diminutifs ne prennent jamais la particule."
+      ],
+      "examples": []
+    },
+    {
+      "id": "subject-particles",
+      "title": "Particules liées au sujet",
+      "terms": [
+        "particule",
+        "particules",
+        "initiale",
+        "consonne",
+        "préfixe",
+        "sujet"
+      ],
+      "facts": [
+        "Seuls les pronoms anke, ake, xaku et iku prennent la particule ; nke et oku ne la prennent pas.",
+        "La particule se colle au mot qui suit le pronom : au verbe au passé ou au marqueur au futur.",
+        "Pour b, f et m : m' ; pour r : l' ; pour w : ŋ'.",
+        "La forme par défaut est n'.",
+        "Les initiales n, p et l restent à confirmer : leur forme exacte n'est pas confirmée."
+      ],
+      "examples": [
+        "anke m'fayi rini daga",
+        "anke l'rini daga",
+        "ŋ'wori"
+      ]
+    },
+    {
+      "id": "ongoing-yi",
+      "title": "Action en cours avec yi",
+      "terms": [
+        "action",
+        "cours",
+        "présent",
+        "progressif",
+        "progressive",
+        "yi"
+      ],
+      "facts": [
+        "La construction d'action en cours utilise le marqueur yi.",
+        "Avec les pronoms longs concernés, la particule peut se placer sur yi ; les pronoms diminutifs ne prennent pas la particule.",
+        "Dans un récit au passé, la même forme peut se lire « il était en train de », selon le contexte."
+      ],
+      "examples": [
+        "nke yi yigene",
+        "a yi terene",
+        "anke n'yi terene",
+        "ma-ma yi taxunu"
+      ]
+    },
+    {
+      "id": "ongoing-variants",
+      "title": "Variantes de l'action en cours",
+      "terms": [
+        "action",
+        "cours",
+        "wa",
+        "fayi",
+        "watia",
+        "variante",
+        "équivalent",
+        "progressif"
+      ],
+      "facts": [
+        "Les données confirment les marqueurs wa, yi et fayi pour l'action en cours.",
+        "Les formes en wa et fayi sont aussi documentées avec objet.",
+        "La forme progressive_watia utilise fayi avec le suffixe watia, qui insiste sur le moment : « là, maintenant »."
+      ],
+      "examples": [
+        "xoxone ke wa yigene",
+        "a fayi safandini",
+        "nke fayi maro yigane",
+        "anke m'fayi dagana watia"
+      ]
+    },
+    {
+      "id": "future-near",
+      "title": "Futur proche",
+      "terms": [
+        "futur",
+        "proche",
+        "avenir",
+        "temps",
+        "yi",
+        "rini"
+      ],
+      "facts": [
+        "Le futur proche est indiqué par le marqueur yi rini placé avant le verbe.",
+        "Le fichier grammatical distingue ce futur proche du futur lointain, qui utilise rini seul."
+      ],
+      "examples": []
+    },
+    {
+      "id": "future-distant",
+      "title": "Futur lointain",
+      "terms": [
+        "futur",
+        "lointain",
+        "avenir",
+        "temps",
+        "rini"
+      ],
+      "facts": [
+        "Le futur lointain utilise le marqueur rini avant le verbe.",
+        "Pour les pronoms concernés, la particule se place sur le marqueur qui suit le pronom ; l'exemple fourni est anke l'rini daga."
+      ],
+      "examples": [
+        "nke rini daga",
+        "anke l'rini daga"
+      ]
+    },
+    {
+      "id": "past-object",
+      "title": "Passé avec objet",
+      "terms": [
+        "passé",
+        "accompli",
+        "objet",
+        "transitif",
+        "di",
+        "da"
+      ],
+      "facts": [
+        "Le passé avec objet est documenté avec le marqueur di.",
+        "Une variante avec da est également confirmée comme équivalente à di dans les données du projet.",
+        "La particule s'applique au marqueur et le verbe qui suit l'objet prend aussi la particule."
+      ],
+      "examples": [
+        "ake n'di maro n'yiga"
+      ]
+    },
+    {
+      "id": "imperative",
+      "title": "Impératif",
+      "terms": [
+        "impératif",
+        "imperatif",
+        "ordre",
+        "demande",
+        "négatif",
+        "pluriel"
+      ],
+      "facts": [
+        "L'impératif simple est indiqué sans sujet explicite.",
+        "L'impératif avec objet est également documenté sans sujet explicite.",
+        "L'impératif négatif utilise le marqueur maxa.",
+        "L'impératif pluriel est illustré par xa guiri."
+      ],
+      "examples": [
+        "taxu",
+        "maro ke yiga",
+        "ke kitabe wutu",
+        "maxa daga",
+        "xa guiri"
+      ]
+    }
+  ]
+}
