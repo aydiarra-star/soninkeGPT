@@ -29,7 +29,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   await evaluate('loadAllData()');
 
   const audit = evaluate(`(() => {
-    const approvedStatus = /valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur/i;
+    const approvedStatus = /^(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)$/i;
     const approved = state.entries.filter(entry =>
       !entry.isCandidate &&
       approvedStatus.test(String(entry.statut || '')) &&
