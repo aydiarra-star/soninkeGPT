@@ -3,7 +3,7 @@ name: Importer le lot audio 19 validé humainement
 on:
   push:
     branches:
-      - audio/import-lot19-validated-workflow
+      - main
     paths:
       - .github/workflows/import-lot19-validated-workflow.yml
 
