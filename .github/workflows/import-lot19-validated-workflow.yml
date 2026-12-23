@@ -1,11 +1,9 @@
 name: Importer le lot audio 19 validé humainement
 
 on:
-  push:
+  pull_request:
     branches:
       - main
-    paths:
-      - .github/workflows/import-lot19-validated-workflow.yml
 
 permissions:
   actions: read
@@ -14,6 +12,7 @@ permissions:
 
 jobs:
   prepare-validated-lot:
+    if: github.event.pull_request.head.ref == 'run/import-lot19-on-pr'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -141,26 +140,12 @@ jobs:
           print('Validation lot 19 OK : 199 entrées, 199 WAV lisibles, prononciations validées.')
           PY
 
-      - name: Open a PR without merging into main
-        uses: peter-evans/create-pull-request@v7
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          branch: audio-review/lot19-199-validated
-          base: main
-          delete-branch: false
-          title: "Intégrer les 199 audios validés — lot #19"
-          body: |
-            ## Lot audio #19 — validation humaine confirmée
-
-            - Ajoute uniquement les 199 WAV du lot #19.
-            - Enregistre les 199 prononciations comme validées par l’utilisateur.
-            - Préserve les 2 532 entrées déjà présentes dans la mémoire vocale.
-            - Exclut **hari**, dont la génération a échoué.
-            - Ne transforme pas la validation de prononciation en validation de traduction ou de contenu lexical.
-
-            Les contrôles techniques des 199 fichiers sont exécutés avant la création de cette PR. La fusion dans main reste conditionnée à la réussite de la CI.
-          commit-message: "Intégrer les 199 audios validés du lot 19"
-          add-paths: |
-            audio/generated/*.wav
-            data/voice-memory.json
-            data/voice-validation-lots.json
+      - name: Préparer une branche d’intégration soumise à la CI
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b audio-review/lot19-199-validated
+          git add -- audio/generated data/voice-memory.json data/voice-validation-lots.json
+          git diff --cached --check
+          git commit -m "Intégrer les 199 audios validés du lot 19"
+          git push origin HEAD:audio-review/lot19-199-validated
