@@ -1,0 +1,7 @@
+{
+  "request": "generate_next_audio_batch",
+  "source_batch": "audio-lot-19",
+  "batch_limit": 200,
+  "requested_at": "2026-12-23",
+  "requested_by": "user"
+}
