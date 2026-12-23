@@ -4021,7 +4021,7 @@ function shouldUseConversationalApi(message) {
 function buildEnglishLocalFallback(query) {
   const key = normalizeWord(String(query || "").trim());
   if (!key) return "";
-  const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\\n]+/))
+  const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
     const status = String(entry.statut || "").toLocaleLowerCase("en");
@@ -4040,8 +4040,8 @@ function buildEnglishLocalFallback(query) {
   const lines = matches.map((entry) => "- **" + entry.soninke + "** — " +
     [entry.english, entry.anglais, entry.definition_en, entry.gloss_en]
       .flatMap(splitValues).filter(Boolean).join("; "));
-  return "**Validated English–Soninke matches from the local dictionary**\\n" + lines.join("\\n") +
-    "\\n\\nOnly confirmed English fields are shown; example sentences are not used as translations.";
+  return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
+    "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
 
 async function generateConversationResponse(message, conversation) {
@@ -4083,11 +4083,11 @@ async function generateConversationResponse(message, conversation) {
     if (responseLanguage === "en") {
       const localEnglishMatch = buildEnglishLocalFallback(message);
       if (localEnglishMatch) return localEnglishMatch;
-      const requestedTerm = String(message || "").trim().replace(/[“”]/g, "\\\"");
-      return "*The English response service is temporarily unavailable. I also couldn't find a confirmed English–Soninke entry for \\\"" +
-        requestedTerm + "\\\" in the local dictionary. I won't guess a translation; please try a longer phrase or submit this word for linguistic validation.*";
+      const requestedTerm = String(message || "").trim();
+      return "*The English response service is temporarily unavailable. I also couldn't find a confirmed English–Soninke entry for “" +
+        requestedTerm + "” in the local dictionary. I won't guess a translation; please try a longer phrase or submit this word for linguistic validation.*";
     }
-    return localResponse + "\\n\\n*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
+    return localResponse + "\n\n*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
   }
 }
 
