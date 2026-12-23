@@ -22,8 +22,10 @@ function boot(saved = "fr") {
   const newConversation = attrs({ textContent: "Nouvelle discussion" });
   const messageInput = attrs({ placeholder: "Écrivez en français ou en soninké…" });
   const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
+  const mutationCallbacks = [];
   const doc = {
     documentElement: { lang: "fr" },
+    body: {},
     getElementById: (id) => id === "response-language" ? select : id === "message-input" ? messageInput : null,
     querySelectorAll(selector) {
       if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation];
@@ -40,12 +42,16 @@ function boot(saved = "fr") {
     setAttribute(name, value) { this[name] = value; },
     getAttribute(name) { return this[name] ?? null; },
   };
-  const window = { document: doc, addEventListener(name, fn) { listeners["window:" + name] = fn; } };
+  class MutationObserver {
+    constructor(callback) { mutationCallbacks.push(callback); }
+    observe() {}
+  }
+  const window = { document: doc, MutationObserver, addEventListener(name, fn) { listeners["window:" + name] = fn; } };
   vm.runInNewContext(source, {
     window, document: doc,
     localStorage: { getItem: (key) => values.get(key) ?? null },
   });
-  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, messageInput };
+  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, messageInput, mutationCallbacks };
 }
 const english = boot("en");
 assert.equal(english.doc.documentElement.lang, "en");
@@ -61,6 +67,10 @@ assert.equal(english.referenceHint.textContent, "Reference voice only");
 assert.equal(english.newConversation.textContent, "New conversation");
 assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
 assert.equal(english.select["aria-label"], "Response language");
+assert.equal(english.mutationCallbacks.length, 1);
+english.mutationCallbacks[0]();
+assert.equal(english.nav.textContent, "Voice assistant");
+assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
 english.select.value = "fr";
 english.listeners.change();
 assert.equal(english.doc.documentElement.lang, "fr");
@@ -76,6 +86,9 @@ assert.equal(english.referenceHint.textContent, "Voix de référence uniquement"
 assert.equal(english.newConversation.textContent, "Nouvelle discussion");
 assert.equal(english.messageInput.placeholder, "Écrivez en français ou en soninké…");
 assert.equal(english.select["aria-label"], "Langue des réponses");
+english.mutationCallbacks[0]();
+assert.equal(english.nav.textContent, "Assistant vocal");
+assert.equal(english.messageInput.placeholder, "Écrivez en français ou en soninké…");
 const french = boot("fr");
 assert.equal(french.nav.textContent, "Assistant vocal");
 console.log("Core UI language tests passed.");
