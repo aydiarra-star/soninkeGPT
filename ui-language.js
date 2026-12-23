@@ -332,12 +332,21 @@
         if (element.hasAttribute && element.hasAttribute("data-i18n")) continue;
         if (["INPUT", "TEXTAREA", "SELECT", "OPTION", "SCRIPT", "STYLE"].includes(element.tagName)) continue;
         if (element.closest && element.closest("#corpus-status, #messages-area, [data-preserve-language], .dictionary-entry, .lexicon-entry, .corpus-entry")) continue;
-        const original = originalStaticText.has(element) ? originalStaticText.get(element) : element.textContent;
-        const trimmed = String(original || "").trim();
+        const current = element.textContent;
+        let record = originalStaticText.get(element);
+        if (!record) {
+          record = { source: current, lastRendered: null };
+          originalStaticText.set(element, record);
+        } else if (record.lastRendered !== null && current !== record.lastRendered) {
+          // The application reused this node for a new status or label.
+          // Capture the newly rendered French source before translating it.
+          record.source = current;
+        }
+        const trimmed = String(record.source || "").trim();
         if (Object.prototype.hasOwnProperty.call(staticText, trimmed)) {
-          if (!originalStaticText.has(element)) originalStaticText.set(element, original);
-          const translated = english ? staticText[trimmed] : originalStaticText.get(element);
-          if (element.textContent !== translated) element.textContent = translated;
+          const translated = english ? staticText[trimmed] : record.source;
+          if (current !== translated) element.textContent = translated;
+          record.lastRendered = translated;
         }
       }
       for (const element of doc.querySelectorAll("[data-i18n]")) {
