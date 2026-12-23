@@ -169,7 +169,11 @@ const assert = require("node:assert/strict");
       "Une sauvegarde d’un format inconnu ne doit écrire aucune fiche."
     );
 
-    await restoreInput.setInputFiles(restoreFile);
+    await restoreInput.setInputFiles({
+      name: "an-dutu-browser-restore-confirm.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(JSON.stringify(backup))
+    });
     await page.waitForFunction(() => {
       const status = document.querySelector("#an-dutu-import-status")?.textContent || "";
       return status.length > 0 && !status.includes("Aperçu de la sauvegarde JSON");
