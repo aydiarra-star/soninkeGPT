@@ -6,6 +6,10 @@ const source = fs.readFileSync('app.js', 'utf8');
 require('./reference-explanation-retrieval.test.cjs');
 require('./retrieval-evaluation.test.cjs');
 assert(!/speechSynthesis|SpeechSynthesisUtterance|speakUtterance/.test(source));
+assert(source.includes('fetch(apiBase + "/api/voice"'), "Le MediaRecorder doit transmettre le Blob au endpoint vocal strict");
+assert(source.includes('formData.append("language", language)'), "La langue choisie doit être transmise au backend");
+assert(source.includes("const serverApiBase = getConversationalApiBase();"), "La reconnaissance navigateur ne doit pas remplacer le STT serveur");
+assert(source.includes("deliverVoiceTurn(typedOrSpoken, voiceUrl, audioBlob)"), "Le Blob audio doit être conservé jusqu'à la transcription serveur");
 const sandbox = {
   console,
   document: { querySelector: () => null, querySelectorAll: () => [] },

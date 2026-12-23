@@ -1233,16 +1233,19 @@ function finishVoiceSession() {
     state.recorder = null;
     rec.onstop = () => {
       let voiceUrl = null;
-      if (state.recordChunks.length > 0 && typeof Blob !== "undefined" && typeof URL !== "undefined" && URL.createObjectURL) {
+      let audioBlob = null;
+      if (state.recordChunks.length > 0 && typeof Blob !== "undefined") {
         try {
-          const blob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/mp4" });
-          if (blob.size > 0) voiceUrl = URL.createObjectURL(blob);
+          audioBlob = new Blob(state.recordChunks, { type: rec.mimeType || "audio/mp4" });
+          if (audioBlob.size > 0 && typeof URL !== "undefined" && URL.createObjectURL) {
+            voiceUrl = URL.createObjectURL(audioBlob);
+          }
         } catch {}
       }
       state.recordChunks = [];
       cleanupVoiceResources();
       hideVoiceStatus();
-      deliverVoiceTurn(typedOrSpoken, voiceUrl);
+      deliverVoiceTurn(typedOrSpoken, voiceUrl, audioBlob);
     };
     try {
       rec.stop();
@@ -1252,71 +1255,62 @@ function finishVoiceSession() {
 
   cleanupVoiceResources();
   hideVoiceStatus();
-  deliverVoiceTurn(typedOrSpoken, null);
+  deliverVoiceTurn(typedOrSpoken, null, null);
 }
 
-async function deliverVoiceTurn(transcript, voiceNoteUrl) {
-  let cleanText = String(transcript || "").trim();
-
-  // Si la reconnaissance du navigateur n'a rien transcrit, tenter l'ASR serveur
-  // configuré dans voice-config.js. Aucun secret API n'est stocké dans le frontend.
+async function deliverVoiceTurn(transcript, voiceNoteUrl, audioBlob) {
   const apiBase = getConversationalApiBase();
-  if (voiceNoteUrl && apiBase) {
-    try {
-      showVoiceStatus("Transcription vocale en cours…", 0, false);
-      const audioResponse = await fetch(voiceNoteUrl);
-      if (!audioResponse.ok) throw new Error("audio_unavailable");
-      const audioBlob = await audioResponse.blob();
-      const extension = audioBlob.type.includes("mp4") ? "m4a"
-        : audioBlob.type.includes("ogg") ? "ogg"
-        : audioBlob.type.includes("wav") ? "wav"
-        : audioBlob.type.includes("mpeg") ? "mp3" : "webm";
-      const formData = new FormData();
-      formData.append("file", audioBlob, `soninkegpt-utterance.${extension}`);
-      // Transmettre au moteur les formes soninkées du lexique actuellement chargé.
-      // La liste se met à jour avec le corpus : pas besoin de coder chaque nouveau mot à la main.
-      const lexiconHints = Array.isArray(state.entries)
-        ? [...new Set(state.entries.map((entry) => String(entry?.soninke || "").trim()).filter((word) => word && word.length <= 80))]
-        : [];
-      formData.append("vocabulary", lexiconHints.join(String.fromCharCode(10)).slice(0, 50000));
-      const response = await fetch(`${apiBase}/api/process-voice`, {
-        method: "POST",
-        body: formData,
-      });
-      const payload = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(payload.detail || "transcription_failed");
-      const serverTranscript = String(payload.text || "").trim();
-      if (serverTranscript) cleanText = serverTranscript;
-      if (cleanText) {
-        const input = $("#message-input");
-        if (input) {
-          input.value = cleanText;
-          autoResize(input);
-          updateSendButton();
-        }
-        showVoiceStatus(
-          `Transcription : « ${cleanText} ». Vérifiez-la ; envoi de la question…`,
-          2200,
-          false
-        );
-      }
-    } catch (error) {
-      const detail = String(error?.message || "");
-      showVoiceStatus(
-        detail && !["audio_unavailable", "transcription_failed", "Failed to fetch"].includes(detail)
-          ? detail
-          : "La transcription serveur est indisponible. Vous pouvez saisir votre phrase au clavier.",
-        4200
-      );
-    }
+  if (!audioBlob || !audioBlob.size) {
+    showVoiceStatus("Aucun enregistrement audio disponible. Réessayez ou écrivez votre message.", 4200);
+    return;
   }
-
-  if (cleanText) {
-    submitMessage(cleanText, { forceVoiceReply: true, voiceNoteUrl });
-  } else if (voiceNoteUrl) {
-    sendRecordedVoiceMessage(voiceNoteUrl);
-  } else {
-    showVoiceStatus("Aucun son détecté. Parlez près du micro ou écrivez votre question.", 3200);
+  try {
+    showVoiceStatus("Transcription et vérification du lexique en cours…", 0, false);
+    const mime = audioBlob.type || "audio/webm";
+    const extension = mime.includes("mp4") ? "m4a"
+      : mime.includes("ogg") ? "ogg"
+      : mime.includes("wav") ? "wav" : "webm";
+    const formData = new FormData();
+    formData.append("file", audioBlob, "soninkegpt-utterance." + extension);
+    const language = ["snk", "fr", "en"].includes(window.SONINKEGPT_VOICE_LANGUAGE)
+      ? window.SONINKEGPT_VOICE_LANGUAGE : "snk";
+    formData.append("language", language);
+    const response = await fetch(apiBase + "/api/voice", {
+      method: "POST",
+      body: formData
+    });
+    const payload = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(payload.detail || "Le service vocal est indisponible.");
+    const cleanText = String(payload.transcript || "").trim();
+    if (!cleanText) throw new Error("Aucune transcription obtenue.");
+    const input = $("#message-input");
+    if (input) {
+      input.value = cleanText;
+      autoResize(input);
+      updateSendButton();
+    }
+    let groundedAnswer = String(payload.answer || "").trim();
+    if (Array.isArray(payload.matches) && payload.matches.length) {
+      groundedAnswer += "\n\n**Formes attestées retrouvées :**\n";
+      groundedAnswer += payload.matches.map((item) =>
+        "- " + String(item.word || "") + " : " + String(item.gloss || "")
+      ).join("\n");
+    }
+    if (payload.audio_url && /^https:\/\//i.test(payload.audio_url)) {
+      groundedAnswer += "\n\n[Écouter l'enregistrement authentique](" + payload.audio_url + ")";
+    }
+    showVoiceStatus("Transcription : « " + cleanText + " »", 2600, false);
+    submitMessage(cleanText, {
+      precomputedAnswer: groundedAnswer,
+      voiceNoteUrl,
+      forceVoiceReply: false
+    });
+  } catch (error) {
+    console.error("SoninkeGPT voice error:", error);
+    showVoiceStatus(
+      String(error && error.message || "La transcription serveur a échoué. Vous pouvez saisir votre message au clavier."),
+      5000
+    );
   }
 }
 
@@ -1371,7 +1365,7 @@ async function startListening() {
   // Quand l’API serveur est configurée, ne pas laisser la reconnaissance du navigateur
   // (forcée en fr-FR) afficher/valider une transcription française à la place du soninké.
   // On enregistre l’audio puis on confie la transcription au backend.
-  const serverApiBase = String(window.SONINKEGPT_API_BASE || "").trim();
+  const serverApiBase = getConversationalApiBase();
   const SR = serverApiBase ? null : getSpeechRecognition();
   if (SR && state.listening) {
     try {
