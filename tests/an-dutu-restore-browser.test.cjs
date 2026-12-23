@@ -174,21 +174,10 @@ const assert = require("node:assert/strict");
       mimeType: "application/json",
       buffer: Buffer.from(JSON.stringify(backup))
     });
-    try {
-      await page.waitForFunction(() => {
-        const status = document.querySelector("#an-dutu-import-status")?.textContent || "";
-        return status.length > 0 && !status.includes("Aperçu de la sauvegarde JSON");
-      }, null, { timeout: 15000 });
-    } catch (error) {
-      const diagnostics = await page.evaluate(() => ({
-        status: document.querySelector("#an-dutu-import-status")?.textContent || "",
-        confirmMessages: window.__anDutuConfirmMessages || [],
-        fileValue: document.querySelector("#an-dutu-import-file")?.value || "",
-        records: localStorage.getItem("soninkegpt.anDutu.contributions.v1")
-      }));
-      console.log("An Dutu restore confirmation diagnostics:", JSON.stringify(diagnostics));
-      throw error;
-    }
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#an-dutu-import-status")?.textContent || "";
+      return status.length > 0 && !status.includes("Aperçu de la sauvegarde JSON");
+    }, null, { timeout: 15000 });
     const restoreStatus = await page.locator("#an-dutu-import-status").innerText();
     console.log("An Dutu restore confirmation status:", restoreStatus);
     assert.match(restoreStatus, /1 brouillon\(s\) restauré\(s\)/, "The confirmed JSON restore must add exactly one local draft.");
