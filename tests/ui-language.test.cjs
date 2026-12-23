@@ -16,11 +16,17 @@ function boot(saved = "fr") {
   const search = attrs({ "data-i18n-placeholder": "search.placeholder", placeholder: "Rechercher…" });
   const cancel = attrs({ "data-i18n-aria-label": "action.cancel", "aria-label": "Annuler" });
   const settings = attrs({ "data-i18n": "settings.title", textContent: "Paramètres" });
+  const inputHint = attrs({ textContent: "Entrée pour envoyer" });
+  const micHint = attrs({ textContent: "Micro pour parler" });
+  const referenceHint = attrs({ textContent: "Voix de référence uniquement" });
+  const newConversation = attrs({ textContent: "Nouvelle discussion" });
+  const messageInput = attrs({ placeholder: "Écrivez en français ou en soninké…" });
   const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
   const doc = {
     documentElement: { lang: "fr" },
     getElementById: (id) => id === "response-language" ? select : null,
     querySelectorAll(selector) {
+      if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation];
       if (selector === "[data-i18n]") return [nav, welcome, settings, academy];
       if (selector === "[data-i18n-placeholder]") return [search];
       if (selector === "[data-i18n-aria-label]") return [cancel];
@@ -34,7 +40,7 @@ function boot(saved = "fr") {
     window, document: doc,
     localStorage: { getItem: (key) => values.get(key) ?? null },
   });
-  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values };
+  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, messageInput };
 }
 const english = boot("en");
 assert.equal(english.doc.documentElement.lang, "en");
@@ -44,6 +50,12 @@ assert.equal(english.settings.textContent, "Settings");
 assert.equal(english.academy.textContent, "Soninke Academy");
 assert.equal(english.search.placeholder, "Search conversations…");
 assert.equal(english.cancel["aria-label"], "Cancel");
+assert.equal(english.inputHint.textContent, "Press Enter to send");
+assert.equal(english.micHint.textContent, "Use the microphone to speak");
+assert.equal(english.referenceHint.textContent, "Reference voice only");
+assert.equal(english.newConversation.textContent, "New conversation");
+assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
+assert.equal(english.select["aria-label"], "Response language");
 english.select.value = "fr";
 english.listeners.change();
 assert.equal(english.doc.documentElement.lang, "fr");
@@ -53,6 +65,12 @@ assert.equal(english.settings.textContent, "Paramètres");
 assert.equal(english.academy.textContent, "Académie Soninké");
 assert.equal(english.search.placeholder, "Rechercher…");
 assert.equal(english.cancel["aria-label"], "Annuler");
+assert.equal(english.inputHint.textContent, "Entrée pour envoyer");
+assert.equal(english.micHint.textContent, "Micro pour parler");
+assert.equal(english.referenceHint.textContent, "Voix de référence uniquement");
+assert.equal(english.newConversation.textContent, "Nouvelle discussion");
+assert.equal(english.messageInput.placeholder, "Écrivez en français ou en soninké…");
+assert.equal(english.select["aria-label"], "Langue des réponses");
 const french = boot("fr");
 assert.equal(french.nav.textContent, "Assistant vocal");
 console.log("Core UI language tests passed.");
