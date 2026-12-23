@@ -196,7 +196,7 @@
         if (element.children && element.children.length) continue;
         if (element.hasAttribute && element.hasAttribute("data-i18n")) continue;
         if (["INPUT", "TEXTAREA", "SELECT", "OPTION", "SCRIPT", "STYLE"].includes(element.tagName)) continue;
-        if (element.closest && element.closest("#messages-area, [data-preserve-language], .dictionary-entry, .lexicon-entry, .corpus-entry")) continue;
+        if (element.closest && element.closest("#corpus-status, #messages-area, [data-preserve-language], .dictionary-entry, .lexicon-entry, .corpus-entry")) continue;
         const original = originalStaticText.has(element) ? originalStaticText.get(element) : element.textContent;
         const trimmed = String(original || "").trim();
         if (Object.prototype.hasOwnProperty.call(staticText, trimmed)) {
