@@ -1,28 +1,21 @@
-# Revue des équivalents anglais–soninké
+# Équivalents anglais–soninké validés
 
-Ce fichier prépare l'enrichissement anglais sans modifier le lexique actif.
+Les deux équivalences ci-dessous ont été explicitement confirmées par le référent linguistique le 23 décembre 2026 et sont intégrées au lexique actif.
 
-## Règles
+## Correspondances validées
 
-- Les équivalents ci-dessous sont des **candidats**, pas des traductions publiées.
-- Une glose anglaise trouvée dans une phrase d'exemple ne devient jamais automatiquement une entrée lexicale.
-- Une glose française déjà validée ne valide pas automatiquement une traduction anglaise.
-- Les variantes et catégories grammaticales doivent être vérifiées séparément.
-- Aucun champ `english` n'est ajouté au lexique actif avant validation linguistique explicite.
+| Anglais | Soninké | Français | Exemples confirmés |
+|---|---|---|---|
+| good | `sire` | bon / bonne | `Yougo sire` = a good man ; `Yaxare sire` = a good woman |
+| God | `Alla` | Dieu / Allah | `Alla sire nya ni` = God is good |
+
+La forme `bo` n'est pas retenue comme adjectif correspondant à `good` : le référent confirme `sire` pour le sens adjectival « bon / bonne ».
+
+## Règles de fiabilité
+
+- Le repli anglais local lit uniquement les champs anglais explicites des entrées confirmées.
+- Les exemples et extraits de dictionnaire ne sont jamais transformés automatiquement en traductions.
+- Les entrées candidates ou en attente de validation ne sont jamais présentées comme des traductions confirmées.
 - Aucun audio, manifeste audio, enregistrement de référence ou donnée de voix n'est modifié.
 
-## Premiers mots demandés
-
-| Anglais | Forme soninkée proposée | Glose française | État |
-|---|---|---|---|
-| good | `sire` | bon | Candidat : fiche issue du lexique CNRS à vérifier |
-| good | `bo` | bon | Candidat : source donne « good; bon », mais la fiche décrit une particule empruntée au français |
-| God | `Alla` | Dieu | Candidat documentaire, pas encore validé |
-
-Pour `good`, `sire` est le candidat adjectival à examiner en premier. `bo` ne doit pas être choisi automatiquement : sa fiche signale un emprunt au français et un statut à clarifier.
-
-Pour `God`, `Alla` est proposé par un document de compléments religieux, mais la fiche correspondante est encore au statut `candidat_document_a_verifier`. La graphie `Ala` présente dans un ancien raccourci de l'interface n'est pas fusionnée avec `Alla` sans arbitrage sur la graphie.
-
-## Étape de validation
-
-Le référent doit confirmer pour chaque ligne : forme soninkée, sens exact, catégorie grammaticale, graphie/variante et équivalent anglais. Après validation seulement, la glose peut être ajoutée dans un champ anglais explicite de la fiche canonique et être utilisée par le repli local hors ligne.
+Le champ `english` est désormais disponible dans le lexique principal ; les autres lignes restent vides tant qu'une équivalence anglaise n'a pas été confirmée.
