@@ -194,6 +194,7 @@
       // corpus cards are deliberately excluded to preserve their original language.
       for (const element of doc.querySelectorAll("body *")) {
         if (element.children && element.children.length) continue;
+        if (element.hasAttribute && element.hasAttribute("data-i18n")) continue;
         if (["INPUT", "TEXTAREA", "SELECT", "OPTION", "SCRIPT", "STYLE"].includes(element.tagName)) continue;
         if (element.closest && element.closest("#messages-area, [data-preserve-language], .dictionary-entry, .lexicon-entry, .corpus-entry")) continue;
         const original = originalStaticText.has(element) ? originalStaticText.get(element) : element.textContent;
