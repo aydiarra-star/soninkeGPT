@@ -53,7 +53,7 @@ function boot(saved = "fr") {
     window, document: doc,
     localStorage: { getItem: (key) => values.get(key) ?? null },
   });
-  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, messageInput, mutationCallbacks };
+  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, corpusStatus, messageInput, mutationCallbacks };
 }
 const english = boot("en");
 assert.equal(english.doc.documentElement.lang, "en");
