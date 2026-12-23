@@ -1,4 +1,4 @@
-name: Package 497 unreviewed audios
+name: Package unreviewed voice audios
 
 on:
   push:
@@ -20,29 +20,35 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build exact review bundle from current manifest
+      - name: Build review bundle from current manifest
+        id: bundle
         shell: bash
         run: |
           python - <<'PY'
-          import csv, json, zipfile
+          import csv, json, os, zipfile
           from pathlib import Path
 
-          manifest_path = Path("data/voice-memory.json")
-          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          manifest = json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
           entries = [row for row in manifest.get("audio", []) if row.get("kind") == "voice_clone_unreviewed"]
-          if len(entries) != 497:
-              raise SystemExit(f"Expected exactly 497 unreviewed entries, found {len(entries)}")
+          if not entries:
+              print("No unreviewed audios to package.")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+                  output.write("created=false\n")
+              raise SystemExit(0)
+
           urls = [row.get("url", "") for row in entries]
-          if len(set(urls)) != 497:
+          if len(set(urls)) != len(entries):
               raise SystemExit("Duplicate audio URLs found in the unreviewed manifest")
           missing = [url for url in urls if not url or not Path(url).is_file()]
           if missing:
               raise SystemExit("Missing audio files: " + ", ".join(missing[:20]))
-          out = Path("soninkegpt-497-audios-a-ecouter.zip")
+
+          count = len(entries)
+          out = Path(f"soninkegpt-{count}-audios-a-ecouter.zip")
           with zipfile.ZipFile(out, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as z:
               for row in entries:
                   z.write(row["url"], row["url"])
-              with z.open("LISTE-497-AUDIOS.csv", "w") as raw:
+              with z.open("LISTE-AUDIOS.csv", "w") as raw:
                   import io
                   text = io.TextIOWrapper(raw, encoding="utf-8", newline="")
                   writer = csv.DictWriter(text, fieldnames=["soninke", "francais", "fichier", "source"])
@@ -55,13 +61,18 @@ jobs:
                           "source": row.get("source", ""),
                       })
                   text.flush()
-          print(f"Packaged {len(entries)} audios into {out} ({out.stat().st_size} bytes)")
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+              output.write("created=true\n")
+              output.write(f"count={count}\n")
+          print(f"Packaged {count} unreviewed audios into {out} ({out.stat().st_size} bytes)")
           PY
 
       - name: Upload review bundle
+        if: steps.bundle.outputs.created == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: soninkegpt-497-audios-a-ecouter
-          path: soninkegpt-497-audios-a-ecouter.zip
+          name: soninkegpt-unreviewed-audios
+          path: soninkegpt-*-audios-a-ecouter.zip
           if-no-files-found: error
           retention-days: 14
