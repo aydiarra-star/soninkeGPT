@@ -120,6 +120,36 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(long_message.status_code, 422)
 
 
+    def test_chat_can_answer_in_english_without_rewriting_soninke_corpus(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("Careful English explanation.")
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "What does this Soninke word mean?",
+                    "mode": "translation_vocabulary",
+                    "response_language": "en",
+                    "corpus_context": "Soninke: Nawari | Français: Merci | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], "Careful English explanation.")
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        system_prompt = body["messages"][0]["content"]
+        self.assertIn("RESPONSE LANGUAGE: Answer in clear, natural English", system_prompt)
+        self.assertIn("Keep every Soninke form", system_prompt)
+        self.assertIn("never rewrite or replace the original French corpus data", system_prompt)
+        self.assertIn("Soninke: Nawari | Français: Merci", system_prompt)
+
+    def test_chat_rejects_unsupported_response_language(self):
+        response = self.client.post(
+            "/api/chat",
+            json={"message": "Test", "response_language": "wo"},
+        )
+        self.assertEqual(response.status_code, 422)
+
+
 class VoiceEndpointTests(unittest.TestCase):
     def setUp(self):
         self.client = TestClient(app)
