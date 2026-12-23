@@ -144,8 +144,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b audio-review/lot19-199-validated
+          REVIEW_BRANCH="audio-review/lot19-199-validated-${GITHUB_RUN_NUMBER}"
+          git checkout -b "$REVIEW_BRANCH"
           git add -- audio/generated data/voice-memory.json data/voice-validation-lots.json
           git diff --cached --check
           git commit -m "Intégrer les 199 audios validés du lot 19"
-          git push origin HEAD:audio-review/lot19-199-validated
+          git push origin "HEAD:$REVIEW_BRANCH"
