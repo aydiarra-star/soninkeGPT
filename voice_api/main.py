@@ -128,14 +128,14 @@ def chat(request: ChatRequest):
     system_prompt = mode_instructions
     if request.response_language == "en":
         system_prompt += (
-            "\\n\\nRESPONSE LANGUAGE: Answer in clear, natural English. Keep every Soninke form, "
+            "\n\nRESPONSE LANGUAGE: Answer in clear, natural English. Keep every Soninke form, "
             "diacritic, spelling, regional variant, and attestation status exactly as supplied by the corpus. "
             "Translate French glosses into English only as explanatory equivalents; never rewrite or replace "
             "the original French corpus data. Preserve uncertainty and distinguish validated translations "
             "from pronunciation-only validation. Do not invent Soninke forms, meanings, examples, or grammar."
         )
     else:
-        system_prompt += "\\n\\nLANGUE DE RÉPONSE : réponds en français."
+        system_prompt += "\n\nLANGUE DE RÉPONSE : réponds en français."
     if context_block:
         system_prompt += "\n\nContexte linguistique récupéré du corpus local (formes, traductions et statuts de validation) :\n" + context_block
     else:
