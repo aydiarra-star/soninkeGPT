@@ -36,6 +36,7 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertEqual(request.get_header("Authorization"), "Bearer test-openai-key")
         body = json.loads(request.data.decode("utf-8"))
         self.assertIn("RESPONSE LANGUAGE: Answer in clear, natural English", body["messages"][0]["content"])
+        self.assertIn("If the user writes in French", body["messages"][0]["content"])
         self.assertEqual(body["messages"][-1]["content"], "Ma femme est partie au marché")
 
     def test_chat_uses_groq_and_passes_corpus_context(self):
