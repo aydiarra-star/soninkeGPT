@@ -133,16 +133,19 @@ const assert = require("node:assert/strict");
     const restoreInput = page.locator("#an-dutu-import-file");
     await restoreInput.waitFor({ state: "attached" });
 
-    let cancelDialogMessage = "";
-    page.once("dialog", async dialog => {
-      cancelDialogMessage = dialog.message();
-      await dialog.dismiss();
+    await page.evaluate(() => {
+      window.__anDutuConfirmMessages = [];
+      window.confirm = message => {
+        window.__anDutuConfirmMessages.push(String(message));
+        return window.__anDutuConfirmMessages.length > 1;
+      };
     });
     await restoreInput.setInputFiles(restoreFile);
     await page.waitForFunction(() =>
       document.querySelector("#an-dutu-import-status")?.textContent.includes("Restauration annulée"),
       { timeout: 15000 }
     );
+    const cancelDialogMessage = await page.evaluate(() => window.__anDutuConfirmMessages[0] || "");
     assert.match(cancelDialogMessage, /Aperçu de la sauvegarde JSON/);
     assert.match(cancelDialogMessage, /1 nouvelle/);
     assert.ok(cancelDialogMessage.split(/\r?\n/).some(line => line.includes("1 nouvelle")), "L’aperçu doit afficher les lignes séparément.");
@@ -166,11 +169,6 @@ const assert = require("node:assert/strict");
       "Une sauvegarde d’un format inconnu ne doit écrire aucune fiche."
     );
 
-    let confirmDialogMessage = "";
-    page.once("dialog", async dialog => {
-      confirmDialogMessage = dialog.message();
-      await dialog.accept();
-    });
     await restoreInput.setInputFiles(restoreFile);
     await page.waitForFunction(() => {
       const status = document.querySelector("#an-dutu-import-status")?.textContent || "";
@@ -179,6 +177,7 @@ const assert = require("node:assert/strict");
     const restoreStatus = await page.locator("#an-dutu-import-status").innerText();
     console.log("An Dutu restore confirmation status:", restoreStatus);
     assert.match(restoreStatus, /1 brouillon\(s\) restauré\(s\)/, "The confirmed JSON restore must add exactly one local draft.");
+    const confirmDialogMessage = await page.evaluate(() => window.__anDutuConfirmMessages[1] || "");
     assert.match(confirmDialogMessage, /Aperçu de la sauvegarde JSON/);
 
     const restoredRecords = await page.evaluate(() =>
