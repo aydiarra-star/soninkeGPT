@@ -208,8 +208,14 @@
       for (const element of doc.querySelectorAll("[data-i18n]")) {
         if (!originalText.has(element)) originalText.set(element, element.textContent);
         const value = translations[element.getAttribute("data-i18n")];
-        if (english && value) element.textContent = value;
-        else if (!english) element.textContent = element.hasAttribute("data-i18n-fr") ? element.getAttribute("data-i18n-fr") : originalText.get(element);
+        const translatedText = english && value
+          ? value
+          : (!english
+            ? (element.hasAttribute("data-i18n-fr") ? element.getAttribute("data-i18n-fr") : originalText.get(element))
+            : null);
+        if (translatedText !== null && element.textContent !== translatedText) {
+          element.textContent = translatedText;
+        }
       }
       for (const element of doc.querySelectorAll("[data-i18n-placeholder]")) {
         if (!originalPlaceholder.has(element)) originalPlaceholder.set(element, element.getAttribute("placeholder") || "");
