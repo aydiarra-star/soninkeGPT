@@ -4016,6 +4016,34 @@ function shouldUseConversationalApi(message) {
   return inferConversationalMode(message) !== null;
 }
 
+// English lookup is deliberately limited to explicit, validated English fields.
+// Example sentences and dictionary-source excerpts are never treated as translations.
+function buildEnglishLocalFallback(query) {
+  const key = normalizeWord(String(query || "").trim());
+  if (!key) return "";
+  const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
+    .map((value) => String(value || "").trim()).filter(Boolean);
+  const matches = state.entries.filter((entry) => {
+    const status = String(entry.statut || "").toLocaleLowerCase("en");
+    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
+    const englishForms = [
+      ...splitValues(entry.english),
+      ...splitValues(entry.anglais),
+      ...splitValues(entry.synonymes_en),
+      ...splitValues(entry.synonyms_en),
+      ...splitValues(entry.definition_en),
+      ...splitValues(entry.gloss_en)
+    ];
+    return englishForms.some((form) => normalizeWord(form) === key);
+  }).slice(0, 5);
+  if (!matches.length) return "";
+  const lines = matches.map((entry) => "- **" + entry.soninke + "** — " +
+    [entry.english, entry.anglais, entry.definition_en, entry.gloss_en]
+      .flatMap(splitValues).filter(Boolean).join("; "));
+  return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
+    "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
+}
+
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
@@ -4053,7 +4081,11 @@ async function generateConversationResponse(message, conversation) {
     return answer;
   } catch {
     if (responseLanguage === "en") {
-      return "*The English response service is temporarily unavailable. Please try again later.*";
+      const localEnglishMatch = buildEnglishLocalFallback(message);
+      if (localEnglishMatch) return localEnglishMatch;
+      const requestedTerm = String(message || "").trim();
+      return "*The English response service is temporarily unavailable. I also couldn't find a confirmed English–Soninke entry for “" +
+        requestedTerm + "” in the local dictionary. I won't guess a translation; please try a longer phrase or submit this word for linguistic validation.*";
     }
     return localResponse + "\n\n*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
   }
