@@ -4025,7 +4025,7 @@ function buildEnglishLocalFallback(query) {
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
     const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valid|approve|confirm/.test(status) || /candidate|pending|review|verify|clarif|draft/.test(status)) return false;
+    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
     const englishForms = [
       ...splitValues(entry.english),
       ...splitValues(entry.anglais),
