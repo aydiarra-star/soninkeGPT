@@ -2687,6 +2687,10 @@ a,
     font-size: 16px;
   }
 
+  .input-container textarea {
+    min-height: 40px;
+  }
+
   .sidebar-action {
     min-height: 44px;
   }
