@@ -741,7 +741,7 @@
     "pronunciation_status": "validated_by_linguistic_referent",
     "validation_basis": "Confirmation explicite de l’utilisateur le 23 décembre 2026 : « Je valide les audios »",
     "technical_status": "199 WAV vérifiés à l’import : lisibilité, frames, fréquence, canaux et données audio",
-    "publication_status": "prepared_for_pull_request",
+    "publication_status": "imported_to_main",
     "file_count": 199,
     "word_count": 199,
     "words": [
@@ -948,7 +948,8 @@
     "excluded_failed_generation": [
       "hari"
     ],
-    "note": "La validation porte sur la prononciation et non sur la traduction ou la validation lexicale des entrées."
+    "note": "La validation porte sur la prononciation et non sur la traduction ou la validation lexicale des entrées.",
+    "publication_evidence": "Vérification directe de main le 24 décembre 2026 : les 199 mots du lot sont présents dans data/voice-memory.json, avec kind=voice_clone_validated et validation_batch=audio-lot-19 ; les 199 fichiers WAV référencés existent dans l’arborescence du dépôt."
   },
   {
     "batch": "Lot audio #21 — 399 prononciations validées par l’utilisateur",
