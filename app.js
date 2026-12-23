@@ -201,10 +201,10 @@ const PHRASEBOOK = [
   { fr: "jamais", snk: "abada", alt: [], note: "adverbe" },
   { fr: "grand", snk: "qoore", alt: [], note: "adjectif" },
   { fr: "petit", snk: "loxe", alt: [], note: "adjectif" },
-  { fr: "bon", snk: "sire", alt: ["bo"], note: "adjectif" },
+  { fr: "bon", snk: "sire", alt: [], note: "adjectif confirmé par le référent linguistique" },
   { fr: "beaucoup", snk: "gaba", alt: ["gabe"], note: "quantitatif" },
   { fr: "peu", snk: "honne", alt: [], note: "quantitatif" },
-  { fr: "dieu", snk: "Ala", alt: [], note: "nom" },
+  { fr: "dieu", snk: "Alla", alt: [], note: "nom religieux confirmé par le référent linguistique" },
 ];
 
 // ════════════════════════════════════════════════════════════
@@ -4943,6 +4943,7 @@ async function loadAllData() {
       id: row.id || uid(),
       soninke: row.soninke,
       francais: row.francais,
+      english: row.english || "",
       categorie: row.categorie,
       source: row.source,
       statut: row.statut,
