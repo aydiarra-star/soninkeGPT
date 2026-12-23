@@ -172,10 +172,13 @@ const assert = require("node:assert/strict");
       await dialog.accept();
     });
     await restoreInput.setInputFiles(restoreFile);
-    await page.waitForFunction(() =>
-      document.querySelector("#an-dutu-import-status")?.textContent.includes("1 brouillon(s) restauré(s)"),
-      { timeout: 15000 }
-    );
+    await page.waitForFunction(() => {
+      const status = document.querySelector("#an-dutu-import-status")?.textContent || "";
+      return status.length > 0 && !status.includes("Aperçu de la sauvegarde JSON");
+    }, null, { timeout: 15000 });
+    const restoreStatus = await page.locator("#an-dutu-import-status").innerText();
+    console.log("An Dutu restore confirmation status:", restoreStatus);
+    assert.match(restoreStatus, /1 brouillon\(s\) restauré\(s\)/, "The confirmed JSON restore must add exactly one local draft.");
     assert.match(confirmDialogMessage, /Aperçu de la sauvegarde JSON/);
 
     const restoredRecords = await page.evaluate(() =>
