@@ -1,4 +1,4 @@
-id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut
+id;soninke;francais;categorie;source;statut;variantes;exemple_original;definition;definition_statut;english
 SNK-LEX-0001;daga;aller, partir / avoir raison, être permis, avoir le droit / dans une séquence de deux verbes dont le second est daga, il indique l'éloignement du procès exprimé par le premier verbe;verbe;"liste_referent; Dictionnaire soninké.docx (Google Doc d–f) 2026-10-25";"fourni_par_referent;candidat_dictionnaire_a_verifier";;;Partir, quitter un lieu pour aller ailleurs.;redigee_a_valider
 SNK-LEX-0002;ri;venir;verbe;liste_referent;fourni_par_referent;rí;;Venir, se déplacer vers celui qui parle.;redigee_a_valider
 SNK-LEX-0003;faye;regarder;verbe;liste_referent;fourni_par_referent;;;Regarder, observer attentivement.;redigee_a_valider
@@ -847,7 +847,7 @@ SNK-LEX-0822;tahe;chaud;adjectif;CNRS lexique des adjectifs;source_externe_a_ver
 SNK-LEX-0823;mulle;froid;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Froid, frais.;redigee_a_valider
 SNK-LEX-0824;kurunba;nouveau;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Nouveau, neuf, récent.;redigee_a_valider
 SNK-LEX-0825;qase;vieux;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Vieux, ancien, usé.;redigee_a_valider
-SNK-LEX-0826;sire;bon;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Bon, bien, de bonne qualité.;redigee_a_valider
+SNK-LEX-0826;sire;bon;adjectif;CNRS lexique des adjectifs;fourni_par_referent;valide_par_referent_linguistique;;"Yougo sire = a good man; Yaxare sire = a good woman";Bon, bonne, de bonne qualité.;valide_par_referent_linguistique;good
 SNK-LEX-0827;mekhente;sale;adjectif;CNRS lexique des adjectifs;valide_par_referent;mexente;;Sale, souillé, malpropre.;redigee_a_valider
 SNK-LEX-0828;tinte;près;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Proche, situé près.;redigee_a_valider
 SNK-LEX-0829;laate;loin;adjectif;CNRS lexique des adjectifs;source_externe_a_verifier;;;Éloigné, situé loin.;redigee_a_valider
@@ -5701,3 +5701,4 @@ SNK-LEX-5698;Wurugi;"Faire rayonner, resplendir";;"Lot lexical T–W communiqué
 SNK-LEX-5699;Wutu;"Prendre";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wuttu";;;
 SNK-LEX-5700;Wuyi;"Passer la nuit";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"wuyini";;;
 SNK-LEX-5701;Wuyi;"Longue vie";;"Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22";"valide_par_referent_linguistique";"i,";;;
+SNK-LEX-5702;Alla;Dieu, Allah;nom_religion;Validation explicite du référent linguistique, 2026-12-23;valide_par_referent_linguistique;;"Alla sire nya ni";Dieu, Allah.;valide_par_referent_linguistique;God
