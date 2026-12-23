@@ -36,24 +36,30 @@
   };
   const doc = root.document;
   const select = doc && doc.getElementById("response-language");
+  const originalText = new WeakMap();
+  const originalPlaceholder = new WeakMap();
+  const originalAriaLabel = new WeakMap();
   function apply(language) {
     const english = language === "en";
     if (doc && doc.documentElement) doc.documentElement.lang = english ? "en" : "fr";
     if (doc && typeof doc.querySelectorAll === "function") {
       for (const element of doc.querySelectorAll("[data-i18n]")) {
-        const value = english ? translations[element.getAttribute("data-i18n")] : element.getAttribute("data-i18n-fr");
+        if (!originalText.has(element)) originalText.set(element, element.textContent);
+        const value = translations[element.getAttribute("data-i18n")];
         if (english && value) element.textContent = value;
-        else if (!english && element.hasAttribute("data-i18n-fr")) element.textContent = element.getAttribute("data-i18n-fr");
+        else if (!english) element.textContent = element.hasAttribute("data-i18n-fr") ? element.getAttribute("data-i18n-fr") : originalText.get(element);
       }
       for (const element of doc.querySelectorAll("[data-i18n-placeholder]")) {
+        if (!originalPlaceholder.has(element)) originalPlaceholder.set(element, element.getAttribute("placeholder") || "");
         const key = element.getAttribute("data-i18n-placeholder");
         if (english && translations[key]) element.setAttribute("placeholder", translations[key]);
-        else if (!english) element.setAttribute("placeholder", "Rechercher…");
+        else if (!english) element.setAttribute("placeholder", originalPlaceholder.get(element));
       }
       for (const element of doc.querySelectorAll("[data-i18n-aria-label]")) {
+        if (!originalAriaLabel.has(element)) originalAriaLabel.set(element, element.getAttribute("aria-label") || "");
         const key = element.getAttribute("data-i18n-aria-label");
         if (english && translations[key]) element.setAttribute("aria-label", translations[key]);
-        else if (!english && key === "action.cancel") element.setAttribute("aria-label", "Annuler");
+        else if (!english) element.setAttribute("aria-label", originalAriaLabel.get(element));
       }
     }
   }
