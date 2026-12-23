@@ -181,7 +181,14 @@
     const english = language === "en";
     if (doc && doc.documentElement) doc.documentElement.lang = english ? "en" : "fr";
     if (doc && doc.title !== undefined) doc.title = english ? "SoninkeGPT — Soninke language voice assistant" : "SoninkeGPT — L'assistant vocal de la langue soninké";
-    if (select) select.value = english ? "en" : "fr";
+    if (select) {
+      select.value = english ? "en" : "fr";
+      select.setAttribute("aria-label", english ? "Response language" : "Langue des réponses");
+    }
+    const messageInput = doc && doc.getElementById("message-input");
+    if (messageInput) messageInput.setAttribute("placeholder", english
+      ? "Write in French or Soninke…"
+      : "Écrivez en français ou en soninké…");
     if (doc && typeof doc.querySelectorAll === "function") {
       // Translate exact, known interface strings across static panels. Chat messages and
       // corpus cards are deliberately excluded to preserve their original language.
@@ -193,7 +200,8 @@
         const trimmed = String(original || "").trim();
         if (Object.prototype.hasOwnProperty.call(staticText, trimmed)) {
           if (!originalStaticText.has(element)) originalStaticText.set(element, original);
-          element.textContent = english ? staticText[trimmed] : originalStaticText.get(element);
+          const translated = english ? staticText[trimmed] : originalStaticText.get(element);
+          if (element.textContent !== translated) element.textContent = translated;
         }
       }
       for (const element of doc.querySelectorAll("[data-i18n]")) {
