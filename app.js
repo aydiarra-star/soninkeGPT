@@ -4332,6 +4332,11 @@ function closeAllModals() {
     academyModal.setAttribute("aria-hidden", "true");
     $("#academy-btn")?.setAttribute("aria-expanded", "false");
   }
+  const anDutuModal = $("#an-dutu-modal");
+  if (anDutuModal) {
+    anDutuModal.setAttribute("aria-hidden", "true");
+    $("#an-dutu-btn")?.setAttribute("aria-expanded", "false");
+  }
   syncNavActiveState();
 }
 

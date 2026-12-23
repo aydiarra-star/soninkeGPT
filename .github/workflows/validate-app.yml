@@ -9,6 +9,14 @@ on:
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "an-dutu-backup-crypto.js"
+      - "an-dutu-media-archive.js"
+      - "an-dutu-media.js"
+      - "an-dutu-review.js"
+      - "an-dutu.js"
+      - "tests/an-dutu-review.test.cjs"
+      - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
       - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
@@ -103,6 +111,14 @@ jobs:
           node --check app.js
           node --check voice-config.js
           node --check academy.js
+          node --check an-dutu-backup-crypto.js
+          node --check an-dutu-media-archive.js
+          node --check an-dutu-media.js
+          node --check an-dutu-review.js
+          node --check an-dutu.js
+          node --check tests/an-dutu-review.test.cjs
+          node --check tests/an-dutu.test.cjs
+          node --check tests/an-dutu-restore-browser.test.cjs
           node --check academy-level-registry.js
           node --check academy-practice.js
           node --check tests/academy.browser.test.cjs
@@ -126,6 +142,8 @@ jobs:
           node tests/public-response-privacy.test.cjs
           node tests/ui.test.cjs
           node tests/academy.test.cjs
+          node tests/an-dutu-review.test.cjs
+          node tests/an-dutu.test.cjs
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
@@ -173,6 +191,7 @@ jobs:
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
           node tests/academy.browser.test.cjs
+          node tests/an-dutu-restore-browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
