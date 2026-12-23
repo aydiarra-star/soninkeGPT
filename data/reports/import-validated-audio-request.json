@@ -1,9 +1,0 @@
-{
-  "artifact_run_id": 51401539385,
-  "artifact_id": 17698722565,
-  "artifact_name": "soninkegpt-next-audios-review",
-  "expected_unreviewed_count": 399,
-  "batch": "lot21",
-  "requested_action": "import_user_validated_voice_audio",
-  "validation": "L’utilisateur confirme explicitement que les 399 audios sont authentiques et correspondent à sa voix."
-}

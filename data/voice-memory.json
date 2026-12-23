@@ -30708,1400 +30708,2793 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "même, aucun / Dieu(?), particule optatif",
       "url": "audio/generated/f7b3781c5eafc2779a96bae2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Ibilisa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Satan",
       "url": "audio/generated/675f50baa8e3d786603148c1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "ibirahiima",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Abraham",
       "url": "audio/generated/5c6aac6eb44ae699ca0bb546.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Idirisa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "nom propre masculin",
       "url": "audio/generated/2521227e0c71de1a35a17dcc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "ike",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "emphatique: il, elle",
       "url": "audio/generated/b2c3996f564f4a49e5ab57ed.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "inke",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "pronom emphatique de la 1ère personne, moi",
       "url": "audio/generated/57a07dd18dc199fa175c9a5b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Interneti",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Internet",
       "url": "audio/generated/2d342c54f0c03dff6bcf9703.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Isa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Jésus",
       "url": "audio/generated/90a9b7f3f645aaf49c05146f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Isirayila",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Israël",
       "url": "audio/generated/a82b63a92fdc1048ce0c760d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Isiyaaxa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "Isaac",
       "url": "audio/generated/1b5230ea62317cbcdf9fcc49.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Isa giri na fajirin saama, a bugu nan daga noqu tatte yi, a wa nan Alla ɲaaga no",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le matin, bien avant le jour, Jésus se leva, sortit et s'en alla dans un lieu désert, et là il priait",
       "url": "audio/generated/425d99e408bd8e4e8952672d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Aleykum salaam",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Et sur toi la paix (réponse)",
       "url": "audio/generated/04a4a174c18bcf9ae39ad21c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An wuyi jam",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Bonjour (le matin)",
       "url": "audio/generated/efebb5452808d7731473c37e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An wujomu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Bonjour (matin, variante)",
       "url": "audio/generated/1690f0b9f8d54e43aea635fc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "I wa jam",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ils vont bien",
       "url": "audio/generated/d2f16ab43a1397eeeb0c9223.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Golle n moxo?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Comment va le travail ?",
       "url": "audio/generated/ebd3d9a3d6c44aed616065ed.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An do tanpiye n moxo?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Comment vas-tu, côté fatigue ?",
       "url": "audio/generated/1261e6f4270a0d9f5c8c9d4a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Anbaa",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Merci (réponse d'un homme)",
       "url": "audio/generated/aea4bbcf91520c0c6ca69da3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An xubaare",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Comment vas-tu ?",
       "url": "audio/generated/7982624ac0eff568c0048f1b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An ne kan moxo?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Comment vas-tu ? (forme longue)",
       "url": "audio/generated/b92df5d372e0e531b33c5955.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Hari na o koyi me!",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Au revoir !",
       "url": "audio/generated/083c4425909511276452b22f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Hari na xeeri ro wuro n a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Que nous passions une bonne nuit",
       "url": "audio/generated/d5f71ceac16c0ed77121ef83.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An haqqen toxo in da",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Excusez-moi",
       "url": "audio/generated/e55ebaca6940f0a44871709e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gidan-yaxare",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Sœur",
       "url": "audio/generated/5f5209ff5babf11257731b2b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gidan-yugo",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Frère",
       "url": "audio/generated/6927c615f775d76c2f82726c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "debegumme",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Chef de village",
       "url": "audio/generated/11e6dd35a4c4b13950478630.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "follaqu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ménage",
       "url": "audio/generated/954bbf661d4e70b18e4ddacf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A yaqqe n feti wolonteeri",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Sa femme n'est pas volontaire",
       "url": "audio/generated/38afd1a48b9d0ab2110fcc25.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An telle minna?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Où vas-tu ?",
       "url": "audio/generated/630c43d066de4f1b5e598deb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An gole moxo?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Comment va ton travail ?",
       "url": "audio/generated/03bde120ac9686d6ee89bdb0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An ra wa sefene tubaabun-xannen ŋa ba?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Parlez-vous français ?",
       "url": "audio/generated/8dcd4f30c4d8262da9608159.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Dulle n wa in a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "J'ai faim",
       "url": "audio/generated/27fe64a0774eb2ddde997ce0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Dulle nta in a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Je n'ai pas faim",
       "url": "audio/generated/7a5fe1f46363ec0ab2b2c455.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Daqqu n wa in a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "J'ai soif",
       "url": "audio/generated/9fad4f08f7ea83fc8509c408.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Daqqu nta in a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Je n'ai pas soif",
       "url": "audio/generated/3e81d309c997c3f3f9e2b1a9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A tewe n ya ni",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il fait chaud",
       "url": "audio/generated/b5780411ed88fe6a8618a082.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A tewe fe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il ne fait pas chaud",
       "url": "audio/generated/4df4efc9041f1cd5ab4593f6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A mulle n ya ni",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il fait froid",
       "url": "audio/generated/0a4e3139369887d2b22917d9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A mulle fe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il ne fait pas froid",
       "url": "audio/generated/bd25f8bbe4f2236d19bcf99e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Haqqe toxo",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Excuse-moi",
       "url": "audio/generated/04eb51c783f9e6d431d9aa44.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Haqqe nta an a",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Tu es excusé",
       "url": "audio/generated/52103954e522f9f3ec68a1cb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A nta xarana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il n'étudie pas",
       "url": "audio/generated/4e3cd5da3079f7d293783fad.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A nta yigene",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Elle ne mange pas",
       "url": "audio/generated/4312e328fcd0afde6898e751.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "I nta golliñana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ils ne travaillent pas",
       "url": "audio/generated/56b3196b48b730535e687d6a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fillande",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Un demi",
       "url": "audio/generated/2000e32b7926755b83bb62b4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doroke baane",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Une chemise (comptage concret)",
       "url": "audio/generated/c5cdd65a7451dc5f3a7893a0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doroko filli",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Deux chemises",
       "url": "audio/generated/c6b149f5f0100f55c6456532.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "follaqqe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Porte",
       "url": "audio/generated/349a2356fc08d0d0c882b552.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "derebu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Drap de lit",
       "url": "audio/generated/bc8b915bfd3833476167eaf5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "attaaye",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Thé",
       "url": "audio/generated/20b0268e434c4abc7b7bb3bf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dispenseeri",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Dispensaire",
       "url": "audio/generated/d5385b7e853d166343529ed1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "biro",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Bureau",
       "url": "audio/generated/6e486978c55abd3f876deee9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "golliñanraxe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Lieu de travail",
       "url": "audio/generated/494c32d9a59ae85911ed2f25.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "banke",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Banque",
       "url": "audio/generated/644eb2b7effbe7987fa283a2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "garaasi",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Gare routière",
       "url": "audio/generated/fd2ee6471d66f3dd95f8ae44.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fewiriyenxaso",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Février",
       "url": "audio/generated/436a1865060e2d964d89c0cb.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "awirilinxaso",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Avril",
       "url": "audio/generated/9c064a4f12a78ef9d8c8c96d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "desanburunxaso",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Décembre",
       "url": "audio/generated/90e6389abc770fc05bd3bf21.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "annabi ngaxe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "3e mois lunaire (rabi' al-awwal)",
       "url": "audio/generated/9b957ac310cb2fcc0a83201c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "annabi ngaxe xoxone",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "4e mois lunaire (rabi' al-akhari)",
       "url": "audio/generated/2886b04a8f6a14e727aa2445.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gangokoota",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Mardi (nom traditionnel)",
       "url": "audio/generated/2f04816eb4bb0e6b12a76bba.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "harinakoota",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Vendredi (nom traditionnel)",
       "url": "audio/generated/c608c6b1b196bd3af73a79a5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A yige",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il a mangé",
       "url": "audio/generated/05b0b52c84576ee197c67511.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A da in raga",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il m'a rattrapé",
       "url": "audio/generated/9d06898d12ce7d2af48ebad1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "I da me katu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ils se sont battus",
       "url": "audio/generated/3cfad39e442c40f7d0c89bc3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "farankillu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Artère",
       "url": "audio/generated/075390f25c9a879895359a2d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fo xulle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Blanc",
       "url": "audio/generated/069676293b9438b0bb15ef0f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "bulaji",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Bleu",
       "url": "audio/generated/45052472e6b5ed3d1177b5d9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "bifi-gonme",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Houe à sarcler à lame recourbée (introduite vers 1940)",
       "url": "audio/generated/5335f5c6b74cc446dcd27f3d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fanti-nunme",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Petit fanti (semer et sarcler sur sols légers)",
       "url": "audio/generated/7cb3f93c512092d8f7d9b661.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fanti-xoore",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Grand fanti (labourer les sols lourds)",
       "url": "audio/generated/fa5098bdecb0d3d02d17b3b8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doppaade",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Pieu plantoir à trous",
       "url": "audio/generated/6865930489e51dd4d67cfe22.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "diñonye",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Outil d'arrachage des arachides",
       "url": "audio/generated/94643e769c87804a49321623.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fulo",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Berge (terre de berge cultivée en décrue)",
       "url": "audio/generated/c7512d973bdff57ee4c00434.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "golinde",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Premier défrichement / désherbage de l'hivernage",
       "url": "audio/generated/335f9ef3c34d7e162294d384.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "getimaare",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Semis (variante)",
       "url": "audio/generated/8905492b884f1b15c16d8014.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fileye",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Deuxième sarclage",
       "url": "audio/generated/c781c72528e149d2517f649a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "daampunde",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Coucher et aligner les tiges de mil avant la moisson",
       "url": "audio/generated/311c4838a1d21374e6ffda31.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "beeredje bagaande",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Collecte des épis et transport vers le",
       "url": "audio/generated/317db38bf3a5c91c3edc7554.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fankalane",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Eczéma ; pityriasis versicolor (gloses à vérifier)",
       "url": "audio/generated/1f01b6ee7a55a911b4589ff4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "ficce",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Vomir (pl. ficcene)",
       "url": "audio/generated/7d93391efd8b2e9428d40155.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "bisira",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Génie aquatique (cause surnaturelle attribuée à une maladie)",
       "url": "audio/generated/6e99e370d67f60473533d883.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Abudu ke ni xaranŋaana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Aboudou est un étudiant",
       "url": "audio/generated/dff9c0245f66681e3336decc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Dawuda hayi i renmu xaranŋundini",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Daouda est en train d'enseigner ses enfants",
       "url": "audio/generated/b90b2053f4a2a8c7af71c9dc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doroke khore",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Grand boubou (souvent indigo)",
       "url": "audio/generated/ba9da5eae5a3502cb58c5272.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "baxa khoule",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Indigo bleu ciel (teinture)",
       "url": "audio/generated/e0a790ea72620185c4d25159.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "baxa binne",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Indigo bleu marine foncé (teinture)",
       "url": "audio/generated/3cfc1a044b1be60847e28fc7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "camisoli",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Camisole, blouse",
       "url": "audio/generated/83a7527c5109a9f596587b03.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dissa",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Pièce d'étoffe indigo à longues franges",
       "url": "audio/generated/7c0963303afab63bfc1c4165.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doromma",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Bague",
       "url": "audio/generated/9b6baabbbc00598127d10aba.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gamu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Devenir joli, s'embellir",
       "url": "audio/generated/5cd37331b4f8f1f0c67a8868.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An gemu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Tu es bien vêtue, tu es belle",
       "url": "audio/generated/4266c30068920d81eb2f8bcd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "haqqe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Nombre, quantité (≠ haqqe « ressentiment, querelle »)",
       "url": "audio/generated/66666565dd3531f48488f099.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "djouti",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Taxe journalière levée sur les commerçants",
       "url": "audio/generated/5832f05d3d519c326a7669fa.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faajiri",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière de l'aube ; aube",
       "url": "audio/generated/6644e6c6500d7d282e92c311.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fajirin salle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière du matin",
       "url": "audio/generated/72b78c4b1b367b4ee7f2238f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "beeteye n salle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière entre 9 h et 10 h",
       "url": "audio/generated/6c54664ee88cbd4cb080c0a9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "futuro salle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière au coucher du soleil",
       "url": "audio/generated/465af9843880073a3656e801.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "debere",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Fétiche, idole",
       "url": "audio/generated/053ac583be6e2f8e88543159.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Alla",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Dieu",
       "url": "audio/generated/372c61460a582cb132f60e8e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Amina",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Amen",
       "url": "audio/generated/7efe9a7219507a9cc925225f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gappe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Livre (doublet de kitaabe)",
       "url": "audio/generated/e139bda9327367fd7958e402.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gawulo",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Sorte de griot d'origine peule",
       "url": "audio/generated/f774215f9f7944320284a6ee.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "batu npaaba",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Patron attitré du ñaxamala",
       "url": "audio/generated/e216aff7ec1dcfeb2995689d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "garankalemu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Fils de cordonnier (pluriel), membres de la classe d'âge",
       "url": "audio/generated/d7e6de4cca393e8c5e5075e6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "hannekunku",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Surnom des fils de cordonniers (« ceux qui sont à la charge du groupe »)",
       "url": "audio/generated/91cdcf0b06b92638e13869ec.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dondone",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Tambour d'aisselle des griots",
       "url": "audio/generated/a1ab58b27cf30492e89118c2.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "debigumu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Chefs de village (pluriel de debigume)",
       "url": "audio/generated/210e0bcb3f0e62e478fa8de7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "debi",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Village (forme liée / composée ; forme autonome : debe)",
       "url": "audio/generated/10d2ef45e92a57065cdc4af7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Fadigan wa debegumen baramana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Le griot Fadiga loue le chef de village",
       "url": "audio/generated/3687adc9c6649862bc969fa6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A butten buyi",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Il est en colère (littéralement : son foie brûle)",
       "url": "audio/generated/2eb097431ec2bba1328d5232.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Buttu xulle kanma",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Volontairement, de son propre gré",
       "url": "audio/generated/61d528d3a0fb964ee0172632.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "doxon",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Querelle, dispute",
       "url": "audio/generated/ba7dd9a4d66392bfebb05a4a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "garra",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Mensonge",
       "url": "audio/generated/741973bec2f8db20ddb5ae06.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fulu-tinma",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Flûtiste, joueur de flûte",
       "url": "audio/generated/79b225c6c8a350d962795a91.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "goppe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Aigle",
       "url": "audio/generated/47981eedad21f06f816ba45b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gurugutte",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Hibou",
       "url": "audio/generated/ca12a45c0e5c68c86c5518b0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fantanjallaane",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Grenouille",
       "url": "audio/generated/2851ba954a4e46012eb82ac8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fununbinne",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Gorille",
       "url": "audio/generated/a6c8154ce215aed63cf0c54d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gundunkanjaane",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Lièvre",
       "url": "audio/generated/43db56e62f9851dc3c149a52.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gundun-wulle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Loup",
       "url": "audio/generated/64916e16d98dd9b9f0104976.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "ginjinganja",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Cerf (à vérifier)",
       "url": "audio/generated/183ce44eeb11870bcf653a55.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "digirinme",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Taupe",
       "url": "audio/generated/e296129f104517c306bcb78b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Finkinten ga da janba lege gede laqe, a do geesundaanan ñaani doome",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Si l'aveugle danse le janba au bord du puits, nul doute qu'il est avec son guide",
       "url": "audio/generated/d96adeb8ceb79dbc075e7b05.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An ga nexu janbayen ŋa, a siiti an jon ña",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Si tu sous-estimes un complot, c'est qu'on l'a ourdi devant toi",
       "url": "audio/generated/7bcdf2ae89fafc204a2b8c50.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Benne nda rege toro yi, a na t'i jootan ñaani",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Quand la corne égale l'oreille, elle pensera que c'est son égal",
       "url": "audio/generated/f078b909401ee7351a1b1772.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An ga na yaxare kin'i teyinnen ŋa t'a na gaaga yillen ta kerene yi",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Si tu dis à une femme d'aller vendre sa coépouse, elle la vendra avant le lendemain",
       "url": "audio/generated/bd2d623cd62cc13c54d3574f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Du Koyintaxun yan da Sugon Xoqqen toxo falle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "C'est par excès de vanité que la chèvre a la queue courte (se dit de quelqu'un qui se vante)",
       "url": "audio/generated/0cd15709204ddab782dc997f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "birelli",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Avril",
       "url": "audio/generated/4dc72a38b3c320da7c69cbd3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "birero",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Mai",
       "url": "audio/generated/e1018e6f9db4a93181b148dc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dagabire",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Décembre",
       "url": "audio/generated/b1e375e9cea45d6424aa8441.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "A ga wa riini, o ñ i yigene",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "À préciser (phrase-témoin, contraction ga wa → gaa)",
       "url": "audio/generated/ea38f23a1224ad1243fe399b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Fulle fe, sooninken yaani",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "À préciser (phrase-témoin, négation fe)",
       "url": "audio/generated/dbd564c5ca8b9a22ad792a9f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Dawuda daga Xaayi ya",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "À préciser (phrase-témoin, focalisation ya)",
       "url": "audio/generated/3056ef33c42da9501d55d60b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Baanantara gana ti i ke da Alla wori, koxan katta a kutaana ?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Si un solitaire soutient qu'il a vu Dieu, qui peut le contredire ?",
       "url": "audio/generated/0fcd041e5dd8697996b45368.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Angha na kori an maa ya an na an maama ya sugunu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "À défaut de pouvoir téter ta mère, tu téteras ta grand-mère",
       "url": "audio/generated/696612e0c65f957a0773c47e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Fare ga na an' danpu, an'xa ga na a danpu : xa su ña faru",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Si un âne te donne une ruade et que tu la lui rends, vous devenez tous deux des ânes",
       "url": "audio/generated/a93f4bed5c0dbdd69e2539ac.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "I ga ti xanaaxu, Turunghe ti : « Koota baane xanaaxu ken ma xoto, hari inke rawa ken dangha. » Xa xanaaxu feti koota baane fi ya. Ganni xananin yan kalla i na xanaaxu toxo birene. Xa lenki xanaaxu yan kalla a na xananin toxo dunaa ya",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Récit-proverbe sur l'amitié (xanaaxu) et l'hyène (Turunghe)",
       "url": "audio/generated/fef7311edf3040a7efdcc946.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Gunbulen tuurinten da fanŋen kara. Ken wure ni mani yi ?",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Un fusil (marafan)",
       "url": "audio/generated/b06409e261e3bcac553f7b5d.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "baaji",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Calomnier",
       "url": "audio/generated/2cc2d1d59808894149b0bb08.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fare (var. hare)",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Âne",
       "url": "audio/generated/c35891c4883229d9386e25a8.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faŋŋume",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Maître du fleuve",
       "url": "audio/generated/5014a43f786dfeb2abe054e9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "caaku (pl. caakuni)",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Sac",
       "url": "audio/generated/2133d601bb28880a34dc8563.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fuure (var. huure)",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Pirogue, bateau (≠ fuuge « fleur »)",
       "url": "audio/generated/a92cc380eeb6f7a13f970999.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "annabi",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "prophète Mahomet",
       "url": "audio/generated/21b51f8b21c231344aabe5de.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "aljanna",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "paradis",
       "url": "audio/generated/219d849d5b47061fc1111f7a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "almaami",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "imam",
       "url": "audio/generated/6efeb7f735d8c29eea52d7e0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "amiina",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "amen",
       "url": "audio/generated/0b4bf8d6af5a6bb10cf71f07.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "halaki",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "détruire par intervention divine",
       "url": "audio/generated/f0bbbaf5616288b4c0e4a4c1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gegeeme",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "mâchoire",
       "url": "audio/generated/9dcff9b4b8c77826ffadcfa4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "banboxu",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "sud",
       "url": "audio/generated/f371b56565670df03c6258dc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "boxonaane",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "moineau",
       "url": "audio/generated/048d787e23c8ea3a5707e863.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "denba",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "tisserand (oiseau)",
       "url": "audio/generated/5935a3d98a63cd3551f4120c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "deemu",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "chimpanzé",
       "url": "audio/generated/d9f7e04068ffdd64380dba18.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "bappoore",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "capitaine (poisson)",
       "url": "audio/generated/4ce371368d0304670b50d77c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "caakuto",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "geai",
       "url": "audio/generated/dffbe4dbf4485902a8d44b0e.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "arijuma",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "vendredi",
       "url": "audio/generated/beeae3387239f424fbf17466.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "huturo",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "crépuscule",
       "url": "audio/generated/54a70f3dc9fc564cf5de6f7a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dangini",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "passer ; se passer (intransitif)",
       "url": "audio/generated/851d277445c93d0bba02678f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "haccitaare",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "petit déjeuner",
       "url": "audio/generated/2a8771469aa2038a898863bf.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gondome",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "pilon",
       "url": "audio/generated/acd8c12189f43e0bd0d5fe85.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "guube",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "dévier ; tourner ; virer",
       "url": "audio/generated/646724efcbeb961da9dad086.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faaba-tugunne",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "oncle (petit frère du père)",
       "url": "audio/generated/8b6c53f9bd4aed6b55fecac0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faaba-xoore",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "oncle (grand frère du père)",
       "url": "audio/generated/650f21b68ed9ca9c5bcfee08.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "daga / dagana",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/bdd348baf5a76281de0ad68b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "demu / demunu",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/04f02e677a2cce3a3561761c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dunde / foonde",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/cd658e5b89884728202b62aa.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "baxa / bassa",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/6d89e4fa97d50a685a23da56.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "botu / batu",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/fd8d6bff38769c6eb6a5f6c4.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "boyi / boyinaajo / boyinaare",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/b0492ca7f1d17311b2f9a5b6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An moxo?",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/b735b455d69d4845ecb804cd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Bisimilla!",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/9996828425bb9dc34d7ea731.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faabe / faaba",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/44d871d463f9159b3b59d524.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An toxo?",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/d9a0ca9d40a14cc4bef4bcb7.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "An janmu?",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/dd4fcf29ec71ba6ca5f41fb0.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fillo / hillo",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/5dfe4a32a001bc4932c95964.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fillandi / filla",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/6c327e04c45abcbc42a9a64f.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fanŋe / hanŋe",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/975b58d9260a8828775f92d9.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "futuro / huturo",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/e7788916746a503176b4d35b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "baano / baana",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/534f56708614e42ac8079bcd.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "dabari / dabarini",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/99c58f72aaf1c2628d3dd656.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "faga / fakka",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/1428841e9985ca2384c87d4a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "deema / deemana",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/cd106f43fdc4f389acfa890a.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fate / hate",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/0502af791062ccca20ffa6da.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fare / hare",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/ab9684e81d7406ab8abf76c6.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "feela / fêla / fela",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/a879776b113ec264f4f4d620.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fateeye / fatande / fateye",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/ab4bd47231024459f7b80648.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fiite / hiite / fite",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/3d020e2a47ebd864e86e5b9b.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "hooro / hoore / horo",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/484f4cb6c0b51bfdb4b1c648.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "garanko / garanke / gara",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/867d850f82bcccab9819c2a5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gesere / geseru / gesero / gasere",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/0e57b27789fb386cefa163ac.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "fina / fune / funè",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/5fb98d77dbb6dac17ba078d5.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "ganbare / gambare",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/1b66dff47bc7a8a44a8440b3.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "butu / buttu",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/582e68619b80f7f4faac09fc.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "buttumureye / buttunmureye",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/9acf12124c974243a621c375.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "daaba / fonmuume",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/4022460ade16f239c398b441.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "gaja / ñiiñanbinne",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/0790a76a69c905eabd5bccd1.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "an ti angha)",
       "source": "data/source/audio-queue-mots-document-2026-12-18.csv",
       "francais": "Lorsque la pudeur est arrivée, tu étais accroupi sur la place publique",
       "url": "audio/generated/43e891660850dae1a37dc73c.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "Fare ga na an' danpu, an'xa ga na a danpu",
       "source": "data/source/audio-queue-mots-document-2026-12-18.csv",
       "francais": "xa su ña faru : Si un âne te donne",
       "url": "audio/generated/beb530a46db0039179f29390.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
     },
     {
       "text": "I ga ti xanaaxu, Turunghe ti",
       "source": "data/source/audio-queue-mots-document-2026-12-18.csv",
       "francais": "« Koota baane xanaaxu ken ma xoto, hari inke",
       "url": "audio/generated/9639daff983cedeaa3684616.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "ja",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "Explétif pour chasser/renvoyer les chiens",
+      "url": "audio/generated/3702fc1866630796050c50e9.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaabinde",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "réponse",
+      "url": "audio/generated/405f9de5f168f67107c446d9.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaabindi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "répondre",
+      "url": "audio/generated/48c3d22f98adcc3223c947d7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaabu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "réponse, résultat / parler",
+      "url": "audio/generated/c45705d9543583cd5dd3d382.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaafunu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "région traditionnelle du pays Soninké",
+      "url": "audio/generated/a7d6c4b28acb7277d5e0533f.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagabe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "léopard, panthère",
+      "url": "audio/generated/668eeedbf22637fcab4a0f05.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaagana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "patronyme soninké",
+      "url": "audio/generated/101b60a154bdc060dc32bf4d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaage",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aggraver (être) / aggravé",
+      "url": "audio/generated/00fa68b95ffcb0186de3ecd1.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaago",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aggraver (être)",
+      "url": "audio/generated/1b593bf7e33e228f00409c31.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagondi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aggraver (faire)",
+      "url": "audio/generated/8c5e42e0cbeee5b3569c478e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "couteau pour circoncire / vendre, commercer / vente",
+      "url": "audio/generated/b97fa5a4bdc408b5d419fd61.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagubundanŋe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "arc-en-ciel",
+      "url": "audio/generated/3b7c8918263c7cf910dfdd30.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagundaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "vendeur",
+      "url": "audio/generated/326d0f62a59cf686d4ab2d70.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagunde",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "vente",
+      "url": "audio/generated/0019b9a4da6a85abc2b5fab5.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagundi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "faire le commerce",
+      "url": "audio/generated/577012d8f639774f0d3276ba.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaaguraga",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "Patronyme Soninké",
+      "url": "audio/generated/4fadd4fa546137dab0a89145.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaaje",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "variété de graminée sauvage",
+      "url": "audio/generated/425eac2bbf5739ee1a0eee79.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaajinboore",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tourterelle domestique",
+      "url": "audio/generated/efd7eae83e49a8d93438ff2d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaala",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "Commune rurale, région traditonnelle du pays Soninké, situé à 140km de Bafoulabé, composé de 22 villages (parler h-phones)",
+      "url": "audio/generated/9ecf7a6bfa48021d8607505d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaale",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "taquiner, flirter",
+      "url": "audio/generated/c77791167a963a7ecc049b8e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaame",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "guêpe, frelon",
+      "url": "audio/generated/4ffc0fe51659084f954f6ee0.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaane",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "cravache, fouet",
+      "url": "audio/generated/2972d223541b21a11f3bbd39.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarabi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tenter, juger / être tenté, être attiré",
+      "url": "audio/generated/8b6297f21441a12c26422cea.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarabinte",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "amour excessif, être excessif, être tenté",
+      "url": "audio/generated/eb29754c5f3fbf6fb771c3b6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarabiye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tentation",
+      "url": "audio/generated/f1a47a19373fe8cbdf626fec.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarabu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "désir excessif",
+      "url": "audio/generated/6cda5e52b4fb45f78b192091.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarandaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "médecin, docteur, guérisseur",
+      "url": "audio/generated/50fe91ccdd5e882d27959a39.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarande",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "traitement, soin, guérison",
+      "url": "audio/generated/ae8998763b99493b55fe8fb4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "soigner, traiter, guérir",
+      "url": "audio/generated/25cab520aa03a20241462955.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarandira",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "dispensaire",
+      "url": "audio/generated/63a352bec3f724225d4555c4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaaraye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "traitement, soin",
+      "url": "audio/generated/96eb97f5eea8eb7576b96f0a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être guéri, être traité / griot",
+      "url": "audio/generated/4b439a0028b54552ab51904e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaareka",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "dispensaire",
+      "url": "audio/generated/05a2798e3357dd083a1e50b2.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarindondonŋaane",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "pastèque d'âne",
+      "url": "audio/generated/9c16b0d1779ea115710e613e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaarunba",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "griffer",
+      "url": "audio/generated/0dbf77cf2b491b76f044920c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaasande",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "fauchage, coupage au coupe-coupe",
+      "url": "audio/generated/bc4253b01dad196748ea8bf7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaasante",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "bon à rien",
+      "url": "audio/generated/055387839396a37dabdc7fad.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaase",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être bon à rien",
+      "url": "audio/generated/1ef4d4936fab41fb3e731a9d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaasi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "coupe-coupe, machette",
+      "url": "audio/generated/7fdd905906ad31e76a715ecd.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaasu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "prendre rapidement",
+      "url": "audio/generated/3930946cdd7193052be8033b.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaatende",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "calcul, compte",
+      "url": "audio/generated/5a3f9440549d51c3731cb69d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaati",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "quantité",
+      "url": "audio/generated/38f4ff34d03342c9ba18d6ec.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaawa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "puits creusé dans les failles de la roche / plongeon acrobatique",
+      "url": "audio/generated/58ed2759b36b7c83c55c5fe7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaawara",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "patronyme soninké dont leur descendant est Damangille du royaume de Kingi",
+      "url": "audio/generated/3b884cfb52ef9e79d14a9762.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaba",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "oignon / mettre du henné",
+      "url": "audio/generated/26b67e78b510997afe471ae9.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabaade",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "Grande daba pour faire les trous des semences",
+      "url": "audio/generated/1106345f83eaebe68a0b153b.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabaane",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rongeur / parasite",
+      "url": "audio/generated/5945a6142052bff9f69c82f2.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabala",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "panier pour ramasser le grain sauvage (jaaje)",
+      "url": "audio/generated/9f7c3e990708acb46d082e11.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabande",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "engrais, fumure",
+      "url": "audio/generated/d7434989917074bfbfbf5725.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "engraisser, fumer",
+      "url": "audio/generated/787ae09442810d4ff2e09b26.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "chaleur, température",
+      "url": "audio/generated/d45b940cdbc80545b6bc1033.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabarindi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "chauffer, transpirer",
+      "url": "audio/generated/4281ee33de17ea0f18771acc.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabati",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "saisir brusquement",
+      "url": "audio/generated/d51eca6cd5129ca44f429113.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabatindaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "celui qui prend brusquement",
+      "url": "audio/generated/abefbf04816a45142c763150.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabatinde",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "le fait de prendre brusquement",
+      "url": "audio/generated/ac62d1142a77093f6f0fc314.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabatindi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "prendre brusquement",
+      "url": "audio/generated/e9edbd1699666d33fbc236fe.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jabe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "mettre du henné / variété d'arbre, gonakié / henné",
+      "url": "audio/generated/37b09d92ae576bfbb3679d8f.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jagajakka",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aller et venir sans savoir quoi faire",
+      "url": "audio/generated/812499f119e55c24938b4e09.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaganaye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "oreiller",
+      "url": "audio/generated/97ff3d2fba25e9bc6f8f4c9b.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jagandaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "fouisseur, comme rat, oiseau, etc.",
+      "url": "audio/generated/146e785be5bdbcf1b947c212.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jagandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "déterrer, creuser, fouiller",
+      "url": "audio/generated/6caa6d8f93300888ddb90781.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jagarafu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "intendant des rois du Gajaga, brave homme",
+      "url": "audio/generated/c4a1a46a305deb4a29edf72e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jagonde",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "ornement",
+      "url": "audio/generated/0bc693a770adef6731f9a7df.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jahannaba",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "enfer, géhenne",
+      "url": "audio/generated/6b73b37229cf506f6dad9be4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jakki",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "flatter, chanter des louanges",
+      "url": "audio/generated/c473cbf76eec89d8d4a40315.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jakkinde",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "flatterie, louange",
+      "url": "audio/generated/dd2b2e296e1feb3cd9156dff.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jakkindi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "flatter, chanter des louanges",
+      "url": "audio/generated/5a8f24943e7dcdc5a7439e33.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jala",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "variété d'arbre, caïlcédrat / filet de pêche / le fait d'être en travail (femme) / les douleurs causées par les contractions utérines lors d'un accouchement",
+      "url": "audio/generated/ee1979a193b09a8c8215c143.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalafitte",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "lancer un filet",
+      "url": "audio/generated/3f8f0e8d86bf023d539e1694.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalagi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "réprimander / être réprimandé, avoir tort, confesser / réprimande",
+      "url": "audio/generated/cfcbddb51376e11ed47441ff.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalagindi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "accuser / faire confesser",
+      "url": "audio/generated/b4e61f87496a97ffe3b38505.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalanfitte",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "jeter un fillet de peche",
+      "url": "audio/generated/7a63feb9e215ad845ac2e14a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jali",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "envier, aimer",
+      "url": "audio/generated/8e3c7e740f13b43a1bfff3cd.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalla",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "grenouille",
+      "url": "audio/generated/174e41635ab87bdb0807ad8a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jalli",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "sauter",
+      "url": "audio/generated/6e2abb2ee6905cabd928ad44.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jallinbagandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "moquer",
+      "url": "audio/generated/233bb0172e2939c61cefbb3e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jallinte",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "envieux, amoureux",
+      "url": "audio/generated/ebf7f75adab0a3e904335117.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jama",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "foule, public, rassemblement, entourage, cour, peuple",
+      "url": "audio/generated/c0533af01c55d0c140029e85.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jamaane",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "pays, état, territoire / peuple",
+      "url": "audio/generated/d3379856eb8c28df63624181.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jamangume",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "président",
+      "url": "audio/generated/d43a2b2359013f0a049bae01.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jamankafo",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "communauté, collectivité",
+      "url": "audio/generated/ea86aaa5f41f4743e1311edf.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jamiyo",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "mosquée de vendredi, mosquée (grande) / mosquée de la secte de Sheikne Hamalla",
+      "url": "audio/generated/52d0f0e1fecad5182ea1ed1f.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jamu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "paix, bonheur",
+      "url": "audio/generated/eef0f21772c3a6ce175a9225.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janaaba",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "impureté, après les relations sexuelles ou après les règles",
+      "url": "audio/generated/531a21c41afea49f2b604b44.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janaabawanqiye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "lavage de purification, ablution",
+      "url": "audio/generated/ff948c2b0da1d0323c1868e5.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbaare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "bandit",
+      "url": "audio/generated/35853c3981c888284aa3cadd.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "partir, retourner",
+      "url": "audio/generated/e056bff35526a08cc371eec7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbantaaxu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "traîtrise",
+      "url": "audio/generated/e1b3a6c278e00341c9f7334c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbantankari",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tuer par trahison",
+      "url": "audio/generated/e59b0231d6628e3c36407443.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbante",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "traître",
+      "url": "audio/generated/bdc6e9a9bec51c9ace70a7f8.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbaye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "trahison",
+      "url": "audio/generated/02ad17e96126c488d5147c64.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être trahi, trahir / se propager par contagion, se disséminer par contagion, se transmettre",
+      "url": "audio/generated/a0c0c7d4e44d71946587cf6e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbuuru",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "habitant du village d'origine étrangère / libertin, vagabondage",
+      "url": "audio/generated/456a592de143f8f61d0671e4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jando",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tournée des taalibes",
+      "url": "audio/generated/376dda456e33aee5e2bbb5b7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janganlenme",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "bâtard (insulte)",
+      "url": "audio/generated/1593a282a965c47d7c44be0e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jangido",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "vêtement des circoncis",
+      "url": "audio/generated/aa03bc6d5e949045d2ec4e46.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jangirante",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "une personne malade",
+      "url": "audio/generated/a47850e6a561fb23c7dd59d1.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jangire",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être chroniquement malade",
+      "url": "audio/generated/d38fb3433270ea5d151126c2.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jangiro",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "maladie chronique",
+      "url": "audio/generated/00b42677e7605a5adee51918.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janja",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tamis employé pour tamiser le couscous de mil ou maïs après le troisième cuisson",
+      "url": "audio/generated/203b90e069fdeacc4edaef51.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janjinboore",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tourterelle, (tache noire sur le cou)",
+      "url": "audio/generated/191929845c2c59ad9da190ee.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janjo",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "exploit, célébrité",
+      "url": "audio/generated/59b2ce9fa8a2b327d4631e1c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janjurandi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "faire disparaître",
+      "url": "audio/generated/5782f1b4d2dbd0a0efff692c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janjure",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "disparaître",
+      "url": "audio/generated/e4600a8334d2558a9daa10b6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jankaye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "une manière de marcher pour montrer que tu es supérieur, valable, etc...",
+      "url": "audio/generated/4aa44b652622987581d1278f.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janmare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "Fête où les jeunes ont le droit de prendre tous les aliments qu'ils trouvent",
+      "url": "audio/generated/c248f25de12a1cbc39aa02ef.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jannafuuna",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "enfant actif devenu paresseux",
+      "url": "audio/generated/cf2baf0a095c4c75241d8ce6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janpe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "éponge pour se laver / épiaison du maïs",
+      "url": "audio/generated/2555475321c12e34fbedde01.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janpi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "houppe de la queue, poignet du bras",
+      "url": "audio/generated/593b1ae99b0f29c16cedfe28.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Janqa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "nom proper masculin",
+      "url": "audio/generated/eb61f30afe45d43ee12acf37.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janŋu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "sarclage / premier labour après la pluie",
+      "url": "audio/generated/2766cf911135d7ae9dd5efe1.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Japaxa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "lieu imaginaire, lointain, employé comme Tombouctou pour les Européens",
+      "url": "audio/generated/2f96b1c87a49ece069c0fec6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jape",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "tapis de selle",
+      "url": "audio/generated/1c2621fbfd53fe2a9fcbc38a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "japu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "couverture de cheval, chabraque",
+      "url": "audio/generated/5b8522cee38ec6996a9a4235.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "japuxe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "cultiver tôt son champ avant l'heure de la culture collective",
+      "url": "audio/generated/6ad5c3ea7c9d34fc46c5efee.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jara",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "filet de pêche",
+      "url": "audio/generated/a084101e6cacc66b35f75258.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaragi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "reprocher",
+      "url": "audio/generated/182bd1a8dbc8e4ec213e15eb.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jarajalla",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "dégouliner, dégringoler",
+      "url": "audio/generated/fd6ea4ccf428467edf7dc69c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaraka",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "cabinet de toilette",
+      "url": "audio/generated/20bc9a6bf5d285adc74be9f6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaralolle",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aide du chef des circoncis",
+      "url": "audio/generated/0c956af7c597dc9f638a6b68.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaraxa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "faire douter quelqu'un, empêcher",
+      "url": "audio/generated/055e5a626d44426c6f95a97a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaraxandaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "empêcheur",
+      "url": "audio/generated/d0cd0de8251801a7f81b25af.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaraxande",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "incitation",
+      "url": "audio/generated/1033e2ef2b77591fa4d59524.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "déchirer avec la canine / faire une saignée / être à bon prix, valoir la peine",
+      "url": "audio/generated/ff0c9cd959fac5adb56d7749.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jarente",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "à bon marché",
+      "url": "audio/generated/13a3357c370b296fb908ade6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jarinte",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "lion",
+      "url": "audio/generated/07870ac3582f432583984772.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaru",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "air musical d'origine peule / Guillemets",
+      "url": "audio/generated/b3ed7a66ea04bce6f46f7445.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jatigi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "hôte, logeur",
+      "url": "audio/generated/39e3d5dd4377aaf031b5bc1c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jatigira",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "maison de l'hôte",
+      "url": "audio/generated/b9b90bfab062dab47dc857ed.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jawo",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être rapide, agile, se dépêcher",
+      "url": "audio/generated/86ef4f6a47ef99973db4c544.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jawondi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "accélérer",
+      "url": "audio/generated/338fc44a281fbfce567cd975.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jawoye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rapidité, empressement",
+      "url": "audio/generated/95ee0549cecbfc5ea50df88e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jawune",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "galoper / patronyme soninké",
+      "url": "audio/generated/4e283548a04fe9d7dad99f49.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "certainement, donc, du coup / réaliser, remarquer soudainement",
+      "url": "audio/generated/300e538f886e8abe2d69c1ae.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxanmare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "faire l'élevage de mouton",
+      "url": "audio/generated/8196d9436ab03b04f74df4c1.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxanyaxare",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "brebis",
+      "url": "audio/generated/b3142beab2c309d7ab8e55c8.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxanŋoɲa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "caille",
+      "url": "audio/generated/87a3d466e65b6f81bd19f0b7.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxaseedi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "avertir, mettre en garde",
+      "url": "audio/generated/f5efdd1c23759a5136a2aad8.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxaseediye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "avertissement, mise en garde",
+      "url": "audio/generated/80a9d950f1863a8af19a5da0.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxatanŋe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "gombo",
+      "url": "audio/generated/1c6bcc5493072c83d7a93138.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxawalle",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "cuivre jaune",
+      "url": "audio/generated/a32cf010c9acfc600a4052d2.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxaŋooɲe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "outarde",
+      "url": "audio/generated/7d2d12b50a3f1dea8a82eb5f.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "mouton",
+      "url": "audio/generated/c8f635cfbe6085f6414ffbab.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaya",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "gésier (oiseau)",
+      "url": "audio/generated/b2394c84491ee2b6cb3b9507.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rapide",
+      "url": "audio/generated/fc187e62fc5f8e47fd43fa27.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaŋi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être labouré pour la première fois",
+      "url": "audio/generated/4af0610ebf15c9368b7601f8.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaŋu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "labourer (le champ) pour la première fois",
+      "url": "audio/generated/f2781fab78f5f4acdf9c3d80.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jebe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "variété d'arbre",
+      "url": "audio/generated/e9077b7aedaffde313f216a3.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jebere",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "chaleur",
+      "url": "audio/generated/b6700661c5afa2aa7ff25c59.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeeje",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "affût, lieu où l'on se poste pour guetter",
+      "url": "audio/generated/97b44f9ffdce729b8e711c90.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeeme",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "dormir, se prélasser, paresser / prélassent",
+      "url": "audio/generated/bd69713d95971c47fa30a27a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeemene",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "matelas en paille / moustache",
+      "url": "audio/generated/0d6efa30388da67f94ee554d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeemeye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "sommeil",
+      "url": "audio/generated/82eb010642c1492dca8cda9d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeenaana",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "prostitué",
+      "url": "audio/generated/4c40e55b785d31a4735b3095.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeeni",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "forniquer, commettre l'adultère, se prostituer, tromper son conjoint",
+      "url": "audio/generated/631f64aba0553d1320bff15a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeeniye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "adultère, prostitution",
+      "url": "audio/generated/df7eaed622b768851f7e28dc.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeere",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "voile de la jeune mariée",
+      "url": "audio/generated/33346125b5559f9384538e87.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeeri",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "terre loin du fleuve, terre non irriguée",
+      "url": "audio/generated/539cdbacfd1e3c261e698d77.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeetu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "hernie des testicules",
+      "url": "audio/generated/4e395257748e29e07cd67564.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jegi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rechuter, retrouver (se), empirer",
+      "url": "audio/generated/478be8d6d33f56ed997b259d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jegiye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rechute",
+      "url": "audio/generated/1cd2c8a63e58cc3ed025544d.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jekketu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "suivre de loin",
+      "url": "audio/generated/bb9884bc5587614fd3f16811.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jelegi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "accuser",
+      "url": "audio/generated/fc736af9e8c70d1dfc082024.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jelle",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "prendre, être suspendu / talisman en argent porté au coup, chaîne, pendentif",
+      "url": "audio/generated/a6942933114fc74bd5915d67.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jellenkure",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "être suspendu",
+      "url": "audio/generated/d6fb256703383f52d0df9507.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jenbenŋe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "gibecière",
+      "url": "audio/generated/218d72240faf14fa09b7d809.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jenberenŋe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "cuisine",
+      "url": "audio/generated/28394a11e71d7aab7914f017.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jengi",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "veiller, se coucher tard",
+      "url": "audio/generated/23b0199864e7dec4b8729158.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jenjerinxulle",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "aigrette, pique boeuf (héron garde boeuf)",
+      "url": "audio/generated/8f93813bdb35776078c8cbd4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jerinŋe",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "instrument de musique à quatre cordes",
+      "url": "audio/generated/1ab8fdf585d8803a10e4dfab.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jerinŋu",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "rue",
+      "url": "audio/generated/7d3875e501c3c1ed4da51129.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jerunpa",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "chefs des captifs",
+      "url": "audio/generated/98f925e348b4340b0ca6e925.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeti",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "se propager par contagion, se disséminer par contagion",
+      "url": "audio/generated/278b726d6dd27438809f039e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jeye",
+      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
+      "francais": "courge",
+      "url": "audio/generated/d78ef798ce78e09afea96f06.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaman kasafoyen maxa, i ma katti a koyini Isa yi",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "A cause de la grand foule, ils ne pouvaient pas le montrer à Issa",
+      "url": "audio/generated/8e94e7e140e514000c43942e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jaxon wa yigene nanen di",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Les moutons mangent dans les champs",
+      "url": "audio/generated/02edf9cff92a33231b66ae04.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jamaanen yanga gajanŋen maxa",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Le pays ne souffre pas de guerre",
+      "url": "audio/generated/8b90c0e09a2259b9865892e5.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jamaane xooro nta duŋene me yawasaaxunu ti gajanyokkun ŋa",
+      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
+      "francais": "Les grandes puissances n'acceptent pas de se provoquer par les armes",
+      "url": "audio/generated/c96b22f8a080b276d3290fbb.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jam baane",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "La paix seulement (ça va)",
+      "url": "audio/generated/c20934f903cee0f564d077b8.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jam duuro",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "C'est bien",
+      "url": "audio/generated/a97066a28ebd53b400c6dab5.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jam na kira",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Bonne journée",
+      "url": "audio/generated/8b5b2b2a723e077af64f4ca9.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jam na wuyi",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Bonne nuit",
+      "url": "audio/generated/e6cdb5ed5e5dd2dba63bd3cc.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "Jennifer wa Soninke n mulla",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Jennifer aime le soninké",
+      "url": "audio/generated/63be6779543f2de3f82f41ca.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jappaade",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Houe à long manche",
+      "url": "audio/generated/6d7f3a0b776c9607998eb558.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jallande",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Désherbage en culture de décrue",
+      "url": "audio/generated/aed22b5076cee0ae61e625c4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaaranda",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Docteur, guérisseur (pl. jaarandan)",
+      "url": "audio/generated/0d7bc7b9d1108c16fb88eadb.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jada",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Pantalon très ample (porté par les hommes)",
+      "url": "audio/generated/87ceb1e2c4957c9c0c1c319c.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaatigi",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Hôte, propriétaire",
+      "url": "audio/generated/f90e6a22cd341e22596c8ac6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagundi fo",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Objet, matériel, marchandise",
+      "url": "audio/generated/7377ec2c81149a2f7c8089f4.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagundi yokke",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Objets, matériel, marchandises",
+      "url": "audio/generated/604ab54aea3ceec5b0d6632e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagarafu",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Premier des komo, conseiller et messager de la cour",
+      "url": "audio/generated/3126bce036be5599877eb5a2.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaagaabe",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Léopard, panthère (à vérifier : tigre)",
+      "url": "audio/generated/75282cce62664263c45b1123.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janbayen",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Complot",
+      "url": "audio/generated/ff88ee7b73d8176ada965f86.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxallenbexela",
+      "source": "data/candidates/lot-referent-2026-12-18.csv",
+      "francais": "agneau",
+      "url": "audio/generated/7897cf3a6215ee925aebcecb.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaare / jaaru / jaaro",
+      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
+      "francais": "",
+      "url": "audio/generated/0d20c9bff9e5e5f8fa1c9be6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jago",
+      "source": "data/reviews/questions-referent-2026-10-24.csv",
+      "francais": "marché",
+      "url": "audio/generated/acba1829668bd8d6c9b68d9a.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaxo",
+      "source": "data/reviews/questions-referent-2026-10-24.csv",
+      "francais": "mil, sorgho",
+      "url": "audio/generated/61a4b0cf14c1ffdc4d95add6.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "jaaba",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "creuser",
+      "url": "audio/generated/624628015329c01173af1d7e.wav",
+      "kind": "voice_clone_validated"
+    },
+    {
+      "text": "janmu",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "nom de famille",
+      "url": "audio/generated/7c9505c1b22d359454bd93ee.wav",
+      "kind": "voice_clone_validated"
     }
   ],
   "pending": [
