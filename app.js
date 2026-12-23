@@ -4524,8 +4524,10 @@ function renderFavorites() {
   updateFavoritesCount();
 }
 
-// ── Lexique Audio & Explorateur des 576 Audios Intégrés ──
+// ── Lexique Audio & Explorateur des enregistrements intégrés ──
 let dictDirection = "recent";
+let dictAudioDisplayLimit = MAX_DISPLAY;
+let dictAudioLastQuery = null;
 
 function openDictionaryPanel(initialDir = null) {
   closeAllModals();
@@ -4550,26 +4552,32 @@ function renderDictResults() {
 
   // Onglet dédié aux enregistrements de référence
   if (dictDirection === "audio") {
-    const matchingAudios = state.audioList
+    if (dictAudioLastQuery !== query) {
+      dictAudioLastQuery = query;
+      dictAudioDisplayLimit = MAX_DISPLAY;
+    }
+    const allMatchingAudios = state.audioList
       .filter((item) => {
         if (isExcludedForm(item.text)) return false;
         if (!query) return true;
         return normalizeWord(item.text).includes(query) || normalizeWord(item.francais || "").includes(query) || String(item.id || "").includes(query);
       })
-      // Afficher d'abord le dernier lot validé pour qu'il soit visible sans devoir parcourir tout l'historique.
+      // Afficher d'abord le dernier lot validé, sans masquer les anciens enregistrements.
       .sort((a, b) => {
         const aRecent = String(a.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
         const bRecent = String(b.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
         return bRecent - aRecent || normalizeWord(a.text).localeCompare(normalizeWord(b.text), "fr");
-      })
-      .slice(0, MAX_DISPLAY);
+      });
+    const matchingAudios = allMatchingAudios.slice(0, dictAudioDisplayLimit);
 
     if (!matchingAudios.length) {
       container.innerHTML = `<div class="dict-empty">Aucun enregistrement correspondant.</div>`;
       return;
     }
 
-    container.innerHTML = matchingAudios
+    container.innerHTML = `
+      <div class="dict-review-summary" aria-live="polite">Affichage de ${matchingAudios.length} enregistrement(s) sur ${allMatchingAudios.length} correspondant(s). Tous les audios restent accessibles par la recherche.</div>
+    ` + matchingAudios
       .map((a) => {
         const fav = isFavorite(a.text, a.francais || "");
         return `<div class="dict-card">
@@ -4589,6 +4597,21 @@ function renderDictResults() {
         </div>`;
       })
       .join("");
+
+    if (matchingAudios.length < allMatchingAudios.length) {
+      const remaining = allMatchingAudios.length - matchingAudios.length;
+      const nextCount = Math.min(MAX_DISPLAY, remaining);
+      container.insertAdjacentHTML("beforeend", `
+        <div class="dict-audio-pagination">
+          <button type="button" class="btn-ghost dict-audio-more">Afficher les ${nextCount} enregistrements suivants</button>
+          <span class="dict-meta">Encore ${remaining} enregistrement(s) à afficher</span>
+        </div>
+      `);
+      container.querySelector(".dict-audio-more")?.addEventListener("click", () => {
+        dictAudioDisplayLimit += MAX_DISPLAY;
+        renderDictResults();
+      });
+    }
     return;
   }
 
