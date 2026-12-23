@@ -51,6 +51,7 @@ class ChatMessage(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=MAX_CHAT_MESSAGE_CHARS)
     mode: Literal["translation_vocabulary", "culture_history", "general"] = "translation_vocabulary"
+    response_language: Literal["fr", "en"] = "fr"
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
     corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
@@ -125,6 +126,16 @@ def chat(request: ChatRequest):
 
     context_block = request.corpus_context.strip()
     system_prompt = mode_instructions
+    if request.response_language == "en":
+        system_prompt += (
+            "\\n\\nRESPONSE LANGUAGE: Answer in clear, natural English. Keep every Soninke form, "
+            "diacritic, spelling, regional variant, and attestation status exactly as supplied by the corpus. "
+            "Translate French glosses into English only as explanatory equivalents; never rewrite or replace "
+            "the original French corpus data. Preserve uncertainty and distinguish validated translations "
+            "from pronunciation-only validation. Do not invent Soninke forms, meanings, examples, or grammar."
+        )
+    else:
+        system_prompt += "\\n\\nLANGUE DE RÉPONSE : réponds en français."
     if context_block:
         system_prompt += "\n\nContexte linguistique récupéré du corpus local (formes, traductions et statuts de validation) :\n" + context_block
     else:
