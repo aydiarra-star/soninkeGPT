@@ -1,0 +1,148 @@
+name: Importer les audios validés par le référent
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/import-validated-audio-request.json"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+jobs:
+  import-validated-audios:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Lire la demande d’import
+        id: request
+        shell: bash
+        run: |
+          echo "run_id=$(python -c 'import json; print(json.load(open("data/reports/import-validated-audio-request.json"))["artifact_run_id"])')" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=$(python -c 'import json; print(json.load(open("data/reports/import-validated-audio-request.json"))["artifact_name"])')" >> "$GITHUB_OUTPUT"
+          echo "expected=$(python -c 'import json; print(json.load(open("data/reports/import-validated-audio-request.json"))["expected_unreviewed_count"])')" >> "$GITHUB_OUTPUT"
+
+      - name: Télécharger l’artefact exact du lot 21
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh run download "${{ steps.request.outputs.run_id }}" \
+            --repo "${{ github.repository }}" \
+            --name "${{ steps.request.outputs.artifact_name }}" \
+            --dir "$RUNNER_TEMP/lot21-artifact"
+
+      - name: Préparer la branche et intégrer les 399 validations
+        env:
+          EXPECTED_COUNT: ${{ steps.request.outputs.expected }}
+          ARTIFACT_DIR: ${{ runner.temp }}/lot21-artifact
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          BRANCH="import/validated-audio-lot21-${GITHUB_RUN_ID}"
+          git switch -c "$BRANCH"
+          python - <<'PY'
+          import hashlib, json, os, shutil, wave
+          from pathlib import Path
+
+          repo = Path.cwd()
+          artifact_root = Path(os.environ["ARTIFACT_DIR"])
+          expected = int(os.environ["EXPECTED_COUNT"])
+          candidates = list(artifact_root.rglob("voice-memory.json"))
+          if len(candidates) != 1:
+              raise SystemExit(f"Manifeste artefact attendu une fois, trouvé: {len(candidates)}")
+          artifact_manifest = json.loads(candidates[0].read_text(encoding="utf-8"))
+          approved = [x for x in artifact_manifest.get("audio", []) if x.get("kind") == "voice_clone_unreviewed"]
+          if len(approved) != expected:
+              raise SystemExit(f"Nombre d’audios en attente inattendu: {len(approved)} au lieu de {expected}")
+          urls = [x.get("url") for x in approved]
+          if len(set(urls)) != expected:
+              raise SystemExit("URLs audio dupliquées dans le lot validé")
+
+          manifest_path = repo / "data/voice-memory.json"
+          current = json.loads(manifest_path.read_text(encoding="utf-8"))
+          current_by_url = {x.get("url"): x for x in current.get("audio", []) if x.get("url")}
+          added = 0
+          validated = 0
+          for item in approved:
+              rel = Path(item["url"])
+              if rel.is_absolute() or ".." in rel.parts or not str(rel).startswith("audio/generated/"):
+                  raise SystemExit(f"Chemin audio refusé: {rel}")
+              source = next((p for p in artifact_root.rglob(rel.name) if p.is_file() and p.as_posix().endswith(str(rel))), None)
+              if source is None:
+                  raise SystemExit(f"Audio absent de l’artefact: {rel}")
+              with wave.open(str(source), "rb") as wav:
+                  if wav.getnframes() <= 0 or wav.getframerate() <= 0 or wav.getnchannels() <= 0:
+                      raise SystemExit(f"WAV vide/invalide: {rel}")
+              target = repo / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              if target.exists():
+                  if hashlib.sha256(target.read_bytes()).digest() != hashlib.sha256(source.read_bytes()).digest():
+                      raise SystemExit(f"Conflit de contenu: le fichier existant diffère de l’artefact ({rel})")
+              else:
+                  shutil.copy2(source, target)
+                  added += 1
+              existing = current_by_url.get(item["url"])
+              if existing:
+                  if existing.get("kind") not in ("voice_clone_unreviewed", "voice_clone_validated"):
+                      raise SystemExit(f"Type existant inattendu pour {rel}: {existing.get('kind')}")
+                  if existing.get("kind") != "voice_clone_validated":
+                      existing["kind"] = "voice_clone_validated"
+                      validated += 1
+              else:
+                  new_item = dict(item)
+                  new_item["kind"] = "voice_clone_validated"
+                  current.setdefault("audio", []).append(new_item)
+                  current_by_url[item["url"]] = new_item
+                  validated += 1
+
+          if validated != expected:
+              raise SystemExit(f"Entrées validées: {validated}; attendu {expected}. Import interrompu.")
+          manifest_path.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+          lots_path = repo / "data/voice-validation-lots.json"
+          lots = json.loads(lots_path.read_text(encoding="utf-8"))
+          batch_name = "Lot audio #21 — 399 prononciations validées par l’utilisateur"
+          lots = [x for x in lots if x.get("batch") != batch_name]
+          lots.append({
+              "batch": batch_name,
+              "source_workflow_run": 51401539385,
+              "artifact_id": 17698722565,
+              "pronunciation_status": "validated_by_user",
+              "validation_basis": "Confirmation explicite de l’utilisateur le 24 décembre 2026 : les 399 audios sont authentiques et correspondent à sa voix.",
+              "technical_status": "399 WAV contrôlés à l’import : lisibilité, frames, fréquence, canaux et données audio.",
+              "publication_status": "prepared_for_pull_request",
+              "file_count": expected,
+              "word_count": expected,
+              "words": [x.get("text", "") for x in approved],
+              "note": "La validation porte sur l’authenticité de la voix et la prononciation des audios. Elle ne valide pas automatiquement les traductions ni les entrées lexicales."
+          })
+          lots_path.write_text(json.dumps(lots, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Import contrôlé: {expected} entrées validées; {added} WAV ajoutés; {expected-added} WAV déjà présents et préservés.")
+          PY
+          git rm -f data/reports/import-validated-audio-request.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/voice-memory.json data/voice-validation-lots.json audio/generated
+          git diff --cached --check
+          git commit -m "Import 399 audios validés du lot 21"
+          git push origin "$BRANCH"
+          echo "IMPORT_BRANCH=$BRANCH" >> "$GITHUB_ENV"
+
+      - name: Ouvrir la pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --repo "${{ github.repository }}" \
+            --base main \
+            --head "$IMPORT_BRANCH" \
+            --title "Import des 399 audios authentifiés — lot 21" \
+            --body "## Import des audios validés\n\n- 399 audios explicitement validés par l’utilisateur comme authentiques et correspondant à sa voix.\n- Ajout des WAV absents, sans écraser les fichiers existants.\n- Mise à jour de `data/voice-memory.json` vers `voice_clone_validated`.\n- Historique ajouté dans `data/voice-validation-lots.json`.\n- Contrôle WAV effectué avant commit.\n- La validation audio ne certifie pas les traductions.\n\nLes vérifications CI du dépôt doivent passer avant toute fusion."
