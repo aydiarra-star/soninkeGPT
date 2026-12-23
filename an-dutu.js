@@ -563,9 +563,11 @@
           if(status) status.textContent=previewMessage.replace(/\n/g," · ");
           if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
           const result=importContributions(storage,payload);
-          if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
+          const restoreMessage=result.errors.length ? result.errors.join(" ") :
             result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
           if(list) renderCatalog();
+          const refreshedStatus=contributionNode.querySelector("#an-dutu-import-status");
+          if(refreshedStatus) refreshedStatus.textContent=restoreMessage;
         } catch(error) {
           if(status) status.textContent=error.message || "Lecture impossible. La sauvegarde n'a pas été modifiée.";
         }
