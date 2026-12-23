@@ -66,7 +66,6 @@
     "settings.languageQuality": "Language quality",
     "settings.languageQualityDesc": "SoninkeGPT only displays forms attested in the Soninke corpus. Unverified forms are clearly marked and never invented. Forms from other languages are excluded.",
     "settings.about": "About",
-    "settings.aboutDesc": "SoninkeGPT is a community project dedicated to preserving and passing on the Soninke language. The corpus contains ";
   };
   const doc = root.document;
   const select = doc && doc.getElementById("response-language");
