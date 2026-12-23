@@ -1,6 +1,8 @@
 name: Package 497 unreviewed audios
 
 on:
+  push:
+    branches: [main]
   pull_request:
     paths:
       - "data/voice-memory.json"
