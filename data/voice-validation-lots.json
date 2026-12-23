@@ -957,7 +957,7 @@
     "pronunciation_status": "validated_by_user",
     "validation_basis": "Confirmation explicite de l’utilisateur le 24 décembre 2026 : les 399 audios sont authentiques et correspondent à sa voix.",
     "technical_status": "399 WAV contrôlés à l’import : lisibilité, frames, fréquence, canaux et données audio.",
-    "publication_status": "prepared_for_pull_request",
+    "publication_status": "imported_to_main",
     "file_count": 399,
     "word_count": 399,
     "words": [
@@ -1361,6 +1361,8 @@
       "jaaba",
       "janmu"
     ],
-    "note": "La validation porte sur l’authenticité de la voix et la prononciation des audios. Elle ne valide pas automatiquement les traductions ni les entrées lexicales."
+    "note": "La validation porte sur l’authenticité de la voix et la prononciation des audios. Elle ne valide pas automatiquement les traductions ni les entrées lexicales.",
+    "merged_pull_request": 244,
+    "merge_commit_sha": "0ed1645a657b5fb7fe8d26f7ddca1a1ad8079146"
   }
 ]
