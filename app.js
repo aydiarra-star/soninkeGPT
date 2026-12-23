@@ -2994,8 +2994,18 @@ function generateResponse(message) {
     return out;
   }
 
-  // 8. Proverbe (aucun proverbe validé dans le corpus)
+  // 8. Proverbes du corpus : les enregistrements associés sont lus via findAudioInfo().
   if (/proverbe/i.test(lower)) {
+    const proverbs = (state.referenceCorpusRecords || []).filter((item) => item.type === "proverbe");
+    if (proverbs.length) {
+      return `**Proverbes soninké attestés dans le corpus**\n` +
+        proverbs.slice(0, 5).map((item) =>
+          soninkeBlock(item.soninke, item.french, "proverbe") +
+          (item.notes ? `Explication : ${item.notes}\n\n` : "")
+        ).join("") +
+        `Les enregistrements disponibles peuvent être écoutés avec le bouton audio de chaque fiche.\n\n` +
+        levelNote();
+    }
     return `Aucun proverbe soninké n'est encore validé dans le corpus de SoninkeGPT. Je préfère vous le dire plutôt que d'inventer un proverbe.\n\n` +
       `**Expressions attestées à utiliser en attendant**\n` +
       soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
