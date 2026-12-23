@@ -230,6 +230,7 @@
   apply(language);
   if (select) select.addEventListener("change", () => {
     const next = select.value === "en" ? "en" : "fr";
+    language = next;
     try { localStorage.setItem(KEY, next); } catch {}
     apply(next);
   });
@@ -239,6 +240,6 @@
     observer.observe(doc.body, { childList: true, subtree: true });
   }
   root.addEventListener("storage", (event) => {
-    if (event && event.key === KEY) apply(event.newValue === "en" ? "en" : "fr");
+    if (event && event.key === KEY) { language = event.newValue === "en" ? "en" : "fr"; apply(language); }
   });
 })(window);
