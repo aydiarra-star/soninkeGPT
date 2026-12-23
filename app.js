@@ -44,7 +44,10 @@ const MAX_DISPLAY = 100;
 // Préférence additive : seule la langue des réponses change, jamais le corpus.
 (function initResponseLanguage() {
   const key = "soninkegpt_response_language";
-  const select = document.getElementById("response-language");
+  const select = typeof document !== "undefined" && document &&
+    typeof document.getElementById === "function"
+    ? document.getElementById("response-language")
+    : null;
   let language = "fr";
   try {
     const saved = localStorage.getItem(key);
