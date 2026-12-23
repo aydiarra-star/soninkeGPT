@@ -2994,8 +2994,18 @@ function generateResponse(message) {
     return out;
   }
 
-  // 8. Proverbe (aucun proverbe validé dans le corpus)
+  // 8. Proverbes du corpus : les enregistrements associés sont lus via findAudioInfo().
   if (/proverbe/i.test(lower)) {
+    const proverbs = (state.referenceCorpusRecords || []).filter((item) => item.type === "proverbe");
+    if (proverbs.length) {
+      return `**Proverbes soninké attestés dans le corpus**\n` +
+        proverbs.slice(0, 5).map((item) =>
+          soninkeBlock(item.soninke, item.french, "proverbe") +
+          (item.notes ? `Explication : ${item.notes}\n\n` : "")
+        ).join("") +
+        `Les enregistrements disponibles peuvent être écoutés avec le bouton audio de chaque fiche.\n\n` +
+        levelNote();
+    }
     return `Aucun proverbe soninké n'est encore validé dans le corpus de SoninkeGPT. Je préfère vous le dire plutôt que d'inventer un proverbe.\n\n` +
       `**Expressions attestées à utiliser en attendant**\n` +
       soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
@@ -4508,7 +4518,8 @@ function renderDictResults() {
           </div>
           <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>
           <div class="dict-meta">
-            <span class="pair-badge ${a.unmapped ? "is-review" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
+            <span class="pair-badge ${a.unmapped ? "is-review" : a.cultural ? "is-attested" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Prononciation validée · texte à vérifier" : "Prononciation validée par l'utilisateur") : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
+            ${a.cultural ? `<span>${esc(a.category === "proverb" ? "Proverbe" : a.category === "riddle" ? "Devinette" : "Expression")}</span>` : ""}
             ${a.traduction_statut ? '<span class="pair-badge ' + (a.traduction_statut === "valide_par_referent_linguistique" ? "is-attested" : "is-review") + '">' + (a.traduction_statut === "valide_par_referent_linguistique" ? "Traduction validée par le référent" : a.traduction_statut === "candidat_source_a_valider" ? "Traduction du dictionnaire · à confirmer" : a.traduction_statut === "a_identifier" ? "Traduction à identifier" : "Traduction à vérifier") + '</span>' : ""}
             ${a.lemme_canonique ? '<span>Entrée de référence : ' + esc(a.lemme_canonique) + '</span>' : ""}
             <span>${esc(String(a.url || "").split("/").pop() || "")}</span>
@@ -4797,6 +4808,7 @@ async function loadAllData() {
     guardPayload,
     grammarPayload,
     referenceCorpusPayload,
+    culturalAudioPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4822,6 +4834,7 @@ async function loadAllData() {
     fetchJsonSafe(GUARD_URL),
     fetchJsonSafe("data/grammaire/grammar-retrieval.json"),
     fetchJsonSafe(REFERENCE_CORPUS_URL),
+    fetchJsonSafe("data/cultural-audio.json"),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
@@ -5428,6 +5441,30 @@ async function loadAllData() {
     }
     state.audioList = audioList;
   }
+  // 7 bis. Audios culturels : proverbes, expressions et devinettes du lot validé.
+  // La validation de prononciation est indépendante du statut documentaire du texte.
+  if (Array.isArray(culturalAudioPayload?.items)) {
+    for (const item of culturalAudioPayload.items) {
+      if (!item || !item.text || !item.audio_file || item.audio_status !== "pronunciation_validated_by_user") continue;
+      const key = normalizeWord(item.text);
+      if (!key) continue;
+      const info = {
+        id: item.id,
+        text: item.text,
+        url: item.audio_file,
+        francais: item.french || "",
+        category: item.category || "culture",
+        cultural: true,
+        textStatus: item.text_status || "candidate_unverified",
+        pronunciationValidated: true,
+      };
+      state.audioList.push(info);
+      if (!state.audioByWord.has(key)) state.audioByWord.set(key, info);
+      const ortho = normalizeSoninkeOrtho(item.text);
+      if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+    }
+  }
+  console.info("[SoninkeGPT startup] cultural audio indexed", state.audioList.filter((item) => item.cultural).length);
   console.info("[SoninkeGPT startup] manifest audio indexed", state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 
   // Index secondaire par forme normalisée pour rattacher les audios en O(1).
