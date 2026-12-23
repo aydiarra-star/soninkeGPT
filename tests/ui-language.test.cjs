@@ -22,13 +22,15 @@ function boot(saved = "fr") {
   const newConversation = attrs({ textContent: "Nouvelle discussion" });
   const messageInput = attrs({ placeholder: "Écrivez en français ou en soninké…" });
   const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
+  const corpusStatus = attrs({ id: "corpus-status", textContent: "Chargement…" });
+  corpusStatus.closest = (selector) => selector.includes("#corpus-status") ? corpusStatus : null;
   const mutationCallbacks = [];
   const doc = {
     documentElement: { lang: "fr" },
     body: {},
     getElementById: (id) => id === "response-language" ? select : id === "message-input" ? messageInput : null,
     querySelectorAll(selector) {
-      if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation];
+      if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation, corpusStatus];
       if (selector === "[data-i18n]") return [nav, welcome, settings, academy];
       if (selector === "[data-i18n-placeholder]") return [search];
       if (selector === "[data-i18n-aria-label]") return [cancel];
@@ -66,11 +68,14 @@ assert.equal(english.micHint.textContent, "Use the microphone to speak");
 assert.equal(english.referenceHint.textContent, "Reference voice only");
 assert.equal(english.newConversation.textContent, "New conversation");
 assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
+assert.equal(english.corpusStatus.textContent, "Chargement…");
 assert.equal(english.select["aria-label"], "Response language");
 assert.equal(english.mutationCallbacks.length, 1);
+english.corpusStatus.textContent = "6697 entrées · 617 audios de référence";
 english.mutationCallbacks[0]();
 assert.equal(english.nav.textContent, "Voice assistant");
 assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
+assert.equal(english.corpusStatus.textContent, "6697 entrées · 617 audios de référence");
 english.select.value = "fr";
 english.listeners.change();
 assert.equal(english.doc.documentElement.lang, "fr");
