@@ -2539,3 +2539,18 @@ svg { display: block; flex-shrink: 0; }
 .academy-level-unit.is-complete { border-color: var(--primary); background: var(--surface-soft); }
 .academy-unit-toggle { margin-top: 8px; }
 .academy-unit-toggle[aria-pressed="true"] { border-color: var(--primary); color: var(--primary-ink); }
+
+/* Sélecteur de langue des réponses, indépendant des données du corpus. */
+.response-language-control {
+  display: inline-flex; align-items: center; height: 32px; padding: 0 7px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-full);
+  background: var(--surface);
+}
+.response-language-control select {
+  max-width: 48px; border: 0; outline: 0; background: transparent;
+  color: var(--text); font: inherit; font-size: 11px; font-weight: 650; cursor: pointer;
+}
+@media (max-width: 520px) {
+  .topbar-right { gap: 5px; }
+  .response-language-control { height: 30px; padding: 0 5px; }
+}

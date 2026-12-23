@@ -41,6 +41,25 @@ const LEVEL_KEY = "soninkegpt_level";
 const FAVORITES_KEY = "soninkegpt_favorites";
 const MAX_DISPLAY = 100;
 
+// Préférence additive : seule la langue des réponses change, jamais le corpus.
+(function initResponseLanguage() {
+  const key = "soninkegpt_response_language";
+  const select = document.getElementById("response-language");
+  let language = "fr";
+  try {
+    const saved = localStorage.getItem(key);
+    if (saved === "en" || saved === "fr") language = saved;
+  } catch {}
+  const apply = (value) => {
+    language = value === "en" ? "en" : "fr";
+    window.SONINKEGPT_RESPONSE_LANGUAGE = language;
+    if (select) select.value = language;
+    try { localStorage.setItem(key, language); } catch {}
+  };
+  apply(language);
+  if (select) select.addEventListener("change", () => apply(select.value));
+})();
+
 // ── State ──
 const state = {
   entries: [],
@@ -4001,7 +4020,8 @@ function shouldUseConversationalApi(message) {
 
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
-  if (!shouldUseConversationalApi(message)) return localResponse;
+  const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
+  if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
@@ -4019,6 +4039,7 @@ async function generateConversationResponse(message, conversation) {
       body: JSON.stringify({
         message: String(message).slice(0, 4000),
         mode,
+        response_language: responseLanguage,
         history,
         corpus_context: retrieved.context,
         web_search: mode === "culture_history"
@@ -4030,7 +4051,10 @@ async function generateConversationResponse(message, conversation) {
     if (payload.warning) answer += "\n\n*Précaution : " + String(payload.warning) + "*";
     return answer;
   } catch {
-    return localResponse + "\n\n*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
+    const fallbackNotice = responseLanguage === "en"
+      ? "*The English response service is temporarily unavailable; the local French response is shown instead.*"
+      : "*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
+    return localResponse + "\n\n" + fallbackNotice;
   }
 }
 
