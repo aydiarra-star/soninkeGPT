@@ -114,6 +114,19 @@ const assert = require("node:assert/strict");
     await page.locator("#message-input").fill("test tactile");
     assert.equal(await page.locator("#message-input").inputValue(), "test tactile");
 
+    // Focused mobile controls must not trigger iOS Safari's automatic page zoom.
+    const mobileFrame = await page.evaluate(() => ({
+      viewportScale: window.visualViewport?.scale ?? 1,
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+      inputFontSize: Number.parseFloat(getComputedStyle(document.querySelector("#message-input")).fontSize),
+      inputHeight: document.querySelector("#message-input").getBoundingClientRect().height,
+    }));
+    assert.equal(mobileFrame.viewportScale, 1, "The mobile page must retain its initial zoom level after focusing the composer");
+    assert(mobileFrame.inputFontSize >= 16, "The mobile composer font must be at least 16px to prevent iOS focus zoom");
+    assert(mobileFrame.documentWidth <= mobileFrame.viewportWidth + 1, "The mobile app frame must not overflow horizontally");
+    assert(mobileFrame.inputHeight >= 40, "The message composer must remain comfortably tappable");
+
     // Open the mobile navigation and verify each primary panel can be opened.
     await page.locator("#menu-btn").tap();
     assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true);
