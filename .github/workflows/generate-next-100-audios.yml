@@ -1,5 +1,10 @@
 name: Générer le prochain lot audio Soninké
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/reports/lot19-next-batch-request.json"
   workflow_dispatch:
     inputs:
       batch_limit:
@@ -52,7 +57,7 @@ jobs:
       - name: Indexer les audios existants sans les remplacer
         run: python scripts/generate_voice.py
       - name: Générer les mots manquants avec la voix de référence
-        run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit }}"
+        run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit || '200' }}"
       - name: Supprimer la copie temporaire de référence
         if: always()
         run: rm -f audio/generated/reference.wav
@@ -133,10 +138,10 @@ jobs:
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          branch: audio-review/next-${{ inputs.batch_limit }}-${{ github.run_number }}
+          branch: audio-review/next-${{ inputs.batch_limit || '200' }}-${{ github.run_number }}
           base: main
           delete-branch: false
-          title: "Revue humaine — prochains audios Soninké (lot de ${{ inputs.batch_limit }} max)"
+          title: "Revue humaine — prochains audios Soninké (lot de ${{ inputs.batch_limit || '200' }} max)"
           body: |
             Génération exécutée avec les références vocales du référent.
             Les fichiers générés sont des clones non validés : écouter chaque audio.

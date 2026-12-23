@@ -1,4 +1,4 @@
-"""Regression tests for the manual audio-batch workflow safety guard."""
+"""Regression tests for the guarded audio-batch workflow triggers."""
 from pathlib import Path
 import unittest
 
@@ -11,9 +11,12 @@ class AudioBatchWorkflowTests(unittest.TestCase):
     def setUpClass(cls):
         cls.content = WORKFLOW.read_text(encoding="utf-8")
 
-    def test_generation_is_manual_only(self):
+    def test_generation_has_manual_and_scoped_request_triggers(self):
         self.assertIn("  workflow_dispatch:", self.content)
-        self.assertNotIn("\n  push:\n", self.content)
+        self.assertIn(
+            '  push:\n    branches:\n      - main\n    paths:\n      - "data/reports/lot19-next-batch-request.json"',
+            self.content,
+        )
 
     def test_captures_main_sha_before_generation(self):
         capture = self.content.index("SONINKE_AUDIO_BASE_SHA=$(git rev-parse HEAD)")
