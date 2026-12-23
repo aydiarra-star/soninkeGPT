@@ -1,0 +1,8 @@
+{
+  "request": "integrate_existing_audio_artifact",
+  "artifact_run_id": 51262530085,
+  "expected_new_wav_count": 200,
+  "requested_at": "2026-12-23T14:55:00+01:00",
+  "requested_by": "user",
+  "note": "User explicitly authorized integration of lot 20 without listening validation; preserve all existing WAVs and mark new clones unreviewed."
+}
