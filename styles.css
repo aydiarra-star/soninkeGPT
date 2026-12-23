@@ -2646,3 +2646,80 @@ svg { display: block; flex-shrink: 0; }
   .topbar-right { gap: 5px; }
   .response-language-control { height: 30px; padding: 0 5px; }
 }
+
+
+/* ── Mobile stability: prevent focus zoom and keep the app frame steady ── */
+html {
+  min-height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.app-shell,
+.main-area,
+.chat-container,
+.sidebar {
+  min-height: 0;
+}
+
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+}
+
+@media (max-width: 860px) {
+  /* iOS Safari zooms focused form controls whose text is below 16px. */
+  input,
+  textarea,
+  select,
+  .response-language-control select,
+  .sidebar-search input,
+  .an-dutu-contribute input,
+  .an-dutu-contribute select,
+  .an-dutu-contribute textarea,
+  .an-dutu-review-workspace input,
+  .an-dutu-review-workspace select,
+  .an-dutu-review-workspace textarea,
+  #an-dutu-contribution-list .an-dutu-catalog-filters input,
+  #an-dutu-contribution-list .an-dutu-catalog-filters select {
+    font-size: 16px;
+  }
+
+  .sidebar-action {
+    min-height: 44px;
+  }
+
+  .menu-btn,
+  .sidebar-toggle-btn,
+  .new-chat-btn-top,
+  .theme-toggle,
+  .sidebar-close {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .chat-container {
+    scroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .app-shell {
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
