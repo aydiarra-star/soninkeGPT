@@ -34,7 +34,12 @@ function boot(saved = "fr") {
     },
   };
   const listeners = {};
-  const select = { value: saved, addEventListener(name, fn) { listeners[name] = fn; } };
+  const select = {
+    value: saved,
+    addEventListener(name, fn) { listeners[name] = fn; },
+    setAttribute(name, value) { this[name] = value; },
+    getAttribute(name) { return this[name] ?? null; },
+  };
   const window = { document: doc, addEventListener(name, fn) { listeners["window:" + name] = fn; } };
   vm.runInNewContext(source, {
     window, document: doc,
