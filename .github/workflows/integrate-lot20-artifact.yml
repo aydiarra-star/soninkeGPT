@@ -1,0 +1,115 @@
+name: Integrer le lot audio 20 deja genere
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot20-artifact-integration-request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: soninkegpt-lot20-artifact-integration
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download the already generated lot 20 artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: soninkegpt-next-audios-review
+          run-id: 51262530085
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          path: lot20-artifact
+
+      - name: Merge only the 200 new WAV files into the current manifest
+        run: |
+          python - <<'PY'
+          import json, shutil, wave
+          from pathlib import Path
+          root = Path(".")
+          bundle = root / "lot20-artifact"
+          artifact_manifest_path = bundle / "voice-memory.json"
+          main_manifest_path = root / "data/voice-memory.json"
+          if not artifact_manifest_path.is_file():
+              raise SystemExit("Manifest de l'artefact introuvable")
+          current = json.loads(main_manifest_path.read_text(encoding="utf-8"))
+          generated = json.loads(artifact_manifest_path.read_text(encoding="utf-8"))
+          existing = {item.get("url") for item in current.get("audio", [])}
+          candidates = []
+          for item in generated.get("audio", []):
+              url = item.get("url", "")
+              if not url.startswith("audio/generated/") or url in existing:
+                  continue
+              src = bundle / url
+              if src.is_file():
+                  candidates.append((item, src, root / url))
+          if len(candidates) != 200:
+              raise SystemExit(f"Attendu exactement 200 nouveaux WAV, trouve {len(candidates)}. Aucun changement ne sera propose.")
+          copied = []
+          for item, src, dst in candidates:
+              if dst.exists():
+                  raise SystemExit(f"Refus d'ecraser un fichier existant: {dst}")
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+              with wave.open(str(dst), "rb") as wav:
+                  if wav.getnframes() < 1 or wav.getframerate() < 1 or not wav.readframes(wav.getnframes()):
+                      raise SystemExit(f"WAV invalide: {dst}")
+              entry = dict(item)
+              entry["kind"] = "voice_clone_unreviewed"
+              current.setdefault("audio", []).append(entry)
+              copied.append(url)
+          copied_set = set(copied)
+          current["pending"] = [item for item in current.get("pending", []) if item.get("url") not in copied_set]
+          main_manifest_path.write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Fichiers ajoutes sans remplacement: {len(copied)}")
+          print(f"Audios dans le manifeste: {len(current['audio'])}")
+          print(f"Entrees en attente restantes: {len(current.get('pending', []))}")
+          PY
+
+      - name: Final integrity checks
+        run: |
+          test "$(find audio/generated -maxdepth 1 -type f -name '*.wav' | wc -l)" -ge 2357
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          data=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          new=[x for x in data["audio"] if x.get("kind")=="voice_clone_unreviewed"]
+          assert len(new)==200, f"200 clones non valides attendus, trouve {len(new)}"
+          for item in new:
+              p=Path(item["url"])
+              assert p.is_file()
+              with wave.open(str(p),"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0
+          print("OK: 200 WAV presents et lisibles; statut non valide humain conserve.")
+          PY
+
+      - name: Open integration PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot20-integration-from-existing-artifact
+          base: main
+          delete-branch: false
+          title: "Intégrer les 200 audios générés du lot 20"
+          body: |
+            Intégration du lot 20 déjà généré (run 51262530085).
+            Seuls les 200 nouveaux WAV absents de main sont ajoutés.
+            Aucun WAV existant n'est remplacé.
+            Les 200 entrées restent marquées voice_clone_unreviewed : validation technique uniquement, écoute humaine non effectuée.
+          commit-message: "Integrer les 200 nouveaux audios du lot 20"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
