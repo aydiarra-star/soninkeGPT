@@ -15,11 +15,13 @@ function boot(saved = "fr") {
   const welcome = attrs({ "data-i18n": "welcome.title", textContent: "Bienvenue sur SoninkeGPT" });
   const search = attrs({ "data-i18n-placeholder": "search.placeholder", placeholder: "Rechercher…" });
   const cancel = attrs({ "data-i18n-aria-label": "action.cancel", "aria-label": "Annuler" });
+  const settings = attrs({ "data-i18n": "settings.title", textContent: "Paramètres" });
+  const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
   const doc = {
     documentElement: { lang: "fr" },
     getElementById: (id) => id === "response-language" ? select : null,
     querySelectorAll(selector) {
-      if (selector === "[data-i18n]") return [nav, welcome];
+      if (selector === "[data-i18n]") return [nav, welcome, settings, academy];
       if (selector === "[data-i18n-placeholder]") return [search];
       if (selector === "[data-i18n-aria-label]") return [cancel];
       return [];
@@ -32,12 +34,14 @@ function boot(saved = "fr") {
     window, document: doc,
     localStorage: { getItem: (key) => values.get(key) ?? null },
   });
-  return { doc, nav, welcome, search, cancel, select, listeners, values };
+  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values };
 }
 const english = boot("en");
 assert.equal(english.doc.documentElement.lang, "en");
 assert.equal(english.nav.textContent, "Voice assistant");
 assert.equal(english.welcome.textContent, "Welcome to SoninkeGPT");
+assert.equal(english.settings.textContent, "Settings");
+assert.equal(english.academy.textContent, "Soninke Academy");
 assert.equal(english.search.placeholder, "Search conversations…");
 assert.equal(english.cancel["aria-label"], "Cancel");
 english.select.value = "fr";
@@ -45,6 +49,8 @@ english.listeners.change();
 assert.equal(english.doc.documentElement.lang, "fr");
 assert.equal(english.nav.textContent, "Assistant vocal");
 assert.equal(english.welcome.textContent, "Bienvenue sur SoninkeGPT");
+assert.equal(english.settings.textContent, "Paramètres");
+assert.equal(english.academy.textContent, "Académie Soninké");
 assert.equal(english.search.placeholder, "Rechercher…");
 assert.equal(english.cancel["aria-label"], "Annuler");
 const french = boot("fr");
