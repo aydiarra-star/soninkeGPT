@@ -64,7 +64,7 @@ def health():
         "service": APP_NAME,
         "status": "ok",
         "transcription_configured": bool(os.getenv("GROQ_API_KEY")),
-        "chat_configured": bool(os.getenv("GROQ_API_KEY")),
+        "chat_configured": bool(os.getenv("GROQ_API_KEY") or os.getenv("OPENAI_API_KEY")),
         "provider": "groq",
         "note": "Groq est le fournisseur unique du chat et de la transcription ; le contexte lexical doit être transmis explicitement par le client.",
     }
@@ -204,6 +204,10 @@ def chat(request: ChatRequest):
     failures = []
     provider_used = None
     answer = ""
+    temperature = 0.2 if request.mode == "translation_vocabulary" else 0.4
+
+    # Try Groq first, then OpenAI. A rejected/expired Groq key must not
+    # disable English responses when a valid OpenAI key is configured.
     groq_key = os.getenv("GROQ_API_KEY")
     if groq_key:
         try:
@@ -212,7 +216,7 @@ def chat(request: ChatRequest):
                 {
                     "model": os.getenv("GROQ_CHAT_MODEL", "openai/gpt-oss-120b"),
                     "messages": messages,
-                    "temperature": 0.2 if request.mode == "translation_vocabulary" else 0.4,
+                    "temperature": temperature,
                     "max_completion_tokens": 900,
                 },
                 {"Authorization": "Bearer " + groq_key},
@@ -223,9 +227,37 @@ def chat(request: ChatRequest):
         except Exception as exc:
             failures.append(type(exc).__name__)
             print(f"Groq chat provider error: {provider_error_summary(exc)}")
+
+    openai_key = os.getenv("OPENAI_API_KEY")
+    if not answer and openai_key:
+        try:
+            result = post_json(
+                "https://api.openai.com/v1/chat/completions",
+                {
+                    "model": os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini"),
+                    "messages": messages,
+                    "temperature": temperature,
+                    "max_completion_tokens": 900,
+                },
+                {"Authorization": "Bearer " + openai_key},
+            )
+            answer = str(result["choices"][0]["message"].get("content") or "").strip()
+            if answer:
+                provider_used = "openai"
+        except Exception as exc:
+            failures.append(type(exc).__name__)
+            print(f"OpenAI chat provider error: {provider_error_summary(exc)}")
+
     if not answer:
-        if not groq_key: raise HTTPException(status_code=503, detail="Aucune clé Groq configurée. Ajoutez GROQ_API_KEY dans Render.")
-        raise HTTPException(status_code=503, detail="Aucun fournisseur n’a pu répondre. Vérifiez les clés API et quotas dans Render.")
+        if not groq_key and not openai_key:
+            raise HTTPException(
+                status_code=503,
+                detail="Aucun fournisseur IA configuré. Ajoutez GROQ_API_KEY ou OPENAI_API_KEY dans Render.",
+            )
+        raise HTTPException(
+            status_code=503,
+            detail="Aucun fournisseur IA n’a pu répondre. Vérifiez les clés API et quotas dans Render.",
+        )
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
     warning_parts = []
