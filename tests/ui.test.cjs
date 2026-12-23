@@ -24,6 +24,15 @@ function extractElementById(markup, id) {
   return markup.slice(m.index, idx);
 }
 
+// Response language remains additive and separate from the validated corpus.
+const responseLanguage = extractElementById(html, 'response-language');
+assert(responseLanguage && responseLanguage.includes('value="fr"') && responseLanguage.includes('value="en"'),
+  'Le sélecteur doit proposer le français et l’anglais');
+assert(js.includes('soninkegpt_response_language'), 'La préférence linguistique doit être persistée');
+assert(js.includes('response_language: responseLanguage'), 'La langue doit être transmise à l’API');
+assert(js.includes('&& responseLanguage !== "en"'), 'Le mode anglais doit traiter aussi les requêtes courtes');
+assert(html.includes('src="ui-language.js'), 'Le module de langue de l’interface doit être chargé');
+
 // 1. Page d'accueil épurée (#welcome-screen)
 const welcomeScreen = extractElementById(html, 'welcome-screen');
 assert(welcomeScreen, '#welcome-screen must exist');
