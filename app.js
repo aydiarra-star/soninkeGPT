@@ -4494,6 +4494,9 @@ function renderFavorites() {
 
 // ── Lexique Audio & Explorateur des 576 Audios Intégrés ──
 let dictDirection = "recent";
+let audioPage = 0;
+let lastAudioQuery = "";
+const AUDIO_PAGE_SIZE = 100;
 
 function openDictionaryPanel(initialDir = null) {
   closeAllModals();
@@ -4518,6 +4521,10 @@ function renderDictResults() {
 
   // Onglet dédié aux enregistrements de référence
   if (dictDirection === "audio") {
+    if (query !== lastAudioQuery) {
+      audioPage = 0;
+      lastAudioQuery = query;
+    }
     const matchingAudios = state.audioList
       .filter((item) => {
         if (isExcludedForm(item.text)) return false;
@@ -4529,15 +4536,19 @@ function renderDictResults() {
         const aRecent = String(a.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
         const bRecent = String(b.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
         return bRecent - aRecent || normalizeWord(a.text).localeCompare(normalizeWord(b.text), "fr");
-      })
-      .slice(0, MAX_DISPLAY);
+      });
+
+    const pageCount = Math.max(1, Math.ceil(matchingAudios.length / AUDIO_PAGE_SIZE));
+    audioPage = Math.min(audioPage, pageCount - 1);
+    const pageStart = audioPage * AUDIO_PAGE_SIZE;
+    const visibleAudios = matchingAudios.slice(pageStart, pageStart + AUDIO_PAGE_SIZE);
 
     if (!matchingAudios.length) {
       container.innerHTML = `<div class="dict-empty">Aucun enregistrement correspondant.</div>`;
       return;
     }
 
-    container.innerHTML = matchingAudios
+    container.innerHTML = visibleAudios
       .map((a) => {
         const fav = isFavorite(a.text, a.francais || "");
         return `<div class="dict-card">
@@ -4556,7 +4567,21 @@ function renderDictResults() {
           </div>
         </div>`;
       })
-      .join("");
+      .join("") +
+      `<div class="audio-pagination" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;flex-wrap:wrap">
+        <span class="dict-meta">Affichage ${pageStart + 1}–${Math.min(pageStart + AUDIO_PAGE_SIZE, matchingAudios.length)} sur ${matchingAudios.length} audios</span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="dict-filter" data-audio-page="-1" ${audioPage === 0 ? "disabled" : ""}>Précédents</button>
+          <span class="dict-meta" style="align-self:center">Page ${audioPage + 1} / ${pageCount}</span>
+          <button type="button" class="dict-filter" data-audio-page="1" ${audioPage >= pageCount - 1 ? "disabled" : ""}>Suivants</button>
+        </div>
+      </div>`;
+    container.querySelectorAll("[data-audio-page]").forEach((button) => {
+      button.addEventListener("click", () => {
+        audioPage = Math.max(0, Math.min(pageCount - 1, audioPage + Number(button.dataset.audioPage)));
+        renderDictResults();
+      });
+    });
     return;
   }
 
