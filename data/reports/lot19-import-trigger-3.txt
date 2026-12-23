@@ -1,1 +1,1 @@
-Déclencheur final de reprise contrôlée du lot audio #19.
+Déclencheur de reprise contrôlée du lot audio #19 — reconstruction depuis le main courant.
