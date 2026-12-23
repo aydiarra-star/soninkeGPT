@@ -30,13 +30,13 @@ const englishFallbackEnd = js.indexOf('async function generateConversationRespon
 assert(englishFallbackStart >= 0 && englishFallbackEnd > englishFallbackStart,
   'Le repli anglais local doit être défini avant le moteur conversationnel');
 const englishFallbackSource = js.slice(englishFallbackStart, englishFallbackEnd);
-assert.match(englishFallbackSource, /entry\\.english/,
+assert.match(englishFallbackSource, /entry\.english/,
   'Le repli doit lire un champ anglais explicite');
-assert.match(englishFallbackSource, /valid\\|approve\\|confirm/,
+assert.match(englishFallbackSource, /valid|approve|confirm/,
   'Le repli doit exiger un statut confirmé');
 assert(!englishFallbackSource.includes('exemple_original') && !englishFallbackSource.includes('source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
-assert.match(js, /buildEnglishLocalFallback\\(message\\)/,
+assert.match(js, /buildEnglishLocalFallback\(message\)/,
   'Le mode anglais doit tenter le dictionnaire local après échec du service distant');
 assert(js.includes("I won't guess a translation"),
   'En absence de donnée anglaise confirmée, le mode anglais doit expliquer qu’aucune traduction ne sera inventée');
