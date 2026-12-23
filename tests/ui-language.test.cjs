@@ -24,7 +24,7 @@ function boot(saved = "fr") {
   const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
   const doc = {
     documentElement: { lang: "fr" },
-    getElementById: (id) => id === "response-language" ? select : null,
+    getElementById: (id) => id === "response-language" ? select : id === "message-input" ? messageInput : null,
     querySelectorAll(selector) {
       if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation];
       if (selector === "[data-i18n]") return [nav, welcome, settings, academy];
