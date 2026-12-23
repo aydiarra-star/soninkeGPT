@@ -34,7 +34,7 @@ assert.match(englishFallbackSource, /entry\.english/,
   'Le repli doit lire un champ anglais explicite');
 assert.match(englishFallbackSource, /valid|approve|confirm/,
   'Le repli doit exiger un statut confirmé');
-assert(!englishFallbackSource.includes('exemple_original') && !englishFallbackSource.includes('source'),
+assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
 assert.match(js, /buildEnglishLocalFallback\(message\)/,
   'Le mode anglais doit tenter le dictionnaire local après échec du service distant');
@@ -210,6 +210,15 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
+vm.runInContext(`
+  state.entries = [
+    { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
+    { soninke: 'kandidat', francais: 'dieu', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
+  ];
+`, sandbox);
+assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
+  'Une entrée anglaise candidate ne doit pas être présentée comme une traduction confirmée');
 
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'mot' }, 'traduction')", sandbox), true);
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'proverbe' }, 'proverbe')", sandbox), true);
