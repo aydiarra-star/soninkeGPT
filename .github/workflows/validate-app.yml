@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - "app.js"
+      - "ui-language.js"
+      - "tests/ui-language.test.cjs"
       - "index.html"
       - "voice-config.js"
       - "academy.js"
@@ -63,6 +65,8 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "ui-language.js"
+      - "tests/ui-language.test.cjs"
       - "index.html"
       - "voice-config.js"
       - "academy.js"
@@ -101,6 +105,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check ui-language.js
+          node --check tests/ui-language.test.cjs
           node --check voice-config.js
           node --check academy.js
           node --check academy-level-registry.js
@@ -125,6 +131,7 @@ jobs:
           node tests/grammar-query-guardrails.test.cjs
           node tests/public-response-privacy.test.cjs
           node tests/ui.test.cjs
+          node tests/ui-language.test.cjs
           node tests/academy.test.cjs
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus

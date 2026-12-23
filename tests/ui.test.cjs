@@ -32,6 +32,10 @@ assert(js.includes('soninkegpt_response_language'), 'La préférence linguistiqu
 assert(js.includes('response_language: responseLanguage'), 'La langue doit être transmise à l’API');
 assert(js.includes('&& responseLanguage !== "en"'), 'Le mode anglais doit traiter aussi les requêtes courtes');
 
+assert(html.includes('src="ui-language.js'), 'Le module de langue de l’interface doit être chargé');
+assert(html.includes('data-i18n="nav.voice"'), 'Les libellés de navigation doivent être traduisibles');
+assert(html.includes('data-i18n-placeholder="search.placeholder"'), 'Le champ de recherche doit être traduisible');
+
 // 1. Page d'accueil épurée (#welcome-screen)
 const welcomeScreen = extractElementById(html, 'welcome-screen');
 assert(welcomeScreen, '#welcome-screen must exist');
