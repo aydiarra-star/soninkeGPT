@@ -56,6 +56,20 @@ jobs:
           python -m pip install torch
       - name: Indexer les audios existants sans les remplacer
         run: python scripts/generate_voice.py
+      - name: Photographier les fichiers audio déjà présents
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          files = sorted(Path("audio/generated").glob("*.wav"))
+          snapshot = {}
+          for path in files:
+              snapshot[str(path)] = hashlib.sha256(path.read_bytes()).hexdigest()
+          Path("${{ runner.temp }}/soninke-audio-before.json").write_text(
+              json.dumps(snapshot, ensure_ascii=False, indent=2), encoding="utf-8"
+          )
+          print(f"{len(snapshot)} fichiers préexistants consignés.")
+          PY
       - name: Générer les mots manquants avec la voix de référence
         run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit || '200' }}"
       - name: Supprimer la copie temporaire de référence
@@ -65,24 +79,36 @@ jobs:
         if: always()
         run: |
           python - <<'PY'
-          import json, wave
+          import hashlib, json, wave
           from pathlib import Path
           root = Path(".")
-          manifest = json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
-          generated = []
+          snapshot_path = Path("${{ runner.temp }}/soninke-audio-before.json")
+          if not snapshot_path.is_file():
+              raise SystemExit("Snapshot des fichiers préexistants absent : lot non empaqueté.")
+          before = json.loads(snapshot_path.read_text(encoding="utf-8"))
+          manifest_path = Path("data/voice-memory.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          entries_by_url = {
+              item.get("url"): item for item in manifest.get("audio", [])
+              if item.get("url")
+          }
+          changed = []
           bad = []
-          for item in manifest.get("audio", []):
-              if item.get("kind") not in ("voice_clone_unreviewed", "voice_clone_validated"):
+          for path in sorted(Path("audio/generated").glob("*.wav")):
+              rel = str(path)
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if before.get(rel) == digest:
                   continue
-              p = root / item.get("url", "")
-              if not p.is_file():
+              item = entries_by_url.get(rel)
+              if not item:
+                  bad.append(f"{rel}: audio nouveau/modifié absent du manifeste")
                   continue
               try:
-                  with wave.open(str(p), "rb") as w:
+                  with wave.open(str(path), "rb") as w:
                       if w.getnframes() < 1 or w.getframerate() < 1:
                           raise ValueError("WAV vide")
                       if w.getcomptype() != "NONE":
-                          raise ValueError("WAV compressé non pris en charge pour le contrôle")
+                          raise ValueError("WAV compressé non pris en charge")
                       raw = w.readframes(w.getnframes())
                       if not raw:
                           raise ValueError("WAV sans données audio")
@@ -95,23 +121,45 @@ jobs:
                           if sys.byteorder != "little":
                               samples.byteswap()
                           if not any(samples):
-                              raise ValueError("WAV silencieux : échantillons PCM tous nuls")
+                              raise ValueError("WAV silencieux")
                       elif width == 1:
                           if not any(sample != 128 for sample in raw):
-                              raise ValueError("WAV silencieux : échantillons PCM tous nuls")
+                              raise ValueError("WAV silencieux")
                       elif not any(raw):
-                          raise ValueError("WAV silencieux : échantillons PCM tous nuls")
-                  generated.append((item.get("text", ""), str(p)))
-              except Exception as e:
-                  bad.append(f"{p}: {e}")
-          print(f"Audios générés/indexés: {len(generated)}; WAV invalides: {len(bad)}")
-          for e in bad: print("ERREUR:", e)
-          Path("review-bundle").mkdir(exist_ok=True)
-          Path("review-bundle/voice-memory.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          if bad: raise SystemExit(1)
+                          raise ValueError("WAV silencieux")
+                  changed.append(item)
+              except Exception as exc:
+                  bad.append(f"{rel}: {exc}")
+          print(f"Nouveaux ou régénérés : {len(changed)} ; WAV invalides : {len(bad)}")
+          for error in bad:
+              print("ERREUR:", error)
+          if bad:
+              raise SystemExit(1)
+          if not changed:
+              raise SystemExit("Aucun nouveau WAV détecté : aucun lot d'écoute à publier.")
+          review = {
+              "model": manifest.get("model"),
+              "references": manifest.get("references", []),
+              "audio": changed,
+              "note": "Uniquement les WAV créés ou régénérés pendant cette exécution. Écoute humaine obligatoire ; aucun audio n'est validé automatiquement."
+          }
+          bundle = Path("review-bundle")
+          (bundle / "audio/generated").mkdir(parents=True, exist_ok=True)
+          (bundle / "voice-memory-review.json").write_text(
+              json.dumps(review, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+          )
+          for item in changed:
+              source = root / item["url"]
+              target = bundle / item["url"]
+              target.parent.mkdir(parents=True, exist_ok=True)
+              target.write_bytes(source.read_bytes())
+          (bundle / "BATCH.txt").write_text(
+              f"Fichiers audio distincts : {len(changed)}\\n"
+              "Ce dossier contient uniquement les fichiers créés ou régénérés pendant ce workflow.\\n"
+              "Aucun audio n'est considéré validé avant écoute et confirmation humaine.\\n",
+              encoding="utf-8"
+          )
           PY
-          mkdir -p review-bundle/audio/generated
-          find audio/generated -maxdepth 1 -type f -name '*.wav' ! -name 'reference.wav' -exec cp {} review-bundle/audio/generated/ \;
           if [ -f data/voice-generation-errors.csv ]; then cp data/voice-generation-errors.csv review-bundle/; fi
       - name: Publier l'artefact pour validation humaine
         if: always()
