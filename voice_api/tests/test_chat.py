@@ -20,10 +20,24 @@ class ChatEndpointTests(unittest.TestCase):
         }).encode("utf-8")
         return response
 
-    def test_chat_returns_503_without_groq_key_even_if_openai_key_exists(self):
-        with patch.dict(os.environ, {"OPENAI_API_KEY": "must-not-be-used"}, clear=True):
-            response = self.client.post("/api/chat", json={"message": "Bonjour"})
-        self.assertEqual(response.status_code, 503)
+    def test_chat_uses_openai_when_groq_key_is_missing(self):
+        with patch.dict(os.environ, {"OPENAI_API_KEY": "test-openai-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("English answer.")
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "Ma femme est partie au marché", "response_language": "en"},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], "English answer.")
+        self.assertEqual(response.json()["provider_used"], "openai")
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, "https://api.openai.com/v1/chat/completions")
+        self.assertEqual(request.get_header("Authorization"), "Bearer test-openai-key")
+        body = json.loads(request.data.decode("utf-8"))
+        self.assertIn("RESPONSE LANGUAGE: Answer in clear, natural English", body["messages"][0]["content"])
+        self.assertIn("If the user writes in French", body["messages"][0]["content"])
+        self.assertEqual(body["messages"][-1]["content"], "Ma femme est partie au marché")
 
     def test_chat_uses_groq_and_passes_corpus_context(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
@@ -77,15 +91,27 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Statut: validé", system_prompt)
         self.assertIn("N'invente pas", system_prompt)
 
-    def test_chat_does_not_fall_back_to_openai_when_groq_fails(self):
+    def test_chat_falls_back_to_openai_when_groq_rejects_its_key(self):
         with patch.dict(
             os.environ,
-            {"GROQ_API_KEY": "test-groq-key", "OPENAI_API_KEY": "must-not-be-used"},
+            {"GROQ_API_KEY": "invalid-groq-key", "OPENAI_API_KEY": "test-openai-key"},
             clear=True,
-        ), patch("main.urllib.request.urlopen", side_effect=RuntimeError("Groq unavailable")) as urlopen:
-            response = self.client.post("/api/chat", json={"message": "Bonjour"})
-        self.assertEqual(response.status_code, 503)
-        self.assertEqual(urlopen.call_count, 1)
+        ), patch(
+            "main.urllib.request.urlopen",
+            side_effect=[RuntimeError("Groq 401 invalid key"), self.groq_response("English answer.")],
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "Ma femme est partie au marché", "response_language": "en"},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], "English answer.")
+        self.assertEqual(response.json()["provider_used"], "openai")
+        self.assertEqual(urlopen.call_count, 2)
+        self.assertEqual(
+            urlopen.call_args_list[1].args[0].full_url,
+            "https://api.openai.com/v1/chat/completions",
+        )
 
     def test_web_search_stays_disabled_during_free_phase_even_with_tavily_key(self):
         with patch.dict(
