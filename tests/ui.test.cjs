@@ -220,6 +220,18 @@ assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xar
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
   'Une entrée anglaise candidate ne doit pas être présentée comme une traduction confirmée');
 
+// Les équivalences explicitement validées doivent être chargées depuis le lexique actif.
+const activeEnglishLexiconText = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
+const activeEnglishRows = vm.runInContext(`parseCSV(${JSON.stringify(activeEnglishLexiconText)}, ';')`, sandbox);
+vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + ';', sandbox);
+assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /sire/);
+assert.match(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), /Alla/);
+assert.doesNotMatch(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /bo/);
+assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').english, 'good');
+assert.equal(activeEnglishRows.find(row => row.soninke === 'Alla').english, 'God');
+assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').variantes, '',
+  'La validation anglaise ne doit pas être enregistrée comme variante orthographique');
+
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'mot' }, 'traduction')", sandbox), true);
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'proverbe' }, 'proverbe')", sandbox), true);
 assert.equal(vm.runInContext("matchesFavoriteFilter({ type: 'histoire' }, 'histoire')", sandbox), true);
