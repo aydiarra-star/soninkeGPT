@@ -228,6 +228,22 @@ def chat(request: ChatRequest):
         raise HTTPException(status_code=503, detail="Aucun fournisseur n’a pu répondre. Vérifiez les clés API et quotas dans Render.")
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
+    warning_parts = []
+    if not context_block:
+        warning_parts.append(
+            "No local lexical context was provided; Soninke forms are not considered validated."
+            if request.response_language == "en"
+            else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées."
+        )
+    if search_warning:
+        english_warnings = {
+            "Recherche Web désactivée pendant la phase gratuite.": "Web search is disabled during the free phase.",
+            "La vérification externe a échoué ; les faits doivent être présentés avec prudence.": "External verification failed; facts should be presented cautiously.",
+            "Recherche Web non configurée : ajoutez TAVILY_API_KEY ou BRAVE_SEARCH_API_KEY dans Render.": "Web search is not configured; add a search provider key to Render.",
+            "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence.": "No external verification succeeded; present facts cautiously.",
+        }
+        warning_parts.append(english_warnings.get(search_warning, search_warning) if request.response_language == "en" else search_warning)
+
     return {
         "answer": answer,
         "mode": request.mode,
@@ -235,8 +251,8 @@ def chat(request: ChatRequest):
         "web_search_enabled": web_search_enabled,
         "provider_used": provider_used,
         "corpus_context_used": bool(context_block),
-        "degraded": bool(failures or search_warning),
-        "warning": " ".join(part for part in [None if context_block else "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées.", search_warning] if part),
+        "degraded": bool(failures or search_warning or not context_block),
+        "warning": " ".join(warning_parts),
     }
 
 

@@ -4046,13 +4046,16 @@ async function generateConversationResponse(message, conversation) {
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
-    if (payload.warning) answer += "\n\n*Précaution : " + String(payload.warning) + "*";
+    if (payload.warning) {
+      const warningLabel = responseLanguage === "en" ? "Caution" : "Précaution";
+      answer += "\n\n*" + warningLabel + ": " + String(payload.warning) + "*";
+    }
     return answer;
   } catch {
-    const fallbackNotice = responseLanguage === "en"
-      ? "*The English response service is temporarily unavailable; the local French response is shown instead.*"
-      : "*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
-    return localResponse + "\n\n" + fallbackNotice;
+    if (responseLanguage === "en") {
+      return "*The English response service is temporarily unavailable. Please try again later.*";
+    }
+    return localResponse + "\n\n*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*";
   }
 }
 

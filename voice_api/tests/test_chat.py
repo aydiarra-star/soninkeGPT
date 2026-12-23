@@ -113,6 +113,29 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertFalse(response.json()["corpus_context_used"])
         self.assertIsNotNone(response.json()["warning"])
 
+    def test_english_response_localizes_missing_context_warning(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("Careful English explanation.")
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "Explain this word", "response_language": "en"},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("No local lexical context was provided", response.json()["warning"])
+        self.assertNotIn("Aucun contexte lexical", response.json()["warning"])
+
+    def test_english_web_search_warning_is_localized(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("A careful answer.")
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={"message": "History", "mode": "culture_history", "response_language": "en", "web_search": True},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("Web search is disabled during the free phase", response.json()["warning"])
+
     def test_chat_rejects_unknown_mode_and_oversized_message(self):
         bad_mode = self.client.post("/api/chat", json={"message": "Test", "mode": "magic"})
         long_message = self.client.post("/api/chat", json={"message": "x" * 4001})
