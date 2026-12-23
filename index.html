@@ -433,8 +433,8 @@
   <div class="modal modal-wide academy-modal" role="dialog" aria-modal="true" aria-labelledby="academy-title" tabindex="-1">
     <div class="modal-header">
       <div>
-        <h3 id="academy-title">Académie Soninké</h3>
-        <p class="setting-info">Apprendre progressivement avec les formes et les audios du corpus.</p>
+        <h3 id="academy-title" data-i18n="academy.title">Académie Soninké</h3>
+        <p class="setting-info" data-i18n="academy.intro">Apprendre progressivement avec les formes et les audios du corpus.</p>
       </div>
       <button type="button" class="modal-close" id="academy-close" aria-label="Fermer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -442,31 +442,31 @@
     </div>
     <div class="modal-body academy-body">
       <section class="academy-progress" aria-live="polite">
-        <div class="academy-progress-head"><strong>Ma progression</strong><span id="academy-progress-label">0 leçon terminée</span></div>
+        <div class="academy-progress-head"><strong data-i18n="academy.progress">Ma progression</strong><span id="academy-progress-label">0 leçon terminée</span></div>
         <div class="academy-progress-track"><span id="academy-progress-bar"></span></div>
       </section>
-      <div class="academy-levels" role="group" aria-label="Niveau du parcours">
-        <button type="button" class="academy-level active" data-academy-level="debutant">Débutant</button>
-        <button type="button" class="academy-level" data-academy-level="elementaire">Élémentaire</button>
-        <button type="button" class="academy-level" data-academy-level="intermediaire">Intermédiaire</button>
-        <button type="button" class="academy-level" data-academy-level="avance">Avancé</button>
-        <button type="button" class="academy-level" data-academy-level="maitrise">Maîtrise</button>
+      <div class="academy-levels" role="group" aria-label="Niveau du parcours" data-i18n-aria-label="academy.levelLabel">
+        <button type="button" class="academy-level active" data-academy-level="debutant" data-i18n="academy.beginner">Débutant</button>
+        <button type="button" class="academy-level" data-academy-level="elementaire" data-i18n="academy.elementary">Élémentaire</button>
+        <button type="button" class="academy-level" data-academy-level="intermediaire" data-i18n="academy.intermediate">Intermédiaire</button>
+        <button type="button" class="academy-level" data-academy-level="avance" data-i18n="academy.advanced">Avancé</button>
+        <button type="button" class="academy-level" data-academy-level="maitrise" data-i18n="academy.mastery">Maîtrise</button>
       </div>
-      <p class="academy-note" id="academy-note">Les étapes suivent les catégories grammaticales et la complexité des expressions attestées. La progression reste provisoire jusqu’à validation par le référent linguistique.</p>
+      <p class="academy-note" id="academy-note" data-i18n="academy.note">Les étapes suivent les catégories grammaticales et la complexité des expressions attestées. La progression reste provisoire jusqu’à validation par le référent linguistique.</p>
       <div id="academy-lessons" class="academy-lessons">
         <p class="setting-info">Chargement du corpus…</p>
       </div>
       <div class="academy-pagination">
-        <button type="button" id="academy-prev" class="btn-secondary" disabled>Précédent</button>
-        <span id="academy-page-label" class="setting-info">Leçon 1</span>
-        <button type="button" id="academy-next" class="btn-secondary">Suivant</button>
+        <button type="button" id="academy-prev" class="btn-secondary" disabled data-i18n="academy.previous">Précédent</button>
+        <span id="academy-page-label" class="setting-info" data-i18n="academy.lesson">Leçon 1</span>
+        <button type="button" id="academy-next" class="btn-secondary" data-i18n="academy.next">Suivant</button>
       </div>
       <section id="academy-quiz" class="academy-quiz" hidden>
-        <div class="academy-quiz-head"><strong>Vérifier mes acquis</strong><span id="academy-quiz-step"></span></div>
+        <div class="academy-quiz-head"><strong data-i18n="academy.checkProgress">Vérifier mes acquis</strong><span id="academy-quiz-step"></span></div>
         <p id="academy-quiz-question"></p>
         <div id="academy-quiz-options" class="academy-quiz-options"></div>
         <p id="academy-quiz-feedback" class="academy-quiz-feedback" aria-live="polite"></p>
-        <button type="button" class="btn-secondary" id="academy-quiz-next" disabled>Question suivante</button>
+        <button type="button" class="btn-secondary" id="academy-quiz-next" disabled data-i18n="academy.nextQuestion">Question suivante</button>
       </section>
     </div>
   </div>
@@ -476,27 +476,27 @@
 <div class="modal-overlay" id="settings-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Paramètres">
     <div class="modal-header">
-      <h3>Paramètres</h3>
+      <h3 data-i18n="settings.title">Paramètres</h3>
       <button type="button" class="modal-close" id="settings-close" aria-label="Fermer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
       </button>
     </div>
     <div class="modal-body">
       <div class="setting-group">
-        <label id="level-label">Niveau d'apprentissage</label>
+        <label id="level-label" data-i18n="settings.learningLevel">Niveau d'apprentissage</label>
         <div class="theme-options" role="radiogroup" aria-labelledby="level-label">
-          <button type="button" class="theme-option level-option active" data-level="debutant" role="radio" aria-checked="true">Débutant</button>
-          <button type="button" class="theme-option level-option" data-level="intermediaire" role="radio" aria-checked="false">Intermédiaire</button>
-          <button type="button" class="theme-option level-option" data-level="avance" role="radio" aria-checked="false">Avancé</button>
+          <button type="button" class="theme-option level-option active" data-level="debutant" role="radio" aria-checked="true" data-i18n="settings.beginner">Débutant</button>
+          <button type="button" class="theme-option level-option" data-level="intermediaire" role="radio" aria-checked="false" data-i18n="academy.intermediate">Intermédiaire</button>
+          <button type="button" class="theme-option level-option" data-level="avance" role="radio" aria-checked="false" data-i18n="academy.advanced">Avancé</button>
         </div>
         <p class="setting-info setting-voice-note" id="settings-level-info">Traductions complètes, phrases courtes et écoute guidée.</p>
       </div>
       <div class="setting-group">
-        <label>Voix et audio</label>
+        <label data-i18n="settings.voiceAudio">Voix et audio</label>
         <div class="setting-row">
           <div>
-            <strong class="setting-row-title">Lecture vocale automatique</strong>
-            <p class="setting-info">Lire automatiquement les formes soninké des réponses avec la voix de référence.</p>
+            <strong class="setting-row-title" data-i18n="settings.autoVoice">Lecture vocale automatique</strong>
+            <p class="setting-info" data-i18n="settings.autoVoiceDesc">Lire automatiquement les formes soninké des réponses avec la voix de référence.</p>
           </div>
           <button type="button" class="switch" id="voice-replies-switch" role="switch" aria-checked="false" aria-label="Lecture vocale automatique">
             <span class="switch-thumb"></span>
@@ -508,30 +508,30 @@
             Tester la voix de référence
           </button>
         </div>
-        <p class="setting-info setting-voice-note" id="reference-voice-info">Tous les contenus audio passent par la voix de référence du corpus. Aucune voix de synthèse du navigateur n'est utilisée.</p>
+        <p class="setting-info setting-voice-note" id="reference-voice-info" data-i18n="settings.referenceVoiceInfo">Tous les contenus audio passent par la voix de référence du corpus. Aucune voix de synthèse du navigateur n'est utilisée.</p>
       </div>
       <div class="setting-group">
-        <label>Apparence</label>
+        <label data-i18n="settings.appearance">Apparence</label>
         <div class="theme-options">
-          <button type="button" class="theme-option" data-theme="light">Clair</button>
-          <button type="button" class="theme-option" data-theme="dark">Sombre</button>
-          <button type="button" class="theme-option" data-theme="auto">Système</button>
+          <button type="button" class="theme-option" data-theme="light" data-i18n="settings.light">Clair</button>
+          <button type="button" class="theme-option" data-theme="dark" data-i18n="settings.dark">Sombre</button>
+          <button type="button" class="theme-option" data-theme="auto" data-i18n="settings.system">Système</button>
         </div>
       </div>
       <div class="setting-group">
-        <label>Données</label>
+        <label data-i18n="settings.data">Données</label>
         <div class="setting-row">
-          <p class="setting-info">Les conversations et les favoris restent sur cet appareil.</p>
-          <button type="button" class="danger-btn" id="clear-all-data" style="width:auto;padding:8px 14px">Effacer</button>
+          <p class="setting-info" data-i18n="settings.localData">Les conversations et les favoris restent sur cet appareil.</p>
+          <button type="button" class="danger-btn" id="clear-all-data" style="width:auto;padding:8px 14px" data-i18n="settings.clear">Effacer</button>
         </div>
       </div>
       <div class="setting-group">
-        <label>Qualité linguistique</label>
-        <p class="setting-info">SoninkeGPT n'affiche que des formes attestées dans le corpus soninké. Une forme non vérifiée est signalée comme telle, jamais inventée. Les formes issues d'autres langues sont écartées.</p>
+        <label data-i18n="settings.languageQuality">Qualité linguistique</label>
+        <p class="setting-info" data-i18n="settings.languageQualityDesc">SoninkeGPT n'affiche que des formes attestées dans le corpus soninké. Une forme non vérifiée est signalée comme telle, jamais inventée. Les formes issues d'autres langues sont écartées.</p>
       </div>
       <div class="setting-group">
-        <label>À propos</label>
-        <p class="setting-info">SoninkeGPT est un projet communautaire dédié à la préservation et à la transmission de la langue soninké. Le corpus rassemble <strong id="about-count">—</strong> entrées lexicales et <strong id="about-audio-count">—</strong> enregistrements audio de référence.</p>
+        <label data-i18n="settings.about">À propos</label>
+        <p class="setting-info" data-i18n="settings.aboutDesc">SoninkeGPT est un projet communautaire dédié à la préservation et à la transmission de la langue soninké. Le corpus rassemble <strong id="about-count">—</strong> entrées lexicales et <strong id="about-audio-count">—</strong> enregistrements audio de référence.</p>
       </div>
       <!-- Les ressources internes et la provenance ne sont pas exposées dans l'interface publique. -->
     </div>
@@ -567,7 +567,7 @@
 </div>
 
 <script src="voice-config.js?v=20261024-voice-api" defer></script>
-  <script src="ui-language.js?v=20261223-core-ui-1" defer></script>
+  <script src="ui-language.js?v=20261223-settings-academy-1" defer></script>
   <script src="app.js?v=20261221-mobile-startup-1" defer></script>
   <script src="academy-level-registry.js?v=20261222-level-registry-1" defer></script>
   <script src="academy.js?v=20261221-academy-runtime-3" defer></script>
