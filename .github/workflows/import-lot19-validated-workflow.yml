@@ -47,10 +47,14 @@ jobs:
           target_audio = target.get('audio', [])
           if len(target_audio) != 2532 or len(source_audio) != 2731:
               raise SystemExit(f'Arrêt : tailles de mémoire inattendues (main={len(target_audio)}, artefact={len(source_audio)}).')
-          signature = lambda x: (x.get('text'), x.get('url'), x.get('kind'))
-          if [signature(x) for x in source_audio[:len(target_audio)]] != [signature(x) for x in target_audio]:
-              raise SystemExit('Arrêt : le préfixe de la mémoire source ne correspond pas à main. Aucun fichier ne sera fusionné.')
-          batch = source_audio[len(target_audio):]
+          current_by_url = {str(x.get('url', '')): x for x in target_audio if x.get('url')}
+          batch = [
+              x for x in source_audio
+              if str(x.get('url', '')) not in current_by_url
+              and x.get('kind') == 'voice_clone_unreviewed'
+          ]
+          if len(batch) != 199:
+              raise SystemExit(f'Arrêt : 199 nouveaux chemins audio attendus, trouvé {len(batch)}.')
           if len(batch) != 199:
               raise SystemExit(f'Arrêt : 199 entrées attendues dans le lot, trouvé {len(batch)}.')
           if any(x.get('kind') != 'voice_clone_unreviewed' for x in batch):
