@@ -45,7 +45,6 @@
     "academy.mastery": "Mastery",
     "academy.note": "Lessons follow grammatical categories and the complexity of attested expressions. Progress remains provisional until reviewed by the language reference.",
     "academy.previous": "Previous",
-    "academy.lesson": "Lesson 1",
     "academy.next": "Next",
     "academy.checkProgress": "Check what I've learned",
     "academy.nextQuestion": "Next question",
