@@ -35889,6 +35889,13 @@
       "validation_batch": "audio-lot-21-2026-12-24",
       "validation_date": "2026-12-24",
       "validated_by": "référent linguistique SoninkeGPT"
+    },
+    {
+      "text": "xaña",
+      "source": "data/candidates/lot-l57-l70-2026-12-19.csv",
+      "francais": "Chasser (du gibier)",
+      "url": "audio/generated/37a1d25fee1f75643621d978.wav",
+      "kind": "voice_clone_unreviewed"
     }
   ],
   "pending": [
