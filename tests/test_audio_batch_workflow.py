@@ -25,7 +25,7 @@ class AudioBatchWorkflowTests(unittest.TestCase):
             '  push:\n    branches:\n      - main\n    paths:\n      - "data/reports/lot22-audio-batch-request.json"',
             self.content,
         )
-        self.assertIn("--limit \"\${{ inputs.batch_limit || '200' }}\"", self.content)
+        self.assertIn('--limit "${' + "{ inputs.batch_limit || '200' }}", self.content)
         self.assertIn("--validated-queue data/source/audio-lot-22-validated-queue.csv", self.content)
 
     def test_review_bundle_contains_only_new_or_modified_wavs(self):
