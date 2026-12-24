@@ -3,7 +3,6 @@
 from __future__ import annotations
 import csv
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +50,7 @@ def main() -> None:
         assert field in intake_header, f"Missing intake field: {field}"
 
     tracking = TRACKING.read_text(encoding="utf-8")
-    ids = re.findall(r"^- \\[ \\] ([NV]-[0-9]{2}) — non collecté$", tracking, re.M)
+    ids = [line[len("- [ ] "):].split(" —", 1)[0] for line in tracking.splitlines() if line.startswith("- [ ] ")]
     expected_ids = [f"N-{i:02d}" for i in range(1, 19)] + [f"V-{i:02d}" for i in range(1, 30)]
     assert ids == expected_ids, f"Tracking IDs mismatch: got {len(ids)}, expected 47"
 
