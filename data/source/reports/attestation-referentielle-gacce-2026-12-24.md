@@ -1,25 +1,24 @@
 # Attestation référentielle — gàccê
 
 Date : 24 décembre 2026  
-Périmètre : conservation d'une forme et de son sens explicitement confirmés par le référent linguistique.
+Périmètre : conservation d'une forme et de ses sens successivement confirmés par le référent linguistique.
 
-## Donnée confirmée
+## Donnée confirmée par le référent
 
 - Forme : `gàccê`
 - Sens confirmé lors de la validation ultérieure : « honte ».
 - Une validation antérieure de la liste des 18 noms avait donné « respect » pour la même forme. Les deux confirmations sont conservées sans prétendre qu’il s’agit nécessairement d’un seul sens.
 - Nature de la validation : confirmation directe du référent dans la conversation du 24 décembre 2026.
-- Statut : forme et validations intégrées au lexique actif dans la PR de réintégration #254 ; la glose active est « honte ».
+- Statut : validation utilisateur conservée dans le registre d'attestations ; **hors lexique actif**. Cette validation ne vaut ni corroboration indépendante ni preuve d'autorisation commerciale.
 
 ## Rapprochement à ne pas automatiser
 
-Le lexique actif contient déjà `SNK-LEX-2282;gace;honte, déshonneur, conscience mauvaise;nom`.
-La proximité sémantique est forte, mais la graphie `gàccê` comporte des marques vocaliques distinctives. Cette attestation ne tranche pas si `gàccê` est une variante régionale, une forme tonale/orthographique de `gace`, ou une entrée distincte. Ne pas remplacer, fusionner ou supprimer l'une des formes sans arbitrage explicite.
+Le lexique actif contient déjà `SNK-LEX-2282;gace;honte, déshonneur, conscience mauvaise;nom`. La proximité sémantique ne suffit pas à déclarer `gàccê` variante de `gace`, ni à fusionner les formes. Ne pas remplacer, fusionner ou supprimer l'une des formes sans enquête et arbitrage explicites.
 
 ## Garde-fous
 
-- L’entrée active `gàccê` est conservée séparément de `gace`; aucune fusion orthographique n’est opérée.
+- Les deux confirmations successives (« respect » puis « honte ») sont conservées séparément.
+- La forme `gàccê` est conservée dans le registre de validation utilisateur, pas dans le lexique actif.
 - Aucune attestation indépendante ou source documentaire tierce n'est revendiquée.
-- Aucune licence tierce n'est revendiquée.
+- Aucun droit commercial n'est présumé ; provenance documentaire et droits doivent être clarifiés avant toute promotion.
 - Aucun audio n'est généré, modifié ou marqué comme validé.
-- Les deux validations successives sont conservées pour une revue sémantique ultérieure.
