@@ -35895,7 +35895,10 @@
       "source": "data/candidates/lot-l57-l70-2026-12-19.csv",
       "francais": "Chasser (du gibier)",
       "url": "audio/generated/37a1d25fee1f75643621d978.wav",
-      "kind": "voice_clone_unreviewed"
+      "kind": "voice_clone_validated",
+      "validation_status": "validated_by_referent",
+      "validation_date": "2026-12-24",
+      "validation_note": "Écoute humaine et validation explicite du référent le 24-12-2026."
     }
   ],
   "pending": [
