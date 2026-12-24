@@ -584,9 +584,8 @@ function registerAudioOrtho(key, info) {
 }
 
 function normalizeWord(value) {
+  // Le tilde de ñ est simplifié en n ; la lettre ɲ reste une lettre distincte.
   return String(value || "")
-    .replace(/ñ/g, "ɲ")
-    .replace(/Ñ/g, "ɲ")
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .replace(/[’‘]/g, "'")
@@ -606,7 +605,7 @@ function normalizeLexicalKey(value) {
     .toLocaleLowerCase("fr");
 }
 
-// Normalisation orthographique & phonétique du soninké (relie kh↔x, ou↔u, ñ/gn/ny↔ɲ, dj↔j, tch↔c)
+// Normalisation orthographique & phonétique : kh↔x, ou↔u, gn/ny↔ɲ, dj↔j, tch↔c. ñ reste distinct.
 function normalizeSoninkeOrtho(value) {
   return normalizeAudioKey(value)
     .replace(/kh/g, "x")
