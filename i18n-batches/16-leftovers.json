@@ -247,6 +247,24 @@
         "Une culture vivante au village et dans la diaspora",
         "A living culture in the village and the diaspora"
       ]
+    },
+    "academy": {
+      "academy.phonetics_an": [
+        "âne",
+        "donkey"
+      ],
+      "academy.phonetics_mother": [
+        "mère",
+        "mother"
+      ],
+      "academy.phonetics_next_year": [
+        "l’an prochain",
+        "next year"
+      ],
+      "academy.phonetics_eye": [
+        "œil",
+        "eye"
+      ]
     }
   }
 }
