@@ -32,8 +32,27 @@ EXPECTED = {
     "télénnó": "Devenir droit",
     "tólónqó": "Broyer",
     "tórómí": "Tordre",
-    "gàccê": "Honte",
+    "gàccê": "Respect ; honte (deux validations explicites successives à conserver)",
+    "gìkkê": "Piquet",
+    "gòppê": "Épervier",
+    "hàarê": "Envoyé, prophète, message",
+    "hàllê": "Fil de coton",
+    "hànkâ": "Force, pouvoir, autorités",
+    "hànnê": "Fleuve",
+    "hàrâ": "Bas-fond inondable",
+    "hèenê": "Crème du lait",
+    "hìitê": "Teigne",
+    "hìnkû": "Cécité",
+    "hòndê": "Bouillie de granulés de farine de mil",
+    "hùlê": "Flûte",
+    "hùnê": "Jumeau",
+    "hùrê": "Cadavre, défunt",
+    "hûtô": "Couscous",
+    "hùttê": "Transpiration",
+    "hùuñê": "Insecte",
 }
+
+VERBS = set(EXPECTED) - {"gàccê", "gìkkê", "gòppê", "hàarê", "hàllê", "hànkâ", "hànnê", "hàrâ", "hèenê", "hìitê", "hìnkû", "hòndê", "hùlê", "hùnê", "hùrê", "hûtô", "hùttê", "hùuñê"}
 
 class TestValidatedLexiconReintegration(unittest.TestCase):
     def test_all_owner_confirmed_forms_are_active_and_searchable_source(self):
@@ -49,8 +68,8 @@ class TestValidatedLexiconReintegration(unittest.TestCase):
             row = matches[0]
             self.assertEqual(row["francais"], gloss, form)
             self.assertEqual(row["statut"], "valide_par_referent_linguistique", form)
-            self.assertEqual(row["categorie"], "nom" if form == "gàccê" else "verbe", form)
-        self.assertEqual(len(EXPECTED), 30)
+            self.assertEqual(row["categorie"], "verbe" if form in VERBS else "nom", form)
+        self.assertEqual(len(EXPECTED), 47)
 
     def test_gacce_is_not_merged_with_gace(self):
         with Path("data/source/lexique-soninke-fr-base.csv").open(encoding="utf-8-sig", newline="") as handle:
