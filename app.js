@@ -255,11 +255,17 @@ function hasExplicitToneMark(value) {
     .some((character) => toneMarks.has(character.codePointAt(0)));
 }
 
+function normalizeLegacyNyaSearchKey(value) {
+  // Alias de recherche historique uniquement ; l'index lexical et l'audio gardent les graphies distinctes.
+  return normalizeWord(String(value || "").replace(/[ñÑ]/g, "ɲ"));
+}
+
 function matchesSoninkeForm(candidate, query) {
   if (hasExplicitToneMark(query)) {
     return normalizeLexicalKey(candidate) === normalizeLexicalKey(query);
   }
-  return normalizeWord(candidate) === normalizeWord(query);
+  return normalizeWord(candidate) === normalizeWord(query) ||
+    normalizeLegacyNyaSearchKey(candidate) === normalizeLegacyNyaSearchKey(query);
 }
 
 function buildAttestationIndexes() {
