@@ -383,7 +383,7 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
                 writer.writerow(["soninke", "erreur"])
                 writer.writerows(failures)
             print(f"{len(failures)} échec(s) consignés dans {report.relative_to(ROOT)}.")
-        return build(False, limit, device, validated_queue)
+        return rebuild_full_memory_after_generation(limit, device)
 
     memory = {
         "model": "k2-fsa/OmniVoice",
@@ -399,6 +399,11 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
     )
     print(f"{len(audio)} WAV indexés ; {len(pending)} formes en attente.")
     return memory
+
+
+def rebuild_full_memory_after_generation(limit, device):
+    """Rebuild the complete memory after a restricted batch, preserving the global pending queue."""
+    return build(False, limit, device, None)
 
 
 if __name__ == "__main__":
