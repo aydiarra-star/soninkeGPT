@@ -570,7 +570,7 @@ assert.match(js, /let dictAudioDisplayLimit = MAX_DISPLAY/,
   'Le lecteur audio doit suivre la pagination des enregistrements');
 assert.match(js, /const allMatchingAudios = state\.audioList/,
   'Le filtrage doit conserver la totalité des audios correspondants avant affichage');
-assert.match(js, /allMatchingAudios\.slice\\(0, dictAudioDisplayLimit\\)/,
+assert.match(js, /allMatchingAudios\.slice\(0, dictAudioDisplayLimit\)/,
   'Le lecteur doit afficher une page des résultats complets');
 assert.ok(js.includes('Afficher les ${nextCount} enregistrements suivants'),
   'Le lecteur doit proposer une commande pour afficher la page suivante');
