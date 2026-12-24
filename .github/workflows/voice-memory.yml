@@ -108,7 +108,7 @@ jobs:
           # Inclure uniquement les WAV créés ou modifiés pendant cette exécution.
           # Ne pas empaqueter les milliers d'enregistrements historiques déjà présents.
           mapfile -t changed_audio < <(git ls-files --others --modified --exclude-standard -- audio/generated/*.wav)
-          printf '%s\\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
+          printf '%s\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
           for path in "${changed_audio[@]}"; do
             [ -n "$path" ] || continue
             mkdir -p "review-bundle/$(dirname "$path")"
