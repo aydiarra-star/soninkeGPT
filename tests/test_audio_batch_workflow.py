@@ -22,7 +22,7 @@ class AudioBatchWorkflowTests(unittest.TestCase):
     def test_generation_has_manual_and_scoped_request_triggers(self):
         self.assertIn("  workflow_dispatch:", self.content)
         self.assertIn(
-            '  push:\n    branches:\n      - main\n    paths:\n      - "data/reports/lot19-next-batch-request.json"',
+            '  push:\n    branches:\n      - main\n    paths:\n      - "data/reports/lot22-audio-batch-request.json"',
             self.content,
         )
 
