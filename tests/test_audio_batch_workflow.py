@@ -13,7 +13,7 @@ class AudioBatchWorkflowTests(unittest.TestCase):
     def test_audio_identity_preserves_distinct_soninke_graphemes(self):
         self.assertNotEqual(key("xaña"), key("xaɲa"))
         self.assertEqual(key("Xaña"), key("xaña"))
-        self.assertEqual(key("xa\\u006e\\u0303a"), key("xaña"))
+        self.assertEqual(key("xaña"), key("xaña"))
 
     @classmethod
     def setUpClass(cls):
