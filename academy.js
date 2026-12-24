@@ -1152,7 +1152,7 @@
       return `<li><strong lang="snk">${esc(item.form)}</strong><span> — ${esc(item.french)}</span><div class="academy-lesson-actions">${audio}<button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button></div></li>`;
     }).join("");
     const corpus = matched.length
-      ? `<h5>Formes du corpus associées à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
+      ? `<h5 data-academy-corpus-list>Formes du corpus associées à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
       : '<p class="setting-info">Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.</p>';
     const practice = matched.length ? `
       <section class="academy-guided-practice" aria-label="Entraînement guidé">

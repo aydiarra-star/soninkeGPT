@@ -343,6 +343,11 @@
   }
 
   function init(doc) {
+    // Traduction des dialogues natifs (confirm/prompt) selon la langue UI courante.
+    const tr = (value) => {
+      const i = doc.defaultView && doc.defaultView.SoninkeI18n;
+      return i && typeof i.tr === "function" ? i.tr(value) : value;
+    };
     const modal=doc.getElementById("an-dutu-modal"), trigger=doc.getElementById("an-dutu-btn"), close=doc.getElementById("an-dutu-close");
     const articlesNode=doc.getElementById("an-dutu-articles"), categoriesNode=doc.getElementById("an-dutu-categories");
     const timelineNode=doc.getElementById("an-dutu-timeline");
@@ -475,7 +480,7 @@
           if(!file) return;
           if(file.size > 2000000) { if(status) status.textContent="Fichier chiffré trop volumineux : limite de 2 Mo."; importInput.value=""; return; }
           if(!cryptoApi) { if(status) status.textContent="Le module de chiffrement est indisponible."; importInput.value=""; return; }
-          const password=doc.defaultView.prompt("Saisissez la phrase secrète de cette sauvegarde (12 caractères minimum).");
+          const password=doc.defaultView.prompt(tr("Saisissez la phrase secrète de cette sauvegarde (12 caractères minimum)."));
           if(password===null) { importInput.value=""; return; }
           try {
             const plaintext=await cryptoApi.decryptText(await file.text(),password);
@@ -484,7 +489,7 @@
             if(preview.errors.length) throw new Error(preview.errors.join(" "));
             const previewMessage="Aperçu de la sauvegarde chiffrée\n"+preview.imported+" nouvelle(s) fiche(s)\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\n\nAucun contenu ne sera publié. Confirmer la restauration locale ?";
             if(status) status.textContent=previewMessage.replace(/\n/g," · ");
-            if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
+            if(!doc.defaultView.confirm(tr(previewMessage))) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
             const result=importContributions(storage,plaintext);
             if(status) status.textContent=result.errors.length ? result.errors.join(" ") :
               result.imported+" brouillon(s) restauré(s) ; "+result.skipped+" entrée(s) ignorée(s). Tout reste local et non publié.";
@@ -503,7 +508,7 @@
           if(file.size>maxEncryptedSize) { if(status) status.textContent="Archive chiffrée trop volumineuse : limite de 150 Mo."; importInput.value=""; if(consent) consent.checked=false; return; }
           if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à la restauration locale des médias."; importInput.value=""; return; }
           if(!archiveApi || !cryptoApi) { if(status) status.textContent="Les modules de restauration ou de chiffrement sont indisponibles."; importInput.value=""; consent.checked=false; return; }
-          const password=doc.defaultView.prompt("Saisissez la phrase secrète de cette archive média chiffrée (12 caractères minimum).");
+          const password=doc.defaultView.prompt(tr("Saisissez la phrase secrète de cette archive média chiffrée (12 caractères minimum)."));
           if(password===null) { importInput.value=""; consent.checked=false; return; }
           try {
             const encryptedBytes=await file.arrayBuffer();
@@ -514,7 +519,7 @@
             if(orphaned) throw new Error("Aperçu impossible : "+orphaned+" média(s) sans fiche correspondante. Restaurez d’abord les brouillons.");
             const previewMessage="Aperçu de l’archive média chiffrée\n"+entries.length+" média(s) à restaurer\nToutes les associations avec les fiches locales sont présentes.\n\nConfirmer la restauration locale ? Aucun envoi ni publication.";
             if(status) status.textContent=previewMessage.replace(/\n/g," · ");
-            if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
+            if(!doc.defaultView.confirm(tr(previewMessage))) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
             const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
             if(status) status.textContent=result.error || result.restored+" média(s) restauré(s) localement depuis l’archive chiffrée. Aucun envoi ni publication.";
             if(!result.error) refreshMediaRows();
@@ -538,7 +543,7 @@
             if(orphaned) throw new Error("Aperçu impossible : "+orphaned+" média(s) sans fiche correspondante. Restaurez d’abord les brouillons.");
             const previewMessage="Aperçu de l’archive TAR historique (non chiffrée)\n"+entries.length+" média(s) à restaurer\nToutes les associations avec les fiches locales sont présentes.\n\nConfirmer la restauration locale ?";
             if(status) status.textContent=previewMessage.replace(/\n/g," · ");
-            if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
+            if(!doc.defaultView.confirm(tr(previewMessage))) { if(status) status.textContent="Restauration annulée. Aucun média modifié."; consent.checked=false; importInput.value=""; return; }
             const result=await archiveApi.restoreToStorage(indexedDB,archiveBytes,readContributions(storage));
             if(status) status.textContent=result.error || result.restored + " média(s) restauré(s) localement. Aucun envoi ni publication.";
             if(!result.error) refreshMediaRows();
@@ -561,7 +566,7 @@
           if(preview.errors.length) throw new Error(preview.errors.join(" "));
           const previewMessage="Aperçu de la sauvegarde JSON\n"+preview.imported+" nouvelle(s) fiche(s)\n"+preview.skipped+" entrée(s) ignorée(s) ou doublon(s)\n\nLes fiches resteront en brouillon non publié. Confirmer la restauration locale ?";
           if(status) status.textContent=previewMessage.replace(/\n/g," · ");
-          if(!doc.defaultView.confirm(previewMessage)) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
+          if(!doc.defaultView.confirm(tr(previewMessage))) { if(status) status.textContent="Restauration annulée. Aucune donnée modifiée."; importInput.value=""; return; }
           const result=importContributions(storage,payload);
           const restoreMessage=result.errors.length ? result.errors.join(" ") :
             result.imported + " brouillon(s) restauré(s) ; " + result.skipped + " ignoré(s). Tout reste local et non publié.";
@@ -611,9 +616,9 @@
           const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
           if(!consent || !consent.checked) { if(status) status.textContent="Confirmez d’abord le consentement spécifique à l’export local des médias."; return; }
           if(!archiveApi || !cryptoApi) { if(status) status.textContent="Les modules d’archive ou de chiffrement sont indisponibles."; consent.checked=false; return; }
-          const password=doc.defaultView.prompt("Créez une phrase secrète de 12 caractères minimum pour cette archive média.");
+          const password=doc.defaultView.prompt(tr("Créez une phrase secrète de 12 caractères minimum pour cette archive média."));
           if(password===null) { consent.checked=false; return; }
-          const confirmation=doc.defaultView.prompt("Confirmez la phrase secrète de l’archive média.");
+          const confirmation=doc.defaultView.prompt(tr("Confirmez la phrase secrète de l’archive média."));
           if(confirmation===null) { consent.checked=false; return; }
           if(password!==confirmation) { if(status) status.textContent="Les deux phrases secrètes ne correspondent pas. Aucun fichier créé."; consent.checked=false; return; }
           try {
@@ -647,9 +652,9 @@
           const cryptoApi=doc.defaultView && doc.defaultView.SoninkeAnDutuBackupCrypto;
           const status=contributionNode.querySelector("#an-dutu-import-status");
           if(!cryptoApi) { if(status) status.textContent="Le module de chiffrement est indisponible."; return; }
-          const password=doc.defaultView.prompt("Créez une phrase secrète de 12 caractères minimum. Elle sera nécessaire pour restaurer la sauvegarde.");
+          const password=doc.defaultView.prompt(tr("Créez une phrase secrète de 12 caractères minimum. Elle sera nécessaire pour restaurer la sauvegarde."));
           if(password===null) return;
-          const confirmation=doc.defaultView.prompt("Confirmez la phrase secrète.");
+          const confirmation=doc.defaultView.prompt(tr("Confirmez la phrase secrète."));
           if(confirmation===null) return;
           if(password!==confirmation) { if(status) status.textContent="Les deux phrases secrètes ne correspondent pas. Aucun fichier créé."; return; }
           try {

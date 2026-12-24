@@ -1,0 +1,19 @@
+{
+  "name": "soninkegpt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SoninkeGPT — assistant vocal de la langue soninké (interface FR/EN)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aydiarra-star/soninkeGPT.git"
+  },
+  "scripts": {
+    "test": "node tests/i18n-catalog.test.cjs && node tests/ui-language.test.cjs && node tests/i18n-coverage.test.cjs && node tests/i18n-runtime.test.cjs",
+    "test:unit": "node tests/ui.test.cjs && node tests/voice.test.cjs && node tests/academy.test.cjs && node tests/an-dutu.test.cjs && node tests/an-dutu-review.test.cjs && node tests/academy-practice.test.cjs && node tests/retrieval-evaluation.test.cjs && node tests/approved-lexicon-recall-audit.test.cjs && node tests/grammar-context.test.cjs && node tests/grammar-query-guardrails.test.cjs && node tests/public-response-privacy.test.cjs",
+    "test:i18n": "node tests/i18n-catalog.test.cjs && node tests/ui-language.test.cjs && node tests/i18n-coverage.test.cjs && node tests/i18n-runtime.test.cjs"
+  },
+  "devDependencies": {
+    "jsdom": "^26.1.0"
+  }
+}

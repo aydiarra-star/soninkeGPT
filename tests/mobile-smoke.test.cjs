@@ -180,9 +180,37 @@ const assert = require("node:assert/strict");
       );
     }
 
+    // ── i18n on mobile viewport (Test E) ─────────────────────────────
+    // Switch the UI language to English without reloading, then back to
+    // French, and verify navigation labels and document language follow.
+    console.log("mobile-smoke: checking language hot switch");
+    await page.evaluate(() => {
+      const select = document.getElementById("response-language");
+      select.value = "en";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await page.waitForFunction(() => document.documentElement.lang === "en", null, { timeout: 5000 });
+    const academyLabel = (await page.locator("#academy-btn").innerText()).trim();
+    assert.match(academyLabel, /academy/i, `Academy navigation must read in English on mobile, got: ${academyLabel}`);
+    const settingsHeading = await page.evaluate(() => {
+      const modal = document.getElementById("settings-modal");
+      const heading = modal && modal.querySelector("h2, h3, .modal-title");
+      return heading ? heading.textContent.trim() : "";
+    });
+    if (settingsHeading) assert.doesNotMatch(settingsHeading, /^Paramètres$/, "Settings heading must be translated on mobile");
+    await page.evaluate(() => {
+      const select = document.getElementById("response-language");
+      select.value = "fr";
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    await page.waitForFunction(() => document.documentElement.lang === "fr", null, { timeout: 5000 });
+    const academyLabelFr = (await page.locator("#academy-btn").innerText()).trim();
+    assert.match(academyLabelFr, /académie/i, `Academy navigation must restore French on mobile, got: ${academyLabelFr}`);
+    console.log("mobile-smoke: language hot switch OK");
+
     assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur during mobile navigation");
     assert.deepEqual(failedRequests, [], "No required page requests should fail");
-    console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites and settings.");
+    console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites, settings and language hot switch.");
   } finally {
     // A renderer stuck in a long synchronous task can also make browser.close()
     // wait forever. Bound cleanup so CI reports the original startup failure.
