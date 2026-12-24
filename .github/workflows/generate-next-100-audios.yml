@@ -4,7 +4,7 @@ on:
     branches:
       - main
     paths:
-      - "data/reports/lot19-next-batch-request.json"
+      - "data/reports/lot22-audio-batch-request.json"
   workflow_dispatch:
     inputs:
       batch_limit:
@@ -57,7 +57,7 @@ jobs:
       - name: Indexer les audios existants sans les remplacer
         run: python scripts/generate_voice.py
       - name: Générer les mots manquants avec la voix de référence
-        run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit || '100' }}"
+        run: python scripts/generate_voice.py --generate --device cpu --limit "${{ inputs.batch_limit || '200' }}" --validated-queue data/source/audio-lot-22-validated-queue.csv
       - name: Supprimer la copie temporaire de référence
         if: always()
         run: rm -f audio/generated/reference.wav
@@ -133,17 +133,17 @@ jobs:
             exit 1
           fi
           echo "Version de main inchangée : $CURRENT_MAIN"
-      - name: Proposer les nouveaux audios dans une PR, sans publication automatique
+      - name: Proposer les nouveaux audios du lot 22 dans une PR, sans publication automatique
         if: success()
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-          branch: audio-review/next-${{ inputs.batch_limit || '100' }}-${{ github.run_number }}
+          branch: audio-review/lot22-${{ inputs.batch_limit || '200' }}-${{ github.run_number }}
           base: main
           delete-branch: false
-          title: "Revue humaine — prochains audios Soninké (lot de ${{ inputs.batch_limit || '100' }} max)"
+          title: "Revue humaine — lot audio 22 Soninké — ${{ inputs.batch_limit || '200' }} max"
           body: |
-            Génération exécutée avec les références vocales du référent.
+            Génération du lot 22 exécutée uniquement pour les formes de la file explicitement validée, avec les références vocales du référent.
             Les fichiers générés sont des clones non validés : écouter chaque audio.
             Aucun audio n'est fusionné dans main automatiquement.
           commit-message: "Préparer les prochains audios Soninké pour validation"
