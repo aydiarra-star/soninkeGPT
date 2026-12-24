@@ -3,10 +3,18 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+import sys
+sys.path.insert(0, str(ROOT / "scripts"))
+from generate_voice import key
 WORKFLOW = ROOT / ".github/workflows/generate-next-100-audios.yml"
 
 
 class AudioBatchWorkflowTests(unittest.TestCase):
+    def test_audio_identity_preserves_distinct_soninke_graphemes(self):
+        self.assertNotEqual(key("xaña"), key("xaɲa"))
+        self.assertEqual(key("Xaña"), key("xaña"))
+        self.assertEqual(key("xa\\u006e\\u0303a"), key("xaña"))
+
     @classmethod
     def setUpClass(cls):
         cls.content = WORKFLOW.read_text(encoding="utf-8")
