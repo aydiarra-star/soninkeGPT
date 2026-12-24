@@ -1,0 +1,35 @@
+name: Validate non-destructive corpus audit
+
+on:
+  push:
+    branches:
+      - audit/registre-exhaustif-sans-perte-2026-12-24
+    paths:
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/reports/registre-exhaustivite-sans-perte-2026-12-24.md"
+      - "scripts/validate_corpus_audit.py"
+      - ".github/workflows/validate-corpus-audit.yml"
+  pull_request:
+    branches:
+      - feat/mots-soninke-categories-2026-12-18
+    paths:
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/reports/registre-exhaustivite-sans-perte-2026-12-24.md"
+      - "scripts/validate_corpus_audit.py"
+      - ".github/workflows/validate-corpus-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-corpus-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate lexical inventory and preservation rules
+        run: python scripts/validate_corpus_audit.py
