@@ -1,14 +1,21 @@
 #!/usr/bin/env python3
-"""Validate the lexical registry scaffold without importing lexical data."""
+"""Validate the lexical registry scaffold and blank elicitation kit."""
 from __future__ import annotations
 import csv
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA = ROOT / "data/candidates/lexical-registry-schema-2026-12-24.json"
 TEMPLATE = ROOT / "data/candidates/lexical-registry-template-2026-12-24.csv"
 REPORT = ROOT / "data/reports/registry-47-status-2026-12-24.md"
+INTAKE = ROOT / "data/candidates/elicitation-intake-template-2026-12-24.csv"
+TRACKING = ROOT / "data/candidates/elicitation-tracking-47-2026-12-24.md"
+
+def read_csv(path: Path) -> list[list[str]]:
+    with path.open(encoding="utf-8", newline="") as fh:
+        return list(csv.reader(fh, delimiter=";"))
 
 def main() -> None:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
@@ -28,18 +35,31 @@ def main() -> None:
     assert "speaker_validated" in entry["properties"]["meaning_status"]["enum"]
     assert "independently_corroborated" in entry["properties"]["meaning_status"]["enum"]
 
-    with TEMPLATE.open(encoding="utf-8", newline="") as fh:
-        rows = list(csv.reader(fh, delimiter=";"))
-    assert len(rows) == 1, "Template must remain empty until candidate rights are cleared"
-    assert "production_eligible" in rows[0]
-    assert "rights_status" in rows[0]
-    assert len(rows[0]) == len(set(rows[0])), "Duplicate CSV columns"
+    registry_rows = read_csv(TEMPLATE)
+    assert len(registry_rows) == 1, "Production registry template must remain empty"
+    assert "production_eligible" in registry_rows[0] and "rights_status" in registry_rows[0]
+    assert len(registry_rows[0]) == len(set(registry_rows[0])), "Duplicate registry columns"
+
+    intake_rows = read_csv(INTAKE)
+    assert len(intake_rows) == 1, "Elicitation intake template must remain blank"
+    intake_header = intake_rows[0]
+    assert len(intake_header) == len(set(intake_header)), "Duplicate intake columns"
+    for field in ("candidate_id", "speaker_code", "free_definition_snk",
+                  "free_definition_fr", "spontaneous_example_snk",
+                  "consent_audio", "consent_publication", "consent_commercial",
+                  "independent_reviewer_code", "rights_status"):
+        assert field in intake_header, f"Missing intake field: {field}"
+
+    tracking = TRACKING.read_text(encoding="utf-8")
+    ids = re.findall(r"^- \\[ \\] ([NV]-[0-9]{2}) — non collecté$", tracking, re.M)
+    expected_ids = [f"N-{i:02d}" for i in range(1, 19)] + [f"V-{i:02d}" for i in range(1, 30)]
+    assert ids == expected_ids, f"Tracking IDs mismatch: got {len(ids)}, expected 47"
 
     report = REPORT.read_text(encoding="utf-8")
     assert "CC BY-NC-SA 4.0" in report
     assert "Aucune entrée du lexique actif n'a été modifiée." in report
     assert "Aucun de ces candidats n'est déclaré admissible" in report
-    print("OK: schema, rights gate, empty template and quarantine report validated.")
+    print("OK: schema, rights gate, blank templates, 47 tracking IDs and quarantine report validated.")
 
 if __name__ == "__main__":
     main()
