@@ -11,6 +11,7 @@ TEMPLATE = ROOT / "data/candidates/lexical-registry-template-2026-12-24.csv"
 REPORT = ROOT / "data/reports/registry-47-status-2026-12-24.md"
 INTAKE = ROOT / "data/candidates/elicitation-intake-template-2026-12-24.csv"
 TRACKING = ROOT / "data/candidates/elicitation-tracking-47-2026-12-24.md"
+AUDIT = ROOT / "data/reports/lexical-source-rights-audit-2026-12-24.md"
 
 def read_csv(path: Path) -> list[list[str]]:
     with path.open(encoding="utf-8", newline="") as fh:
@@ -58,7 +59,10 @@ def main() -> None:
     assert "CC BY-NC-SA 4.0" in report
     assert "Aucune entrée du lexique actif n'a été modifiée." in report
     assert "Aucun de ces candidats n'est déclaré admissible" in report
-    print("OK: schema, rights gate, blank templates, 47 tracking IDs and quarantine report validated.")
+    audit = AUDIT.read_text(encoding="utf-8")
+    for marker in ("CC BY-NC-SA 4.0", "aucune licence de réutilisation commerciale", "Aucune entrée lexicale importée", "ASJP", "Asawan"):
+        assert marker.casefold() in audit.casefold(), f"Missing rights audit marker: {marker}"
+    print("OK: schema, rights gate, blank templates, 47 tracking IDs, quarantine report and source-rights audit validated.")
 
 if __name__ == "__main__":
     main()
