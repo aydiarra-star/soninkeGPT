@@ -30,6 +30,8 @@ const evaluate = text => vm.runInContext(text, sandbox);
 // Identité orthographique stricte : ñ/ɲ, casse et Unicode NFC.
 assert.notEqual(evaluate("normalizeWord('xaña')"), evaluate("normalizeWord('xaɲa')"),
   'La recherche lexicale ne doit pas fusionner ñ et ɲ');
+assert.notEqual(evaluate("normalizeSoninkeOrtho('xaña')"), evaluate("normalizeSoninkeOrtho('xaɲa')"),
+  'La recherche orthographique ne doit pas fusionner ñ et ɲ');
 assert.notEqual(evaluate("normalizeAudioKey('xaña')"), evaluate("normalizeAudioKey('xaɲa')"));
 assert.equal(evaluate("normalizeAudioKey('Xaña')"), evaluate("normalizeAudioKey('xaña')"));
 assert.equal(evaluate("normalizeAudioKey('xa\\u006e\\u0303a')"), evaluate("normalizeAudioKey('xaña')"));
