@@ -607,7 +607,8 @@ function normalizeLexicalKey(value) {
 
 // Normalisation orthographique & phonétique : kh↔x, ou↔u, gn/ny↔ɲ, dj↔j, tch↔c. ñ reste distinct.
 function normalizeSoninkeOrtho(value) {
-  return normalizeAudioKey(value)
+  // Retire les marques tonales pour la recherche, mais garde ñ (n) distinct de ɲ (ny).
+  return normalizeWord(value)
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
     .replace(/ŋ/g, "ng")
