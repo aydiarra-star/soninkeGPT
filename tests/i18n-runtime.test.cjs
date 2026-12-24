@@ -81,7 +81,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ── Language detectors ──────────────────────────────────────────────
 const FR_FW = /\b(le|la|les|des|une|un|du|au|aux|et|est|sont|pour|avec|dans|par|sur|pas|plus|tous|toutes|toute|cette|ces|cet|ceux|qui|que|quoi|comment|pourquoi|quand|votre|vos|nous|vous|aussi|très|encore|mais|donc|car|où|être|ont|leur|leurs|son|sa|ses|mon|ma|mes|ton|ta|tes|cela|celui|aucun|aucune|jamais|toujours|peut|doit|doivent|peuvent|fait|faire|eux|elles|ils|elle|après|avant|sans|vers|entre|chez|déjà|lorsque|puis|ainsi|jusqu|afin|parce|celle|celles|près|dessus|dessous|maintenant|parfois|ici|là|leur)\b/g;
-const FR_STRONG = /\b(aucun|aucune|cette|ces|cet|votre|vos|nous|vous|dans|pour|avec|une|des|les|du|au|aux|est|sont|pas|plus|après|avant|sans|entre|lorsque|jusqu|afin|parce|celle|celles|rechercher|annuler|enregistrer|supprimer|valider|fermer|ouvrir|commencer|paramètres|favoris|discussion|envoyer|écouter|parler|micro|voix|langue|niveau|leçon|exercice|traduire|traduction|chargement|aucun|aucune|suivant|précédent|retour|nouvelle|micro)\b/i;
+const FR_STRONG = /\b(aucun|aucune|cette|ces|cet|votre|vos|nous|vous|dans|pour|avec|une|des|les|du|au|aux|est|sont|pas|plus|après|avant|sans|entre|lorsque|jusqu|afin|parce|celle|celles|rechercher|annuler|enregistrer|supprimer|valider|fermer|ouvrir|commencer|paramètres|favoris|discussion|envoyer|écouter|parler|micro|voix|langue|niveau|leçon|exercice|traduire|traduction|chargement|aucun|aucune|suivant|précédent|retour|nouvelle|micro)\b/;
 const FR_CONTRACTION = /[lndmts]’|\bn’|\bqu’|\bd’|\bf’|\bs’|\bj’|\bm’|\bc’|\bt’/;
 const FR_CHARS = /[àâçéèêëîïôûùüÿœ]/;
 
@@ -104,13 +104,11 @@ function looksEnglish(t) {
   return hits >= 2;
 }
 
-// Zones the engine never rewrites (corpus, Soninke forms, user content).
+// Zones the engine never rewrites (user content only — corpus, glosses and
+// Soninke forms are now cataloged: Soninke is protected by lang="snk").
 const WHITELIST = [
-  ".message-text", ".message-content", "[data-preserve-language]",
-  ".dict-translation", ".dict-definition", ".dict-meta", ".dict-card",
-  "#academy-quiz-options",
-  "article.academy-lesson p", "article.academy-lesson h4",
-  "details.academy-lesson table td",
+  ".message-user .message-content", // messages saisis par l'utilisateur
+  "[data-preserve-language]",
   ".an-dutu-draft", // brouillons utilisateur
 ];
 
@@ -136,7 +134,7 @@ function collectLeftovers(document, detector) {
     let p = el;
     let skip = false;
     while (p && p.nodeType === 1) {
-      if (skipTags.has(p.tagName) || p.hasAttribute("data-i18n") || p.hasAttribute("data-preserve-language")) { skip = true; break; }
+      if (skipTags.has(p.tagName) || p.hasAttribute("data-i18n") || p.hasAttribute("data-preserve-language") || p.closest('[lang="snk"]')) { skip = true; break; }
       p = p.parentElement;
     }
     if (skip) continue;
@@ -149,10 +147,12 @@ function collectLeftovers(document, detector) {
   // Attributes rendered by the engine (aria-label, title, placeholder…).
   for (const attr of ["aria-label", "title", "placeholder", "alt"]) {
     for (const el of document.querySelectorAll(`[${attr}]`)) {
-      if (el.hasAttribute("data-i18n") || skipElement(el)) continue;
+      if (el.hasAttribute("data-i18n") || skipElement(el) || (el.closest && el.closest('[lang="snk"]'))) continue;
       const v = (el.getAttribute(attr) || "").trim();
       if (!v || v.length < 3) continue;
       if (v.startsWith("[") ) continue;
+      // Aria construites par le moteur avec forme soninké intégrée (Listen to X / Add X to favorites).
+      if (/^(Listen to|Add |Remove |Play )/.test(v)) continue;
       if (detector(v)) {
         const k = v.slice(0, 120);
         if (!seen.has(k)) { seen.add(k); found.push({ text: v.slice(0, 200), ctx: describe(el) + ` [${attr}]` }); }
