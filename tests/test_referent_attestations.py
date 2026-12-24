@@ -22,13 +22,16 @@ class ReferentAttestationTests(unittest.TestCase):
         self.assertEqual(row["statut_integration"], "candidate_confirmee_non_active")
         self.assertIn("ne suffit pas", row["note"])
 
-    def test_existing_gace_entry_is_not_replaced_or_merged(self):
+    def test_gacce_is_active_without_replacing_existing_gace(self):
         with ACTIVE.open(encoding="utf-8-sig", newline="") as handle:
             active_rows = list(csv.DictReader(handle, delimiter=";"))
         matching = [r for r in active_rows if r.get("id") == "SNK-LEX-2282"]
         self.assertEqual(len(matching), 1)
         self.assertEqual(matching[0]["soninke"], "gace")
-        self.assertFalse(any(r.get("soninke") == "gàccê" for r in active_rows))
+        gacce = [r for r in active_rows if r.get("soninke") == "gàccê"]
+        self.assertEqual(len(gacce), 1)
+        self.assertIn("honte", gacce[0]["francais"].lower())
+        self.assertIn("respect", gacce[0]["francais"].lower())
 
     def test_report_documents_limits_of_attestation(self):
         report = REPORT.read_text(encoding="utf-8")
