@@ -35898,7 +35898,13 @@
       "kind": "voice_clone_validated",
       "validation_status": "validated_by_referent",
       "validation_date": "2026-12-24",
-      "validation_note": "Écoute humaine et validation explicite du référent le 24-12-2026."
+      "validation_note": "Écoute humaine et validation explicite du référent le 24-12-2026.",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "date_validation_prononciation": "2026-12-24",
+      "validation_prononciation_source": "Confirmation explicite de l’utilisateur : écoute et validation de la prononciation le 24-12-2026",
+      "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)",
+      "publication_status": "imported_to_main"
     }
   ],
   "pending": [
