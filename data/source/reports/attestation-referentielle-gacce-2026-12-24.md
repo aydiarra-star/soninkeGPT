@@ -9,7 +9,7 @@ Périmètre : conservation d'une forme et de son sens explicitement confirmés p
 - Sens confirmé lors de la validation ultérieure : « honte ».
 - Une validation antérieure de la liste des 18 noms avait donné « respect » pour la même forme. Les deux confirmations sont conservées sans prétendre qu’il s’agit nécessairement d’un seul sens.
 - Nature de la validation : confirmation directe du référent dans la conversation du 24 décembre 2026.
-- Statut : forme et validations intégrées au lexique actif dans la PR de réintégration #254 ; la glose conserve les deux formulations (« respect » et « honte ») en attente d’exemples permettant de les distinguer.
+- Statut : forme et validations intégrées au lexique actif dans la PR de réintégration #254 ; la glose active est « honte ».
 
 ## Rapprochement à ne pas automatiser
 
