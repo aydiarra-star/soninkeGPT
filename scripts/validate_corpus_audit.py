@@ -54,7 +54,7 @@ def main() -> None:
         "6 055 lignes de données",
         "525 lignes comportent une valeur",
         "| autres catégories | 400 |",
-        "Aucune fusion sémantique",
+        "aucune fusion sémantique",
         "aucun audio",
     )
     for claim in required_claims:
