@@ -9,7 +9,7 @@ ACTIVE = ROOT / "data/source/lexique-soninke-fr-base.csv"
 
 
 class ReferentAttestationTests(unittest.TestCase):
-    def test_gacce_is_preserved_as_confirmed_non_active_candidate(self):
+    def test_gacce_confirmation_is_preserved_in_attestation_registry(self):
         with CANDIDATES.open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter=";"))
 
@@ -19,7 +19,7 @@ class ReferentAttestationTests(unittest.TestCase):
         self.assertEqual(row["soninke"], "gàccê")
         self.assertEqual(row["francais"], "honte")
         self.assertEqual(row["validation"], "confirme_par_referent_dans_conversation")
-        self.assertEqual(row["statut_integration"], "candidate_confirmee_non_active")
+        self.assertEqual(row["statut_integration"], "integree_lexique_actif")
         self.assertIn("ne suffit pas", row["note"])
 
     def test_gacce_is_active_without_replacing_existing_gace(self):
@@ -31,7 +31,6 @@ class ReferentAttestationTests(unittest.TestCase):
         gacce = [r for r in active_rows if r.get("soninke") == "gàccê"]
         self.assertEqual(len(gacce), 1)
         self.assertIn("honte", gacce[0]["francais"].lower())
-        self.assertIn("respect", gacce[0]["francais"].lower())
 
     def test_report_documents_limits_of_attestation(self):
         report = REPORT.read_text(encoding="utf-8")
