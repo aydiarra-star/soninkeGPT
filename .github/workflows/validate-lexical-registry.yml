@@ -1,0 +1,26 @@
+name: Validate lexical registry scaffold
+
+on:
+  pull_request:
+    paths:
+      - "data/candidates/lexical-registry-schema-2026-12-24.json"
+      - "data/candidates/lexical-registry-template-2026-12-24.csv"
+      - "data/reports/registry-47-status-2026-12-24.md"
+      - "scripts/validate_lexical_registry_scaffold.py"
+      - ".github/workflows/validate-lexical-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-registry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry schema and commercial-rights gate
+        run: python scripts/validate_lexical_registry_scaffold.py
+      - name: Check whitespace
+        run: git diff --check
