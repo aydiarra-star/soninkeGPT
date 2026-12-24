@@ -24,6 +24,11 @@ on:
       - "docs/linguistics/elicitation-kit-47-candidates-2026-12-24.md"
       - "scripts/validate_lexical_registry_scaffold.py"
       - ".github/workflows/validate-lexical-registry.yml"
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_validated_lexicon_reintegration.py"
+      - "tests/test_referent_attestations.py"
 
 permissions:
   contents: read
@@ -38,5 +43,9 @@ jobs:
           python-version: "3.12"
       - name: Validate registry schema and commercial-rights gate
         run: python scripts/validate_lexical_registry_scaffold.py
+      - name: Check quarantine and referent attestations
+        run: |
+          python -m unittest discover -s tests -p "test_validated_lexicon_reintegration.py"
+          python -m unittest discover -s tests -p "test_referent_attestations.py"
       - name: Check whitespace
         run: git diff --check
