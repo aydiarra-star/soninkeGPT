@@ -273,10 +273,18 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
-          node tests/academy.browser.test.cjs
-          node tests/an-dutu-restore-browser.test.cjs
-          node tests/academy-en.browser.test.cjs
-          node tests/an-dutu-en.browser.test.cjs
+      - name: Run Academy browser smoke test
+        timeout-minutes: 5
+        run: node tests/academy.browser.test.cjs
+      - name: Run An Dutu restore browser test
+        timeout-minutes: 5
+        run: node tests/an-dutu-restore-browser.test.cjs
+      - name: Run Academy EN browser test
+        timeout-minutes: 5
+        run: node tests/academy-en.browser.test.cjs
+      - name: Run An Dutu EN browser test
+        timeout-minutes: 5
+        run: node tests/an-dutu-en.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
