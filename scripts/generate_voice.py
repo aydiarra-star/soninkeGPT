@@ -26,7 +26,7 @@ def rows(path):
 def key(text):
     """Strict audio identity: preserve ñ and ɲ as distinct graphemes."""
     value = unicodedata.normalize("NFC", str(text or ""))
-    return " ".join(value.replace("’", "'").replace("‘", "'").casefold().split())
+    return " ".join(value.replace("’", "'").replace("‘", "'").lower().split())
 
 
 def valid_wav(path):
