@@ -6,9 +6,10 @@ Périmètre : conservation d'une forme et de son sens explicitement confirmés p
 ## Donnée confirmée
 
 - Forme : `gàccê`
-- Sens confirmé : « honte »
+- Sens confirmé lors de la validation ultérieure : « honte ».
+- Une validation antérieure de la liste des 18 noms avait donné « respect » pour la même forme. Les deux confirmations sont conservées sans prétendre qu’il s’agit nécessairement d’un seul sens.
 - Nature de la validation : confirmation directe du référent dans la conversation du 24 décembre 2026.
-- Statut : candidate confirmée par le référent, non intégrée au lexique actif.
+- Statut : forme et validations intégrées au lexique actif dans la PR de réintégration #254 ; la glose conserve les deux formulations (« respect » et « honte ») en attente d’exemples permettant de les distinguer.
 
 ## Rapprochement à ne pas automatiser
 
@@ -17,8 +18,8 @@ La proximité sémantique est forte, mais la graphie `gàccê` comporte des marq
 
 ## Garde-fous
 
-- Aucune modification du lexique actif.
+- L’entrée active `gàccê` est conservée séparément de `gace`; aucune fusion orthographique n’est opérée.
 - Aucune attestation indépendante ou source documentaire tierce n'est revendiquée.
 - Aucune licence tierce n'est revendiquée.
 - Aucun audio n'est généré, modifié ou marqué comme validé.
-- La donnée est conservée pour la prochaine revue référentielle.
+- Les deux validations successives sont conservées pour une revue sémantique ultérieure.
