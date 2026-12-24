@@ -1294,7 +1294,7 @@
       const audioStatus = available ? audioLabel : coverage === "a-verifier" ? "Audio à vérifier" : "Sans enregistrement";
       return `<article class="academy-lesson${done ? " done" : ""}">
         <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
-        <p>${esc(item.french)} · ${esc(item.category)} · ${audioStatus}</p></div>
+        <p><span>${esc(item.french)}</span> · <span>${esc(item.category)}</span> · <span>${esc(audioStatus)}</span></p></div>
         <div class="academy-lesson-actions">
           <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>

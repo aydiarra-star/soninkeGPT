@@ -123,10 +123,12 @@
   // ── DOM application ──────────────────────────────────────────────
   const textRecords = new WeakMap();   // Text node -> { source, rendered }
   const attrRecords = new WeakMap();   // Element  -> { attr -> { source, rendered } }
-  const ATTRIBUTES = ["placeholder", "aria-label", "title", "alt"];
+  const ATTRIBUTES = ["placeholder", "aria-label", "title", "alt", "data-prompt"];
   const SKIPPED_TAGS = { SCRIPT: true, STYLE: true, NOSCRIPT: true, TEMPLATE: true };
   // Contenu préservé : messages de conversation et zones explicitement marquées.
-  const TEXT_EXCLUDE_SELECTORS = ".message-text, .message-content, [data-preserve-language]";
+  // Les messages utilisateur restent tels quels ; les réponses assistantes sont
+  // traduites via le catalogue (les formes soninkées y sont conservées telles quelles).
+  const TEXT_EXCLUDE_SELECTORS = ".message-user .message-content, [data-preserve-language]";
 
   function excludedFromText(node) {
     const parent = node.parentElement;
@@ -290,6 +292,14 @@
     if (!doc) return;
     english = english === true;
     if (doc.documentElement) doc.documentElement.lang = english ? "en" : "fr";
+    if (typeof doc.querySelector === "function") {
+      const metaDesc = doc.querySelector('meta[name="description"]');
+      const descEntry = metaDesc
+        ? (byKey.get("common.meta_description") ||
+           byKey.get("common.soninkegpt_the_soninke_language_voice_assistant_translation"))
+        : null;
+      if (metaDesc && descEntry) metaDesc.setAttribute("content", english ? descEntry.en : descEntry.fr);
+    }
     if (doc.title !== undefined) {
       const titleEntry = byKey.get("common.page_title");
       doc.title = english
