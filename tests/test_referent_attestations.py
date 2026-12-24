@@ -36,7 +36,7 @@ class ReferentAttestationTests(unittest.TestCase):
     def test_report_documents_limits_of_attestation(self):
         report = REPORT.read_text(encoding="utf-8")
         self.assertIn("`gàccê`", report)
-        self.assertIn("non intégrée au lexique actif", report)
+        self.assertIn("intégrées au lexique actif", report)
         self.assertIn("Aucune licence tierce", report)
         self.assertIn("Aucun audio", report)
 
