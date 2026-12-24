@@ -36,12 +36,14 @@ on:
       - "tests/an-dutu-review.test.cjs"
       - "tests/an-dutu.test.cjs"
       - "tests/an-dutu-restore-browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
       - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/academy.browser.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/reference-explanation-retrieval.test.cjs"
@@ -186,9 +188,11 @@ jobs:
           node --check tests/an-dutu-review.test.cjs
           node --check tests/an-dutu.test.cjs
           node --check tests/an-dutu-restore-browser.test.cjs
+          node --check tests/an-dutu-en.browser.test.cjs
           node --check academy-level-registry.js
           node --check academy-practice.js
           node --check tests/academy.browser.test.cjs
+          node --check tests/academy-en.browser.test.cjs
           node --check tests/academy-practice.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
@@ -271,6 +275,8 @@ jobs:
           node tests/mobile-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
+          node tests/academy-en.browser.test.cjs
+          node tests/an-dutu-en.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
