@@ -566,6 +566,23 @@ function esc(text) {
   }[ch]));
 }
 
+function normalizeAudioKey(value) {
+  // Identité exacte : NFC, casse et espaces normalisés, mais ñ reste distinct de ɲ.
+  return String(value || "")
+    .normalize("NFC")
+    .replace(/[’‘]/g, "'")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLocaleLowerCase("fr");
+}
+
+function registerAudioOrtho(key, info) {
+  if (!key || !info) return;
+  const matches = state.audioByOrtho.get(key) || [];
+  if (!matches.some((item) => item.url === info.url)) matches.push(info);
+  state.audioByOrtho.set(key, matches);
+}
+
 function normalizeWord(value) {
   return String(value || "")
     .replace(/ñ/g, "ɲ")
@@ -591,7 +608,7 @@ function normalizeLexicalKey(value) {
 
 // Normalisation orthographique & phonétique du soninké (relie kh↔x, ou↔u, ñ/gn/ny↔ɲ, dj↔j, tch↔c)
 function normalizeSoninkeOrtho(value) {
-  return normalizeWord(value)
+  return normalizeAudioKey(value)
     .replace(/kh/g, "x")
     .replace(/ɲ/g, "ny")
     .replace(/ŋ/g, "ng")
@@ -744,24 +761,26 @@ function ensureAudioUnlocked() {
 // ── Recherche d'un audio WAV intégré exact ou par mot ──
 // Toutes les lectures audio passent par cet index unique : la voix de référence.
 function findAudioInfo(word) {
-  const key = normalizeWord(word);
+  const key = normalizeAudioKey(word);
   if (!key) return null;
   if (state.audioByWord.has(key)) return state.audioByWord.get(key);
   if (state.audioByVariant.has(key)) return state.audioByVariant.get(key);
   const ortho = normalizeSoninkeOrtho(word);
-  if (ortho && state.audioByOrtho.has(ortho)) return state.audioByOrtho.get(ortho);
-  // Variantes de graphie déjà indexées (variantes lexicales, formes fléchies)
+  const orthoMatches = ortho ? (state.audioByOrtho.get(ortho) || []) : [];
+  if (orthoMatches.length === 1) return orthoMatches[0];
+  // Un repli phonétique n'est permis que si une seule identité audio correspond.
   for (const candidate of audioAliasKeys(word)) {
     if (state.audioByWord.has(candidate)) return state.audioByWord.get(candidate);
     if (state.audioByVariant.has(candidate)) return state.audioByVariant.get(candidate);
     const o = normalizeSoninkeOrtho(candidate);
-    if (o && state.audioByOrtho.has(o)) return state.audioByOrtho.get(o);
+    const matches = o ? (state.audioByOrtho.get(o) || []) : [];
+    if (matches.length === 1) return matches[0];
   }
   return null;
 }
 
 function audioAliasKeys(word) {
-  const base = normalizeWord(word);
+  const base = normalizeAudioKey(word);
   const keys = new Set();
   if (!base) return [];
   const stem = base.replace(/[- ](ye|nde|ŋe|nke)$/, "");
@@ -5474,7 +5493,7 @@ async function loadAllData() {
     );
     const entryBySnk = new Map();
     for (const e of state.entries) {
-      const k = normalizeWord(e.soninke);
+      const k = normalizeAudioKey(e.soninke);
       if (k && !entryBySnk.has(k)) entryBySnk.set(k, e);
     }
 
@@ -5482,7 +5501,7 @@ async function loadAllData() {
     for (const row of manifest) {
       if (!successful.has(row.id) || !row.text) continue;
       const url = `audio/${encodeURIComponent(row.id)}.wav`;
-      const key = normalizeWord(row.text);
+      const key = normalizeAudioKey(row.text);
       const ortho = normalizeSoninkeOrtho(row.text);
       const matchedEntry = entryBySnk.get(key);
       const info = {
@@ -5493,7 +5512,7 @@ async function loadAllData() {
       };
       audioList.push(info);
       if (!state.audioByWord.has(key)) state.audioByWord.set(key, info);
-      if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+      registerAudioOrtho(ortho, info);
 
       // Relier les formes fléchies enregistrées (ex. diambe-ye, dugu-nde, lemine ke, maro ke) à leur racine
       const stem = key.replace(/-(nde|ye|ŋe)$/, "").split(/\s+/)[0];
@@ -5509,7 +5528,7 @@ async function loadAllData() {
   if (Array.isArray(culturalAudioPayload?.items)) {
     for (const item of culturalAudioPayload.items) {
       if (!item || !item.text || !item.audio_file || item.audio_status !== "pronunciation_validated_by_user") continue;
-      const key = normalizeWord(item.text);
+      const key = normalizeAudioKey(item.text);
       if (!key) continue;
       const info = {
         id: item.id,
@@ -5524,7 +5543,7 @@ async function loadAllData() {
       state.audioList.push(info);
       if (!state.audioByWord.has(key)) state.audioByWord.set(key, info);
       const ortho = normalizeSoninkeOrtho(item.text);
-      if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+      registerAudioOrtho(ortho, info);
     }
   }
   console.info("[SoninkeGPT startup] cultural audio indexed", state.audioList.filter((item) => item.cultural).length);
@@ -5533,7 +5552,7 @@ async function loadAllData() {
   // Index secondaire par forme normalisée pour rattacher les audios en O(1).
   const entriesByWord = new Map();
   for (const entry of state.entries) {
-    const key = normalizeWord(entry.soninke);
+    const key = normalizeAudioKey(entry.soninke);
     if (key && !entriesByWord.has(key)) entriesByWord.set(key, entry);
   }
 
@@ -5544,7 +5563,7 @@ async function loadAllData() {
     if (memory) {
       for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
         if (!item || !item.text || !item.url) continue;
-        const key = normalizeWord(item.text);
+        const key = normalizeAudioKey(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
         if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
         const matchedEntry = entriesByWord.get(key) || null;
@@ -5557,7 +5576,7 @@ async function loadAllData() {
           generated: String(item.url).startsWith("audio/generated/"),
         };
         state.audioByWord.set(key, info);
-        if (ortho && !state.audioByOrtho.has(ortho)) state.audioByOrtho.set(ortho, info);
+        registerAudioOrtho(ortho, info);
         state.audioList.push(info);
         const stem = key.replace(/-(nde|ye|ŋe)$/, "").split(/\s+/)[0];
         if (stem && stem !== key) {
@@ -5575,7 +5594,7 @@ async function loadAllData() {
     if (unmapped) {
       for (const item of (Array.isArray(unmapped) ? unmapped : [])) {
         if (!item || !item.text || !item.url) continue;
-        const key = normalizeWord(item.text);
+        const key = normalizeAudioKey(item.text);
         if (!key || state.audioByWord.has(key)) continue;
         state.audioByWord.set(key, item);
         state.audioList.push(item);
@@ -5601,7 +5620,7 @@ async function loadAllData() {
     const info = findAudioInfo(entry.soninke);
     if (!info) continue;
     for (const variant of String(entry.variantes || "").split(/[;,|]/)) {
-      const key = normalizeWord(variant);
+      const key = normalizeAudioKey(variant);
       if (!key || state.audioByWord.has(key) || state.audioByVariant.has(key)) continue;
       state.audioByVariant.set(key, info);
     }
