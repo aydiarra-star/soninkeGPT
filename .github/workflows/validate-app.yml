@@ -35,7 +35,13 @@ on:
       - "tests/grammar-query-guardrails.test.cjs"
       - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_referent_attestations.py"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
       - "data/candidates/quarantaine-import-document-2026-12-18.csv"
       - "data/reports/quarantaine-import-document-2026-12-18.md"
@@ -160,6 +166,8 @@ jobs:
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
+      - name: Validate referent-confirmed lexical attestations
+        run: python -m unittest tests/test_referent_attestations.py
       - name: Reject unapproved duplicate lexicon headwords
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
