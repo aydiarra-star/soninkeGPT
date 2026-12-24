@@ -23,10 +23,28 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 vm.runInContext(`
-state.audioByWord.set(normalizeWord('daga'), {url:'audio/daga.wav'});
-state.audioByWord.set(normalizeWord('goli'), {url:'audio/goli.wav'});
+state.audioByWord.set(normalizeAudioKey('daga'), {url:'audio/daga.wav'});
+state.audioByWord.set(normalizeAudioKey('goli'), {url:'audio/goli.wav'});
 `, sandbox);
 const evaluate = text => vm.runInContext(text, sandbox);
+// Identité orthographique stricte : ñ/ɲ, casse et Unicode NFC.
+assert.notEqual(evaluate("normalizeWord('xaña')"), evaluate("normalizeWord('xaɲa')"),
+  'La recherche lexicale ne doit pas fusionner ñ et ɲ');
+assert.notEqual(evaluate("normalizeSoninkeOrtho('xaña')"), evaluate("normalizeSoninkeOrtho('xaɲa')"),
+  'La recherche orthographique ne doit pas fusionner ñ et ɲ');
+assert.notEqual(evaluate("normalizeAudioKey('xaña')"), evaluate("normalizeAudioKey('xaɲa')"));
+assert.equal(evaluate("normalizeAudioKey('Xaña')"), evaluate("normalizeAudioKey('xaña')"));
+assert.equal(evaluate("normalizeAudioKey('xaña')"), evaluate("normalizeAudioKey('xaña')"));
+evaluate("state.audioByWord.set(normalizeAudioKey('xaña'), {url:'audio/xana.wav', text:'xaña'})");
+evaluate("state.audioByWord.set(normalizeAudioKey('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+assert.equal(evaluate("findAudioInfo('xaña').url"), 'audio/xana.wav');
+assert.equal(evaluate("findAudioInfo('xaɲa').url"), 'audio/xanya.wav');
+evaluate("state.audioByWord.delete(normalizeAudioKey('xaña')); state.audioByWord.delete(normalizeAudioKey('xaɲa'))");
+// Les équivalences phonétiques concurrentes ne choisissent jamais un audio arbitraire.
+evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xaɲa'), {url:'audio/xanya.wav', text:'xaɲa'})");
+evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xanya'), {url:'audio/xanya-variant.wav', text:'xanya'})");
+assert.equal(evaluate("findAudioInfo('xaɲa')"), null);
+assert.equal(evaluate("findAudioInfo('xanya')"), null);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);

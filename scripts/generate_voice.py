@@ -24,9 +24,8 @@ def rows(path):
 
 
 def key(text):
-    value = str(text or "").replace("ñ", "ɲ").replace("Ñ", "ɲ")
-    value = unicodedata.normalize("NFD", value)
-    value = "".join(c for c in value if unicodedata.category(c) != "Mn")
+    """Strict audio identity: preserve ñ and ɲ as distinct graphemes."""
+    value = unicodedata.normalize("NFC", str(text or ""))
     return " ".join(value.replace("’", "'").replace("‘", "'").lower().split())
 
 

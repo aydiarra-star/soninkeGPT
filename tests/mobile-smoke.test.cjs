@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
     );
   });
   console.log("mobile-smoke: launching Chromium");
-  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 20000, "Chromium launch");
+  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, "Chromium launch");
   console.log("mobile-smoke: Chromium launched");
   const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
