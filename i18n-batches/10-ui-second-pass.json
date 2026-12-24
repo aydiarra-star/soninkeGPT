@@ -1,0 +1,141 @@
+{
+  "modules": {
+    "common": {
+      "Présente-toi en soninké": "Introduce yourself in Soninke",
+      "Traduis cette phrase": "Translate this sentence",
+      "Corrige ma phrase": "Correct my sentence",
+      "Conversation quotidienne": "Everyday conversation",
+      "Apprends-moi 5 mots": "Teach me 5 words",
+      "Module d'écoute guidée": "Guided listening module",
+      "Vocabulaire de la famille": "Family vocabulary",
+      "Nombres et décompte": "Numbers and counting",
+      "Donne-moi un proverbe": "Give me a proverb",
+      "Raconte une histoire": "Tell me a story",
+      "Favori": "Favourite",
+      "Supprimer toutes les discussions ? Les favoris sont conservés.": "Delete all conversations? Favourites are kept.",
+      "Nouveau titre :": "New title:",
+      "Message vocal soninké": "Soninke voice message",
+      "Proverbe": "Proverb",
+      "Histoire": "Story",
+      "Phrase": "Sentence",
+      "Expression": "Expression",
+      "Traduction": "Translation",
+      "Traduction non renseignée": "Translation not provided",
+      "La transcription serveur est indisponible. Vous pouvez saisir votre phrase au clavier.": "Server transcription is unavailable. You can type your sentence with the keyboard.",
+      "Enregistrer les formes soninké de cette réponse dans les favoris": "Save the Soninke forms of this answer to the favourites",
+      "Écouter les formes soninké de la réponse": "Listen to the Soninke forms of the answer",
+      "Enregistrer dans les favoris": "Save to favourites",
+      "Écouter la réponse": "Listen to the answer",
+      "Ajouter aux favoris": "Add to favourites",
+      "Retirer des favoris": "Remove from favourites",
+      "Forme enregistrée avec la voix de référence": "Form recorded with the reference voice",
+      "Traductions, variantes et exemples du corpus.": "Translations, variants and corpus examples.",
+      "Comparez les variantes et repérez les formes du quotidien.": "Compare the variants and spot everyday forms.",
+      "Traductions complètes, phrases courtes et écoute guidée.": "Full translations, short sentences and guided listening.",
+      "Écoutez chaque forme, puis répétez-la à voix haute.": "Listen to each form, then repeat it aloud.",
+      "Formes attestées, variantes, notes et exemples.": "Attested forms, variants, notes and examples.",
+      "Travaillez les variantes et les formes fléchies du corpus.": "Work on the corpus variants and inflected forms.",
+      "Correspondance lexicale à identifier — fichier conservé sans attribution de mot.": "Lexical match to identify — file kept without word attribution.",
+      "Traduction à établir : la source lexicale ne fournit pas de glose exploitable.": "Translation to establish: the lexical source provides no usable gloss.",
+      "Traduction validée par le référent": "Translation validated by the referent",
+      "Traduction du dictionnaire · à confirmer": "Dictionary translation · to confirm",
+      "Traduction à identifier": "Translation to identify",
+      "Traduction à vérifier": "Translation to check",
+      "Corpus validé du 22/12/2026": "Validated corpus of 2026-12-22",
+      "Variantes régionales": "Regional variants",
+      "Lot lexical L57–L70 fourni par le référent — 2026-12-19": "Lexical batch L57–L70 provided by the referent — 2026-12-19",
+      "Lot lexical fourni par le référent — 2026-12-18": "Lexical batch provided by the referent — 2026-12-18",
+      "Mots soninké.docx — 2026-12-18": "Mots soninké.docx — 2026-12-18",
+      "Fiche validation référent": "Referent validation card",
+      "Dictionnaire soninké": "Soninke dictionary",
+      "Validation explicite du référent linguistique": "Explicit validation by the linguistic referent",
+      "Liste lexicale validée par le référent linguistique": "Lexical list validated by the linguistic referent",
+      "Validation du référent linguistique": "Validation by the linguistic referent",
+      "Phrase audio validée par le référent": "Audio sentence validated by the referent",
+      "SoninkeGPT — L'assistant vocal de la langue soninké": "SoninkeGPT — Soninke language voice assistant"
+    },
+    "academy": {
+      "Réviser mes erreurs": "Review my mistakes",
+      "Recommencer la leçon": "Restart the lesson"
+    },
+    "anDutu": {
+      "Enregistrer mon brouillon": "Save my draft",
+      "Thème exploré ✓": "Topic explored ✓",
+      "Gestes et technique": "Gestures and technique"
+    },
+    "forms": {
+      "Étape de revue complémentaire": "Complementary review step",
+      "Pseudonyme facultatif, sans coordonnées": "Optional pseudonym, no personal details",
+      "Aucun commentaire.": "No comment."
+    },
+    "errors": {
+      "La sauvegarde doit contenir entre 1 octet et 1 Mo.": "The backup must contain between 1 byte and 1 MB."
+    }
+  },
+  "patterns": [
+    {
+      "re": "^Entrée de référence : (.+)$",
+      "en": "Reference entry: $1"
+    },
+    {
+      "re": "^Photo enregistré localement : (.+?) \\((.+)\\)\\. Non transmis\\.$",
+      "en": "Photo saved locally: $1 ($2). Not transferred."
+    },
+    {
+      "re": "^Audio enregistré localement : (.+?) \\((.+)\\)\\. Non transmis\\.$",
+      "en": "Audio saved locally: $1 ($2). Not transferred."
+    },
+    {
+      "re": "^(\\d+) brouillon\\(s\\) restauré\\(s\\) ; (\\d+) entrée\\(s\\) ignorée\\(s\\)\\. Tout reste local et non publié\\.$",
+      "en": "$1 draft(s) restored; $2 entry(ies) ignored. Everything stays local and unpublished."
+    },
+    {
+      "re": "^(\\d+) brouillon\\(s\\) restauré\\(s\\) ; (\\d+) ignoré\\(s\\)\\. Tout reste local et non publié\\.$",
+      "en": "$1 draft(s) restored; $2 ignored. Everything stays local and unpublished."
+    },
+    {
+      "re": "^(\\d+) média\\(s\\) restauré\\(s\\) localement depuis l’archive chiffrée\\. Aucun envoi ni publication\\.$",
+      "en": "$1 media item(s) restored locally from the encrypted archive. No sending or publication."
+    },
+    {
+      "re": "^(\\d+) média\\(s\\) restauré\\(s\\) localement\\. Aucun envoi ni publication\\.$",
+      "en": "$1 media item(s) restored locally. No sending or publication."
+    },
+    {
+      "re": "^Aperçu de la sauvegarde chiffrée\\n(\\d+) nouvelle\\(s\\) fiche\\(s\\)\\n(\\d+) entrée\\(s\\) ignorée\\(s\\) ou doublon\\(s\\)\\n\\nAucun contenu ne sera publié\\. Confirmer la restauration locale \\?$",
+      "en": "Encrypted backup preview\n$1 new card(s)\n$2 entry(ies) ignored or duplicate(s)\n\nNo content will be published. Confirm the local restore?"
+    },
+    {
+      "re": "^Aperçu de la sauvegarde chiffrée · (\\d+) nouvelle\\(s\\) fiche\\(s\\) · (\\d+) entrée\\(s\\) ignorée\\(s\\) ou doublon\\(s\\) · · Aucun contenu ne sera publié\\. Confirmer la restauration locale \\?$",
+      "en": "Encrypted backup preview · $1 new card(s) · $2 entry(ies) ignored or duplicate(s) · · No content will be published. Confirm the local restore?"
+    },
+    {
+      "re": "^Aperçu de la sauvegarde JSON\\n(\\d+) nouvelle\\(s\\) fiche\\(s\\)\\n(\\d+) entrée\\(s\\) ignorée\\(s\\) ou doublon\\(s\\)\\n\\nLes fiches resteront en brouillon non publié\\. Confirmer la restauration locale \\?$",
+      "en": "JSON backup preview\n$1 new card(s)\n$2 entry(ies) ignored or duplicate(s)\n\nThe cards will remain unpublished drafts. Confirm the local restore?"
+    },
+    {
+      "re": "^Aperçu de la sauvegarde JSON · (\\d+) nouvelle\\(s\\) fiche\\(s\\) · (\\d+) entrée\\(s\\) ignorée\\(s\\) ou doublon\\(s\\) · · Les fiches resteront en brouillon non publié\\. Confirmer la restauration locale \\?$",
+      "en": "JSON backup preview · $1 new card(s) · $2 entry(ies) ignored or duplicate(s) · · The cards will remain unpublished drafts. Confirm the local restore?"
+    },
+    {
+      "re": "^Aperçu de l’archive média chiffrée\\n(\\d+) média\\(s\\) à restaurer\\nToutes les associations avec les fiches locales sont présentes\\.\\n\\nConfirmer la restauration locale \\? Aucun envoi ni publication\\.$",
+      "en": "Encrypted media archive preview\n$1 media item(s) to restore\nAll links with the local cards are present.\n\nConfirm the local restore? No sending or publication."
+    },
+    {
+      "re": "^Aperçu de l’archive média chiffrée · (\\d+) média\\(s\\) à restaurer · Toutes les associations avec les fiches locales sont présentes\\. · · Confirmer la restauration locale \\? Aucun envoi ni publication\\.$",
+      "en": "Encrypted media archive preview · $1 media item(s) to restore · All links with the local cards are present. · · Confirm the local restore? No sending or publication."
+    },
+    {
+      "re": "^Aperçu de l’archive TAR historique \\(non chiffrée\\)\\n(\\d+) média\\(s\\) à restaurer\\nToutes les associations avec les fiches locales sont présentes\\.\\n\\nConfirmer la restauration locale \\?$",
+      "en": "Preview of the historical TAR archive (unencrypted)\n$1 media item(s) to restore\nAll links with the local cards are present.\n\nConfirm the local restore?"
+    },
+    {
+      "re": "^Aperçu de l’archive TAR historique \\(non chiffrée\\) · (\\d+) média\\(s\\) à restaurer · Toutes les associations avec les fiches locales sont présentes\\. · · Confirmer la restauration locale \\?$",
+      "en": "Preview of the historical TAR archive (unencrypted) · $1 media item(s) to restore · All links with the local cards are present. · · Confirm the local restore?"
+    },
+    {
+      "re": "^(\\d+) leçon terminée$",
+      "en": "$1 lesson completed"
+    }
+  ]
+}

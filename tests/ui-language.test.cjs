@@ -1,99 +1,142 @@
-const fs = require("node:fs");
-const vm = require("node:vm");
+/* UI language engine unit tests — fixture-based (no full app boot).
+ * Covers: catalog application FR<->EN, hot switch without reload, persistence,
+ * invalid stored values, attributes, patterns, corpus preservation, subscriber
+ * broadcast and native-dialog translation (tr). Run: node tests/ui-language.test.cjs */
+"use strict";
 const assert = require("node:assert/strict");
-const source = fs.readFileSync("ui-language.js", "utf8");
+const fs = require("node:fs");
+const path = require("node:path");
+const { JSDOM } = require("jsdom");
 
-function boot(saved = "fr") {
-  const values = new Map([["soninkegpt_response_language", saved]]);
-  const attrs = (initial = {}) => ({
-    ...initial,
-    getAttribute(name) { return this[name] ?? null; },
-    setAttribute(name, value) { this[name] = value; },
-    hasAttribute(name) { return Object.hasOwn(this, name); },
-  });
-  const nav = attrs({ "data-i18n": "nav.voice", textContent: "Assistant vocal" });
-  const welcome = attrs({ "data-i18n": "welcome.title", textContent: "Bienvenue sur SoninkeGPT" });
-  const search = attrs({ "data-i18n-placeholder": "search.placeholder", placeholder: "Rechercher…" });
-  const cancel = attrs({ "data-i18n-aria-label": "action.cancel", "aria-label": "Annuler" });
-  const settings = attrs({ "data-i18n": "settings.title", textContent: "Paramètres" });
-  const inputHint = attrs({ textContent: "Entrée pour envoyer" });
-  const micHint = attrs({ textContent: "Micro pour parler" });
-  const referenceHint = attrs({ textContent: "Voix de référence uniquement" });
-  const newConversation = attrs({ textContent: "Nouvelle discussion" });
-  const messageInput = attrs({ placeholder: "Écrivez en français ou en soninké…" });
-  const academy = attrs({ "data-i18n": "academy.title", textContent: "Académie Soninké" });
-  const corpusStatus = attrs({ id: "corpus-status", textContent: "Chargement…" });
-  corpusStatus.closest = (selector) => selector.includes("#corpus-status") ? corpusStatus : null;
-  const mutationCallbacks = [];
-  const doc = {
-    documentElement: { lang: "fr" },
-    body: {},
-    getElementById: (id) => id === "response-language" ? select : id === "message-input" ? messageInput : null,
-    querySelectorAll(selector) {
-      if (selector === "body *") return [inputHint, micHint, referenceHint, newConversation, corpusStatus];
-      if (selector === "[data-i18n]") return [nav, welcome, settings, academy];
-      if (selector === "[data-i18n-placeholder]") return [search];
-      if (selector === "[data-i18n-aria-label]") return [cancel];
-      return [];
-    },
-  };
-  const listeners = {};
-  const select = {
-    value: saved,
-    addEventListener(name, fn) { listeners[name] = fn; },
-    setAttribute(name, value) { this[name] = value; },
-    getAttribute(name) { return this[name] ?? null; },
-  };
-  class MutationObserver {
-    constructor(callback) { mutationCallbacks.push(callback); }
-    observe() {}
+const ROOT = path.join(__dirname, "..");
+const catalogSource = fs.readFileSync(path.join(ROOT, "i18n-catalog.js"), "utf8");
+const engineSource = fs.readFileSync(path.join(ROOT, "ui-language.js"), "utf8");
+
+// Resolve real catalog entries to build the fixture.
+global.window = global.window || {};
+require(path.join(ROOT, "i18n-catalog.js"));
+const catalog = global.window.SONINKEGPT_I18N_CATALOG;
+
+function findEntry(predicate) {
+  for (const [moduleName, entries] of Object.entries(catalog.modules)) {
+    for (const [key, entry] of Object.entries(entries)) {
+      if (predicate(entry, moduleName, key)) return { fullKey: `${moduleName}.${key}`, entry };
+    }
   }
-  const window = { document: doc, MutationObserver, addEventListener(name, fn) { listeners["window:" + name] = fn; } };
-  vm.runInNewContext(source, {
-    window, document: doc,
-    localStorage: { getItem: (key) => values.get(key) ?? null },
-  });
-  return { doc, nav, welcome, search, cancel, settings, academy, select, listeners, values, inputHint, micHint, referenceHint, newConversation, corpusStatus, messageInput, mutationCallbacks };
+  return null;
 }
-const english = boot("en");
-assert.equal(english.doc.documentElement.lang, "en");
-assert.equal(english.nav.textContent, "Voice assistant");
-assert.equal(english.welcome.textContent, "Welcome to SoninkeGPT");
-assert.equal(english.settings.textContent, "Settings");
-assert.equal(english.academy.textContent, "Soninke Academy");
-assert.equal(english.search.placeholder, "Search conversations…");
-assert.equal(english.cancel["aria-label"], "Cancel");
-assert.equal(english.inputHint.textContent, "Press Enter to send");
-assert.equal(english.micHint.textContent, "Use the microphone to speak");
-assert.equal(english.referenceHint.textContent, "Reference voice only");
-assert.equal(english.newConversation.textContent, "New conversation");
-assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
-assert.equal(english.corpusStatus.textContent, "Chargement…");
-assert.equal(english.select["aria-label"], "Response language");
-assert.equal(english.mutationCallbacks.length, 1);
-english.corpusStatus.textContent = "6697 entrées · 617 audios de référence";
-english.mutationCallbacks[0]();
-assert.equal(english.nav.textContent, "Voice assistant");
-assert.equal(english.messageInput.placeholder, "Write in French or Soninke…");
-assert.equal(english.corpusStatus.textContent, "6697 entrées · 617 audios de référence");
-english.select.value = "fr";
-english.listeners.change();
-assert.equal(english.doc.documentElement.lang, "fr");
-assert.equal(english.nav.textContent, "Assistant vocal");
-assert.equal(english.welcome.textContent, "Bienvenue sur SoninkeGPT");
-assert.equal(english.settings.textContent, "Paramètres");
-assert.equal(english.academy.textContent, "Académie Soninké");
-assert.equal(english.search.placeholder, "Rechercher…");
-assert.equal(english.cancel["aria-label"], "Annuler");
-assert.equal(english.inputHint.textContent, "Entrée pour envoyer");
-assert.equal(english.micHint.textContent, "Micro pour parler");
-assert.equal(english.referenceHint.textContent, "Voix de référence uniquement");
-assert.equal(english.newConversation.textContent, "Nouvelle discussion");
-assert.equal(english.messageInput.placeholder, "Écrivez en français ou en soninké…");
-assert.equal(english.select["aria-label"], "Langue des réponses");
-english.mutationCallbacks[0]();
-assert.equal(english.nav.textContent, "Assistant vocal");
-assert.equal(english.messageInput.placeholder, "Écrivez en français ou en soninké…");
-const french = boot("fr");
-assert.equal(french.nav.textContent, "Assistant vocal");
-console.log("Core UI language tests passed.");
+
+const sample = findEntry((e) => e.fr !== e.en && e.fr.length > 10 && e.fr.length < 80 && !e.fr.includes("{"));
+assert.ok(sample, "need a plain FR/EN catalog entry for the fixture");
+const placeholderSample = findEntry((e) => e.fr !== e.en && e.fr.includes("…"));
+const patternSample = (catalog.patterns || []).find((p) => {
+  try { return new RegExp(p.re, "u").test("42 entrées"); } catch { return false; }
+}) || (catalog.patterns || [])[0];
+assert.ok(patternSample, "need at least one pattern for the fixture");
+const corpusLine = "forme fournie par le référent linguistique : glose du corpus";
+
+function buildDom(storedLanguage) {
+  const html = `<!DOCTYPE html><html lang="fr"><head><title>Fixture</title></head><body>
+    <h1 id="keyed" data-i18n="${sample.fullKey}"></h1>
+    <input id="field" placeholder="REPLACE_PLACEHOLDER" data-i18n-placeholder="${placeholderSample ? placeholderSample.fullKey : sample.fullKey}">
+    <button id="btn" aria-label="REPLACE_ARIA" data-i18n-aria-label="${sample.fullKey}"></button>
+    <p id="plain">${sample.entry.fr}</p>
+    <p id="pattern">42 entrées</p>
+    <p id="corpus">${corpusLine}</p>
+    <select id="response-language"><option value="fr">Français</option><option value="en">English</option></select>
+  </body></html>`;
+  const dom = new JSDOM(html, { url: "http://localhost/", runScripts: "outside-only", pretendToBeVisual: true });
+  if (storedLanguage !== undefined) dom.window.localStorage.setItem("soninkegpt_response_language", storedLanguage);
+  dom.window.eval(catalogSource);
+  dom.window.eval(engineSource);
+  return dom;
+}
+
+const text = (dom, id) => dom.window.document.getElementById(id).textContent.trim();
+
+(async () => {
+  // ── Startup defaults to French ───────────────────────────────────
+  const fr = buildDom();
+  assert.equal(fr.window.SoninkeI18n.getLanguage(), "fr");
+  assert.equal(fr.window.document.documentElement.lang, "fr");
+  assert.equal(text(fr, "keyed"), sample.entry.fr);
+  assert.equal(text(fr, "plain"), sample.entry.fr, "FR mode must keep the French source");
+  assert.equal(text(fr, "pattern"), "42 entrées", "FR mode must keep French pattern text");
+  assert.equal(text(fr, "corpus"), corpusLine, "corpus text must never be rewritten");
+  assert.ok(fr.window.SoninkeI18n.keyCount >= 1200);
+
+  // ── Startup honours a stored EN preference ───────────────────────
+  const en = buildDom("en");
+  assert.equal(en.window.SoninkeI18n.getLanguage(), "en");
+  assert.equal(en.window.document.documentElement.lang, "en");
+  assert.equal(text(en, "keyed"), sample.entry.en);
+  assert.equal(text(en, "plain"), sample.entry.en, "EN mode must rewrite plain catalog text nodes");
+  const patternExpected = "42 entrées".replace(new RegExp(patternSample.re, "u"), patternSample.en);
+  assert.equal(text(en, "pattern"), patternExpected, "pattern-driven labels must be rewritten in EN mode");
+  assert.equal(text(en, "corpus"), corpusLine, "corpus text must survive EN mode");
+  assert.equal(en.window.document.getElementById("response-language").value, "en");
+
+  // ── Hot switch EN -> FR restores the exact French source ─────────
+  en.window.SoninkeI18n.setLanguage("fr");
+  assert.equal(en.window.document.documentElement.lang, "fr");
+  assert.equal(text(en, "keyed"), sample.entry.fr);
+  assert.equal(text(en, "plain"), sample.entry.fr, "FR restore must bring back the original French");
+  assert.equal(en.window.localStorage.getItem("soninkegpt_response_language"), "fr");
+  assert.equal(en.window.document.getElementById("response-language").value, "fr");
+
+  // ── Hot switch FR -> EN, subscribers are notified ────────────────
+  let notified = null;
+  const unsubscribe = en.window.SoninkeI18n.subscribe((lang) => { notified = lang; });
+  en.window.SoninkeI18n.setLanguage("en");
+  assert.equal(notified, "en", "subscriber must be notified of the change");
+  assert.equal(text(en, "plain"), sample.entry.en);
+  assert.equal(text(en, "corpus"), corpusLine);
+  unsubscribe();
+
+  // Silent switch does not notify.
+  notified = null;
+  en.window.SoninkeI18n.setLanguage("fr", { silent: true });
+  assert.equal(notified, null, "silent switches must not notify subscribers");
+
+  // ── Key API ──────────────────────────────────────────────────────
+  assert.equal(en.window.SoninkeI18n.t(sample.fullKey, undefined) !== undefined, true);
+  assert.equal(en.window.SoninkeI18n.t(sample.fullKey), sample.entry.fr, "t() returns French in FR mode");
+  en.window.SoninkeI18n.setLanguage("en");
+  assert.equal(en.window.SoninkeI18n.t(sample.fullKey), sample.entry.en, "t() returns English in EN mode");
+  assert.equal(en.window.SoninkeI18n.t("does.not_exist"), "", "missing keys must never leak a technical key");
+  assert.ok(en.window.SoninkeI18n.hasKey(sample.fullKey));
+  assert.equal(en.window.SoninkeI18n.hasKey("nope.nope"), false);
+
+  // ── tr() for native dialogs ──────────────────────────────────────
+  assert.equal(en.window.SoninkeI18n.tr(sample.entry.fr), sample.entry.en, "tr() translates FR -> EN in EN mode");
+  assert.equal(en.window.SoninkeI18n.tr("Texte hors catalogue xyzzy"), "Texte hors catalogue xyzzy", "tr() leaves unknown text untouched");
+  en.window.SoninkeI18n.setLanguage("fr");
+  assert.equal(en.window.SoninkeI18n.tr(sample.entry.fr), sample.entry.fr, "tr() is a no-op in FR mode");
+
+  // ── Invalid stored value falls back to French ────────────────────
+  const bad = buildDom("de");
+  assert.equal(bad.window.SoninkeI18n.getLanguage(), "fr");
+  assert.equal(bad.window.document.documentElement.lang, "fr");
+  bad.window.close();
+
+  // ── Dynamic nodes are translated on insertion (mutation observer) ─
+  const dyn = buildDom("en");
+  const p = dyn.window.document.createElement("p");
+  p.textContent = sample.entry.fr;
+  dyn.window.document.body.appendChild(p);
+  await new Promise((r) => setTimeout(r, 60));
+  assert.equal(p.textContent.trim(), sample.entry.en, "newly inserted catalog nodes must be translated immediately");
+
+  // ── Attributes: placeholder / aria-label hooks ───────────────────
+  const field = dyn.window.document.getElementById("field");
+  const btn = dyn.window.document.getElementById("btn");
+  if (placeholderSample) assert.equal(field.getAttribute("placeholder"), placeholderSample.entry.en);
+  assert.equal(btn.getAttribute("aria-label"), sample.entry.en);
+
+  console.log(`ui-language OK — sample "${sample.fullKey}", ${dyn.window.SoninkeI18n.keyCount} keys, hot switch + persistence + tr() verified`);
+  process.exit(0);
+})().catch((error) => {
+  console.error("ui-language FAILED:");
+  console.error(error && error.stack ? error.stack : error);
+  process.exit(1);
+});

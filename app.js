@@ -4196,7 +4196,7 @@ async function sendRecordedVoiceMessage(voiceNoteUrl) {
   }
 
   if (!state.activeConversationId) {
-    const conv = createConversation("Message vocal soninké");
+    const conv = createConversation(window.SoninkeI18n ? window.SoninkeI18n.t("common.soninke_voice_message") : "Message vocal soninké");
     state.activeConversationId = conv.id;
     updateTopbarTitle();
   }
@@ -4362,7 +4362,7 @@ function handleContextAction(action) {
   if (action === "rename") {
     const conv = getConversation(contextMenuConvId);
     if (!conv) return;
-    const newTitle = prompt("Nouveau titre :", conv.title);
+    const newTitle = prompt(window.SoninkeI18n ? window.SoninkeI18n.tr("Nouveau titre :") : "Nouveau titre :", conv.title);
     if (newTitle && newTitle.trim()) {
       conv.title = newTitle.trim().slice(0, 40);
       conv.updatedAt = Date.now();
@@ -5949,7 +5949,7 @@ function initEvents() {
   $("#delete-confirm").addEventListener("click", confirmDelete);
 
   $("#clear-all-data").addEventListener("click", () => {
-    if (confirm("Supprimer toutes les discussions ? Les favoris sont conservés.")) {
+    if (confirm(window.SoninkeI18n ? window.SoninkeI18n.tr("Supprimer toutes les discussions ? Les favoris sont conservés.") : "Supprimer toutes les discussions ? Les favoris sont conservés.")) {
       state.conversations = [];
       state.activeConversationId = null;
       saveConversations();

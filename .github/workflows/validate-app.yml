@@ -8,6 +8,23 @@ on:
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
+      - "i18n-catalog.js"
+      - "scripts/build_i18n_catalog.js"
+      - "i18n-batches/01-academy-pathways.json"
+      - "i18n-batches/02-academy-lesson-plans.json"
+      - "i18n-batches/03-academy-lessons.json"
+      - "i18n-batches/04-exercises.json"
+      - "i18n-batches/05-an-dutu.json"
+      - "i18n-batches/06-patterns-misc.json"
+      - "i18n-batches/07-academy-ui.json"
+      - "i18n-batches/08-numbered-titles.json"
+      - "i18n-batches/09-meta-labels.json"
+      - "i18n-batches/10-ui-second-pass.json"
+      - "tests/i18n-catalog.test.cjs"
+      - "tests/i18n-coverage.test.cjs"
+      - "tests/i18n-runtime.test.cjs"
+      - "package.json"
+      - "package-lock.json"
       - "index.html"
       - "voice-config.js"
       - "academy.js"
@@ -95,6 +112,23 @@ on:
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
+      - "i18n-catalog.js"
+      - "scripts/build_i18n_catalog.js"
+      - "i18n-batches/01-academy-pathways.json"
+      - "i18n-batches/02-academy-lesson-plans.json"
+      - "i18n-batches/03-academy-lessons.json"
+      - "i18n-batches/04-exercises.json"
+      - "i18n-batches/05-an-dutu.json"
+      - "i18n-batches/06-patterns-misc.json"
+      - "i18n-batches/07-academy-ui.json"
+      - "i18n-batches/08-numbered-titles.json"
+      - "i18n-batches/09-meta-labels.json"
+      - "i18n-batches/10-ui-second-pass.json"
+      - "tests/i18n-catalog.test.cjs"
+      - "tests/i18n-coverage.test.cjs"
+      - "tests/i18n-runtime.test.cjs"
+      - "package.json"
+      - "package-lock.json"
       - "index.html"
       - "voice-config.js"
       - "academy.js"
@@ -137,6 +171,11 @@ jobs:
           node --check app.js
           node --check ui-language.js
           node --check tests/ui-language.test.cjs
+          node --check i18n-catalog.js
+          node --check scripts/build_i18n_catalog.js
+          node --check tests/i18n-catalog.test.cjs
+          node --check tests/i18n-coverage.test.cjs
+          node --check tests/i18n-runtime.test.cjs
           node --check voice-config.js
           node --check academy.js
           node --check an-dutu-backup-crypto.js
@@ -160,6 +199,8 @@ jobs:
           node --check tests/grammar-context.test.cjs
           node --check tests/grammar-query-guardrails.test.cjs
           node --check tests/public-response-privacy.test.cjs
+      - name: Install Node.js dependencies (jsdom for i18n tests)
+        run: npm ci
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
@@ -170,6 +211,9 @@ jobs:
           node tests/public-response-privacy.test.cjs
           node tests/ui.test.cjs
           node tests/ui-language.test.cjs
+          node tests/i18n-catalog.test.cjs
+          node tests/i18n-coverage.test.cjs
+          node tests/i18n-runtime.test.cjs
           node tests/academy.test.cjs
           node tests/an-dutu-review.test.cjs
           node tests/an-dutu.test.cjs
@@ -210,7 +254,6 @@ jobs:
       - name: Run real mobile browser interaction smoke tests
         timeout-minutes: 5
         run: |
-          npm init -y
           npm install --no-save playwright@1.57.0
           if command -v google-chrome >/dev/null 2>&1; then
             echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
