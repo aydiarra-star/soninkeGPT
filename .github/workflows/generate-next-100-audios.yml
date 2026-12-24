@@ -113,7 +113,7 @@ jobs:
           mkdir -p review-bundle/audio/generated
           # Ne joindre que les WAV créés ou modifiés pendant ce run.
           mapfile -t changed_audio < <(git ls-files --others --modified --exclude-standard -- audio/generated/*.wav)
-          printf '%s\\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
+          printf '%s\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
           for path in "${changed_audio[@]}"; do
             [ -n "$path" ] || continue
             mkdir -p "review-bundle/$(dirname "$path")"
