@@ -15,7 +15,7 @@
       "text": "ake",
       "url": "audio/snk-00002.wav",
       "kind": "recorded",
-      "francais": "lui, elle, cela"
+      "francais": "il / elle"
     },
     {
       "text": "an",
@@ -27,7 +27,7 @@
       "text": "anke",
       "url": "audio/snk-00004.wav",
       "kind": "recorded",
-      "francais": "toi"
+      "francais": "tu"
     },
     {
       "text": "baano",
@@ -1071,7 +1071,7 @@
       "text": "iku",
       "url": "audio/snk-00178.wav",
       "kind": "recorded",
-      "francais": "eux, elles"
+      "francais": "ils / elles"
     },
     {
       "text": "kaanemaxawutu",
@@ -1887,7 +1887,7 @@
       "text": "nke",
       "url": "audio/snk-00315.wav",
       "kind": "recorded",
-      "francais": "moi"
+      "francais": "pronom emphatique de la 1ère personne, moi"
     },
     {
       "text": "noni",
@@ -1917,7 +1917,7 @@
       "text": "oku",
       "url": "audio/snk-00320.wav",
       "kind": "recorded",
-      "francais": "nous"
+      "francais": "nous, forme emphatique / notre, forme emphatique"
     },
     {
       "text": "raga",
@@ -35889,1208 +35889,66 @@
       "validation_batch": "audio-lot-21-2026-12-24",
       "validation_date": "2026-12-24",
       "validated_by": "référent linguistique SoninkeGPT"
+    },
+    {
+      "text": "xaña",
+      "source": "data/candidates/lot-l57-l70-2026-12-19.csv",
+      "francais": "Chasser (du gibier)",
+      "url": "audio/generated/37a1d25fee1f75643621d978.wav",
+      "kind": "voice_clone_validated",
+      "validation_status": "validated_by_referent",
+      "validation_date": "2026-12-24",
+      "validation_note": "Écoute humaine et validation explicite du référent le 24-12-2026.",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "date_validation_prononciation": "2026-12-24",
+      "validation_prononciation_source": "Confirmation explicite de l’utilisateur : écoute et validation de la prononciation le 24-12-2026",
+      "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)",
+      "publication_status": "imported_to_main"
     }
   ],
   "pending": [
     {
-      "text": "ja",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "Explétif pour chasser/renvoyer les chiens",
-      "url": "audio/generated/3702fc1866630796050c50e9.wav"
+      "text": "aké",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/936d0d9eda3daa2a95dee940.wav"
     },
     {
-      "text": "jaaba",
+      "text": "anké",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/7d84ed145e8e30dc4f9fba57.wav"
+    },
+    {
+      "text": "debé",
       "source": "data/source/definitions-redigees.csv",
-      "francais": "creuser",
-      "url": "audio/generated/624628015329c01173af1d7e.wav"
+      "francais": "ville, village / natte qu'on peut enrouler",
+      "url": "audio/generated/82ae022a347cb3b1fd2370d7.wav"
     },
     {
-      "text": "jaabinde",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "réponse",
-      "url": "audio/generated/405f9de5f168f67107c446d9.wav"
+      "text": "fengeñe",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "hanche",
+      "url": "audio/generated/96af02c82d7c24e96e05e2e6.wav"
     },
     {
-      "text": "jaabindi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "répondre",
-      "url": "audio/generated/48c3d22f98adcc3223c947d7.wav"
-    },
-    {
-      "text": "jaabu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "réponse, résultat / parler",
-      "url": "audio/generated/c45705d9543583cd5dd3d382.wav"
-    },
-    {
-      "text": "Jaafunu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "région traditionnelle du pays Soninké",
-      "url": "audio/generated/a7d6c4b28acb7277d5e0533f.wav"
-    },
-    {
-      "text": "jaagaabe",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Léopard, panthère (à vérifier : tigre)",
-      "url": "audio/generated/75282cce62664263c45b1123.wav"
-    },
-    {
-      "text": "jaagabe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "léopard, panthère",
-      "url": "audio/generated/668eeedbf22637fcab4a0f05.wav"
-    },
-    {
-      "text": "Jaagana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "patronyme soninké",
-      "url": "audio/generated/101b60a154bdc060dc32bf4d.wav"
-    },
-    {
-      "text": "jaagarafu",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Premier des komo, conseiller et messager de la cour",
-      "url": "audio/generated/3126bce036be5599877eb5a2.wav"
-    },
-    {
-      "text": "jaage",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aggraver (être) / aggravé",
-      "url": "audio/generated/00fa68b95ffcb0186de3ecd1.wav"
-    },
-    {
-      "text": "jaago",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aggraver (être)",
-      "url": "audio/generated/1b593bf7e33e228f00409c31.wav"
-    },
-    {
-      "text": "jaagondi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aggraver (faire)",
-      "url": "audio/generated/8c5e42e0cbeee5b3569c478e.wav"
-    },
-    {
-      "text": "jaagu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "couteau pour circoncire / vendre, commercer / vente",
-      "url": "audio/generated/b97fa5a4bdc408b5d419fd61.wav"
-    },
-    {
-      "text": "jaagubundanŋe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "arc-en-ciel",
-      "url": "audio/generated/3b7c8918263c7cf910dfdd30.wav"
-    },
-    {
-      "text": "jaagundaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "vendeur",
-      "url": "audio/generated/326d0f62a59cf686d4ab2d70.wav"
-    },
-    {
-      "text": "jaagunde",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "vente",
-      "url": "audio/generated/0019b9a4da6a85abc2b5fab5.wav"
-    },
-    {
-      "text": "jaagundi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "faire le commerce",
-      "url": "audio/generated/577012d8f639774f0d3276ba.wav"
-    },
-    {
-      "text": "jaagundi fo",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Objet, matériel, marchandise",
-      "url": "audio/generated/7377ec2c81149a2f7c8089f4.wav"
-    },
-    {
-      "text": "jaagundi yokke",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Objets, matériel, marchandises",
-      "url": "audio/generated/604ab54aea3ceec5b0d6632e.wav"
-    },
-    {
-      "text": "Jaaguraga",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "Patronyme Soninké",
-      "url": "audio/generated/4fadd4fa546137dab0a89145.wav"
-    },
-    {
-      "text": "jaaje",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "variété de graminée sauvage",
-      "url": "audio/generated/425eac2bbf5739ee1a0eee79.wav"
-    },
-    {
-      "text": "jaajinboore",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tourterelle domestique",
-      "url": "audio/generated/efd7eae83e49a8d93438ff2d.wav"
-    },
-    {
-      "text": "Jaala",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "Commune rurale, région traditonnelle du pays Soninké, situé à 140km de Bafoulabé, composé de 22 villages (parler h-phones)",
-      "url": "audio/generated/9ecf7a6bfa48021d8607505d.wav"
-    },
-    {
-      "text": "jaale",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "taquiner, flirter",
-      "url": "audio/generated/c77791167a963a7ecc049b8e.wav"
-    },
-    {
-      "text": "jaame",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "guêpe, frelon",
-      "url": "audio/generated/4ffc0fe51659084f954f6ee0.wav"
-    },
-    {
-      "text": "jaane",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "cravache, fouet",
-      "url": "audio/generated/2972d223541b21a11f3bbd39.wav"
-    },
-    {
-      "text": "jaarabi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tenter, juger / être tenté, être attiré",
-      "url": "audio/generated/8b6297f21441a12c26422cea.wav"
-    },
-    {
-      "text": "jaarabinte",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "amour excessif, être excessif, être tenté",
-      "url": "audio/generated/eb29754c5f3fbf6fb771c3b6.wav"
-    },
-    {
-      "text": "jaarabiye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tentation",
-      "url": "audio/generated/f1a47a19373fe8cbdf626fec.wav"
-    },
-    {
-      "text": "jaarabu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "désir excessif",
-      "url": "audio/generated/6cda5e52b4fb45f78b192091.wav"
-    },
-    {
-      "text": "jaaranda",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Docteur, guérisseur (pl. jaarandan)",
-      "url": "audio/generated/0d7bc7b9d1108c16fb88eadb.wav"
-    },
-    {
-      "text": "jaarandaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "médecin, docteur, guérisseur",
-      "url": "audio/generated/50fe91ccdd5e882d27959a39.wav"
-    },
-    {
-      "text": "jaarande",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "traitement, soin, guérison",
-      "url": "audio/generated/ae8998763b99493b55fe8fb4.wav"
-    },
-    {
-      "text": "jaarandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "soigner, traiter, guérir",
-      "url": "audio/generated/25cab520aa03a20241462955.wav"
-    },
-    {
-      "text": "jaarandira",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "dispensaire",
-      "url": "audio/generated/63a352bec3f724225d4555c4.wav"
-    },
-    {
-      "text": "jaaraye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "traitement, soin",
-      "url": "audio/generated/96eb97f5eea8eb7576b96f0a.wav"
-    },
-    {
-      "text": "jaare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être guéri, être traité / griot",
-      "url": "audio/generated/4b439a0028b54552ab51904e.wav"
-    },
-    {
-      "text": "jaare / jaaru / jaaro",
+      "text": "fuuñe",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
-      "url": "audio/generated/0d20c9bff9e5e5f8fa1c9be6.wav"
+      "url": "audio/generated/37b015a5a738ebb3de653d3b.wav"
     },
     {
-      "text": "jaareka",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "dispensaire",
-      "url": "audio/generated/05a2798e3357dd083a1e50b2.wav"
-    },
-    {
-      "text": "jaarindondonŋaane",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "pastèque d'âne",
-      "url": "audio/generated/9c16b0d1779ea115710e613e.wav"
-    },
-    {
-      "text": "jaarunba",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "griffer",
-      "url": "audio/generated/0dbf77cf2b491b76f044920c.wav"
-    },
-    {
-      "text": "jaasande",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "fauchage, coupage au coupe-coupe",
-      "url": "audio/generated/bc4253b01dad196748ea8bf7.wav"
-    },
-    {
-      "text": "jaasante",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "bon à rien",
-      "url": "audio/generated/055387839396a37dabdc7fad.wav"
-    },
-    {
-      "text": "jaase",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être bon à rien",
-      "url": "audio/generated/1ef4d4936fab41fb3e731a9d.wav"
-    },
-    {
-      "text": "jaasi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "coupe-coupe, machette",
-      "url": "audio/generated/7fdd905906ad31e76a715ecd.wav"
-    },
-    {
-      "text": "jaasu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "prendre rapidement",
-      "url": "audio/generated/3930946cdd7193052be8033b.wav"
-    },
-    {
-      "text": "jaatende",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "calcul, compte",
-      "url": "audio/generated/5a3f9440549d51c3731cb69d.wav"
-    },
-    {
-      "text": "jaati",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "quantité",
-      "url": "audio/generated/38f4ff34d03342c9ba18d6ec.wav"
-    },
-    {
-      "text": "jaatigi",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Hôte, propriétaire",
-      "url": "audio/generated/f90e6a22cd341e22596c8ac6.wav"
-    },
-    {
-      "text": "jaawa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "puits creusé dans les failles de la roche / plongeon acrobatique",
-      "url": "audio/generated/58ed2759b36b7c83c55c5fe7.wav"
-    },
-    {
-      "text": "Jaawara",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "patronyme soninké dont leur descendant est Damangille du royaume de Kingi",
-      "url": "audio/generated/3b884cfb52ef9e79d14a9762.wav"
-    },
-    {
-      "text": "jaba",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "oignon / mettre du henné",
-      "url": "audio/generated/26b67e78b510997afe471ae9.wav"
-    },
-    {
-      "text": "jabaade",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "Grande daba pour faire les trous des semences",
-      "url": "audio/generated/1106345f83eaebe68a0b153b.wav"
-    },
-    {
-      "text": "jabaane",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rongeur / parasite",
-      "url": "audio/generated/5945a6142052bff9f69c82f2.wav"
-    },
-    {
-      "text": "jabala",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "panier pour ramasser le grain sauvage (jaaje)",
-      "url": "audio/generated/9f7c3e990708acb46d082e11.wav"
-    },
-    {
-      "text": "jabande",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "engrais, fumure",
-      "url": "audio/generated/d7434989917074bfbfbf5725.wav"
-    },
-    {
-      "text": "jabandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "engraisser, fumer",
-      "url": "audio/generated/787ae09442810d4ff2e09b26.wav"
-    },
-    {
-      "text": "jabare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "chaleur, température",
-      "url": "audio/generated/d45b940cdbc80545b6bc1033.wav"
-    },
-    {
-      "text": "jabarindi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "chauffer, transpirer",
-      "url": "audio/generated/4281ee33de17ea0f18771acc.wav"
-    },
-    {
-      "text": "jabati",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "saisir brusquement",
-      "url": "audio/generated/d51eca6cd5129ca44f429113.wav"
-    },
-    {
-      "text": "jabatindaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "celui qui prend brusquement",
-      "url": "audio/generated/abefbf04816a45142c763150.wav"
-    },
-    {
-      "text": "jabatinde",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "le fait de prendre brusquement",
-      "url": "audio/generated/ac62d1142a77093f6f0fc314.wav"
-    },
-    {
-      "text": "jabatindi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "prendre brusquement",
-      "url": "audio/generated/e9edbd1699666d33fbc236fe.wav"
-    },
-    {
-      "text": "jabe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "mettre du henné / variété d'arbre, gonakié / henné",
-      "url": "audio/generated/37b09d92ae576bfbb3679d8f.wav"
-    },
-    {
-      "text": "jada",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Pantalon très ample (porté par les hommes)",
-      "url": "audio/generated/87ceb1e2c4957c9c0c1c319c.wav"
-    },
-    {
-      "text": "jagajakka",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aller et venir sans savoir quoi faire",
-      "url": "audio/generated/812499f119e55c24938b4e09.wav"
-    },
-    {
-      "text": "jaganaye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "oreiller",
-      "url": "audio/generated/97ff3d2fba25e9bc6f8f4c9b.wav"
-    },
-    {
-      "text": "jagandaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "fouisseur, comme rat, oiseau, etc.",
-      "url": "audio/generated/146e785be5bdbcf1b947c212.wav"
-    },
-    {
-      "text": "jagandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "déterrer, creuser, fouiller",
-      "url": "audio/generated/6caa6d8f93300888ddb90781.wav"
-    },
-    {
-      "text": "jagarafu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "intendant des rois du Gajaga, brave homme",
-      "url": "audio/generated/c4a1a46a305deb4a29edf72e.wav"
-    },
-    {
-      "text": "jago",
-      "source": "data/reviews/questions-referent-2026-10-24.csv",
-      "francais": "marché",
-      "url": "audio/generated/acba1829668bd8d6c9b68d9a.wav"
-    },
-    {
-      "text": "jagonde",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "ornement",
-      "url": "audio/generated/0bc693a770adef6731f9a7df.wav"
-    },
-    {
-      "text": "Jahannaba",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "enfer, géhenne",
-      "url": "audio/generated/6b73b37229cf506f6dad9be4.wav"
-    },
-    {
-      "text": "jakki",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "flatter, chanter des louanges",
-      "url": "audio/generated/c473cbf76eec89d8d4a40315.wav"
-    },
-    {
-      "text": "jakkinde",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "flatterie, louange",
-      "url": "audio/generated/dd2b2e296e1feb3cd9156dff.wav"
-    },
-    {
-      "text": "jakkindi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "flatter, chanter des louanges",
-      "url": "audio/generated/5a8f24943e7dcdc5a7439e33.wav"
-    },
-    {
-      "text": "jala",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "variété d'arbre, caïlcédrat / filet de pêche / le fait d'être en travail (femme) / les douleurs causées par les contractions utérines lors d'un accouchement",
-      "url": "audio/generated/ee1979a193b09a8c8215c143.wav"
-    },
-    {
-      "text": "jalafitte",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "lancer un filet",
-      "url": "audio/generated/3f8f0e8d86bf023d539e1694.wav"
-    },
-    {
-      "text": "jalagi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "réprimander / être réprimandé, avoir tort, confesser / réprimande",
-      "url": "audio/generated/cfcbddb51376e11ed47441ff.wav"
-    },
-    {
-      "text": "jalagindi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "accuser / faire confesser",
-      "url": "audio/generated/b4e61f87496a97ffe3b38505.wav"
-    },
-    {
-      "text": "jalanfitte",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "jeter un fillet de peche",
-      "url": "audio/generated/7a63feb9e215ad845ac2e14a.wav"
-    },
-    {
-      "text": "jali",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "envier, aimer",
-      "url": "audio/generated/8e3c7e740f13b43a1bfff3cd.wav"
-    },
-    {
-      "text": "jalla",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "grenouille",
-      "url": "audio/generated/174e41635ab87bdb0807ad8a.wav"
-    },
-    {
-      "text": "jallande",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Désherbage en culture de décrue",
-      "url": "audio/generated/aed22b5076cee0ae61e625c4.wav"
-    },
-    {
-      "text": "jalli",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "sauter",
-      "url": "audio/generated/6e2abb2ee6905cabd928ad44.wav"
-    },
-    {
-      "text": "jallinbagandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "moquer",
-      "url": "audio/generated/233bb0172e2939c61cefbb3e.wav"
-    },
-    {
-      "text": "jallinte",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "envieux, amoureux",
-      "url": "audio/generated/ebf7f75adab0a3e904335117.wav"
-    },
-    {
-      "text": "Jam baane",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "La paix seulement (ça va)",
-      "url": "audio/generated/c20934f903cee0f564d077b8.wav"
-    },
-    {
-      "text": "Jam duuro",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "C'est bien",
-      "url": "audio/generated/a97066a28ebd53b400c6dab5.wav"
-    },
-    {
-      "text": "Jam na kira",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Bonne journée",
-      "url": "audio/generated/8b5b2b2a723e077af64f4ca9.wav"
-    },
-    {
-      "text": "Jam na wuyi",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Bonne nuit",
-      "url": "audio/generated/e6cdb5ed5e5dd2dba63bd3cc.wav"
-    },
-    {
-      "text": "jama",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "foule, public, rassemblement, entourage, cour, peuple",
-      "url": "audio/generated/c0533af01c55d0c140029e85.wav"
-    },
-    {
-      "text": "jamaane",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "pays, état, territoire / peuple",
-      "url": "audio/generated/d3379856eb8c28df63624181.wav"
-    },
-    {
-      "text": "Jamaane xooro nta duŋene me yawasaaxunu ti gajanyokkun ŋa",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Les grandes puissances n'acceptent pas de se provoquer par les armes",
-      "url": "audio/generated/c96b22f8a080b276d3290fbb.wav"
-    },
-    {
-      "text": "Jamaanen yanga gajanŋen maxa",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Le pays ne souffre pas de guerre",
-      "url": "audio/generated/8b90c0e09a2259b9865892e5.wav"
-    },
-    {
-      "text": "Jaman kasafoyen maxa, i ma katti a koyini Isa yi",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "A cause de la grand foule, ils ne pouvaient pas le montrer à Issa",
-      "url": "audio/generated/8e94e7e140e514000c43942e.wav"
-    },
-    {
-      "text": "jamangume",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "président",
-      "url": "audio/generated/d43a2b2359013f0a049bae01.wav"
-    },
-    {
-      "text": "jamankafo",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "communauté, collectivité",
-      "url": "audio/generated/ea86aaa5f41f4743e1311edf.wav"
-    },
-    {
-      "text": "jamiyo",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "mosquée de vendredi, mosquée (grande) / mosquée de la secte de Sheikne Hamalla",
-      "url": "audio/generated/52d0f0e1fecad5182ea1ed1f.wav"
-    },
-    {
-      "text": "jamu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "paix, bonheur",
-      "url": "audio/generated/eef0f21772c3a6ce175a9225.wav"
-    },
-    {
-      "text": "janaaba",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "impureté, après les relations sexuelles ou après les règles",
-      "url": "audio/generated/531a21c41afea49f2b604b44.wav"
-    },
-    {
-      "text": "janaabawanqiye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "lavage de purification, ablution",
-      "url": "audio/generated/ff948c2b0da1d0323c1868e5.wav"
-    },
-    {
-      "text": "janbaare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "bandit",
-      "url": "audio/generated/35853c3981c888284aa3cadd.wav"
-    },
-    {
-      "text": "janbandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "partir, retourner",
-      "url": "audio/generated/e056bff35526a08cc371eec7.wav"
-    },
-    {
-      "text": "janbantaaxu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "traîtrise",
-      "url": "audio/generated/e1b3a6c278e00341c9f7334c.wav"
-    },
-    {
-      "text": "janbantankari",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tuer par trahison",
-      "url": "audio/generated/e59b0231d6628e3c36407443.wav"
-    },
-    {
-      "text": "janbante",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "traître",
-      "url": "audio/generated/bdc6e9a9bec51c9ace70a7f8.wav"
-    },
-    {
-      "text": "janbaye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "trahison",
-      "url": "audio/generated/02ad17e96126c488d5147c64.wav"
-    },
-    {
-      "text": "janbayen",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Complot",
-      "url": "audio/generated/ff88ee7b73d8176ada965f86.wav"
-    },
-    {
-      "text": "janbe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être trahi, trahir / se propager par contagion, se disséminer par contagion, se transmettre",
-      "url": "audio/generated/a0c0c7d4e44d71946587cf6e.wav"
-    },
-    {
-      "text": "janbuuru",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "habitant du village d'origine étrangère / libertin, vagabondage",
-      "url": "audio/generated/456a592de143f8f61d0671e4.wav"
-    },
-    {
-      "text": "jando",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tournée des taalibes",
-      "url": "audio/generated/376dda456e33aee5e2bbb5b7.wav"
+      "text": "gàccê",
+      "source": "data/candidates/attestations-referent-2026-12-24.csv",
+      "francais": "honte",
+      "url": "audio/generated/2ded956c1fbe597c11f53253.wav"
     },
     {
       "text": "Janeesi",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "patronyme soninké",
       "url": "audio/generated/b0bf332a883ec92d3b746ad8.wav"
-    },
-    {
-      "text": "janganlenme",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "bâtard (insulte)",
-      "url": "audio/generated/1593a282a965c47d7c44be0e.wav"
-    },
-    {
-      "text": "jangido",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "vêtement des circoncis",
-      "url": "audio/generated/aa03bc6d5e949045d2ec4e46.wav"
-    },
-    {
-      "text": "jangirante",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "une personne malade",
-      "url": "audio/generated/a47850e6a561fb23c7dd59d1.wav"
-    },
-    {
-      "text": "jangire",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être chroniquement malade",
-      "url": "audio/generated/d38fb3433270ea5d151126c2.wav"
-    },
-    {
-      "text": "jangiro",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "maladie chronique",
-      "url": "audio/generated/00b42677e7605a5adee51918.wav"
-    },
-    {
-      "text": "janja",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tamis employé pour tamiser le couscous de mil ou maïs après le troisième cuisson",
-      "url": "audio/generated/203b90e069fdeacc4edaef51.wav"
-    },
-    {
-      "text": "janjinboore",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tourterelle, (tache noire sur le cou)",
-      "url": "audio/generated/191929845c2c59ad9da190ee.wav"
-    },
-    {
-      "text": "janjo",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "exploit, célébrité",
-      "url": "audio/generated/59b2ce9fa8a2b327d4631e1c.wav"
-    },
-    {
-      "text": "janjurandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "faire disparaître",
-      "url": "audio/generated/5782f1b4d2dbd0a0efff692c.wav"
-    },
-    {
-      "text": "janjure",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "disparaître",
-      "url": "audio/generated/e4600a8334d2558a9daa10b6.wav"
-    },
-    {
-      "text": "jankaye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "une manière de marcher pour montrer que tu es supérieur, valable, etc...",
-      "url": "audio/generated/4aa44b652622987581d1278f.wav"
-    },
-    {
-      "text": "janmare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "Fête où les jeunes ont le droit de prendre tous les aliments qu'ils trouvent",
-      "url": "audio/generated/c248f25de12a1cbc39aa02ef.wav"
-    },
-    {
-      "text": "janmu",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "nom de famille",
-      "url": "audio/generated/7c9505c1b22d359454bd93ee.wav"
-    },
-    {
-      "text": "jannafuuna",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "enfant actif devenu paresseux",
-      "url": "audio/generated/cf2baf0a095c4c75241d8ce6.wav"
-    },
-    {
-      "text": "janpe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "éponge pour se laver / épiaison du maïs",
-      "url": "audio/generated/2555475321c12e34fbedde01.wav"
-    },
-    {
-      "text": "janpi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "houppe de la queue, poignet du bras",
-      "url": "audio/generated/593b1ae99b0f29c16cedfe28.wav"
-    },
-    {
-      "text": "Janqa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "nom proper masculin",
-      "url": "audio/generated/eb61f30afe45d43ee12acf37.wav"
-    },
-    {
-      "text": "janŋu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "sarclage / premier labour après la pluie",
-      "url": "audio/generated/2766cf911135d7ae9dd5efe1.wav"
-    },
-    {
-      "text": "Japaxa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "lieu imaginaire, lointain, employé comme Tombouctou pour les Européens",
-      "url": "audio/generated/2f96b1c87a49ece069c0fec6.wav"
-    },
-    {
-      "text": "jape",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "tapis de selle",
-      "url": "audio/generated/1c2621fbfd53fe2a9fcbc38a.wav"
-    },
-    {
-      "text": "jappaade",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Houe à long manche",
-      "url": "audio/generated/6d7f3a0b776c9607998eb558.wav"
-    },
-    {
-      "text": "japu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "couverture de cheval, chabraque",
-      "url": "audio/generated/5b8522cee38ec6996a9a4235.wav"
-    },
-    {
-      "text": "japuxe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "cultiver tôt son champ avant l'heure de la culture collective",
-      "url": "audio/generated/6ad5c3ea7c9d34fc46c5efee.wav"
-    },
-    {
-      "text": "jara",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "filet de pêche",
-      "url": "audio/generated/a084101e6cacc66b35f75258.wav"
-    },
-    {
-      "text": "jaragi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "reprocher",
-      "url": "audio/generated/182bd1a8dbc8e4ec213e15eb.wav"
-    },
-    {
-      "text": "jarajalla",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "dégouliner, dégringoler",
-      "url": "audio/generated/fd6ea4ccf428467edf7dc69c.wav"
-    },
-    {
-      "text": "jaraka",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "cabinet de toilette",
-      "url": "audio/generated/20bc9a6bf5d285adc74be9f6.wav"
-    },
-    {
-      "text": "jaralolle",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aide du chef des circoncis",
-      "url": "audio/generated/0c956af7c597dc9f638a6b68.wav"
-    },
-    {
-      "text": "jaraxa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "faire douter quelqu'un, empêcher",
-      "url": "audio/generated/055e5a626d44426c6f95a97a.wav"
-    },
-    {
-      "text": "jaraxandaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "empêcheur",
-      "url": "audio/generated/d0cd0de8251801a7f81b25af.wav"
-    },
-    {
-      "text": "jaraxande",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "incitation",
-      "url": "audio/generated/1033e2ef2b77591fa4d59524.wav"
-    },
-    {
-      "text": "jare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "déchirer avec la canine / faire une saignée / être à bon prix, valoir la peine",
-      "url": "audio/generated/ff0c9cd959fac5adb56d7749.wav"
-    },
-    {
-      "text": "jarente",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "à bon marché",
-      "url": "audio/generated/13a3357c370b296fb908ade6.wav"
-    },
-    {
-      "text": "jarinte",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "lion",
-      "url": "audio/generated/07870ac3582f432583984772.wav"
-    },
-    {
-      "text": "jaru",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "air musical d'origine peule / Guillemets",
-      "url": "audio/generated/b3ed7a66ea04bce6f46f7445.wav"
-    },
-    {
-      "text": "jatigi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "hôte, logeur",
-      "url": "audio/generated/39e3d5dd4377aaf031b5bc1c.wav"
-    },
-    {
-      "text": "jatigira",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "maison de l'hôte",
-      "url": "audio/generated/b9b90bfab062dab47dc857ed.wav"
-    },
-    {
-      "text": "jawo",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être rapide, agile, se dépêcher",
-      "url": "audio/generated/86ef4f6a47ef99973db4c544.wav"
-    },
-    {
-      "text": "jawondi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "accélérer",
-      "url": "audio/generated/338fc44a281fbfce567cd975.wav"
-    },
-    {
-      "text": "jawoye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rapidité, empressement",
-      "url": "audio/generated/95ee0549cecbfc5ea50df88e.wav"
-    },
-    {
-      "text": "jawune",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "galoper / patronyme soninké",
-      "url": "audio/generated/4e283548a04fe9d7dad99f49.wav"
-    },
-    {
-      "text": "jaxa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "certainement, donc, du coup / réaliser, remarquer soudainement",
-      "url": "audio/generated/300e538f886e8abe2d69c1ae.wav"
-    },
-    {
-      "text": "jaxallenbexela",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "agneau",
-      "url": "audio/generated/7897cf3a6215ee925aebcecb.wav"
-    },
-    {
-      "text": "jaxanmare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "faire l'élevage de mouton",
-      "url": "audio/generated/8196d9436ab03b04f74df4c1.wav"
-    },
-    {
-      "text": "jaxanyaxare",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "brebis",
-      "url": "audio/generated/b3142beab2c309d7ab8e55c8.wav"
-    },
-    {
-      "text": "jaxanŋoɲa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "caille",
-      "url": "audio/generated/87a3d466e65b6f81bd19f0b7.wav"
-    },
-    {
-      "text": "jaxaseedi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "avertir, mettre en garde",
-      "url": "audio/generated/f5efdd1c23759a5136a2aad8.wav"
-    },
-    {
-      "text": "jaxaseediye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "avertissement, mise en garde",
-      "url": "audio/generated/80a9d950f1863a8af19a5da0.wav"
-    },
-    {
-      "text": "jaxatanŋe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "gombo",
-      "url": "audio/generated/1c6bcc5493072c83d7a93138.wav"
-    },
-    {
-      "text": "jaxawalle",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "cuivre jaune",
-      "url": "audio/generated/a32cf010c9acfc600a4052d2.wav"
-    },
-    {
-      "text": "jaxaŋooɲe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "outarde",
-      "url": "audio/generated/7d2d12b50a3f1dea8a82eb5f.wav"
-    },
-    {
-      "text": "jaxe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "mouton",
-      "url": "audio/generated/c8f635cfbe6085f6414ffbab.wav"
-    },
-    {
-      "text": "jaxo",
-      "source": "data/reviews/questions-referent-2026-10-24.csv",
-      "francais": "mil, sorgho",
-      "url": "audio/generated/61a4b0cf14c1ffdc4d95add6.wav"
-    },
-    {
-      "text": "Jaxon wa yigene nanen di",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "Les moutons mangent dans les champs",
-      "url": "audio/generated/02edf9cff92a33231b66ae04.wav"
-    },
-    {
-      "text": "jaya",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "gésier (oiseau)",
-      "url": "audio/generated/b2394c84491ee2b6cb3b9507.wav"
-    },
-    {
-      "text": "jaye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rapide",
-      "url": "audio/generated/fc187e62fc5f8e47fd43fa27.wav"
-    },
-    {
-      "text": "jaŋi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être labouré pour la première fois",
-      "url": "audio/generated/4af0610ebf15c9368b7601f8.wav"
-    },
-    {
-      "text": "jaŋu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "labourer (le champ) pour la première fois",
-      "url": "audio/generated/f2781fab78f5f4acdf9c3d80.wav"
-    },
-    {
-      "text": "jebe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "variété d'arbre",
-      "url": "audio/generated/e9077b7aedaffde313f216a3.wav"
-    },
-    {
-      "text": "jebere",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "chaleur",
-      "url": "audio/generated/b6700661c5afa2aa7ff25c59.wav"
-    },
-    {
-      "text": "jeeje",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "affût, lieu où l'on se poste pour guetter",
-      "url": "audio/generated/97b44f9ffdce729b8e711c90.wav"
-    },
-    {
-      "text": "jeeme",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "dormir, se prélasser, paresser / prélassent",
-      "url": "audio/generated/bd69713d95971c47fa30a27a.wav"
-    },
-    {
-      "text": "jeemene",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "matelas en paille / moustache",
-      "url": "audio/generated/0d6efa30388da67f94ee554d.wav"
-    },
-    {
-      "text": "jeemeye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "sommeil",
-      "url": "audio/generated/82eb010642c1492dca8cda9d.wav"
-    },
-    {
-      "text": "jeenaana",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "prostitué",
-      "url": "audio/generated/4c40e55b785d31a4735b3095.wav"
-    },
-    {
-      "text": "jeeni",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "forniquer, commettre l'adultère, se prostituer, tromper son conjoint",
-      "url": "audio/generated/631f64aba0553d1320bff15a.wav"
-    },
-    {
-      "text": "jeeniye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "adultère, prostitution",
-      "url": "audio/generated/df7eaed622b768851f7e28dc.wav"
-    },
-    {
-      "text": "jeere",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "voile de la jeune mariée",
-      "url": "audio/generated/33346125b5559f9384538e87.wav"
-    },
-    {
-      "text": "jeeri",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "terre loin du fleuve, terre non irriguée",
-      "url": "audio/generated/539cdbacfd1e3c261e698d77.wav"
-    },
-    {
-      "text": "jeetu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "hernie des testicules",
-      "url": "audio/generated/4e395257748e29e07cd67564.wav"
-    },
-    {
-      "text": "jegi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rechuter, retrouver (se), empirer",
-      "url": "audio/generated/478be8d6d33f56ed997b259d.wav"
-    },
-    {
-      "text": "jegiye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rechute",
-      "url": "audio/generated/1cd2c8a63e58cc3ed025544d.wav"
-    },
-    {
-      "text": "jekketu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "suivre de loin",
-      "url": "audio/generated/bb9884bc5587614fd3f16811.wav"
-    },
-    {
-      "text": "jelegi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "accuser",
-      "url": "audio/generated/fc736af9e8c70d1dfc082024.wav"
-    },
-    {
-      "text": "jelle",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "prendre, être suspendu / talisman en argent porté au coup, chaîne, pendentif",
-      "url": "audio/generated/a6942933114fc74bd5915d67.wav"
-    },
-    {
-      "text": "jellenkure",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "être suspendu",
-      "url": "audio/generated/d6fb256703383f52d0df9507.wav"
-    },
-    {
-      "text": "jenbenŋe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "gibecière",
-      "url": "audio/generated/218d72240faf14fa09b7d809.wav"
-    },
-    {
-      "text": "jenberenŋe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "cuisine",
-      "url": "audio/generated/28394a11e71d7aab7914f017.wav"
-    },
-    {
-      "text": "jengi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "veiller, se coucher tard",
-      "url": "audio/generated/23b0199864e7dec4b8729158.wav"
-    },
-    {
-      "text": "jenjerinxulle",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "aigrette, pique boeuf (héron garde boeuf)",
-      "url": "audio/generated/8f93813bdb35776078c8cbd4.wav"
-    },
-    {
-      "text": "Jennifer wa Soninke n mulla",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Jennifer aime le soninké",
-      "url": "audio/generated/63be6779543f2de3f82f41ca.wav"
-    },
-    {
-      "text": "jerinŋe",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "instrument de musique à quatre cordes",
-      "url": "audio/generated/1ab8fdf585d8803a10e4dfab.wav"
-    },
-    {
-      "text": "jerinŋu",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "rue",
-      "url": "audio/generated/7d3875e501c3c1ed4da51129.wav"
-    },
-    {
-      "text": "jerunpa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "chefs des captifs",
-      "url": "audio/generated/98f925e348b4340b0ca6e925.wav"
-    },
-    {
-      "text": "jeti",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "se propager par contagion, se disséminer par contagion",
-      "url": "audio/generated/278b726d6dd27438809f039e.wav"
-    },
-    {
-      "text": "jeye",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "courge",
-      "url": "audio/generated/d78ef798ce78e09afea96f06.wav"
     },
     {
       "text": "ji",
@@ -38587,10 +37445,10 @@
       "url": "audio/generated/9d8a65de7b33bc4f1a530e46.wav"
     },
     {
-      "text": "kàmé",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "text": "kame",
+      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "cent",
-      "url": "audio/generated/976490c30be238d984e26f3a.wav"
+      "url": "audio/generated/be45d72f76fc702161620f5d.wav"
     },
     {
       "text": "kame do tankarage",
@@ -39331,10 +38189,10 @@
       "url": "audio/generated/a7d64f8ba53ba3b83af1cf8e.wav"
     },
     {
-      "text": "ké",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
-      "francais": "ceci, celui-ci, celle-ci",
-      "url": "audio/generated/5f7e2b86cefd1e11d2f7485a.wav"
+      "text": "ke",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "ceci, celui-ci",
+      "url": "audio/generated/8e5202705183bd3a20a29e22.wav"
     },
     {
       "text": "Ke bera xarallenma na gabo",
@@ -39463,10 +38321,10 @@
       "url": "audio/generated/9ddc25163bf5ca5802bc26e3.wav"
     },
     {
-      "text": "kên",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
-      "francais": "cela, celui-là, celle-là",
-      "url": "audio/generated/5fc31921d6526c500aceda8c.wav"
+      "text": "ken",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "cela, celui-là",
+      "url": "audio/generated/78e0b1fdb55ecbc60a8da016.wav"
     },
     {
       "text": "Ken bire, nke Alla, n wa tuufaana ŋaamen riitini ɲiiɲen kanma, na tegefo yonkinten su halaki kanmun wure",
@@ -40561,12 +39419,6 @@
       "url": "audio/generated/0078be9d3eb30dd9cdf1d9a0.wav"
     },
     {
-      "text": "koré",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "famille",
-      "url": "audio/generated/ab966248441d7bb8b2d3f14e.wav"
-    },
-    {
       "text": "kori",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tamiser / ne pas pouvoir, ne pas arriver à, échouer / être pauvre",
@@ -40673,6 +39525,12 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "féticheur",
       "url": "audio/generated/6fece37f2cc4efbbf184d8e5.wav"
+    },
+    {
+      "text": "koré",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "famille",
+      "url": "audio/generated/ab966248441d7bb8b2d3f14e.wav"
     },
     {
       "text": "kososo",
@@ -41227,6 +40085,12 @@
       "url": "audio/generated/ee8a82fc020894ee8cdf2b28.wav"
     },
     {
+      "text": "kuuñi",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Saluer (en construction causative avec da)",
+      "url": "audio/generated/95fd9744a560b9844435ae8c.wav"
+    },
+    {
       "text": "kuuɲa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "tortue",
@@ -41285,6 +40149,24 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'arbre",
       "url": "audio/generated/f670f60265201c9f4cf95842.wav"
+    },
+    {
+      "text": "kàmé",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "cent",
+      "url": "audio/generated/976490c30be238d984e26f3a.wav"
+    },
+    {
+      "text": "ké",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "ceci, celui-ci, celle-ci",
+      "url": "audio/generated/5f7e2b86cefd1e11d2f7485a.wav"
+    },
+    {
+      "text": "kên",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "cela, celui-là, celle-là",
+      "url": "audio/generated/5fc31921d6526c500aceda8c.wav"
     },
     {
       "text": "l'",
@@ -47035,10 +45917,16 @@
       "url": "audio/generated/2891a722e3af10f1156b4873.wav"
     },
     {
-      "text": "nó",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
-      "francais": "là",
-      "url": "audio/generated/40bcf627f3270ec060a44d3d.wav"
+      "text": "nké",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/35576cd68cc8d0423247e083.wav"
+    },
+    {
+      "text": "no",
+      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
+      "francais": "Dans ce lieu, dans cela, y",
+      "url": "audio/generated/9390298f3fb0c5b160498935.wav"
     },
     {
       "text": "Noodi",
@@ -47363,6 +46251,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière de la nuit (autre dénomination)",
       "url": "audio/generated/eb518cc6f1680a1d7bd1e0fa.wav"
+    },
+    {
+      "text": "nó",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "là",
+      "url": "audio/generated/40bcf627f3270ec060a44d3d.wav"
     },
     {
       "text": "O d'o xirisen maxansefe ti a buren ni",
@@ -50287,6 +49181,12 @@
       "url": "audio/generated/f414c606d1b9cc766ae448b5.wav"
     },
     {
+      "text": "segeñe",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "ongle",
+      "url": "audio/generated/ffc95517433b572a10b116af.wav"
+    },
+    {
       "text": "segeɲe",
       "source": "data/reports/audit-l-y-mots-2026-10-25.csv",
       "francais": "ongle, griffe",
@@ -51362,8 +50262,8 @@
     },
     {
       "text": "sire",
-      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
-      "francais": "bon, bien, brave, gentil",
+      "source": "data/candidates/english-soninke-review-queue.csv",
+      "francais": "bon",
       "url": "audio/generated/500112ea6fb35c0e5d58443d.wav"
     },
     {
@@ -53789,6 +52689,12 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "jambe",
       "url": "audio/generated/b5d5cbe860acb8f07c904886.wav"
+    },
+    {
+      "text": "tanñere",
+      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
+      "francais": "",
+      "url": "audio/generated/1648a679f405df78bc35c36a.wav"
     },
     {
       "text": "tanŋi",
@@ -57103,10 +56009,10 @@
       "url": "audio/generated/31b43b7f9fcb97989c458797.wav"
     },
     {
-      "text": "wújìné",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "text": "wujine",
+      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "mille",
-      "url": "audio/generated/9d6a3243cb2fae9520701276.wav"
+      "url": "audio/generated/9f06013a9fc685229c84413c.wav"
     },
     {
       "text": "wujjuune",
@@ -57409,10 +56315,22 @@
       "url": "audio/generated/98a7366f1301f280de7cc532.wav"
     },
     {
+      "text": "wuñi",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Ouvrir",
+      "url": "audio/generated/a803314e76fda85f5def25f2.wav"
+    },
+    {
       "text": "wuɲi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "ouvrir / s'ouvrir",
       "url": "audio/generated/64d612917d98da8ecd34d00c.wav"
+    },
+    {
+      "text": "wújìné",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "mille",
+      "url": "audio/generated/9d6a3243cb2fae9520701276.wav"
     },
     {
       "text": "Xa bisimilah!",
@@ -57991,12 +56909,6 @@
       "url": "audio/generated/09dc6b96aea56a15c05dd5be.wav"
     },
     {
-      "text": "xané",
-      "source": "data/reviews/questions-referent-2026-10-24.csv",
-      "francais": "menton",
-      "url": "audio/generated/208e7335787dc51b4ec6fc86.wav"
-    },
-    {
       "text": "xanekoota",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Jeudi (nom traditionnel)",
@@ -58039,6 +56951,12 @@
       "url": "audio/generated/fc68577f7b2536ae65187839.wav"
     },
     {
+      "text": "xanné",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "gorge",
+      "url": "audio/generated/e0b9b7ab66d85ede7656d5a9.wav"
+    },
+    {
       "text": "xanpa",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tenaille, pince",
@@ -58079,6 +56997,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "amour",
       "url": "audio/generated/44afaa32b243620b821171ff.wav"
+    },
+    {
+      "text": "xané",
+      "source": "data/reviews/questions-referent-2026-10-24.csv",
+      "francais": "menton",
+      "url": "audio/generated/208e7335787dc51b4ec6fc86.wav"
     },
     {
       "text": "xara / xarana",
@@ -59129,6 +58053,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7a686a133dde70249a8aa0c6.wav"
+    },
+    {
+      "text": "xingiñe",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Fourmi",
+      "url": "audio/generated/b3d8b92cd9a3ff30507a1109.wav"
     },
     {
       "text": "xingiɲe",
@@ -61069,6 +59999,12 @@
       "url": "audio/generated/4dabc45fea65e1ffb3cd7a8b.wav"
     },
     {
+      "text": "yaxaré",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/641bf4905f38d0a9e478f908.wav"
+    },
+    {
       "text": "Yaxe",
       "source": "data/source/definitions-redigees.csv",
       "francais": "œil",
@@ -61267,10 +60203,10 @@
       "url": "audio/generated/bfb26b1e839646e89d589fe1.wav"
     },
     {
-      "text": "yèré",
-      "source": "data/audio/lexique-audio-associations-14-words.csv",
-      "francais": "ici",
-      "url": "audio/generated/232a0916d562946da17a3925.wav"
+      "text": "yere",
+      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
+      "francais": "tomber, chuter",
+      "url": "audio/generated/19a1d8c98d155cc89923e974.wav"
     },
     {
       "text": "Yeredi",
@@ -61427,6 +60363,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "La nourriture est finie",
       "url": "audio/generated/c80ef7a17c1fdd9310a84233.wav"
+    },
+    {
+      "text": "yigandé",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "alimentation, nourriture",
+      "url": "audio/generated/d78f17f8e6506c06b2b1e4ec.wav"
     },
     {
       "text": "yiganfare",
@@ -62107,6 +61049,204 @@
       "url": "audio/generated/9993db2902f029b1bef5887a.wav"
     },
     {
+      "text": "yèré",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "ici",
+      "url": "audio/generated/232a0916d562946da17a3925.wav"
+    },
+    {
+      "text": "àkê",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "lui, elle, cela",
+      "url": "audio/generated/cc555a18c8ddfed7ed8e1bd9.wav"
+    },
+    {
+      "text": "ánkè",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "toi",
+      "url": "audio/generated/44c09b2c2e901f5f8ded8771.wav"
+    },
+    {
+      "text": "áxákù",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "vous",
+      "url": "audio/generated/7705713518482afebedc59ba.wav"
+    },
+    {
+      "text": "ìkû",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "eux, elles",
+      "url": "audio/generated/b91463df35d8ece8232f00e9.wav"
+    },
+    {
+      "text": "ña",
+      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
+      "francais": "",
+      "url": "audio/generated/9450f8d175ebe39e10c71a56.wav"
+    },
+    {
+      "text": "ñaage",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Quémander, mendier",
+      "url": "audio/generated/afb51ad6f3ce7217282dbbb6.wav"
+    },
+    {
+      "text": "ñaala",
+      "source": "data/candidates/lot-referent-2026-12-18.csv",
+      "francais": "écrevisse",
+      "url": "audio/generated/9ce9a4955b1509981e48fe55.wav"
+    },
+    {
+      "text": "ñaara",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Orateurs",
+      "url": "audio/generated/95aadc771173ea2b8694d737.wav"
+    },
+    {
+      "text": "Ñaaye",
+      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
+      "francais": "Prince",
+      "url": "audio/generated/debbfcb1c1f8e38ad82aee6a.wav"
+    },
+    {
+      "text": "ñaaña",
+      "source": "data/candidates/lot-referent-2026-12-18.csv",
+      "francais": "frire ; griller",
+      "url": "audio/generated/8b13e218c26d153ebefc5043.wav"
+    },
+    {
+      "text": "ñaxamala",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Artisans ; homme de caste (artisan, griot ; pluriel ñaxamalo / ñaxamalu)",
+      "url": "audio/generated/d923e00b7250fe1e2bbdb1c5.wav"
+    },
+    {
+      "text": "ñaxamalahu",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Condition, statut des gens de caste",
+      "url": "audio/generated/a1b2c2f6fdf72f8f29be4f9d.wav"
+    },
+    {
+      "text": "ñaxame",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Dîner",
+      "url": "audio/generated/f00742830568ee283f29d945.wav"
+    },
+    {
+      "text": "ñecce",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Sangsue",
+      "url": "audio/generated/fa45920b4bb1af8fa014a12e.wav"
+    },
+    {
+      "text": "ñeexe",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "poisson",
+      "url": "audio/generated/e5fed3e33edc94b6b1f54331.wav"
+    },
+    {
+      "text": "ñelunbeye",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Éclair",
+      "url": "audio/generated/baf63b9853f09554a43579db.wav"
+    },
+    {
+      "text": "ñeniko",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Variété hâtive de sorgho",
+      "url": "audio/generated/5a92066d48d3e695b6933843.wav"
+    },
+    {
+      "text": "ñeru",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "sept",
+      "url": "audio/generated/53f29c2e8d738e06c509c541.wav"
+    },
+    {
+      "text": "ñeru / ñeeru",
+      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
+      "francais": "",
+      "url": "audio/generated/556086af8bcec7b16d758c17.wav"
+    },
+    {
+      "text": "ñi",
+      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
+      "francais": "",
+      "url": "audio/generated/ece5e448418edeb7c5742e2c.wav"
+    },
+    {
+      "text": "ñiime",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "racine",
+      "url": "audio/generated/d45afff497127631f6da6eaf.wav"
+    },
+    {
+      "text": "Ñiine",
+      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
+      "francais": "Terre, sol",
+      "url": "audio/generated/623a2b78860f7c7af88e1eb3.wav"
+    },
+    {
+      "text": "ñiiñanxulle",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Souris",
+      "url": "audio/generated/2e4b566facf312dcee8d805d.wav"
+    },
+    {
+      "text": "ñine",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Terres (pl. ñino)",
+      "url": "audio/generated/ae169d158c0197bae69d3113.wav"
+    },
+    {
+      "text": "ñinia gumu",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Lignages propriétaires terriens (strate hooro)",
+      "url": "audio/generated/6708e34b677d831c6a87ca21.wav"
+    },
+    {
+      "text": "ñogome",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Chameau",
+      "url": "audio/generated/e233f02843fc3fedc6da85d9.wav"
+    },
+    {
+      "text": "Ñogome suguu naxa",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Un dromadaire parmi les chèvres (grande taille ou aîné parmi plus petits/jeunes)",
+      "url": "audio/generated/889203a1327ef9d76bd4d32d.wav"
+    },
+    {
+      "text": "ñonto",
+      "source": "data/source/definitions-redigees.csv",
+      "francais": "pousser",
+      "url": "audio/generated/10e0312891ed60a0b7fcaf10.wav"
+    },
+    {
+      "text": "ñunqume",
+      "source": "data/candidates/document-2026-12-18.csv",
+      "francais": "Chat (variante de muusine)",
+      "url": "audio/generated/4944c3e23f693c70f3b13bf5.wav"
+    },
+    {
+      "text": "ñuriye",
+      "source": "data/candidates/lot-referent-2026-12-18.csv",
+      "francais": "ride",
+      "url": "audio/generated/29664d029ac3e8788c914ab9.wav"
+    },
+    {
+      "text": "ókú",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "nous",
+      "url": "audio/generated/4637c741d055b5f42c9ecec6.wav"
+    },
+    {
+      "text": "ńké",
+      "source": "data/audio/lexique-audio-associations-14-words.csv",
+      "francais": "moi",
+      "url": "audio/generated/f044f5df0a7e5c5813c7636e.wav"
+    },
+    {
       "text": "ŋ'",
       "source": "data/source/definitions-redigees.csv",
       "francais": "particule devant w",
@@ -62419,6 +61559,12 @@
       "url": "audio/generated/789231a517599a41965d5433.wav"
     },
     {
+      "text": "ŋuñi",
+      "source": "data/candidates/lot-referent-2026-12-18.csv",
+      "francais": "ouvrir",
+      "url": "audio/generated/191ee66f16074395e9bf652c.wav"
+    },
+    {
       "text": "ŋuɲe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "terre",
@@ -62459,18 +61605,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "prière",
       "url": "audio/generated/c10aa692288afc2980586a3e.wav"
-    },
-    {
-      "text": "ñaage",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Quémander, mendier",
-      "url": "audio/generated/afb51ad6f3ce7217282dbbb6.wav"
-    },
-    {
-      "text": "ñaala",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "écrevisse",
-      "url": "audio/generated/9ce9a4955b1509981e48fe55.wav"
     },
     {
       "text": "ɲaamari",
@@ -62521,12 +61655,6 @@
       "url": "audio/generated/2e27f9ccf15ced0a5f54ac3b.wav"
     },
     {
-      "text": "ñaara",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Orateurs",
-      "url": "audio/generated/95aadc771173ea2b8694d737.wav"
-    },
-    {
       "text": "ɲaaxama",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "dîner, souper",
@@ -62551,10 +61679,10 @@
       "url": "audio/generated/fc3337c95a0f1c52cefb36c8.wav"
     },
     {
-      "text": "ñaaña",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "frire ; griller",
-      "url": "audio/generated/8b13e218c26d153ebefc5043.wav"
+      "text": "ɲaaɲa",
+      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
+      "francais": "rôtir, frire, braiser",
+      "url": "audio/generated/f694cddbba2ee55d4e54e2e7.wav"
     },
     {
       "text": "ɲaaɲaane",
@@ -62785,12 +61913,6 @@
       "url": "audio/generated/d2a892521d3dcd05e39ff9ae.wav"
     },
     {
-      "text": "ñaxamalahu",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Condition, statut des gens de caste",
-      "url": "audio/generated/a1b2c2f6fdf72f8f29be4f9d.wav"
-    },
-    {
       "text": "ɲaxame",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "le dîner, le souper",
@@ -62869,12 +61991,6 @@
       "url": "audio/generated/d7cb4607de20ecc84d0c78b4.wav"
     },
     {
-      "text": "ñecce",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Sangsue",
-      "url": "audio/generated/fa45920b4bb1af8fa014a12e.wav"
-    },
-    {
       "text": "ɲece",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "brisure de mil / sangsue",
@@ -62885,12 +62001,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "sept (numéro cardinal)",
       "url": "audio/generated/8783c78aef70f19056ae84b2.wav"
-    },
-    {
-      "text": "ñeexe",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "poisson",
-      "url": "audio/generated/e5fed3e33edc94b6b1f54331.wav"
     },
     {
       "text": "ɲegu",
@@ -62915,12 +62025,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/d385e4abe3304f77235e633e.wav"
-    },
-    {
-      "text": "ñelunbeye",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Éclair",
-      "url": "audio/generated/baf63b9853f09554a43579db.wav"
     },
     {
       "text": "ɲeme",
@@ -63013,18 +62117,6 @@
       "url": "audio/generated/4979d27ddf2986b547e1b330.wav"
     },
     {
-      "text": "ñeru",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "sept",
-      "url": "audio/generated/53f29c2e8d738e06c509c541.wav"
-    },
-    {
-      "text": "ñeru / ñeeru",
-      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
-      "francais": "",
-      "url": "audio/generated/556086af8bcec7b16d758c17.wav"
-    },
-    {
       "text": "ɲexe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "poisson",
@@ -63037,10 +62129,10 @@
       "url": "audio/generated/ea591fdd7e114a03d50ee751.wav"
     },
     {
-      "text": "ñi",
-      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
+      "text": "ɲi",
+      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "copule du passé, aspect imperfectif",
-      "url": "audio/generated/ece5e448418edeb7c5742e2c.wav"
+      "url": "audio/generated/c140b647f11e0ad1d6aa928e.wav"
     },
     {
       "text": "ɲiime",
@@ -63065,18 +62157,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "promesse",
       "url": "audio/generated/a7ae0a073daee32428e8ab60.wav"
-    },
-    {
-      "text": "Ñiine",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Terre, sol",
-      "url": "audio/generated/623a2b78860f7c7af88e1eb3.wav"
-    },
-    {
-      "text": "ñiiñanxulle",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Souris",
-      "url": "audio/generated/2e4b566facf312dcee8d805d.wav"
     },
     {
       "text": "ɲiiɲe",
@@ -63115,18 +62195,6 @@
       "url": "audio/generated/14e9f149649c81b92370b4b8.wav"
     },
     {
-      "text": "ñine",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Terres (pl. ñino)",
-      "url": "audio/generated/ae169d158c0197bae69d3113.wav"
-    },
-    {
-      "text": "ñinia gumu",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Lignages propriétaires terriens (strate hooro)",
-      "url": "audio/generated/6708e34b677d831c6a87ca21.wav"
-    },
-    {
       "text": "ɲiqa",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "empoigner",
@@ -63155,12 +62223,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "chameau, dromadaire",
       "url": "audio/generated/f346dcdcf54b96d8fbd3ed15.wav"
-    },
-    {
-      "text": "Ñogome suguu naxa",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Un dromadaire parmi les chèvres (grande taille ou aîné parmi plus petits/jeunes)",
-      "url": "audio/generated/889203a1327ef9d76bd4d32d.wav"
     },
     {
       "text": "ɲogose",
@@ -63219,7 +62281,7 @@
     {
       "text": "ɲonto",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "pousser",
+      "francais": "",
       "url": "audio/generated/b4cc1cd411b1307eea5bb9c4.wav"
     },
     {
@@ -63317,12 +62379,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/aa20b0bc8b03690e209c9bdf.wav"
-    },
-    {
-      "text": "ñuriye",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "ride",
-      "url": "audio/generated/29664d029ac3e8788c914ab9.wav"
     },
     {
       "text": "ɲuumi",

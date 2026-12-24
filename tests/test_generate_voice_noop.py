@@ -44,6 +44,12 @@ class VoiceMemoryNoopTests(unittest.TestCase):
                     generate_voice.build(generate=True)
             self.assertEqual(manifest_path.read_text(encoding="utf-8"), "{broken")
 
+    def test_post_generation_rebuild_does_not_restrict_global_pending_queue(self):
+        with patch.object(generate_voice, "build", return_value={"pending": ["global-queue"]}) as mocked:
+            result = generate_voice.rebuild_full_memory_after_generation(100, "cpu")
+        self.assertEqual(result, {"pending": ["global-queue"]})
+        mocked.assert_called_once_with(False, 100, "cpu", None)
+
 
 if __name__ == "__main__":
     unittest.main()
