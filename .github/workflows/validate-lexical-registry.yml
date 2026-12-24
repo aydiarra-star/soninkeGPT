@@ -1,6 +1,18 @@
 name: Validate lexical registry scaffold
 
 on:
+  push:
+    branches:
+      - "work/**"
+    paths:
+      - "data/candidates/lexical-registry-schema-2026-12-24.json"
+      - "data/candidates/lexical-registry-template-2026-12-24.csv"
+      - "data/reports/registry-47-status-2026-12-24.md"
+      - "data/candidates/elicitation-intake-template-2026-12-24.csv"
+      - "data/candidates/elicitation-tracking-47-2026-12-24.md"
+      - "docs/linguistics/elicitation-kit-47-candidates-2026-12-24.md"
+      - "scripts/validate_lexical_registry_scaffold.py"
+      - ".github/workflows/validate-lexical-registry.yml"
   pull_request:
     paths:
       - "data/candidates/lexical-registry-schema-2026-12-24.json"
