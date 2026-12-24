@@ -2603,7 +2603,7 @@ function formatEntryBullet(e, includeExample = false) {
   }
 
   // Formes dérivées enregistrées dans audio/snk-*.wav
-  const related = state.relatedAudioByStem.get(normalizeWord(e.soninke));
+  const related = state.relatedAudioByStem.get(normalizeAudioKey(e.soninke));
   if (related && related.length && !findAudioInfo(e.soninke)) {
     out += soninkeBlock(related[0].text, "Forme enregistrée avec la voix de référence", "expression");
   }
