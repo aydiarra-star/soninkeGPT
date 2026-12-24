@@ -1711,13 +1711,14 @@ function lookupTerm(term) {
 
 function lookupPhrasebook(term) {
   const forms = candidateWordForms(term);
-  const queryKey = normalizeLexicalKey(term);
   const ortho = normalizeSoninkeOrtho(term);
   const hasToneMark = hasExplicitToneMark(term);
   const matched = PHRASEBOOK.filter((p) => {
     const frN = normalizeWord(p.fr);
     const soninkeForms = [p.snk, ...(p.alt || [])];
-    const exactSoninke = soninkeForms.some((form) => normalizeLexicalKey(form) === queryKey);
+    // Le rapprochement ñ/ɲ est un alias de recherche historique ; les formes
+    // et les clés audio restent distinctes dans les données et les index.
+    const exactSoninke = soninkeForms.some((form) => matchesSoninkeForm(form, term));
     const frenchMatch = forms.some((form) => frN === form);
     // Les marques tonales explicites distinguent les formes. Une recherche
     // sans ton peut élargir aux variantes orthographiques, sans les fusionner.
