@@ -46,7 +46,7 @@
 | nom_animal | 25 |
 | expression_identite | 24 |
 | nom_ecole | 26 |
-| autres catégories | 430 |
+| autres catégories | 503 |
 
 Le total des catégories ci-dessus, y compris « autres catégories », est 6 055.
 
