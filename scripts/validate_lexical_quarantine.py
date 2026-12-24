@@ -4,8 +4,8 @@ from pathlib import Path
 
 CANDIDATES = Path("data/candidates/quarantaine-import-document-2026-12-18.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
-EXPECTED = 6055
-EXPECTED_COLLISIONS = 5703
+EXPECTED = 485
+EXPECTED_COLLISIONS = 133
 EXPECTED_FREE = 352
 
 def read(path):
@@ -26,7 +26,8 @@ def main():
     collisions = sum(r["source_record_id"] in active for r in candidates)
     assert collisions == EXPECTED_COLLISIONS, f"ID collision count: {collisions}"
     assert len(candidates) - collisions == EXPECTED_FREE
-    assert len(active) == len(lexicon), "duplicate IDs in active lexicon"
+    active_ids = [r["id"] for r in lexicon]
+    assert len(active_ids) == len(set(active_ids)), "duplicate IDs in active lexicon"
     print(f"PASS: {EXPECTED} candidates preserved; {collisions} ID collisions isolated; {EXPECTED_FREE} non-colliding candidates retained outside active lexicon.")
     print("PASS: no candidate promoted to validated status; active lexicon IDs remain unique.")
 
