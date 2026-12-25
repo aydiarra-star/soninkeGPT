@@ -22,8 +22,10 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-      - name: Apply minimal test-toolchain security update
-        run: npm install --save-dev jsdom@31.3.0
+      - name: Pin patched parse5 without upgrading the jsdom API
+        run: |
+          npm pkg set 'overrides.parse5=^8.1.1'
+          npm install
       - name: Require zero npm vulnerabilities
         run: npm audit --audit-level=high
       - name: Run i18n regression tests
@@ -43,8 +45,6 @@ jobs:
           node tests/an-dutu-restore-browser.test.cjs
       - name: Commit the tested dependency lockfile update
         if: success()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -52,6 +52,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No dependency changes to commit."
           else
-            git commit -m "fix(deps): update jsdom and patched parse5"
+            git commit -m "fix(deps): pin patched parse5 without jsdom major upgrade"
             git push origin HEAD:${{ github.head_ref }}
           fi
