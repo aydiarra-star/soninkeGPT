@@ -1,9 +1,6 @@
 name: Validate lot 22 audio integration report
 
 on:
-  push:
-    branches:
-      - chore/lot22-audio-validator-check
   pull_request:
     paths:
       - "data/reports/lot-22-audio-integration-2026-12-25.json"
@@ -22,7 +19,7 @@ concurrency:
 
 jobs:
   validate-lot22:
-    name: Verify 199 WAVs, hashes and manifest statuses
+    name: Verify 200 WAVs, hashes and manifest statuses
     runs-on: ubuntu-latest
     steps:
       - name: Checkout branch or pull request content
