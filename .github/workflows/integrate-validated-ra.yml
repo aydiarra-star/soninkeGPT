@@ -1,0 +1,101 @@
+name: Integrer l'audio ra explicitement valide
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/integrate-validated-ra.yml"
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  integrate-ra:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Télécharger l'artefact d'écoute déjà validé par le référent
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          curl --fail --location \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17855421101/zip" \
+            -o /tmp/ra-review.zip
+          mkdir -p /tmp/ra-review
+          unzip -q /tmp/ra-review.zip -d /tmp/ra-review
+          find /tmp/ra-review -type f -name '*.wav' -print -quit | grep -q .
+          WAV="$(find /tmp/ra-review -type f -name '*.wav' -print -quit)"
+          test "$(sha256sum "$WAV" | cut -d' ' -f1)" = "989076537b0be0c1c945fa70d4019b79f65a294f0d77dee9794cfc95eadffff7"
+          cp "$WAV" audio/generated/37e7702e5ce449c1225fa1b3.wav
+
+      - name: Enregistrer ra comme explicitement validé
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+
+          wav = Path("audio/generated/37e7702e5ce449c1225fa1b3.wav")
+          with wave.open(str(wav), "rb") as w:
+              assert w.getnchannels() == 1
+              assert w.getsampwidth() == 2
+              assert w.getframerate() == 24000
+              assert w.getnframes() > 0
+              assert w.getcomptype() == "NONE"
+              raw = w.readframes(w.getnframes())
+              assert raw and any(raw)
+
+          path = Path("data/voice-memory.json")
+          data = json.loads(path.read_text(encoding="utf-8"))
+          pending = [x for x in data["pending"] if x.get("text") == "ra"]
+          existing = [x for x in data["audio"] if x.get("text") == "ra"]
+          assert len(pending) == 1, f"Attendu exactement un ra en attente, trouvé: {len(pending)}"
+          assert not existing, f"Un ra existe déjà dans audio: {existing}"
+          entry = pending[0].copy()
+          data["pending"] = [x for x in data["pending"] if x.get("text") != "ra"]
+          entry.update({
+              "kind": "voice_clone_validated",
+              "generation_queue": "data/source/audio-lot-23-single-audio-queue.csv",
+              "validation_prononciation": "validee_par_referent_linguistique",
+              "date_validation_prononciation": "2026-12-25",
+              "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute : « c'est ma voix je la valide »",
+              "pronunciation_validation": "validated_by_linguistic_referent",
+              "validation_date": "2026-12-25",
+              "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)",
+              "publication_status": "ready_for_main_integration"
+          })
+          data["audio"].append(entry)
+          path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("ra déplacé de pending vers audio avec validation explicite.")
+          PY
+
+      - name: Vérifier l'intégration et préserver le reste du corpus
+        run: |
+          python - <<'PY'
+          import json, hashlib
+          from pathlib import Path
+          p = Path("audio/generated/37e7702e5ce449c1225fa1b3.wav")
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == "989076537b0be0c1c945fa70d4019b79f65a294f0d77dee9794cfc95eadffff7"
+          d = json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          assert len([x for x in d["audio"] if x.get("text") == "ra"]) == 1
+          assert not [x for x in d["pending"] if x.get("text") == "ra"]
+          assert len(d["audio"]) == 3331
+          assert len(d["pending"]) == 4231
+          assert len([x for x in d["audio"] if x.get("generation_queue") == "data/source/audio-lot-22-validated-queue.csv"]) == 199
+          print("Contrôles ra OK ; les 199 audios du lot 22 restent présents.")
+          PY
+
+      - name: Commit et push de l'audio validé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/generated/37e7702e5ce449c1225fa1b3.wav data/voice-memory.json
+          git commit -m "audio: intégrer ra après validation explicite du référent"
+          git push origin HEAD:main
