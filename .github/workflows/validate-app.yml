@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
       - "data/candidates/external-lexicon-candidates.csv"
       - "ui-language.js"
@@ -117,6 +119,8 @@ on:
       - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
       - "data/candidates/external-lexicon-candidates.csv"
       - "scripts/audit_english_lexicon_coverage.py"
