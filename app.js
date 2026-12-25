@@ -2070,7 +2070,7 @@ function parseFrenchStructure(text) {
         // Les noms présents dans le lexique restent utilisables comme compléments,
         // même si leur catégorie n'est pas encore normalisée.
         const lexicalPlace = bestSoninkeEntry(lookupTerm(g.placeWord), "", { directKey: g.placeWord, strictContent: true });
-        if (lexicalPlace && !/verbe_gerondif|nom_d_action/i.test(lexicalPlace.categorie || "")) g.placeEntry = lexicalPlace;
+        if (lexicalPlace && /^(?:nom|syntagme|lexeme|expression|partie_du_corps|numéral|nombre)$/i.test(String(lexicalPlace.categorie || "").trim())) g.placeEntry = lexicalPlace;
       }
       const beforePlace = placeM.index === 0 ? "" : flat.slice(0, placeM.index).trim();
       restTokens.splice(0, restTokens.length, ...beforePlace.split(/\s+/).filter(Boolean));
