@@ -68,6 +68,7 @@ on:
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy-practice-i18n.test.cjs"
       - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
@@ -195,6 +196,7 @@ on:
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy-practice-i18n.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
@@ -305,6 +307,7 @@ jobs:
           node --check academy-practice.js
           node --check tests/academy.browser.test.cjs
           node --check tests/academy-practice.test.cjs
+          node --check tests/academy-practice-i18n.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
           node --check tests/reference-explanation-retrieval.test.cjs
@@ -334,6 +337,7 @@ jobs:
           node tests/an-dutu-review.test.cjs
           node tests/an-dutu.test.cjs
           node tests/academy-practice.test.cjs
+node tests/academy-practice-i18n.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Validate referent-confirmed lexical attestations

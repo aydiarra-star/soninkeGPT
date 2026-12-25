@@ -3357,5 +3357,9 @@ window.SONINKEGPT_I18N_CATALOG = {
     { re: "^\\| Catégorie: (.+)$", en: "| Category: $1" },
     { re: "^\\| Soninké: (.+)$", en: "| Soninke: $1" },
     { re: "^\\| Français: (.+)$", en: "| French: $1" },
+    { re: "^Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\. Progression enregistrée sur cet appareil\\.$", en: "The pass mark is $1%. Review and try this step again. Progress is saved on this device." },
+    { re: "^Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\. Enregistrement local indisponible\\.$", en: "The pass mark is $1%. Review and try this step again. Local saving is unavailable." },
+    { re: "^Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\.$", en: "The pass mark is $1%. Review and try this step again." },
+    { re: "^meilleur résultat (\\d+) %$", en: "best result $1 %" },
   ],
 };
