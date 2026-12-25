@@ -12,6 +12,7 @@ import argparse
 import csv
 import io
 import json
+from datetime import date
 import subprocess
 import sys
 from pathlib import Path
@@ -31,6 +32,8 @@ def index_rows(rows: Iterable[dict[str, str]], label: str) -> dict[str, dict[str
     for row in rows:
         record_id = (row.get("id") or "").strip()
         if not record_id:
+            if any((value or "").strip() for value in row.values()):
+                raise ValueError(f"{label}: non-empty lexicon row without id")
             continue
         if record_id in indexed:
             raise ValueError(f"{label}: duplicate lexicon id {record_id}")
@@ -61,6 +64,8 @@ def validate_changes(base_rows: Iterable[dict[str, str]],
     removed = sorted(set(base) - set(current))
     changed = changed_lexical_ids(base.values(), current.values())
     entries = status_document.get("entries", {})
+    if not isinstance(entries, dict):
+        raise ValueError("status registry must contain an object named entries")
     errors: list[str] = [
         f"{record_id}: suppression du lexique actif interdite par défaut; conserver l'entrée ou documenter une procédure de retrait distincte."
         for record_id in removed
@@ -94,8 +99,14 @@ def validate_changes(base_rows: Iterable[dict[str, str]],
             continue
         if not (approval.get("reviewer") or "").strip():
             errors.append(f"{record_id}: reviewer manquant.")
-        if not (approval.get("reviewed_at") or "").strip():
+        reviewed_at = (approval.get("reviewed_at") or "").strip()
+        if not reviewed_at:
             errors.append(f"{record_id}: reviewed_at manquant.")
+        else:
+            try:
+                date.fromisoformat(reviewed_at)
+            except ValueError:
+                errors.append(f"{record_id}: reviewed_at doit être une date ISO AAAA-MM-JJ.")
         if approval.get("review_method") != "human":
             errors.append(f"{record_id}: review_method doit être « human » — une traduction automatique seule ne vaut pas validation.")
 
