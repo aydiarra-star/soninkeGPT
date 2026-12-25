@@ -2191,12 +2191,22 @@ function composeSoninkeTranslation(g) {
     { entry: g.complementEntry, french: g.complementWord || "complément" },
     { entry: g.timeEntry, french: g.timeWord || "temps" }
   ].filter((slot) => slot.entry && isCompositionEntryPending(slot.entry));
-  if (pendingSlots.length) {
+  const unresolvedSlots = [
+    { word: g.objectWord, entry: g.objectEntry, french: "objet" },
+    { word: g.placeWord, entry: g.placeEntry, french: "lieu" },
+    { word: g.complementWord, entry: g.complementEntry, french: "complément" },
+    { word: g.timeWord, entry: g.timeEntry, french: "temps" }
+  ].filter((slot) => slot.word && !slot.entry);
+  if (pendingSlots.length || unresolvedSlots.length) {
     return {
       sentence: null,
       pendingEntries: true,
-      notes: pendingSlots.map(({ entry, french }) =>
-        `La correspondance française « ${french} » renvoie à la forme « ${entry.soninke} », présente dans le lexique mais à vérifier (${entry.statut || entry.status || "non confirmé"}).`)
+      notes: [
+        ...pendingSlots.map(({ entry, french }) =>
+          `La correspondance française « ${french} » renvoie à la forme « ${entry.soninke} », présente dans le lexique mais à vérifier (${entry.statut || entry.status || "non confirmé"}).`),
+        ...unresolvedSlots.map(({ word, french }) =>
+          `La correspondance française « ${word} » (complément de type ${french}) n'a pas de forme lexicale confirmée.`)
+      ]
     };
   }
 
