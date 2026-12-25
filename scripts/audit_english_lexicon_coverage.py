@@ -21,23 +21,49 @@ QUEUE_FIELDS = (
 )
 
 
-SUPPLEMENTAL_SOURCES = (
-    Path("data/candidates/external-lexicon-candidates.csv"),
-    Path("data/candidates/attestations-referent-2026-12-24.csv"),
-    Path("data/source/lexique-homonymes-valides-2026-10-25.csv"),
-    Path("data/source/pronoms-personnels-valides-2026-10-25.csv"),
-    Path("data/source/liste-lexicale-validee-2026-10-25.csv"),
-    Path("data/source/variantes-regionales-validees-2026-12-19.csv"),
-    Path("data/candidates/lot-l57-l70-2026-12-19.csv"),
-    Path("data/candidates/lot-referent-2026-12-18.csv"),
-    Path("data/candidates/document-2026-12-18.csv"),
-    Path("data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"),
+FORM_KEYS = (
+    "soninke", "forme", "forme_soninke", "soninke_number_candidate",
+    "full_expression_candidate", "expression_soninke", "mot_soninke", "headword",
 )
+FRENCH_KEYS = (
+    "francais", "french", "glose_actuelle", "definition",
+    "sens_francais", "meaning_fr", "traduction_francaise",
+)
+ENGLISH_KEYS = (
+    "english", "anglais", "piste_glose_anglaise",
+    "meaning_en", "traduction_anglaise",
+)
+
+
+def discover_supplemental_sources() -> list[Path]:
+    """Inventory every structured source/candidate file, not a hand-picked subset."""
+    roots = (Path("data/source"), Path("data/candidates"))
+    excluded = {LEXICON.resolve()}
+    paths = []
+    for root in roots:
+        if root.exists():
+            paths.extend(
+                path for path in root.rglob("*")
+                if path.is_file()
+                and path.suffix.lower() in {".csv", ".json"}
+                and path.resolve() not in excluded
+                and path.name != "english-soninke-review-queue.csv"
+            )
+    return sorted(set(paths))
+
+
+def first_populated(record: dict, keys: tuple[str, ...]) -> str:
+    for key in keys:
+        value = record.get(key)
+        if isinstance(value, str) and value.strip():
+            return value.strip()
+    return ""
+
 
 
 def iter_json_lexical_records(value):
     if isinstance(value, dict):
-        if value.get("soninke"):
+        if first_populated(value, FORM_KEYS):
             yield value
         for child in value.values():
             yield from iter_json_lexical_records(child)
@@ -49,21 +75,25 @@ def iter_json_lexical_records(value):
 def audit_source_file(path: Path) -> dict:
     if path.suffix.lower() == ".csv":
         with path.open(encoding="utf-8-sig", newline="") as stream:
-            sample = stream.read(4096)
+            sample = stream.read(8192)
             stream.seek(0)
-            delimiter = ";" if sample.splitlines() and sample.splitlines()[0].count(";") >= sample.splitlines()[0].count(",") else ","
-            rows = list(csv.DictReader(stream, delimiter=delimiter))
-        records = [row for row in rows if (row.get("soninke") or "").strip()]
+            try:
+                dialect = csv.Sniffer().sniff(sample, delimiters=";,\\t")
+            except csv.Error:
+                dialect = csv.excel
+                dialect.delimiter = ";" if sample.count(";") > sample.count(",") else ","
+            rows = list(csv.DictReader(stream, dialect=dialect))
+        records = [row for row in rows if first_populated(row, FORM_KEYS)]
     elif path.suffix.lower() == ".json":
         records = list(iter_json_lexical_records(json.loads(path.read_text(encoding="utf-8"))))
     else:
         return {"source": str(path), "status": "unsupported_format"}
-    with_english = sum(bool((row.get("english") or row.get("anglais") or "").strip()) for row in records)
+    with_english = sum(bool(first_populated(row, ENGLISH_KEYS)) for row in records)
     return {
         "source": str(path),
         "lexical_records": len(records),
-        "records_with_french": sum(bool((row.get("francais") or row.get("french") or "").strip()) for row in records),
-        "records_missing_french": sum(not bool((row.get("francais") or row.get("french") or "").strip()) for row in records),
+        "records_with_french": sum(bool(first_populated(row, FRENCH_KEYS)) for row in records),
+        "records_missing_french": sum(not bool(first_populated(row, FRENCH_KEYS)) for row in records),
         "english_field_present": with_english,
         "english_missing_or_not_populated": len(records) - with_english,
         "classification": "supplemental_or_candidate_source_not_promoted_by_this_audit",
@@ -154,8 +184,10 @@ def main() -> int:
         rows = list(csv.DictReader(stream, delimiter=";"))
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     summary, queue = audit_rows(rows, registry)
+    supplemental_sources = discover_supplemental_sources()
+    summary["supplemental_source_count"] = len(supplemental_sources)
     summary["supplemental_source_inventory"] = [
-        audit_source_file(path) for path in SUPPLEMENTAL_SOURCES if path.exists()
+        audit_source_file(path) for path in supplemental_sources
     ]
     if args.queue_output:
         args.queue_output.parent.mkdir(parents=True, exist_ok=True)
