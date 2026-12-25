@@ -17,7 +17,7 @@ const sandbox = {
     try {
       let content = fs.readFileSync(cleanUrl, "utf8");
       if (cleanUrl === "data/source/lexique-soninke-fr-base.csv") {
-        content += "\\nSNK-TEST-NEW;testformzzq;test-only fixture;nom;test_fixture;valide_par_referent_linguistique;;;;;test-only fixture";
+        content += "\nSNK-TEST-NEW;testformzzq;test-only fixture;nom;test_fixture;valide_par_referent_linguistique;;;;;test-only fixture";
       }
       return { ok: true, text: async () => content, json: async () => JSON.parse(content) };
     } catch { return { ok: false, text: async () => "" }; }
