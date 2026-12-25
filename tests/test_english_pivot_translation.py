@@ -304,9 +304,21 @@ class ProviderConfigurationTests(unittest.TestCase):
     def test_no_provider_by_default(self):
         self.assertIsNone(providers.provider_from_env({}))
 
-    def test_named_provider_without_key_is_an_error(self):
+    def test_remote_provider_without_key_is_an_error(self):
         with self.assertRaises(providers.ProviderUnavailable):
-            providers.provider_from_env({"SONINKEGPT_MT_PROVIDER": "libretranslate"})
+            providers.provider_from_env({
+                "SONINKEGPT_MT_PROVIDER": "libretranslate",
+                "SONINKEGPT_MT_ENDPOINT": "https://translate.example/translate",
+            })
+
+    def test_local_self_hosted_provider_needs_no_api_key(self):
+        provider = providers.provider_from_env({
+            "SONINKEGPT_MT_PROVIDER": "libretranslate",
+            "SONINKEGPT_MT_ENDPOINT": "http://127.0.0.1:5000/translate",
+        })
+        payload, headers = provider.request_body("girafe")
+        self.assertNotIn(b"api_key", payload)
+        self.assertEqual(headers, {})
 
     def test_unknown_provider_is_rejected(self):
         with self.assertRaises(providers.ProviderUnavailable):
