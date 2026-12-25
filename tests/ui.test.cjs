@@ -24,7 +24,7 @@ function extractElementById(markup, id) {
   return markup.slice(m.index, idx);
 }
 
-// English offline fallback may use only explicit English gloss fields on confirmed entries.
+// The English offline fallback may only publish glosses from the human review registry.
 const englishFallbackStart = js.indexOf('function buildEnglishLocalFallback');
 const englishFallbackEnd = js.indexOf('async function generateConversationResponse', englishFallbackStart);
 assert(englishFallbackStart >= 0 && englishFallbackEnd > englishFallbackStart,
@@ -34,8 +34,14 @@ assert.match(englishFallbackSource, /isEnglishTranslationVerified\(entry\)/,
   'Le repli doit exiger une validation humaine anglaise indépendante');
 assert.match(englishFallbackSource, /verifiedEnglishReview\(entry\)/,
   'Le repli doit lire la traduction depuis le registre de validation anglaise');
-assert.doesNotMatch(englishFallbackSource, /valide_par_referent|validated|approved|confirmed/,
+// The user-facing message ("Validated English–Soninke matches…") is served text, not a
+// lexical-status check: the rule must be asserted on the filtering logic only.
+const englishFallbackLogic = englishFallbackSource.slice(0, englishFallbackSource.indexOf('return "**'));
+assert(englishFallbackLogic.length > 0, 'La logique de filtrage anglais doit rester identifiable');
+assert.doesNotMatch(englishFallbackLogic, /valide_par_referent|entry\.statut|validated|approved|confirmed/,
   'Un statut de validation lexicale ne doit jamais valider une traduction anglaise');
+assert.doesNotMatch(englishFallbackLogic, /entry\.english/,
+  'Le repli ne doit jamais lire directement le champ anglais brut du lexique');
 assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
 assert.match(js, /buildEnglishLocalFallback\(message\)/,
@@ -223,6 +229,15 @@ assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
   'Une validation lexicale ne doit pas suffire à présenter une traduction anglaise');
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
   'Une entrée anglaise candidate ne doit pas être présentée comme une traduction confirmée');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'valide_par_referent_linguistique', review_method: 'human', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Une fiche qui recopie un statut lexical ne vaut pas validation anglaise');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'].status = 'verified'", sandbox);
+assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/,
+  'Seul le statut verified expose la glose');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'verified', review_method: 'machine', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Une revue non humaine ne doit jamais publier une traduction anglaise');
 vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'verified', review_method: 'human', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
 assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/,
   'Une glose explicitement validée par un humain doit être disponible');
