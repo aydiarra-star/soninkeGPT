@@ -112,7 +112,7 @@ async function openDictionary(page) {
       }, word);
       await page.waitForTimeout(400);
       const cards = await page.evaluate(
-        () => Array.from(document.querySelectorAll("#dict-results .dict-translation")).map(node => node.textContent || ""));
+        () => Array.from(document.querySelectorAll("#dict-results .dict-card")).map(node => node.textContent || ""));
       const hit = cards.find(text => /machine translation|pending human review/i.test(text));
       if (hit) { found = { word, text: hit, cards }; break; }
     }
@@ -153,8 +153,8 @@ async function openDictionary(page) {
     });
     await page.waitForTimeout(400);
     const frCards = await page.evaluate(
-      () => Array.from(document.querySelectorAll("#dict-results .dict-translation")).map(node => node.textContent || ""));
-    assert.ok(!frCards.some(text => /pending human review/i.test(text)),
+      () => Array.from(document.querySelectorAll("#dict-results .dict-card")).map(node => node.textContent || ""));
+    assert.ok(!frCards.some(text => /pending human review|machine translation/i.test(text)),
       "en mode français, le dictionnaire ne doit pas afficher de statut anglais");
     console.log("desktop-smoke: French restored");
 
