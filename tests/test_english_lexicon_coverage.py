@@ -7,7 +7,7 @@ from scripts.audit_english_lexicon_coverage import audit_rows, audit_source_file
 
 def row(record_id, english=""):
     return {"id": record_id, "soninke": "sire", "francais": "bon",
-            "variantes": "", "english": english}
+            "variantes": "", "english": english, "statut": "valide_par_referent_linguistique"}
 
 
 def approval(record, status="verified"):
@@ -25,6 +25,15 @@ class EnglishCoverageAuditTests(unittest.TestCase):
     def test_matching_human_review_is_verified(self):
         record = row("SNK-1", "good")
         self.assertEqual(review_error(record, approval(record)), "")
+
+    def test_lexical_referent_status_does_not_verify_english_translation(self):
+        record = row("SNK-1", "good")
+        self.assertEqual(record["statut"], "valide_par_referent_linguistique")
+        self.assertEqual(review_error(record, None), "human_review_record_missing")
+        summary, queue = audit_rows([record], {"entries": {}})
+        self.assertEqual(summary["english_present"], 1)
+        self.assertEqual(summary["english_verified_by_human"], 0)
+        self.assertEqual(queue[0]["review_reason"], "human_review_record_missing")
 
     def test_stale_review_is_queued(self):
         record = row("SNK-1", "good")
