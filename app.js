@@ -1988,7 +1988,7 @@ function parseFrenchStructure(text) {
   // Une copule française suivie d'un état ou d'un lieu ne doit pas être
   // réinterprétée comme un verbe lexical (« vieux est malade », « enfants sont à l'école »).
   // En l'absence d'une règle de copule confirmée, on bloque toute composition.
-  const copulaTail = work.match(/(?:^|\\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\\s+(.+)$/i);
+  const copulaTail = work.match(/(?:^|\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
   if (copulaTail && !hasFrenchVerb(copulaTail[1])) {
     g.copuleMissing = true;
     return g;
@@ -2522,7 +2522,7 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return `La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\\n\\n${levelNote()}`;
+  if (parsed.copuleMissing) return `La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\n\n${levelNote()}`;
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;
@@ -3830,7 +3830,7 @@ function buildLocalCorpusContext(query) {
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
-  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\\s,;]+(?:et\\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
+  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\s,;]+(?:et\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
   if (/\bpronoms?\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("pronom");
     grammarQueryTerms.add("pronoms");
@@ -4105,19 +4105,19 @@ function buildEnglishLocalFallback(query) {
 function formatControlledSentenceAnswerInEnglish(localAnswer) {
   const pairs = [...String(localAnswer || "").matchAll(/\\{\\{pair:([^|{}]+)\\|([^|{}]+)\\|phrase\\}\\}/g)];
   if (!pairs.length) {
-    return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\\n\\n" +
+    return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\n\n" +
       "I will not fill missing words, grammatical markers, or word order by guessing. The missing lexical or grammatical evidence must be documented and checked with a competent Soninke speaker before a complete translation is presented.";
   }
   const forms = [...new Set(pairs.map((match) => String(match[1] || "").trim()).filter(Boolean))];
   const isComposed = /Phrase soninké composée à partir du lexique/i.test(String(localAnswer || ""));
   const isPending = /à vérifier|validation linguistique à confirmer|candidat/i.test(String(localAnswer || ""));
-  const blocks = forms.map((form) => `{{pair:${form}|Requested sentence|phrase}}`).join("\\n\\n");
+  const blocks = forms.map((form) => `{{pair:${form}|Requested sentence|phrase}}`).join("\n\n");
   const note = isPending
     ? "At least one lexical form or phrase match is still awaiting linguistic review. Do not treat it as confirmed."
     : isComposed
       ? "This sentence was composed by the local grammar engine from documented forms and rules. It is not an attested corpus sentence and still requires review by a competent Soninke speaker."
       : "This is a phrase or example retrieved from the local corpus. Lexical validation and pronunciation validation are separate.";
-  return "**Soninke sentence**\\n\\n" + blocks + "\\n\\n*" + note + "*";
+  return "**Soninke sentence**\n\n" + blocks + "\n\n*" + note + "*";
 }
 
 async function generateConversationResponse(message, conversation) {
