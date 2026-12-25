@@ -1989,7 +1989,7 @@ function parseFrenchStructure(text) {
   // réinterprétée comme un verbe lexical (« vieux est malade », « enfants sont à l'école »).
   // En l'absence d'une règle de copule confirmée, on bloque toute composition.
   const copulaTail = work.match(/(?:^|\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
-  if (copulaTail && !hasFrenchVerb(copulaTail[1])) {
+  if (copulaTail && ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1]))) {
     g.copuleMissing = true;
     return g;
   }
@@ -2164,6 +2164,15 @@ function composeSoninkeTranslation(g) {
   const verbImpf = imperfectiveFormOf(verbBare);
   const transitive = !!(g.objectEntry || g.objectWord || g.objectPronoun);
   const notes = [];
+  const pendingComponents = [g.subjectEntry, g.verbEntry, g.objectEntry, g.adjectiveEntry, g.placeEntry, g.complementEntry, g.timeEntry]
+    .filter((entry) => entry && isEntryPending(entry));
+  if (pendingComponents.length) {
+    return {
+      sentence: null,
+      pendingEntries: true,
+      notes: pendingComponents.map((entry) => `La forme « ${entry.soninke} » est présente dans le lexique mais son statut est à vérifier (${entry.statut || entry.status || "non confirmé"}).`)
+    };
+  }
 
   let aux = "";
   let verbForm = verbBare;
@@ -2547,6 +2556,12 @@ function grammarAnswer(sourceText) {
   }
 
   if (!composed || !composed.sentence) {
+    if (composed && composed.pendingEntries) {
+      let out = `La phrase n'est pas composée : au moins un mot nécessaire est encore à vérifier dans le lexique.\n\n`;
+      for (const note of composed.notes || []) out += `- ${note}\n`;
+      out += `\nAucune forme soninkée complète n'est proposée tant que ces entrées ne sont pas confirmées.\n\n${levelNote()}`;
+      return out;
+    }
     const fallback = fallbackComposedPhrase(sourceText, "La composition grammaticale stricte n'a pas abouti; une composition lexicale indicative est fournie.");
     if (fallback) return fallback;
     if (composed && composed.notes && composed.notes.length) {
@@ -5266,7 +5281,7 @@ async function loadAllData() {
           externalEntry.exemple_original = [
             externalEntry.exemple_original,
             "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
-          ].filter(Boolean).join("\\n");
+          ].filter(Boolean).join("\n");
         }
       }
       continue;
