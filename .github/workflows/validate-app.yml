@@ -6,6 +6,9 @@ on:
       - main
     paths:
       - "app.js"
+      - "scripts/write_corpus_version.js"
+      - "data/corpus-version.json"
+      - ".github/workflows/deploy-pages.yml"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -169,6 +172,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check scripts/write_corpus_version.js
           node --check ui-language.js
           node --check tests/ui-language.test.cjs
           node --check i18n-catalog.js
@@ -201,6 +205,8 @@ jobs:
           node --check tests/public-response-privacy.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
+      - name: Generate and validate corpus fingerprint
+        run: node scripts/write_corpus_version.js
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
