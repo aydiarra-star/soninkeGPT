@@ -4034,7 +4034,7 @@ function buildLocalCorpusContext(query) {
   const isSentenceCompositionQuery = String(query || "").trim().split(/\s+/).filter(Boolean).length >= 5;
   const matchedGrammarRules = rankedGrammarRules.filter((item) => item.score > 0).slice(0, 4);
   const grammarMatches = isSentenceCompositionQuery
-    ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => item.score === 0).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
+    ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => !matchedGrammarRules.some((selected) => selected.rule.id === item.rule.id)).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
     : matchedGrammarRules;
   const grammarLines = grammarMatches.map(({ rule, matched }) => "RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
     " | Termes correspondants : " + matched.join(", ") + " | Règles : " + (rule.facts || []).slice(0, 8).join(" ") +
