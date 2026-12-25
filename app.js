@@ -353,6 +353,19 @@ function isEntryPending(entry) {
       .test(String(entry?.statut || entry?.status || ""));
 }
 
+// Une forme explicitement fournie par le référent reste utilisable pour la
+// composition, même si sa notice documentaire porte encore une étiquette de
+// vérification éditoriale. Les entrées uniquement externes/candidates restent bloquées.
+function isCompositionEntryPending(entry) {
+  if (!entry) return false;
+  const status = String(entry.statut || entry.status || "");
+  if (/fourni_par_referent|valide_par_referent/i.test(status) &&
+      !/source_externe_a_verifier|non_resolu|a_clarifier/i.test(status)) {
+    return false;
+  }
+  return isEntryPending(entry);
+}
+
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
@@ -2165,7 +2178,7 @@ function composeSoninkeTranslation(g) {
   const transitive = !!(g.objectEntry || g.objectWord || g.objectPronoun);
   const notes = [];
   const pendingComponents = [g.subjectEntry, g.verbEntry, g.objectEntry, g.adjectiveEntry, g.placeEntry, g.complementEntry, g.timeEntry]
-    .filter((entry) => entry && isEntryPending(entry));
+    .filter((entry) => entry && isCompositionEntryPending(entry));
   if (pendingComponents.length) {
     return {
       sentence: null,
