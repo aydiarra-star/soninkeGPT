@@ -286,7 +286,7 @@ async function walkModules(window) {
     await sleep(400);
     const englishCard = document.getElementById("dict-results").textContent;
     assert.match(englishCard, /English translation awaiting human verification/, "unreviewed CSV English must not be presented as validated");
-    assert.doesNotMatch(englishCard, /\\bgood\\b/, "unreviewed English value must stay hidden");
+    assert.doesNotMatch(englishCard, /\bgood\b/, "unreviewed English value must stay hidden");
     assert.equal(window.buildEnglishLocalFallback("good"), "", "lexical approval alone must not expose an unreviewed English gloss");
 
     reviewFixture.entries["SNK-LEX-0826"] = {
@@ -306,7 +306,7 @@ async function walkModules(window) {
     dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
     await sleep(400);
     const verifiedCard = document.getElementById("dict-results").textContent;
-    assert.match(verifiedCard, /\\bgood\\b/, "exact human-reviewed English gloss must display");
+    assert.match(verifiedCard, /\bgood\b/, "exact human-reviewed English gloss must display");
     assert.match(window.buildEnglishLocalFallback("good"), /sire.*good/, "English fallback must use the exact human-reviewed registry entry");
   }
   i18n.setLanguage("fr");
