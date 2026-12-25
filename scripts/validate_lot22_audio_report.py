@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPORT = ROOT / "data/reports/lot-22-audio-integration-2026-12-25.json"
 MANIFEST = ROOT / "data/voice-memory.json"
-EXPECTED = 199
+EXPECTED = 200
 
 
 def fail(message):
@@ -30,19 +30,33 @@ def main():
         fail("lot 22 report must not claim new audio additions")
     if report.get("status") != "voice_clone_validated":
         fail("report status is not voice_clone_validated")
-    if report.get("excluded") != ["ra"]:
-        fail("failed entry 'ra' must remain the sole excluded entry")
+    if report.get("excluded") != []:
+        fail("no user-validated lot 22 entry may be excluded")
 
     entries = report.get("already_present_identical_and_validated")
     if not isinstance(entries, list) or len(entries) != EXPECTED:
         fail(f"expected exactly {EXPECTED} report entries")
+    ra_entries = [item for item in entries if item.get("text") == "ra"]
+    if len(ra_entries) != 1:
+        fail("expected exactly one user-validated ra entry in lot 22")
+    ra = ra_entries[0]
+    if ra.get("queue") != "data/source/audio-lot-23-single-audio-queue.csv":
+        fail("ra supplemental queue provenance is missing or incorrect")
+    if report.get("supplemental_queue_entries") != [{
+        "text": "ra",
+        "queue": "data/source/audio-lot-23-single-audio-queue.csv",
+        "validation_status": "valide_par_referent_linguistique",
+        "validation_date": "2026-12-25",
+        "validation_source": "Confirmation explicite de l’utilisateur après écoute",
+    }]:
+        fail("ra explicit user-validation provenance is missing")
 
     urls = [item.get("url") for item in entries]
     hashes = [item.get("sha256") for item in entries]
     if len(set(urls)) != EXPECTED:
         fail("report contains duplicate or missing audio URLs")
     if len(set(hashes)) != EXPECTED:
-        fail("report does not contain 199 unique SHA-256 values")
+        fail("report does not contain 200 unique SHA-256 values")
 
     manifest_audio = manifest.get("audio")
     if not isinstance(manifest_audio, list):
@@ -88,7 +102,7 @@ def main():
     print(f"PASS: {EXPECTED} unique lot 22 WAV files exist and are readable.")
     print(f"PASS: {EXPECTED} report hashes match the exact repository file bytes.")
     print(f"PASS: {EXPECTED} manifest entries are voice_clone_validated.")
-    print(f"PASS: failed entry 'ra' remains excluded; no new audio is claimed.")
+    print("PASS: user-validated entry 'ra' is included; no lot 22 entry is excluded.")
     if case_differences:
         print(f"INFO: {len(case_differences)} case-only text spelling differences retained without mutation:")
         for report_text, manifest_text, url in case_differences:
