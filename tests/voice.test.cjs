@@ -617,9 +617,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
   assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
-  // Négation de l'inaccompli : nta + verbe inaccompli
+  // Négation de l'inaccompli : le marqueur est documenté, mais « lenki »
+  // reste à vérifier ; aucune phrase complète ne doit donc être présentée.
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
-  assert(/\{\{pair:O nta golini lenki\|/.test(neg), `Négation inaccompli attendue, obtenu : ${neg.slice(0, 200)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(neg),
+    `La forme lenki non confirmée doit bloquer la phrase complète, obtenu : ${neg.slice(0, 240)}`);
+  assert(!/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(neg),
+    'Une entrée temporelle non confirmée ne doit pas être présentée dans une phrase complète.');
   // Négation du passé : ma + verbe à sa base
   const negPast = evaluate("generateResponse('Traduis « elle n\\'a pas bu le lait » en soninké')");
   assert(/\{\{pair:A ma xati ke mini\|/.test(negPast), `Négation du passé attendue, obtenu : ${negPast.slice(0, 200)}`);
