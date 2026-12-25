@@ -4070,14 +4070,36 @@ function buildEnglishLocalFallback(query) {
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
 
+function formatControlledSentenceAnswerInEnglish(sourceText, localAnswer) {
+  const pairs = [...String(localAnswer || "").matchAll(/\\{\\{pair:([^|{}]+)\\|([^|{}]+)\\|phrase\\}\\}/g)];
+  if (!pairs.length) {
+    return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\\n\\n" +
+      "I will not fill missing words, grammatical markers, or word order by guessing. The missing lexical or grammatical evidence must be documented and checked with a competent Soninke speaker before a complete translation is presented.";
+  }
+  const forms = [...new Set(pairs.map((match) => String(match[1] || "").trim()).filter(Boolean))];
+  const isComposed = /Phrase soninké composée à partir du lexique/i.test(String(localAnswer || ""));
+  const isPending = /à vérifier|validation linguistique à confirmer|candidat/i.test(String(localAnswer || ""));
+  const blocks = forms.map((form) => `{{pair:${form}|Requested sentence|phrase}}`).join("\\n\\n");
+  const note = isPending
+    ? "At least one lexical form or phrase match is still awaiting linguistic review. Do not treat it as confirmed."
+    : isComposed
+      ? "This sentence was composed by the local grammar engine from documented forms and rules. It is not an attested corpus sentence and still requires review by a competent Soninke speaker."
+      : "This is a phrase or example retrieved from the local corpus. Lexical validation and pronunciation validation are separate.";
+  return "**Soninke sentence**\\n\\n" + blocks + "\\n\\n*" + note + "*";
+}
+
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
-  // Une phrase française doit passer par le compositeur grammatical local avant le LLM.
-  // Quand une structure est reconnue (ou qu'un élément manque), conserver son verdict :
-  // le modèle distant ne doit ni remplacer une composition contrôlée ni inventer une phrase.
-  // Les réponses anglaises restent sur le parcours i18n distant jusqu'au rendu local EN.
-  if (responseLanguage === "fr" && sentenceToCompose(message)) return localResponse;
+  // Toute phrase française passe par le compositeur grammatical local, dans les deux langues.
+  // Le LLM distant ne peut ni remplacer sa composition contrôlée ni inventer une structure
+  // lorsque le parseur signale qu'une donnée lexicale ou grammaticale manque.
+  const sentenceSource = sentenceToCompose(message);
+  if (sentenceSource) {
+    return responseLanguage === "en"
+      ? formatControlledSentenceAnswerInEnglish(sentenceSource, localResponse)
+      : localResponse;
+  }
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
