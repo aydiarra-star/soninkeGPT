@@ -1,0 +1,86 @@
+id;soninke;francais;categorie;reason
+SNK-LEX-0232;ba;"""Est-ce que ; appelation honorifique donné à un homme, appelation donnée à un inconnu, monsieur ; diminutif de ""faaba"" ; en ce qui concerne (X),Alla ɲaamarindun ba, axa da kun";nom;ambiguous_gloss
+SNK-LEX-0235;betexe;salir / betexi;nom/verbe;category_unknown
+SNK-LEX-0261;boobo;"jaune ; désherber à la main";verbe transitif;part_of_speech_mismatch
+SNK-LEX-0290;xané;ancienne proposition pour « menton » — à réexaminer;partie_du_corps;ambiguous_gloss
+SNK-LEX-0808;gaba;beaucoup;quantitatif;category_unknown
+SNK-LEX-0810;yogonu;quelques;quantitatif;category_unknown
+SNK-LEX-0832;i kera di;comment vas-tu ?;expression;ambiguous_gloss
+SNK-LEX-0840;an moxo;bonjour, comment ça va ? (singulier);expression;ambiguous_gloss
+SNK-LEX-0841;qa moxo;bonjour, comment ça va ? (pluriel);expression;ambiguous_gloss
+SNK-LEX-0917;gabe;beaucoup;quantificateur;category_unknown
+SNK-LEX-0953;An na ciino mamnémé;Quel âge as-tu ?;expression;ambiguous_gloss
+SNK-LEX-0954;an mpay kan ciine;Quel âge as-tu ?;expression;ambiguous_gloss
+SNK-LEX-0955;an li haranci kan ciine yi;en quelle année es-tu arrivé en France ?;expression;ambiguous_gloss
+SNK-LEX-0956;axa kundan nan laato yere yi ba;habites-tu loin d’ici ?;expression;ambiguous_gloss
+SNK-LEX-0957;an la wa soninkankanen cahana ba;sais-tu écrire le soninké ?;expression;ambiguous_gloss
+SNK-LEX-0959;an kitaaben qa;où est ton livre ?;expression;ambiguous_gloss
+SNK-LEX-0960;haraanci linŋo an da ba;es-tu content d’être en France ?;expression;ambiguous_gloss
+SNK-LEX-1347;bafi;étaler, répandre — verbe boyi;lexeme;ambiguous_gloss
+SNK-LEX-1350;bahi;étaler, répandre — verbe boyi;lexeme;ambiguous_gloss
+SNK-LEX-1376;bayi;étaler, répandre — verbe boyi;lexeme;ambiguous_gloss
+SNK-LEX-1405;boutte;foie;organe;category_unknown
+SNK-LEX-1427;Tange-golle;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1428;Tange-muru;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1429;Tegi-soro;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1430;Tegi-suuru;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1431;Kuntu-bunyi;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1432;Qunyu-bunyi;sens non établi — composé à identifier;forme_composee_a_identifier;french_is_a_status
+SNK-LEX-1433;Kunyu-bunyi;sens non établi — variante possible de Qunyu-bunyi;variante_graphique_a_verifier;ambiguous_gloss
+SNK-LEX-1435;Cuute;sens non établi — forme source à identifier;forme_a_identifier;french_is_a_status
+SNK-LEX-1436;Tchuute;sens non établi — variante possible de Cuute;variante_graphique_a_verifier;ambiguous_gloss
+SNK-LEX-1480;yèré;ici;adverbe_de_lieu;category_unknown
+SNK-LEX-1481;nó;là;adverbe_de_lieu;category_unknown
+SNK-LEX-1752;dudoxoto;"prendre courage, persévérer, ""s'il vous plaît""";verbe;ambiguous_gloss
+SNK-LEX-1784;-dun;"""à l'intérieur de"" (affixe connectif des noms composés)";nom;ambiguous_gloss
+SNK-LEX-1874;faama;fonctionne comme marque de l'aspect duratif (l'action de la proposition a duré longtemps sans être réalisée);prédicatif_verbal;ambiguous_gloss
+SNK-LEX-1987;feregante;"être vivant, lit: ""ce qui a du sang""";adjectif;ambiguous_gloss
+SNK-LEX-2025;faxa;"fonctionne comme marque de l'aspect embarquatif: ""venir de faire...""";prédicatif_verbal;ambiguous_gloss
+SNK-LEX-2142;fonnanqaye;jeune;nom;part_of_speech_mismatch
+SNK-LEX-2264;gaara;mentir / gare;verbe, nom;category_unknown
+SNK-LEX-2539;hadaamarenme;"homme, humain, lit: ""enfant d'Adam""";nom;ambiguous_gloss
+SNK-LEX-2647;jaasante;bon à rien;adjectif;part_of_speech_mismatch
+SNK-LEX-2655;jaba;oignon / mettre du henné;nom, verbe;category_unknown
+SNK-LEX-2955;kabe;interdit;verbe;part_of_speech_mismatch
+SNK-LEX-3020;kanmenlenme;"variété de scarabée (lit: ""enfant de la pluie"")";nom;ambiguous_gloss
+SNK-LEX-3119;killifi;forcer?;verbe;ambiguous_gloss
+SNK-LEX-3266;kunpa;s'inquiéter d'une situation / inquiétude, incertitude;verbe, nom;category_unknown
+SNK-LEX-3308;kuusu;ébruiter ?;verbe;ambiguous_gloss
+SNK-LEX-3423;lella;"""bonsoir"", salutation de l'après-midi";nom;ambiguous_gloss
+SNK-LEX-3582;manime;combien de X ? / Combien?;déterminant;ambiguous_gloss
+SNK-LEX-3679;minnanke;d'où ?;pronom;ambiguous_gloss
+SNK-LEX-3801;muutinte;courbaturé;adjectif;part_of_speech_mismatch
+SNK-LEX-3945;ɲaaxame;dîner, souper;nom;part_of_speech_mismatch
+SNK-LEX-4141;yaaxanraqe;visage;verbe;part_of_speech_mismatch
+SNK-LEX-4604;taaretaare;"exclamation de joie qui veut dire ""que Dieu soit loué""";interjection;ambiguous_gloss
+SNK-LEX-4845;toromojo;un peu;nom;part_of_speech_mismatch
+SNK-LEX-4989;wasi;conseiller;verbe;part_of_speech_mismatch
+SNK-LEX-5074;xaasaxanne;rugir;nom;part_of_speech_mismatch
+SNK-LEX-5559;tubaabun xoobe;variété d'arbre;expression;category_unknown
+SNK-LEX-5570;fankalalle;Eczéma / affection dermatologique;;category_unknown
+SNK-LEX-5571;fankaleele;Eczéma / affection dermatologique;;category_unknown
+SNK-LEX-5572;fanqalaane;Eczéma / affection dermatologique;;category_unknown
+SNK-LEX-5577;faranxansiye;Grattage;;category_unknown
+SNK-LEX-5595;Tana;Autre;;category_unknown
+SNK-LEX-5606;Taxa;Couvrir;;category_unknown
+SNK-LEX-5607;Taxaade;Couvercle;;category_unknown
+SNK-LEX-5612;Tene;Front;;category_unknown
+SNK-LEX-5615;Tere;Marcher;;category_unknown
+SNK-LEX-5617;Texe;Natte;;category_unknown
+SNK-LEX-5618;Texe;Fermer;;category_unknown
+SNK-LEX-5622;Ti;Dire;;category_unknown
+SNK-LEX-5628;Timi;Sentir;;category_unknown
+SNK-LEX-5631;Tinte;;;no_french
+SNK-LEX-5633;Tiye;Viande;;category_unknown
+SNK-LEX-5634;Toge;Cuisse;;category_unknown
+SNK-LEX-5645;Toro;Oreille;;category_unknown
+SNK-LEX-5657;Tunsi;Accompagner;;category_unknown
+SNK-LEX-5660;Tuune;Chacal;;category_unknown
+SNK-LEX-5674;Wanqi;Laver;;category_unknown
+SNK-LEX-5676;Wari;Voir;;category_unknown
+SNK-LEX-5678;Watte;Maladie;;category_unknown
+SNK-LEX-5690;Wu;Pleurer;;category_unknown
+SNK-LEX-5692;Wulle;Chien;;category_unknown
+SNK-LEX-5695;Wuñi;Ouvrir;;category_unknown
+SNK-LEX-5697;Wuru;Courir;;category_unknown
+SNK-LEX-5699;Wutu;Prendre;;category_unknown

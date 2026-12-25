@@ -1,0 +1,299 @@
+{
+  "modules": {
+    "academy": {
+      "généalogiste": "genealogist",
+      "f (ou h selon les parlers)": "f (or h depending on the dialects)",
+      "h aspiré": "aspirated h",
+      "r roulé": "rolled r",
+      "prénom individuel": "personal first name",
+      "Quel est ton prénom ?": "What is your first name?",
+      "Mon prénom est …": "My first name is …",
+      "zéro": "zero",
+      "partie du corps|organe|sante": "body part|organ|health",
+      "Écoutez attentivement": "Listen carefully",
+      "Écoutez": "Listen",
+      ", puis répétez à voix haute.": ", then repeat it aloud.",
+      "Je mange du riz tous les jours.": "I eat rice every day.",
+      "Je suis en train de manger le riz.": "I am eating rice.",
+      "Je partirai plus tard.": "I will leave later.",
+      "Je suis sur le point de partir.": "I am about to leave.",
+      "Ne pars pas.": "Do not leave.",
+      "Cette leçon s’appuie sur la fiche «": "This lesson builds on the card “",
+      "» présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.</p>": "” shown above. Study it, then practise with the corpus forms when they are available.</p>",
+      "Cette leçon s’appuie sur la fiche « $1 » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.": "This lesson builds on the card “$1” shown above. Study it, then practise with the corpus forms when they are available.",
+      "Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.": "No beginner-level form currently matches this topic. The lesson stays on the syllabus, but no Soninke example will be invented. It will be enriched once validated forms are available.",
+      "Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.": "Review: mark a form as mastered only if you can recognise its meaning and produce it correctly. Oral repetition remains a self-assessment.",
+      "Contenu à compléter": "Content to complete",
+      "Activité :": "Activity:",
+      "Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.": "No sufficiently attested form in this category for now. The corpus will not be completed with invented words.",
+      "Leçon": "Lesson",
+      "Traduisez en français : «": "Translate into French: “",
+      "Écrivez en soninké : «": "Write it in Soninke: “",
+      "Reconstituez l’expression attestée : «": "Rebuild the attested expression: “",
+      "QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.": "Multiple-choice unavailable: the corpus does not provide two distinct translations for this question.",
+      "Traduction française": "French translation",
+      "Votre traduction": "Your translation",
+      "Vérifier": "Check",
+      "Pas encore. La réponse du corpus est :": "Not yet. The corpus answer is:",
+      "Reconnaissance de l’alphabet": "Alphabet recognition",
+      "Associer un nombre à sa forme": "Match a number to its form",
+      "Reconnaître une forme numérique": "Recognise a number form",
+      "Exercices pratiques de la leçon": "Practical exercises of the lesson",
+      "Entraînement actif": "Active practice",
+      "Deux exercices par forme disponible : traduire vers le français, puis retrouver la forme soninkée. Les réponses sont comparées exactement aux entrées du corpus.": "Two exercises per available form: translate into French, then find the Soninke form. Answers are compared exactly against the corpus entries.",
+      "Aucune évaluation enregistrée pour cette leçon. Votre progression sera conservée sur cet appareil.": "No assessment recorded for this lesson. Your progress will be stored on this device.",
+      "Commencer les exercices": "Start the exercises",
+      "Résultat enregistré sur cet appareil.": "Result saved on this device.",
+      "Enregistrement indisponible sur cet appareil.": "Recording unavailable on this device.",
+      "Votre progression": "Your progress",
+      "Les évaluations apparaîtront lorsque des formes validées seront disponibles.": "Assessments will appear once validated forms are available.",
+      "Leçons maîtrisées du parcours débutant": "Beginner pathway mastered lessons",
+      "Une leçon est comptée comme maîtrisée à partir de $1 au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.": "A lesson counts as mastered from $1 best score. Lessons without available content are not counted.",
+      "Évaluations progressives": "Progressive assessments",
+      "Les étapes sont construites à partir des fiches de référence et des entrées lexicales attestées disponibles pour chaque niveau. Les contenus absents ou ambigus restent exclus. Seuil de réussite : 80 %.": "Stages are built from the reference cards and attested lexical entries available for each level. Missing or ambiguous content stays excluded. Pass threshold: 80%.",
+      "Aucune question ne peut être construite à partir des données actuellement disponibles.": "No question can be built from the currently available data.",
+      "Toutes les étapes disponibles sont réussies. Les compétences validées sont celles effectivement couvertes par les évaluations.": "All available stages are passed. The validated skills are those actually covered by the assessments.",
+      "Actualiser les étapes": "Refresh the stages",
+      "Étape réussie. La suivante est maintenant accessible.": "Stage passed. The next one is now accessible.",
+      "Enregistrement local indisponible.": "Local recording unavailable.",
+      "Une leçon est comptée comme maîtrisée à partir de": "A lesson counts as mastered from",
+      "% au meilleur résultat. Les leçons sans contenu disponible ne sont pas comptées.": "% best score. Lessons without available content are not counted.",
+      "Compréhension du vocabulaire — Élémentaire": "Vocabulary comprehension — Elementary",
+      "Reconnaissance du vocabulaire — Élémentaire": "Vocabulary recognition — Elementary",
+      "Évaluation lexicale — Élémentaire": "Lexical assessment — Elementary",
+      "Commencer : Évaluation lexicale — Élémentaire": "Start: Lexical assessment — Elementary",
+      "Compréhension du vocabulaire — Intermédiaire": "Vocabulary comprehension — Intermediate",
+      "Reconnaissance du vocabulaire — Intermédiaire": "Vocabulary recognition — Intermediate",
+      "Évaluation lexicale — Intermédiaire": "Lexical assessment — Intermediate",
+      "Commencer : Évaluation lexicale — Intermédiaire": "Start: Lexical assessment — Intermediate",
+      "Compréhension du vocabulaire — Avancé": "Vocabulary comprehension — Advanced",
+      "Reconnaissance du vocabulaire — Avancé": "Vocabulary recognition — Advanced",
+      "Évaluation lexicale — Avancé": "Lexical assessment — Advanced",
+      "Commencer : Évaluation lexicale — Avancé": "Start: Lexical assessment — Advanced",
+      "Compréhension du vocabulaire — Maîtrise": "Vocabulary comprehension — Mastery",
+      "Reconnaissance du vocabulaire — Maîtrise": "Vocabulary recognition — Mastery",
+      "Évaluation lexicale — Maîtrise": "Lexical assessment — Mastery",
+      "Commencer : Évaluation lexicale — Maîtrise": "Start: Lexical assessment — Mastery",
+      "Commencer : Étape 1 — Alphabet et graphèmes": "Start: Stage 1 — Alphabet and graphemes",
+      "Commencer : Étape 2 — Numération": "Start: Stage 2 — Counting",
+      "Commencer : Étape 3 — Bilan du niveau Débutant": "Start: Stage 3 — Beginner level review",
+      "Écouter les segments": "Listen to the segments",
+      "l’an prochain": "next year",
+      "l'an prochain": "next year"
+    }
+  },
+  "patterns": [
+    {
+      "re": "^Dans la fiche de l’alphabet, quel graphème est illustré par « (.+) » \\?$",
+      "en": "In the alphabet sheet, which grapheme is illustrated by “$1”?"
+    },
+    {
+      "re": "^Quelle forme principale correspond à (.+) \\((.+)\\) \\?$",
+      "en": "Which main form corresponds to $1 ($2)?"
+    },
+    {
+      "re": "^À quelle valeur correspond la forme « (.+) » \\?$",
+      "en": "Which value does the form “$1” correspond to?"
+    },
+    {
+      "re": "^Que signifie la forme « (.+) » \\?$",
+      "en": "What does the form “$1” mean?"
+    },
+    {
+      "re": "^Quelle forme correspond à « (.+) » \\?$",
+      "en": "Which form corresponds to “$1”?"
+    },
+    {
+      "re": "^Exercice (\\d+) / (\\d+)$",
+      "en": "Exercise $1 / $2"
+    },
+    {
+      "re": "^Séance terminée : (\\d+) bonne\\(s\\) réponse\\(s\\) sur (\\d+) \\((\\d+)%\\)\\. Résultat enregistré sur cet appareil\\.$",
+      "en": "Session complete: $1 correct answer(s) out of $2 ($3%). Result saved on this device."
+    },
+    {
+      "re": "^Séance terminée : (\\d+) bonne\\(s\\) réponse\\(s\\) sur (\\d+) \\((\\d+)%\\)\\. Enregistrement indisponible sur cet appareil\\.$",
+      "en": "Session complete: $1 correct answer(s) out of $2 ($3%). Recording unavailable on this device."
+    },
+    {
+      "re": "^Votre progression : (\\d+) séance\\(s\\) · dernier résultat (\\d+)% · meilleur résultat (\\d+)%\\.$",
+      "en": "Your progress: $1 session(s) · last result $2% · best result $3%."
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Étape réussie\\. La suivante est maintenant accessible\\.( Progression enregistrée sur cet appareil\\.| Enregistrement local indisponible\\.)$",
+      "en": "Result: $1 / $2 ($3%). Stage passed. The next one is now accessible.$4"
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\.( Progression enregistrée sur cet appareil\\.| Enregistrement local indisponible\\.)$",
+      "en": "Result: $1 / $2 ($3%). The pass threshold is $4%. Review and retry this stage.$5"
+    },
+    {
+      "re": "^Une leçon est comptée comme maîtrisée à partir de (\\d+)% au meilleur résultat\\. Les leçons sans contenu disponible ne sont pas comptées\\.$",
+      "en": "A lesson counts as mastered from $1% best score. Lessons without available content are not counted."
+    },
+    {
+      "re": "^Commencer : (.+)$",
+      "en": "Start: $1"
+    },
+    {
+      "re": "^Plan pédagogique du niveau Débutant$",
+      "en": "Lesson plan for the Beginner level"
+    },
+    {
+      "re": "^Leçons détaillées du niveau Débutant$",
+      "en": "Detailed lessons of the Beginner level"
+    },
+    {
+      "re": "^Plan pédagogique du niveau Élémentaire$",
+      "en": "Lesson plan for the Elementary level"
+    },
+    {
+      "re": "^Leçons détaillées du niveau Élémentaire$",
+      "en": "Detailed lessons of the Elementary level"
+    },
+    {
+      "re": "^Plan pédagogique du niveau Intermédiaire$",
+      "en": "Lesson plan for the Intermediate level"
+    },
+    {
+      "re": "^Leçons détaillées du niveau Intermédiaire$",
+      "en": "Detailed lessons of the Intermediate level"
+    },
+    {
+      "re": "^Plan pédagogique du niveau Avancé$",
+      "en": "Lesson plan for the Advanced level"
+    },
+    {
+      "re": "^Leçons détaillées du niveau Avancé$",
+      "en": "Detailed lessons of the Advanced level"
+    },
+    {
+      "re": "^Plan pédagogique du niveau Maîtrise$",
+      "en": "Lesson plan for the Mastery level"
+    },
+    {
+      "re": "^Leçons détaillées du niveau Maîtrise$",
+      "en": "Detailed lessons of the Mastery level"
+    },
+    {
+      "re": "^Formes du corpus associées à cette leçon \\((\\d+)\\)$",
+      "en": "Corpus forms linked to this lesson ($1)"
+    },
+    {
+      "re": "^Aucune forme du niveau débutant ne correspond actuellement à ce thème\\. La leçon reste au programme, mais aucun exemple soninké ne sera inventé\\. Elle sera enrichie lorsque des formes validées seront disponibles\\.$",
+      "en": "No beginner-level form currently matches this topic. The lesson stays on the syllabus, but no Soninke example will be invented. It will be enriched once validated forms are available."
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Elementary — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — pas encore évaluée$",
+      "en": "Lexical assessment — Elementary — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Elementary — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Elementary — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Intermediate — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — pas encore évaluée$",
+      "en": "Lexical assessment — Intermediate — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Intermediate — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Intermediate — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Advanced — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — pas encore évaluée$",
+      "en": "Lexical assessment — Advanced — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Advanced — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Advanced — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Mastery — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — pas encore évaluée$",
+      "en": "Lexical assessment — Mastery — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Mastery — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Mastery — best score $1%"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 1 — Alphabet and graphemes — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — pas encore évaluée$",
+      "en": "Stage 1 — Alphabet and graphemes — not yet assessed"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 1 — Alphabet and graphemes — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — meilleur résultat (\\d+) %$",
+      "en": "Stage 1 — Alphabet and graphemes — best score $1%"
+    },
+    {
+      "re": "^Étape 2 — Numération — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 2 — Counting — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 2 — Numération — pas encore évaluée$",
+      "en": "Stage 2 — Counting — not yet assessed"
+    },
+    {
+      "re": "^Étape 2 — Numération — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 2 — Counting — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 2 — Numération — meilleur résultat (\\d+) %$",
+      "en": "Stage 2 — Counting — best score $1%"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 3 — Beginner level review — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — pas encore évaluée$",
+      "en": "Stage 3 — Beginner level review — not yet assessed"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 3 — Beginner level review — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — meilleur résultat (\\d+) %$",
+      "en": "Stage 3 — Beginner level review — best score $1%"
+    }
+  ]
+}

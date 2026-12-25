@@ -61,6 +61,10 @@ const MAX_DISPLAY = 100;
 // ── State ──
 const state = {
   entries: [],
+  englishReviewStatus: { entries: {} },
+  englishReviewBySoninke: null,
+  englishMachineDrafts: { entries: {} },
+  englishDraftBySoninke: null,
   samples: [],
   grammarRules: [],
   referenceCorpus: null,
@@ -4049,25 +4053,31 @@ function buildEnglishLocalFallback(query) {
   if (!key) return "";
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
-  const matches = state.entries.filter((entry) => {
-    const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
-    const englishForms = [
-      ...splitValues(entry.english),
-      ...splitValues(entry.anglais),
-      ...splitValues(entry.synonymes_en),
-      ...splitValues(entry.synonyms_en),
-      ...splitValues(entry.definition_en),
-      ...splitValues(entry.gloss_en)
-    ];
-    return englishForms.some((form) => normalizeWord(form) === key);
-  }).slice(0, 5);
-  if (!matches.length) return "";
-  const lines = matches.map((entry) => "- **" + entry.soninke + "** — " +
-    [entry.english, entry.anglais, entry.definition_en, entry.gloss_en]
-      .flatMap(splitValues).filter(Boolean).join("; "));
-  return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
-    "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
+  const allMatches = state.entries.filter((entry) => {
+    const candidate = englishCandidateFor(entry);
+    return Boolean(candidate && normalizeWord(candidate.english) === key);
+  });
+  if (!allMatches.length) return "";
+  const verifiedMatches = allMatches.filter((entry) => isEnglishTranslationVerified(entry));
+  // When a human-reviewed equivalent exists, do not mix it with machine
+  // suggestions for the same English query. Pending drafts remain available
+  // only when there is no human-verified match to prefer.
+  const matches = (verifiedMatches.length ? verifiedMatches : allMatches).slice(0, 5);
+  const verifiedCount = matches.filter((entry) => isEnglishTranslationVerified(entry)).length;
+  const lines = matches.map((entry) => {
+    const candidate = englishCandidateFor(entry);
+    const label = candidate.status === "human_verified"
+      ? " (human-verified)"
+      : candidate.status === "machine_translated"
+        ? " (machine translation — pending human review)"
+        : " (English draft — pending human review)";
+    return "- **" + entry.soninke + "** — " + candidate.english + label;
+  });
+  const header = verifiedCount === matches.length
+    ? "**Human-verified English–Soninke matches from the local dictionary**"
+    : "**English–Soninke matches from the local dictionary**";
+  return header + "\n" + lines.join("\n") +
+    "\n\nEvery line states its review status; example sentences are never used as translations.";
 }
 
 async function generateConversationResponse(message, conversation) {
@@ -4572,6 +4582,148 @@ function openDictionaryPanel(initialDir = null) {
   if (searchInput) searchInput.focus();
 }
 
+
+function dictionaryUsesEnglish() {
+  return (window.SoninkeI18n?.getLanguage?.() || window.SONINKEGPT_RESPONSE_LANGUAGE) === "en";
+}
+
+function verifiedEnglishReview(entry) {
+  const id = String(entry?.id || "").trim();
+  if (!id) return null;
+  const review = state.englishReviewStatus?.entries?.[id];
+  if (!review || review.status !== "verified" || review.review_method !== "human") return null;
+  if (String(review.soninke || "").trim() !== String(entry.soninke || "").trim() ||
+      String(review.french || "").trim() !== String(entry.francais || "").trim() ||
+      String(review.variants || "").trim() !== String(entry.variantes || "").trim() ||
+      String(review.english || "").trim() !== String(entry.english || "").trim()) return null;
+  const date = String(review.reviewed_at || "");
+  if (!String(review.reviewer || "").trim() || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const parsedDate = new Date(date + "T00:00:00Z");
+  if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return null;
+  return review;
+}
+
+function isEnglishTranslationVerified(entry) {
+  return Boolean(verifiedEnglishReview(entry));
+}
+
+function englishDraftFor(entry) {
+  const id = String(entry?.id || "").trim();
+  if (!id) return null;
+  const draft = state.englishMachineDrafts?.entries?.[id];
+  if (!draft || !String(draft.english || "").trim()) return null;
+  if (draft.status !== "machine_translated" && draft.status !== "needs_review") return null;
+  // A draft is only valid for the exact identity it was generated from.
+  if (String(draft.soninke || "").trim() !== String(entry.soninke || "").trim()) return null;
+  if (String(draft.french || "").trim() !== String(entry.francais || "").trim()) return null;
+  return draft;
+}
+
+// Order is absolute: a human record wins, a generated draft may never claim it.
+function englishCandidateFor(entry) {
+  const review = verifiedEnglishReview(entry);
+  if (review) return { english: String(review.english), status: "human_verified", source: "registry" };
+  const draft = englishDraftFor(entry);
+  if (draft) return { english: String(draft.english), status: draft.status, source: draft.engine || "draft" };
+  return null;
+}
+
+function englishCandidateForSoninke(form) {
+  const key = normalizeAudioKey(form);
+  if (!key) return null;
+  if (!state.englishDraftBySoninke) {
+    const index = new Map();
+    for (const entry of state.entries) {
+      const entryKey = normalizeAudioKey(entry.soninke);
+      if (!entryKey) continue;
+      if (!index.has(entryKey)) index.set(entryKey, []);
+      index.get(entryKey).push(entry);
+    }
+    state.englishDraftBySoninke = index;
+  }
+  const matches = state.englishDraftBySoninke.get(key) || [];
+  if (matches.length !== 1) return null;
+  return englishCandidateFor(matches[0]);
+}
+
+function verifiedEnglishForSoninke(form) {
+  const key = normalizeAudioKey(form);
+  if (!state.englishReviewBySoninke) {
+    const index = new Map();
+    for (const entry of state.entries) {
+      const entryKey = normalizeAudioKey(entry.soninke);
+      if (!entryKey) continue;
+      if (!index.has(entryKey)) index.set(entryKey, []);
+      index.get(entryKey).push(entry);
+    }
+    state.englishReviewBySoninke = index;
+  }
+  const matches = state.englishReviewBySoninke.get(key) || [];
+  if (matches.length !== 1) return null;
+  return verifiedEnglishReview(matches[0]);
+}
+
+function dictionaryTranslationStatus(entry) {
+  if (!dictionaryUsesEnglish()) return "";
+  const candidate = englishCandidateFor(entry);
+  if (!candidate) return '<span class="pair-badge is-review">No English translation yet</span>';
+  if (candidate.status === "human_verified") {
+    return '<span class="pair-badge is-attested">Human-verified translation</span>';
+  }
+  if (candidate.status === "machine_translated") {
+    return '<span class="pair-badge is-review">Machine translation · pending human review</span>';
+  }
+  return '<span class="pair-badge is-review">English draft · pending human review</span>';
+}
+
+function renderDictionaryTranslation(entry) {
+  if (!dictionaryUsesEnglish()) {
+    return entry.translationMissing || !entry.francais ? "Traduction non fournie" : esc(entry.francais);
+  }
+  const candidate = englishCandidateFor(entry);
+  if (candidate) return esc(candidate.english);
+  return entry.francais
+    ? "English translation not available yet — the French gloss is validated, the English draft is pending"
+    : "English translation not provided";
+}
+
+function renderDictionaryDefinition(entry) {
+  if (!entry.definition) return "";
+  if (dictionaryUsesEnglish()) return '<div class="dict-definition">Definition pending human review in English.</div>';
+  return `<div class="dict-definition">${entry.isReferenceRecord && entry.referenceType === "proverbe" ? "Explication : " : ""}${esc(entry.definition)}${/a_clarifier/i.test(entry.definitionStatut || "") ? " (glose à vérifier)" : ""}</div>`;
+}
+
+function renderDictionaryContinuation(entry) {
+  if (!entry.continuation) return "";
+  if (dictionaryUsesEnglish()) return '<div class="dict-definition">Additional context pending human review in English.</div>';
+  return `<div class="dict-definition">Suite transmise : ${esc(entry.continuation)}</div>`;
+}
+
+function renderAudioTranslation(audio) {
+  if (!dictionaryUsesEnglish()) {
+    return `<div class="dict-translation">${audio.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : audio.francais ? esc(audio.francais) : audio.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>`;
+  }
+  const candidate = englishCandidateForSoninke(audio.text);
+  const label = !candidate ? "No English translation yet"
+    : candidate.status === "human_verified" ? "Human-verified translation"
+    : candidate.status === "machine_translated" ? "Machine translation · pending human review"
+    : "English draft · pending human review";
+  return `<div class="dict-translation">${audio.unmapped ? "Audio retained — lexical match not identified." : candidate ? esc(candidate.english) : "No English translation yet"} <span class="pair-badge ${candidate && candidate.status === "human_verified" ? "is-attested" : "is-review"}">${label}</span></div>`;
+}
+
+function dictionaryCategoryLabel(category) {
+  const value = String(category || "").replace(/_/g, " ").trim();
+  if (!dictionaryUsesEnglish()) return esc(value);
+  const map = { verbe: "verb", nom: "noun", adjectif: "adjective", adverbe: "adverb", pronom: "pronoun", "pronom personnel": "personal pronoun", expression: "expression", proverbe: "proverb", devinette: "riddle", salutation: "greeting", conjugaison: "conjugation" };
+  return esc(map[value.toLocaleLowerCase("fr")] || "Category pending translation");
+}
+
+function dictionaryAttestationLabel(label) {
+  if (!dictionaryUsesEnglish()) return esc(label);
+  const map = { "À vérifier": "Needs review", "Validé dans le corpus": "Validated in corpus", "Forme attestée · traduction non fournie": "Attested form · translation not provided" };
+  return esc(map[label] || "Validation status");
+}
+
 function renderDictResults() {
   const query = normalizeWord($("#dict-search").value);
   const container = $("#dict-results");
@@ -4597,22 +4749,28 @@ function renderDictResults() {
     const matchingAudios = allMatchingAudios.slice(0, dictAudioDisplayLimit);
 
     if (!matchingAudios.length) {
-      container.innerHTML = `<div class="dict-empty">Aucun enregistrement correspondant.</div>`;
+      container.innerHTML = `<div class="dict-empty">${dictionaryUsesEnglish() ? "No matching recordings." : "Aucun enregistrement correspondant."}</div>`;
       return;
     }
 
     container.innerHTML = `
-      <div class="dict-review-summary" aria-live="polite">Affichage de ${matchingAudios.length} enregistrement(s) sur ${allMatchingAudios.length} correspondant(s). Tous les audios restent accessibles par la recherche.</div>
+      <div class="dict-review-summary" aria-live="polite">${dictionaryUsesEnglish() ? `Showing ${matchingAudios.length} of ${allMatchingAudios.length} matching recordings. All audio remains searchable.` : `Affichage de ${matchingAudios.length} enregistrement(s) sur ${allMatchingAudios.length} correspondant(s). Tous les audios restent accessibles par la recherche.`}</div>
     ` + matchingAudios
       .map((a) => {
         const fav = isFavorite(a.text, a.francais || "");
+        if (dictionaryUsesEnglish()) {
+          const review = verifiedEnglishForSoninke(a.text);
+          const status = a.unmapped ? "Audio retained · word not identified" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Pronunciation validated · text under review" : "Pronunciation validated by user") : a.generated ? "Generated audio · pronunciation pending review" : "Reference recording";
+          const category = a.category === "proverb" ? "Proverb" : a.category === "riddle" ? "Riddle" : "Expression";
+          return `<div class="dict-card"><div class="dict-card-head"><h4 lang="snk">${esc(a.text)}</h4><button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Listen with the reference voice" aria-label="Listen to ${esc(a.text)}">${ICONS.speaker}<span>Listen</span></button><button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "word"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Add ${esc(a.text)} to favourites">${fav ? ICONS.starFilled : ICONS.star}</button></div><div class="dict-translation">${a.unmapped ? "Audio retained — lexical match not identified." : review ? esc(review.english) : "English translation not verified"}</div><div class="dict-meta"><span class="pair-badge ${a.unmapped || a.generated ? "is-review" : "is-attested"}">${status}</span>${a.cultural ? `<span>${category}</span>` : ""}</div></div>`;
+        }
         return `<div class="dict-card">
           <div class="dict-card-head">
             <h4 lang="snk">${esc(a.text)}</h4>
             <button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(a.text)}">${ICONS.speaker}<span>Écouter</span></button>
             <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "mot"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(a.text)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
           </div>
-          <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>
+          ${renderAudioTranslation(a)}
           <div class="dict-meta">
             <span class="pair-badge ${a.unmapped ? "is-review" : a.cultural ? "is-attested" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Prononciation validée · texte à vérifier" : "Prononciation validée par l'utilisateur") : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
             ${a.cultural ? `<span>${esc(a.category === "proverb" ? "Proverbe" : a.category === "riddle" ? "Devinette" : "Expression")}</span>` : ""}
@@ -4629,8 +4787,8 @@ function renderDictResults() {
       const nextCount = Math.min(MAX_DISPLAY, remaining);
       container.insertAdjacentHTML("beforeend", `
         <div class="dict-audio-pagination">
-          <button type="button" class="btn-ghost dict-audio-more">Afficher les ${nextCount} enregistrements suivants</button>
-          <span class="dict-meta">Encore ${remaining} enregistrement(s) à afficher</span>
+          <button type="button" class="btn-ghost dict-audio-more">${dictionaryUsesEnglish() ? `Show the next ${nextCount} recordings` : `Afficher les ${nextCount} enregistrements suivants`}</button>
+          <span class="dict-meta">${dictionaryUsesEnglish() ? `${remaining} recordings remaining` : `Encore ${remaining} enregistrement(s) à afficher`}</span>
         </div>
       `);
       container.querySelector(".dict-audio-more")?.addEventListener("click", () => {
@@ -4759,7 +4917,7 @@ function renderDictResults() {
     .slice(0, dictDirection === "recent" && !query ? 100 : MAX_DISPLAY);
 
   if (!results.length) {
-    container.innerHTML = `<div class="dict-empty">Aucun résultat dans le corpus.</div>`;
+    container.innerHTML = `<div class="dict-empty">${dictionaryUsesEnglish() ? "No results in the corpus." : "Aucun résultat dans le corpus."}</div>`;
     return;
   }
 
@@ -4776,18 +4934,19 @@ function renderDictResults() {
       return `<div class="dict-card">
         <div class="dict-card-head">
           <h4 lang="snk">${esc(e.soninke)}</h4>
-          <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(e.soninke)}">${ICONS.speaker}</button>
-          <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(e.soninke)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
+          <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="${dictionaryUsesEnglish() ? "Listen with the reference voice" : "Écouter avec la voix de référence"}" aria-label="${dictionaryUsesEnglish() ? "Listen to" : "Écouter"} ${esc(e.soninke)}">${ICONS.speaker}</button>
+          <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${dictionaryUsesEnglish() ? "Add" : "Ajouter"} ${esc(e.soninke)} ${dictionaryUsesEnglish() ? "to favourites" : "aux favoris"}">${fav ? ICONS.starFilled : ICONS.star}</button>
         </div>
-        <div class="dict-translation">${e.translationMissing || !e.francais ? "Traduction non fournie" : esc(e.francais)}</div>
-        ${e.definition ? `<div class="dict-definition">${e.isReferenceRecord && e.referenceType === "proverbe" ? "Explication : " : ""}${esc(e.definition)}${/a_clarifier/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : ""}</div>` : ""}
-        ${e.continuation ? `<div class="dict-definition">Suite transmise : ${esc(e.continuation)}</div>` : ""}
-        ${e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
-        ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
-        ${e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
+        <div class="dict-translation">${renderDictionaryTranslation(e)}</div>
+        ${renderDictionaryDefinition(e)}
+        ${renderDictionaryContinuation(e)}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
-          <span class="pair-badge ${att.cls}">${att.label}</span>
-          ${e.categorie ? `<span>${esc(String(e.categorie).replace(/_/g, " "))}</span>` : ""}
+          <span class="pair-badge ${att.cls}">${dictionaryAttestationLabel(att.label)}</span>
+          ${dictionaryTranslationStatus(e)}
+          ${e.categorie ? `<span>${dictionaryCategoryLabel(e.categorie)}</span>` : ""}
         </div>
       </div>`;
     })
@@ -4920,6 +5079,8 @@ async function loadAllData() {
     grammarPayload,
     referenceCorpusPayload,
     culturalAudioPayload,
+    englishReviewStatusPayload,
+    englishMachineDraftsPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4946,12 +5107,19 @@ async function loadAllData() {
     fetchJsonSafe("data/grammaire/grammar-retrieval.json"),
     fetchJsonSafe(REFERENCE_CORPUS_URL),
     fetchJsonSafe("data/cultural-audio.json"),
+    fetchJsonSafe("data/translation/english-review-status.json"),
+    fetchJsonSafe("data/translation/english-machine-drafts.json"),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
   }
   console.info("[SoninkeGPT startup] resources loaded", Math.round(Date.now() - startupStartedAt), "ms");
 
+  state.englishReviewStatus = englishReviewStatusPayload && typeof englishReviewStatusPayload.entries === "object"
+    ? englishReviewStatusPayload : { entries: {} };
+  state.englishMachineDrafts = englishMachineDraftsPayload && typeof englishMachineDraftsPayload.entries === "object"
+    ? englishMachineDraftsPayload : { entries: {} };
+  state.englishDraftBySoninke = null;
   state.referenceCorpus = referenceCorpusPayload && referenceCorpusPayload.metadata?.status === "validated_by_corpus_owner"
     ? referenceCorpusPayload : null;
   state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
@@ -6151,6 +6319,12 @@ async function init() {
 
   state.dataReady = loadAllData();
   await state.dataReady;
+
+  if (window.SoninkeI18n?.subscribe) {
+    window.SoninkeI18n.subscribe(() => {
+      if ($("#dictionary-modal")?.classList.contains("visible")) renderDictResults();
+    });
+  }
 
   // Le corpus est chargé : rafraîchir les statuts de validation affichés
   renderFavorites();

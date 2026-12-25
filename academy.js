@@ -1513,6 +1513,11 @@
     });
     $("#academy-prev")?.addEventListener("click", () => { activePage = Math.max(0, activePage - 1); renderLessons(); });
     $("#academy-next")?.addEventListener("click", () => { activePage += 1; renderLessons(); });
+    // Re-render on a live language switch so the English notice and the
+    // lang="fr" declaration follow the interface immediately.
+    if (globalThis.SoninkeI18n && typeof globalThis.SoninkeI18n.subscribe === "function") {
+      globalThis.SoninkeI18n.subscribe(() => renderLessons());
+    }
     $("#academy-quiz-options")?.addEventListener("click", event => {
       const audio = event.target.closest("[data-academy-audio]");
       if (audio && typeof playWordAudio === "function") {

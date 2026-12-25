@@ -24,16 +24,28 @@ function extractElementById(markup, id) {
   return markup.slice(m.index, idx);
 }
 
-// English offline fallback may use only explicit English gloss fields on confirmed entries.
+// The English offline fallback may only publish glosses from the human review registry.
 const englishFallbackStart = js.indexOf('function buildEnglishLocalFallback');
 const englishFallbackEnd = js.indexOf('async function generateConversationResponse', englishFallbackStart);
 assert(englishFallbackStart >= 0 && englishFallbackEnd > englishFallbackStart,
   'Le repli anglais local doit être défini avant le moteur conversationnel');
 const englishFallbackSource = js.slice(englishFallbackStart, englishFallbackEnd);
-assert.match(englishFallbackSource, /entry\.english/,
-  'Le repli doit lire un champ anglais explicite');
-assert.match(englishFallbackSource, /valide_par_referent|validated|approved|confirmed/,
-  'Le repli doit exiger un statut confirmé');
+assert.match(englishFallbackSource, /isEnglishTranslationVerified\(entry\)/,
+  'Le repli doit exiger une validation humaine anglaise indépendante');
+assert.match(englishFallbackSource, /englishCandidateFor\(entry\)/,
+  'Le repli doit passer par le candidat anglais unique (registre humain, puis brouillon)');
+assert.match(js, /function englishCandidateFor\(entry\) \{\s*const review = verifiedEnglishReview\(entry\);/,
+  'Le registre humain doit être évalué avant tout brouillon machine');
+assert.match(js, /function englishDraftFor\(entry\)/,
+  'Les brouillons anglais générés depuis le français doivent exister');
+// The user-facing message is served text, not a lexical-status check: the rule is
+// asserted on the filtering logic only.
+const englishFallbackLogic = englishFallbackSource.slice(0, englishFallbackSource.indexOf('const header ='));
+assert(englishFallbackLogic.length > 0, 'La logique de filtrage anglais doit rester identifiable');
+assert.doesNotMatch(englishFallbackLogic, /valide_par_referent|entry\.statut|validated|approved|confirmed/,
+  'Un statut de validation lexicale ne doit jamais valider une traduction anglaise');
+assert.doesNotMatch(englishFallbackLogic, /entry\.english/,
+  'Le repli ne doit jamais lire directement le champ anglais brut du lexique');
 assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
 assert.match(js, /buildEnglishLocalFallback\(message\)/,
@@ -113,7 +125,7 @@ assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
   'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
 assert(dictionaryRenderer.includes('dictDirection === "recent"'),
   'Le filtre Nouveautés doit isoler les lots récemment intégrés');
-assert(dictionaryRenderer.includes('Traduction non fournie'),
+assert(dictionaryRenderer.includes('renderAudioTranslation') && js.includes('Traduction non renseignée'),
   'Les expressions sans glose doivent rester visibles sans traduction inventée');
 assert(dictModal.includes('Apprenez la langue') && dictModal.includes('Écoutez la prononciation authentique'), 'Lexique Audio doit regrouper apprentissage et écoute authentique');
 assert(dictModal.includes('Apprends-moi 5 mots'), 'Lexique Audio doit inclure les modules de vocabulaire');
@@ -212,20 +224,62 @@ vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
 vm.runInContext(`
   state.entries = [
-    { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
-    { soninke: 'kandidat', francais: 'dieu', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
+    { id: 'fixture-good', soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
+    { id: 'fixture-god', soninke: 'kandidat', francais: 'dieu', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
   ];
+  state.englishReviewStatus = { entries: {} };
+  state.englishMachineDrafts = { entries: {} };
 `, sandbox);
-assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Une validation lexicale ne doit pas suffire à présenter une traduction anglaise');
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
   'Une entrée anglaise candidate ne doit pas être présentée comme une traduction confirmée');
+// A generated draft is usable but must be labelled as a machine translation.
+vm.runInContext("state.englishMachineDrafts.entries['fixture-good'] = { soninke: 'xari', french: 'pierre', english: 'good', status: 'machine_translated', engine: 'pivot-glossary@1' };", sandbox);
+const draftAnswer = vm.runInContext("buildEnglishLocalFallback('Good')", sandbox);
+assert.match(draftAnswer, /xari/, 'Un brouillon machine doit être utilisable en anglais');
+assert.match(draftAnswer, /machine translation — pending human review/,
+  'Un brouillon machine ne doit jamais être présenté comme une validation humaine');
+assert.doesNotMatch(draftAnswer, /human-verified/, 'Un brouillon ne doit pas porter le label humain');
+// A stale draft (French or Soninke edited) must be ignored.
+vm.runInContext("state.englishMachineDrafts.entries['fixture-good'].french = 'pierre (ancienne glose)';", sandbox);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Un brouillon obsolète doit être ignoré');
+vm.runInContext("state.englishMachineDrafts.entries['fixture-good'].french = 'pierre';", sandbox);
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'valide_par_referent_linguistique', review_method: 'human', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
+const impostorAnswer = vm.runInContext("buildEnglishLocalFallback('Good')", sandbox);
+assert.match(impostorAnswer, /machine translation — pending human review/,
+  'Une fiche qui recopie un statut lexical ne vaut pas validation anglaise');
+assert.doesNotMatch(impostorAnswer, /human-verified/,
+  'Le statut lexical ne doit jamais produire le label humain');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'].status = 'verified'", sandbox);
+assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /\(human-verified\)/,
+  'Seul le statut verified expose le label humain');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'verified', review_method: 'machine', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
+const machineReviewAnswer = vm.runInContext("buildEnglishLocalFallback('Good')", sandbox);
+assert.doesNotMatch(machineReviewAnswer, /human-verified/,
+  'Une revue non humaine ne doit jamais porter le label humain');
+assert.match(machineReviewAnswer, /machine translation — pending human review/,
+  'Le brouillon machine reste utilisable mais explicitement non vérifié');
+vm.runInContext("state.englishReviewStatus.entries['fixture-good'] = { status: 'verified', review_method: 'human', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'xari', french: 'pierre', variants: '', english: 'good' };", sandbox);
+assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/,
+  'Une glose explicitement validée par un humain doit être disponible');
 
 // Les équivalences explicitement validées doivent être chargées depuis le lexique actif.
 const activeEnglishLexiconText = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
 const activeEnglishRows = vm.runInContext(`parseCSV(${JSON.stringify(activeEnglishLexiconText)}, ';')`, sandbox);
-vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + ';', sandbox);
+vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + '; state.englishReviewStatus = { entries: {} }; state.englishMachineDrafts = { entries: {} };', sandbox);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Sans brouillon ni registre, aucune valeur anglaise ne doit sortir du CSV');
+const realDrafts = JSON.parse(fs.readFileSync('data/translation/english-machine-drafts.json', 'utf8'));
+vm.runInContext('state.englishMachineDrafts = ' + JSON.stringify(realDrafts) + ';', sandbox);
+const legacyAnswer = vm.runInContext("buildEnglishLocalFallback('God')", sandbox);
+assert.match(legacyAnswer, /Alla/, 'La valeur anglaise existante doit rester accessible');
+assert.match(legacyAnswer, /English draft — pending human review/,
+  'Une valeur anglaise non signée reste un brouillon en attente de revue');
+assert.doesNotMatch(legacyAnswer, /human-verified/, 'Aucune validation humaine ne doit être inventée');
+vm.runInContext("state.englishReviewStatus.entries['SNK-LEX-0826'] = { status: 'verified', review_method: 'human', reviewer: 'ui-test-reviewer', reviewed_at: '2026-12-25', soninke: 'sire', french: 'bon', variants: '', english: 'good' };", sandbox);
 assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /sire/);
-assert.match(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), /Alla/);
 assert.doesNotMatch(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /bo/);
 assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').english, 'good');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'Alla').english, 'God');

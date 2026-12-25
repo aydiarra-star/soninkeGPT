@@ -5,7 +5,20 @@ on:
     branches:
       - main
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "scripts/translate_english_from_french.py"
+      - "scripts/run_mutation_checks.py"
+      - "tests/test_english_pivot_translation.py"
+      - "data/translation/english-review-status.json"
+      - "data/translation/pivot-english-glossary.json"
+      - "data/translation/english-machine-drafts.json"
+      - "reports/english-lexical-inventory.json"
+      - "reports/english-lexical-inventory.md"
+      - "reports/english-review-queue.csv"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -20,9 +33,23 @@ on:
       - "i18n-batches/08-numbered-titles.json"
       - "i18n-batches/09-meta-labels.json"
       - "i18n-batches/10-ui-second-pass.json"
+      - "i18n-batches/11-runtime-ui.json"
+      - "i18n-batches/12-academy-content.json"
+      - "i18n-batches/13-grammar-voice.json"
+      - "i18n-batches/14-chat-export.json"
+      - "i18n-batches/15-glosses.json"
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
+      - "tests/desktop-smoke.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
+      - "scripts/translation_providers.py"
+      - "data/translation/provider-cache.json"
+      - "reports/english-pending-translation.csv"
+      - "reports/english-sense-coverage.csv"
       - "package.json"
       - "package-lock.json"
       - "index.html"
@@ -41,6 +68,7 @@ on:
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy-practice-i18n.test.cjs"
       - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
@@ -119,7 +147,20 @@ on:
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/test_validated_lexicon_reintegration.py"
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "scripts/translate_english_from_french.py"
+      - "scripts/run_mutation_checks.py"
+      - "tests/test_english_pivot_translation.py"
+      - "data/translation/english-review-status.json"
+      - "data/translation/pivot-english-glossary.json"
+      - "data/translation/english-machine-drafts.json"
+      - "reports/english-lexical-inventory.json"
+      - "reports/english-lexical-inventory.md"
+      - "reports/english-review-queue.csv"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -134,9 +175,23 @@ on:
       - "i18n-batches/08-numbered-titles.json"
       - "i18n-batches/09-meta-labels.json"
       - "i18n-batches/10-ui-second-pass.json"
+      - "i18n-batches/11-runtime-ui.json"
+      - "i18n-batches/12-academy-content.json"
+      - "i18n-batches/13-grammar-voice.json"
+      - "i18n-batches/14-chat-export.json"
+      - "i18n-batches/15-glosses.json"
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
+      - "tests/desktop-smoke.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
+      - "scripts/translation_providers.py"
+      - "data/translation/provider-cache.json"
+      - "reports/english-pending-translation.csv"
+      - "reports/english-sense-coverage.csv"
       - "package.json"
       - "package-lock.json"
       - "index.html"
@@ -146,6 +201,7 @@ on:
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy-practice-i18n.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
@@ -157,12 +213,59 @@ on:
       - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
       - "scripts/integrate_validated_audio_lot.py"
+      - ".github/workflows/integrate-validated-lot22-audios.yml"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
       - "tests/test_generate_voice_noop.py"
       - ".github/workflows/voice-memory.yml"
       - ".github/workflows/validate-app.yml"
       - ".github/workflows/generate-next-100-audios.yml"
+      - "an-dutu-backup-crypto.js"
+      - "an-dutu-media-archive.js"
+      - "an-dutu-media.js"
+      - "an-dutu-review.js"
+      - "an-dutu.js"
+      - "tests/an-dutu-review.test.cjs"
+      - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
+      - "academy-level-registry.js"
+      - "tests/academy.browser.test.cjs"
+      - "tests/public-response-privacy.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "tests/retrieval-evaluation.test.cjs"
+      - "tests/approved-lexicon-recall-audit.test.cjs"
+      - "tests/fixtures/retrieval-evaluation-v1.json"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "data/source/liste-lexicale-validee-2026-10-25.csv"
+      - "data/source/lots-referent/2026-12-22-lot-T-W.md"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "tests/test_lexicon_batch_tw.py"
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
       - "data/reports/lot23-audio-batch-request.json"
@@ -179,8 +282,10 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout main
+      - name: Checkout the revision under test
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -195,6 +300,11 @@ jobs:
           node --check tests/i18n-catalog.test.cjs
           node --check tests/i18n-coverage.test.cjs
           node --check tests/i18n-runtime.test.cjs
+          node --check tests/i18n-ci-coverage.test.cjs
+          node --check tests/academy-en.browser.test.cjs
+          node --check tests/an-dutu-en.browser.test.cjs
+          node --check tests/desktop-smoke.test.cjs
+          python3 -m py_compile scripts/translation_providers.py
           node --check voice-config.js
           node --check academy.js
           node --check an-dutu-backup-crypto.js
@@ -209,6 +319,8 @@ jobs:
           node --check academy-practice.js
           node --check tests/academy.browser.test.cjs
           node --check tests/academy-practice.test.cjs
+          node --check tests/academy-practice-i18n.test.cjs
+          python3 -c "import yaml,sys; yaml.safe_load(open('.github/workflows/validate-app.yml', encoding='utf-8'))"
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
           node --check tests/reference-explanation-retrieval.test.cjs
@@ -233,16 +345,52 @@ jobs:
           node tests/i18n-catalog.test.cjs
           node tests/i18n-coverage.test.cjs
           node tests/i18n-runtime.test.cjs
+          node tests/i18n-ci-coverage.test.cjs
           node tests/academy.test.cjs
           node tests/an-dutu-review.test.cjs
           node tests/an-dutu.test.cjs
           node tests/academy-practice.test.cjs
+          node tests/academy-practice-i18n.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
       - name: Validate referent-confirmed lexical attestations
         run: python -m unittest tests/test_referent_attestations.py
       - name: Validate owner-confirmed lexical reintegration
         run: python -m unittest tests/test_validated_lexicon_reintegration.py
+      - name: Audit English lexical translation coverage without promoting drafts
+        run: |
+          python3 -m unittest tests/test_english_lexicon_coverage.py
+          python3 scripts/audit_english_lexicon_coverage.py \
+            --inventory-output reports/english-lexical-inventory.json \
+            --report-output reports/english-lexical-inventory.md \
+            --queue-output reports/english-review-queue.csv
+          python3 scripts/audit_english_lexicon_coverage.py --check
+          git diff --exit-code -- reports/
+      - name: Generate English drafts from the validated French pivot
+        run: |
+          python3 -m unittest tests/test_english_pivot_translation.py
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv \
+            --sense-output reports/english-sense-coverage.csv
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv \
+            --sense-output reports/english-sense-coverage.csv --check
+          git diff --exit-code -- data/translation/english-machine-drafts.json \
+            reports/english-pending-translation.csv reports/english-sense-coverage.csv
+      - name: Prove the English tests fail on purpose (mutation checks)
+        run: python3 scripts/run_mutation_checks.py
+      - name: Publish the English review queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-review-queue
+          path: |
+            reports/english-review-queue.csv
+            reports/english-lexical-inventory.json
+            reports/english-lexical-inventory.md
+          if-no-files-found: ignore
       - name: Reject unapproved duplicate lexicon headwords
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
@@ -291,8 +439,11 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+          node tests/desktop-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
+          node tests/academy-en.browser.test.cjs
+          node tests/an-dutu-en.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
@@ -301,3 +452,159 @@ jobs:
           name: soninkegpt-mobile-smoke-diagnostics
           path: mobile-smoke-failure.png
           if-no-files-found: ignore
+
+  safari-webkit:
+    name: Safari (WebKit) FR/EN smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout the revision under test
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm install --no-save playwright@1.57.0
+      - name: Install the WebKit engine
+        run: npx playwright install --with-deps webkit
+      - name: Run the mobile and Academy flows on WebKit
+        timeout-minutes: 10
+        env:
+          PW_BROWSER: webkit
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-webkit-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          sleep 2
+          node tests/mobile-smoke.test.cjs
+          node tests/desktop-smoke.test.cjs
+          node tests/academy.browser.test.cjs
+          node tests/an-dutu-restore-browser.test.cjs
+          node tests/academy-en.browser.test.cjs
+          node tests/an-dutu-en.browser.test.cjs
+      - name: Upload WebKit failure screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-webkit-diagnostics
+          path: mobile-smoke-failure.png
+          if-no-files-found: ignore
+
+  libretranslate-drafts:
+    name: Generate English machine drafts with local LibreTranslate
+    if: github.event_name == 'pull_request' && github.head_ref == 'i18n/libretranslate-selfhosted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout the dedicated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Start an isolated local LibreTranslate instance
+        run: |
+          docker run --pull=always --detach --name soninkegpt-libretranslate \
+            -p 127.0.0.1:5000:5000 \
+            libretranslate/libretranslate@sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba \
+            --host 0.0.0.0 --port 5000 --load-only fr,en --disable-web-ui
+          docker image inspect libretranslate/libretranslate@sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba \
+            --format '{{index .RepoDigests 0}}' | tee /tmp/libretranslate-image-digest.txt
+
+      - name: Wait for and verify the French-to-English model
+        run: |
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl --silent --show-error --fail http://127.0.0.1:5000/languages \
+              --output /tmp/libretranslate-languages.json; then
+              if python -c "import json; d=json.load(open('/tmp/libretranslate-languages.json')); assert any(x.get('code') == 'fr' and any((t == 'en') if isinstance(t, str) else (t.get('code') == 'en') for t in x.get('targets', [])) for x in d)"; then
+                ready=1
+                break
+              fi
+            fi
+            sleep 10
+          done
+          if [ "$ready" -ne 1 ]; then
+            docker logs soninkegpt-libretranslate
+            echo "French-to-English model did not become available."
+            exit 1
+          fi
+          curl --silent --show-error --fail \
+            -H "Content-Type: application/json" \
+            -d '{"q":"bonjour","source":"fr","target":"en","format":"text"}' \
+            http://127.0.0.1:5000/translate | tee /tmp/libretranslate-smoke.json
+          python -c "import json; d=json.load(open('/tmp/libretranslate-smoke.json')); assert d.get('translatedText', '').strip()"
+
+      - name: Run provider and cache regression tests
+        run: python -m unittest tests/test_english_pivot_translation.py
+
+      - name: Generate proposals into the permanent cache
+        env:
+          SONINKEGPT_MT_PROVIDER: libretranslate
+          SONINKEGPT_MT_ENDPOINT: http://127.0.0.1:5000/translate
+        run: |
+          python3 scripts/translate_english_from_french.py \
+            --provider \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv
+
+      - name: Prove the generated drafts are reproducible offline
+        run: |
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv --check
+          python3 -m unittest tests/test_english_pivot_translation.py
+          git diff --check
+
+      - name: Report coverage and provenance
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          drafts = json.loads(Path("data/translation/english-machine-drafts.json").read_text())
+          cache = json.loads(Path("data/translation/provider-cache.json").read_text())
+          counts = drafts["counts"]
+          print("## LibreTranslate result")
+          print(f"- Machine drafts: {counts['machine_translated']}")
+          print(f"- Provider proposals: {counts.get('provider_suggested', 0)}")
+          print(f"- Still untranslated: {counts['untranslated']}")
+          print(f"- Cached provider calls: {len(cache.get('entries', {}))}")
+          print("- Human-verified translations created: 0")
+          print("- Audio, source lexicon and human review registry were not modified.")
+          print("- LibreTranslate image: " + Path("/tmp/libretranslate-image-digest.txt").read_text().strip())
+          PY
+
+      - name: Commit only generated translation artifacts to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/translation/provider-cache.json \
+            data/translation/english-machine-drafts.json \
+            reports/english-pending-translation.csv
+          if git diff --cached --quiet; then
+            echo "No generated artifact changes."
+          else
+            git commit -m "chore(i18n): cache self-hosted LibreTranslate proposals"
+            git push origin "HEAD:${GITHUB_HEAD_REF}"
+          fi
+
+      - name: Show LibreTranslate logs if the job fails
+        if: failure()
+        run: docker logs soninkegpt-libretranslate || true
+
+      - name: Stop the temporary translation server
+        if: always()
+        run: docker rm --force soninkegpt-libretranslate || true

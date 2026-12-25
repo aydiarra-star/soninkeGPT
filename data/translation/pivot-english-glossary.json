@@ -1,0 +1,1884 @@
+{
+  "schema_version": 1,
+  "name": "SoninkeGPT pivot francais vers anglais",
+  "language_pair": "fr->en",
+  "note": "Aide de traduction interne au projet. Les cles sont les sens francais normalises (sans accent, minuscules) tels qu'ils apparaissent dans le lexique actif. Les valeurs anglaises sont des propositions machine du projet, jamais une validation humaine : une glose n'est verifiee que par une fiche signee de data/translation/english-review-status.json. Aucune source externe n'est citee dans l'interface publique.",
+  "pos_classes": {
+    "verb": [
+      "verbe",
+      "verbe_gerondif",
+      "verbe_intransitif",
+      "verbe_transitif"
+    ],
+    "noun": [
+      "nom",
+      "nom_d_action",
+      "nom propre",
+      "partie_du_corps",
+      "membre_inferieur",
+      "corps"
+    ],
+    "adj": [
+      "adjectif"
+    ],
+    "adv": [
+      "adverbe"
+    ],
+    "any": [
+      "*"
+    ]
+  },
+  "blocked_markers": [
+    "sens non etabli",
+    "a identifier",
+    "a verifier",
+    "a clarifier",
+    "non documente",
+    "fonctionne comme marque",
+    "—",
+    "\"",
+    "?"
+  ],
+  "entries": {
+    "a": {
+      "en": "to",
+      "pos": "any"
+    },
+    "abandonner": {
+      "en": "to abandon",
+      "pos": "verb"
+    },
+    "aboyer": {
+      "en": "to bark",
+      "pos": "verb"
+    },
+    "accompagner": {
+      "en": "to accompany",
+      "pos": "verb"
+    },
+    "accueillir": {
+      "en": "to welcome",
+      "pos": "verb"
+    },
+    "accuser": {
+      "en": "to accuse",
+      "pos": "verb"
+    },
+    "addition": {
+      "en": "addition",
+      "pos": "noun"
+    },
+    "adorer": {
+      "en": "to worship",
+      "pos": "verb"
+    },
+    "affection dermatologique": {
+      "en": "skin condition",
+      "pos": "noun"
+    },
+    "agression": {
+      "en": "aggression",
+      "pos": "noun"
+    },
+    "aider": {
+      "en": "to help",
+      "pos": "verb"
+    },
+    "aimer": {
+      "en": "to love",
+      "pos": "verb"
+    },
+    "allumer": {
+      "en": "to light",
+      "pos": "verb"
+    },
+    "ambre": {
+      "en": "amber",
+      "pos": "noun"
+    },
+    "amitie, alliance": {
+      "en": "friendship, alliance",
+      "pos": "noun"
+    },
+    "ancetre": {
+      "en": "ancestor",
+      "pos": "noun"
+    },
+    "ane": {
+      "en": "donkey",
+      "pos": "noun"
+    },
+    "animal sauvage": {
+      "en": "wild animal",
+      "pos": "noun"
+    },
+    "annulaire": {
+      "en": "ring finger",
+      "pos": "noun"
+    },
+    "arc-en-ciel": {
+      "en": "rainbow",
+      "pos": "noun"
+    },
+    "arrachage, deracinement": {
+      "en": "uprooting, eradication",
+      "pos": "noun"
+    },
+    "arriver": {
+      "en": "to arrive",
+      "pos": "verb"
+    },
+    "arroser": {
+      "en": "to water",
+      "pos": "verb"
+    },
+    "attendre": {
+      "en": "to wait",
+      "pos": "verb"
+    },
+    "attente": {
+      "en": "wait",
+      "pos": "noun"
+    },
+    "au revoir": {
+      "en": "goodbye",
+      "pos": "any"
+    },
+    "aube": {
+      "en": "dawn",
+      "pos": "noun"
+    },
+    "auriculaire": {
+      "en": "little finger",
+      "pos": "noun"
+    },
+    "autre": {
+      "en": "other",
+      "pos": "adj"
+    },
+    "avarice": {
+      "en": "greed",
+      "pos": "noun"
+    },
+    "badigeonner": {
+      "en": "to smear",
+      "pos": "verb"
+    },
+    "balle de mil": {
+      "en": "millet chaff",
+      "pos": "noun"
+    },
+    "bateau": {
+      "en": "boat",
+      "pos": "noun"
+    },
+    "baton": {
+      "en": "stick",
+      "pos": "noun"
+    },
+    "beaucoup": {
+      "en": "a lot",
+      "pos": "adv"
+    },
+    "beaute": {
+      "en": "beauty",
+      "pos": "noun"
+    },
+    "begayer": {
+      "en": "to stammer",
+      "pos": "verb"
+    },
+    "beignet": {
+      "en": "fritter",
+      "pos": "noun"
+    },
+    "benediction": {
+      "en": "blessing",
+      "pos": "noun"
+    },
+    "benir": {
+      "en": "to bless",
+      "pos": "verb"
+    },
+    "blessure": {
+      "en": "wound",
+      "pos": "noun"
+    },
+    "bleu": {
+      "en": "blue",
+      "pos": "adj"
+    },
+    "boire": {
+      "en": "to drink",
+      "pos": "verb"
+    },
+    "bois de charpente": {
+      "en": "timber",
+      "pos": "noun"
+    },
+    "bon a rien": {
+      "en": "good-for-nothing",
+      "pos": "noun"
+    },
+    "bouche": {
+      "en": "mouth",
+      "pos": "noun"
+    },
+    "bouclier": {
+      "en": "shield",
+      "pos": "noun"
+    },
+    "bouillie de mil": {
+      "en": "millet porridge",
+      "pos": "noun"
+    },
+    "brouillard": {
+      "en": "fog",
+      "pos": "noun"
+    },
+    "bruit": {
+      "en": "noise",
+      "pos": "noun"
+    },
+    "bruler": {
+      "en": "to burn",
+      "pos": "verb"
+    },
+    "brulure": {
+      "en": "burn",
+      "pos": "noun"
+    },
+    "buisson": {
+      "en": "bush",
+      "pos": "noun"
+    },
+    "cache sexe feminin": {
+      "en": "female loincloth",
+      "pos": "noun"
+    },
+    "cacher": {
+      "en": "to hide",
+      "pos": "verb"
+    },
+    "cadenas, serrure": {
+      "en": "padlock, lock",
+      "pos": "noun"
+    },
+    "caresser": {
+      "en": "to stroke",
+      "pos": "verb"
+    },
+    "celebrer": {
+      "en": "to celebrate",
+      "pos": "verb"
+    },
+    "cendre": {
+      "en": "ash",
+      "pos": "noun"
+    },
+    "cent": {
+      "en": "one hundred",
+      "pos": "any"
+    },
+    "cercle": {
+      "en": "circle",
+      "pos": "noun"
+    },
+    "chacal": {
+      "en": "jackal",
+      "pos": "noun"
+    },
+    "chacun": {
+      "en": "each one",
+      "pos": "any"
+    },
+    "chant religieux": {
+      "en": "religious song",
+      "pos": "noun"
+    },
+    "chanter": {
+      "en": "to sing",
+      "pos": "verb"
+    },
+    "charrue": {
+      "en": "plough",
+      "pos": "noun"
+    },
+    "chaud": {
+      "en": "hot",
+      "pos": "adj"
+    },
+    "chaume": {
+      "en": "thatch",
+      "pos": "noun"
+    },
+    "chauve-souris": {
+      "en": "bat",
+      "pos": "noun"
+    },
+    "chercher": {
+      "en": "to look for",
+      "pos": "verb"
+    },
+    "cheville": {
+      "en": "ankle",
+      "pos": "noun"
+    },
+    "chien": {
+      "en": "dog",
+      "pos": "noun"
+    },
+    "chien du fusil": {
+      "en": "gun dog",
+      "pos": "noun"
+    },
+    "choisir": {
+      "en": "to choose",
+      "pos": "verb"
+    },
+    "cigogne": {
+      "en": "stork",
+      "pos": "noun"
+    },
+    "cimetiere": {
+      "en": "cemetery",
+      "pos": "noun"
+    },
+    "colere": {
+      "en": "anger",
+      "pos": "noun"
+    },
+    "comme": {
+      "en": "like",
+      "pos": "any"
+    },
+    "commencer": {
+      "en": "to begin",
+      "pos": "verb"
+    },
+    "compter": {
+      "en": "to count",
+      "pos": "verb"
+    },
+    "confier": {
+      "en": "to entrust",
+      "pos": "verb"
+    },
+    "conseiller": {
+      "en": "adviser",
+      "pos": "noun"
+    },
+    "convaincre": {
+      "en": "to convince",
+      "pos": "verb"
+    },
+    "coqueluche": {
+      "en": "whooping cough",
+      "pos": "noun"
+    },
+    "cortege nuptial": {
+      "en": "wedding procession",
+      "pos": "noun"
+    },
+    "cou": {
+      "en": "neck",
+      "pos": "noun"
+    },
+    "coudre": {
+      "en": "to sew",
+      "pos": "verb"
+    },
+    "couler": {
+      "en": "to flow",
+      "pos": "verb"
+    },
+    "coupe": {
+      "en": "cut",
+      "pos": "noun"
+    },
+    "couper": {
+      "en": "to cut",
+      "pos": "verb"
+    },
+    "courage": {
+      "en": "courage",
+      "pos": "noun"
+    },
+    "courbature": {
+      "en": "muscle ache",
+      "pos": "noun"
+    },
+    "courge": {
+      "en": "gourd",
+      "pos": "noun"
+    },
+    "courir": {
+      "en": "to run",
+      "pos": "verb"
+    },
+    "couvercle": {
+      "en": "lid",
+      "pos": "noun"
+    },
+    "couvrir": {
+      "en": "to cover",
+      "pos": "verb"
+    },
+    "cracher": {
+      "en": "to spit",
+      "pos": "verb"
+    },
+    "creuser": {
+      "en": "to dig",
+      "pos": "verb"
+    },
+    "crier": {
+      "en": "to shout",
+      "pos": "verb"
+    },
+    "criniere": {
+      "en": "mane",
+      "pos": "noun"
+    },
+    "critiquer": {
+      "en": "to criticise",
+      "pos": "verb"
+    },
+    "cuisse": {
+      "en": "thigh",
+      "pos": "noun"
+    },
+    "dartre": {
+      "en": "rash",
+      "pos": "noun"
+    },
+    "debut, commencement": {
+      "en": "beginning, start",
+      "pos": "noun"
+    },
+    "decider": {
+      "en": "to decide",
+      "pos": "verb"
+    },
+    "demain": {
+      "en": "tomorrow",
+      "pos": "adv"
+    },
+    "demenager": {
+      "en": "to move house",
+      "pos": "verb"
+    },
+    "deraciner, arracher": {
+      "en": "to uproot, to pull out",
+      "pos": "verb"
+    },
+    "descendance": {
+      "en": "descendants",
+      "pos": "noun"
+    },
+    "destination": {
+      "en": "destination",
+      "pos": "noun"
+    },
+    "detruire": {
+      "en": "to destroy",
+      "pos": "verb"
+    },
+    "devancer": {
+      "en": "to get ahead of",
+      "pos": "verb"
+    },
+    "devoir": {
+      "en": "duty",
+      "pos": "noun"
+    },
+    "diminuer": {
+      "en": "to decrease",
+      "pos": "verb"
+    },
+    "diner, souper": {
+      "en": "to have dinner, to have supper",
+      "pos": "verb"
+    },
+    "dire": {
+      "en": "to say",
+      "pos": "verb"
+    },
+    "discuter": {
+      "en": "to discuss",
+      "pos": "verb"
+    },
+    "disparaitre": {
+      "en": "to disappear",
+      "pos": "verb"
+    },
+    "dispensaire": {
+      "en": "clinic",
+      "pos": "noun"
+    },
+    "disputer": {
+      "en": "to argue",
+      "pos": "verb"
+    },
+    "dix": {
+      "en": "ten",
+      "pos": "any"
+    },
+    "dormir": {
+      "en": "to sleep",
+      "pos": "verb"
+    },
+    "dos": {
+      "en": "back",
+      "pos": "noun"
+    },
+    "doubler": {
+      "en": "to double",
+      "pos": "verb"
+    },
+    "drap, couvre-lit": {
+      "en": "sheet, bedspread",
+      "pos": "noun"
+    },
+    "echapper": {
+      "en": "to escape",
+      "pos": "verb"
+    },
+    "eclair": {
+      "en": "lightning",
+      "pos": "noun"
+    },
+    "ecole": {
+      "en": "school",
+      "pos": "noun"
+    },
+    "ecorce": {
+      "en": "bark",
+      "pos": "noun"
+    },
+    "ecraser": {
+      "en": "to crush",
+      "pos": "verb"
+    },
+    "ecrire": {
+      "en": "to write",
+      "pos": "verb"
+    },
+    "eczema": {
+      "en": "eczema",
+      "pos": "noun"
+    },
+    "effacer": {
+      "en": "to erase",
+      "pos": "verb"
+    },
+    "effrayer": {
+      "en": "to frighten",
+      "pos": "verb"
+    },
+    "egaler": {
+      "en": "to equal",
+      "pos": "verb"
+    },
+    "egoisme": {
+      "en": "selfishness",
+      "pos": "noun"
+    },
+    "egoiste": {
+      "en": "selfish person",
+      "pos": "noun"
+    },
+    "ejaculer": {
+      "en": "to ejaculate",
+      "pos": "verb"
+    },
+    "elle": {
+      "en": "she",
+      "pos": "any"
+    },
+    "elles": {
+      "en": "they (feminine)",
+      "pos": "any"
+    },
+    "encercler": {
+      "en": "to encircle",
+      "pos": "verb"
+    },
+    "enfant": {
+      "en": "child",
+      "pos": "noun"
+    },
+    "enlever": {
+      "en": "to remove",
+      "pos": "verb"
+    },
+    "entasser": {
+      "en": "to pile up",
+      "pos": "verb"
+    },
+    "entasser, empiler": {
+      "en": "to pile up, to stack",
+      "pos": "verb"
+    },
+    "enterrer": {
+      "en": "to bury",
+      "pos": "verb"
+    },
+    "entourer, enrouler": {
+      "en": "to surround, to wrap",
+      "pos": "verb"
+    },
+    "epidemie": {
+      "en": "epidemic",
+      "pos": "noun"
+    },
+    "epouse": {
+      "en": "wife",
+      "pos": "noun"
+    },
+    "esclavage": {
+      "en": "slavery",
+      "pos": "noun"
+    },
+    "esperer": {
+      "en": "to hope",
+      "pos": "verb"
+    },
+    "etalement": {
+      "en": "spreading",
+      "pos": "noun"
+    },
+    "etre rouille": {
+      "en": "to be rusty",
+      "pos": "verb"
+    },
+    "etre tresse": {
+      "en": "to be braided",
+      "pos": "verb"
+    },
+    "exagerer": {
+      "en": "to exaggerate",
+      "pos": "verb"
+    },
+    "exclamation, emphatique": {
+      "en": "emphatic exclamation",
+      "pos": "any"
+    },
+    "exemple, proverbe": {
+      "en": "example, proverb",
+      "pos": "noun"
+    },
+    "expletif pour chasser": {
+      "en": "expletive used to shoo away",
+      "pos": "any"
+    },
+    "faire bouillir": {
+      "en": "to boil",
+      "pos": "verb"
+    },
+    "faire mal": {
+      "en": "to hurt",
+      "pos": "verb"
+    },
+    "faire retourner les animaux": {
+      "en": "to drive the animals back",
+      "pos": "verb"
+    },
+    "faire sortir": {
+      "en": "to take out",
+      "pos": "verb"
+    },
+    "faire taire": {
+      "en": "to silence",
+      "pos": "verb"
+    },
+    "famille": {
+      "en": "family",
+      "pos": "noun"
+    },
+    "farine de ble": {
+      "en": "wheat flour",
+      "pos": "noun"
+    },
+    "fermenter": {
+      "en": "to ferment",
+      "pos": "verb"
+    },
+    "fermer": {
+      "en": "to close",
+      "pos": "verb"
+    },
+    "fil a coudre": {
+      "en": "sewing thread",
+      "pos": "noun"
+    },
+    "fin, finition": {
+      "en": "end, finish",
+      "pos": "noun"
+    },
+    "finir, terminer, s'echapper": {
+      "en": "to finish, to end, to escape",
+      "pos": "verb"
+    },
+    "flatter, chanter des louanges": {
+      "en": "to flatter, to praise",
+      "pos": "verb"
+    },
+    "fleur": {
+      "en": "flower",
+      "pos": "noun"
+    },
+    "fleuve": {
+      "en": "river",
+      "pos": "noun"
+    },
+    "foie": {
+      "en": "liver",
+      "pos": "noun"
+    },
+    "force": {
+      "en": "strength",
+      "pos": "noun"
+    },
+    "foulard": {
+      "en": "headscarf",
+      "pos": "noun"
+    },
+    "front": {
+      "en": "forehead",
+      "pos": "noun"
+    },
+    "frontiere": {
+      "en": "border",
+      "pos": "noun"
+    },
+    "frotter": {
+      "en": "to rub",
+      "pos": "verb"
+    },
+    "fruit": {
+      "en": "fruit",
+      "pos": "noun"
+    },
+    "fuseau": {
+      "en": "spindle",
+      "pos": "noun"
+    },
+    "generation": {
+      "en": "generation",
+      "pos": "noun"
+    },
+    "genou": {
+      "en": "knee",
+      "pos": "noun"
+    },
+    "gesier oiseau": {
+      "en": "bird's gizzard",
+      "pos": "noun"
+    },
+    "glissade": {
+      "en": "slip",
+      "pos": "noun"
+    },
+    "glisser": {
+      "en": "to slip",
+      "pos": "verb"
+    },
+    "gonfler": {
+      "en": "to swell",
+      "pos": "verb"
+    },
+    "gorge": {
+      "en": "throat",
+      "pos": "noun"
+    },
+    "grand tambour cylindrique": {
+      "en": "large cylindrical drum",
+      "pos": "noun"
+    },
+    "grand-pere": {
+      "en": "grandfather",
+      "pos": "noun"
+    },
+    "grattage": {
+      "en": "scratching",
+      "pos": "noun"
+    },
+    "gratter": {
+      "en": "to scratch",
+      "pos": "verb"
+    },
+    "grenouille": {
+      "en": "frog",
+      "pos": "noun"
+    },
+    "grillage a griller": {
+      "en": "grill rack",
+      "pos": "noun"
+    },
+    "grossir": {
+      "en": "to get bigger",
+      "pos": "verb"
+    },
+    "guerre": {
+      "en": "war",
+      "pos": "noun"
+    },
+    "habitude": {
+      "en": "habit",
+      "pos": "noun"
+    },
+    "haleter": {
+      "en": "to pant",
+      "pos": "verb"
+    },
+    "hibou": {
+      "en": "owl",
+      "pos": "noun"
+    },
+    "hier": {
+      "en": "yesterday",
+      "pos": "adv"
+    },
+    "homme": {
+      "en": "man",
+      "pos": "noun"
+    },
+    "honte": {
+      "en": "shame",
+      "pos": "noun"
+    },
+    "huit": {
+      "en": "eight",
+      "pos": "any"
+    },
+    "hyene": {
+      "en": "hyena",
+      "pos": "noun"
+    },
+    "hypocrisie": {
+      "en": "hypocrisy",
+      "pos": "noun"
+    },
+    "hypocrite": {
+      "en": "hypocrite",
+      "pos": "noun"
+    },
+    "ici": {
+      "en": "here",
+      "pos": "adv"
+    },
+    "il": {
+      "en": "he",
+      "pos": "any"
+    },
+    "ile": {
+      "en": "island",
+      "pos": "noun"
+    },
+    "ils": {
+      "en": "they (masculine)",
+      "pos": "any"
+    },
+    "index": {
+      "en": "index finger",
+      "pos": "noun"
+    },
+    "informer": {
+      "en": "to inform",
+      "pos": "verb"
+    },
+    "ingrat": {
+      "en": "ungrateful person",
+      "pos": "noun"
+    },
+    "intelligence": {
+      "en": "intelligence",
+      "pos": "noun"
+    },
+    "interdit": {
+      "en": "forbidden",
+      "pos": "adj"
+    },
+    "intestins": {
+      "en": "intestines",
+      "pos": "noun"
+    },
+    "jaune": {
+      "en": "yellow",
+      "pos": "adj"
+    },
+    "je": {
+      "en": "I",
+      "pos": "any"
+    },
+    "jeter, lancer": {
+      "en": "to throw, to fling",
+      "pos": "verb"
+    },
+    "jeune": {
+      "en": "young",
+      "pos": "adj"
+    },
+    "jeunesse": {
+      "en": "youth",
+      "pos": "noun"
+    },
+    "joue": {
+      "en": "cheek",
+      "pos": "noun"
+    },
+    "jouer": {
+      "en": "to play",
+      "pos": "verb"
+    },
+    "juge": {
+      "en": "judge",
+      "pos": "noun"
+    },
+    "jumeau": {
+      "en": "twin",
+      "pos": "noun"
+    },
+    "la": {
+      "en": "there",
+      "pos": "adv"
+    },
+    "labour": {
+      "en": "ploughing",
+      "pos": "noun"
+    },
+    "lait": {
+      "en": "milk",
+      "pos": "noun"
+    },
+    "lapin, lievre": {
+      "en": "rabbit, hare",
+      "pos": "noun"
+    },
+    "laver": {
+      "en": "to wash",
+      "pos": "verb"
+    },
+    "lettre": {
+      "en": "letter",
+      "pos": "noun"
+    },
+    "levre": {
+      "en": "lip",
+      "pos": "noun"
+    },
+    "lier, attacher": {
+      "en": "to tie, to attach",
+      "pos": "verb"
+    },
+    "lit, couchette": {
+      "en": "bed, bunk",
+      "pos": "noun"
+    },
+    "livre": {
+      "en": "book",
+      "pos": "noun"
+    },
+    "lutter": {
+      "en": "to struggle",
+      "pos": "verb"
+    },
+    "magasin": {
+      "en": "shop",
+      "pos": "noun"
+    },
+    "magicien": {
+      "en": "magician",
+      "pos": "noun"
+    },
+    "main": {
+      "en": "hand",
+      "pos": "noun"
+    },
+    "maintenant": {
+      "en": "now",
+      "pos": "adv"
+    },
+    "majeur": {
+      "en": "middle finger",
+      "pos": "noun"
+    },
+    "mal de ventre": {
+      "en": "stomach ache",
+      "pos": "noun"
+    },
+    "maladie": {
+      "en": "illness",
+      "pos": "noun"
+    },
+    "maladie ebola": {
+      "en": "Ebola disease",
+      "pos": "noun"
+    },
+    "manger": {
+      "en": "to eat",
+      "pos": "verb"
+    },
+    "maniere, facon": {
+      "en": "manner, way",
+      "pos": "noun"
+    },
+    "manteau": {
+      "en": "coat",
+      "pos": "noun"
+    },
+    "marcher": {
+      "en": "to walk",
+      "pos": "verb"
+    },
+    "margouillat, lezard": {
+      "en": "gecko, lizard",
+      "pos": "noun"
+    },
+    "mariage": {
+      "en": "marriage",
+      "pos": "noun"
+    },
+    "marmite": {
+      "en": "cooking pot",
+      "pos": "noun"
+    },
+    "maudire": {
+      "en": "to curse",
+      "pos": "verb"
+    },
+    "medecin": {
+      "en": "doctor",
+      "pos": "noun"
+    },
+    "menteur": {
+      "en": "lying",
+      "pos": "adj"
+    },
+    "mentir": {
+      "en": "to lie",
+      "pos": "verb"
+    },
+    "merci": {
+      "en": "thank you",
+      "pos": "any"
+    },
+    "message": {
+      "en": "message",
+      "pos": "noun"
+    },
+    "metier": {
+      "en": "trade",
+      "pos": "noun"
+    },
+    "mille": {
+      "en": "one thousand",
+      "pos": "any"
+    },
+    "mollet": {
+      "en": "calf (of the leg)",
+      "pos": "noun"
+    },
+    "mordre": {
+      "en": "to bite",
+      "pos": "verb"
+    },
+    "moringa": {
+      "en": "moringa",
+      "pos": "noun"
+    },
+    "mourir": {
+      "en": "to die",
+      "pos": "verb"
+    },
+    "mulet": {
+      "en": "mule",
+      "pos": "noun"
+    },
+    "nager": {
+      "en": "to swim",
+      "pos": "verb"
+    },
+    "natte": {
+      "en": "mat",
+      "pos": "noun"
+    },
+    "negliger": {
+      "en": "to neglect",
+      "pos": "verb"
+    },
+    "neuf": {
+      "en": "nine",
+      "pos": "any"
+    },
+    "nom propre feminin": {
+      "en": "feminine proper noun",
+      "pos": "noun"
+    },
+    "nom propre masculin": {
+      "en": "masculine proper noun",
+      "pos": "noun"
+    },
+    "nourriture": {
+      "en": "food",
+      "pos": "noun"
+    },
+    "nous": {
+      "en": "we",
+      "pos": "any"
+    },
+    "nuage": {
+      "en": "cloud",
+      "pos": "noun"
+    },
+    "obeir": {
+      "en": "to obey",
+      "pos": "verb"
+    },
+    "obeir, adorer": {
+      "en": "to obey, to worship",
+      "pos": "verb"
+    },
+    "odeur": {
+      "en": "smell",
+      "pos": "noun"
+    },
+    "oignon": {
+      "en": "onion",
+      "pos": "noun"
+    },
+    "oncle maternel": {
+      "en": "maternal uncle",
+      "pos": "noun"
+    },
+    "oreille": {
+      "en": "ear",
+      "pos": "noun"
+    },
+    "organes sexuels feminins": {
+      "en": "female sexual organs",
+      "pos": "noun"
+    },
+    "orgueil": {
+      "en": "pride",
+      "pos": "noun"
+    },
+    "orphelin": {
+      "en": "orphan",
+      "pos": "noun"
+    },
+    "os": {
+      "en": "bone",
+      "pos": "noun"
+    },
+    "oui": {
+      "en": "yes",
+      "pos": "any"
+    },
+    "ouvrir": {
+      "en": "to open",
+      "pos": "verb"
+    },
+    "pagne multicolore": {
+      "en": "multicoloured wrap cloth",
+      "pos": "noun"
+    },
+    "paludisme": {
+      "en": "malaria",
+      "pos": "noun"
+    },
+    "parce que": {
+      "en": "because",
+      "pos": "any"
+    },
+    "parcourir": {
+      "en": "to travel through",
+      "pos": "verb"
+    },
+    "paresse": {
+      "en": "laziness",
+      "pos": "noun"
+    },
+    "parfum": {
+      "en": "perfume",
+      "pos": "noun"
+    },
+    "parler": {
+      "en": "to speak",
+      "pos": "verb"
+    },
+    "part": {
+      "en": "share",
+      "pos": "noun"
+    },
+    "passeport": {
+      "en": "passport",
+      "pos": "noun"
+    },
+    "patrimoine": {
+      "en": "heritage",
+      "pos": "noun"
+    },
+    "patronyme soninke": {
+      "en": "Soninke surname",
+      "pos": "noun"
+    },
+    "pauvre": {
+      "en": "poor person",
+      "pos": "noun"
+    },
+    "pauvrete": {
+      "en": "poverty",
+      "pos": "noun"
+    },
+    "pecher a la ligne": {
+      "en": "to fish with a line",
+      "pos": "verb"
+    },
+    "penser": {
+      "en": "to think",
+      "pos": "verb"
+    },
+    "pere": {
+      "en": "father",
+      "pos": "noun"
+    },
+    "personne de confiance": {
+      "en": "trusted person",
+      "pos": "noun"
+    },
+    "petit dejeuner": {
+      "en": "breakfast",
+      "pos": "noun"
+    },
+    "petit tambour": {
+      "en": "small drum",
+      "pos": "noun"
+    },
+    "peul": {
+      "en": "Fula person",
+      "pos": "noun"
+    },
+    "phacochere": {
+      "en": "warthog",
+      "pos": "noun"
+    },
+    "piece d'argent": {
+      "en": "silver coin",
+      "pos": "noun"
+    },
+    "piege": {
+      "en": "trap",
+      "pos": "noun"
+    },
+    "pintade": {
+      "en": "guinea fowl",
+      "pos": "noun"
+    },
+    "place": {
+      "en": "square",
+      "pos": "noun"
+    },
+    "place publique": {
+      "en": "public square",
+      "pos": "noun"
+    },
+    "pleurer": {
+      "en": "to cry",
+      "pos": "verb"
+    },
+    "plier": {
+      "en": "to fold",
+      "pos": "verb"
+    },
+    "plonger": {
+      "en": "to dive",
+      "pos": "verb"
+    },
+    "poison": {
+      "en": "poison",
+      "pos": "noun"
+    },
+    "poisson": {
+      "en": "fish",
+      "pos": "noun"
+    },
+    "poitrine": {
+      "en": "chest",
+      "pos": "noun"
+    },
+    "policier": {
+      "en": "policeman",
+      "pos": "noun"
+    },
+    "pou": {
+      "en": "louse",
+      "pos": "noun"
+    },
+    "pouce": {
+      "en": "thumb",
+      "pos": "noun"
+    },
+    "pour": {
+      "en": "for",
+      "pos": "any"
+    },
+    "pourrir": {
+      "en": "to rot",
+      "pos": "verb"
+    },
+    "pousser": {
+      "en": "to push",
+      "pos": "verb"
+    },
+    "poussiere": {
+      "en": "dust",
+      "pos": "noun"
+    },
+    "precher": {
+      "en": "to preach",
+      "pos": "verb"
+    },
+    "precision": {
+      "en": "clarification",
+      "pos": "noun"
+    },
+    "prendre": {
+      "en": "to take",
+      "pos": "verb"
+    },
+    "preparer": {
+      "en": "to prepare",
+      "pos": "verb"
+    },
+    "president": {
+      "en": "president",
+      "pos": "noun"
+    },
+    "promettre": {
+      "en": "to promise",
+      "pos": "verb"
+    },
+    "prophete": {
+      "en": "prophet",
+      "pos": "noun"
+    },
+    "prosperer": {
+      "en": "to prosper",
+      "pos": "verb"
+    },
+    "prostituee": {
+      "en": "prostitute",
+      "pos": "noun"
+    },
+    "provocateur, agresseur": {
+      "en": "provocateur, aggressor",
+      "pos": "noun"
+    },
+    "puce": {
+      "en": "flea",
+      "pos": "noun"
+    },
+    "quarante": {
+      "en": "forty",
+      "pos": "any"
+    },
+    "quel age as-tu ?": {
+      "en": "how old are you?",
+      "pos": "any"
+    },
+    "quelques": {
+      "en": "a few",
+      "pos": "adj"
+    },
+    "queue": {
+      "en": "tail",
+      "pos": "noun"
+    },
+    "quinqueliba": {
+      "en": "quinqueliba (tree)",
+      "pos": "noun"
+    },
+    "rancon": {
+      "en": "ransom",
+      "pos": "noun"
+    },
+    "rattraper, renvoyer, pourchasser": {
+      "en": "to catch up with, to send back, to chase",
+      "pos": "verb"
+    },
+    "recolte, coupe": {
+      "en": "harvest, cutting",
+      "pos": "noun"
+    },
+    "reconcilier": {
+      "en": "to reconcile",
+      "pos": "verb"
+    },
+    "regarder": {
+      "en": "to look at",
+      "pos": "verb"
+    },
+    "region traditionnelle du pays soninke": {
+      "en": "traditional region of Soninke country",
+      "pos": "noun"
+    },
+    "remuer": {
+      "en": "to stir",
+      "pos": "verb"
+    },
+    "rencontrer": {
+      "en": "to meet",
+      "pos": "verb"
+    },
+    "repondre": {
+      "en": "to answer",
+      "pos": "verb"
+    },
+    "reponse": {
+      "en": "answer",
+      "pos": "noun"
+    },
+    "reposer": {
+      "en": "to rest",
+      "pos": "verb"
+    },
+    "reprocher": {
+      "en": "to reproach",
+      "pos": "verb"
+    },
+    "reptile": {
+      "en": "reptile",
+      "pos": "noun"
+    },
+    "respect": {
+      "en": "respect",
+      "pos": "noun"
+    },
+    "respecter": {
+      "en": "to respect",
+      "pos": "verb"
+    },
+    "respiration": {
+      "en": "breathing",
+      "pos": "noun"
+    },
+    "respirer": {
+      "en": "to breathe",
+      "pos": "verb"
+    },
+    "reunion": {
+      "en": "meeting",
+      "pos": "noun"
+    },
+    "reunion, assemblee": {
+      "en": "meeting, assembly",
+      "pos": "noun"
+    },
+    "reveiller": {
+      "en": "to wake up",
+      "pos": "verb"
+    },
+    "riz": {
+      "en": "rice",
+      "pos": "noun"
+    },
+    "ruelle": {
+      "en": "alley",
+      "pos": "noun"
+    },
+    "rugir": {
+      "en": "to roar",
+      "pos": "verb"
+    },
+    "s'inquieter d'une situation": {
+      "en": "to worry about a situation",
+      "pos": "verb"
+    },
+    "sable": {
+      "en": "sand",
+      "pos": "noun"
+    },
+    "saboter": {
+      "en": "to sabotage",
+      "pos": "verb"
+    },
+    "sale": {
+      "en": "dirty",
+      "pos": "adj"
+    },
+    "salir": {
+      "en": "to dirty",
+      "pos": "verb"
+    },
+    "salive": {
+      "en": "saliva",
+      "pos": "noun"
+    },
+    "saluer": {
+      "en": "to greet",
+      "pos": "verb"
+    },
+    "salut": {
+      "en": "greeting",
+      "pos": "noun"
+    },
+    "sang": {
+      "en": "blood",
+      "pos": "noun"
+    },
+    "sangle de cuir tresse": {
+      "en": "braided leather strap",
+      "pos": "noun"
+    },
+    "sauter": {
+      "en": "to jump",
+      "pos": "verb"
+    },
+    "sauteur": {
+      "en": "jumper",
+      "pos": "noun"
+    },
+    "sauveur": {
+      "en": "saviour",
+      "pos": "noun"
+    },
+    "scie": {
+      "en": "saw",
+      "pos": "noun"
+    },
+    "se battre": {
+      "en": "to fight",
+      "pos": "verb"
+    },
+    "se facher": {
+      "en": "to get angry",
+      "pos": "verb"
+    },
+    "se moquer de": {
+      "en": "to mock",
+      "pos": "verb"
+    },
+    "se repentir": {
+      "en": "to repent",
+      "pos": "verb"
+    },
+    "semblable": {
+      "en": "similar one",
+      "pos": "noun"
+    },
+    "semer": {
+      "en": "to sow",
+      "pos": "verb"
+    },
+    "sentir": {
+      "en": "to feel",
+      "pos": "verb"
+    },
+    "serment": {
+      "en": "oath",
+      "pos": "noun"
+    },
+    "serpent": {
+      "en": "snake",
+      "pos": "noun"
+    },
+    "serrer, presser": {
+      "en": "to squeeze, to press",
+      "pos": "verb"
+    },
+    "si": {
+      "en": "if",
+      "pos": "any"
+    },
+    "six": {
+      "en": "six",
+      "pos": "any"
+    },
+    "soixante-dix": {
+      "en": "seventy",
+      "pos": "any"
+    },
+    "soldat": {
+      "en": "soldier",
+      "pos": "noun"
+    },
+    "sommeil": {
+      "en": "sleep",
+      "pos": "noun"
+    },
+    "sorcier": {
+      "en": "sorcerer",
+      "pos": "noun"
+    },
+    "sortie": {
+      "en": "exit",
+      "pos": "noun"
+    },
+    "sortir": {
+      "en": "to go out",
+      "pos": "verb"
+    },
+    "souffler": {
+      "en": "to blow",
+      "pos": "verb"
+    },
+    "soustraction": {
+      "en": "subtraction",
+      "pos": "noun"
+    },
+    "sucer": {
+      "en": "to suck",
+      "pos": "verb"
+    },
+    "sucre": {
+      "en": "sugar",
+      "pos": "noun"
+    },
+    "sud": {
+      "en": "south",
+      "pos": "noun"
+    },
+    "suinter": {
+      "en": "to seep",
+      "pos": "verb"
+    },
+    "suivre": {
+      "en": "to follow",
+      "pos": "verb"
+    },
+    "syphilis, verole": {
+      "en": "syphilis, pox",
+      "pos": "noun"
+    },
+    "tante": {
+      "en": "aunt",
+      "pos": "noun"
+    },
+    "tapis de selle": {
+      "en": "saddle blanket",
+      "pos": "noun"
+    },
+    "terre de decrue": {
+      "en": "recession farmland",
+      "pos": "noun"
+    },
+    "tete": {
+      "en": "head",
+      "pos": "noun"
+    },
+    "tirer brusquement": {
+      "en": "to pull sharply",
+      "pos": "verb"
+    },
+    "tisser": {
+      "en": "to weave",
+      "pos": "verb"
+    },
+    "tisserand": {
+      "en": "weaver",
+      "pos": "noun"
+    },
+    "tissu a franges fait de bandes tres etroites": {
+      "en": "fringed cloth of narrow strips",
+      "pos": "noun"
+    },
+    "tomate": {
+      "en": "tomato",
+      "pos": "noun"
+    },
+    "tombe": {
+      "en": "grave",
+      "pos": "noun"
+    },
+    "tomber": {
+      "en": "to fall",
+      "pos": "verb"
+    },
+    "tordre": {
+      "en": "to twist",
+      "pos": "verb"
+    },
+    "toucher": {
+      "en": "to touch",
+      "pos": "verb"
+    },
+    "tourner": {
+      "en": "to turn",
+      "pos": "verb"
+    },
+    "tourterelle": {
+      "en": "turtledove",
+      "pos": "noun"
+    },
+    "tracer": {
+      "en": "to trace",
+      "pos": "verb"
+    },
+    "traduction": {
+      "en": "translation",
+      "pos": "noun"
+    },
+    "trainer": {
+      "en": "to drag",
+      "pos": "verb"
+    },
+    "travailler": {
+      "en": "to work",
+      "pos": "verb"
+    },
+    "trebucher": {
+      "en": "to stumble",
+      "pos": "verb"
+    },
+    "trembler": {
+      "en": "to tremble",
+      "pos": "verb"
+    },
+    "tremper": {
+      "en": "to soak",
+      "pos": "verb"
+    },
+    "tresser": {
+      "en": "to braid",
+      "pos": "verb"
+    },
+    "tu": {
+      "en": "you (singular)",
+      "pos": "any"
+    },
+    "tuer": {
+      "en": "to kill",
+      "pos": "verb"
+    },
+    "un a un, un par un": {
+      "en": "one by one",
+      "pos": "any"
+    },
+    "un peu": {
+      "en": "a little",
+      "pos": "adv"
+    },
+    "vague": {
+      "en": "wave",
+      "pos": "noun"
+    },
+    "variete d'arbre": {
+      "en": "tree species",
+      "pos": "noun"
+    },
+    "variete d'arbuste": {
+      "en": "shrub species",
+      "pos": "noun"
+    },
+    "variete d'herbe": {
+      "en": "grass species",
+      "pos": "noun"
+    },
+    "variete d'oiseau": {
+      "en": "bird species",
+      "pos": "noun"
+    },
+    "variete de courge": {
+      "en": "gourd species",
+      "pos": "noun"
+    },
+    "variete de pagne": {
+      "en": "wrap cloth species",
+      "pos": "noun"
+    },
+    "variete de plante medicinale": {
+      "en": "medicinal plant species",
+      "pos": "noun"
+    },
+    "variete de poisson": {
+      "en": "fish species",
+      "pos": "noun"
+    },
+    "variete de serpent": {
+      "en": "snake species",
+      "pos": "noun"
+    },
+    "variole": {
+      "en": "smallpox",
+      "pos": "noun"
+    },
+    "vaurien": {
+      "en": "good-for-nothing",
+      "pos": "noun"
+    },
+    "vendre": {
+      "en": "to sell",
+      "pos": "verb"
+    },
+    "vendredi": {
+      "en": "Friday",
+      "pos": "noun"
+    },
+    "venir": {
+      "en": "to come",
+      "pos": "verb"
+    },
+    "vente": {
+      "en": "sale",
+      "pos": "noun"
+    },
+    "verser": {
+      "en": "to pour",
+      "pos": "verb"
+    },
+    "vert": {
+      "en": "green",
+      "pos": "adj"
+    },
+    "vestibule": {
+      "en": "vestibule",
+      "pos": "noun"
+    },
+    "veuve": {
+      "en": "widow",
+      "pos": "noun"
+    },
+    "viande": {
+      "en": "meat",
+      "pos": "noun"
+    },
+    "visage": {
+      "en": "face",
+      "pos": "noun"
+    },
+    "vivant": {
+      "en": "alive",
+      "pos": "adj"
+    },
+    "vivre": {
+      "en": "to live",
+      "pos": "verb"
+    },
+    "voile de la jeune mariee": {
+      "en": "bride's veil",
+      "pos": "noun"
+    },
+    "voir": {
+      "en": "to see",
+      "pos": "verb"
+    },
+    "voir de loin": {
+      "en": "to see from afar",
+      "pos": "verb"
+    },
+    "vomir": {
+      "en": "to vomit",
+      "pos": "verb"
+    },
+    "vous": {
+      "en": "you",
+      "pos": "any"
+    },
+    "zone entourant le village": {
+      "en": "area surrounding the village",
+      "pos": "noun"
+    }
+  }
+}

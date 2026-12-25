@@ -1,10 +1,12 @@
-const { chromium } = require("playwright");
+const playwright = require("playwright");
+const BROWSER = process.env.PW_BROWSER === "webkit" ? "webkit" : "chromium";
+const engine = playwright[BROWSER];
 const assert = require("node:assert/strict");
 
 (async () => {
-  const browser = await chromium.launch({
+  const browser = await engine.launch({
     headless: true,
-    ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
+    ...(BROWSER === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {})
   });
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },

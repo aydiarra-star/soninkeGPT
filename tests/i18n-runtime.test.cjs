@@ -38,7 +38,7 @@ class LocalLoader extends ResourceLoader {
   }
 }
 
-function boot({ storedLanguage } = {}) {
+function boot({ storedLanguage, englishReviewStatus } = {}) {
   const vc = new VirtualConsole();
   const errors = [];
   vc.on("jsdomError", (e) => errors.push("jsdomError: " + (e.stack || e.message)));
@@ -55,6 +55,16 @@ function boot({ storedLanguage } = {}) {
       }
       window.fetch = async (input) => {
         const url = typeof input === "string" ? input : (input && input.url) || "";
+        const cleanUrl = String(url).split("?")[0].split("#")[0];
+        if (englishReviewStatus && cleanUrl.endsWith("data/translation/english-review-status.json")) {
+          const payload = JSON.stringify(englishReviewStatus);
+          return {
+            ok: true, status: 200, url,
+            text: async () => payload,
+            json: async () => englishReviewStatus,
+            headers: { get: () => null },
+          };
+        }
         const p = mapUrl(url);
         if (!p) throw new Error("blocked: " + url);
         if (!fs.existsSync(p)) {
@@ -122,11 +132,11 @@ function skipElement(el) {
   return false;
 }
 
-function collectLeftovers(document, detector) {
+function collectLeftovers(document, detector, root = document.body) {
   const found = [];
   const seen = new Set();
   const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
-  const walker = document.createTreeWalker(document.body, 4 /* TEXT_NODE */);
+  const walker = document.createTreeWalker(root, 4 /* TEXT_NODE */);
   let node;
   while ((node = walker.nextNode())) {
     const t = (node.data || "").trim();
@@ -148,7 +158,7 @@ function collectLeftovers(document, detector) {
   }
   // Attributes rendered by the engine (aria-label, title, placeholder…).
   for (const attr of ["aria-label", "title", "placeholder", "alt"]) {
-    for (const el of document.querySelectorAll(`[${attr}]`)) {
+    for (const el of root.querySelectorAll(`[${attr}]`)) {
       if (el.hasAttribute("data-i18n") || skipElement(el)) continue;
       const v = (el.getAttribute(attr) || "").trim();
       if (!v || v.length < 3) continue;
@@ -185,10 +195,17 @@ async function walkModules(window) {
   const { document } = window;
   const steps = [
     ["#dictionary-btn", async () => {
-      for (const dir of ["review", "all", "snk", "fr", "audio", "recent"]) {
+      for (const dir of ["recent", "all", "snk", "fr", "audio"]) {
         const btn = document.querySelector(`.dict-filter[data-dir="${dir}"]`);
         if (btn) btn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-        await sleep(300);
+        await sleep(350);
+        const dictionaryRoot = document.querySelector("#dict-results");
+        const leftovers = collectLeftovers(document, looksFrench, dictionaryRoot || document.body);
+        assert.deepEqual(
+          leftovers, [],
+          `French leftovers in dictionary view "${dir}" (${leftovers.length}):\n` +
+          leftovers.map((f) => `  - ${JSON.stringify(f.text)} || ${f.ctx}`).join("\n")
+        );
       }
       const more = document.querySelector(".dict-audio-more");
       if (more) more.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
@@ -227,7 +244,8 @@ async function walkModules(window) {
 
 (async () => {
   // ── Boot (Test F) ────────────────────────────────────────────────
-  const { dom, errors } = boot();
+  const reviewFixture = { entries: {} };
+  const { dom, errors } = boot({ englishReviewStatus: reviewFixture });
   const { window } = dom;
   const { document } = window;
   await sleep(7000);
@@ -263,10 +281,51 @@ async function walkModules(window) {
   // ── Test C : hot switch EN -> FR -> EN (dictionary open) ─────────
   click(window, "#dictionary-btn");
   await sleep(600);
+  const allFilter = document.querySelector('.dict-filter[data-dir="all"]');
+  if (allFilter) allFilter.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  const dictSearch = document.getElementById("dict-search");
+  if (dictSearch) {
+    dictSearch.value = "sire";
+    dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await sleep(400);
+    const englishCard = document.getElementById("dict-results").textContent;
+    assert.match(englishCard, /English draft · pending human review/,
+      "an unsigned English value must be labelled as pending human review");
+    assert.doesNotMatch(englishCard, /Human-verified translation/,
+      "no human validation may be displayed without a signed registry record");
+    const fallbackBefore = window.buildEnglishLocalFallback("good");
+    assert.match(fallbackBefore, /sire/,
+      "the pivot draft keeps English usable in the dictionary");
+    assert.doesNotMatch(fallbackBefore, /human-verified/,
+      "a draft must never be labelled human-verified");
+
+    reviewFixture.entries["SNK-LEX-0826"] = {
+      status: "verified",
+      review_method: "human",
+      reviewer: "test-human-reviewer",
+      reviewed_at: "2026-12-25",
+      soninke: "sire",
+      french: "bon",
+      variants: "",
+      english: "good",
+    };
+    dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await sleep(400);
+    const verifiedCard = document.getElementById("dict-results").textContent;
+    assert.match(verifiedCard, /Human-verified translation/,
+      "a signed human record must be displayed as human verified");
+    assert.match(verifiedCard, /good/, "the signed gloss must be displayed");
+    assert.match(window.buildEnglishLocalFallback("good"), /sire.*\(human-verified\)/,
+      "English fallback must mark the signed human registry entry");
+  }
   i18n.setLanguage("fr");
   await sleep(400);
   assert.equal(document.documentElement.lang, "fr");
   assert.equal(window.localStorage.getItem("soninkegpt_response_language"), "fr");
+  if (dictSearch) {
+    assert.match(document.getElementById("dict-results").textContent, /bon/,
+      "French dictionary translation must remain intact");
+  }
   const frStep = collectLeftovers(document, looksEnglish);
   assert.deepEqual(
     frStep, [],
