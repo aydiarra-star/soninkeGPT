@@ -2557,7 +2557,8 @@ function sentenceToCompose(message) {
   if (isTranslationAsk && targetPhrase) return targetPhrase;
   const looksFrenchSentence = FR_SUBJECT_PRONOUN_RE.test(trimmed)
     || /^(?:est-ce que|qu'est-ce que)\s+\S+\s+\S+/i.test(trimmed)
-    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed);
+    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed)
+    || /^(?:aujourd'hui|demain|hier|ce matin|ce soir)\s+\S+/i.test(trimmed);
   if (looksFrenchSentence && !/\b(tradui|signifie|veut\s+dire)\b/i.test(trimmed)) return trimmed.replace(/[?.!]+$/, "");
   return "";
 }
@@ -3645,10 +3646,10 @@ function inferConversationalMode(message) {
   if (/\b(traduis|traduire|traduction|traduisez|comment dit-on|comment on dit|comment dire|en soninke|phrase en soninke|phrase soninke|fais une phrase|former une phrase|conjugue|conjuguer|mets en soninke)\b/.test(text)) {
     return "translation_vocabulary";
   }
-  // Toute question non vide passe par le mode conversationnel afin que les
-  // demandes libres et les recherches d'un seul mot puissent aussi exploiter
-  // le contexte lexical récupéré ci-dessous. Les intentions explicites restent
-  // spécialisées par les règles précédentes.
+  // Une phrase française autonome à traduire doit rejoindre le mode lexical
+  // pour recevoir les règles et exemples grammaticaux, même sans « traduis ».
+  if (sentenceToCompose(message)) return "translation_vocabulary";
+  // Toute autre question non vide passe par le mode conversationnel général.
   return "general";
 }
 
