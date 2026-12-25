@@ -383,7 +383,7 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
                 writer.writerow(["soninke", "erreur"])
                 writer.writerows(failures)
             print(f"{len(failures)} échec(s) consignés dans {report.relative_to(ROOT)}.")
-        return rebuild_full_memory_after_generation(limit, device)
+        return rebuild_full_memory_after_generation(limit, device, validated_queue)
 
     memory = {
         "model": "k2-fsa/OmniVoice",
@@ -401,9 +401,50 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
     return memory
 
 
-def rebuild_full_memory_after_generation(limit, device):
-    """Rebuild the complete memory after a restricted batch, preserving the global pending queue."""
-    return build(False, limit, device, None)
+def apply_validated_queue_provenance(memory, queue_path):
+    """Keep the approved queue's lexical provenance after rebuilding the full manifest."""
+    approved = {}
+    for row in rows(queue_path):
+        status = row.get("validation_status", row.get("statut", "")).strip().casefold()
+        word = next(
+            (row.get(column, "").strip() for column in
+             ("soninke", "text", "lemme_corrige", "lemme")
+             if row.get(column, "").strip()),
+            "",
+        )
+        if word and status in {
+            "valide_par_referent",
+            "valide_par_referent_linguistique",
+            "validated_by_referent",
+        }:
+            approved[key(word)] = row
+
+    for item in memory.get("audio", []):
+        row = approved.get(key(item.get("text", "")))
+        if not row or item.get("kind") != "voice_clone_unreviewed":
+            continue
+        source = row.get("source", "").strip()
+        french = row.get("francais", "").strip()
+        if source:
+            item["source"] = source
+        if french and not item.get("francais"):
+            item["francais"] = french
+        item["generation_queue"] = str(queue_path.relative_to(ROOT))
+    return memory
+
+
+def rebuild_full_memory_after_generation(limit, device, validated_queue=None):
+    """Rebuild the full memory without losing the batch's review provenance."""
+    memory = build(False, limit, device, None)
+    if not validated_queue:
+        return memory
+    queue_path = ROOT / validated_queue
+    memory = apply_validated_queue_provenance(memory, queue_path)
+    (ROOT / "data/voice-memory.json").write_text(
+        json.dumps(memory, ensure_ascii=False, indent=2) + "\\n",
+        encoding="utf-8",
+    )
+    return memory
 
 
 if __name__ == "__main__":
