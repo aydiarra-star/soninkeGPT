@@ -441,7 +441,7 @@ def rebuild_full_memory_after_generation(limit, device, validated_queue=None):
     queue_path = ROOT / validated_queue
     memory = apply_validated_queue_provenance(memory, queue_path)
     (ROOT / "data/voice-memory.json").write_text(
-        json.dumps(memory, ensure_ascii=False, indent=2) + "\\n",
+        json.dumps(memory, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
     return memory
