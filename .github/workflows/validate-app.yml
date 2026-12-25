@@ -148,6 +148,7 @@ on:
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
       - "scripts/generate_voice.py"
+      - "scripts/integrate_validated_audio_lot.py"
       - "scripts/validate_l57_l70_audio_queue.py"
       - "tests/test_l57_l70_audio_queue.py"
       - "tests/test_generate_voice_noop.py"
