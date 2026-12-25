@@ -275,7 +275,7 @@ async function walkModules(window) {
     await sleep(400);
     const englishCard = document.getElementById("dict-results").textContent;
     assert.match(englishCard, /English translation awaiting human verification/, "unreviewed CSV English must not be presented as validated");
-    assert.doesNotMatch(englishCard, /\\bgood\\b/, "unreviewed English value must stay hidden");
+    assert.doesNotMatch(englishCard, /\bgood\b/, "unreviewed English value must stay hidden");
   }
   i18n.setLanguage("fr");
   await sleep(400);
