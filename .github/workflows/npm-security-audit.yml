@@ -1,0 +1,58 @@
+name: npm dependency security audit
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/npm-security-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install exact locked dependencies
+        run: npm ci
+      - name: Audit dependency tree and print exact advisories
+        shell: bash
+        run: |
+          set +e
+          npm audit --json > npm-audit-report.json
+          audit_status=$?
+          node - <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("npm-audit-report.json", "utf8"));
+          const metadata = report.metadata?.vulnerabilities || {};
+          console.log("AUDIT_TOTALS", JSON.stringify(metadata));
+          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
+            console.log("ADVISORY", JSON.stringify({
+              name,
+              severity: item.severity,
+              direct: item.isDirect,
+              range: item.range,
+              installed: item.nodes,
+              via: item.via,
+              fixAvailable: item.fixAvailable
+            }));
+          }
+          NODE
+          if [ "$audit_status" -ne 0 ]; then
+            echo "npm audit reported vulnerabilities; see exact advisory output above and uploaded JSON artifact."
+            exit "$audit_status"
+          fi
+      - name: Upload full npm audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-report
+          path: npm-audit-report.json
+          if-no-files-found: ignore
