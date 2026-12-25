@@ -58,9 +58,13 @@ def validate_changes(base_rows: Iterable[dict[str, str]],
                      status_document: dict) -> list[str]:
     base = index_rows(base_rows, "base")
     current = index_rows(current_rows, "current")
+    removed = sorted(set(base) - set(current))
     changed = changed_lexical_ids(base.values(), current.values())
     entries = status_document.get("entries", {})
-    errors: list[str] = []
+    errors: list[str] = [
+        f"{record_id}: suppression du lexique actif interdite par défaut; conserver l'entrée ou documenter une procédure de retrait distincte."
+        for record_id in removed
+    ]
 
     for record_id in changed:
         row = current[record_id]
