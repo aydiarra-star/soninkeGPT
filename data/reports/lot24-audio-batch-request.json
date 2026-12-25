@@ -1,0 +1,17 @@
+{
+  "request": "generate_new_audio_batch",
+  "batch": "audio-lot-24-2026-12-25",
+  "batch_limit": 200,
+  "queue": "data/source/audio-lot-24-validated-queue.csv",
+  "validation_rule": "only explicit referent-validated lexical entries with French gloss; no exact audio already present; unique NFC/case-insensitive identities",
+  "selected_count": 200,
+  "selection": {
+    "recent_T_W_2026_12_22": 55,
+    "validated_G_K_dictionary": 145
+  },
+  "english_translation_status": "missing_for_all_200; must be reviewed before lexical integration",
+  "audio_status_after_generation": "voice_clone_unreviewed_until_user_listens_and_confirms",
+  "merge_policy": "no automatic merge; preserve all existing audio and validation metadata",
+  "requested_at": "2026-12-25",
+  "requested_by": "user"
+}
