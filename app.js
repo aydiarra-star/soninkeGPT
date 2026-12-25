@@ -4059,7 +4059,7 @@ function buildEnglishLocalFallback(query) {
   });
   if (!allMatches.length) return "";
   const verifiedMatches = allMatches.filter((entry) => isEnglishTranslationVerified(entry));
-  // When a human-confirmed equivalent exists, do not mix it with machine
+  // When a human-reviewed equivalent exists, do not mix it with machine
   // suggestions for the same English query. Pending drafts remain available
   // only when there is no human-verified match to prefer.
   const matches = (verifiedMatches.length ? verifiedMatches : allMatches).slice(0, 5);
