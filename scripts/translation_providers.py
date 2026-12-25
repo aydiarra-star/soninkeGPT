@@ -73,7 +73,10 @@ class Provider:
         if name not in PROVIDERS:
             raise ProviderUnavailable(f"fournisseur inconnu: {name}")
         if not api_key:
-            raise ProviderUnavailable(f"clé absente pour le fournisseur {name}")
+            parsed = urlparse(endpoint)
+            local_hosts = {"127.0.0.1", "::1", "localhost"}
+            if name != "libretranslate" or parsed.scheme != "http" or parsed.hostname not in local_hosts:
+                raise ProviderUnavailable(f"clé absente pour le fournisseur {name}")
         self.name = name
         self.endpoint = endpoint
         self.api_key = api_key
