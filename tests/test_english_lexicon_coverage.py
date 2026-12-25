@@ -1,0 +1,59 @@
+import tempfile
+import unittest
+from pathlib import Path
+
+from scripts.audit_english_lexicon_coverage import audit_rows, review_error
+
+
+def row(record_id, english=""):
+    return {"id": record_id, "soninke": "sire", "francais": "bon",
+            "variantes": "", "english": english}
+
+
+def approval(record, status="verified"):
+    return {"status": status, "soninke": record["soninke"],
+            "french": record["francais"], "variants": record["variantes"],
+            "english": record["english"], "reviewer": "human-reviewer",
+            "reviewed_at": "2026-12-25", "review_method": "human"}
+
+
+class EnglishCoverageAuditTests(unittest.TestCase):
+    def test_existing_english_is_not_verified_without_human_registry(self):
+        record = row("SNK-1", "good")
+        self.assertEqual(review_error(record, None), "human_review_record_missing")
+
+    def test_matching_human_review_is_verified(self):
+        record = row("SNK-1", "good")
+        self.assertEqual(review_error(record, approval(record)), "")
+
+    def test_stale_review_is_queued(self):
+        record = row("SNK-1", "good")
+        stale = approval(record)
+        stale["variants"] = "old-variant"
+        summary, queue = audit_rows([record], {"entries": {"SNK-1": stale}})
+        self.assertEqual(summary["english_verified_by_human"], 0)
+        self.assertEqual(queue[0]["review_reason"], "review_record_stale_or_mismatched")
+
+    def test_missing_english_is_queued_without_invention(self):
+        record = row("SNK-1")
+        summary, queue = audit_rows([record], {"entries": {}})
+        self.assertEqual(summary["missing_english"], 1)
+        self.assertEqual(queue[0]["existing_english"], "")
+        self.assertEqual(queue[0]["review_status"], "needs_review")
+
+    def test_duplicate_ids_fail_closed(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            audit_rows([row("SNK-1"), row("SNK-1")], {"entries": {}})
+
+    def test_summary_separates_present_from_verified(self):
+        one = row("SNK-1", "good")
+        two = row("SNK-2")
+        summary, queue = audit_rows([one, two], {"entries": {}})
+        self.assertEqual(summary["lexicon_rows"], 2)
+        self.assertEqual(summary["english_present"], 1)
+        self.assertEqual(summary["english_verified_by_human"], 0)
+        self.assertEqual(summary["pending_human_review"], 2)
+
+
+if __name__ == "__main__":
+    unittest.main()
