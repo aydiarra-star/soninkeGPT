@@ -20,9 +20,16 @@ on:
       - "i18n-batches/08-numbered-titles.json"
       - "i18n-batches/09-meta-labels.json"
       - "i18n-batches/10-ui-second-pass.json"
+      - "i18n-batches/11-runtime-ui.json"
+      - "i18n-batches/12-academy-content.json"
+      - "i18n-batches/13-grammar-voice.json"
+      - "i18n-batches/14-chat-export.json"
+      - "i18n-batches/15-glosses.json"
+      - "i18n-batches/16-leftovers.json"
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
       - "package.json"
       - "package-lock.json"
       - "index.html"
@@ -36,12 +43,14 @@ on:
       - "tests/an-dutu-review.test.cjs"
       - "tests/an-dutu.test.cjs"
       - "tests/an-dutu-restore-browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
       - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/academy.browser.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/reference-explanation-retrieval.test.cjs"
@@ -104,11 +113,6 @@ on:
       - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
-      - "data/candidates/attestations-referent-2026-12-24.csv"
-      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
-      - "tests/test_referent_attestations.py"
-      - "data/source/lexique-soninke-fr-base.csv"
-      - "tests/test_validated_lexicon_reintegration.py"
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
@@ -124,24 +128,87 @@ on:
       - "i18n-batches/08-numbered-titles.json"
       - "i18n-batches/09-meta-labels.json"
       - "i18n-batches/10-ui-second-pass.json"
+      - "i18n-batches/11-runtime-ui.json"
+      - "i18n-batches/12-academy-content.json"
+      - "i18n-batches/13-grammar-voice.json"
+      - "i18n-batches/14-chat-export.json"
+      - "i18n-batches/15-glosses.json"
+      - "i18n-batches/16-leftovers.json"
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
       - "package.json"
       - "package-lock.json"
       - "index.html"
       - "voice-config.js"
       - "academy.js"
+      - "an-dutu-backup-crypto.js"
+      - "an-dutu-media-archive.js"
+      - "an-dutu-media.js"
+      - "an-dutu-review.js"
+      - "an-dutu.js"
+      - "tests/an-dutu-review.test.cjs"
+      - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
+      - "academy-level-registry.js"
       - "academy-practice.js"
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy.browser.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
       - "tests/voice.test.cjs"
+      - "tests/public-response-privacy.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "tests/retrieval-evaluation.test.cjs"
+      - "tests/approved-lexicon-recall-audit.test.cjs"
+      - "tests/fixtures/retrieval-evaluation-v1.json"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
       - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_referent_attestations.py"
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "tests/test_validated_lexicon_reintegration.py"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_referent_attestations.py"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "data/source/liste-lexicale-validee-2026-10-25.csv"
+      - "data/source/lots-referent/2026-12-22-lot-T-W.md"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "tests/test_lexicon_batch_tw.py"
       - "tests/test_reference_corpus_2026_12_22.py"
       - "tests/ui.test.cjs"
       - "tests/mobile-smoke.test.cjs"
@@ -176,6 +243,7 @@ jobs:
           node --check tests/i18n-catalog.test.cjs
           node --check tests/i18n-coverage.test.cjs
           node --check tests/i18n-runtime.test.cjs
+          node --check tests/i18n-ci-coverage.test.cjs
           node --check voice-config.js
           node --check academy.js
           node --check an-dutu-backup-crypto.js
@@ -186,9 +254,11 @@ jobs:
           node --check tests/an-dutu-review.test.cjs
           node --check tests/an-dutu.test.cjs
           node --check tests/an-dutu-restore-browser.test.cjs
+          node --check tests/an-dutu-en.browser.test.cjs
           node --check academy-level-registry.js
           node --check academy-practice.js
           node --check tests/academy.browser.test.cjs
+          node --check tests/academy-en.browser.test.cjs
           node --check tests/academy-practice.test.cjs
           node --check tests/retrieval-evaluation.test.cjs
           node --check tests/approved-lexicon-recall-audit.test.cjs
@@ -214,6 +284,7 @@ jobs:
           node tests/i18n-catalog.test.cjs
           node tests/i18n-coverage.test.cjs
           node tests/i18n-runtime.test.cjs
+          node tests/i18n-ci-coverage.test.cjs
           node tests/academy.test.cjs
           node tests/an-dutu-review.test.cjs
           node tests/an-dutu.test.cjs
@@ -269,8 +340,26 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+      - name: Run Academy browser smoke test
+        timeout-minutes: 5
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http-academy.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
           node tests/academy.browser.test.cjs
+      - name: Run An Dutu restore browser test
+        timeout-minutes: 5
+        run: |
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http-andutu.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
           node tests/an-dutu-restore-browser.test.cjs
+      - name: Run Academy EN browser test
+        timeout-minutes: 5
+        run: node tests/academy-en.browser.test.cjs
+      - name: Run An Dutu EN browser test
+        timeout-minutes: 5
+        run: node tests/an-dutu-en.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
