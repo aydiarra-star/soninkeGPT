@@ -57,11 +57,13 @@ class EnglishCoverageAuditTests(unittest.TestCase):
             path = Path(directory) / "reference.json"
             path.write_text(
                 '{"proverbs":[{"soninke":"x","french":"meaning"},'
-                '{"soninke":"y","french":"sense","english":"draft"}]}',
+                '{"soninke":"y","french":"sense","english":"draft"},{"soninke":"z","continuation":"pending"}]}',
                 encoding="utf-8",
             )
             result = audit_source_file(path)
-            self.assertEqual(result["lexical_records_with_french"], 2)
+            self.assertEqual(result["lexical_records"], 3)
+            self.assertEqual(result["records_with_french"], 2)
+            self.assertEqual(result["records_missing_french"], 1)
             self.assertEqual(result["english_field_present"], 1)
 
     def test_duplicate_ids_fail_closed(self):
