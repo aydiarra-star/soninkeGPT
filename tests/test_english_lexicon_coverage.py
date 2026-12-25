@@ -89,6 +89,20 @@ class EnglishCoverageAuditTests(unittest.TestCase):
             self.assertEqual(result["records_missing_french"], 1)
             self.assertEqual(result["english_field_present"], 1)
 
+    def test_csv_inventory_supports_tab_and_comma_delimiters(self):
+        for delimiter, filename in (("\t", "tab.tsv"), (",", "comma.csv")):
+            with self.subTest(delimiter=repr(delimiter)), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / filename
+                path.write_text(
+                    delimiter.join(("headword", "meaning_fr", "meaning_en")) + "\n"
+                    + delimiter.join(("ka", "maison", "house")) + "\n",
+                    encoding="utf-8",
+                )
+                result = audit_source_file(path)
+                self.assertEqual(result["lexical_records"], 1)
+                self.assertEqual(result["records_with_french"], 1)
+                self.assertEqual(result["english_field_present"], 1)
+
     def test_duplicate_ids_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             audit_rows([row("SNK-1"), row("SNK-1")], {"entries": {}})
