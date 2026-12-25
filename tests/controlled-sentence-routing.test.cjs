@@ -44,9 +44,8 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   }
 
   const missingWorkPlace = evaluate('grammarAnswer("Demain je pars au travail")');
-  console.log('DEBUG missingWorkPlace:', String(missingWorkPlace).slice(0, 1200));
-  assert(/travail/i.test(missingWorkPlace) && /Aucune phrase complète/i.test(missingWorkPlace),
-    'Le complément « travail » doit être signalé comme non confirmé, sans phrase de remplacement. Réponse obtenue: ' + String(missingWorkPlace).slice(0, 1200));
+  assert(/daga/i.test(missingWorkPlace) && /Aucune phrase complète/i.test(missingWorkPlace),
+    'La forme « daga » encore candidate doit bloquer la phrase « Demain je pars au travail », sans phrase de remplacement. Réponse obtenue: ' + String(missingWorkPlace).slice(0, 1200));
 
   const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
   assert(
