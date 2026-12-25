@@ -117,6 +117,9 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
       - "tests/test_validated_lexicon_reintegration.py"
       - "app.js"
       - "scripts/write_corpus_version.js"
@@ -174,6 +177,8 @@ jobs:
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
