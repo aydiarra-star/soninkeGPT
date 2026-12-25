@@ -4154,7 +4154,7 @@ function buildEnglishLocalFallback(query) {
 }
 
 function formatControlledSentenceAnswerInEnglish(localAnswer) {
-  const pairs = [...String(localAnswer || "").matchAll(/\\{\\{pair:([^|{}]+)\\|([^|{}]+)\\|phrase\\}\\}/g)];
+  const pairs = [...String(localAnswer || "").matchAll(/\{\{pair:([^|{}]+)\|([^|{}]+)\|phrase\}\}/g)];
   if (!pairs.length) {
     return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\n\n" +
       "I will not fill missing words, grammatical markers, or word order by guessing. The missing lexical or grammatical evidence must be documented and checked with a competent Soninke speaker before a complete translation is presented.";
