@@ -2567,7 +2567,7 @@ function grammarAnswer(sourceText) {
     // attesté, ne pas laisser le fallback lexical masquer la lacune de structure.
     if (parsed.placeWord) {
       const verb = parsed.verbWord || "verbe principal";
-      return `La phrase n'est pas composée : le verbe « ${verb} » et le complément de lieu « ${parsed.placeWord} » ne permettent pas une composition complète confirmée.\\n\\nAucune phrase complète n'est proposée : le verbe doit être identifié et le complément « ${parsed.placeWord} » doit avoir une correspondance lexicale et grammaticale confirmée.\\n\\n${levelNote()}`;
+      return `La phrase n'est pas composée : le verbe « ${verb} » et le complément de lieu « ${parsed.placeWord} » ne permettent pas une composition complète confirmée.\n\nAucune phrase complète n'est proposée : le verbe doit être identifié et le complément « ${parsed.placeWord} » doit avoir une correspondance lexicale et grammaticale confirmée.\n\n${levelNote()}`;
     }
     const fallback = fallbackComposedPhrase(sourceText, "Le verbe principal n'a pas été identifié comme entrée verbale exacte; les correspondances sont lexicales et indicatives.");
     if (fallback) return fallback;
