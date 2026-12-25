@@ -4070,7 +4070,7 @@ function buildEnglishLocalFallback(query) {
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
 
-function formatControlledSentenceAnswerInEnglish(sourceText, localAnswer) {
+function formatControlledSentenceAnswerInEnglish(localAnswer) {
   const pairs = [...String(localAnswer || "").matchAll(/\\{\\{pair:([^|{}]+)\\|([^|{}]+)\\|phrase\\}\\}/g)];
   if (!pairs.length) {
     return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\\n\\n" +
@@ -4097,7 +4097,7 @@ async function generateConversationResponse(message, conversation) {
   const sentenceSource = sentenceToCompose(message);
   if (sentenceSource) {
     return responseLanguage === "en"
-      ? formatControlledSentenceAnswerInEnglish(sentenceSource, localResponse)
+      ? formatControlledSentenceAnswerInEnglish(localResponse)
       : localResponse;
   }
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
