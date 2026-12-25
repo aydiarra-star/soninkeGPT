@@ -42,6 +42,16 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   const imminentParaphrase = evaluate("buildLocalCorpusContext('Quelle construction exprime une action qui va débuter ?').context");
   assert(imminentParaphrase.includes('Action imminente'),
     'Une paraphrase avec débuter doit retrouver la construction imminente');
+  assert.equal(
+    evaluate("inferConversationalMode(\"Aujourd'hui c'est un jour de repos\")"),
+    'translation_vocabulary',
+    'Une phrase française autonome doit être envoyée au moteur de composition même sans demande explicite de traduction'
+  );
+  assert.equal(
+    evaluate("sentenceToCompose(\"Aujourd'hui c'est un jour de repos\")"),
+    "Aujourd'hui c'est un jour de repos",
+    'Les phrases commençant par un complément temporel doivent être reconnues'
+  );
   const unseenSentence = evaluate("buildLocalCorpusContext('Aujourd'hui c'est un jour de repos').context");
   assert((unseenSentence.match(/RÈGLE GRAMMATICALE INDEXÉE/g) || []).length >= 6,
     'Une phrase inédite doit transmettre plusieurs exemples grammaticaux au moteur de composition');
