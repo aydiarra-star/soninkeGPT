@@ -104,6 +104,10 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     );
     assert(!/à vérifier|Phrase soninké composée|traduction proposée/i.test(actual),
       'Les explications anglaises ne doivent pas contenir de fuite française : ' + sentence);
+    if (expected.includes('{{pair:')) {
+      assert(/\{\{pair:[^|]+\|Requested sentence\|phrase\}\}/.test(actual),
+        'La réponse anglaise doit conserver les formes soninkées de la composition locale : ' + sentence);
+    }
   }
 
   assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
