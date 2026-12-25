@@ -90,7 +90,7 @@ class EnglishCoverageAuditTests(unittest.TestCase):
             self.assertEqual(result["english_field_present"], 1)
 
     def test_csv_inventory_supports_tab_and_comma_delimiters(self):
-        for delimiter, filename in (("\t", "tab.tsv"), (",", "comma.csv")):
+        for delimiter, filename in (("\t", "tab.csv"), (",", "comma.csv")):
             with self.subTest(delimiter=repr(delimiter)), tempfile.TemporaryDirectory() as directory:
                 path = Path(directory) / filename
                 path.write_text(
