@@ -20,6 +20,7 @@ import json
 import os
 import urllib.error
 import urllib.request
+from urllib.parse import urlparse
 from pathlib import Path
 
 CACHE = Path("data/translation/provider-cache.json")
@@ -72,7 +73,10 @@ class Provider:
         if name not in PROVIDERS:
             raise ProviderUnavailable(f"fournisseur inconnu: {name}")
         if not api_key:
-            raise ProviderUnavailable(f"clé absente pour le fournisseur {name}")
+            parsed = urlparse(endpoint)
+            local_hosts = {"127.0.0.1", "::1", "localhost"}
+            if name != "libretranslate" or parsed.scheme != "http" or parsed.hostname not in local_hosts:
+                raise ProviderUnavailable(f"clé absente pour le fournisseur {name}")
         self.name = name
         self.endpoint = endpoint
         self.api_key = api_key
@@ -103,11 +107,12 @@ class Provider:
                             "target_lang": "EN"}).encode("utf-8"),
                 {"Authorization": f"DeepL-Auth-Key {self.api_key}"},
             )
-        return (
-            json.dumps({"q": french, "source": "fr", "target": "en",
-                        "format": "text", "api_key": self.api_key}).encode("utf-8"),
-            {},
-        )
+        payload = {"q": french, "source": "fr", "target": "en", "format": "text"}
+        # A key is optional only for an explicitly local self-hosted instance.
+        # This keeps unauthenticated public endpoints from being accepted.
+        if self.api_key:
+            payload["api_key"] = self.api_key
+        return json.dumps(payload).encode("utf-8"), {}
 
     def translate(self, french: str, pos: str | None = None) -> str:
         """Return an English proposal, or raise :class:`ProviderError`."""
@@ -154,6 +159,14 @@ def provider_from_env(environ=None) -> Provider | None:
         endpoint = spec["default_endpoint"]
         if name == "deepl" and not api_key.endswith(":fx"):
             endpoint = "https://api.deepl.com/v2/translate"
+    if not api_key:
+        parsed = urlparse(endpoint)
+        local_hosts = {"127.0.0.1", "::1", "localhost"}
+        if name != "libretranslate" or parsed.scheme != "http" or parsed.hostname not in local_hosts:
+            raise ProviderUnavailable(
+                f"clé absente pour {name}; seule une instance LibreTranslate locale "
+                "explicitement configurée peut fonctionner sans clé"
+            )
     return Provider(name, endpoint, api_key,
                     timeout=float(environ.get("SONINKEGPT_MT_TIMEOUT", "20")))
 

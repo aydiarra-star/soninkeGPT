@@ -229,8 +229,8 @@ class CommittedDraftTests(unittest.TestCase):
         cls.registry = json.loads(pivot.REGISTRY.read_text(encoding="utf-8"))
 
     def test_committed_drafts_are_current(self):
-        self.assertEqual(pivot.main(["--check"]), 0,
-                         "relancer scripts/translate_english_from_french.py")
+        self.assertEqual(pivot.main(["--cache", "data/translation/provider-cache.json", "--check"]), 0,
+                         "relancer scripts/translate_english_from_french.py avec le cache fournisseur")
 
     def test_no_draft_claims_human_verification(self):
         for record_id, draft in self.document["entries"].items():
@@ -304,9 +304,21 @@ class ProviderConfigurationTests(unittest.TestCase):
     def test_no_provider_by_default(self):
         self.assertIsNone(providers.provider_from_env({}))
 
-    def test_named_provider_without_key_is_an_error(self):
+    def test_remote_provider_without_key_is_an_error(self):
         with self.assertRaises(providers.ProviderUnavailable):
-            providers.provider_from_env({"SONINKEGPT_MT_PROVIDER": "libretranslate"})
+            providers.provider_from_env({
+                "SONINKEGPT_MT_PROVIDER": "libretranslate",
+                "SONINKEGPT_MT_ENDPOINT": "https://translate.example/translate",
+            })
+
+    def test_local_self_hosted_provider_needs_no_api_key(self):
+        provider = providers.provider_from_env({
+            "SONINKEGPT_MT_PROVIDER": "libretranslate",
+            "SONINKEGPT_MT_ENDPOINT": "http://127.0.0.1:5000/translate",
+        })
+        payload, headers = provider.request_body("girafe")
+        self.assertNotIn(b"api_key", payload)
+        self.assertEqual(headers, {})
 
     def test_unknown_provider_is_rejected(self):
         with self.assertRaises(providers.ProviderUnavailable):
