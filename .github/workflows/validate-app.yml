@@ -517,7 +517,7 @@ jobs:
           for attempt in $(seq 1 90); do
             if curl --silent --show-error --fail http://127.0.0.1:5000/languages \
               --output /tmp/libretranslate-languages.json; then
-              if python -c "import json; d=json.load(open('/tmp/libretranslate-languages.json')); assert any(x.get('code') == 'fr' and any(t.get('code') == 'en' for t in x.get('targets', [])) for x in d)"; then
+              if python -c "import json; d=json.load(open('/tmp/libretranslate-languages.json')); assert any(x.get('code') == 'fr' and any((t == 'en') if isinstance(t, str) else (t.get('code') == 'en') for t in x.get('targets', [])) for x in d)"; then
                 ready=1
                 break
               fi
