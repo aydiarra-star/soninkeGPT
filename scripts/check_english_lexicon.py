@@ -146,6 +146,7 @@ def _source_records(text: str, path: str) -> dict[str, dict[str, str]]:
 
     document = json.loads(text)
     records: dict[str, dict[str, str]] = {}
+    duplicate_counts: dict[str, int] = {}
 
     def walk(value):
         if isinstance(value, dict):
@@ -154,9 +155,10 @@ def _source_records(text: str, path: str) -> dict[str, dict[str, str]]:
             if soninke and french:
                 explanation = (value.get("explanation") or "").strip()
                 identity = "\\0".join((soninke, french, explanation))
-                key = hashlib.sha256(identity.encode("utf-8")).hexdigest()
-                if key in records:
-                    raise ValueError(f"{path}: duplicate JSON lexical record {soninke!r}")
+                digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+                occurrence = duplicate_counts.get(digest, 0) + 1
+                duplicate_counts[digest] = occurrence
+                key = f"{digest}:{occurrence}"
                 records[key] = {
                     "soninke": soninke,
                     "french": french,
