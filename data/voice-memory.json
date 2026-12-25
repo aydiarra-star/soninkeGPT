@@ -38890,6 +38890,21 @@
       "validation_date": "2026-12-25",
       "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)",
       "publication_status": "ready_for_main_integration"
+    },
+    {
+      "text": "ra",
+      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
+      "francais": "pouvoir, savoir / auxiliaire verbale qui \"...indique la modalité epistimique de l'habilité et de la connaissance à faire l'action qu'il qualifie\" (Diagana 1994:96-97)",
+      "url": "audio/generated/37e7702e5ce449c1225fa1b3.wav",
+      "kind": "voice_clone_validated",
+      "generation_queue": "data/source/audio-lot-23-single-audio-queue.csv",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "date_validation_prononciation": "2026-12-25",
+      "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute : « c'est ma voix je la valide »",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_date": "2026-12-25",
+      "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)",
+      "publication_status": "ready_for_main_integration"
     }
   ],
   "pending": [
@@ -49746,12 +49761,6 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "tourner",
       "url": "audio/generated/daaab715d02bf9c767341756.wav"
-    },
-    {
-      "text": "ra",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pouvoir, savoir / auxiliaire verbale qui \"...indique la modalité epistimique de l'habilité et de la connaissance à faire l'action qu'il qualifie\" (Diagana 1994:96-97)",
-      "url": "audio/generated/37e7702e5ce449c1225fa1b3.wav"
     },
     {
       "text": "ra nta a yi",
