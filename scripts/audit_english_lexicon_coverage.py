@@ -37,7 +37,7 @@ SUPPLEMENTAL_SOURCES = (
 
 def iter_json_lexical_records(value):
     if isinstance(value, dict):
-        if value.get("soninke") and (value.get("french") or value.get("francais")):
+        if value.get("soninke"):
             yield value
         for child in value.values():
             yield from iter_json_lexical_records(child)
@@ -53,7 +53,7 @@ def audit_source_file(path: Path) -> dict:
             stream.seek(0)
             delimiter = ";" if sample.splitlines() and sample.splitlines()[0].count(";") >= sample.splitlines()[0].count(",") else ","
             rows = list(csv.DictReader(stream, delimiter=delimiter))
-        records = [row for row in rows if (row.get("soninke") or "").strip() and ((row.get("francais") or "").strip() or (row.get("french") or "").strip())]
+        records = [row for row in rows if (row.get("soninke") or "").strip()]
     elif path.suffix.lower() == ".json":
         records = list(iter_json_lexical_records(json.loads(path.read_text(encoding="utf-8"))))
     else:
@@ -61,7 +61,9 @@ def audit_source_file(path: Path) -> dict:
     with_english = sum(bool((row.get("english") or row.get("anglais") or "").strip()) for row in records)
     return {
         "source": str(path),
-        "lexical_records_with_french": len(records),
+        "lexical_records": len(records),
+        "records_with_french": sum(bool((row.get("francais") or row.get("french") or "").strip()) for row in records),
+        "records_missing_french": sum(not bool((row.get("francais") or row.get("french") or "").strip()) for row in records),
         "english_field_present": with_english,
         "english_missing_or_not_populated": len(records) - with_english,
         "classification": "supplemental_or_candidate_source_not_promoted_by_this_audit",
