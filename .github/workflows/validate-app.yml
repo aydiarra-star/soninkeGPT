@@ -118,6 +118,10 @@ on:
   pull_request:
     paths:
       - "app.js"
+      - "data/candidates/external-lexicon-candidates.csv"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "data/translation/english-review-status.json"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
