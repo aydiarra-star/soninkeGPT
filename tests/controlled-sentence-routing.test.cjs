@@ -43,6 +43,10 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     );
   }
 
+  const missingWorkPlace = evaluate('grammarAnswer("Demain je pars au travail")');
+  assert(/travail/i.test(missingWorkPlace) && /Aucune phrase complète/i.test(missingWorkPlace),
+    'Le complément « travail » doit être signalé comme non confirmé, sans phrase de remplacement.');
+
   const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
   assert(
     tomorrowComposition.includes("N yi rini goli kumbene"),
