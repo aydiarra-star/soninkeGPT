@@ -30,10 +30,12 @@ const englishFallbackEnd = js.indexOf('async function generateConversationRespon
 assert(englishFallbackStart >= 0 && englishFallbackEnd > englishFallbackStart,
   'Le repli anglais local doit être défini avant le moteur conversationnel');
 const englishFallbackSource = js.slice(englishFallbackStart, englishFallbackEnd);
-assert.match(englishFallbackSource, /entry\.english/,
-  'Le repli doit lire un champ anglais explicite');
-assert.match(englishFallbackSource, /valide_par_referent|validated|approved|confirmed/,
-  'Le repli doit exiger un statut confirmé');
+assert.match(englishFallbackSource, /isEnglishTranslationVerified\(entry\)/,
+  'Le repli doit exiger une fiche anglaise vérifiée');
+assert.match(englishFallbackSource, /verifiedEnglishReview\(entry\)/,
+  'Le repli doit utiliser la fiche humaine concordante, pas un champ brut du CSV');
+assert.match(js, /review\.status !== "verified"/,
+  'La fiche anglaise doit porter le statut verified');
 assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
 assert.match(js, /buildEnglishLocalFallback\(message\)/,
@@ -113,7 +115,7 @@ assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
   'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
 assert(dictionaryRenderer.includes('dictDirection === "recent"'),
   'Le filtre Nouveautés doit isoler les lots récemment intégrés');
-assert(dictionaryRenderer.includes('Traduction non fournie'),
+assert(dictionaryRenderer.includes('renderAudioTranslation') && js.includes('Traduction non renseignée'),
   'Les expressions sans glose doivent rester visibles sans traduction inventée');
 assert(dictModal.includes('Apprenez la langue') && dictModal.includes('Écoutez la prononciation authentique'), 'Lexique Audio doit regrouper apprentissage et écoute authentique');
 assert(dictModal.includes('Apprends-moi 5 mots'), 'Lexique Audio doit inclure les modules de vocabulaire');
@@ -212,9 +214,18 @@ vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
 vm.runInContext(`
   state.entries = [
-    { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
-    { soninke: 'kandidat', francais: 'dieu', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
+    { id: 'SNK-EN-REVIEW-1', soninke: 'xari', francais: 'pierre', variantes: '', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
+    { id: 'SNK-EN-CANDIDATE-1', soninke: 'kandidat', francais: 'dieu', variantes: '', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
   ];
+  state.englishReviewStatus = {
+    entries: {
+      'SNK-EN-REVIEW-1': {
+        status: 'verified', soninke: 'xari', french: 'pierre', variants: '',
+        english: 'good', reviewer: 'test-reviewer', reviewed_at: '2026-12-25',
+        review_method: 'human'
+      }
+    }
+  };
 `, sandbox);
 assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/);
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
@@ -224,9 +235,11 @@ assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
 const activeEnglishLexiconText = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
 const activeEnglishRows = vm.runInContext(`parseCSV(${JSON.stringify(activeEnglishLexiconText)}, ';')`, sandbox);
 vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + ';', sandbox);
-assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /sire/);
-assert.match(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), /Alla/);
-assert.doesNotMatch(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /bo/);
+// Legacy English CSV cells are not human-review records: keep them hidden until an exact review exists.
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Une valeur anglaise présente dans le CSV actif reste masquée sans fiche humaine exacte');
+assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
+  'Une valeur anglaise présente dans le CSV actif reste masquée sans fiche humaine exacte');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').english, 'good');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'Alla').english, 'God');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').variantes, '',
