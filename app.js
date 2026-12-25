@@ -2597,7 +2597,7 @@ function grammarAnswer(sourceText) {
     if (composed && composed.pendingEntries) {
       let out = `La phrase n'est pas composée : au moins un mot nécessaire est encore à vérifier dans le lexique.\n\n`;
       for (const note of composed.notes || []) out += `- ${note}\n`;
-      out += `\nAucune forme soninkée complète n'est proposée tant que ces entrées ne sont pas confirmées.\n\n${levelNote()}`;
+      out += `\nAucune phrase complète n'est proposée tant que ces entrées ne sont pas confirmées.\n\n${levelNote()}`;
       return out;
     }
     const fallback = fallbackComposedPhrase(sourceText, "La composition grammaticale stricte n'a pas abouti; une composition lexicale indicative est fournie.");
