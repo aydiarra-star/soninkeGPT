@@ -52,7 +52,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     "Aujourd'hui c'est un jour de repos",
     'Les phrases commençant par un complément temporel doivent être reconnues'
   );
-  const unseenSentence = evaluate("buildLocalCorpusContext('Aujourd'hui c'est un jour de repos').context");
+  const unseenSentence = evaluate('buildLocalCorpusContext("Aujourd'hui c\'est un jour de repos").context');
   assert((unseenSentence.match(/RÈGLE GRAMMATICALE INDEXÉE/g) || []).length >= 6,
     'Une phrase inédite doit transmettre plusieurs exemples grammaticaux au moteur de composition');
   const irrelevant = evaluate("buildLocalCorpusContext('bonjour').context");
