@@ -1,0 +1,220 @@
+name: Integrer les 199 audios du lot 22 explicitement validés
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Confirmer l'intégration des 199 WAV écoutés et validés"
+        required: true
+        type: choice
+        options: ["CONFIRMER"]
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+concurrency:
+  group: soninkegpt-lot22-user-validated
+  cancel-in-progress: false
+jobs:
+  prepare:
+    if: inputs.confirm == 'CONFIRMER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download original lot 22 generation artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 51616570160 --repo "${GITHUB_REPOSITORY}" --name "soninkegpt-next-audios-review" --dir /tmp/lot22
+      - name: Verify the exact approved queue, 199 WAVs, and integrate without replacement
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, shutil, wave
+          from pathlib import Path
+
+          root = Path.cwd()
+          bundle = Path('/tmp/lot22')
+          queue_path = root / 'data/source/audio-lot-22-validated-queue.csv'
+          artifact_manifest_path = bundle / 'voice-memory.json'
+          main_manifest_path = root / 'data/voice-memory.json'
+          record_path = root / 'data/voice-validation-lots.json'
+
+          def norm(value):
+              return ' '.join(str(value or '').strip().casefold().split())
+
+          def sha(path):
+              h = hashlib.sha256()
+              with path.open('rb') as f:
+                  for chunk in iter(lambda: f.read(1024 * 1024), b''):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          with queue_path.open(encoding='utf-8-sig', newline='') as f:
+              queue = list(csv.DictReader(f, delimiter=';'))
+          if len(queue) != 200:
+              raise SystemExit(f'File de référence attendue: 200 lignes, trouvé {len(queue)}.')
+          queue_by_word = {norm(row.get('soninke')): row for row in queue}
+          if len(queue_by_word) != 200 or '' in queue_by_word:
+              raise SystemExit('Mots vides ou doublons dans la file approuvée.')
+
+          artifact = json.loads(artifact_manifest_path.read_text(encoding='utf-8'))
+          candidates = [
+              item for item in artifact.get('audio', [])
+              if isinstance(item, dict) and item.get('kind') == 'voice_clone_unreviewed'
+          ]
+          by_word = {}
+          for item in candidates:
+              key = norm(item.get('text'))
+              if key in by_word:
+                  raise SystemExit(f'Doublon de mot dans le lot généré: {item.get("text")}')
+              by_word[key] = item
+
+          missing = set(queue_by_word) - set(by_word)
+          unexpected = set(by_word) - set(queue_by_word)
+          if len(candidates) != 199 or len(by_word) != 199 or unexpected or missing != {'ra'}:
+              raise SystemExit(
+                  f'Périmètre incorrect: audios non validés={len(candidates)}, '
+                  f'mots manquants={sorted(missing)}, mots hors file={sorted(unexpected)}. '
+                  'Aucune intégration effectuée.'
+              )
+
+          main = json.loads(main_manifest_path.read_text(encoding='utf-8'))
+          audio = main.setdefault('audio', [])
+          by_url = {str(item.get('url')): item for item in audio if isinstance(item, dict) and item.get('url')}
+          seen_pairs = {(norm(item.get('text')), str(item.get('url'))) for item in audio if isinstance(item, dict)}
+          added_files = 0
+          reused_files = 0
+          added_entries = 0
+          updated_entries = 0
+          words = []
+
+          for key in sorted(by_word):
+              source_item = by_word[key]
+              row = queue_by_word[key]
+              word = str(row['soninke']).strip()
+              url = str(source_item.get('url', '')).replace('\\\\', '/')
+              if not url.startswith('audio/generated/') or not url.endswith('.wav'):
+                  raise SystemExit(f'Chemin audio inattendu pour {word}: {url}')
+              src = bundle / url
+              dst = root / url
+              if not src.is_file():
+                  raise SystemExit(f'WAV absent de l’artefact pour {word}: {url}')
+              try:
+                  with wave.open(str(src), 'rb') as wav:
+                      if wav.getnframes() < 1 or wav.getframerate() < 1 or wav.getnchannels() < 1:
+                          raise ValueError('WAV vide ou paramètres invalides')
+              except Exception as exc:
+                  raise SystemExit(f'WAV invalide pour {word}: {exc}')
+              if dst.exists():
+                  if sha(dst) != sha(src):
+                      raise SystemExit(f'Refus de remplacer un WAV existant différent: {url}')
+                  reused_files += 1
+              else:
+                  dst.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, dst)
+                  added_files += 1
+
+              existing = by_url.get(url)
+              if existing is not None:
+                  if norm(existing.get('text')) != key:
+                      raise SystemExit(f'Collision URL/mot dans le manifeste: {url}')
+                  entry = existing
+                  updated_entries += 1
+              else:
+                  pair = (key, url)
+                  if pair in seen_pairs:
+                      raise SystemExit(f'Doublon mot/audio détecté: {word} / {url}')
+                  entry = dict(source_item)
+                  audio.append(entry)
+                  by_url[url] = entry
+                  seen_pairs.add(pair)
+                  added_entries += 1
+
+              entry['text'] = word
+              entry['source'] = str(row.get('source') or entry.get('source') or '')
+              entry['francais'] = str(row.get('francais') or entry.get('francais') or '')
+              entry['generation_queue'] = 'data/source/audio-lot-22-validated-queue.csv'
+              entry['kind'] = 'voice_clone_validated'
+              entry['validation_prononciation'] = 'validee_par_referent_linguistique'
+              entry['date_validation_prononciation'] = '2026-12-25'
+              entry['validation_prononciation_source'] = 'Confirmation explicite de l’utilisateur après écoute des 199 fichiers du lot 22'
+              entry['pronunciation_validation'] = 'validated_by_linguistic_referent'
+              entry['validation_date'] = '2026-12-25'
+              entry['validated_by'] = 'référent linguistique du projet (confirmation explicite de l’utilisateur)'
+              entry['publication_status'] = 'ready_for_main_integration'
+              words.append(word)
+
+          main_manifest_path.write_text(json.dumps(main, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          records = json.loads(record_path.read_text(encoding='utf-8')) if record_path.exists() else []
+          records = [r for r in records if r.get('source_workflow_run') != 51616570160]
+          records.append({
+              'batch': 'Lot audio 22 — 199 WAV écoutés et validés explicitement par l’utilisateur',
+              'source_workflow_run': 51616570160,
+              'artifact_id': 17788724143,
+              'queue': 'data/source/audio-lot-22-validated-queue.csv',
+              'pronunciation_status': 'validated_by_linguistic_referent',
+              'validation_basis': 'Confirmation explicite de l’utilisateur après écoute : Oui je valide tout c’est bien ma voix',
+              'validation_date': '2026-12-25',
+              'technical_status': '199 WAV vérifiés à nouveau pendant l’intégration',
+              'publication_status': 'proposed_in_pull_request',
+              'file_count': 199,
+              'mapped_word_count': 199,
+              'excluded_queue_entries': ['ra'],
+              'words': sorted(words, key=str.casefold),
+              'note': 'Les 199 audios validés sont associés à leurs entrées lexicales existantes. L’entrée ra est exclue car sa génération a échoué et reste réservée au lot 23. Aucun WAV préexistant n’est remplacé.'
+          })
+          record_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f'Contrôle OK : 199/200 mots de la file; ra seul exclu; WAV ajoutés={added_files}; WAV identiques préexistants préservés={reused_files}; entrées ajoutées={added_entries}; entrées existantes mises à jour={updated_entries}.')
+          PY
+      - name: Verify all 199 integrated entries and audio files
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          data = json.loads(Path('data/voice-memory.json').read_text(encoding='utf-8'))
+          lot = json.loads(Path('data/voice-validation-lots.json').read_text(encoding='utf-8'))
+          record = next(x for x in lot if x.get('source_workflow_run') == 51616570160)
+          urls = [x.get('url') for x in data.get('audio', []) if x.get('generation_queue') == 'data/source/audio-lot-22-validated-queue.csv']
+          entries = [x for x in data.get('audio', []) if x.get('generation_queue') == 'data/source/audio-lot-22-validated-queue.csv']
+          assert len(entries) == 199, f'199 entrées attendues, trouvé {len(entries)}'
+          assert len(set(urls)) == 199, 'URLs dupliquées dans le lot'
+          assert len(record.get('words', [])) == 199 and record.get('excluded_queue_entries') == ['ra']
+          for item in entries:
+              assert item.get('kind') == 'voice_clone_validated'
+              assert item.get('pronunciation_validation') == 'validated_by_linguistic_referent'
+              assert item.get('validation_date') == '2026-12-25'
+              assert item.get('validated_by')
+              path = Path(item['url'])
+              assert path.is_file(), f'Fichier absent: {path}'
+              with wave.open(str(path), 'rb') as wav:
+                  assert wav.getnframes() > 0 and wav.getframerate() > 0
+          assert not any(x.get('text', '').strip().casefold() == 'ra' and x.get('generation_queue') == 'data/source/audio-lot-22-validated-queue.csv' for x in data.get('audio', []))
+          print('OK : 199 audios validés, 199 chemins uniques et lisibles, ra exclu.')
+          PY
+      - name: Open a review PR; do not merge automatically
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot22-199-user-validated
+          base: main
+          delete-branch: false
+          title: "Intégrer les 199 audios validés — lot 22"
+          body: |
+            ## Périmètre confirmé
+            - 199 WAV du lot 22 écoutés et explicitement validés par l’utilisateur.
+            - ra est exclu : génération initiale échouée, à reprendre au lot 23.
+            - Les fichiers existants sont préservés ; aucune substitution n’est autorisée.
+            - Le manifeste conserve la provenance de la file, la traduction française et les métadonnées de validation.
+            - La PR ajoute les fichiers audio et les associations au manifeste, sans régénérer les audios.
+
+            Les tests CI doivent rester verts avant toute fusion.
+          commit-message: "Intégrer les 199 audios validés du lot 22"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+            data/voice-validation-lots.json
