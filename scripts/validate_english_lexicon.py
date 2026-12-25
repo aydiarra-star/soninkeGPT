@@ -15,7 +15,7 @@ RELEVANT_FIELDS = ("soninke", "francais", "variantes", "english")
 def read_csv(text):
     return {
         (row.get("id") or "").strip(): row
-        for row in csv.DictReader(io.StringIO(text.lstrip("\\ufeff")), delimiter=";")
+        for row in csv.DictReader(io.StringIO(text.lstrip("\ufeff")), delimiter=";")
         if (row.get("id") or "").strip()
     }
 
