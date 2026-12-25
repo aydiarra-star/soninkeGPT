@@ -2052,7 +2052,7 @@ function parseFrenchStructure(text) {
   {
     const flat = restTokens.join(" ");
     const placeM = flat.match(/(?:^|\s)(?:au|aux|a la|a l'|a|dans|chez|en|sur)\s+(.+)$/i);
-    if (placeM && placeM[1] && hasFrenchNounGuess(placeM[1])) {
+    if (placeM && placeM[1]) {
       g.placeWord = stripLeadingArticle(placeM[1]);
       const found = lookupFrenchNounPhrase(g.placeWord.split(/\s+/), 2, { definite: /(?:au|aux|a\s+la|a\s+l')/i.test(placeM[0]) });
       if (found) {
