@@ -1,0 +1,129 @@
+name: Generate English drafts with self-hosted LibreTranslate
+
+on:
+  push:
+    branches:
+      - i18n/libretranslate-selfhosted
+    paths:
+      - ".github/workflows/libretranslate-english-drafts.yml"
+      - "scripts/translation_providers.py"
+      - "scripts/translate_english_from_french.py"
+      - "tests/test_english_pivot_translation.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: soninkegpt-libretranslate-drafts
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    name: Translate uncovered French glosses (machine drafts only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Checkout the dedicated review branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Start an isolated local LibreTranslate instance
+        run: |
+          docker run --pull=always --detach --name soninkegpt-libretranslate \
+            -p 127.0.0.1:5000:5000 \
+            libretranslate/libretranslate:latest \
+            --host 0.0.0.0 --port 5000 --load-only fr,en --disable-web-ui
+          docker image inspect libretranslate/libretranslate:latest \
+            --format '{{index .RepoDigests 0}}' | tee /tmp/libretranslate-image-digest.txt
+
+      - name: Wait for the French-to-English model and verify it
+        run: |
+          set -euo pipefail
+          ready=0
+          for attempt in $(seq 1 90); do
+            if curl --silent --show-error --fail http://127.0.0.1:5000/languages \
+              --output /tmp/libretranslate-languages.json; then
+              if python -c "import json; d=json.load(open('/tmp/libretranslate-languages.json')); assert any(x.get('code') == 'fr' and any(t.get('code') == 'en' for t in x.get('targets', [])) for x in d)"; then
+                ready=1
+                break
+              fi
+            fi
+            sleep 10
+          done
+          if [ "$ready" -ne 1 ]; then
+            docker logs soninkegpt-libretranslate
+            echo "French-to-English model did not become available."
+            exit 1
+          fi
+          curl --silent --show-error --fail \
+            -H "Content-Type: application/json" \
+            -d '{"q":"bonjour","source":"fr","target":"en","format":"text"}' \
+            http://127.0.0.1:5000/translate | tee /tmp/libretranslate-smoke.json
+          python -c "import json; d=json.load(open('/tmp/libretranslate-smoke.json')); assert d.get('translatedText', '').strip()"
+
+      - name: Run provider and cache regression tests
+        run: python -m unittest tests/test_english_pivot_translation.py
+
+      - name: Generate proposals into the permanent cache
+        env:
+          SONINKEGPT_MT_PROVIDER: libretranslate
+          SONINKEGPT_MT_ENDPOINT: http://127.0.0.1:5000/translate
+        run: |
+          python3 scripts/translate_english_from_french.py \
+            --provider \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv
+
+      - name: Prove the generated drafts are reproducible offline
+        run: |
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv --check
+          python3 -m unittest tests/test_english_pivot_translation.py
+          git diff --check
+
+      - name: Report coverage and provenance
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          drafts = json.loads(Path("data/translation/english-machine-drafts.json").read_text())
+          cache = json.loads(Path("data/translation/provider-cache.json").read_text())
+          counts = drafts["counts"]
+          print("## LibreTranslate result")
+          print(f"- Machine drafts: {counts['machine_translated']}")
+          print(f"- Provider proposals: {counts.get('provider_suggested', 0)}")
+          print(f"- Still untranslated: {counts['untranslated']}")
+          print(f"- Cached provider calls: {len(cache.get('entries', {}))}")
+          print("- Human-verified translations created: 0")
+          print("- Audio, source lexicon and human review registry were not modified.")
+          print("- LibreTranslate image: " + Path("/tmp/libretranslate-image-digest.txt").read_text().strip())
+          PY
+
+      - name: Commit only generated translation artifacts to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/translation/provider-cache.json \
+            data/translation/english-machine-drafts.json \
+            reports/english-pending-translation.csv
+          if git diff --cached --quiet; then
+            echo "No generated artifact changes."
+          else
+            git commit -m "chore(i18n): cache self-hosted LibreTranslate proposals"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+
+      - name: Show LibreTranslate logs if the job fails
+        if: failure()
+        run: docker logs soninkegpt-libretranslate || true
+
+      - name: Stop the temporary translation server
+        if: always()
+        run: docker rm --force soninkegpt-libretranslate || true
