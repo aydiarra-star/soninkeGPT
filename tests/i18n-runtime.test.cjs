@@ -289,12 +289,15 @@ async function walkModules(window) {
     dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
     await sleep(400);
     const englishCard = document.getElementById("dict-results").textContent;
-    assert.match(englishCard, /English translation awaiting human verification/,
-      "unreviewed CSV English must not be presented as validated");
-    assert.doesNotMatch(englishCard, /\bgood\b/,
-      "unreviewed English value must stay hidden");
-    assert.equal(window.buildEnglishLocalFallback("good"), "",
-      "lexical approval alone must not expose an unreviewed English gloss");
+    assert.match(englishCard, /English draft · pending human review/,
+      "an unsigned English value must be labelled as pending human review");
+    assert.doesNotMatch(englishCard, /Human-verified translation/,
+      "no human validation may be displayed without a signed registry record");
+    const fallbackBefore = window.buildEnglishLocalFallback("good");
+    assert.match(fallbackBefore, /sire/,
+      "the pivot draft keeps English usable in the dictionary");
+    assert.doesNotMatch(fallbackBefore, /human-verified/,
+      "a draft must never be labelled human-verified");
 
     reviewFixture.entries["SNK-LEX-0826"] = {
       status: "verified",
@@ -309,10 +312,11 @@ async function walkModules(window) {
     dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
     await sleep(400);
     const verifiedCard = document.getElementById("dict-results").textContent;
-    assert.match(verifiedCard, /\bgood\b/,
-      "exact human-reviewed English gloss must display");
-    assert.match(window.buildEnglishLocalFallback("good"), /sire.*good/,
-      "English fallback must use the exact human-reviewed registry entry");
+    assert.match(verifiedCard, /Human-verified translation/,
+      "a signed human record must be displayed as human verified");
+    assert.match(verifiedCard, /good/, "the signed gloss must be displayed");
+    assert.match(window.buildEnglishLocalFallback("good"), /sire.*\(human-verified\)/,
+      "English fallback must mark the signed human registry entry");
   }
   i18n.setLanguage("fr");
   await sleep(400);
