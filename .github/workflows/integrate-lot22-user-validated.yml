@@ -1,5 +1,9 @@
 name: Integrer les 199 audios du lot 22 explicitement validés
 on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot22-audio-integration-request.json"
   workflow_dispatch:
     inputs:
       confirm:
@@ -16,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   prepare:
-    if: inputs.confirm == 'CONFIRMER'
+    if: github.event_name == 'push' || inputs.confirm == 'CONFIRMER'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
