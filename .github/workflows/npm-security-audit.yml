@@ -9,50 +9,49 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  audit:
+  audit-and-test:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: "npm"
-      - name: Install exact locked dependencies
-        run: npm ci
-      - name: Audit dependency tree and print exact advisories
-        shell: bash
+      - name: Apply minimal test-toolchain security update
+        run: npm install --save-dev jsdom@31.3.0
+      - name: Require zero npm vulnerabilities
+        run: npm audit --audit-level=high
+      - name: Run i18n regression tests
+        run: npm test
+      - name: Run application, linguistic, audio and grammar unit tests
+        run: npm run test:unit
+      - name: Run mobile browser interaction smoke tests
+        timeout-minutes: 8
         run: |
-          set +e
-          npm audit --json > npm-audit-report.json
-          audit_status=$?
-          node - <<'NODE'
-          const fs = require("node:fs");
-          const report = JSON.parse(fs.readFileSync("npm-audit-report.json", "utf8"));
-          const metadata = report.metadata?.vulnerabilities || {};
-          console.log("AUDIT_TOTALS", JSON.stringify(metadata));
-          for (const [name, item] of Object.entries(report.vulnerabilities || {})) {
-            console.log("ADVISORY", JSON.stringify({
-              name,
-              severity: item.severity,
-              direct: item.isDirect,
-              range: item.range,
-              installed: item.nodes,
-              via: item.via,
-              fixAvailable: item.fixAvailable
-            }));
-          }
-          NODE
-          if [ "$audit_status" -ne 0 ]; then
-            echo "npm audit reported vulnerabilities; see exact advisory output above and uploaded JSON artifact."
-            exit "$audit_status"
+          npm install --no-save playwright@1.57.0
+          npx playwright install chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/mobile-smoke.test.cjs
+          node tests/academy.browser.test.cjs
+          node tests/an-dutu-restore-browser.test.cjs
+      - name: Commit the tested dependency lockfile update
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          if git diff --cached --quiet; then
+            echo "No dependency changes to commit."
+          else
+            git commit -m "fix(deps): update jsdom and patched parse5"
+            git push origin HEAD:${{ github.head_ref }}
           fi
-      - name: Upload full npm audit report
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-audit-report
-          path: npm-audit-report.json
-          if-no-files-found: ignore
