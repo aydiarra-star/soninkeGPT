@@ -4053,11 +4053,16 @@ function buildEnglishLocalFallback(query) {
   if (!key) return "";
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
-  const matches = state.entries.filter((entry) => {
+  const allMatches = state.entries.filter((entry) => {
     const candidate = englishCandidateFor(entry);
     return Boolean(candidate && normalizeWord(candidate.english) === key);
-  }).slice(0, 5);
-  if (!matches.length) return "";
+  });
+  if (!allMatches.length) return "";
+  const verifiedMatches = allMatches.filter((entry) => isEnglishTranslationVerified(entry));
+  // When a human-confirmed equivalent exists, do not mix it with machine
+  // suggestions for the same English query. Pending drafts remain available
+  // only when there is no human-verified match to prefer.
+  const matches = (verifiedMatches.length ? verifiedMatches : allMatches).slice(0, 5);
   const verifiedCount = matches.filter((entry) => isEnglishTranslationVerified(entry)).length;
   const lines = matches.map((entry) => {
     const candidate = englishCandidateFor(entry);
