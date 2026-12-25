@@ -63,6 +63,17 @@ class EnglishLexiconGateTests(unittest.TestCase):
         errors = validate_changes([old], [], {"entries": {}})
         self.assertTrue(any("suppression du lexique actif interdite" in error for error in errors))
 
+    def test_nonempty_row_without_id_fails_closed(self):
+        with self.assertRaises(ValueError):
+            changed_lexical_ids([], [{"id": "", "soninke": "new", "francais": "nouveau"}])
+
+    def test_invalid_review_date_does_not_pass(self):
+        new = row()
+        record = approval(new)
+        record["reviewed_at"] = "yesterday"
+        errors = validate_changes([], [new], {"entries": {new["id"]: record}})
+        self.assertTrue(any("date ISO" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()
