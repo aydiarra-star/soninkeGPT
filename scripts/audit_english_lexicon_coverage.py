@@ -78,11 +78,13 @@ def audit_source_file(path: Path) -> dict:
             sample = stream.read(8192)
             stream.seek(0)
             try:
-                dialect = csv.Sniffer().sniff(sample, delimiters=";,\\t")
+                dialect = csv.Sniffer().sniff(sample, delimiters=";,	")
             except csv.Error:
-                dialect = csv.excel
-                dialect.delimiter = ";" if sample.count(";") > sample.count(",") else ","
-            rows = list(csv.DictReader(stream, dialect=dialect))
+                header = sample.splitlines()[0] if sample.splitlines() else ""
+                delimiter = max((";", ",", "	"), key=header.count)
+                rows = list(csv.DictReader(stream, delimiter=delimiter))
+            else:
+                rows = list(csv.DictReader(stream, dialect=dialect))
         records = [row for row in rows if first_populated(row, FORM_KEYS)]
     elif path.suffix.lower() == ".json":
         records = list(iter_json_lexical_records(json.loads(path.read_text(encoding="utf-8"))))
