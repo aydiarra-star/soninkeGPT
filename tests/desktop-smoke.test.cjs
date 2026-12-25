@@ -161,6 +161,8 @@ async function openDictionary(page) {
     console.log(`Desktop smoke passed on ${BROWSER}: English shell, labelled drafts, persistence, French restore.`);
   } catch (error) {
     failed = true;
+    const detail = String((error && error.message) || error).replace(/[\r\n]+/g, " ").slice(0, 800);
+    console.log(`::error title=desktop-smoke (${BROWSER})::${detail}`);
     console.error(`desktop-smoke failed on ${BROWSER}:`, error && error.message);
     try { console.error("desktop-smoke diagnostics:", JSON.stringify(error && error.stack || "").slice(0, 1500)); } catch {}
     throw error;
