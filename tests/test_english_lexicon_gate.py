@@ -30,10 +30,10 @@ class EnglishLexiconGateTests(unittest.TestCase):
 
     def test_blank_id_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "identifiant lexical vide"):
-            validate(BASE, "id;soninke;francais;variantes;english\\n;mot;mot;;;\\n", "{}")
+            validate(BASE, "id;soninke;francais;variantes;english\n;mot;mot;;;\n", "{}")
 
     def test_duplicate_id_is_rejected_instead_of_overwriting(self):
-        duplicate = "id;soninke;francais;variantes;english\\nA;daga;aller;;go\\nA;ri;venir;;come\\n"
+        duplicate = "id;soninke;francais;variantes;english\nA;daga;aller;;go\nA;ri;venir;;come\n"
         with self.assertRaisesRegex(ValueError, "identifiant lexical dupliqué A"):
             validate(BASE, duplicate, "{}")
 
