@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: npm-security-audit-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   audit-and-test:
@@ -30,8 +30,8 @@ jobs:
           cache: "npm"
       - name: Install the exact audited lockfile
         run: npm ci
-      - name: Require zero npm vulnerabilities
-        run: npm audit --audit-level=high
+      - name: Require zero npm vulnerabilities and preserve JSON report
+        run: npm audit --audit-level=high --json > npm-audit-report.json
       - name: Run i18n regression tests
         run: npm test
       - name: Run application, linguistic, audio and grammar unit tests
@@ -55,5 +55,6 @@ jobs:
           path: |
             package.json
             package-lock.json
+            npm-audit-report.json
           if-no-files-found: error
           retention-days: 14
