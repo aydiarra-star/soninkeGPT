@@ -34,7 +34,14 @@ assert.match(englishFallbackSource, /isEnglishTranslationVerified\(entry\)/,
   'Le repli doit exiger une validation humaine anglaise indépendante');
 assert.match(englishFallbackSource, /verifiedEnglishReview\(entry\)/,
   'Le repli doit lire la traduction depuis le registre de validation anglaise');
-assert.doesNotMatch(englishFallbackSource, /valide_par_referent|validated|approved|confirmed/,
+// Exclude response copy from the legacy-status guard: the user-facing label may
+// say "Validated" without using a lexical status as translation approval.
+const englishFallbackLogic = englishFallbackSource.slice(
+  0,
+  englishFallbackSource.indexOf('  return "**Validated English')
+);
+assert(englishFallbackLogic.length > 0, 'Le repli doit conserver son implémentation avant son texte de réponse');
+assert.doesNotMatch(englishFallbackLogic, /valide_par_referent|validated|approved|confirmed/,
   'Un statut de validation lexicale ne doit jamais valider une traduction anglaise');
 assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
