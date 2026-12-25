@@ -214,9 +214,18 @@ vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
 vm.runInContext(`
   state.entries = [
-    { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
-    { soninke: 'kandidat', francais: 'dieu', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
+    { id: 'SNK-EN-REVIEW-1', soninke: 'xari', francais: 'pierre', variantes: '', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
+    { id: 'SNK-EN-CANDIDATE-1', soninke: 'kandidat', francais: 'dieu', variantes: '', english: 'god', statut: 'candidat_a_verifier', exemple_original: 'God created everything.' }
   ];
+  state.englishReviewStatus = {
+    entries: {
+      'SNK-EN-REVIEW-1': {
+        status: 'verified', soninke: 'xari', french: 'pierre', variants: '',
+        english: 'good', reviewer: 'test-reviewer', reviewed_at: '2026-12-25',
+        review_method: 'human'
+      }
+    }
+  };
 `, sandbox);
 assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /xari/);
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
