@@ -4852,8 +4852,8 @@ function renderDictResults() {
       return `<div class="dict-card">
         <div class="dict-card-head">
           <h4 lang="snk">${esc(e.soninke)}</h4>
-          <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(e.soninke)}">${ICONS.speaker}</button>
-          <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(e.soninke)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
+          <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="${dictionaryUsesEnglish() ? "Listen with the reference voice" : "Écouter avec la voix de référence"}" aria-label="${dictionaryUsesEnglish() ? "Listen to" : "Écouter"} ${esc(e.soninke)}">${ICONS.speaker}</button>
+          <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${dictionaryUsesEnglish() ? "Add" : "Ajouter"} ${esc(e.soninke)} ${dictionaryUsesEnglish() ? "to favourites" : "aux favoris"}">${fav ? ICONS.starFilled : ICONS.star}</button>
         </div>
         <div class="dict-translation">${renderDictionaryTranslation(e)}</div>
         ${renderDictionaryDefinition(e)}
