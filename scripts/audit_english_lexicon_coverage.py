@@ -88,6 +88,11 @@ def _normalize_token(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", without_accents.casefold()).strip("_")
 
 
+def normalize_token(value: str) -> str:
+    """Public alias: accent-folded, lower-cased, separator-normalised gloss key."""
+    return _normalize_token(value)
+
+
 def is_status_value(value: str) -> bool:
     """True when a cell holds a workflow status instead of a translation."""
     normalized = _normalize_token(value)
