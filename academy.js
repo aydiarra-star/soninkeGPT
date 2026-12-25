@@ -1194,12 +1194,12 @@
 
   function academyNotice() {
     return academyUsesEnglish()
-      ? '<p class="setting-info" data-academy-language-notice lang="en">The Académie lessons are written in French. Soninké forms are reproduced exactly as attested in the validated corpus; no lesson text is machine-translated.</p>'
+      ? '<p class="setting-info" data-academy-language-notice lang="en" data-preserve-language>The Académie lessons are written in French. Soninké forms are reproduced exactly as attested in the validated corpus; no lesson text is machine-translated.</p>'
       : "";
   }
 
   function academyContent(html) {
-    return academyUsesEnglish() ? `${academyNotice()}<div lang="fr">${html}</div>` : html;
+    return academyUsesEnglish() ? `${academyNotice()}<div lang="fr" data-preserve-language>${html}</div>` : html;
   }
 
   function renderFoundationModules() {
@@ -1534,9 +1534,7 @@
     // Re-render on a live language switch so the English notice and the
     // lang="fr" declaration follow the interface immediately.
     if (globalThis.SoninkeI18n && typeof globalThis.SoninkeI18n.subscribe === "function") {
-      globalThis.SoninkeI18n.subscribe(() => {
-        if (modal && modal.classList.contains("visible")) renderLessons();
-      });
+      globalThis.SoninkeI18n.subscribe(() => renderLessons());
     }
     $("#academy-quiz-options")?.addEventListener("click", event => {
       const audio = event.target.closest("[data-academy-audio]");
