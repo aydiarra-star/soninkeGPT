@@ -2556,6 +2556,7 @@ function sentenceToCompose(message) {
   if (words.length < 2) return "";
   if (isTranslationAsk && targetPhrase) return targetPhrase;
   const looksFrenchSentence = FR_SUBJECT_PRONOUN_RE.test(trimmed)
+    || /^(?:demain|aujourd'hui|hier|ce matin|ce soir|maintenant)\s+(?:je|tu|il|elle|on|nous|vous|ils|elles)\s+\S+/i.test(trimmed)
     || /^(?:est-ce que|qu'est-ce que)\s+\S+\s+\S+/i.test(trimmed)
     || /^(?:le|la|les|l'|un|une|des|du|de la|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s*\S+\s+\S+/i.test(trimmed);
   if (looksFrenchSentence && !/\b(tradui|signifie|veut\s+dire)\b/i.test(trimmed)) return trimmed.replace(/[?.!]+$/, "");
