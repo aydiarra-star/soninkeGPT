@@ -38,7 +38,7 @@ class LocalLoader extends ResourceLoader {
   }
 }
 
-function boot({ storedLanguage } = {}) {
+function boot({ storedLanguage, englishReviewStatus } = {}) {
   const vc = new VirtualConsole();
   const errors = [];
   vc.on("jsdomError", (e) => errors.push("jsdomError: " + (e.stack || e.message)));
@@ -55,6 +55,16 @@ function boot({ storedLanguage } = {}) {
       }
       window.fetch = async (input) => {
         const url = typeof input === "string" ? input : (input && input.url) || "";
+        const cleanUrl = String(url).split("?")[0].split("#")[0];
+        if (englishReviewStatus && cleanUrl.endsWith("data/translation/english-review-status.json")) {
+          const payload = JSON.stringify(englishReviewStatus);
+          return {
+            ok: true, status: 200, url,
+            text: async () => payload,
+            json: async () => englishReviewStatus,
+            headers: { get: () => null },
+          };
+        }
         const p = mapUrl(url);
         if (!p) throw new Error("blocked: " + url);
         if (!fs.existsSync(p)) {
@@ -230,7 +240,8 @@ async function walkModules(window) {
 
 (async () => {
   // ── Boot (Test F) ────────────────────────────────────────────────
-  const { dom, errors } = boot();
+  const reviewFixture = { entries: {} };
+  const { dom, errors } = boot({ englishReviewStatus: reviewFixture });
   const { window } = dom;
   const { document } = window;
   await sleep(7000);
@@ -275,7 +286,24 @@ async function walkModules(window) {
     await sleep(400);
     const englishCard = document.getElementById("dict-results").textContent;
     assert.match(englishCard, /English translation awaiting human verification/, "unreviewed CSV English must not be presented as validated");
-    assert.doesNotMatch(englishCard, /\bgood\b/, "unreviewed English value must stay hidden");
+    assert.doesNotMatch(englishCard, /\\bgood\\b/, "unreviewed English value must stay hidden");
+    assert.equal(window.buildEnglishLocalFallback("good"), "", "lexical approval alone must not expose an unreviewed English gloss");
+
+    reviewFixture.entries["SNK-LEX-0826"] = {
+      status: "verified",
+      review_method: "human",
+      reviewer: "test-human-reviewer",
+      reviewed_at: "2026-12-25",
+      soninke: "sire",
+      french: "bon",
+      variants: "",
+      english: "good",
+    };
+    dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await sleep(400);
+    const verifiedCard = document.getElementById("dict-results").textContent;
+    assert.match(verifiedCard, /\\bgood\\b/, "exact human-reviewed English gloss must display");
+    assert.match(window.buildEnglishLocalFallback("good"), /sire.*good/, "English fallback must use the exact human-reviewed registry entry");
   }
   i18n.setLanguage("fr");
   await sleep(400);
