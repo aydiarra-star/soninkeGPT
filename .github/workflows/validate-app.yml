@@ -36,6 +36,15 @@ on:
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
+      - "tests/desktop-smoke.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
+      - "scripts/translation_providers.py"
+      - "data/translation/provider-cache.json"
+      - "reports/english-pending-translation.csv"
+      - "reports/english-sense-coverage.csv"
       - "package.json"
       - "package-lock.json"
       - "index.html"
@@ -155,6 +164,15 @@ on:
       - "tests/i18n-catalog.test.cjs"
       - "tests/i18n-coverage.test.cjs"
       - "tests/i18n-runtime.test.cjs"
+      - "tests/i18n-ci-coverage.test.cjs"
+      - "tests/academy-en.browser.test.cjs"
+      - "tests/an-dutu-en.browser.test.cjs"
+      - "tests/desktop-smoke.test.cjs"
+      - "tests/mobile-smoke.test.cjs"
+      - "scripts/translation_providers.py"
+      - "data/translation/provider-cache.json"
+      - "reports/english-pending-translation.csv"
+      - "reports/english-sense-coverage.csv"
       - "package.json"
       - "package-lock.json"
       - "index.html"
@@ -182,6 +200,52 @@ on:
       - ".github/workflows/voice-memory.yml"
       - ".github/workflows/validate-app.yml"
       - ".github/workflows/generate-next-100-audios.yml"
+      - "an-dutu-backup-crypto.js"
+      - "an-dutu-media-archive.js"
+      - "an-dutu-media.js"
+      - "an-dutu-review.js"
+      - "an-dutu.js"
+      - "tests/an-dutu-review.test.cjs"
+      - "tests/an-dutu.test.cjs"
+      - "tests/an-dutu-restore-browser.test.cjs"
+      - "academy-level-registry.js"
+      - "tests/academy.browser.test.cjs"
+      - "tests/public-response-privacy.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "tests/retrieval-evaluation.test.cjs"
+      - "tests/approved-lexicon-recall-audit.test.cjs"
+      - "tests/fixtures/retrieval-evaluation-v1.json"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "data/source/liste-lexicale-validee-2026-10-25.csv"
+      - "data/source/lots-referent/2026-12-22-lot-T-W.md"
+      - "data/candidates/quarantaine-import-document-2026-12-18.csv"
+      - "data/reports/quarantaine-import-document-2026-12-18.md"
+      - "scripts/validate_lexical_quarantine.py"
+      - "data/candidates/document-2026-12-18.csv"
+      - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/lot-l57-l70-2026-12-19.csv"
+      - "data/source/variantes-regionales-validees-2026-12-19.csv"
+      - "tests/document-candidate-import.test.cjs"
+      - "tests/l57-l70-import.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
+      - "tests/reference-explanation-retrieval.test.cjs"
+      - "data/reports/collisions-mots-document-2026-12-18.csv"
+      - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
+      - "scripts/check_doublons_lexique.py"
+      - "tests/test_lexicon_batch_tw.py"
 
 permissions:
   contents: read
@@ -206,6 +270,11 @@ jobs:
           node --check tests/i18n-catalog.test.cjs
           node --check tests/i18n-coverage.test.cjs
           node --check tests/i18n-runtime.test.cjs
+          node --check tests/i18n-ci-coverage.test.cjs
+          node --check tests/academy-en.browser.test.cjs
+          node --check tests/an-dutu-en.browser.test.cjs
+          node --check tests/desktop-smoke.test.cjs
+          python3 -m py_compile scripts/translation_providers.py
           node --check voice-config.js
           node --check academy.js
           node --check an-dutu-backup-crypto.js
@@ -244,6 +313,7 @@ jobs:
           node tests/i18n-catalog.test.cjs
           node tests/i18n-coverage.test.cjs
           node tests/i18n-runtime.test.cjs
+          node tests/i18n-ci-coverage.test.cjs
           node tests/academy.test.cjs
           node tests/an-dutu-review.test.cjs
           node tests/an-dutu.test.cjs
@@ -266,9 +336,16 @@ jobs:
       - name: Generate English drafts from the validated French pivot
         run: |
           python3 -m unittest tests/test_english_pivot_translation.py
-          python3 scripts/translate_english_from_french.py
-          python3 scripts/translate_english_from_french.py --check
-          git diff --exit-code -- data/translation/english-machine-drafts.json
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv \
+            --sense-output reports/english-sense-coverage.csv
+          python3 scripts/translate_english_from_french.py \
+            --cache data/translation/provider-cache.json \
+            --queue-output reports/english-pending-translation.csv \
+            --sense-output reports/english-sense-coverage.csv --check
+          git diff --exit-code -- data/translation/english-machine-drafts.json \
+            reports/english-pending-translation.csv reports/english-sense-coverage.csv
       - name: Prove the English tests fail on purpose (mutation checks)
         run: python3 scripts/run_mutation_checks.py
       - name: Publish the English review queue
@@ -329,6 +406,8 @@ jobs:
           node tests/desktop-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
+          node tests/academy-en.browser.test.cjs
+          node tests/an-dutu-en.browser.test.cjs
 
       - name: Upload mobile smoke failure screenshot
         if: always()
@@ -368,6 +447,8 @@ jobs:
           node tests/desktop-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
+          node tests/academy-en.browser.test.cjs
+          node tests/an-dutu-en.browser.test.cjs
       - name: Upload WebKit failure screenshot
         if: always()
         uses: actions/upload-artifact@v4
