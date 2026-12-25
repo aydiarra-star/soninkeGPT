@@ -13,11 +13,18 @@ STATUS = "data/validation/english-lexicon-status.json"
 RELEVANT_FIELDS = ("soninke", "francais", "variantes", "english")
 
 def read_csv(text):
-    return {
-        (row.get("id") or "").strip(): row
-        for row in csv.DictReader(io.StringIO(text.lstrip("\ufeff")), delimiter=";")
-        if (row.get("id") or "").strip()
-    }
+    reader = csv.DictReader(io.StringIO(text.lstrip("\ufeff")), delimiter=";")
+    if not reader.fieldnames or "id" not in reader.fieldnames:
+        raise ValueError("colonne id absente du lexique")
+    rows = {}
+    for line_number, row in enumerate(reader, start=2):
+        entry_id = (row.get("id") or "").strip()
+        if not entry_id:
+            raise ValueError(f"identifiant lexical vide à la ligne {line_number}")
+        if entry_id in rows:
+            raise ValueError(f"identifiant lexical dupliqué {entry_id} à la ligne {line_number}")
+        rows[entry_id] = row
+    return rows
 
 def load_base(ref):
     return subprocess.check_output(["git", "show", f"{ref}:{LEXICON}"], text=True, encoding="utf-8")
