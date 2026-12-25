@@ -146,7 +146,7 @@ function collectLeftovers(document, detector, root = document.body) {
   }
   // Attributes rendered by the engine (aria-label, title, placeholder…).
   for (const attr of ["aria-label", "title", "placeholder", "alt"]) {
-    for (const el of document.querySelectorAll(`[${attr}]`)) {
+    for (const el of root.querySelectorAll(`[${attr}]`)) {
       if (el.hasAttribute("data-i18n") || skipElement(el) || (el.closest && el.closest('[lang="snk"]'))) continue;
       const v = (el.getAttribute(attr) || "").trim();
       if (!v || v.length < 3) continue;
