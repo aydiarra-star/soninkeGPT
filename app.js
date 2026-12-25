@@ -11,6 +11,7 @@
 
 // ── Constants ──
 const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
+const CORPUS_VERSION_URL = "data/corpus-version.json";
 const REFERENCE_CORPUS_URL = "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
 const PRONOUNS_URL = "data/source/pronoms-personnels-valides-2026-10-25.csv";
@@ -98,6 +99,8 @@ const state = {
   favoriteFilter: "all",
   level: "debutant",
   dataReady: null,
+  corpusVersion: "",
+  pendingCorpusVersion: "",
   shiftHeld: false,
 };
 
@@ -4874,8 +4877,8 @@ async function fetchTextSafe(url) {
     : null;
   try {
     const r = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+      ? await fetch(url, { signal: controller.signal, cache: "no-store" })
+      : await fetch(url, { cache: "no-store" });
     return r.ok ? await r.text() : "";
   } catch {
     return "";
@@ -4891,8 +4894,8 @@ async function fetchJsonSafe(url) {
     : null;
   try {
     const response = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+      ? await fetch(url, { signal: controller.signal, cache: "no-store" })
+      : await fetch(url, { cache: "no-store" });
     return response.ok ? await response.json() : null;
   } catch {
     return null;
@@ -4930,6 +4933,7 @@ async function loadAllData() {
     grammarPayload,
     referenceCorpusPayload,
     culturalAudioPayload,
+    corpusVersionPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -4956,7 +4960,9 @@ async function loadAllData() {
     fetchJsonSafe("data/grammaire/grammar-retrieval.json"),
     fetchJsonSafe(REFERENCE_CORPUS_URL),
     fetchJsonSafe("data/cultural-audio.json"),
+    fetchJsonSafe(CORPUS_VERSION_URL),
   ]);
+  state.corpusVersion = String(corpusVersionPayload?.version || "");
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
   }
@@ -5680,6 +5686,38 @@ async function loadAllData() {
   console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 }
 
+// Le déploiement publie une empreinte des ressources lexicales et grammaticales.
+// Les onglets déjà ouverts détectent cette empreinte et rechargent le corpus sans
+// interrompre une saisie, une réponse en cours, un enregistrement ou un audio.
+async function checkForCorpusUpdates() {
+  if (!state.corpusVersion) return false;
+  try {
+    const latest = await fetchJsonSafe(CORPUS_VERSION_URL + "?check=" + Date.now());
+    const nextVersion = String(latest?.version || "");
+    if (!nextVersion || nextVersion === state.corpusVersion) return false;
+    state.pendingCorpusVersion = nextVersion;
+    const input = $("#message-input");
+    const recording = state.recorder && state.recorder.state === "recording";
+    const playingAudio = state.currentAudio && !state.currentAudio.paused;
+    const safeToReload = !document.hidden && !state.isGenerating && !state.listening &&
+      !recording && !playingAudio && !(input && String(input.value || "").trim());
+    if (!safeToReload) return false;
+    if (window.location && typeof window.location.reload === "function") {
+      window.location.reload();
+      return true;
+    }
+  } catch { /* Une indisponibilité temporaire du manifeste ne bloque pas le chat. */ }
+  return false;
+}
+
+function initCorpusUpdateWatcher() {
+  if (!state.corpusVersion || typeof window.setInterval !== "function") return;
+  window.setInterval(() => { void checkForCorpusUpdates(); }, 180000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void checkForCorpusUpdates();
+  });
+}
+
 function updateCorpusStatus() {
   const count = state.entries.length;
   const audioCount = state.audioByWord.size;
@@ -6161,6 +6199,7 @@ async function init() {
 
   state.dataReady = loadAllData();
   await state.dataReady;
+  initCorpusUpdateWatcher();
 
   // Le corpus est chargé : rafraîchir les statuts de validation affichés
   renderFavorites();
