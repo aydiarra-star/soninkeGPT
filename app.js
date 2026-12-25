@@ -4035,7 +4035,13 @@ function buildLocalCorpusContext(query) {
   // Pour les demandes longues, fournir aussi des exemples de constructions
   // proches afin que le moteur distant puisse formuler une hypothèse clairement
   // non validée au lieu de s'arrêter faute de règle correspondant au mot près.
-  const isSentenceCompositionQuery = String(query || "").trim().split(/\s+/).filter(Boolean).length >= 5;
+  const compositionQueryText = String(query || "").trim();
+  const isExplicitCompositionRequest = /^(?:traduis?|traduisez|traduction|comment dire|comment on dit|compose|formule|mets en sonink[ée])\b/i.test(compositionQueryText);
+  const isStandaloneTemporalSentence = /^(?:aujourd'hui|aujourd’hui|demain|hier|ce matin|ce soir|maintenant)\b/i.test(compositionQueryText) &&
+    !/[?？]/u.test(compositionQueryText);
+  const isSentenceCompositionQuery = compositionQueryText.split(/\s+/).filter(Boolean).length >= 5 &&
+    (isExplicitCompositionRequest || isStandaloneTemporalSentence) &&
+    !/^(?:quel temps|quelle météo|je veux apprendre|explique|comment fonctionne|pourquoi|est-ce que)\b/i.test(compositionQueryText);
   const matchedGrammarRules = rankedGrammarRules.filter((item) => item.score > 0).slice(0, 4);
   const grammarMatches = isSentenceCompositionQuery
     ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => !matchedGrammarRules.some((selected) => selected.rule.id === item.rule.id)).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
