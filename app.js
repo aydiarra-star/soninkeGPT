@@ -2177,13 +2177,21 @@ function composeSoninkeTranslation(g) {
   const verbImpf = imperfectiveFormOf(verbBare);
   const transitive = !!(g.objectEntry || g.objectWord || g.objectPronoun);
   const notes = [];
-  const pendingComponents = [g.subjectEntry, g.verbEntry, g.objectEntry, g.adjectiveEntry, g.placeEntry, g.complementEntry, g.timeEntry]
-    .filter((entry) => entry && isCompositionEntryPending(entry));
-  if (pendingComponents.length) {
+  const pendingSlots = [
+    { entry: g.subjectEntry, french: g.original.match(/^(?:le|la|les|un|une|des)\\s+([^ ]+)/i)?.[1] || "sujet" },
+    { entry: g.verbEntry, french: g.verbWord || "verbe" },
+    { entry: g.objectEntry, french: g.objectWord || "objet" },
+    { entry: g.adjectiveEntry, french: g.adjectiveWord || "adjectif" },
+    { entry: g.placeEntry, french: g.placeWord || "lieu" },
+    { entry: g.complementEntry, french: g.complementWord || "complément" },
+    { entry: g.timeEntry, french: g.timeWord || "temps" }
+  ].filter((slot) => slot.entry && isCompositionEntryPending(slot.entry));
+  if (pendingSlots.length) {
     return {
       sentence: null,
       pendingEntries: true,
-      notes: pendingComponents.map((entry) => `La forme « ${entry.soninke} » est présente dans le lexique mais son statut est à vérifier (${entry.statut || entry.status || "non confirmé"}).`)
+      notes: pendingSlots.map(({ entry, french }) =>
+        `La correspondance française « ${french} » renvoie à la forme « ${entry.soninke} », présente dans le lexique mais à vérifier (${entry.statut || entry.status || "non confirmé"}).`)
     };
   }
 
