@@ -102,6 +102,7 @@ class EnglishCoverageAuditTests(unittest.TestCase):
                 self.assertEqual(result["lexical_records"], 1)
                 self.assertEqual(result["records_with_french"], 1)
                 self.assertEqual(result["english_field_present"], 1)
+                self.assertEqual(result["records_missing_french"], 0)
 
     def test_duplicate_ids_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
