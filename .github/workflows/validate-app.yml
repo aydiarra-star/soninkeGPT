@@ -66,6 +66,9 @@ on:
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/test_validated_lexicon_reintegration.py"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "data/translation/english-review-status.json"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
@@ -295,6 +298,10 @@ jobs:
         run: python -m unittest tests/test_referent_attestations.py
       - name: Validate owner-confirmed lexical reintegration
         run: python -m unittest tests/test_validated_lexicon_reintegration.py
+      - name: Audit English lexical translation coverage without promoting drafts
+        run: |
+          python -m unittest tests/test_english_lexicon_coverage.py
+          python3 scripts/audit_english_lexicon_coverage.py --queue-output /tmp/english-lexicon-review-queue.csv
       - name: Reject unapproved duplicate lexicon headwords
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
