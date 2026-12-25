@@ -52,6 +52,20 @@ class EnglishCoverageAuditTests(unittest.TestCase):
             self.assertEqual(result["lexical_records"], 2)
             self.assertEqual(result["english_field_present"], 0)
 
+    def test_csv_inventory_recognizes_form_alias_and_english_draft(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "definitions.csv"
+            path.write_text(
+                "forme;glose_actuelle;piste_glose_anglaise\\n"
+                "baano;ressembler;to resemble\\n"
+                "bagu;sortir;\\n",
+                encoding="utf-8",
+            )
+            result = audit_source_file(path)
+            self.assertEqual(result["lexical_records"], 2)
+            self.assertEqual(result["records_with_french"], 2)
+            self.assertEqual(result["english_field_present"], 1)
+
     def test_json_source_inventory_counts_french_lexical_records(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "reference.json"
