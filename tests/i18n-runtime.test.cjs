@@ -299,6 +299,10 @@ async function walkModules(window) {
       variants: "",
       english: "good",
     };
+    // The app parses the fetched JSON into its own runtime state; update that
+    // state explicitly rather than mutating the test's pre-serialization object.
+    window.eval("state.englishReviewStatus.entries['SNK-LEX-0826'] = " +
+      JSON.stringify(reviewFixture.entries["SNK-LEX-0826"]));
     dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
     await sleep(400);
     const verifiedCard = document.getElementById("dict-results").textContent;
