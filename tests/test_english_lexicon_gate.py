@@ -64,19 +64,19 @@ class EnglishLexiconGateTests(unittest.TestCase):
         self.assertTrue(any("suppression du lexique actif interdite" in error for error in errors))
 
     def test_validated_source_legacy_rows_are_not_retroactively_blocked(self):
-        old = "id;soninke;francais;variantes;english\\nA;ka;maison;;\\n"
+        old = "id;soninke;francais;variantes;english\nA;ka;maison;;\n"
         self.assertEqual(validate_source_changes("data/source/validated.csv", old, old, {}), [])
 
     def test_new_validated_source_row_requires_english(self):
-        base = "id;soninke;francais;variantes;english\\n"
-        current = base + "B;ta;pied;;\\n"
+        base = "id;soninke;francais;variantes;english\n"
+        current = base + "B;ta;pied;;\n"
         errors = validate_source_changes("data/source/validated.csv", base, current, {})
         self.assertTrue(any("traduction anglaise absente" in error for error in errors))
 
     def test_new_validated_source_row_requires_matching_human_review(self):
         path = "data/source/validated.csv"
-        base = "id;soninke;francais;variantes;english\\n"
-        current = base + "B;ta;pied;;foot\\n"
+        base = "id;soninke;francais;variantes;english\n"
+        current = base + "B;ta;pied;;foot\n"
         approval = {
             "status": "verified", "soninke": "ta", "french": "pied",
             "variants": "", "english": "foot", "reviewer": "bilingual-reviewer",
@@ -86,15 +86,15 @@ class EnglishLexiconGateTests(unittest.TestCase):
 
     def test_validated_source_variant_change_needs_new_review(self):
         path = "data/source/validated.csv"
-        base = "id;soninke;francais;variantes;english\\nA;ka;maison;;house\\n"
-        current = "id;soninke;francais;variantes;english\\nA;ka;maison;kaa;house\\n"
+        base = "id;soninke;francais;variantes;english\nA;ka;maison;;house\n"
+        current = "id;soninke;francais;variantes;english\nA;ka;maison;kaa;house\n"
         errors = validate_source_changes(path, base, current, {})
         self.assertTrue(any("fiche de vérification anglaise humaine absente" in error for error in errors))
 
     def test_deleting_validated_source_row_is_blocked(self):
         path = "data/source/validated.csv"
-        base = "id;soninke;francais;variantes;english\\nA;ka;maison;;house\\n"
-        current = "id;soninke;francais;variantes;english\\n"
+        base = "id;soninke;francais;variantes;english\nA;ka;maison;;house\n"
+        current = "id;soninke;francais;variantes;english\n"
         errors = validate_source_changes(path, base, current, {})
         self.assertTrue(any("suppression d'une entrée validée interdite" in error for error in errors))
 
