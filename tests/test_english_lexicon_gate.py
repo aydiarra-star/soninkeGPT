@@ -105,6 +105,13 @@ class EnglishLexiconGateTests(unittest.TestCase):
         errors = validate_source_changes(path, base, current, {})
         self.assertTrue(any("traduction anglaise absente" in error for error in errors))
 
+    def test_new_validated_json_record_without_french_gloss_is_blocked(self):
+        path = "data/source/validated.json"
+        base = '{"proverbs":[{"soninke":"x","french":"sens"}]}'
+        current = '{"proverbs":[{"soninke":"x","french":"sens"},{"soninke":"y","continuation":"pending"}]}'
+        errors = validate_source_changes(path, base, current, {})
+        self.assertTrue(any("glose française absente" in error for error in errors))
+
     def test_nonempty_row_without_id_fails_closed(self):
         with self.assertRaises(ValueError):
             changed_lexical_ids([], [{"id": "", "soninke": "new", "francais": "nouveau"}])
