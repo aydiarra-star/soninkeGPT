@@ -332,3 +332,40 @@ jobs:
           name: soninkegpt-mobile-smoke-diagnostics
           path: mobile-smoke-failure.png
           if-no-files-found: ignore
+
+  safari-webkit:
+    name: Safari (WebKit) FR/EN smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          npm ci
+          npm install --no-save playwright@1.57.0
+      - name: Install the WebKit engine
+        run: npx playwright install --with-deps webkit
+      - name: Run the mobile and Academy flows on WebKit
+        timeout-minutes: 10
+        env:
+          PW_BROWSER: webkit
+        run: |
+          python3 -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-webkit-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          sleep 2
+          node tests/mobile-smoke.test.cjs
+          node tests/academy.browser.test.cjs
+          node tests/an-dutu-restore-browser.test.cjs
+      - name: Upload WebKit failure screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-webkit-diagnostics
+          path: mobile-smoke-failure.png
+          if-no-files-found: ignore

@@ -1,6 +1,8 @@
 /* Real Chromium smoke test for the published Académie interface. */
 const assert = require("node:assert/strict");
-const { chromium } = require("playwright");
+const playwright = require("playwright");
+const BROWSER = process.env.PW_BROWSER === "webkit" ? "webkit" : "chromium";
+const engine = playwright[BROWSER];
 const { spawn } = require("node:child_process");
 const net = require("node:net");
 
@@ -33,7 +35,7 @@ async function getAvailablePort() {
       await new Promise(resolve => setTimeout(resolve, 250));
     }
     assert.ok(ready, "Le serveur statique local doit démarrer.");
-    browser = await chromium.launch({ headless: true });
+    browser = await engine.launch({ headless: true });
     const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true });
     const pageErrors = [];
     page.on("pageerror", error => pageErrors.push(error.message));

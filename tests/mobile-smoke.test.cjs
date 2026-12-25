@@ -1,4 +1,7 @@
-const { chromium } = require("playwright");
+const playwright = require("playwright");
+// PW_BROWSER=webkit runs the same flow on the Safari engine (iPhone).
+const BROWSER = process.env.PW_BROWSER === "webkit" ? "webkit" : "chromium";
+const engine = playwright[BROWSER];
 const assert = require("node:assert/strict");
 
 (async () => {
@@ -9,9 +12,9 @@ const assert = require("node:assert/strict");
       error => { clearTimeout(timer); reject(error); },
     );
   });
-  console.log("mobile-smoke: launching Chromium");
-  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, "Chromium launch");
-  console.log("mobile-smoke: Chromium launched");
+  console.log(`mobile-smoke: launching ${BROWSER}`);
+  const browser = await withTimeout(engine.launch({ headless: true, ...(BROWSER === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, `${BROWSER} launch`);
+  console.log(`mobile-smoke: ${BROWSER} launched`);
   const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
