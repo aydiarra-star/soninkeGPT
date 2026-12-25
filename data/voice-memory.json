@@ -39008,12 +39008,6 @@
       "url": "audio/generated/7e1bdf6781cb46e962c92962.wav"
     },
     {
-      "text": "jigijapa",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "bégayer",
-      "url": "audio/generated/21af1fd379960ae8736a6cd2.wav"
-    },
-    {
       "text": "jigijapaana",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "bègue",
@@ -39426,12 +39420,6 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "précis",
       "url": "audio/generated/251ea7c6ece54a93b9ccfbe6.wav"
-    },
-    {
-      "text": "jonko",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "prix, valeur",
-      "url": "audio/generated/9c42bb6759149a5b2de6ea25.wav"
     },
     {
       "text": "jonkonme",
@@ -39932,12 +39920,6 @@
       "url": "audio/generated/a9f395624a8d681e1acdcd79.wav"
     },
     {
-      "text": "Kaaduuro",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Zéro",
-      "url": "audio/generated/178ce4be92215d591635bd38.wav"
-    },
-    {
       "text": "kaafa",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "sabre, épée",
@@ -40080,12 +40062,6 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "miracle, mystère",
       "url": "audio/generated/7479b49baf5fb376f11da320.wav"
-    },
-    {
-      "text": "kaawandi",
-      "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
-      "francais": "sécher / faire étonner qqn",
-      "url": "audio/generated/b6de1b9638e6e28c28ae010c.wav"
     },
     {
       "text": "Kaawatonbe",
@@ -43256,12 +43232,6 @@
       "url": "audio/generated/831cd26ccf383a471681ffd3.wav"
     },
     {
-      "text": "laaraasi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "siège, thrône",
-      "url": "audio/generated/0c85ecdebe75e586c953a83f.wav"
-    },
-    {
       "text": "laarumalace",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "repas traditionnel",
@@ -43368,12 +43338,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "aube, aurore / prière du matin",
       "url": "audio/generated/9d6e219e7ffe108b7fc0bfac.wav"
-    },
-    {
-      "text": "lafi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "vouloir / auxiliaire qui indique la modalité désirative: avoir envie, besoin / l'envie",
-      "url": "audio/generated/25c1e5b10ec4b5adfa0cabcc.wav"
     },
     {
       "text": "lagaane",
@@ -43634,12 +43598,6 @@
       "url": "audio/generated/08e9c2c27efa9a9b868debdd.wav"
     },
     {
-      "text": "lasame",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être étonné, se faire du souci",
-      "url": "audio/generated/c8aa16e4bba73e7f388ace6e.wav"
-    },
-    {
       "text": "lasawu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "conserver, garder",
@@ -43668,12 +43626,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "organes génitaux",
       "url": "audio/generated/0b5f3868d270c6d591775b65.wav"
-    },
-    {
-      "text": "laxa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "bouche",
-      "url": "audio/generated/ccfb11c07a8d0bb9b5f4b6fb.wav"
     },
     {
       "text": "laxaasara salle",
@@ -43740,12 +43692,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "indiscrétion",
       "url": "audio/generated/5def30e0cccab2eb58fefc8c.wav"
-    },
-    {
-      "text": "laxante",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bavard, qui ne peut pas garder de secrets",
-      "url": "audio/generated/9c2c95bbb82ea07a8c5f5e43.wav"
     },
     {
       "text": "laxarabugundi",
@@ -43838,12 +43784,6 @@
       "url": "audio/generated/d57495e063f38a9ac2b02f3e.wav"
     },
     {
-      "text": "leela",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "retarder",
-      "url": "audio/generated/23e8cc9b2e9cefca7fa78472.wav"
-    },
-    {
       "text": "leelaane",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -43866,12 +43806,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "poupée faite avec un os",
       "url": "audio/generated/2f4494a1ec0ddced117266e8.wav"
-    },
-    {
-      "text": "leele",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "être en retard, tarder",
-      "url": "audio/generated/a591c89a22867140b3cfa818.wav"
     },
     {
       "text": "leeni",
@@ -43946,12 +43880,6 @@
       "url": "audio/generated/d2099879b5ab290e96b98a4a.wav"
     },
     {
-      "text": "lege",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "s'allumer",
-      "url": "audio/generated/272207e6e49a41a76d656e6f.wav"
-    },
-    {
       "text": "legelekke",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être agité par le vent / battre des ailes sur place",
@@ -44010,12 +43938,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "travail, marché d'une après-midi",
       "url": "audio/generated/9788b82e3609c964dca0c665.wav"
-    },
-    {
-      "text": "lelle",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "après-midi",
-      "url": "audio/generated/fa3a9b2848d8ab0bcb063841.wav"
     },
     {
       "text": "lelle / nelle",
@@ -44196,12 +44118,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "ensemble de gens ayant des activités ou des liens communs",
       "url": "audio/generated/8f232db82cd434a07a0ad56c.wav"
-    },
-    {
-      "text": "lenge",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "grue",
-      "url": "audio/generated/9d14a70e4ac7ac424dfc4b99.wav"
     },
     {
       "text": "lengeta",
@@ -44468,12 +44384,6 @@
       "url": "audio/generated/f78ed47479a94e8434f6dd37.wav"
     },
     {
-      "text": "lila",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "faire paître un animal",
-      "url": "audio/generated/e6ae6e617178aca2cc02db3a.wav"
-    },
-    {
       "text": "lilanŋe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "clochettes accrochées à une longue corde pour chasser les prédateurs",
@@ -44720,12 +44630,6 @@
       "url": "audio/generated/47b1bc2364fdc0a3c3ff9355.wav"
     },
     {
-      "text": "loxo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "prêter, emprunter",
-      "url": "audio/generated/ee2c2427c1dc03d029319724.wav"
-    },
-    {
       "text": "loxoma",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -44934,12 +44838,6 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "particule devant b, f, m",
       "url": "audio/generated/a4c7fd7f94be16fe20909d21.wav"
-    },
-    {
-      "text": "Ma",
-      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
-      "francais": "auxiliaire négatif de l'accompli dans les énoncés intransitifs / auxiliaire négatif de l'accompli dans les énoncés transitifs",
-      "url": "audio/generated/1bb657fb6ef260367e99c737.wav"
     },
     {
       "text": "Ma jam",
@@ -45374,12 +45272,6 @@
       "url": "audio/generated/b9811ec5a22f3a21b0a8073f.wav"
     },
     {
-      "text": "mange",
-      "source": "data/candidates/lot-referent-2026-12-18.csv",
-      "francais": "aristocrate guerrier ; juriste traditionnel",
-      "url": "audio/generated/9c6652beb0a2a5113a7c6234.wav"
-    },
-    {
       "text": "mangesi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "magasin",
@@ -45402,12 +45294,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Courtisans, guerriers, confidents des princes",
       "url": "audio/generated/1455009e67a219b2bed7d3b1.wav"
-    },
-    {
-      "text": "mani",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "quel(le) / quoi?",
-      "url": "audio/generated/f61622fdc7ab3ac33b32335b.wav"
     },
     {
       "text": "Mani sabuda an ga sooninkan xannen xaranŋa?",
@@ -45548,12 +45434,6 @@
       "url": "audio/generated/b5e139866952ba50132ace4c.wav"
     },
     {
-      "text": "mara",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Grenier",
-      "url": "audio/generated/c8b6c061e8591dfeaabefdba.wav"
-    },
-    {
       "text": "maraana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "gardien",
@@ -45608,12 +45488,6 @@
       "url": "audio/generated/06ebbb1951ef48e20c1cac88.wav"
     },
     {
-      "text": "marante",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bien éduqué",
-      "url": "audio/generated/ad61662166982a1f00058048.wav"
-    },
-    {
       "text": "marasa",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "combler, bien traiter, ménager / tromper",
@@ -45624,12 +45498,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "collier de perles rouges",
       "url": "audio/generated/f63ec557dad1935f0f13bafa.wav"
-    },
-    {
-      "text": "maraxe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "tuyau de forge",
-      "url": "audio/generated/c09b09f1aae3a370852d0429.wav"
     },
     {
       "text": "mare",
@@ -45716,12 +45584,6 @@
       "url": "audio/generated/ad46aada9c317d80d670d3d8.wav"
     },
     {
-      "text": "maxa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "auxiliaire négatif du subjonctif / auxiliaire négatif de l'impératif / 'ne plus continuer à faire...' Auxiliaire qui marque la cessation d'une action, d'un état",
-      "url": "audio/generated/10be13383b1a3ef912c59020.wav"
-    },
-    {
       "text": "Maxa an kittidun ñexen wara ti an taadun ñexe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ne lâche pas le poisson que tu tiens dans la main pour celui que tu as sous le pied",
@@ -45786,12 +45648,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Ne dis pas ta vérité à ta belle-mère tant que ta fiancée ne sera pas chez toi",
       "url": "audio/generated/fa59b18133e4e2f3b0722685.wav"
-    },
-    {
-      "text": "maxabogunte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "suffixe dérivationnel",
-      "url": "audio/generated/e8a826771c353d63f23da75a.wav"
     },
     {
       "text": "maxafaga",
@@ -45962,12 +45818,6 @@
       "url": "audio/generated/a63d5ed6cd91f28df5ce634d.wav"
     },
     {
-      "text": "me",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "pronom réciproque / comme, semblable, ensemble, mutuel, pareil",
-      "url": "audio/generated/2744ccd10c7533bd736ad890.wav"
-    },
-    {
       "text": "Me danpunden ni farun ya jikku yi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Ce sont les ânes qui se donnent des coups de pieds",
@@ -46082,12 +45932,6 @@
       "url": "audio/generated/fe543d53f9743d75df3c61a9.wav"
     },
     {
-      "text": "menaaxe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "brouillard",
-      "url": "audio/generated/604fcd50622e646092fb4fa2.wav"
-    },
-    {
       "text": "mendu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "quel",
@@ -46104,12 +45948,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7c8e4ae4f506fd7dd535f45c.wav"
-    },
-    {
-      "text": "Menjanne",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Ami",
-      "url": "audio/generated/c0d268ad1f31b2d22dd6ec33.wav"
     },
     {
       "text": "menjanŋaaxu",
@@ -46248,12 +46086,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "réunion",
       "url": "audio/generated/0255e038c790280467b29280.wav"
-    },
-    {
-      "text": "mexe",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Fer",
-      "url": "audio/generated/80a87d228cd67d4c73196cc5.wav"
     },
     {
       "text": "mexellen",
@@ -46460,12 +46292,6 @@
       "url": "audio/generated/e0ef9b28aa8d19593d75939d.wav"
     },
     {
-      "text": "minna",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "où ?",
-      "url": "audio/generated/9573111bb29c540c5102f9d4.wav"
-    },
-    {
       "text": "minnaano",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "moustache",
@@ -46488,18 +46314,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tisserand",
       "url": "audio/generated/6d199bb9a3bbf1dba6365484.wav"
-    },
-    {
-      "text": "mirangikke",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "abri du tisserand",
-      "url": "audio/generated/11a5ffec4f994c2b47b33fcf.wav"
-    },
-    {
-      "text": "miranyokku",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "outils du tisserand, métier à tisser",
-      "url": "audio/generated/6bb3c05c0273b184c5371b9e.wav"
     },
     {
       "text": "miri",
@@ -46856,12 +46670,6 @@
       "url": "audio/generated/64c15e2b746d0a8d747766f0.wav"
     },
     {
-      "text": "moro",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "interjection : c'est faux ! mensonge !",
-      "url": "audio/generated/dd4f2f67b0474ad90174aa2b.wav"
-    },
-    {
       "text": "moroga",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "faire des boulettes avec les mains",
@@ -46958,12 +46766,6 @@
       "url": "audio/generated/0eaaa98aea1f2fe5bc8201eb.wav"
     },
     {
-      "text": "moxonsirondi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se préparer / préparer",
-      "url": "audio/generated/5d6186823b3cc0a5944618f3.wav"
-    },
-    {
       "text": "moxotakonŋe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "récit",
@@ -47024,12 +46826,6 @@
       "url": "audio/generated/f030cbb79eaa46b4e63b10b4.wav"
     },
     {
-      "text": "mukke",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "visiteur, étranger",
-      "url": "audio/generated/309a934a209c10f600834d2a.wav"
-    },
-    {
       "text": "mukku",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "jamais ! interjection de négation",
@@ -47058,12 +46854,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/d7fadf9f3c25ac26cec06404.wav"
-    },
-    {
-      "text": "mulla",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "aimer, désirer, vouloir / Verbe qui code la modalité de manipulation, et qui prend des complétives",
-      "url": "audio/generated/e32b2ba4125f8c6e23399fe3.wav"
     },
     {
       "text": "mulle",
@@ -47204,12 +46994,6 @@
       "url": "audio/generated/c90254535a54590ba3e3b630.wav"
     },
     {
-      "text": "muno",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "animal aquatique",
-      "url": "audio/generated/d99ce9db1819959c8e514f95.wav"
-    },
-    {
       "text": "muntunqulu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "amorphe",
@@ -47246,34 +47030,10 @@
       "url": "audio/generated/b558ef32638093dcb6d8c8a0.wav"
     },
     {
-      "text": "muqe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "en cachette",
-      "url": "audio/generated/95f5cfdbcb29ca5f936dc763.wav"
-    },
-    {
-      "text": "muqu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "babouche",
-      "url": "audio/generated/ae64c8d4a26ac1e349b475a7.wav"
-    },
-    {
-      "text": "muqumuqe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "jeux de se cacher (cache-cache)",
-      "url": "audio/generated/1055ef1a34953b945f970f21.wav"
-    },
-    {
       "text": "mura",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "satisfaire",
       "url": "audio/generated/850fd9a19c6dfcb152fe95dc.wav"
-    },
-    {
-      "text": "murandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "refroidir",
-      "url": "audio/generated/d4a7f56eb461da8a4dc791ef.wav"
     },
     {
       "text": "mure",
@@ -47504,12 +47264,6 @@
       "url": "audio/generated/83b488240183c4f00ab9b2f6.wav"
     },
     {
-      "text": "muuti",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "couper en grand morceau / être courbaturé / courbature",
-      "url": "audio/generated/310b1bb50b1faa941823c891.wav"
-    },
-    {
       "text": "muutindi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "donner une courbature",
@@ -47610,12 +47364,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "mur, cloison",
       "url": "audio/generated/ea7e60086e0ebfec98dd79cc.wav"
-    },
-    {
-      "text": "n",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "pronom personnel de la première personne du singulier aux cas sujet, objet, circonstant : je, me, moi / mon, ma / pronom possessif de la première personne du singulier",
-      "url": "audio/generated/1b16b1df538ba12dc3f97edb.wav"
     },
     {
       "text": "N bakka Moritani n ya",
@@ -48134,12 +47882,6 @@
       "url": "audio/generated/8152487c2fe33b6283648b66.wav"
     },
     {
-      "text": "na",
-      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
-      "francais": "Auxiliaire qui code l'aspect imperfectif (de l'habituel, du prospectif et d'une vérité générale) pour les phrases transitives où un des constituants est focalisé ou bien il y a de l'interrogation partielle, ce qui n'est pas permis avec wá (Diagana 1994:73) / copule de location ou d'identification",
-      "url": "audio/generated/3d9fc4bde7ceef058d65b001.wav"
-    },
-    {
       "text": "Na Alla toxo kanmu, Jeriniten lenmen n'ta sokkinxayen yigana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Tant que Dieu demeurera au ciel, le lionceau ne mangera pas de l'herbe",
@@ -48224,12 +47966,6 @@
       "url": "audio/generated/253e72470e7b6a6b6e99a3f5.wav"
     },
     {
-      "text": "naate",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lambourde, bois de charpente",
-      "url": "audio/generated/5bb4c42e48aa543b35c64c71.wav"
-    },
-    {
       "text": "naaxo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "jardin",
@@ -48282,12 +48018,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "hypocrite / rapporteur, indiscret, délateur",
       "url": "audio/generated/c87c54a342cdcb253f996a2e.wav"
-    },
-    {
-      "text": "nafe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "sac de peau, outre",
-      "url": "audio/generated/6462d1cd03875e950bc46d2e.wav"
     },
     {
       "text": "nafe3 (+ sans FR: nafe2)",
@@ -48366,12 +48096,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "banane",
       "url": "audio/generated/530b0e35d3d57c8a8e1fce28.wav"
-    },
-    {
-      "text": "nan",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "modalité injonctif",
-      "url": "audio/generated/9b2d5b4678781e53038e91ea.wav"
     },
     {
       "text": "Nan da sugon takki",
@@ -48632,22 +48356,10 @@
       "url": "audio/generated/1f1a4d92af8fbe2e099df1ef.wav"
     },
     {
-      "text": "nda",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "auxiliaire verbal de la modalité hypothétique équivalent à ga na",
-      "url": "audio/generated/37242106bee67850080d4856.wav"
-    },
-    {
       "text": "nduundo",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Premiers vents annonçant l'hivernage",
       "url": "audio/generated/ac0f15a63df2762b6bcfc017.wav"
-    },
-    {
-      "text": "ne",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "chez, vers",
-      "url": "audio/generated/cb58e4600bf0142cbe4ad513.wav"
     },
     {
       "text": "neega",
@@ -48758,12 +48470,6 @@
       "url": "audio/generated/f31d6a8e61ecc4b4b8452fe9.wav"
     },
     {
-      "text": "nete",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "variété de fruit jaune",
-      "url": "audio/generated/4043f226feeab3c12528e302.wav"
-    },
-    {
       "text": "newo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être facile, être léger",
@@ -48800,22 +48506,10 @@
       "url": "audio/generated/8ef2759eb20ac499c4f9e10d.wav"
     },
     {
-      "text": "neye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "facile, léger",
-      "url": "audio/generated/8dce7b7b5f464172a0e9955f.wav"
-    },
-    {
       "text": "ngoyo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "aubergine amèr",
       "url": "audio/generated/22e9182183bd01db3ec97acb.wav"
-    },
-    {
-      "text": "ni",
-      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
-      "francais": "copule équatif",
-      "url": "audio/generated/4db03a277cfb9ef4c68b4c97.wav"
     },
     {
       "text": "ni barka",
@@ -48938,12 +48632,6 @@
       "url": "audio/generated/575df6c1f58e4087e4ebcec1.wav"
     },
     {
-      "text": "noone",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "vingt muude",
-      "url": "audio/generated/1b27cf60245964a7e5a7ce09.wav"
-    },
-    {
       "text": "nooninte",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "personne qui a de mauvais traits physiques",
@@ -49038,18 +48726,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Novembre",
       "url": "audio/generated/eb0591f634713c931c6b2827.wav"
-    },
-    {
-      "text": "noxo",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "ventre, intérieur, intestins / dedans",
-      "url": "audio/generated/254d63ac58a68b2410b38976.wav"
-    },
-    {
-      "text": "nta",
-      "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
-      "francais": "Auxiliaire qui code l'aspect imperfectif négatif de l'habituel, du prospectif, et d'une vérité générale (Diagana 1994:75) / auxiliaire qui code la modalité optative négative / auxiliaire de certaines phrases subordonnées qui indiquent la fin d'une action / auxiliaire qui code l'état négatif",
-      "url": "audio/generated/e7fba97f77f4e818ebf6de9b.wav"
     },
     {
       "text": "ntaxa",
@@ -49224,12 +48900,6 @@
       "source": "data/reports/audit-l-y-expressions-2026-10-25.csv",
       "francais": "suffixe verbale",
       "url": "audio/generated/89aa21750968bb8c5ea3bb22.wav"
-    },
-    {
-      "text": "nxa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mais",
-      "url": "audio/generated/9b410183ec8c896903e78b31.wav"
     },
     {
       "text": "nyaxamen salle",
@@ -49526,12 +49196,6 @@
       "url": "audio/generated/d74ff4664d5ed01e426fd5ef.wav"
     },
     {
-      "text": "Orege",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Thé",
-      "url": "audio/generated/e3bdbca8bcb6d529a00552d2.wav"
-    },
-    {
       "text": "oyi waxati",
       "source": "data/source/definitions-redigees.csv",
       "francais": "au revoir",
@@ -49754,12 +49418,6 @@
       "url": "audio/generated/6fa307b613fe1fed1b27255b.wav"
     },
     {
-      "text": "piite",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "ruer (âne)",
-      "url": "audio/generated/cbc575aea456fa6bf8f2c185.wav"
-    },
-    {
       "text": "piixi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "insulter par un bruit de succion",
@@ -49878,18 +49536,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "poêle à frire",
       "url": "audio/generated/19a4fd589630c0cd9622d4fe.wav"
-    },
-    {
-      "text": "poore",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lance-pierres, fronde",
-      "url": "audio/generated/90dd3bcbb617f6af83a12c5a.wav"
-    },
-    {
-      "text": "poqe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "rabougrir",
-      "url": "audio/generated/9c31814424b1de3296ff5c2b.wav"
     },
     {
       "text": "posine",
@@ -50114,12 +49760,6 @@
       "url": "audio/generated/2baf7f6eb8d0dded95fcb36f.wav"
     },
     {
-      "text": "ra wa a yi",
-      "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
-      "francais": "pouvoir, savoir / auxiliaire verbale qui \"...indique la modalité epistimique de l'habilité et de la connaissance à faire l'action qu'il qualifie\" (Diagana 1994:96-97)",
-      "url": "audio/generated/f69b565565787bfbb0a30928.wav"
-    },
-    {
       "text": "rabatasi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pleine lune: le 14ième ou 15ième jour après la nouvelle lune",
@@ -50270,12 +49910,6 @@
       "url": "audio/generated/ac1beee5266371fe98df3c8f.wav"
     },
     {
-      "text": "riibayigaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "trompeur, se nourrir du faut profit, acteur",
-      "url": "audio/generated/97f8f4d70a54d7439d96c89c.wav"
-    },
-    {
       "text": "riiti",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -50292,12 +49926,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "raison, motif",
       "url": "audio/generated/5bb3182c5eef62a098d055dd.wav"
-    },
-    {
-      "text": "roxe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "petit, faible / être humilié",
-      "url": "audio/generated/81a04c5b663f12b5ea34b8a6.wav"
     },
     {
       "text": "roxonde",
@@ -50358,12 +49986,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "marmite",
       "url": "audio/generated/7ab4312a263294bc2c7bf435.wav"
-    },
-    {
-      "text": "saabu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "la magie, la connaissance occulte, le sort",
-      "url": "audio/generated/68c620114630cb9009e13ff9.wav"
     },
     {
       "text": "saabuda",
@@ -50474,12 +50096,6 @@
       "url": "audio/generated/da2f17e5ea51140aac231dc7.wav"
     },
     {
-      "text": "saage",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "revenir, retourner, recommencer / être décédé / encore",
-      "url": "audio/generated/d2cc274b1d74846ce658ed9f.wav"
-    },
-    {
       "text": "saagira",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "entretenir, prendre soin de",
@@ -50508,12 +50124,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "courage",
       "url": "audio/generated/d5cbe4d09e2694307213c791.wav"
-    },
-    {
-      "text": "saahinte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "brave, vaillant, courageux",
-      "url": "audio/generated/6ed9fe2f5f2366d5c3949233.wav"
     },
     {
       "text": "saahu",
@@ -50582,12 +50192,6 @@
       "url": "audio/generated/d20456b2e4c991b02947eeb2.wav"
     },
     {
-      "text": "saame",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "riz au gras",
-      "url": "audio/generated/a9e338ca3fbde14c6253290d.wav"
-    },
-    {
       "text": "Saami",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "Sem",
@@ -50610,18 +50214,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pleurer (terme poli)",
       "url": "audio/generated/d524e43e488d302695e4b09c.wav"
-    },
-    {
-      "text": "saane",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "étoile / oeil",
-      "url": "audio/generated/7b63a5dd87b3ae69f4980891.wav"
-    },
-    {
-      "text": "saara",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "accoucher de, enfanter",
-      "url": "audio/generated/c4586a06b19a90804d3cb2fa.wav"
     },
     {
       "text": "Saara nta ɲeqe i ren watunten di",
@@ -50700,12 +50292,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "mère (qui a mis au monde)",
       "url": "audio/generated/8c9762841f586a717048cfaf.wav"
-    },
-    {
-      "text": "saaxo",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "flamant, héron",
-      "url": "audio/generated/1877df33695990903a01446b.wav"
     },
     {
       "text": "Saaxo da i lenyaxare tunsi i kan di",
@@ -50924,22 +50510,10 @@
       "url": "audio/generated/0348c76428666c1631905c2f.wav"
     },
     {
-      "text": "safindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mouiller / baptiser?",
-      "url": "audio/generated/f57cd51b0689961d92466eb4.wav"
-    },
-    {
       "text": "safurulayi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "exclamation de tort: je me suis trompé",
       "url": "audio/generated/4cae987b181030181d4f5db5.wav"
-    },
-    {
-      "text": "saga",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "défricher, couper, taillader / plaire, choisir",
-      "url": "audio/generated/936fccfc8fe9a540965b08e3.wav"
     },
     {
       "text": "sagaade",
@@ -50984,22 +50558,10 @@
       "url": "audio/generated/06a358bc7b646534a0462026.wav"
     },
     {
-      "text": "sagara",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "ramasser, trouver",
-      "url": "audio/generated/707c7f16232ecae5ad0cb1ee.wav"
-    },
-    {
       "text": "sagarame",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/32968f325ae461b2bc11d293.wav"
-    },
-    {
-      "text": "sagata",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "rejoindre quelqu'un",
-      "url": "audio/generated/6357cbf6234194ac769afedc.wav"
     },
     {
       "text": "sagaɲanŋe",
@@ -51024,12 +50586,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "désir, souhait, choix",
       "url": "audio/generated/a07ce972a6f7c3821cec9ec8.wav"
-    },
-    {
-      "text": "saha",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "guérir, retrouver sa santé / santé",
-      "url": "audio/generated/165ce3c27abcf7235ca7e9d5.wav"
     },
     {
       "text": "sahaaba",
@@ -51096,12 +50652,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/4be340554a4077c494c4933b.wav"
-    },
-    {
-      "text": "sakkati",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "surtout que, au lieu de, alors que, à plus forte raison que",
-      "url": "audio/generated/45de3604f6b6a6fc1f465cf9.wav"
     },
     {
       "text": "sakke",
@@ -51204,12 +50754,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Prière du jour (midi)",
       "url": "audio/generated/a76f3d13704ef616b3b5167c.wav"
-    },
-    {
-      "text": "sallifana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "première prière, prière de l'aprés-midi",
-      "url": "audio/generated/9ad7a55c032d585e1bd8114c.wav"
     },
     {
       "text": "sallinbeelo",
@@ -51362,12 +50906,6 @@
       "url": "audio/generated/7b50943dab3f7f92f4120ca9.wav"
     },
     {
-      "text": "Sanba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "nom propre masculin",
-      "url": "audio/generated/ce5e692ea254ba0eceb7bfc6.wav"
-    },
-    {
       "text": "Sanba da ke kitaabe xara daaru",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Samba a lu ce livre hier",
@@ -51476,12 +51014,6 @@
       "url": "audio/generated/0b287bc211c65221a3ba83f2.wav"
     },
     {
-      "text": "sape",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "promettre, jurer",
-      "url": "audio/generated/1de943598cefc0d82511294c.wav"
-    },
-    {
       "text": "sapi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "crépir / s'attraper, s'accrocher à la lutte / embrasser",
@@ -51518,12 +51050,6 @@
       "url": "audio/generated/1b300effed7dc31b1f8b04cf.wav"
     },
     {
-      "text": "saqa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "coucher",
-      "url": "audio/generated/4cda0459b438a1e716e3c968.wav"
-    },
-    {
       "text": "saqalenmaaxu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "relations sexuelles",
@@ -51534,12 +51060,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "union charnelle des époux / consommer le mariage",
       "url": "audio/generated/744431d48a65896e0e5cf393.wav"
-    },
-    {
-      "text": "sara",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "avaler de travers",
-      "url": "audio/generated/3a6d64c24cf80b69ccda3765.wav"
     },
     {
       "text": "sarafate",
@@ -51594,12 +51114,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "se mettre d'accord, faire un accord, convenir / condition, délai",
       "url": "audio/generated/b2341a82ed7c6a4a97aa501a.wav"
-    },
-    {
-      "text": "sare",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "demander une permission ou autorisation, avertir / saluer en partant",
-      "url": "audio/generated/9b2389f06978fe3ef6dd57f8.wav"
     },
     {
       "text": "sareti",
@@ -51692,12 +51206,6 @@
       "url": "audio/generated/dc0f22162ec37a71fc248c07.wav"
     },
     {
-      "text": "saxaade",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Houe à semer (ancienne)",
-      "url": "audio/generated/4bff487cdbfe9f3dddd4109b.wav"
-    },
-    {
       "text": "saxabanxotte",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cote",
@@ -51740,12 +51248,6 @@
       "url": "audio/generated/511523f385fba72a3d4c8ab4.wav"
     },
     {
-      "text": "saxanjanme",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "cigogne, marabout (oiseau)",
-      "url": "audio/generated/87998cb2c59a1a754013257a.wav"
-    },
-    {
       "text": "saxanjinme",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -51774,12 +51276,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "homme de confiance",
       "url": "audio/generated/35e8e15024dddbb859a0e742.wav"
-    },
-    {
-      "text": "saxu",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "croire, faire confiance à, confier",
-      "url": "audio/generated/d260c75052f61524e2b6fa12.wav"
     },
     {
       "text": "saxufo",
@@ -51818,18 +51314,6 @@
       "url": "audio/generated/d2f9c6af77e87ef2fd53f356.wav"
     },
     {
-      "text": "saye",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "variété d'acacia",
-      "url": "audio/generated/b08bc95d9fb260ff2981fc11.wav"
-    },
-    {
-      "text": "sayi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "ictère, hépatite, jaunisse",
-      "url": "audio/generated/18d4d4d979209f3c48ef905e.wav"
-    },
-    {
       "text": "sayinde",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "étalon",
@@ -51858,12 +51342,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/059a2a50d66c5845e851738e.wav"
-    },
-    {
-      "text": "saŋa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "mode, succès",
-      "url": "audio/generated/abc084d53547a84e769bfdc9.wav"
     },
     {
       "text": "saŋakareye",
@@ -51954,12 +51432,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "vice-roi, ambassadeur, représentant",
       "url": "audio/generated/6aac548e0435a288fab5f3ec.wav"
-    },
-    {
-      "text": "seegi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "huit (numéro cardinal)",
-      "url": "audio/generated/56bb9ecdcc2fb5d77764605c.wav"
     },
     {
       "text": "seegi seegu",
@@ -52292,12 +51764,6 @@
       "url": "audio/generated/d3f711ef4de8ebb0a0b9e2d2.wav"
     },
     {
-      "text": "sella",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "balayer qqch / demander à quelqu'un des cadeaux lors d'une fête",
-      "url": "audio/generated/27ce135e3b780a2fd22737bd.wav"
-    },
-    {
       "text": "sellaade",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "variété d'arbre",
@@ -52308,12 +51774,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "balayer / dehors",
       "url": "audio/generated/425e0fdb61889c591389672a.wav"
-    },
-    {
-      "text": "selle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être guéri, être en bonne santé",
-      "url": "audio/generated/d2392a152040a57396d1228f.wav"
     },
     {
       "text": "selleqe",
@@ -52352,18 +51812,6 @@
       "url": "audio/generated/0ae046afe171bf81e8043ca6.wav"
     },
     {
-      "text": "senba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "moelle",
-      "url": "audio/generated/ebd8bb08b213386dc7cde43c.wav"
-    },
-    {
-      "text": "senbe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "écarter",
-      "url": "audio/generated/8c5c00e9d208f30636c6540c.wav"
-    },
-    {
       "text": "Senbe sesin ŋa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Adosse-toi à la chaise",
@@ -52386,12 +51834,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "Élision",
       "url": "audio/generated/a8e29cf6c9f18c39e0f6d526.wav"
-    },
-    {
-      "text": "senbendi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "renforcer",
-      "url": "audio/generated/6d5b5ded111f5017bb69d753.wav"
     },
     {
       "text": "senbente",
@@ -52628,12 +52070,6 @@
       "url": "audio/generated/1ebd2d6c6cbb719f38998321.wav"
     },
     {
-      "text": "sesi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "chaise",
-      "url": "audio/generated/6a5dbe83ea4d6a6c3ea3aa49.wav"
-    },
-    {
       "text": "Seta mali Maaro tefunun ŋa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Seta s'est accrochée aux chaussures de Maaro",
@@ -52700,12 +52136,6 @@
       "url": "audio/generated/43640fc0638c0df45e515cab.wav"
     },
     {
-      "text": "seye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "moyen, pouvoir, capacité",
-      "url": "audio/generated/d06c3007525bf1a606e281a5.wav"
-    },
-    {
       "text": "seyenge",
       "source": "data/source/definitions-redigees.csv",
       "francais": "sable",
@@ -52728,12 +52158,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "diable, démon, esprit mauvais",
       "url": "audio/generated/b88ce33959b71bb1c2d74e0e.wav"
-    },
-    {
-      "text": "siba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "chien de chasse à poil rougeâtre et à longue queue",
-      "url": "audio/generated/ff2696ec7d257f9b72951a00.wav"
     },
     {
       "text": "sibiri",
@@ -52770,12 +52194,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cigarette",
       "url": "audio/generated/6fca1471442c6860407f2ff6.wav"
-    },
-    {
-      "text": "sige",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "passer par l'eau sans nager",
-      "url": "audio/generated/68fa3aea71d8f383d4883282.wav"
     },
     {
       "text": "sigi / sikki",
@@ -52862,12 +52280,6 @@
       "url": "audio/generated/85c00ba041e32237adafd889.wav"
     },
     {
-      "text": "siine",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Année",
-      "url": "audio/generated/9d4f5abe8c2e14d9dc6ea99b.wav"
-    },
-    {
       "text": "siine dinmanu",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Le calendrier (moments de l'année)",
@@ -52944,12 +52356,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Troisième sarclage",
       "url": "audio/generated/36430045c0b0b2b75f523e3e.wav"
-    },
-    {
-      "text": "sikka",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "douter / le doute",
-      "url": "audio/generated/7a7128c19c609494317b7ffe.wav"
     },
     {
       "text": "sikkaana",
@@ -53156,12 +52562,6 @@
       "url": "audio/generated/63f5037f418982dd96e5431a.wav"
     },
     {
-      "text": "sinme",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "tabac",
-      "url": "audio/generated/be846cb4899d46a01c0fdfb8.wav"
-    },
-    {
       "text": "sinmeye",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pensée, conscience",
@@ -53202,12 +52602,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "vendre du lait",
       "url": "audio/generated/1c8de30650bdd6091fe2ec40.wav"
-    },
-    {
-      "text": "sira",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "première fille",
-      "url": "audio/generated/1fc383e69f933df51411a7ca.wav"
     },
     {
       "text": "Sira ntaxa maaro sorono",
@@ -53252,22 +52646,10 @@
       "url": "audio/generated/500112ea6fb35c0e5d58443d.wav"
     },
     {
-      "text": "siri",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bien / auxiliaire verbale qui, quand il est associé avec les auxiliaires nan et nta, exprime la modalité déontique injonctive - \"devoir faire X\"",
-      "url": "audio/generated/81ed341348bed14c507f31af.wav"
-    },
-    {
       "text": "sirife",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "couteau à raser, couteau pliant, canif",
       "url": "audio/generated/576d2b64e7cc78026b396021.wav"
-    },
-    {
-      "text": "sirime",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Moustique",
-      "url": "audio/generated/74ec59a12f5c8032fc109c8d.wav"
     },
     {
       "text": "siro",
@@ -53354,12 +52736,6 @@
       "url": "audio/generated/907b1888589ab769e742968d.wav"
     },
     {
-      "text": "siye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "le fait de raser/se raser",
-      "url": "audio/generated/4f46644f777934da04ed5f74.wav"
-    },
-    {
       "text": "siyinde",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cérémonie faite le huitième jour de naissance / baptême",
@@ -53400,12 +52776,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être averti, se méfier, douter, être en alerte, se douter de qqch",
       "url": "audio/generated/b7c5113c4bf3bbc0e4909bba.wav"
-    },
-    {
-      "text": "sobindi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "faire avertir",
-      "url": "audio/generated/38e067196f09053988a73d5c.wav"
     },
     {
       "text": "sodoore",
@@ -53520,12 +52890,6 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "lèvre",
       "url": "audio/generated/a6b46dd0d1ae5e86cbc8f37e.wav"
-    },
-    {
-      "text": "somi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "douter",
-      "url": "audio/generated/2e14f8ded6dbaeebe463f90c.wav"
     },
     {
       "text": "somi3 (+ sans FR: somi2)",
@@ -53852,12 +53216,6 @@
       "url": "audio/generated/e7452e57123d3be33bd11855.wav"
     },
     {
-      "text": "soro",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "cuire (faire), préparer",
-      "url": "audio/generated/07caaa664c07fb42613af7c5.wav"
-    },
-    {
       "text": "Soro beenu ga da waalen wutu Madi-Kaama musundon di, i da muson kita",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Ceux qui ont gagné au prix Madi-Kaama ont été rétribués",
@@ -54038,12 +53396,6 @@
       "url": "audio/generated/cfa96ad85540f31108c0ad40.wav"
     },
     {
-      "text": "soxo",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Fermer à clé",
-      "url": "audio/generated/57b539022bcce26901cde812.wav"
-    },
-    {
       "text": "soxoba",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -54102,18 +53454,6 @@
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/6a577057c83272d71a8fc17d.wav"
-    },
-    {
-      "text": "soxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "aller au lit / coucher (faire), mettre / avoir des rapports sexuels",
-      "url": "audio/generated/e55ba27cf832194846661335.wav"
-    },
-    {
-      "text": "soxuba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "matin",
-      "url": "audio/generated/e7aa3b145ec5d58b9e9f68a8.wav"
     },
     {
       "text": "Soxuba ke fuuren laato keeta katti Bamako yi",
@@ -54500,12 +53840,6 @@
       "url": "audio/generated/939bc69ffec8a9ec64cb9fd1.wav"
     },
     {
-      "text": "sunsi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "accompagner",
-      "url": "audio/generated/bbd4be9d178508a394373b0a.wav"
-    },
-    {
       "text": "sunsu",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "entasser, ramasser la récolte d'arachide dans les champs",
@@ -54602,12 +53936,6 @@
       "url": "audio/generated/959a47675dae4646387fd930.wav"
     },
     {
-      "text": "suude",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "souder",
-      "url": "audio/generated/6d7bcbde20383959d1b53da9.wav"
-    },
-    {
       "text": "suufe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "membre de quelque choses",
@@ -54678,12 +54006,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "nettoyer, essuyer",
       "url": "audio/generated/ea46d99779da2256fe09d069.wav"
-    },
-    {
-      "text": "suure",
-      "source": "data/reports/audit-l-y-mots-2026-10-25.csv",
-      "francais": "être nettoyé",
-      "url": "audio/generated/bb9fbc55093517ef5248a245.wav"
     },
     {
       "text": "Suure da i tubogundi",
@@ -54840,12 +54162,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "colonne vertébrale",
       "url": "audio/generated/f2a6cecab224c8ac78a33f36.wav"
-    },
-    {
-      "text": "ta",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "fois",
-      "url": "audio/generated/76592b9de6d38238a52a3651.wav"
     },
     {
       "text": "ta / taanu",
@@ -55058,12 +54374,6 @@
       "url": "audio/generated/add0b8a89864992ed9ef82f3.wav"
     },
     {
-      "text": "tafe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "chigomier",
-      "url": "audio/generated/8c890d3d801f10f7a894ad19.wav"
-    },
-    {
       "text": "tafi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "attaché (être)",
@@ -55220,12 +54530,6 @@
       "url": "audio/generated/391d07eec7ee5bee544f77d8.wav"
     },
     {
-      "text": "takki",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "jurer, prêter serment",
-      "url": "audio/generated/8707f0d210bd0629a6dcc8d4.wav"
-    },
-    {
       "text": "Takko",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "nom propre féminin",
@@ -55236,12 +54540,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "beignet",
       "url": "audio/generated/c89ac99891d93c57f75ae033.wav"
-    },
-    {
-      "text": "Talaata",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Mardi",
-      "url": "audio/generated/e9059ff769b2e267e76fcb17.wav"
     },
     {
       "text": "talaqe",
@@ -55272,18 +54570,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "transplanter pour combler les espaces vides du champ",
       "url": "audio/generated/ed0ac5b40fb055908f845734.wav"
-    },
-    {
-      "text": "tamanmulle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "tamis fin",
-      "url": "audio/generated/dcad3e21db3080170b9ac3d4.wav"
-    },
-    {
-      "text": "tame",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "tamis",
-      "url": "audio/generated/77cf9a363c0fb1f0b9cc1bfe.wav"
     },
     {
       "text": "tamu",
@@ -55604,12 +54890,6 @@
       "url": "audio/generated/c30e5b3071f29121d4071739.wav"
     },
     {
-      "text": "tanni",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "seulement",
-      "url": "audio/generated/d4bbaa10d9d487493b97e4ad.wav"
-    },
-    {
       "text": "tanpille",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "vingt",
@@ -55694,12 +54974,6 @@
       "url": "audio/generated/9f9e4327126d95c82b0e7596.wav"
     },
     {
-      "text": "tapa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "camarade de classe",
-      "url": "audio/generated/016cf7c62e574148c72fd0ae.wav"
-    },
-    {
       "text": "tapale",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -55746,12 +55020,6 @@
       "source": "data/reports/audit-l-y-expressions-2026-10-25.csv",
       "francais": "Quatrième garçon",
       "url": "audio/generated/5daa1f9d31c8bfa509d891c4.wav"
-    },
-    {
-      "text": "tara",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "lécher",
-      "url": "audio/generated/42570c45c81fdb5d1964f9e7.wav"
     },
     {
       "text": "taradanŋe",
@@ -55836,12 +55104,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/74623742a44c1d31903e5c37.wav"
-    },
-    {
-      "text": "tawe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être présent, assister à",
-      "url": "audio/generated/c931e334b8f341ad1a0a5311.wav"
     },
     {
       "text": "Tawoyi",
@@ -55988,12 +55250,6 @@
       "url": "audio/generated/620f50d46c8fccb0e45827dd.wav"
     },
     {
-      "text": "te",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Champ",
-      "url": "audio/generated/2d6c9a90dd38f6852515274c.wav"
-    },
-    {
       "text": "te-xoore",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Grand champ collectif de la famille étendue",
@@ -56064,12 +55320,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être épais, large",
       "url": "audio/generated/512a691798cb54c7c0a68d9d.wav"
-    },
-    {
-      "text": "tefu",
-      "source": "data/reports/audit-l-y-mots-2026-10-25.csv",
-      "francais": "chaussure",
-      "url": "audio/generated/fb4c4c84ba75fd2d98914631.wav"
     },
     {
       "text": "tegefo",
@@ -56186,12 +55436,6 @@
       "url": "audio/generated/a05b19dbf4def55bcc7e7cdd.wav"
     },
     {
-      "text": "telle",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Aller, avoir l'intention d'aller",
-      "url": "audio/generated/8197726bce69b4fc90d3824c.wav"
-    },
-    {
       "text": "telleqe",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -56252,12 +55496,6 @@
       "url": "audio/generated/8dba32480f5f5ddf29e201f8.wav"
     },
     {
-      "text": "Tenenne",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Lundi",
-      "url": "audio/generated/845cff5bb2d186843ad5e494.wav"
-    },
-    {
       "text": "tenenŋe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "lundi",
@@ -56292,12 +55530,6 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Chaussures",
       "url": "audio/generated/e4a4908d1c68817814c0ac7d.wav"
-    },
-    {
-      "text": "tepu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "chausseurs",
-      "url": "audio/generated/aef195dd003fb28941cd909c.wav"
     },
     {
       "text": "tepulansiye",
@@ -56438,12 +55670,6 @@
       "url": "audio/generated/0fd3b2f3b7ef56cbd3723b3e.wav"
     },
     {
-      "text": "teye",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "la droite",
-      "url": "audio/generated/bd2a1b0dd2d36d50c1a28793.wav"
-    },
-    {
       "text": "teyile",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "gagner, mettre en gage, parier",
@@ -56574,12 +55800,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/bb0860e5b431436585ddf4e2.wav"
-    },
-    {
-      "text": "tigi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "brûler, attacher, coller au fond de la marmite",
-      "url": "audio/generated/ac5555b5bf694c93eda2eac6.wav"
     },
     {
       "text": "tigiti",
@@ -56888,12 +56108,6 @@
       "url": "audio/generated/49a9992c42d52ceae7c18061.wav"
     },
     {
-      "text": "tiŋe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "base, fond, postérieur, derrière (humain) / tronc d'arbre / origine",
-      "url": "audio/generated/dbe0b6d8d7b8b34373f30f0a.wav"
-    },
-    {
       "text": "to",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "péter / pet",
@@ -56972,18 +56186,6 @@
       "url": "audio/generated/1dc933b0d416abd27ee405db.wav"
     },
     {
-      "text": "toloma",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "prendre en gage",
-      "url": "audio/generated/96aec48ad7a051befea0eb63.wav"
-    },
-    {
-      "text": "tolomada",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "gage",
-      "url": "audio/generated/546b593adf96491ab83c4087.wav"
-    },
-    {
       "text": "tolomi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tordre",
@@ -57006,12 +56208,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "point, sommet",
       "url": "audio/generated/17093bffe8ba8a23162fd1cb.wav"
-    },
-    {
-      "text": "tonbonŋe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "ruines d'un village",
-      "url": "audio/generated/21bf9d2503e846838a8d1a66.wav"
     },
     {
       "text": "tonga",
@@ -57042,12 +56238,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être rabougri",
       "url": "audio/generated/8b60f2e3e2f5edc116379a2b.wav"
-    },
-    {
-      "text": "Tonnu",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Vérité",
-      "url": "audio/generated/582fe3a983daa7629618429e.wav"
     },
     {
       "text": "tono",
@@ -57152,12 +56342,6 @@
       "url": "audio/generated/19401d3f0a508b555778b1eb.wav"
     },
     {
-      "text": "toore",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "souffrir",
-      "url": "audio/generated/02bc3949d11bc71a06247249.wav"
-    },
-    {
       "text": "tooxi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "se fâcher, s'énerver",
@@ -57200,12 +56384,6 @@
       "url": "audio/generated/f8c9346759435dd015988bd3.wav"
     },
     {
-      "text": "topa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "variété de pagne indigo, bleu foncé / coudre des noeuds dans le tissu pour le colorer",
-      "url": "audio/generated/7a3bebefab478ca88f88b9e3.wav"
-    },
-    {
       "text": "topoto",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "prendre soin de, soigner",
@@ -57228,12 +56406,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pilier fourchu qui soutient le toit, lambourde",
       "url": "audio/generated/8cbc144dd9cc6587063ba923.wav"
-    },
-    {
-      "text": "toro",
-      "source": "data/reports/audit-l-y-mots-2026-10-25.csv",
-      "francais": "figuier",
-      "url": "audio/generated/6a98d219f7e465f5602b3916.wav"
     },
     {
       "text": "toroma",
@@ -57392,12 +56564,6 @@
       "url": "audio/generated/3d92ff4563b9ac078a865293.wav"
     },
     {
-      "text": "toŋo",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "avoir de la place, être contenu",
-      "url": "audio/generated/35658bf9cac7a5548c8bb9de.wav"
-    },
-    {
       "text": "toŋondi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "fidèle, être",
@@ -57408,12 +56574,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "place",
       "url": "audio/generated/944b463d073e44c635c4051d.wav"
-    },
-    {
-      "text": "tuba",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "expliquer, annoncer, faire connaître",
-      "url": "audio/generated/b5b4051b62fe8a9cb891479f.wav"
     },
     {
       "text": "tubaabu",
@@ -57444,12 +56604,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "inutile, embétant, fatigant",
       "url": "audio/generated/5dedb0e56c92eae3ce100953.wav"
-    },
-    {
-      "text": "tufa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "brique",
-      "url": "audio/generated/823d013f74f50e380e232208.wav"
     },
     {
       "text": "tufi",
@@ -57504,12 +56658,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "plaie, ulcère",
       "url": "audio/generated/6a4b233d2e114fe4a232500c.wav"
-    },
-    {
-      "text": "tugu",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "disposer, préparer, arranger, positionner / se poser (un oiseau), atterrir, placer, déposer",
-      "url": "audio/generated/d914a4af87f6276a7aef2d7d.wav"
     },
     {
       "text": "tuguce",
@@ -57578,12 +56726,6 @@
       "url": "audio/generated/8d96de5c0568fb1d7aca636e.wav"
     },
     {
-      "text": "tukke",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "disposition, préparation",
-      "url": "audio/generated/fdbc661c8902a7ba2df4965a.wav"
-    },
-    {
       "text": "tukku",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tendre un piège",
@@ -57594,12 +56736,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être tressé",
       "url": "audio/generated/04d18b5036dc2dc61dbcbba8.wav"
-    },
-    {
-      "text": "tulle",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Abeille",
-      "url": "audio/generated/b1c4a3477f57f9640e38b77d.wav"
     },
     {
       "text": "tullu",
@@ -57642,12 +56778,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "animal sauvage",
       "url": "audio/generated/3b5d023b68b8c913eb19d73f.wav"
-    },
-    {
-      "text": "tunbaare",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "captive chargée des viles besognes",
-      "url": "audio/generated/afdf2ce242403e408b6b07e0.wav"
     },
     {
       "text": "tunbe",
@@ -57782,22 +56912,10 @@
       "url": "audio/generated/fcc5d0f587eec914573b2aa3.wav"
     },
     {
-      "text": "tuntu",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "souffler, éventer / forge soufflet",
-      "url": "audio/generated/c325c6f7a6b8ac7de1455564.wav"
-    },
-    {
       "text": "tupu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "bourre de fusil",
       "url": "audio/generated/ef7269ecda44f205bfcdbe51.wav"
-    },
-    {
-      "text": "turo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "figue, figuier",
-      "url": "audio/generated/efb93506f20cd8b9a58c67e8.wav"
     },
     {
       "text": "turuki",
@@ -57918,12 +57036,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "chacal",
       "url": "audio/generated/ed103ab43383321842dea1c2.wav"
-    },
-    {
-      "text": "tuure",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Éléphant",
-      "url": "audio/generated/0c9d1c56accdc62b9c491f87.wav"
     },
     {
       "text": "tuuri",
@@ -58190,18 +57302,6 @@
       "url": "audio/generated/65eb8917d8a366b8e19f385d.wav"
     },
     {
-      "text": "waaye",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "boucher",
-      "url": "audio/generated/b2912012d352ff44575db46c.wav"
-    },
-    {
-      "text": "waayi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "nager à la surface",
-      "url": "audio/generated/fdcae55f6c3503d152fbe73d.wav"
-    },
-    {
       "text": "Waayiga",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "patronyme soninké",
@@ -58310,22 +57410,10 @@
       "url": "audio/generated/c3d0f70a3b307e471a87c95d.wav"
     },
     {
-      "text": "walla",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "voir",
-      "url": "audio/generated/81e52dd3212168fba7a00738.wav"
-    },
-    {
       "text": "wallaana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "visionnaire, une personne qui prédit, voyant",
       "url": "audio/generated/c9ca2b0a57f3a857c46a0d7e.wav"
-    },
-    {
-      "text": "Wallahi",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Au nom de Dieu",
-      "url": "audio/generated/89bfae2b7d388d465c9585b7.wav"
     },
     {
       "text": "wallare",
@@ -58338,12 +57426,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tablette, planchette à écrire, ardoise",
       "url": "audio/generated/e337411f9cac641308cd4e31.wav"
-    },
-    {
-      "text": "walle",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "chasse collective, battue, vue",
-      "url": "audio/generated/59c007a2f65a0e3a4fd557b6.wav"
     },
     {
       "text": "walli",
@@ -58412,12 +57494,6 @@
       "url": "audio/generated/87c191534eb8a2567fd2da38.wav"
     },
     {
-      "text": "wanqi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "laver / se laver / lavé, être",
-      "url": "audio/generated/272511d156a0c33eb320f7b7.wav"
-    },
-    {
       "text": "waqaana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "sauteur / mangeur d'âmes, sorcier",
@@ -58478,12 +57554,6 @@
       "url": "audio/generated/be709525d7e56ce812ed9ba6.wav"
     },
     {
-      "text": "ware",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "être laissé, laisser / assumer la responsabilité de qqn",
-      "url": "audio/generated/9a438aa6fc3c51f728e7a795.wav"
-    },
-    {
       "text": "warefo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "objet abandonné, épave",
@@ -58532,12 +57602,6 @@
       "url": "audio/generated/96b53239f561ef5467a4c12f.wav"
     },
     {
-      "text": "warinde",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "le fait de voir",
-      "url": "audio/generated/687118777bc98e31e20f482e.wav"
-    },
-    {
       "text": "waringa",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "troupeau de vaches, moutons, chèvres, lions",
@@ -58548,12 +57612,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cheval à rayures blanches et noires",
       "url": "audio/generated/9b7a990765dcf0ab3e7d502c.wav"
-    },
-    {
-      "text": "wasa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "détacher, démêler, étendre, développer",
-      "url": "audio/generated/010ca0476286e8c4e3d28a18.wav"
     },
     {
       "text": "wasaadu",
@@ -58596,12 +57654,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "conseiller",
       "url": "audio/generated/f5e33862a28cb3fe7e60893e.wav"
-    },
-    {
-      "text": "waso",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "appât de pêche",
-      "url": "audio/generated/db5aa09880f32bfbb0574d36.wav"
     },
     {
       "text": "wasu",
@@ -58652,12 +57704,6 @@
       "url": "audio/generated/4118b8f48f7af93439eebb91.wav"
     },
     {
-      "text": "waxa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "escalader, sauter",
-      "url": "audio/generated/1a7792a5de6c2a5a86f2e50a.wav"
-    },
-    {
       "text": "waxande",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "malle, coffre, caisse",
@@ -58688,18 +57734,6 @@
       "url": "audio/generated/34fe907a00feec5951eb3fca.wav"
     },
     {
-      "text": "waxe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "autre rive",
-      "url": "audio/generated/2912482b269ed1d42d14355a.wav"
-    },
-    {
-      "text": "waxi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "sauter, franchir, escalader",
-      "url": "audio/generated/438865aa8c8c5e7d4562bcf5.wav"
-    },
-    {
       "text": "waxori",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -58710,18 +57744,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "sauter, franchir, traverser",
       "url": "audio/generated/b334a611b2f67fc639573424.wav"
-    },
-    {
-      "text": "waxunde",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "action de sauter",
-      "url": "audio/generated/0ec5a8fe0cfbb10a3b017faf.wav"
-    },
-    {
-      "text": "waxundi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se métamorphoser (sorcier)",
-      "url": "audio/generated/bfb24dd632ae389800a8bc63.wav"
     },
     {
       "text": "wayi",
@@ -58784,12 +57806,6 @@
       "url": "audio/generated/2b84f57972905d04a3c64e71.wav"
     },
     {
-      "text": "Welo",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Bicyclette",
-      "url": "audio/generated/5114019f359cb78d85755e9f.wav"
-    },
-    {
       "text": "wiiri",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "voile de bateau",
@@ -58802,12 +57818,6 @@
       "url": "audio/generated/40af0080a63d7df73ab81c1c.wav"
     },
     {
-      "text": "wo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "conjonction coordonnatrice: par, chaque",
-      "url": "audio/generated/f8f26225fd1d7a1c68981c94.wav"
-    },
-    {
       "text": "woce",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "la monnaie",
@@ -58818,12 +57828,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "faire de la monnaie, changer la monnaie",
       "url": "audio/generated/e83f022e7331644fb4ef9b68.wav"
-    },
-    {
-      "text": "woli",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "jeu qui se joue avec une planchette de douze trous et des cailloux",
-      "url": "audio/generated/34adaa2785b0471b28411204.wav"
     },
     {
       "text": "wolla",
@@ -58928,12 +57932,6 @@
       "url": "audio/generated/42c3ee8b1b475b963523a2c4.wav"
     },
     {
-      "text": "Woto",
-      "source": "data/source/lexique-soninke-fr-base.csv",
-      "francais": "Automobile",
-      "url": "audio/generated/eddbe58ebe95662383b3518d.wav"
-    },
-    {
       "text": "wotte",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "haleter",
@@ -59012,12 +58010,6 @@
       "url": "audio/generated/63c9146db82bef2513c10cbc.wav"
     },
     {
-      "text": "wujune",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mille",
-      "url": "audio/generated/08fc561c6fc7b7280d1ac68d.wav"
-    },
-    {
       "text": "wulaliŋinte",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "un chanceux, chanceux",
@@ -59028,12 +58020,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "verser ou envoyer de l'eau en grande quantité",
       "url": "audio/generated/8e3b7b0c98bcd7561a155c72.wav"
-    },
-    {
-      "text": "wulle",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "chien",
-      "url": "audio/generated/1ae7ecd51b235c6fec876e86.wav"
     },
     {
       "text": "Wulle ɲanŋe yogo wa Samura kan di",
@@ -59130,12 +58116,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "ictère, hépatite, jaunisse",
       "url": "audio/generated/b6b7f5a258240d3409e5819f.wav"
-    },
-    {
-      "text": "wure",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "la signification, le sens",
-      "url": "audio/generated/5f2b2f07298e9ee129ab4849.wav"
     },
     {
       "text": "wurebagandi",
@@ -59286,12 +58266,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "dissoudre (se)",
       "url": "audio/generated/14015d1936ffaa3aa82b5a08.wav"
-    },
-    {
-      "text": "wuyi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "passer la nuit",
-      "url": "audio/generated/e26151b509cdd7adbeca38b4.wav"
     },
     {
       "text": "wuyindi",
@@ -59456,22 +58430,10 @@
       "url": "audio/generated/bb8e23673b2dd8ceb1c5e1ec.wav"
     },
     {
-      "text": "xaare",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Mare ; cuvette inondée cultivée en riz par les femmes ; lac",
-      "url": "audio/generated/4da8d5c27c147b576ad94be6.wav"
-    },
-    {
       "text": "xaaru",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "hurler, rugir, crier, pleurer",
       "url": "audio/generated/0105a91a428a2a6ce85fb460.wav"
-    },
-    {
-      "text": "xaasa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "bêler, braire, beugler, miauler, ricaner (hyène), mugir",
-      "url": "audio/generated/e00a6fb2e09d62c99e5c8f02.wav"
     },
     {
       "text": "xaasaxanne",
@@ -59498,46 +58460,16 @@
       "url": "audio/generated/c2577fee18e608d81ad4ad58.wav"
     },
     {
-      "text": "xaata",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "la potasse",
-      "url": "audio/generated/53f4182770d4257bec5c4510.wav"
-    },
-    {
       "text": "xaati",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/91a5d734b957e6e384885b34.wav"
     },
     {
-      "text": "xaaxa",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "se précipiter sur, se jeter sur, prendre brutalement / piller",
-      "url": "audio/generated/95ef8121203cc2c4feee1a35.wav"
-    },
-    {
       "text": "xaaxante",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "poltron, peureux",
       "url": "audio/generated/50f7ad7a4f6d4c014231cca2.wav"
-    },
-    {
-      "text": "xaaxe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "corbeau pie",
-      "url": "audio/generated/0c59e4b0014f005cf2998b37.wav"
-    },
-    {
-      "text": "xaaxi",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "être parfait",
-      "url": "audio/generated/c960ca881f52e7136606493d.wav"
-    },
-    {
-      "text": "xaaxo",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Hivernage (juil.–sept.), saison des pluies / année",
-      "url": "audio/generated/9c835a816b3174eb44251994.wav"
     },
     {
       "text": "xaaxon bire",
@@ -59570,22 +58502,10 @@
       "url": "audio/generated/bf3f8598fcf05781c0ab12ce.wav"
     },
     {
-      "text": "xaaya",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "soumettre, se / dresser / dompter, éduquer, assouplir",
-      "url": "audio/generated/e4ae181e7c0f86e5340706d9.wav"
-    },
-    {
       "text": "xaayante",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "soumis, docile",
       "url": "audio/generated/c093ad8bd1c7381a5ecaf6cd.wav"
-    },
-    {
-      "text": "xaaye",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "être soumis",
-      "url": "audio/generated/b1762e7dcc3c729798875778.wav"
     },
     {
       "text": "Xaayi dagaye, a wa an sagon ba ?",
@@ -59610,18 +58530,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "domestiquer, dresser, dompter",
       "url": "audio/generated/f571c927a96befd87e44608f.wav"
-    },
-    {
-      "text": "xaba",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Nuage",
-      "url": "audio/generated/7216508cd37116c397c30ad8.wav"
-    },
-    {
-      "text": "xabaane",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "mesure de longueur, une corde longue",
-      "url": "audio/generated/f5d616b6e0069e4d342ca716.wav"
     },
     {
       "text": "xabaanu",
@@ -60116,12 +59024,6 @@
       "url": "audio/generated/bcf4308a083de9e530dedf3c.wav"
     },
     {
-      "text": "Xaranmoxo",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Professeur",
-      "url": "audio/generated/b22c77a882f79ed78ce5f301.wav"
-    },
-    {
       "text": "xaranmoxo / xaranmoxe",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
@@ -60150,18 +59052,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/39f14ffe35150a1df59d6ce6.wav"
-    },
-    {
-      "text": "xaranŋaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "celui qui apprend",
-      "url": "audio/generated/dfb340c7c6129085c457146b.wav"
-    },
-    {
-      "text": "xaranŋe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lecture, étude, enseignement",
-      "url": "audio/generated/a3d938e7ec4d1cf03ad21250.wav"
     },
     {
       "text": "xaranŋu",
@@ -60366,12 +59256,6 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le lait qui sort du sein n'est pas aigre",
       "url": "audio/generated/21561837b27fd99a4d897bb5.wav"
-    },
-    {
-      "text": "Xatti",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Lait",
-      "url": "audio/generated/cb50673c91126dbde72ffb27.wav"
     },
     {
       "text": "xatuume",
@@ -60828,12 +59712,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "hériter de, succéder à / héritage, patrimoine",
       "url": "audio/generated/37e2e579ddfd473106eb91e0.wav"
-    },
-    {
-      "text": "xeyi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "hériter",
-      "url": "audio/generated/66a14458a6af807557340960.wav"
     },
     {
       "text": "xeyifaare",
@@ -61554,12 +60432,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "jalouser, agir avec égoïsme envers quelque chose ou quelqu'un",
       "url": "audio/generated/a5463d75185b97b10aa62eae.wav"
-    },
-    {
-      "text": "xoso",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "vaincre",
-      "url": "audio/generated/feb569b32e0da5258350569d.wav"
     },
     {
       "text": "xosonde",
@@ -62348,12 +61220,6 @@
       "url": "audio/generated/042301f78b8d4e763697f25a.wav"
     },
     {
-      "text": "yaare",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "glaner",
-      "url": "audio/generated/0beb0b560292a541adb35f5d.wav"
-    },
-    {
       "text": "yaareye",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "action de glaner",
@@ -62724,12 +61590,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/035078938c6f4939608e32f0.wav"
-    },
-    {
-      "text": "yaraja",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "troisième garçon ou fils",
-      "url": "audio/generated/b4b7a16f8a4fdc1e270a3063.wav"
     },
     {
       "text": "yaraxata",
@@ -63578,12 +62438,6 @@
       "url": "audio/generated/06743976c7a3ec20ba410318.wav"
     },
     {
-      "text": "yinmanke",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "chef, président, dirigeant",
-      "url": "audio/generated/935f08742069945782424219.wav"
-    },
-    {
       "text": "Yinmanken ɲaxalintan sefe jaman danŋa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le chef a parlé avec joie à la masse",
@@ -64088,12 +62942,6 @@
       "url": "audio/generated/95aadc771173ea2b8694d737.wav"
     },
     {
-      "text": "Ñaaye",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Prince",
-      "url": "audio/generated/debbfcb1c1f8e38ad82aee6a.wav"
-    },
-    {
       "text": "ñaaña",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "frire ; griller",
@@ -64164,12 +63012,6 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "racine",
       "url": "audio/generated/d45afff497127631f6da6eaf.wav"
-    },
-    {
-      "text": "Ñiine",
-      "source": "data/source/liste-lexicale-validee-2026-10-25.csv",
-      "francais": "Terre, sol",
-      "url": "audio/generated/623a2b78860f7c7af88e1eb3.wav"
     },
     {
       "text": "ñiiñanxulle",
@@ -64314,12 +63156,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "éclat, lueur vive",
       "url": "audio/generated/ce903c80fa19819f2e38871d.wav"
-    },
-    {
-      "text": "ŋalaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "briller, étinceler, éclater (éclair)",
-      "url": "audio/generated/c4b5c0c1f4bc6dcc3b70685b.wav"
     },
     {
       "text": "ŋali",
@@ -64520,12 +63356,6 @@
       "url": "audio/generated/1beb3bedc182cc763536f29d.wav"
     },
     {
-      "text": "ŋunanŋe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "devinette, chant avec histoire, conte",
-      "url": "audio/generated/0f38df2689026b287ecc4a50.wav"
-    },
-    {
       "text": "ŋune",
       "source": "data/source/definitions-redigees.csv",
       "francais": "terre, sol",
@@ -64650,12 +63480,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "dîner, souper",
       "url": "audio/generated/e812457a539d36f125521e60.wav"
-    },
-    {
-      "text": "ɲaaye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "action",
-      "url": "audio/generated/74f44baecc167d14eb67b464.wav"
     },
     {
       "text": "ɲaaŋe",
@@ -64946,12 +63770,6 @@
       "url": "audio/generated/aebe2dd84bf09dcb477e2f2b.wav"
     },
     {
-      "text": "ɲaŋinte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "travail accompli",
-      "url": "audio/generated/a1fc4a16560b1d505d1904f5.wav"
-    },
-    {
       "text": "ɲaŋo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "devenir mauvais, méchant",
@@ -64992,12 +63810,6 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "graver, sculpter",
       "url": "audio/generated/a79c8fb8b71329a77d79edb5.wav"
-    },
-    {
-      "text": "ɲekkondi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "abaisser",
-      "url": "audio/generated/d433318e374d5d8ee9316986.wav"
     },
     {
       "text": "ɲeliko",
@@ -65370,12 +64182,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7043d9bba0840e7bc610682f.wav"
-    },
-    {
-      "text": "ɲuumu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être égoïste, gourmand",
-      "url": "audio/generated/c244b6aec080dc8485f75fd8.wav"
     },
     {
       "text": "ɲuumunta",
