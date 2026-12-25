@@ -10,7 +10,12 @@ on:
       - "app.js"
       - "scripts/audit_english_lexicon_coverage.py"
       - "tests/test_english_lexicon_coverage.py"
+      - "scripts/translate_english_from_french.py"
+      - "scripts/run_mutation_checks.py"
+      - "tests/test_english_pivot_translation.py"
       - "data/translation/english-review-status.json"
+      - "data/translation/pivot-english-glossary.json"
+      - "data/translation/english-machine-drafts.json"
       - "reports/english-lexical-inventory.json"
       - "reports/english-lexical-inventory.md"
       - "reports/english-review-queue.csv"
@@ -122,7 +127,12 @@ on:
       - "app.js"
       - "scripts/audit_english_lexicon_coverage.py"
       - "tests/test_english_lexicon_coverage.py"
+      - "scripts/translate_english_from_french.py"
+      - "scripts/run_mutation_checks.py"
+      - "tests/test_english_pivot_translation.py"
       - "data/translation/english-review-status.json"
+      - "data/translation/pivot-english-glossary.json"
+      - "data/translation/english-machine-drafts.json"
       - "reports/english-lexical-inventory.json"
       - "reports/english-lexical-inventory.md"
       - "reports/english-review-queue.csv"
@@ -248,6 +258,15 @@ jobs:
             --report-output reports/english-lexical-inventory.md \
             --queue-output reports/english-review-queue.csv
           python3 scripts/audit_english_lexicon_coverage.py --check
+          git diff --exit-code -- reports/
+      - name: Generate English drafts from the validated French pivot
+        run: |
+          python3 -m unittest tests/test_english_pivot_translation.py
+          python3 scripts/translate_english_from_french.py
+          python3 scripts/translate_english_from_french.py --check
+          git diff --exit-code -- data/translation/english-machine-drafts.json
+      - name: Prove the English tests fail on purpose (mutation checks)
+        run: python3 scripts/run_mutation_checks.py
       - name: Publish the English review queue
         if: always()
         uses: actions/upload-artifact@v4
