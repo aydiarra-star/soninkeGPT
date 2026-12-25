@@ -1,0 +1,13 @@
+{
+  "batch": "lot22-user-validated",
+  "confirm": "CONFIRMER",
+  "source_workflow_run": 51616570160,
+  "artifact_id": 17788724143,
+  "approved_audio_count": 199,
+  "excluded_words": [
+    "ra"
+  ],
+  "validation_date": "2026-12-25",
+  "validation_basis": "Confirmation explicite de l’utilisateur après écoute des 199 fichiers : « Oui je valide tout c’est bien ma voix »",
+  "note": "Déclencheur d’intégration contrôlée uniquement. Le workflow doit ouvrir une PR distincte et ne jamais fusionner automatiquement les fichiers audio."
+}
