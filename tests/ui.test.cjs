@@ -30,10 +30,12 @@ const englishFallbackEnd = js.indexOf('async function generateConversationRespon
 assert(englishFallbackStart >= 0 && englishFallbackEnd > englishFallbackStart,
   'Le repli anglais local doit être défini avant le moteur conversationnel');
 const englishFallbackSource = js.slice(englishFallbackStart, englishFallbackEnd);
-assert.match(englishFallbackSource, /entry\.english/,
-  'Le repli doit lire un champ anglais explicite');
-assert.match(englishFallbackSource, /valide_par_referent|validated|approved|confirmed/,
-  'Le repli doit exiger un statut confirmé');
+assert.match(englishFallbackSource, /isEnglishTranslationVerified\(entry\)/,
+  'Le repli doit exiger une fiche anglaise vérifiée');
+assert.match(englishFallbackSource, /verifiedEnglishReview\(entry\)/,
+  'Le repli doit utiliser la fiche humaine concordante, pas un champ brut du CSV');
+assert.match(js, /review\.status !== "verified"/,
+  'La fiche anglaise doit porter le statut verified');
 assert(!englishFallbackSource.includes('entry.exemple_original') && !englishFallbackSource.includes('entry.source'),
   'Les exemples et extraits de source ne doivent jamais devenir des traductions anglaises');
 assert.match(js, /buildEnglishLocalFallback\(message\)/,
