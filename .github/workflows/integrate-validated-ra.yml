@@ -1,4 +1,5 @@
 name: Integrer l'audio ra explicitement valide
+# Workflow activé après son ajout initial sur main.
 on:
   push:
     branches: [main]
