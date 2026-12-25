@@ -42,6 +42,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   const imminentParaphrase = evaluate("buildLocalCorpusContext('Quelle construction exprime une action qui va débuter ?').context");
   assert(imminentParaphrase.includes('Action imminente'),
     'Une paraphrase avec débuter doit retrouver la construction imminente');
+  const unseenSentence = evaluate("buildLocalCorpusContext('Aujourd'hui c'est un jour de repos').context");
+  assert((unseenSentence.match(/RÈGLE GRAMMATICALE INDEXÉE/g) || []).length >= 6,
+    'Une phrase inédite doit transmettre plusieurs exemples grammaticaux au moteur de composition');
   const irrelevant = evaluate("buildLocalCorpusContext('bonjour').context");
   assert(!irrelevant.includes('RÈGLE GRAMMATICALE INDEXÉE'));
   assert(evaluate("buildLocalCorpusContext('pronoms').sources.length <= 10"));
