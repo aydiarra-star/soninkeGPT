@@ -1,0 +1,70 @@
+name: Générer uniquement l'audio manquant « ra » pour écoute
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "data/reports/lot23-audio-batch-request.json"
+
+permissions:
+  contents: read
+
+jobs:
+  generate-ra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Vérifier les références vocales authentiques
+        run: |
+          test -s audio/snk-00054.wav
+          test -s audio/snk-00258.wav
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav", "audio/snk-00258.wav"):
+              with wave.open(p, "rb") as w:
+                  assert w.getnframes() > 0 and w.getframerate() > 0, f"Référence invalide: {p}"
+          PY
+      - name: Installer Python et OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+      - name: Générer exclusivement « ra »
+        run: |
+          python scripts/generate_voice.py --generate --device cpu --limit 1 --validated-queue data/source/audio-lot-23-single-audio-queue.csv
+      - name: Vérifier le WAV « ra »
+        run: |
+          python - <<'PY'
+          import wave
+          from pathlib import Path
+          p = Path("audio/generated/37e7702e5ce449c1225fa1b3.wav")
+          if not p.is_file():
+              raise SystemExit("Audio « ra » absent : consulter le rapport d'échec.")
+          with wave.open(str(p), "rb") as w:
+              assert w.getnframes() > 0 and w.getframerate() > 0
+              assert w.getcomptype() == "NONE"
+              raw = w.readframes(w.getnframes())
+              assert raw and any(raw), "Audio vide ou silencieux"
+          print(f"WAV « ra » valide techniquement : {p.stat().st_size} octets")
+          PY
+      - name: Préparer le paquet d'écoute sans fusion automatique
+        if: always()
+        run: |
+          mkdir -p review-ra
+          cp -f audio/generated/37e7702e5ce449c1225fa1b3.wav review-ra/ 2>/dev/null || true
+          cp -f data/voice-memory.json review-ra/ 2>/dev/null || true
+          cp -f data/voice-generation-errors.csv review-ra/ 2>/dev/null || true
+          printf '%s\n' "Audio candidat « ra » — pouvoir/savoir (auxiliaire modal)." "Ce fichier reste non validé jusqu'à écoute et confirmation explicite du référent." > review-ra/LISEZ-MOI.txt
+      - name: Publier l'audio candidat pour écoute
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot23-ra-audio-review
+          path: review-ra/
+          if-no-files-found: warn
+          retention-days: 30
