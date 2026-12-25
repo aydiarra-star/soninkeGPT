@@ -58,7 +58,7 @@ def main():
     for item in entries:
         url = item["url"]
         expected_hash = item["sha256"]
-        if not re.fullmatch(r"audio/generated/[A-Za-z0-9._-]+\\.wav", url or ""):
+        if not re.fullmatch(r"audio/generated/[A-Za-z0-9._-]+\.wav", url or ""):
             fail(f"unsafe or unexpected audio path: {url!r}")
         manifest_item = by_url.get(url)
         if manifest_item is None:
