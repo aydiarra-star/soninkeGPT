@@ -21,8 +21,8 @@ class AudioBatchWorkflowTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             queue = Path(directory) / "queue.csv"
             queue.write_text(
-                'soninke;francais;validation_status;source\\n'
-                '"xaña";"chasser";"valide_par_referent_linguistique";"lexique-valide.csv"\\n',
+                'soninke;francais;validation_status;source\n'
+                '"xaña";"chasser";"valide_par_referent_linguistique";"lexique-valide.csv"\n',
                 encoding="utf-8",
             )
             memory = {"audio": [
