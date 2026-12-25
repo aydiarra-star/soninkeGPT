@@ -43,6 +43,24 @@ vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
     );
   }
 
+  const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
+  assert(
+    tomorrowComposition.includes("N yi rini goli kumbene"),
+    'Le compositeur doit utiliser le sujet, le marqueur de futur, le verbe et l’adverbe attestés.'
+  );
+  assert(
+    tomorrowComposition.includes("composition automatique à confirmer"),
+    'Une phrase nouvellement composée doit rester explicitement distincte d’une phrase attestée.'
+  );
+
+  for (const incomplete of ['Demain je pars au travail', 'Le vieux est malade', "Les enfants sont à l'école"]) {
+    const answer = evaluate('grammarAnswer(' + JSON.stringify(incomplete) + ')');
+    assert(
+      !/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(answer),
+      'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
+    );
+  }
+
   let remoteCalls = 0;
   sandbox.fetch = async () => {
     remoteCalls += 1;
