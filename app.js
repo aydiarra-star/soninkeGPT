@@ -4667,15 +4667,21 @@ function renderDictResults() {
     const matchingAudios = allMatchingAudios.slice(0, dictAudioDisplayLimit);
 
     if (!matchingAudios.length) {
-      container.innerHTML = `<div class="dict-empty">Aucun enregistrement correspondant.</div>`;
+      container.innerHTML = `<div class="dict-empty">${dictionaryUsesEnglish() ? "No matching recordings." : "Aucun enregistrement correspondant."}</div>`;
       return;
     }
 
     container.innerHTML = `
-      <div class="dict-review-summary" aria-live="polite">Affichage de ${matchingAudios.length} enregistrement(s) sur ${allMatchingAudios.length} correspondant(s). Tous les audios restent accessibles par la recherche.</div>
+      <div class="dict-review-summary" aria-live="polite">${dictionaryUsesEnglish() ? `Showing ${matchingAudios.length} of ${allMatchingAudios.length} matching recordings. All audio remains searchable.` : `Affichage de ${matchingAudios.length} enregistrement(s) sur ${allMatchingAudios.length} correspondant(s). Tous les audios restent accessibles par la recherche.`}</div>
     ` + matchingAudios
       .map((a) => {
         const fav = isFavorite(a.text, a.francais || "");
+        if (dictionaryUsesEnglish()) {
+          const review = verifiedEnglishForSoninke(a.text);
+          const status = a.unmapped ? "Audio retained · word not identified" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Pronunciation validated · text under review" : "Pronunciation validated by user") : a.generated ? "Generated audio · pronunciation pending review" : "Reference recording";
+          const category = a.category === "proverb" ? "Proverb" : a.category === "riddle" ? "Riddle" : "Expression";
+          return `<div class="dict-card"><div class="dict-card-head"><h4 lang="snk">${esc(a.text)}</h4><button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Listen with the reference voice" aria-label="Listen to ${esc(a.text)}">${ICONS.speaker}<span>Listen</span></button><button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\\s+/).length > 1 ? "phrase" : "word"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Add ${esc(a.text)} to favourites">${fav ? ICONS.starFilled : ICONS.star}</button></div><div class="dict-translation">${a.unmapped ? "Audio retained — lexical match not identified." : review ? esc(review.english) : "English translation not verified"}</div><div class="dict-meta"><span class="pair-badge ${a.unmapped || a.generated ? "is-review" : "is-attested"}">${status}</span>${a.cultural ? `<span>${category}</span>` : ""}</div></div>`;
+        }
         return `<div class="dict-card">
           <div class="dict-card-head">
             <h4 lang="snk">${esc(a.text)}</h4>
@@ -4699,8 +4705,8 @@ function renderDictResults() {
       const nextCount = Math.min(MAX_DISPLAY, remaining);
       container.insertAdjacentHTML("beforeend", `
         <div class="dict-audio-pagination">
-          <button type="button" class="btn-ghost dict-audio-more">Afficher les ${nextCount} enregistrements suivants</button>
-          <span class="dict-meta">Encore ${remaining} enregistrement(s) à afficher</span>
+          <button type="button" class="btn-ghost dict-audio-more">${dictionaryUsesEnglish() ? `Show the next ${nextCount} recordings` : `Afficher les ${nextCount} enregistrements suivants`}</button>
+          <span class="dict-meta">${dictionaryUsesEnglish() ? `${remaining} recordings remaining` : `Encore ${remaining} enregistrement(s) à afficher`}</span>
         </div>
       `);
       container.querySelector(".dict-audio-more")?.addEventListener("click", () => {
@@ -4829,7 +4835,7 @@ function renderDictResults() {
     .slice(0, dictDirection === "recent" && !query ? 100 : MAX_DISPLAY);
 
   if (!results.length) {
-    container.innerHTML = `<div class="dict-empty">Aucun résultat dans le corpus.</div>`;
+    container.innerHTML = `<div class="dict-empty">${dictionaryUsesEnglish() ? "No results in the corpus." : "Aucun résultat dans le corpus."}</div>`;
     return;
   }
 
@@ -4852,9 +4858,9 @@ function renderDictResults() {
         <div class="dict-translation">${renderDictionaryTranslation(e)}</div>
         ${renderDictionaryDefinition(e)}
         ${renderDictionaryContinuation(e)}
-        ${e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
-        ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
-        ${e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
+        ${!dictionaryUsesEnglish() && e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
           <span class="pair-badge ${att.cls}">${dictionaryAttestationLabel(att.label)}</span>
           ${e.categorie ? `<span>${dictionaryCategoryLabel(e.categorie)}</span>` : ""}
@@ -6225,6 +6231,12 @@ async function init() {
 
   state.dataReady = loadAllData();
   await state.dataReady;
+
+  if (window.SoninkeI18n?.subscribe) {
+    window.SoninkeI18n.subscribe(() => {
+      if ($("#dictionary-modal")?.classList.contains("visible")) renderDictResults();
+    });
+  }
 
   // Le corpus est chargé : rafraîchir les statuts de validation affichés
   renderFavorites();
