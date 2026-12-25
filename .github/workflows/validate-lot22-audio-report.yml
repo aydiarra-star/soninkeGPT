@@ -1,0 +1,28 @@
+name: Validate lot 22 audio integration report
+
+on:
+  pull_request:
+    paths:
+      - "data/reports/lot-22-audio-integration-2026-12-25.json"
+      - "data/voice-memory.json"
+      - "audio/generated/**"
+      - "scripts/validate_lot22_audio_report.py"
+      - ".github/workflows/validate-lot22-audio-report.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-lot22-report-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-lot22:
+    name: Verify 199 WAVs, hashes and manifest statuses
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pull request content
+        uses: actions/checkout@v4
+      - name: Validate report against repository
+        run: python3 scripts/validate_lot22_audio_report.py
