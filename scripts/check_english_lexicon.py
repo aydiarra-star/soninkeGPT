@@ -12,6 +12,7 @@ import argparse
 import csv
 import io
 import json
+import hashlib
 from datetime import date
 import subprocess
 import sys
@@ -21,6 +22,14 @@ from typing import Iterable
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 STATUS_FILE = Path("data/translation/english-review-status.json")
 LEXICAL_FIELDS = ("soninke", "francais", "variantes", "english")
+VALIDATED_SOURCE_FILES = (
+    "data/source/lexique-l-y-valide-par-referent-2026-10-25.csv",
+    "data/source/liste-lexicale-validee-2026-10-25.csv",
+    "data/source/lexique-homonymes-valides-2026-10-25.csv",
+    "data/source/pronoms-personnels-valides-2026-10-25.csv",
+    "data/source/variantes-regionales-validees-2026-12-19.csv",
+    "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json",
+)
 
 
 def read_rows(text: str) -> list[dict[str, str]]:
@@ -113,6 +122,113 @@ def validate_changes(base_rows: Iterable[dict[str, str]],
     return errors
 
 
+
+def _source_records(text: str, path: str) -> dict[str, dict[str, str]]:
+    """Read only explicitly owner/referent-validated lexical source files."""
+    if path.endswith(".csv"):
+        rows = list(csv.DictReader(io.StringIO(text), delimiter=";"))
+        records = {}
+        for row in rows:
+            if not (row.get("soninke") or "").strip():
+                continue
+            key = (row.get("id") or "").strip()
+            if not key:
+                raise ValueError(f"{path}: validated lexical row without stable id")
+            if key in records:
+                raise ValueError(f"{path}: duplicate source id {key}")
+            records[key] = {
+                "soninke": (row.get("soninke") or "").strip(),
+                "french": (row.get("francais") or row.get("french") or "").strip(),
+                "variants": (row.get("variantes") or row.get("variants") or "").strip(),
+                "english": (row.get("english") or "").strip(),
+            }
+        return records
+
+    document = json.loads(text)
+    records: dict[str, dict[str, str]] = {}
+    duplicate_counts: dict[str, int] = {}
+
+    def walk(value):
+        if isinstance(value, dict):
+            soninke = (value.get("soninke") or "").strip() if isinstance(value.get("soninke"), str) else ""
+            french = (value.get("french") or value.get("francais") or "").strip()
+            if soninke:
+                explanation = (value.get("explanation") or value.get("continuation")
+                               or value.get("paradigm") or value.get("note") or "").strip()
+                identity = "\\0".join((soninke, french, explanation))
+                digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
+                occurrence = duplicate_counts.get(digest, 0) + 1
+                duplicate_counts[digest] = occurrence
+                key = f"{digest}:{occurrence}"
+                records[key] = {
+                    "soninke": soninke,
+                    "french": french,
+                    "variants": (value.get("variants") or value.get("variantes") or "").strip(),
+                    "english": (value.get("english") or "").strip(),
+                }
+            for child in value.values():
+                walk(child)
+        elif isinstance(value, list):
+            for child in value:
+                walk(child)
+
+    walk(document)
+    return records
+
+
+def validate_source_changes(path: str, base_text: str, current_text: str,
+                            source_entries: object) -> list[str]:
+    """Require human-reviewed English for new/changed rows in validated sources.
+
+    Existing source rows are grandfathered. Deletions fail closed. Candidate,
+    quarantine, queue, and generated files are intentionally outside this list.
+    """
+    if not isinstance(source_entries, dict):
+        raise ValueError("status registry must contain an object named source_entries")
+    base = _source_records(base_text, path) if base_text.strip() else {}
+    current = _source_records(current_text, path)
+    removed = sorted(set(base) - set(current))
+    changed = [
+        key for key, row in current.items()
+        if key not in base or base[key] != row
+    ]
+    errors = [
+        f"{path}::{key}: suppression d'une entrée validée interdite par défaut."
+        for key in removed
+    ]
+    for key in sorted(changed):
+        row = current[key]
+        context = f"{path}::{key}"
+        if not row["french"]:
+            errors.append(f"{context}: glose française absente — clarifier le sens avant toute traduction anglaise.")
+            continue
+        if not row["english"]:
+            errors.append(f"{context}: traduction anglaise absente — ne pas modifier/promouvoir cette entrée sans anglais.")
+            continue
+        approval = source_entries.get(context)
+        if not isinstance(approval, dict):
+            errors.append(f"{context}: fiche de vérification anglaise humaine absente.")
+            continue
+        expected = row
+        stale = [
+            field for field, value in expected.items()
+            if (approval.get(field) or "").strip() != value
+        ]
+        if approval.get("status") != "verified" or stale:
+            errors.append(f"{context}: fiche anglaise non vérifiée ou non concordante.")
+            continue
+        if not (approval.get("reviewer") or "").strip():
+            errors.append(f"{context}: reviewer manquant.")
+        reviewed_at = (approval.get("reviewed_at") or "").strip()
+        try:
+            if date.fromisoformat(reviewed_at).isoformat() != reviewed_at:
+                raise ValueError
+        except ValueError:
+            errors.append(f"{context}: reviewed_at doit être une date ISO AAAA-MM-JJ.")
+        if approval.get("review_method") != "human":
+            errors.append(f"{context}: review_method doit être « human ».")
+    return errors
+
 def git_show(ref: str, path: Path) -> str:
     result = subprocess.run(
         ["git", "show", f"{ref}:{path.as_posix()}"],
@@ -131,6 +247,14 @@ def main() -> int:
         current_text = LEXICON.read_text(encoding="utf-8-sig")
         status_document = json.loads(STATUS_FILE.read_text(encoding="utf-8"))
         errors = validate_changes(read_rows(base_text), read_rows(current_text), status_document)
+        source_entries = status_document.get("source_entries", {})
+        for source_path in VALIDATED_SOURCE_FILES:
+            try:
+                source_base = git_show(args.base, Path(source_path))
+            except subprocess.CalledProcessError:
+                source_base = ""
+            source_current = Path(source_path).read_text(encoding="utf-8-sig")
+            errors.extend(validate_source_changes(source_path, source_base, source_current, source_entries))
     except (OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
         print(f"ERREUR: contrôle anglais du lexique impossible: {exc}", file=sys.stderr)
         return 2

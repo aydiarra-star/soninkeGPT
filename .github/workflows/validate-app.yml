@@ -5,6 +5,8 @@ on:
     branches:
       - main
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
@@ -107,6 +109,8 @@ on:
       - ".github/workflows/generate-next-100-audios.yml"
   pull_request:
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"

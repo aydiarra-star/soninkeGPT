@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.check_english_lexicon import changed_lexical_ids, validate_changes
+from scripts.check_english_lexicon import changed_lexical_ids, validate_changes, validate_source_changes
 
 
 def row(record_id="SNK-NEW-1", soninke="test", francais="essai", variantes="", english="test"):
@@ -62,6 +62,55 @@ class EnglishLexiconGateTests(unittest.TestCase):
         old = row("SNK-OLD")
         errors = validate_changes([old], [], {"entries": {}})
         self.assertTrue(any("suppression du lexique actif interdite" in error for error in errors))
+
+    def test_validated_source_legacy_rows_are_not_retroactively_blocked(self):
+        old = "id;soninke;francais;variantes;english\nA;ka;maison;;\n"
+        self.assertEqual(validate_source_changes("data/source/validated.csv", old, old, {}), [])
+
+    def test_new_validated_source_row_requires_english(self):
+        base = "id;soninke;francais;variantes;english\n"
+        current = base + "B;ta;pied;;\n"
+        errors = validate_source_changes("data/source/validated.csv", base, current, {})
+        self.assertTrue(any("traduction anglaise absente" in error for error in errors))
+
+    def test_new_validated_source_row_requires_matching_human_review(self):
+        path = "data/source/validated.csv"
+        base = "id;soninke;francais;variantes;english\n"
+        current = base + "B;ta;pied;;foot\n"
+        approval = {
+            "status": "verified", "soninke": "ta", "french": "pied",
+            "variants": "", "english": "foot", "reviewer": "bilingual-reviewer",
+            "reviewed_at": "2026-12-25", "review_method": "human",
+        }
+        self.assertEqual(validate_source_changes(path, base, current, {f"{path}::B": approval}), [])
+
+    def test_validated_source_variant_change_needs_new_review(self):
+        path = "data/source/validated.csv"
+        base = "id;soninke;francais;variantes;english\nA;ka;maison;;house\n"
+        current = "id;soninke;francais;variantes;english\nA;ka;maison;kaa;house\n"
+        errors = validate_source_changes(path, base, current, {})
+        self.assertTrue(any("fiche de vérification anglaise humaine absente" in error for error in errors))
+
+    def test_deleting_validated_source_row_is_blocked(self):
+        path = "data/source/validated.csv"
+        base = "id;soninke;francais;variantes;english\nA;ka;maison;;house\n"
+        current = "id;soninke;francais;variantes;english\n"
+        errors = validate_source_changes(path, base, current, {})
+        self.assertTrue(any("suppression d'une entrée validée interdite" in error for error in errors))
+
+    def test_new_validated_json_proverb_requires_english_review(self):
+        path = "data/source/validated.json"
+        base = '{"proverbs":[{"soninke":"x","french":"sens"}]}'
+        current = '{"proverbs":[{"soninke":"x","french":"sens"},{"soninke":"y","french":"autre sens"}]}'
+        errors = validate_source_changes(path, base, current, {})
+        self.assertTrue(any("traduction anglaise absente" in error for error in errors))
+
+    def test_new_validated_json_record_without_french_gloss_is_blocked(self):
+        path = "data/source/validated.json"
+        base = '{"proverbs":[{"soninke":"x","french":"sens"}]}'
+        current = '{"proverbs":[{"soninke":"x","french":"sens"},{"soninke":"y","continuation":"pending"}]}'
+        errors = validate_source_changes(path, base, current, {})
+        self.assertTrue(any("glose française absente" in error for error in errors))
 
     def test_nonempty_row_without_id_fails_closed(self):
         with self.assertRaises(ValueError):
