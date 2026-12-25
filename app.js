@@ -4031,7 +4031,7 @@ function buildLocalCorpusContext(query) {
   // Pour les demandes longues, fournir aussi des exemples de constructions
   // proches afin que le moteur distant puisse formuler une hypothèse clairement
   // non validée au lieu de s'arrêter faute de règle correspondant au mot près.
-  const isSentenceCompositionQuery = String(query || "").trim().split(/\\s+/).filter(Boolean).length >= 5;
+  const isSentenceCompositionQuery = String(query || "").trim().split(/\s+/).filter(Boolean).length >= 5;
   const matchedGrammarRules = rankedGrammarRules.filter((item) => item.score > 0).slice(0, 4);
   const grammarMatches = isSentenceCompositionQuery
     ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => item.score === 0).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
