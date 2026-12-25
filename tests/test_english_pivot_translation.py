@@ -1,10 +1,12 @@
 import csv
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from scripts import translate_english_from_french as pivot
+from scripts import translation_providers as providers
 
 
 def row(record_id, soninke="", francais="", categorie="", english="", variantes=""):
@@ -264,3 +266,225 @@ class CommittedDraftTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class InflectionTests(unittest.TestCase):
+    """Le repli morphologique ne doit jamais franchir la classe grammaticale."""
+
+    def setUp(self):
+        self.glossary = pivot.load_glossary()
+
+    def translate(self, french, category):
+        return pivot.translate_gloss(french, category,
+                                     self.glossary,
+                                     pivot.category_pos_classes(self.glossary))
+
+    def test_plural_resolves_to_the_curated_entry(self):
+        english, reason = self.translate("chiens", "nom")
+        self.assertEqual((english, reason), ("dog", ""))
+
+    def test_inflection_never_crosses_part_of_speech(self):
+        english, reason = self.translate("chiens", "verbe")
+        self.assertEqual(english, "")
+        self.assertEqual(reason, "no_glossary_match")
+
+    def test_short_words_are_not_stemmed(self):
+        self.assertEqual(pivot.sense_variants("sac"), [])
+        self.assertIn("chien", pivot.sense_variants("chiens"))
+
+    def test_apostrophes_and_accents_are_normalised(self):
+        english, reason = self.translate("variété d\u2019arbre", "nom")
+        self.assertEqual(reason, "")
+        self.assertTrue(english)
+
+
+class ProviderConfigurationTests(unittest.TestCase):
+    """Aucun fournisseur ne doit pouvoir s'activer à moitié."""
+
+    def test_no_provider_by_default(self):
+        self.assertIsNone(providers.provider_from_env({}))
+
+    def test_named_provider_without_key_is_an_error(self):
+        with self.assertRaises(providers.ProviderUnavailable):
+            providers.provider_from_env({"SONINKEGPT_MT_PROVIDER": "libretranslate"})
+
+    def test_unknown_provider_is_rejected(self):
+        with self.assertRaises(providers.ProviderUnavailable):
+            providers.provider_from_env({"SONINKEGPT_MT_PROVIDER": "mystere",
+                                         "SONINKEGPT_MT_API_KEY": "x"})
+
+    def test_deepl_uses_the_documented_header_and_endpoint(self):
+        provider = providers.provider_from_env({
+            "SONINKEGPT_MT_PROVIDER": "deepl", "SONINKEGPT_MT_API_KEY": "abc:fx"})
+        payload, headers = provider.request_body("girafe")
+        self.assertEqual(provider.endpoint, "https://api-free.deepl.com/v2/translate")
+        self.assertEqual(headers["Authorization"], "DeepL-Auth-Key abc:fx")
+        self.assertNotIn(b"abc:fx", payload, "la clé ne doit pas figurer dans le corps")
+
+    def test_deepl_paid_key_uses_the_paid_host(self):
+        provider = providers.provider_from_env({
+            "SONINKEGPT_MT_PROVIDER": "deepl", "SONINKEGPT_MT_API_KEY": "cle-payante"})
+        self.assertEqual(provider.endpoint, "https://api.deepl.com/v2/translate")
+
+    def test_libretranslate_targets_a_local_instance_by_default(self):
+        provider = providers.provider_from_env({
+            "SONINKEGPT_MT_PROVIDER": "libretranslate", "SONINKEGPT_MT_API_KEY": "x"})
+        self.assertTrue(provider.endpoint.startswith("http://127.0.0.1"))
+
+    def test_deepl_response_shape_is_understood(self):
+        self.assertEqual(
+            providers._extract_english("deepl", {"translations": [{"text": "giraffe"}]}),
+            "giraffe")
+
+
+class ProviderCacheTests(unittest.TestCase):
+    """Le cache rend la régénération déterministe et ne fabrique aucune signature."""
+
+    def setUp(self):
+        self.directory = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.directory, True)
+        self.path = Path(self.directory) / "cache.json"
+        self.calls = []
+
+    def stub(self, answer="giraffe"):
+        def transport(payload, headers):
+            self.calls.append((payload, headers))
+            return {"translatedText": answer}
+        return providers.Provider("libretranslate", "https://example.invalid", "cle-test",
+                                  transport=transport)
+
+    def test_cache_is_empty_without_provider(self):
+        cache = providers.TranslationCache(self.path)
+        self.assertIsNone(cache.propose("ID-1", "girafe", "noun"))
+
+    def test_proposal_is_stored_then_reused_without_a_second_call(self):
+        cache = providers.TranslationCache(self.path, provider=self.stub())
+        first = cache.propose("ID-1", "girafe", "noun")
+        cache.save()
+        self.assertEqual(first["english"], "giraffe")
+        self.assertEqual(len(self.calls), 1)
+        reopened = providers.TranslationCache(self.path)
+        self.assertEqual(reopened.propose("ID-1", "girafe", "noun")["english"], "giraffe")
+        self.assertEqual(len(self.calls), 1, "le cache doit éviter un second appel")
+
+    def test_cache_never_records_a_human_review(self):
+        cache = providers.TranslationCache(self.path, provider=self.stub())
+        cache.propose("ID-1", "girafe", "noun")
+        cache.save()
+        stored = json.loads(self.path.read_text(encoding="utf-8"))
+        self.assertNotIn("reviewer", json.dumps(stored))
+        self.assertNotIn("human", stored["entries"][next(iter(stored["entries"]))]["kind"])
+
+
+class ProviderDraftTests(unittest.TestCase):
+    """Un brouillon de fournisseur reste une traduction machine, jamais humaine."""
+
+    def setUp(self):
+        self.directory = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.directory, True)
+        base = Path(self.directory)
+        self.lexicon = base / "lexique.csv"
+        self.lexicon.write_text(
+            "id;soninke;francais;categorie\n"
+            "SNK-1;girafon;girafe;nom\n"
+            "SNK-2;sire;sens \u00e0 identifier;adjectif\n"
+            "SNK-3;bugu;maison;nom\n", encoding="utf-8")
+        self.glossary = base / "glossaire.json"
+        self.glossary.write_text(json.dumps({
+            "pos_classes": {"noun": ["nom"], "verb": ["verbe"], "any": []},
+            "entries": {"maison": {"en": "house", "pos": "noun"}},
+        }), encoding="utf-8")
+        self.registry = base / "registre.json"
+        self.registry.write_text(json.dumps({"entries": {}}), encoding="utf-8")
+        self.calls = []
+
+        def transport(payload, headers):
+            self.calls.append((payload, headers))
+            return {"translatedText": "giraffe"}
+
+        provider = providers.Provider("libretranslate", "https://example.invalid", "cle",
+                                      transport=transport)
+        self.cache = providers.TranslationCache(base / "cache.json", provider=provider)
+
+    def build(self):
+        return pivot.build(lexicon=self.lexicon, glossary_path=self.glossary,
+                           registry_path=self.registry, cache=self.cache)
+
+    def test_provider_only_fills_the_gap(self):
+        document = self.build()
+        self.assertEqual(document["entries"]["SNK-1"]["english"], "giraffe")
+        self.assertEqual(document["entries"]["SNK-3"]["english"], "house")
+        self.assertEqual(len(self.calls), 1,
+                         "seule l'entrée non couverte peut appeler le fournisseur")
+
+    def test_provider_result_is_marked_as_machine(self):
+        entry = self.build()["entries"]["SNK-1"]
+        self.assertEqual(entry["status"], "machine_translated")
+        self.assertEqual(entry["engine"], "provider:libretranslate")
+        self.assertEqual(entry["review_reason"], "provider_unreviewed")
+        self.assertNotEqual(entry["status"], "human_verified")
+
+    def test_provider_never_touches_a_signed_record(self):
+        self.lexicon.write_text(
+            "id;soninke;francais;categorie;english\n"
+            "SNK-1;girafon;girafe;nom;giraffe\n"
+            "SNK-3;bugu;maison;nom;\n", encoding="utf-8")
+        registry = {"entries": {"SNK-1": {
+            "soninke": "girafon", "french": "girafe", "english": "giraffe",
+            "status": "verified", "review_method": "human",
+            "reviewer": "Référent test", "reviewed_at": "2026-12-25",
+        }}}
+        self.registry.write_text(json.dumps(registry), encoding="utf-8")
+        document = self.build()
+        self.assertEqual(document["counts"]["human_verified"], 1)
+        self.assertNotIn("SNK-1", document["entries"])
+
+    def test_statuses_stay_separate_in_the_counts(self):
+        counts = self.build()["counts"]
+        self.assertEqual(counts["machine_translated"], 2)
+        self.assertEqual(counts["provider_suggested"], 1)
+        self.assertEqual(counts["human_verified"], 0)
+
+
+class PendingQueueTests(unittest.TestCase):
+    """La file d'attente explique chaque entrée restée sans anglais."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.glossary = pivot.load_glossary()
+        cls.rows = pivot.read_rows()
+
+    def test_queue_accounts_for_every_untranslated_row(self):
+        document = pivot.build()
+        pending = pivot.pending_rows(self.rows, self.glossary, set(document["entries"]))
+        self.assertEqual(len(pending), document["counts"]["untranslated"])
+        reasons = {}
+        for record in pending:
+            reasons[record["reason"]] = reasons.get(record["reason"], 0) + 1
+        self.assertEqual(reasons, document["counts"]["untranslated_reasons"])
+
+    def test_every_pending_row_has_an_explicit_reason(self):
+        document = pivot.build()
+        pending = pivot.pending_rows(self.rows, self.glossary, set(document["entries"]))
+        self.assertTrue(all(record["reason"] for record in pending))
+
+    def test_sense_coverage_covers_every_distinct_sense(self):
+        coverage = pivot.sense_coverage(self.rows, self.glossary)
+        keys = {record["sens"] for record in coverage}
+        self.assertEqual(len(keys), len(coverage), "un sens ne doit apparaître qu'une fois")
+        covered = [record for record in coverage if record["statut"] == "covered"]
+        self.assertTrue(all(record["anglais"] for record in covered),
+                        "un sens marqué couvert doit porter son anglais")
+        self.assertTrue(all(not record["anglais"] for record in coverage
+                            if record["statut"] != "covered"),
+                        "un sens non couvert ne doit porter aucun anglais")
+        glossary_keys = set(self.glossary["entries"])
+        for record in coverage:
+            key = record["sens"]
+            stemmed = key in glossary_keys or any(
+                variant in glossary_keys for variant in pivot.sense_variants(key))
+            if stemmed and record["statut"] == "missing":
+                self.fail(f"{key} a une clé de glossaire mais est marqué manquant")
+        self.assertLessEqual(len(covered), len(self.glossary["entries"]),
+                             "aucun sens ne peut être couvert sans clé de glossaire")
+        self.assertLess(len(covered), len(coverage), "la couverture réelle doit rester mesurable")

@@ -73,6 +73,30 @@ MUTATIONS = (
         return "status_not_verified\"""",
         "tests": (["python3", "-m", "unittest", "tests/test_english_lexicon_coverage.py"],),
     },
+    {
+        "name": "provider_result_labelled_human",
+        "file": "scripts/translate_english_from_french.py",
+        "old": """                    "status": "machine_translated",
+                    "engine": f"provider:{text_of(proposal.get('provider')) or 'unknown'}\",""",
+        "new": """                    "status": "human_verified",
+                    "engine": f"provider:{text_of(proposal.get('provider')) or 'unknown'}\",""",
+        "tests": (["python3", "-m", "unittest", "tests/test_english_pivot_translation.py"],),
+    },
+    {
+        "name": "provider_bypasses_the_glossary",
+        "file": "scripts/translate_english_from_french.py",
+        "old": """        translated, reason = translate_gloss(french, text_of(row.get("categorie")),
+                                             glossary, pos_classes)""",
+        "new": """        translated, reason = "", "no_glossary_match\"""",
+        "tests": (["python3", "-m", "unittest", "tests/test_english_pivot_translation.py"],),
+    },
+    {
+        "name": "inflection_crosses_part_of_speech",
+        "file": "scripts/translate_english_from_french.py",
+        "old": """                if candidate and _pos_matches(candidate, expected_pos):""",
+        "new": """                if candidate:""",
+        "tests": (["python3", "-m", "unittest", "tests/test_english_pivot_translation.py"],),
+    },
 )
 
 
