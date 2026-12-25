@@ -359,11 +359,13 @@ function isEntryPending(entry) {
 function isCompositionEntryPending(entry) {
   if (!entry) return false;
   const status = String(entry.statut || entry.status || "");
-  if (/fourni_par_referent|valide_par_referent/i.test(status) &&
-      !/source_externe_a_verifier|non_resolu|a_clarifier/i.test(status)) {
-    return false;
-  }
-  return isEntryPending(entry);
+  const hasHumanProvenance = /fourni_par_referent|valide_par_referent/i.test(status);
+  // Une provenance référent ne suffit pas si le statut documentaire garde
+  // explicitement une réserve (ex. candidat_dictionnaire_a_verifier).
+  const hasBlockingStatus = /source_externe_a_verifier|non_resolu|a_clarifier|a_verifier|candidat|en_attente|pending|review/i
+    .test(status);
+  if (hasHumanProvenance && !hasBlockingStatus && !entry.isCandidate) return false;
+  return !!entry.isCandidate || hasBlockingStatus || isEntryPending(entry);
 }
 
 function formatSampleBlock(sample) {
