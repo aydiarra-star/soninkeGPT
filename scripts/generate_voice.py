@@ -405,11 +405,23 @@ def apply_validated_queue_provenance(memory, queue_path):
     """Keep the approved queue's lexical provenance after rebuilding the full manifest."""
     approved = {}
     for row in rows(queue_path):
-        status = row.get("validation_status", row.get("statut", "")).strip().casefold()
+        # Normalize CSV header/value whitespace so provenance survives files
+        # exported with BOMs, padded columns, or alternate status headings.
+        normalized = {
+            str(column or "").strip().lstrip("\\ufeff").casefold():
+            str(value or "").strip()
+            for column, value in row.items()
+        }
+        status = (
+            normalized.get("validation_status")
+            or normalized.get("statut")
+            or normalized.get("status")
+            or ""
+        ).casefold()
         word = next(
-            (row.get(column, "").strip() for column in
+            (normalized.get(column, "") for column in
              ("soninke", "text", "lemme_corrige", "lemme")
-             if row.get(column, "").strip()),
+             if normalized.get(column, "")),
             "",
         )
         if word and status in {
@@ -417,22 +429,23 @@ def apply_validated_queue_provenance(memory, queue_path):
             "valide_par_referent_linguistique",
             "validated_by_referent",
         }:
-            approved[key(word)] = row
+            approved[key(word)] = normalized
 
+    queue_label = (
+        str(queue_path.relative_to(ROOT))
+        if Path(queue_path).is_relative_to(ROOT) else str(queue_path)
+    )
     for item in memory.get("audio", []):
         row = approved.get(key(item.get("text", "")))
         if not row or item.get("kind") != "voice_clone_unreviewed":
             continue
         source = row.get("source", "").strip()
-        french = row.get("francais", "").strip()
+        french = row.get("francais", "").strip() or row.get("français", "").strip()
         if source:
             item["source"] = source
         if french and not item.get("francais"):
             item["francais"] = french
-        item["generation_queue"] = (
-            str(queue_path.relative_to(ROOT))
-            if queue_path.is_relative_to(ROOT) else str(queue_path)
-        )
+        item["generation_queue"] = queue_label
     return memory
 
 
