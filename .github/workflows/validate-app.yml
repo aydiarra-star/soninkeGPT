@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "app.js"
+      - "data/candidates/external-lexicon-candidates.csv"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
