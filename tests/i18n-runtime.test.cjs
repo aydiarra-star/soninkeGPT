@@ -296,7 +296,7 @@ async function walkModules(window) {
       reviewed_at: "2026-12-25",
       soninke: "sire",
       french: "bon",
-      variants: "",
+      variantes: "",
       english: "good",
     };
     // The app parses the fetched JSON into its own runtime state; update that
