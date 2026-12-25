@@ -2077,13 +2077,16 @@ function parseFrenchStructure(text) {
     if (placeM && placeM[1]) {
       g.placeWord = stripLeadingArticle(placeM[1]);
       const found = lookupFrenchNounPhrase(g.placeWord.split(/\s+/), 2, { definite: /(?:au|aux|a\s+la|a\s+l')/i.test(placeM[0]) });
-      if (found) {
+      const isPlaceNounCategory = (entry) =>
+        /^(?:nom|syntagme|lexeme|expression|partie_du_corps|numéral|nombre|nom_lieu_temps)$/i
+          .test(String(entry?.categorie || "").trim());
+      if (found && isPlaceNounCategory(found.entry)) {
         g.placeEntry = found.entry;
       } else {
-        // Les noms présents dans le lexique restent utilisables comme compléments,
-        // même si leur catégorie n'est pas encore normalisée.
+        // Un verbe ou un nom d'action (ex. goli « travailler ») ne devient
+        // jamais un lieu par simple proximité de glose avec « travail ».
         const lexicalPlace = bestSoninkeEntry(lookupTerm(g.placeWord), "", { directKey: g.placeWord, strictContent: true });
-        if (lexicalPlace && /^(?:nom|syntagme|lexeme|expression|partie_du_corps|numéral|nombre)$/i.test(String(lexicalPlace.categorie || "").trim())) g.placeEntry = lexicalPlace;
+        if (isPlaceNounCategory(lexicalPlace)) g.placeEntry = lexicalPlace;
       }
       const beforePlace = placeM.index === 0 ? "" : flat.slice(0, placeM.index).trim();
       restTokens.splice(0, restTokens.length, ...beforePlace.split(/\s+/).filter(Boolean));
