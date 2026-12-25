@@ -56,9 +56,9 @@ class EnglishCoverageAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "definitions.csv"
             path.write_text(
-                "forme;glose_actuelle;piste_glose_anglaise\\n"
-                "baano;ressembler;to resemble\\n"
-                "bagu;sortir;\\n",
+                "forme;glose_actuelle;piste_glose_anglaise\n"
+                "baano;ressembler;to resemble\n"
+                "bagu;sortir;\n",
                 encoding="utf-8",
             )
             result = audit_source_file(path)
