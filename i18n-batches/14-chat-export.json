@@ -1,0 +1,297 @@
+{
+  "modules": {
+    "common": {
+      "Message vocal enregistré": "Voice message recorded",
+      "Votre message vocal a bien été enregistré : il est réécoutable juste au-dessus.": "Your voice message has been recorded: you can replay it just above.",
+      "Ce navigateur ne fournit pas de transcription automatique fiable, donc je ne devine pas son contenu. Écrivez votre question pour une réponse précise.": "This browser does not provide reliable automatic transcription, so I do not guess its content. Type your question for a precise answer.",
+      "Chaque forme est lue avec la voix de référence lorsqu'un enregistrement existe.": "Each form is read with the reference voice when a recording exists.",
+      "*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.*": "*Remote conversation mode is temporarily unavailable; a local answer is shown.*",
+      "Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée.": "Remote conversation mode is temporarily unavailable; a local answer is shown.",
+      "Enregistrez vos proverbes, histoires, phrases et traductions ci-dessus ou via l'étoile à côté de chaque forme soninké.": "Save your proverbs, stories, sentences and translations above or via the star next to each Soninke form.",
+      "Aucune collision à arbitrer pour cette recherche.": "No collision to arbitrate for this search.",
+      "Aucun résultat dans le corpus.": "No result in the corpus.",
+      "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée.": "Arbitration pending: the external source links “tawo” to this form, but this variant is not used for direct search after a separate referent confirmation for Tawo. The source row is kept.",
+      "Être fatigué": "To be tired",
+      "corpus du référent": "referent's corpus",
+      "Voix de référence :": "Reference voice:",
+      "formes indexées. Aucune voix de synthèse du navigateur n'est utilisée.": "indexed forms. No browser synthetic voice is used.",
+      "Voix de référence": "Reference voice",
+      "EXPRESSION ATTESTÉE": "ATTESTED EXPRESSION",
+      "— TRADUCTION NON FOURNIE": "— TRANSLATION NOT PROVIDED",
+      "ATTESTÉ — TRADUCTION NON FOURNIE": "ATTESTED — TRANSLATION NOT PROVIDED",
+      "| Forme soninké conservée:": "| Soninke form kept:",
+      "| Validation: confirmée dans le corpus, sens non renseigné": "| Validation: confirmed in the corpus, meaning not provided",
+      "| Soninké:": "| Soninke:",
+      "| Français:": "| French:",
+      "| Validation: confirmée dans le corpus": "| Validation: confirmed in the corpus",
+      "PHRASE/EXEMPLE | Soninké:": "SENTENCE/EXAMPLE | Soninke:",
+      "PHRASEBOOK | Soninké:": "PHRASEBOOK | Soninke:",
+      "AUDIO LIÉ À UNE FORME | Soninke:": "AUDIO LINKED TO A FORM | Soninke:",
+      "| Français associé (à vérifier selon le statut):": "| Associated French (to check according to the status):",
+      "| Règle: l'audio atteste seulement la prononciation, pas la traduction.": "| Rule: the audio attests only the pronunciation, not the translation.",
+      "LEXIQUE | Soninké:": "LEXICON | Soninke:",
+      "| Catégorie:": "| Category:",
+      "non renseignée": "not provided",
+      "| Définition (": "| Definition (",
+      "| Synonymes français attestés:": "| Attested French synonyms:",
+      "RÈGLE GRAMMATICALE INDEXÉE |": "INDEXED GRAMMAR RULE |",
+      "| Règles :": "| Rules:",
+      "| Exemples présents dans les données :": "| Examples present in the data:",
+      "AUDIO LIÉ À UNE FORME | Soninké:": "AUDIO LINKED TO A FORM | Soninke:",
+      "aucune indiquée": "none given",
+      "généré": "generated",
+      "Plusieurs correspondances concurrentes ont été trouvées; aucune phrase unique n'est composée.": "Several competing matches were found; no single sentence was composed.",
+      "Phrase composée automatiquement en conservant l'ordre des éléments français reconnus et en réutilisant les formes du lexique. La phrase complète peut ne pas être attestée; la grammaire et les particules doivent être confirmées par le référent.": "Sentence composed automatically while keeping the order of the recognised French elements and reusing the lexicon forms. The full sentence may not be attested; the grammar and particles must be confirmed by the referent.",
+      "Correspondances lexicales trouvées — phrase non composée": "Lexical matches found — sentence not composed",
+      "Je n'ai pas trouvé de phrase complète attestée ni de règle grammaticale suffisante pour composer cette structure sans risque d'erreur.": "I did not find a fully attested sentence nor a sufficient grammar rule to compose this structure without risk of error.",
+      "Mots/expression retrouvés dans le lexique": "Words/expressions found in the lexicon",
+      "· validation à vérifier": " · validation to check",
+      "· validation confirmée": " · validation confirmed",
+      "· correspondance à vérifier avec le référent": " · match to check with the referent",
+      "· une possibilité parmi plusieurs formes du répertoire": " · one possibility among several forms in the directory",
+      "Éléments sans correspondance lexicale": "Elements without a lexical match",
+      ". Je ne les invente pas.": ". I do not invent them.",
+      "Audios de référence disponibles pour écouter les formes individuelles :": "Reference audios available to listen to the individual forms:",
+      ". L'audio ne valide pas la traduction de la phrase entière.": ". The audio does not validate the translation of the whole sentence.",
+      "Pour fournir une phrase fiable, il faut retrouver une phrase complète attestée ou ajouter la règle grammaticale manquante et la faire vérifier par le référent linguistique.": "To provide a reliable sentence, a fully attested sentence must be found, or the missing grammar rule added and checked by the linguistic referent.",
+      "Phrase attestée dans le corpus — correspondances exactes et statuts de validation": "Sentence attested in the corpus — exact matches and validation statuses",
+      "Cet exemple est conservé comme candidat; sa validation linguistique reste à confirmer.": "This example is kept as a candidate; its linguistic validation remains to be confirmed.",
+      "Phrase enregistrée dans le corpus; sa validation linguistique reste distincte de celle de la prononciation des audios.": "Sentence recorded in the corpus; its linguistic validation remains distinct from that of the audio pronunciations.",
+      "Correspondances exactes du répertoire local": "Exact matches of the local directory",
+      "Cette correspondance reste candidate et n'est pas présentée comme une traduction confirmée.": "This match remains a candidate and is not presented as a confirmed translation.",
+      "Entrée du répertoire local; cela ne constitue pas à elle seule une validation grammaticale indépendante.": "Entry of the local directory; this does not by itself constitute an independent grammatical validation.",
+      "La copule française « être » n'a pas de correspondance autonome confirmée dans le lexique.": "The French copula “être” has no confirmed autonomous match in the lexicon.",
+      "Le verbe principal n'a pas été identifié comme entrée verbale exacte; les correspondances sont lexicales et indicatives.": "The main verb was not identified as an exact verbal entry; the matches are lexical and indicative.",
+      "Cette structure ne peut pas être composée uniquement avec les formes attestées du corpus.": "This structure cannot be composed only with the attested corpus forms.",
+      "Verbes attestés proches": "Near attested verbs",
+      "La composition grammaticale stricte n'a pas abouti; une composition lexicale indicative est fournie.": "Strict grammatical composition failed; an indicative lexical composition is provided.",
+      "La phrase ne peut pas être composée fidèlement uniquement avec des formes attestées.": "The sentence cannot be composed faithfully only with attested forms.",
+      "Phrases attestées de structure proche": "Attested sentences with a similar structure",
+      "Phrase soninké composée à partir du lexique": "Soninke sentence composed from the lexicon",
+      "Phrase complète non attestée : composition automatique à confirmer par le référent.": "Full sentence not attested: automatic composition to confirm with the referent.",
+      "Pour une phrase 100 % complète": "For a 100% complete sentence",
+      "avec les pronoms attestés ;": "with the attested pronouns;",
+      "- demandez « corrige ma phrase » pour vérifier votre propre formulation.": "- ask “correct my sentence” to check your own wording.",
+      "Phrases attestées correspondantes": "Corresponding attested sentences",
+      "Correspondances mot à mot du lexique": "Word-for-word matches of the lexicon",
+      "Assemblage indicatif : ces formes sont attestées séparément, la phrase complète ne l'est pas.": "Indicative assembly: these forms are attested separately, the full sentence is not.",
+      "Une possibilité parmi plusieurs formes documentées; aucune variante n'est choisie automatiquement.": "One possibility among several documented forms; no variant is chosen automatically.",
+      "Je n’ai pas trouvé assez de correspondances lexicales pour composer cette phrase. Aucun mot manquant n’est inventé.": "I did not find enough lexical matches to compose this sentence. No missing word is invented.",
+      "Je ne trouve pas cette forme dans le corpus soninké vérifié. Je ne l'invente pas.": "I do not find this form in the verified Soninke corpus. I do not invent it.",
+      "Formes les plus proches dans le lexique": "Closest forms in the lexicon",
+      "Expressions attestées à réutiliser": "Attested expressions to reuse",
+      "Précisez le mot, l'orthographe approximative ou le thème (famille, corps, nombres, verbes) : je chercherai dans les entrées attestées.": "Specify the word, the approximate spelling or the topic (family, body, numbers, verbs): I will search the attested entries.",
+      "· à vérifier avec le référent": " · to check with the referent",
+      "· une possibilité parmi plusieurs formes": " · one possibility among several forms",
+      "Autres expressions du répertoire local": "Other expressions of the local directory",
+      "Exemples de phrases attestées": "Examples of attested sentences",
+      "Cette forme n'est pas retenue comme soninké par le contrôle linguistique de SoninkeGPT. Elle n'est donc pas présentée comme une traduction soninké.": "This form is not kept as Soninke by the SoninkeGPT linguistic check. It is therefore not presented as a Soninke translation.",
+      "Exprimer cette idée en soninké attesté": "Express this idea in attested Soninke",
+      "Consultez le lexique pour la forme réellement attestée. Si vous êtes locuteur référent, signalez la forme à valider : elle sera ajoutée après vérification.": "Check the lexicon for the actually attested form. If you are a referent speaker, flag the form for validation: it will be added after review.",
+      "Exemple de phrase du corpus": "Example sentence from the corpus",
+      "Enregistrement présent dans la mémoire audio": "Recording present in the audio memory",
+      "Expression correspondante dans le corpus SoninkeGPT": "Corresponding expression in the SoninkeGPT corpus",
+      "La correspondance complète est prioritaire sur les mots isolés.": "The complete match takes priority over isolated words.",
+      "SoninkeGPT vous salue en soninké.": "SoninkeGPT greets you in Soninke.",
+      "Cette formule est distincte de la salutation respectueuse au pluriel.": "This formula is distinct from the respectful plural greeting.",
+      "Bonjour à une personne.": "Hello to one person.",
+      "Bonjour, comment ça va ? (singulier).": "Hello, how are you? (singular).",
+      "Bonjour, comment ça va ? (pluriel).": "Hello, how are you? (plural).",
+      "Bienvenue, bonne arrivée.": "Welcome, good arrival.",
+      "Écrivez votre question ou utilisez le micro. Chaque forme est lue avec la voix de référence lorsqu'un enregistrement existe.": "Type your question or use the microphone. Each form is read with the reference voice when a recording exists.",
+      "La conversation de tous les jours": "Everyday conversation",
+      "Réponse possible : **Toora nta** (tout va bien).": "Possible answer: **Toora nta** (all is well).",
+      "Réponse possible : Toora nta (tout va bien).": "Possible answer: Toora nta (all is well).",
+      "Remercier en soninké": "Saying thanks in Soninke",
+      "Prendre congé en soninké": "Taking leave in Soninke",
+      "Au revoir, à bientôt.": "Goodbye, see you soon.",
+      "Je suis **SoninkeGPT**, l'assistant vocal de la langue soninké. Je travaille uniquement avec le corpus vérifié : **": "I am **SoninkeGPT**, the Soninke language voice assistant. I work only with the verified corpus: **",
+      "Je suis SoninkeGPT, l'assistant vocal de la langue soninké. Je travaille uniquement avec le corpus vérifié : ": "I am SoninkeGPT, the Soninke language voice assistant. I work only with the verified corpus: ",
+      "entrées lexicales** et **": "lexical entries** and **",
+      "entrées lexicales et ": "lexical entries and ",
+      "enregistrements de référence**.": "reference recordings**.",
+      "enregistrements de référence.": "reference recordings.",
+      "Se présenter avec des formes attestées": "Introducing yourself with attested forms",
+      "Une phrase complète de présentation n'est pas encore enregistrée dans le corpus : je ne l'invente pas. Elle sera publiée après validation par le référent.": "A complete introduction sentence is not yet recorded in the corpus: I do not invent it. It will be published after validation by the referent.",
+      "Je ne dispose pas encore d'une histoire soninké enregistrée et validée : je ne vais pas en inventer une.": "I do not yet have a recorded and validated Soninke story: I will not invent one.",
+      "Matière attestée disponible pour construire un récit": "Attested material available to build a story",
+      "Une histoire authentique doit être racontée par un locuteur, enregistrée avec la voix de référence, puis validée. Le corpus est ouvert à cet ajout.": "An authentic story must be told by a speaker, recorded with the reference voice, then validated. The corpus is open to this addition.",
+      "Proverbes soninké attestés dans le corpus": "Soninke proverbs attested in the corpus",
+      "Les enregistrements disponibles peuvent être écoutés avec le bouton audio de chaque fiche.": "The available recordings can be listened to with the audio button of each card.",
+      "Aucun proverbe soninké n'est encore validé dans le corpus de SoninkeGPT. Je préfère vous le dire plutôt que d'inventer un proverbe.": "No Soninke proverb is yet validated in the SoninkeGPT corpus. I would rather tell you than invent a proverb.",
+      "Expressions attestées à utiliser en attendant": "Attested expressions to use meanwhile",
+      "Un proverbe pourra être ajouté avec son enregistrement et sa validation par le référent.": "A proverb can be added with its recording and its validation by the referent.",
+      "Indiquez votre phrase entre guillemets, par exemple : « an wouydiom ».": "Put your sentence in quotation marks, for example: “an wouydiom”.",
+      "Méthode de correction": "Correction method",
+      "- chaque mot est comparé au lexique soninké et aux enregistrements de référence ;": "- each word is compared to the Soninke lexicon and the reference recordings;",
+      "- un mot inconnu est signalé, jamais remplacé par une invention ;": "- an unknown word is flagged, never replaced by an invention;",
+      "- l'ordre grammatical d'une phrase complète doit être validé par un locuteur référent.": "- the grammatical order of a full sentence must be validated by a referent speaker.",
+      "Quelle phrase souhaitez-vous traduire ? Écrivez-la après votre demande, par exemple : « La femme mange le riz ».": "Which sentence do you want to translate? Write it after your request, for example: “La femme mange le riz”.",
+      "Le sens est toujours donné dans l'ordre SONINKÉ → FRANÇAIS.": "The meaning is always given in the SONINKE → FRENCH order.",
+      "Chaque réponse pédagogique est présentée dans l'ordre SONINKÉ → FRANÇAIS, avec le statut de validation de la forme.": "Each pedagogical answer is presented in the SONINKE → FRENCH order, with the validation status of the form.",
+      "Conversation quotidienne en soninké": "Everyday conversation in Soninke",
+      "Comment ça va ? (singulier)": "How are you? (singular)",
+      "Écoutez chaque réplique et répétez-la : toutes les formes sont attestées dans le corpus.": "Listen to each line and repeat it: all forms are attested in the corpus.",
+      "Le visage et le corps en soninké": "The face and body in Soninke",
+      "Les jours en soninké": "The days in Soninke",
+      "Compter en soninké": "Counting in Soninke",
+      "La famille en soninké": "The family in Soninke",
+      "père, papa": "father, dad",
+      "mère, maman": "mother, mum",
+      "La culture et l'histoire soninké (Wagadu)": "Soninke culture and history (Wagadu)",
+      "Le peuple soninké (aussi appelé Sarakolé, Marka ou Wakore) est à l'origine de l'empire du Wagadu (Ghana), l'un des grands ensembles politiques d'Afrique de l'Ouest. La langue soninké appartient à la famille mandé et est parlée au Mali, en Mauritanie, au Sénégal, en Gambie, en Guinée-Bissau, en Côte d'Ivoire et dans la diaspora.": "The Soninke people (also called Sarakolé, Marka or Wakore) are behind the Wagadu empire (Ghana), one of the major political entities of West Africa. The Soninke language belongs to the Mande family and is spoken in Mali, Mauritania, Senegal, The Gambia, Guinea-Bissau, Côte d'Ivoire and the diaspora.",
+      "La tradition orale, portée notamment par les geseru, transmet l'histoire, les patronymes et les valeurs de solidarité communautaire.": "Oral tradition, carried in particular by the geseru, passes on history, family names and the values of community solidarity.",
+      "Formes attestées liées à l'accueil": "Attested forms related to welcome",
+      "Hospitalité, bonne arrivée.": "Hospitality, good arrival.",
+      "entrées** et **": "entries** and **",
+      "entrées et ": "entries and ",
+      "La voix de référence": "The reference voice",
+      "Tous les contenus audio de SoninkeGPT utilisent la voix de référence du corpus : mots, expressions, salutations, traductions, réponses et favoris. Aucune voix synthétique du navigateur n'est utilisée.": "All SoninkeGPT audio content uses the corpus reference voice: words, expressions, greetings, translations, answers and favourites. No browser synthetic voice is used.",
+      "Aller au travail.": "Go to work.",
+      "Pour écouter : sélectionnez « Écouter » sur n'importe quelle forme, utilisez le bouton micro, ou ouvrez le lexique et son filtre Audios. Si un enregistrement manque, SoninkeGPT l'indique au lieu de le remplacer par une autre voix.": "To listen: select “Listen” on any form, use the microphone button, or open the lexicon and its Audios filter. If a recording is missing, SoninkeGPT says so instead of replacing it with another voice.",
+      "Ce que fait SoninkeGPT": "What SoninkeGPT does",
+      "- Traduction français ↔ soninké, uniquement avec des formes attestées.": "- French ↔ Soninke translation, only with attested forms.",
+      "- Assistant vocal : écoute, enregistrement et réponse avec la voix de référence.": "- Voice assistant: listening, recording and answering with the reference voice.",
+      "- Niveaux débutant, intermédiaire et avancé.": "- Beginner, intermediate and advanced levels.",
+      "- Favoris : enregistrez un mot, une phrase ou une expression pour le réécouter.": "- Favourites: save a word, sentence or expression to hear it again.",
+      "entrées,": "entries,",
+      "Cinq mots soninké à retenir": "Five Soninke words to remember",
+      "Touchez « Écouter » sur chaque mot, puis répétez-le à voix haute.": "Tap “Listen” on each word, then repeat it aloud.",
+      "L'essentiel du soninké": "Soninke essentials",
+      "Verbes et noms du corpus": "Verbs and nouns of the corpus",
+      "Phrases parallèles attestées": "Parallel attested sentences",
+      "Je ne propose pas de correction inventée : une correction n'est fiable que si elle est attestée. Soumettez ces formes au référent pour validation.": "I do not propose an invented correction: a correction is reliable only if it is attested. Submit these forms to the referent for validation.",
+      "Chaque mot est attesté séparément dans le corpus. L'ordre et l'accord de la phrase complète restent à valider par un locuteur référent.": "Each word is attested separately in the corpus. The order and agreement of the full sentence remain to be validated by a referent speaker."
+    }
+  },
+  "patterns": [
+    {
+      "re": "^Pour compléter cette phrase avec précision, il faudrait ajouter le mot « (.+) » au lexique\\.$",
+      "en": "To complete this sentence precisely, the word “$1” would need to be added to the lexicon."
+    },
+    {
+      "re": "^Pour compléter cette phrase avec précision, il faudrait préciser le pronom objet soninké dans le lexique\\.$",
+      "en": "To complete this sentence precisely, the Soninke object pronoun would need to be specified in the lexicon."
+    },
+    {
+      "re": "^La forme « (.+) » est présente dans le lexique \\(statut : (.+)\\) ; la phrase est indicative et cette forme doit encore être vérifiée\\.$",
+      "en": "The form “$1” is present in the lexicon (status: $2); the sentence is indicative and this form still needs checking."
+    },
+    {
+      "re": "^Forme à faire valider par le référent : « (.+)$",
+      "en": "Form to have validated by the referent: “$1"
+    },
+    {
+      "re": "^Sujet \\+ Verbe \\+ complément — accompli, attesté : « (.+) » / « (.+) »$",
+      "en": "Subject + Verb + complement — perfect, attested: “$1” / “$2”"
+    },
+    {
+      "re": "^\\+ Verbe \\+ complément — accompli$",
+      "en": "+ Verb + complement — perfect"
+    },
+    {
+      "re": "^\\+ Objet \\+ n' \\+ Verbe — accompli \\(passé\\), attesté : « (.+) »$",
+      "en": "+ Object + n' + Verb — perfect (past), attested: “$1”"
+    },
+    {
+      "re": "^- Français : « (.+) »$",
+      "en": "- French: “$1”"
+    },
+    {
+      "re": "^\\*Audios de référence disponibles pour écouter les formes individuelles : (.+)$",
+      "en": "*Reference audios available to listen to the individual forms: $1"
+    },
+    {
+      "re": "^\\. L'audio ne valide pas la traduction de la phrase entière\\.\\*$",
+      "en": ". The audio does not validate the translation of the whole sentence.*"
+    },
+    {
+      "re": "^\\*Je n'ai pas trouvé de phrase complète attestée ni de règle grammaticale suffisante pour composer cette structure sans risque d'erreur\\.\\*$",
+      "en": "*I did not find a fully attested sentence nor a sufficient grammar rule to compose this structure without risk of error.*"
+    },
+    {
+      "re": "^Entrées du lexique \\((.+)\\)$",
+      "en": "Lexicon entries ($1)"
+    },
+    {
+      "re": "^\\*Phrase soninké composée à partir du lexique\\*$",
+      "en": "*Soninke sentence composed from the lexicon*"
+    },
+    {
+      "re": "^- changez le sujet \\((.+)\\) avec les pronoms attestés ;$",
+      "en": "- change the subject ($1) with the attested pronouns;"
+    },
+    {
+      "re": "^Formes non vérifiées :(.+)$",
+      "en": "Unverified forms:$1"
+    },
+    {
+      "re": "^Lire dans l'ordre les segments audio disponibles de « (.+) » ; certains mots n'ont pas encore d'enregistrement$",
+      "en": "Play in order the available audio segments of “$1”; some words do not have a recording yet"
+    },
+    {
+      "re": "^Aucun enregistrement de référence pour « (.+) »\\.(.*)$",
+      "en": "No reference recording for “$1”.$2"
+    },
+    {
+      "re": "^Aucun enregistrement complet pour « (.+) » : aucun substitut synthétique n'est utilisé$",
+      "en": "No complete recording for “$1”: no synthetic substitute is used"
+    },
+    {
+      "re": "^\\*\\*Formes non vérifiées : (.+)\\*\\*$",
+      "en": "**Unverified forms: $1**"
+    },
+    {
+      "re": "^Entrée de référence : (.+)$",
+      "en": "Reference entry: $1"
+    },
+    {
+      "re": "^Voix de référence · « (.+) » — (.+)$",
+      "en": "Reference voice · “$1” — $2"
+    },
+    {
+      "re": "^À arbitrer \\((.+)\\)$",
+      "en": "To arbitrate ($1)"
+    },
+    {
+      "re": "^\\*Le mode conversationnel distant est temporairement indisponible ; réponse locale affichée\\.\\*$",
+      "en": "*Remote conversation mode is temporarily unavailable; a local answer is shown.*"
+    },
+    {
+      "re": "^\\*\\*Cinq mots soninké à retenir\\*\\*$",
+      "en": "**Five Soninke words to remember**"
+    },
+    {
+      "re": "^Exemple de phrase du corpus$",
+      "en": "Example sentence from the corpus"
+    },
+    {
+      "re": "^\\| Définition \\((.+)$",
+      "en": "| Definition ($1"
+    },
+    {
+      "re": "^RÈGLE GRAMMATICALE INDEXÉE \\| (.+)$",
+      "en": "INDEXED GRAMMAR RULE | $1"
+    },
+    {
+      "re": "^\\| Règles : (.+)$",
+      "en": "| Rules: $1"
+    },
+    {
+      "re": "^\\| Exemples présents dans les données : (.+)$",
+      "en": "| Examples present in the data: $1"
+    },
+    {
+      "re": "^\\| Catégorie: (.+)$",
+      "en": "| Category: $1"
+    },
+    {
+      "re": "^\\| Soninké: (.+)$",
+      "en": "| Soninke: $1"
+    },
+    {
+      "re": "^\\| Français: (.+)$",
+      "en": "| French: $1"
+    }
+  ]
+}

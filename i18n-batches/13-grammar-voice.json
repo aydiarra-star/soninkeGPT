@@ -1,0 +1,209 @@
+{
+  "modules": {
+    "common": {
+      "Lecture vocale activée : chaque réponse sera lue avec la voix de référence lorsqu'un enregistrement existe.": "Voice playback on: each answer will be read with the reference voice when a recording exists.",
+      "Lecture vocale automatique désactivée. Les boutons Écouter restent actifs.": "Automatic voice playback off. The Listen buttons stay active.",
+      "J'écoute": "I'm listening",
+      "Parler": "Speak",
+      "Arrêter l'écoute et envoyer le message vocal": "Stop listening and send the voice message",
+      "Écoute en cours — touchez pour arrêter": "Listening — tap to stop",
+      "J'écoute et j'enregistre. Parlez en français ou en soninké.": "I'm listening and recording. Speak in French or Soninke.",
+      "Transcription vocale en cours…": "Voice transcription in progress…",
+      "La transcription serveur est indisponible. Vous pouvez saisir votre phrase au clavier.": "Server transcription is unavailable. You can type your sentence with the keyboard.",
+      "Aucun son détecté. Parlez près du micro ou écrivez votre question.": "No sound detected. Speak near the microphone or type your question.",
+      "Enregistrement en cours. Appuyez sur Envoyer quand vous avez terminé.": "Recording in progress. Press Send when you are done.",
+      "Touchez à nouveau le micro et parlez clairement.": "Tap the microphone again and speak clearly.",
+      "Lecture indisponible : vérifiez le son de l'appareil puis réessayez.": "Playback unavailable: check the device sound and try again.",
+      "Audio de référence manquant pour certaines formes. Aucune prononciation inventée ni voix de substitution : seuls les mots et phrases entièrement couverts par les enregistrements sont lus.": "Reference audio missing for some forms. No invented pronunciation or substitute voice: only words and sentences fully covered by the recordings are read.",
+      "Lecture avec les enregistrements de référence disponibles. Les phrases composées sont assemblées mot à mot lorsque aucun audio complet de la phrase n'existe.": "Playing with the available reference recordings. Composed sentences are assembled word by word when no full-sentence audio exists.",
+      "Aucune forme soninké identifiée dans cette réponse.": "No Soninke form identified in this answer.",
+      "Lecture vocale automatique des réponses": "Automatic voice playback of answers",
+      "Niveau": "Level",
+      "activé.": "activated.",
+      "inaccompli (action en cours / habituelle)": "inaccompli (ongoing / habitual action)",
+      "passé (avec objet)": "perfect (with object)",
+      "négation du passé": "past negation",
+      "ne… pas (impératif / passé)": "not… (imperative / past)",
+      "négation de l'inaccompli": "inaccompli negation",
+      "futur proche": "near future",
+      "futur lointain / à venir": "far future / to come",
+      "négation du futur proche": "near-future negation",
+      "négation du futur proche (variante)": "near-future negation (variant)",
+      "action en cours": "action in progress",
+      "en train de": "in the middle of",
+      "marque de question": "question marker",
+      "inaccompli (présent habituel / action en cours)": "inaccompli (habitual present / action in progress)",
+      "accompli (passé)": "accompli (past)",
+      "futur lointain": "far future",
+      "wa + verbe en -ni/-na/-ne/-no/-nu": "wa + verb in -ni/-na/-ne/-no/-nu",
+      "n'di / da + objet + n' + verbe à sa base": "n'di / da + object + n' + base verb",
+      "yi rini + verbe à sa base": "yi rini + base verb",
+      "rini + verbe à sa base": "rini + base verb",
+      "nta + verbe en -ni/-na/-ne/-no/-nu": "nta + verb in -ni/-na/-ne/-no/-nu",
+      "ma + verbe à sa base (variante attestée : maxa)": "ma + base verb (attested variant: maxa)",
+      "n'ti rini (variante : n'taxa rini) + verbe en -ni/-na/-ne/-no/-nu": "n'ti rini (variant: n'taxa rini) + verb in -ni/-na/-ne/-no/-nu",
+      "= (non attesté)": "= (not attested)",
+      "(à vérifier avec le référent)": "(to check with the referent)",
+      "Sens non documenté — à vérifier avec le référent.": "Meaning not documented — to check with the referent.",
+      "à vérifier avec le référent": "to check with the referent",
+      "Sens à vérifier": "Meaning to check",
+      "Variantes attestées :": "Attested variants:",
+      "Définition :": "Definition:",
+      "Audio de référence disponible pour :": "Reference audio available for:",
+      "Aucun enregistrement de référence pour «": "No reference recording for “",
+      "Lire dans l'ordre les segments audio disponibles de «": "Play in order the available audio segments of “",
+      "Aucun enregistrement complet pour «": "No complete recording for “",
+      "à vérifier": "to check",
+      "statut conservé": "status kept",
+      "validé par le référent": "validated by the referent",
+      "valide par le referent": "validated by the referent",
+      "validé": "validated",
+      "à concilier": "to reconcile",
+      "à clarifier": "to clarify",
+      "non renseigné": "not provided",
+      "non renseignée": "not provided",
+      "non renseignée(s)": "not provided",
+      "aucune indiquée": "none given",
+      "généré": "generated",
+      "statut non renseigné": "status not provided"
+    }
+  },
+  "patterns": [
+    {
+      "re": "^(.+) = inaccompli \\(action en cours / habituelle\\)$",
+      "en": "$1 = inaccompli (ongoing / habitual action)"
+    },
+    {
+      "re": "^(.+) = passé \\(avec objet\\)$",
+      "en": "$1 = perfect (with object)"
+    },
+    {
+      "re": "^(.+) = négation du passé$",
+      "en": "$1 = past negation"
+    },
+    {
+      "re": "^(.+) = ne… pas \\(impératif / passé\\)$",
+      "en": "$1 = not… (imperative / past)"
+    },
+    {
+      "re": "^(.+) = négation de l'inaccompli$",
+      "en": "$1 = inaccompli negation"
+    },
+    {
+      "re": "^(.+) = futur proche$",
+      "en": "$1 = near future"
+    },
+    {
+      "re": "^(.+) = futur lointain / à venir$",
+      "en": "$1 = far future / to come"
+    },
+    {
+      "re": "^(.+) = négation du futur proche$",
+      "en": "$1 = near-future negation"
+    },
+    {
+      "re": "^(.+) = négation du futur proche \\(variante\\)$",
+      "en": "$1 = near-future negation (variant)"
+    },
+    {
+      "re": "^(.+) = action en cours$",
+      "en": "$1 = action in progress"
+    },
+    {
+      "re": "^(.+) = en train de$",
+      "en": "$1 = in the middle of"
+    },
+    {
+      "re": "^(.+) = marque de question$",
+      "en": "$1 = question marker"
+    },
+    {
+      "re": "^(.+) = \\(non attesté\\)$",
+      "en": "$1 = (not attested)"
+    },
+    {
+      "re": "^(.+) = \\(à vérifier avec le référent\\)$",
+      "en": "$1 = (to check with the referent)"
+    },
+    {
+      "re": "^(.+) = je$",
+      "en": "$1 = I"
+    },
+    {
+      "re": "^(.+) = tu$",
+      "en": "$1 = you"
+    },
+    {
+      "re": "^(.+) = il / elle$",
+      "en": "$1 = he / she"
+    },
+    {
+      "re": "^(.+) = nous$",
+      "en": "$1 = we"
+    },
+    {
+      "re": "^(.+) = vous$",
+      "en": "$1 = you"
+    },
+    {
+      "re": "^(.+) = ils / elles$",
+      "en": "$1 = they"
+    },
+    {
+      "re": "^(.+) = je / moi$",
+      "en": "$1 = I / me"
+    },
+    {
+      "re": "^(.+) = tu / toi$",
+      "en": "$1 = you / yourself"
+    },
+    {
+      "re": "^Lecture partielle de « (.+) » : seuls les segments déjà enregistrés sont lus, dans l'ordre de la phrase\\. Les mots sans audio restent silencieux\\.$",
+      "en": "Partial playback of “$1”: only the already-recorded segments are read, in sentence order. Words without audio stay silent."
+    },
+    {
+      "re": "^Aucun enregistrement de référence disponible pour « (.+) »\\. Aucune voix de substitution n'est utilisée : l'audio doit être enregistré puis validé\\.$",
+      "en": "No reference recording available for “$1”. No substitute voice is used: the audio must be recorded and validated."
+    },
+    {
+      "re": "^Aucun enregistrement de référence pour « (.+) »\\.(.*)$",
+      "en": "No reference recording for “$1”.$2"
+    },
+    {
+      "re": "^Lire dans l'ordre les segments audio disponibles de « (.+) » ; certains mots n'ont pas encore d'enregistrement$",
+      "en": "Play in order the available audio segments of “$1”; some words do not have a recording yet"
+    },
+    {
+      "re": "^Aucun enregistrement complet pour « (.+) » : aucun substitut synthétique n'est utilisé$",
+      "en": "No complete recording for “$1”: no synthetic substitute is used"
+    },
+    {
+      "re": "^Audio de référence disponible pour :(.+)$",
+      "en": "Reference audio available for:$1"
+    },
+    {
+      "re": "^Transcription : « (.+) »\\. Vérifiez-la ; envoi de la question…$",
+      "en": "Transcription: “$1”. Check it; sending the question…"
+    },
+    {
+      "re": "^Niveau (.+) activé\\.$",
+      "en": "Level $1 activated."
+    },
+    {
+      "re": "^Forme enregistrée avec la voix de référence$",
+      "en": "Form recorded with the reference voice"
+    },
+    {
+      "re": "^(.+) → Sens non documenté — à vérifier avec le référent\\.$",
+      "en": "$1 → Meaning not documented — to check with the referent."
+    },
+    {
+      "re": "^(.+) → (.+) \\(à vérifier avec le référent\\)$",
+      "en": "$1 → $2 (to check with the referent)"
+    },
+    {
+      "re": "^(.+) = (.+) \\(avec particule (n'|m'|l'|ŋ')\\)$",
+      "en": "$1 = $2 (with particle $3)"
+    }
+  ]
+}
