@@ -1817,10 +1817,11 @@ function imperfectiveFormOf(verbBare) {
 function isComposedTokenAttested(token) {
   const tok = String(token || "").trim();
   if (!tok) return false;
+  const key = normalizeWord(tok);
   if (isAttestedSoninkeSpan(tok)) return true;
-  if (SONINKE_PRONOUNS.some((p) => p.short === tok || p.long === tok)) return true;
-  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba", "yi rini", "rini", "fayi rini"].includes(tok)) return true;
-  const elided = tok.match(/^(n'|m'|l'|ŋ')(\S+)$/);
+  if (SONINKE_PRONOUNS.some((p) => normalizeWord(p.short) === key || normalizeWord(p.long) === key)) return true;
+  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba", "yi rini", "rini", "fayi rini"].includes(key)) return true;
+  const elided = key.match(/^(n'|m'|l'|ŋ')(\S+)$/);
   if (elided) {
     if (["di", "da"].includes(elided[2])) return true;
     if (isAttestedSoninkeSpan(elided[2])) return true;
