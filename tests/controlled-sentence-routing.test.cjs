@@ -64,8 +64,23 @@ vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
     );
   }
 
+  sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'en';
+  for (const sentence of sentenceCases) {
+    const expected = evaluate('formatControlledSentenceAnswerInEnglish(generateResponse(' + JSON.stringify(sentence) + '))');
+    const actual = await evaluate(
+      'generateConversationResponse(' + JSON.stringify(sentence) + ', { messages: [] })'
+    );
+    assert.equal(
+      actual,
+      expected,
+      'La réponse anglaise doit conserver le résultat du compositeur local : ' + sentence
+    );
+    assert(!/à vérifier|Phrase soninké composée|traduction proposée/i.test(actual),
+      'Les explications anglaises ne doivent pas contenir de fuite française : ' + sentence);
+  }
+
   assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
-  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases.');
+  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
