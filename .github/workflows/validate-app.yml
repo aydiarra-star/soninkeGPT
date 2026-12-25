@@ -322,6 +322,7 @@ jobs:
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+          node tests/desktop-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
 
@@ -360,6 +361,7 @@ jobs:
           trap "kill $SERVER_PID" EXIT
           sleep 2
           node tests/mobile-smoke.test.cjs
+          node tests/desktop-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
       - name: Upload WebKit failure screenshot
