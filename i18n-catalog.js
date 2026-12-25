@@ -2376,6 +2376,8 @@ window.SONINKEGPT_I18N_CATALOG = {
       "never_merge_two_variants_without_evidence": { fr: "Ne jamais fusionner deux variantes sans preuve.", en: "Never merge two variants without evidence." },
       "next": { fr: "Suivant", en: "Next" },
       "nextQuestion": { fr: "Question suivante", en: "Next question" },
+      "next_year": { fr: "l’an prochain", en: "next year" },
+      "next_year_2": { fr: "l'an prochain", en: "next year" },
       "no_automatic_correction_based_on_an_unvalidated_grammar": { fr: "Pas de correction automatique fondée sur une grammaire non validée.", en: "No automatic correction based on an unvalidated grammar." },
       "no_beginner_level_form_currently_matches_this_topic_the_less": { fr: "Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.", en: "No beginner-level form currently matches this topic. The lesson stays on the programme, but no Soninke example will be invented. It will be enriched when validated forms become available." },
       "no_connector_or_syntactic_pattern_is_extrapolated_from_a_fre": { fr: "Aucun connecteur ni schéma syntaxique n’est extrapolé à partir d’une traduction française.", en: "No connector or syntactic pattern is extrapolated from a French translation." },
