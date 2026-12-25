@@ -4022,11 +4022,20 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
-  const grammarMatches = (state.grammarRules || []).map((rule) => {
+  const rankedGrammarRules = (state.grammarRules || []).map((rule) => {
     const indexedTerms = new Set((rule.terms || []).map(grammarKey).filter(Boolean));
     const matched = [...grammarQueryTerms].filter((term) => indexedTerms.has(term) || [...indexedTerms].some((indexed) => term.length >= 5 && indexed.length >= 5 && (indexed.startsWith(term) || term.startsWith(indexed))));
     return { rule, score: matched.length, matched };
-  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || String(a.rule.id).localeCompare(String(b.rule.id))).slice(0, 4);
+  }).sort((a, b) => b.score - a.score || String(a.rule.id).localeCompare(String(b.rule.id)));
+  // Une phrase inédite peut ne contenir aucun mot-clé grammatical explicite.
+  // Pour les demandes longues, fournir aussi des exemples de constructions
+  // proches afin que le moteur distant puisse formuler une hypothèse clairement
+  // non validée au lieu de s'arrêter faute de règle correspondant au mot près.
+  const isSentenceCompositionQuery = String(query || "").trim().split(/\\s+/).filter(Boolean).length >= 5;
+  const matchedGrammarRules = rankedGrammarRules.filter((item) => item.score > 0).slice(0, 4);
+  const grammarMatches = isSentenceCompositionQuery
+    ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => item.score === 0).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
+    : matchedGrammarRules;
   const grammarLines = grammarMatches.map(({ rule, matched }) => "RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
     " | Termes correspondants : " + matched.join(", ") + " | Règles : " + (rule.facts || []).slice(0, 8).join(" ") +
     ((rule.examples || []).length ? " | Exemples présents dans les données : " + rule.examples.slice(0, 6).join(" ; ") : ""));
