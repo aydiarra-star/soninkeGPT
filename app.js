@@ -2557,7 +2557,7 @@ function sentenceToCompose(message) {
   if (isTranslationAsk && targetPhrase) return targetPhrase;
   const looksFrenchSentence = FR_SUBJECT_PRONOUN_RE.test(trimmed)
     || /^(?:est-ce que|qu'est-ce que)\s+\S+\s+\S+/i.test(trimmed)
-    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed);
+    || /^(?:le|la|les|l'|un|une|des|du|de la|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s*\S+\s+\S+/i.test(trimmed);
   if (looksFrenchSentence && !/\b(tradui|signifie|veut\s+dire)\b/i.test(trimmed)) return trimmed.replace(/[?.!]+$/, "");
   return "";
 }
@@ -4073,6 +4073,11 @@ function buildEnglishLocalFallback(query) {
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
+  // Une phrase française doit passer par le compositeur grammatical local avant le LLM.
+  // Quand une structure est reconnue (ou qu'un élément manque), conserver son verdict :
+  // le modèle distant ne doit ni remplacer une composition contrôlée ni inventer une phrase.
+  // Les réponses anglaises restent sur le parcours i18n distant jusqu'au rendu local EN.
+  if (responseLanguage === "fr" && sentenceToCompose(message)) return localResponse;
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
