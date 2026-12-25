@@ -100,7 +100,7 @@ def chat(request: ChatRequest):
             "que la phrase complète n'est pas confirmée. Ne présente jamais une phrase composée comme "
             "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
-            "Demande une validation humaine lorsque les éléments sont insuffisants.""
+            "Demande une validation humaine lorsque les éléments sont insuffisants."
         )
     elif request.mode == "culture_history":
         mode_instructions = (
