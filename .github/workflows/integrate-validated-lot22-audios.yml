@@ -1,12 +1,8 @@
 name: Integrate user-validated lot 22 audios
 
 on:
-  workflow_dispatch:
-    inputs:
-      source_run_id:
-        description: "GitHub Actions run ID that produced the lot-22 artifact"
-        required: true
-        default: "51616570160"
+  pull_request:
+    types: [closed]
 
 permissions:
   contents: write
@@ -19,6 +15,7 @@ concurrency:
 
 jobs:
   integrate:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     steps:
       - name: Checkout current main
@@ -30,7 +27,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: soninkegpt-next-audios-review
-          run-id: ${{ inputs.source_run_id }}
+          run-id: 51616570160
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: /tmp/lot22-artifact
 
