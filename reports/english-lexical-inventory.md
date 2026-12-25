@@ -15,15 +15,15 @@ Un statut lexical comme `valide_par_referent_linguistique` ne vaut **jamais** va
 
 | Mesure | Valeur |
 | --- | --- |
-| Fichiers structurés inventoriés | 69 |
+| Fichiers structurés inventoriés | 70 |
 | Lignes du lexique actif | 5703 |
-| Fichiers supplémentaires (CSV/JSON/JSONL) | 68 |
-| Enregistrements lexicaux supplémentaires | 21618 |
+| Fichiers supplémentaires (CSV/JSON/JSONL) | 69 |
+| Enregistrements lexicaux supplémentaires | 21619 |
 | Traductions anglaises présentes (toutes sources) | 8 |
 | Traductions anglaises vérifiées par un humain | 0 |
 | Valeurs anglaises qui sont en réalité des statuts | 0 |
-| Enregistrements sans traduction anglaise (total) | 27313 |
-| dont sources lexicales | 25737 |
+| Enregistrements sans traduction anglaise (total) | 27314 |
+| dont sources lexicales | 25738 |
 | dont rapports internes (hors périmètre anglais) | 1576 |
 | Fichiers sans colonne française | 22 |
 | Lignes dans la file de révision | 5709 |
@@ -67,6 +67,7 @@ Un statut lexical comme `valide_par_referent_linguistique` ne vaut **jamais** va
 | `data/source/audio-enrichment-queue-l57-l70-2026-12-19.csv` | csv | 134 | 134 | 0 | 0 | 134 | 0 |
 | `data/source/audio-indexed-files-audit-l57-l70-2026-12-19.csv` | csv | 32 | 32 | 0 | 0 | 32 | 0 |
 | `data/source/audio-lot-22-validated-queue.csv` | csv | 200 | 200 | 0 | 0 | 200 | 0 |
+| `data/source/audio-lot-23-single-audio-queue.csv` | csv | 1 | 1 | 0 | 0 | 1 | 0 |
 | `data/source/audio-queue-mots-document-2026-12-18.csv` | csv | 489 | 489 | 0 | 0 | 489 | 0 |
 | `data/source/audio-recording-batch-01-l57-l70.csv` | csv | 20 | 20 | 0 | 0 | 20 | 0 |
 | `data/source/audio-recording-batch-02-l57-l70.csv` | csv | 20 | 20 | 0 | 0 | 20 | 0 |
@@ -125,6 +126,7 @@ Un statut lexical comme `valide_par_referent_linguistique` ne vaut **jamais** va
 | `data/source/audio-enrichment-queue-l57-l70-2026-12-19.csv` | `validation_status` | 134 | `valide_par_referent` |
 | `data/source/audio-indexed-files-audit-l57-l70-2026-12-19.csv` | `pronunciation_validation` | 27 | `validee_par_referent`, `validee_par_referent_linguistique` |
 | `data/source/audio-lot-22-validated-queue.csv` | `validation_status` | 200 | `valide_par_referent_linguistique` |
+| `data/source/audio-lot-23-single-audio-queue.csv` | `validation_status` | 1 | `valide_par_referent_linguistique` |
 | `data/source/audio-retry-queue-next-100.csv` | `statut` | 1 | `valide_par_referent_linguistique` |
 | `data/source/lexique-homonymes-valides-2026-10-25.csv` | `statut` | 380 | `valide_par_referent_linguistique` |
 | `data/source/lexique-l-y-valide-par-referent-2026-10-25.csv` | `statut` | 82 | `valide_par_referent_linguistique` |

@@ -166,4 +166,9 @@ function looksFrench(t) {
     if (browser) await browser.close();
     server.kill("SIGTERM");
   }
-})().catch(error => { console.error(error); process.exitCode = 1; });
+})().catch(error => {
+  const detail = String((error && error.message) || error).replace(/[\r\n]+/g, " ").slice(0, 500);
+  console.log(`::error title=%s (${BROWSER})::${detail}`.replace("%s", "academy-en"));
+  console.error(error);
+  process.exitCode = 1;
+});
