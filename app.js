@@ -63,6 +63,8 @@ const state = {
   entries: [],
   englishReviewStatus: { entries: {} },
   englishReviewBySoninke: null,
+  englishMachineDrafts: { entries: {} },
+  englishDraftBySoninke: null,
   samples: [],
   grammarRules: [],
   referenceCorpus: null,
@@ -4052,17 +4054,25 @@ function buildEnglishLocalFallback(query) {
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
-    if (!isEnglishTranslationVerified(entry)) return false;
-    const review = verifiedEnglishReview(entry);
-    return normalizeWord(review.english) === key;
+    const candidate = englishCandidateFor(entry);
+    return Boolean(candidate && normalizeWord(candidate.english) === key);
   }).slice(0, 5);
   if (!matches.length) return "";
+  const verifiedCount = matches.filter((entry) => isEnglishTranslationVerified(entry)).length;
   const lines = matches.map((entry) => {
-    const review = verifiedEnglishReview(entry);
-    return "- **" + entry.soninke + "** — " + review.english;
+    const candidate = englishCandidateFor(entry);
+    const label = candidate.status === "human_verified"
+      ? " (human-verified)"
+      : candidate.status === "machine_translated"
+        ? " (machine translation — pending human review)"
+        : " (English draft — pending human review)";
+    return "- **" + entry.soninke + "** — " + candidate.english + label;
   });
-  return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
-    "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
+  const header = verifiedCount === matches.length
+    ? "**Human-verified English–Soninke matches from the local dictionary**"
+    : "**English–Soninke matches from the local dictionary**";
+  return header + "\n" + lines.join("\n") +
+    "\n\nEvery line states its review status; example sentences are never used as translations.";
 }
 
 async function generateConversationResponse(message, conversation) {
@@ -4592,6 +4602,45 @@ function isEnglishTranslationVerified(entry) {
   return Boolean(verifiedEnglishReview(entry));
 }
 
+function englishDraftFor(entry) {
+  const id = String(entry?.id || "").trim();
+  if (!id) return null;
+  const draft = state.englishMachineDrafts?.entries?.[id];
+  if (!draft || !String(draft.english || "").trim()) return null;
+  if (draft.status !== "machine_translated" && draft.status !== "needs_review") return null;
+  // A draft is only valid for the exact identity it was generated from.
+  if (String(draft.soninke || "").trim() !== String(entry.soninke || "").trim()) return null;
+  if (String(draft.french || "").trim() !== String(entry.francais || "").trim()) return null;
+  return draft;
+}
+
+// Order is absolute: a human record wins, a generated draft may never claim it.
+function englishCandidateFor(entry) {
+  const review = verifiedEnglishReview(entry);
+  if (review) return { english: String(review.english), status: "human_verified", source: "registry" };
+  const draft = englishDraftFor(entry);
+  if (draft) return { english: String(draft.english), status: draft.status, source: draft.engine || "draft" };
+  return null;
+}
+
+function englishCandidateForSoninke(form) {
+  const key = normalizeAudioKey(form);
+  if (!key) return null;
+  if (!state.englishDraftBySoninke) {
+    const index = new Map();
+    for (const entry of state.entries) {
+      const entryKey = normalizeAudioKey(entry.soninke);
+      if (!entryKey) continue;
+      if (!index.has(entryKey)) index.set(entryKey, []);
+      index.get(entryKey).push(entry);
+    }
+    state.englishDraftBySoninke = index;
+  }
+  const matches = state.englishDraftBySoninke.get(key) || [];
+  if (matches.length !== 1) return null;
+  return englishCandidateFor(matches[0]);
+}
+
 function verifiedEnglishForSoninke(form) {
   const key = normalizeAudioKey(form);
   if (!state.englishReviewBySoninke) {
@@ -4609,13 +4658,28 @@ function verifiedEnglishForSoninke(form) {
   return verifiedEnglishReview(matches[0]);
 }
 
+function dictionaryTranslationStatus(entry) {
+  if (!dictionaryUsesEnglish()) return "";
+  const candidate = englishCandidateFor(entry);
+  if (!candidate) return '<span class="pair-badge is-review">No English translation yet</span>';
+  if (candidate.status === "human_verified") {
+    return '<span class="pair-badge is-attested">Human-verified translation</span>';
+  }
+  if (candidate.status === "machine_translated") {
+    return '<span class="pair-badge is-review">Machine translation · pending human review</span>';
+  }
+  return '<span class="pair-badge is-review">English draft · pending human review</span>';
+}
+
 function renderDictionaryTranslation(entry) {
   if (!dictionaryUsesEnglish()) {
     return entry.translationMissing || !entry.francais ? "Traduction non fournie" : esc(entry.francais);
   }
-  const review = verifiedEnglishReview(entry);
-  if (review) return esc(review.english);
-  return entry.english ? "English translation awaiting human verification" : "English translation not provided";
+  const candidate = englishCandidateFor(entry);
+  if (candidate) return esc(candidate.english);
+  return entry.francais
+    ? "English translation not available yet — the French gloss is validated, the English draft is pending"
+    : "English translation not provided";
 }
 
 function renderDictionaryDefinition(entry) {
@@ -4634,8 +4698,12 @@ function renderAudioTranslation(audio) {
   if (!dictionaryUsesEnglish()) {
     return `<div class="dict-translation">${audio.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : audio.francais ? esc(audio.francais) : audio.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>`;
   }
-  const review = verifiedEnglishForSoninke(audio.text);
-  return `<div class="dict-translation">${audio.unmapped ? "Audio retained — lexical match not identified." : review ? esc(review.english) : "English translation not verified"}</div>`;
+  const candidate = englishCandidateForSoninke(audio.text);
+  const label = !candidate ? "No English translation yet"
+    : candidate.status === "human_verified" ? "Human-verified translation"
+    : candidate.status === "machine_translated" ? "Machine translation · pending human review"
+    : "English draft · pending human review";
+  return `<div class="dict-translation">${audio.unmapped ? "Audio retained — lexical match not identified." : candidate ? esc(candidate.english) : "No English translation yet"} <span class="pair-badge ${candidate && candidate.status === "human_verified" ? "is-attested" : "is-review"}">${label}</span></div>`;
 }
 
 function dictionaryCategoryLabel(category) {
@@ -4872,6 +4940,7 @@ function renderDictResults() {
         ${!dictionaryUsesEnglish() && e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
           <span class="pair-badge ${att.cls}">${dictionaryAttestationLabel(att.label)}</span>
+          ${dictionaryTranslationStatus(e)}
           ${e.categorie ? `<span>${dictionaryCategoryLabel(e.categorie)}</span>` : ""}
         </div>
       </div>`;
@@ -5006,6 +5075,7 @@ async function loadAllData() {
     referenceCorpusPayload,
     culturalAudioPayload,
     englishReviewStatusPayload,
+    englishMachineDraftsPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -5033,6 +5103,7 @@ async function loadAllData() {
     fetchJsonSafe(REFERENCE_CORPUS_URL),
     fetchJsonSafe("data/cultural-audio.json"),
     fetchJsonSafe("data/translation/english-review-status.json"),
+    fetchJsonSafe("data/translation/english-machine-drafts.json"),
   ]);
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
@@ -5041,6 +5112,9 @@ async function loadAllData() {
 
   state.englishReviewStatus = englishReviewStatusPayload && typeof englishReviewStatusPayload.entries === "object"
     ? englishReviewStatusPayload : { entries: {} };
+  state.englishMachineDrafts = englishMachineDraftsPayload && typeof englishMachineDraftsPayload.entries === "object"
+    ? englishMachineDraftsPayload : { entries: {} };
+  state.englishDraftBySoninke = null;
   state.referenceCorpus = referenceCorpusPayload && referenceCorpusPayload.metadata?.status === "validated_by_corpus_owner"
     ? referenceCorpusPayload : null;
   state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
