@@ -2178,7 +2178,7 @@ function composeSoninkeTranslation(g) {
   const transitive = !!(g.objectEntry || g.objectWord || g.objectPronoun);
   const notes = [];
   const pendingSlots = [
-    { entry: g.subjectEntry, french: g.original.match(/^(?:le|la|les|un|une|des)\\s+([^ ]+)/i)?.[1] || "sujet" },
+    { entry: g.subjectEntry, french: "sujet" },
     { entry: g.verbEntry, french: g.verbWord || "verbe" },
     { entry: g.objectEntry, french: g.objectWord || "objet" },
     { entry: g.adjectiveEntry, french: g.adjectiveWord || "adjectif" },
