@@ -4588,7 +4588,7 @@ function verifiedEnglishReview(entry) {
       String(review.variants || "").trim() !== String(entry.variantes || "").trim() ||
       String(review.english || "").trim() !== String(entry.english || "").trim()) return null;
   const date = String(review.reviewed_at || "");
-  if (!String(review.reviewer || "").trim() || !/^\\d{4}-\\d{2}-\\d{2}$/.test(date)) return null;
+  if (!String(review.reviewer || "").trim() || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
   const parsedDate = new Date(date + "T00:00:00Z");
   if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return null;
   return review;
@@ -4680,7 +4680,7 @@ function renderDictResults() {
           const review = verifiedEnglishForSoninke(a.text);
           const status = a.unmapped ? "Audio retained · word not identified" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Pronunciation validated · text under review" : "Pronunciation validated by user") : a.generated ? "Generated audio · pronunciation pending review" : "Reference recording";
           const category = a.category === "proverb" ? "Proverb" : a.category === "riddle" ? "Riddle" : "Expression";
-          return `<div class="dict-card"><div class="dict-card-head"><h4 lang="snk">${esc(a.text)}</h4><button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Listen with the reference voice" aria-label="Listen to ${esc(a.text)}">${ICONS.speaker}<span>Listen</span></button><button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\\s+/).length > 1 ? "phrase" : "word"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Add ${esc(a.text)} to favourites">${fav ? ICONS.starFilled : ICONS.star}</button></div><div class="dict-translation">${a.unmapped ? "Audio retained — lexical match not identified." : review ? esc(review.english) : "English translation not verified"}</div><div class="dict-meta"><span class="pair-badge ${a.unmapped || a.generated ? "is-review" : "is-attested"}">${status}</span>${a.cultural ? `<span>${category}</span>` : ""}</div></div>`;
+          return `<div class="dict-card"><div class="dict-card-head"><h4 lang="snk">${esc(a.text)}</h4><button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Listen with the reference voice" aria-label="Listen to ${esc(a.text)}">${ICONS.speaker}<span>Listen</span></button><button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "word"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Add ${esc(a.text)} to favourites">${fav ? ICONS.starFilled : ICONS.star}</button></div><div class="dict-translation">${a.unmapped ? "Audio retained — lexical match not identified." : review ? esc(review.english) : "English translation not verified"}</div><div class="dict-meta"><span class="pair-badge ${a.unmapped || a.generated ? "is-review" : "is-attested"}">${status}</span>${a.cultural ? `<span>${category}</span>` : ""}</div></div>`;
         }
         return `<div class="dict-card">
           <div class="dict-card-head">
