@@ -49,7 +49,7 @@ class EnglishCoverageAuditTests(unittest.TestCase):
                 encoding="utf-8",
             )
             result = audit_source_file(path)
-            self.assertEqual(result["lexical_records_with_french"], 2)
+            self.assertEqual(result["lexical_records"], 2)
             self.assertEqual(result["english_field_present"], 0)
 
     def test_json_source_inventory_counts_french_lexical_records(self):
