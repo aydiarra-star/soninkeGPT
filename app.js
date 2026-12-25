@@ -2281,7 +2281,7 @@ function composeSoninkeTranslation(g) {
     (g.placeWord && !g.placeEntry) ||
     (g.complementWord && !g.complementEntry) ||
     (g.timeWord && !g.timeEntry);
-  if (unresolvedRequiredSlot) return { sentence: null, notes };
+  if (unresolvedRequiredSlot) return { sentence: null, unresolvedRequiredSlot: true, notes };
 
   const sentence = capitalizeFirst(parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
   const missing = unattestedTokensOf(sentence);
@@ -2577,6 +2577,12 @@ function grammarAnswer(sourceText) {
   }
 
   if (!composed || !composed.sentence) {
+    if (composed && composed.unresolvedRequiredSlot) {
+      let out = `La phrase n'est pas composée : un complément nécessaire n'a pas de correspondance lexicale confirmée.\\n\\n`;
+      for (const note of composed.notes || []) out += `- ${note}\\n`;
+      out += `\\nAucune phrase complète n'est proposée tant que ce complément n'est pas confirmé.\\n\\n${levelNote()}`;
+      return out;
+    }
     if (composed && composed.pendingEntries) {
       let out = `La phrase n'est pas composée : au moins un mot nécessaire est encore à vérifier dans le lexique.\n\n`;
       for (const note of composed.notes || []) out += `- ${note}\n`;
