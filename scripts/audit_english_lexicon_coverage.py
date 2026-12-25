@@ -22,6 +22,8 @@ QUEUE_FIELDS = (
 
 
 SUPPLEMENTAL_SOURCES = (
+    Path("data/candidates/external-lexicon-candidates.csv"),
+    Path("data/candidates/attestations-referent-2026-12-24.csv"),
     Path("data/source/lexique-homonymes-valides-2026-10-25.csv"),
     Path("data/source/pronoms-personnels-valides-2026-10-25.csv"),
     Path("data/source/liste-lexicale-validee-2026-10-25.csv"),
