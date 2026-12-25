@@ -56,6 +56,9 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "data/translation/english-review-status.json"
+      - "scripts/check_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
       - "tests/test_validated_lexicon_reintegration.py"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
@@ -160,8 +163,10 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout main
+      - name: Checkout repository history
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -224,6 +229,12 @@ jobs:
         run: python -m unittest tests/test_referent_attestations.py
       - name: Validate owner-confirmed lexical reintegration
         run: python -m unittest tests/test_validated_lexicon_reintegration.py
+      - name: Gate new and changed lexical entries on human-verified English
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          python -m unittest tests/test_english_lexicon_gate.py
+          python scripts/check_english_lexicon.py --base "$BASE_SHA"
       - name: Reject unapproved duplicate lexicon headwords
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
