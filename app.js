@@ -62,6 +62,7 @@ const MAX_DISPLAY = 100;
 const state = {
   entries: [],
   englishReviewStatus: { entries: {} },
+  englishReviewBySoninke: null,
   samples: [],
   grammarRules: [],
   referenceCorpus: null,
@@ -4596,8 +4597,19 @@ function verifiedEnglishReview(entry) {
 
 function verifiedEnglishForSoninke(form) {
   const key = normalizeAudioKey(form);
-  const entry = state.entries.find((item) => normalizeAudioKey(item.soninke) === key);
-  return entry ? verifiedEnglishReview(entry) : null;
+  if (!state.englishReviewBySoninke) {
+    const index = new Map();
+    for (const entry of state.entries) {
+      const entryKey = normalizeAudioKey(entry.soninke);
+      if (!entryKey) continue;
+      if (!index.has(entryKey)) index.set(entryKey, []);
+      index.get(entryKey).push(entry);
+    }
+    state.englishReviewBySoninke = index;
+  }
+  const matches = state.englishReviewBySoninke.get(key) || [];
+  if (matches.length !== 1) return null;
+  return verifiedEnglishReview(matches[0]);
 }
 
 function renderDictionaryTranslation(entry) {
