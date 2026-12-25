@@ -266,10 +266,22 @@ async function walkModules(window) {
   // ── Test C : hot switch EN -> FR -> EN (dictionary open) ─────────
   click(window, "#dictionary-btn");
   await sleep(600);
+  const allFilter = document.querySelector('.dict-filter[data-dir="all"]');
+  if (allFilter) allFilter.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  const dictSearch = document.getElementById("dict-search");
+  if (dictSearch) {
+    dictSearch.value = "sire";
+    dictSearch.dispatchEvent(new window.Event("input", { bubbles: true }));
+    await sleep(400);
+    const englishCard = document.getElementById("dict-results").textContent;
+    assert.match(englishCard, /English translation awaiting human verification/, "unreviewed CSV English must not be presented as validated");
+    assert.doesNotMatch(englishCard, /\\bgood\\b/, "unreviewed English value must stay hidden");
+  }
   i18n.setLanguage("fr");
   await sleep(400);
   assert.equal(document.documentElement.lang, "fr");
   assert.equal(window.localStorage.getItem("soninkegpt_response_language"), "fr");
+  if (dictSearch) assert.match(document.getElementById("dict-results").textContent, /bon/, "French dictionary translation must remain intact");
   const frStep = collectLeftovers(document, looksEnglish);
   assert.deepEqual(
     frStep, [],
