@@ -1,0 +1,72 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const source = fs.readFileSync('app.js', 'utf8');
+const sandbox = {
+  console,
+  document: { querySelector: () => null, querySelectorAll: () => [] },
+  window: {},
+  localStorage: { getItem: () => null, setItem: () => {} },
+  fetch: async (url) => {
+    try {
+      const content = fs.readFileSync(url, 'utf8');
+      return {
+        ok: true,
+        text: async () => content,
+        json: async () => JSON.parse(content)
+      };
+    } catch {
+      return { ok: false, text: async () => '' };
+    }
+  }
+};
+
+vm.createContext(sandbox);
+vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+
+(async () => {
+  await vm.runInContext('loadAllData()', sandbox);
+  const evaluate = expression => vm.runInContext(expression, sandbox);
+
+  const sentenceCases = [
+    'Demain je travaille',
+    'Demain je pars au travail',
+    'Le vieux est malade',
+    "Les enfants sont à l'école"
+  ];
+
+  for (const sentence of sentenceCases) {
+    assert(
+      evaluate('Boolean(sentenceToCompose(' + JSON.stringify(sentence) + '))'),
+      'La phrase doit être reconnue comme demande de composition : ' + sentence
+    );
+  }
+
+  let remoteCalls = 0;
+  sandbox.fetch = async () => {
+    remoteCalls += 1;
+    return {
+      ok: true,
+      json: async () => ({ answer: 'UNCONTROLLED REMOTE ANSWER' })
+    };
+  };
+
+  for (const sentence of sentenceCases) {
+    const expected = evaluate('generateResponse(' + JSON.stringify(sentence) + ')');
+    const actual = await evaluate(
+      'generateConversationResponse(' + JSON.stringify(sentence) + ', { messages: [] })'
+    );
+    assert.equal(
+      actual,
+      expected,
+      'Le verdict du compositeur local ne doit pas être remplacé par le LLM distant : ' + sentence
+    );
+  }
+
+  assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
+  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
