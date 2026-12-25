@@ -126,6 +126,9 @@ on:
       - ".github/workflows/voice-memory.yml"
       - ".github/workflows/validate-app.yml"
       - ".github/workflows/generate-next-100-audios.yml"
+      - ".github/workflows/generate-ra-audio-review.yml"
+      - "data/source/audio-lot-23-single-audio-queue.csv"
+      - "data/reports/lot23-audio-batch-request.json"
   pull_request:
     paths:
       - "data/candidates/attestations-referent-2026-12-24.csv"
@@ -246,6 +249,9 @@ on:
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
       - "scripts/check_doublons_lexique.py"
       - "tests/test_lexicon_batch_tw.py"
+      - ".github/workflows/generate-ra-audio-review.yml"
+      - "data/source/audio-lot-23-single-audio-queue.csv"
+      - "data/reports/lot23-audio-batch-request.json"
 
 permissions:
   contents: read
