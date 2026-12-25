@@ -505,9 +505,9 @@ jobs:
         run: |
           docker run --pull=always --detach --name soninkegpt-libretranslate \
             -p 127.0.0.1:5000:5000 \
-            libretranslate/libretranslate:latest \
+            libretranslate/libretranslate@sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba \
             --host 0.0.0.0 --port 5000 --load-only fr,en --disable-web-ui
-          docker image inspect libretranslate/libretranslate:latest \
+          docker image inspect libretranslate/libretranslate@sha256:c8c79a3cb672ca300b0b34f2091c3ccf8027676305abd0f2a357d595e7e78bba \
             --format '{{index .RepoDigests 0}}' | tee /tmp/libretranslate-image-digest.txt
 
       - name: Wait for and verify the French-to-English model
