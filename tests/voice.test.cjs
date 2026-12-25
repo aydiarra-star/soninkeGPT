@@ -608,11 +608,18 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/\{\{pair:Lemine ke da maro ke n'yige\|/.test(past), `Accompli nominal attendu, obtenu : ${past.slice(0, 200)}`);
   const past2 = evaluate("generateResponse('Traduis « tu as bu le lait » en soninké')");
   assert(/\{\{pair:Anké n'di xati ke m'mini\|/.test(past2), `Accompli 2s attendu « Anké n'di xati ke m'mini », obtenu : ${past2.slice(0, 240)}`);
-  // Accompli intransitif : S + V + complément (attesté : « N daga » / « Aké n'daga sakha lenki »)
+  // « daga » porte encore le statut candidat_dictionnaire_a_verifier :
+  // il ne doit pas servir à composer une phrase complète tant que cette réserve subsiste.
   const intrans = evaluate("generateResponse('Traduis « je suis parti au marché hier » en soninké')");
-  assert(/\{\{pair:N daga saxa daru\|/.test(intrans), `Accompli intransitif attendu, obtenu : ${intrans.slice(0, 200)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(intrans),
+    `La forme « daga » non confirmée doit bloquer l'accompli intransitif, obtenu : ${intrans.slice(0, 240)}`);
+  assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(intrans),
+    'Aucune phrase complète ne doit être produite avec « daga » encore candidat.');
   const intrans3 = evaluate("generateResponse('Traduis « il est parti au marché hier » en soninké')");
-  assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(intrans3),
+    `La forme « daga » non confirmée doit bloquer l'accompli intransitif 3s, obtenu : ${intrans3.slice(0, 240)}`);
+  assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(intrans3),
+    'Aucune phrase complète 3s ne doit être produite avec « daga » encore candidat.');
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
   assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
