@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts import generate_voice
+from scripts.validate_lot24_audio_queue import validate_queue
 
 
 class VoiceMemoryNoopTests(unittest.TestCase):
@@ -43,6 +44,13 @@ class VoiceMemoryNoopTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "mémoire vocale existante"):
                     generate_voice.build(generate=True)
             self.assertEqual(manifest_path.read_text(encoding="utf-8"), "{broken")
+
+    def test_lot24_queue_has_200_unique_approved_missing_audio_forms(self):
+        rows = validate_queue(post_generation=False)
+        self.assertEqual(len(rows), 200)
+        self.assertEqual(len({row["soninke"].casefold() for row in rows}), 200)
+        self.assertTrue(all(row["francais"].strip() for row in rows))
+        self.assertTrue(all(row["english"] == "" for row in rows))
 
     def test_post_generation_rebuild_does_not_restrict_global_pending_queue(self):
         with patch.object(generate_voice, "build", return_value={"pending": ["global-queue"]}) as mocked:

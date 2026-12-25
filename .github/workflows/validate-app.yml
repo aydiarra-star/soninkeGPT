@@ -107,6 +107,11 @@ on:
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
       - "data/reports/lot23-audio-batch-request.json"
+      - "data/source/audio-lot-24-validated-queue.csv"
+      - "data/reports/lot24-audio-batch-request.json"
+      - "scripts/validate_lot24_audio_queue.py"
+      - "tests/test_lot24_audio_queue.py"
+      - ".github/workflows/generate-lot24-audios.yml"
   pull_request:
     paths:
       - "data/candidates/attestations-referent-2026-12-24.csv"
@@ -161,6 +166,11 @@ on:
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
       - "data/reports/lot23-audio-batch-request.json"
+      - "data/source/audio-lot-24-validated-queue.csv"
+      - "data/reports/lot24-audio-batch-request.json"
+      - "scripts/validate_lot24_audio_queue.py"
+      - "tests/test_lot24_audio_queue.py"
+      - ".github/workflows/generate-lot24-audios.yml"
 
 permissions:
   contents: read
@@ -248,9 +258,12 @@ jobs:
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py
+          python -m py_compile scripts/validate_lot24_audio_queue.py
+          python scripts/validate_lot24_audio_queue.py
           python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
           python -m unittest discover -s tests -p "test_audio_batch_workflow.py"
           python -m unittest discover -s tests -p "test_generate_voice_noop.py"
+          python -m unittest discover -s tests -p "test_lot24_audio_queue.py"
       - name: Check HTML references and whitespace
         run: |
           test -s index.html
