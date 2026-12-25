@@ -107,6 +107,11 @@ on:
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
       - "data/reports/lot23-audio-batch-request.json"
+      - "data/source/audio-lot-24-validated-queue.csv"
+      - "data/reports/lot24-audio-batch-request.json"
+      - "scripts/validate_lot24_audio_queue.py"
+      - "tests/test_lot24_audio_queue.py"
+      - ".github/workflows/generate-lot24-audios.yml"
   pull_request:
     paths:
       - "data/candidates/attestations-referent-2026-12-24.csv"
