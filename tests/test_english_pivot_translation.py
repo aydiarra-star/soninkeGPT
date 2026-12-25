@@ -229,8 +229,8 @@ class CommittedDraftTests(unittest.TestCase):
         cls.registry = json.loads(pivot.REGISTRY.read_text(encoding="utf-8"))
 
     def test_committed_drafts_are_current(self):
-        self.assertEqual(pivot.main(["--check"]), 0,
-                         "relancer scripts/translate_english_from_french.py")
+        self.assertEqual(pivot.main(["--cache", "data/translation/provider-cache.json", "--check"]), 0,
+                         "relancer scripts/translate_english_from_french.py avec le cache fournisseur")
 
     def test_no_draft_claims_human_verification(self):
         for record_id, draft in self.document["entries"].items():
