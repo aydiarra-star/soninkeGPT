@@ -1819,7 +1819,7 @@ function isComposedTokenAttested(token) {
   if (!tok) return false;
   if (isAttestedSoninkeSpan(tok)) return true;
   if (SONINKE_PRONOUNS.some((p) => p.short === tok || p.long === tok)) return true;
-  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba"].includes(tok)) return true;
+  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba", "yi rini", "rini", "fayi rini"].includes(tok)) return true;
   const elided = tok.match(/^(n'|m'|l'|ŋ')(\S+)$/);
   if (elided) {
     if (["di", "da"].includes(elided[2])) return true;
@@ -1950,6 +1950,15 @@ function parseFrenchStructure(text) {
   };
 
   let work = normalizeWord(original).replace(/^(?:est-ce que|qu'est-ce que)\s+/i, "");
+
+  // Un adverbe initial comme « demain » précède parfois le sujet français.
+  // Le retirer avant l'analyse du sujet évite de prendre l'adverbe pour un complément.
+  const leadingTime = FR_TIME_LIST.find((phrase) => work === phrase || work.startsWith(phrase + " "));
+  if (leadingTime) {
+    g.timeWord = leadingTime;
+    g.timeEntry = bestSoninkeEntry(lookupTerm(leadingTime), "adverbe|expression|nom", { directKey: leadingTime, strictContent: true });
+    work = work.slice(leadingTime.length).trim();
+  }
 
   // 1. Sujet : pronom (courte ou élidée) puis groupe nominal attesté
   const subjM = work.match(FR_SUBJECT_PRONOUN_RE);
@@ -2125,6 +2134,9 @@ function parseFrenchStructure(text) {
     }
   }
 
+  // « Demain » situe une action dans l'avenir : utiliser le marqueur de futur proche documenté.
+  if (g.timeWord === "demain" && g.tense === "imperfective") g.tense = "future";
+
   // Annotation explicite du futur lointain par l'utilisateur
   if (/futur lointain|plus tard(?:\s+que|\b)/i.test(original) && g.tense === "future") g.tense = "futureFar";
 
@@ -2218,9 +2230,18 @@ function composeSoninkeTranslation(g) {
   else if (g.placeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.placeWord} » au lexique.`);
   if (g.complementEntry) parts.push(String(g.complementEntry.soninke).trim());
   else if (g.complementWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.complementWord} » au lexique.`);
-  if (g.timeEntry) parts.push(String(g.timeEntry.soninke).trim());
-  else if (g.timeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.timeWord} » au lexique.`);
+  if (g.timeEntry) {
+    parts.push(String(g.timeEntry.soninke).trim());
+    if (g.timeWord) notes.push(`La position finale de l’adverbe « ${g.timeWord} » est une composition indicative : elle doit être confirmée par un exemple grammatical validé.`);
+  } else if (g.timeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.timeWord} » au lexique.`);
   if (g.interrogative) parts.push("ba");
+
+  const unresolvedRequiredSlot =
+    (g.objectWord && !g.objectEntry) || g.objectPronoun ||
+    (g.placeWord && !g.placeEntry) ||
+    (g.complementWord && !g.complementEntry) ||
+    (g.timeWord && !g.timeEntry);
+  if (unresolvedRequiredSlot) return { sentence: null, notes };
 
   const sentence = capitalizeFirst(parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
   const missing = unattestedTokensOf(sentence);
