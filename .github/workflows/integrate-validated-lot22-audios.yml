@@ -1,0 +1,60 @@
+name: Integrate user-validated lot 22 audios
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "GitHub Actions run ID that produced the lot-22 artifact"
+        required: true
+        default: "51616570160"
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+
+concurrency:
+  group: integrate-lot22-audios
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download original generation artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: soninkegpt-next-audios-review
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: /tmp/lot22-artifact
+
+      - name: Validate and integrate exactly 199 user-confirmed WAVs
+        run: python3 scripts/integrate_validated_audio_lot.py --artifact-dir /tmp/lot22-artifact
+
+      - name: Open integration pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio/lot22-199-user-validated
+          delete-branch: false
+          title: "audio: integrate 199 user-validated lot 22 recordings"
+          commit-message: "audio: integrate 199 user-validated lot 22 recordings"
+          body: |
+            ## Lot 22 — intégration des 199 audios validés par l’utilisateur
+
+            - 199 WAV issus de l’artefact de génération original.
+            - Chaque fichier est contrôlé, unique et conservé sans régénération.
+            - Les 199 entrées sont marquées voice_clone_validated sur confirmation explicite de l’utilisateur.
+            - La provenance et la traduction française de la file validée sont conservées.
+            - ra est exclu : génération échouée.
+            - Aucun autre audio ni aucune validation antérieure ne sont modifiés.
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+            data/reports/lot-22-audio-integration-2026-12-25.json
