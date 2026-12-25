@@ -59,6 +59,10 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
       !/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
       'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
     );
+    if (incomplete === 'Le vieux est malade') {
+      assert(/copule « être »/.test(answer), 'La phrase avec copule non documentée doit expliquer précisément le blocage.');
+      assert(!/xaase/i.test(answer), 'Ne jamais utiliser xaase (termitе) pour traduire « vieux ».');
+    }
   }
 
   let remoteCalls = 0;
