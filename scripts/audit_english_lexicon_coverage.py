@@ -21,6 +21,51 @@ QUEUE_FIELDS = (
 )
 
 
+SUPPLEMENTAL_SOURCES = (
+    Path("data/source/lexique-homonymes-valides-2026-10-25.csv"),
+    Path("data/source/pronoms-personnels-valides-2026-10-25.csv"),
+    Path("data/source/liste-lexicale-validee-2026-10-25.csv"),
+    Path("data/source/variantes-regionales-validees-2026-12-19.csv"),
+    Path("data/candidates/lot-l57-l70-2026-12-19.csv"),
+    Path("data/candidates/lot-referent-2026-12-18.csv"),
+    Path("data/candidates/document-2026-12-18.csv"),
+    Path("data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"),
+)
+
+
+def iter_json_lexical_records(value):
+    if isinstance(value, dict):
+        if value.get("soninke") and (value.get("french") or value.get("francais")):
+            yield value
+        for child in value.values():
+            yield from iter_json_lexical_records(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from iter_json_lexical_records(child)
+
+
+def audit_source_file(path: Path) -> dict:
+    if path.suffix.lower() == ".csv":
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            sample = stream.read(4096)
+            stream.seek(0)
+            delimiter = ";" if sample.splitlines() and sample.splitlines()[0].count(";") >= sample.splitlines()[0].count(",") else ","
+            rows = list(csv.DictReader(stream, delimiter=delimiter))
+        records = [row for row in rows if (row.get("soninke") or "").strip() and ((row.get("francais") or "").strip() or (row.get("french") or "").strip())]
+    elif path.suffix.lower() == ".json":
+        records = list(iter_json_lexical_records(json.loads(path.read_text(encoding="utf-8"))))
+    else:
+        return {"source": str(path), "status": "unsupported_format"}
+    with_english = sum(bool((row.get("english") or row.get("anglais") or "").strip()) for row in records)
+    return {
+        "source": str(path),
+        "lexical_records_with_french": len(records),
+        "english_field_present": with_english,
+        "english_missing_or_not_populated": len(records) - with_english,
+        "classification": "supplemental_or_candidate_source_not_promoted_by_this_audit",
+    }
+
+
 def review_error(row: dict[str, str], review: object) -> str:
     if not (row.get("english") or "").strip():
         return "missing_english"
@@ -105,6 +150,9 @@ def main() -> int:
         rows = list(csv.DictReader(stream, delimiter=";"))
     registry = json.loads(args.registry.read_text(encoding="utf-8"))
     summary, queue = audit_rows(rows, registry)
+    summary["supplemental_source_inventory"] = [
+        audit_source_file(path) for path in SUPPLEMENTAL_SOURCES if path.exists()
+    ]
     if args.queue_output:
         args.queue_output.parent.mkdir(parents=True, exist_ok=True)
         with args.queue_output.open("w", encoding="utf-8", newline="") as stream:
