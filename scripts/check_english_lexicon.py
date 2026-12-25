@@ -152,8 +152,9 @@ def _source_records(text: str, path: str) -> dict[str, dict[str, str]]:
         if isinstance(value, dict):
             soninke = (value.get("soninke") or "").strip() if isinstance(value.get("soninke"), str) else ""
             french = (value.get("french") or value.get("francais") or "").strip()
-            if soninke and french:
-                explanation = (value.get("explanation") or "").strip()
+            if soninke:
+                explanation = (value.get("explanation") or value.get("continuation")
+                               or value.get("paradigm") or value.get("note") or "").strip()
                 identity = "\\0".join((soninke, french, explanation))
                 digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()
                 occurrence = duplicate_counts.get(digest, 0) + 1
@@ -198,6 +199,9 @@ def validate_source_changes(path: str, base_text: str, current_text: str,
     for key in sorted(changed):
         row = current[key]
         context = f"{path}::{key}"
+        if not row["french"]:
+            errors.append(f"{context}: glose française absente — clarifier le sens avant toute traduction anglaise.")
+            continue
         if not row["english"]:
             errors.append(f"{context}: traduction anglaise absente — ne pas modifier/promouvoir cette entrée sans anglais.")
             continue
