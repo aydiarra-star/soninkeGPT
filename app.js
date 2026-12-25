@@ -4052,22 +4052,15 @@ function buildEnglishLocalFallback(query) {
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
-    const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
-    const englishForms = [
-      ...splitValues(entry.english),
-      ...splitValues(entry.anglais),
-      ...splitValues(entry.synonymes_en),
-      ...splitValues(entry.synonyms_en),
-      ...splitValues(entry.definition_en),
-      ...splitValues(entry.gloss_en)
-    ];
-    return englishForms.some((form) => normalizeWord(form) === key);
+    if (!isEnglishTranslationVerified(entry)) return false;
+    const review = verifiedEnglishReview(entry);
+    return normalizeWord(review.english) === key;
   }).slice(0, 5);
   if (!matches.length) return "";
-  const lines = matches.map((entry) => "- **" + entry.soninke + "** — " +
-    [entry.english, entry.anglais, entry.definition_en, entry.gloss_en]
-      .flatMap(splitValues).filter(Boolean).join("; "));
+  const lines = matches.map((entry) => {
+    const review = verifiedEnglishReview(entry);
+    return "- **" + entry.soninke + "** — " + review.english;
+  });
   return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
@@ -4593,6 +4586,10 @@ function verifiedEnglishReview(entry) {
   const parsedDate = new Date(date + "T00:00:00Z");
   if (Number.isNaN(parsedDate.getTime()) || parsedDate.toISOString().slice(0, 10) !== date) return null;
   return review;
+}
+
+function isEnglishTranslationVerified(entry) {
+  return Boolean(verifiedEnglishReview(entry));
 }
 
 function verifiedEnglishForSoninke(form) {
