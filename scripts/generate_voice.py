@@ -429,7 +429,10 @@ def apply_validated_queue_provenance(memory, queue_path):
             item["source"] = source
         if french and not item.get("francais"):
             item["francais"] = french
-        item["generation_queue"] = (\n            str(queue_path.relative_to(ROOT))\n            if queue_path.is_relative_to(ROOT) else str(queue_path)\n        )
+        item["generation_queue"] = (
+            str(queue_path.relative_to(ROOT))
+            if queue_path.is_relative_to(ROOT) else str(queue_path)
+        )
     return memory
 
 
