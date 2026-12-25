@@ -636,15 +636,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     'Le fallback ne doit pas afficher l’assemblage lexical complet comme phrase soninkée');
   assert(!/phrase composée automatiquement/i.test(missing),
     'Un fallback lexical incertain ne doit pas être présenté comme une phrase composée');
-  // Si les mots existent, la composition doit aboutir même quand un complément
-  // lexical est encore candidat/externe à vérifier (ex. « prière »).
+  // Une correspondance issue d'une source externe non confirmée (ex. « prière »)
+  // ne doit pas être transformée en phrase complète, même avec un verbe connu.
   const prayer = evaluate("generateResponse('Traduis « je vais à la prière » en soninké')");
-  assert(/Phrase soninké composée à partir du lexique/.test(prayer) && /\{\{pair:/.test(prayer),
-    `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
-  assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
-    'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
-  assert(/daga/i.test(prayer) && /ɲaagaye|naagaye/i.test(prayer),
-    `La phrase doit réutiliser le verbe « daga » et le complément lexical de prière, obtenu : ${prayer.slice(0, 360)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(prayer),
+    `La forme ɲaagaye non confirmée doit bloquer la phrase complète, obtenu : ${prayer.slice(0, 360)}`);
+  assert(/priere|ɲaagaye|naagaye/i.test(prayer),
+    'La correspondance candidate doit être identifiée sans être présentée comme confirmée');
+  assert(!/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(prayer),
+    'Aucune phrase complète ne doit contenir une forme externe non confirmée');
 
   // Une glose française pouvant correspondre à plusieurs formes soninkées ne doit jamais
   // être résolue silencieusement en choisissant la première ligne du lexique.
