@@ -133,13 +133,30 @@ function looksFrench(t) {
         if (!t || t.length < 4) continue;
         const el = node.parentElement;
         if (!el) continue;
+        // Soninké forms are content, not UI. French *editorial* content is
+        // allowed only when the app declares it with lang="fr" (the Académie
+        // lessons are still written in French); any unmarked French is a leak.
         if (el.closest('[lang="snk"]') || el.closest("[data-preserve-language]")) continue;
+        if (el.closest('[lang="fr"]')) continue;
         if (t.startsWith("[")) continue;
         if (looksFrench(t)) found.push(t.slice(0, 120));
       }
       return found;
     });
     assert.deepEqual(leaks, [], "Aucune fuite française dans la modale Académie en mode EN.");
+
+    // The remaining French lessons must never be passed off as English UI:
+    // they are declared with lang="fr" and announced in English.
+    const declared = await page.evaluate(() => {
+      const modal = document.querySelector("#academy-modal");
+      const notice = modal && modal.querySelector("[data-academy-language-notice]");
+      const french = modal ? modal.querySelectorAll('[lang="fr"]').length : 0;
+      return { notice: notice ? notice.textContent.trim() : "", french };
+    });
+    assert.match(declared.notice, /written in French/i,
+      `le contenu pédagogique français doit être annoncé en anglais (reçu: ${JSON.stringify(declared.notice)})`);
+    assert.ok(declared.french > 0,
+      "le contenu pédagogique français doit être déclaré avec lang=\"fr\", pas présenté comme de l'interface anglaise");
 
     // ── Hot switch back to FR ────────────────────────────────────────
     await page.evaluate(() => window.SoninkeI18n.setLanguage("fr"));

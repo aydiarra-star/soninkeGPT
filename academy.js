@@ -1184,6 +1184,24 @@
     return `<article data-academy-curriculum-id="${esc(lesson.id)}"><h4>${lesson.order}. ${esc(lesson.title)}</h4><p>${esc(lesson.objective)}</p>${guide}${grammar}${moduleHint}${corpus}${practice}<p class="setting-info">Bilan : marquez une forme comme acquise seulement si vous pouvez reconnaître son sens et la restituer correctement. La répétition orale reste une autoévaluation.</p></article>`;
   }
 
+  // The Académie programme is editorial content written in French. In English
+  // mode it is declared as such (lang="fr") and announced, instead of being
+  // silently presented as English UI. No pedagogical text is machine-invented.
+  function academyUsesEnglish() {
+    return Boolean(globalThis.SoninkeI18n && globalThis.SoninkeI18n.getLanguage
+      && globalThis.SoninkeI18n.getLanguage() === "en");
+  }
+
+  function academyNotice() {
+    return academyUsesEnglish()
+      ? '<p class="setting-info" data-academy-language-notice lang="en">The Académie lessons are written in French. Soninké forms are reproduced exactly as attested in the validated corpus; no lesson text is machine-translated.</p>'
+      : "";
+  }
+
+  function academyContent(html) {
+    return academyUsesEnglish() ? `${academyNotice()}<div lang="fr">${html}</div>` : html;
+  }
+
   function renderFoundationModules() {
     const modules = globalThis.SoninkeAcademyCore.FOUNDATION_MODULES;
     const alphabet = modules.find(module => module.id === "alphabet");
@@ -1277,11 +1295,11 @@
     activePage = Math.min(activePage, pageCount - 1);
     const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
     if (!items.length) {
-      host.innerHTML = foundations + pathwayHtml + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      host.innerHTML = academyContent(foundations + pathwayHtml + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>');
       updateProgress();
       return;
     }
-    host.innerHTML = foundations + pathwayHtml + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
+    host.innerHTML = academyContent(foundations + pathwayHtml + items.slice(activePage * pageSize, (activePage + 1) * pageSize).map((item, index) => {
       index += activePage * pageSize;
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
@@ -1300,7 +1318,7 @@
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
         </div>
       </article>`;
-    }).join("");
+    }).join(""));
     const pageLabel = $("#academy-page-label");
     const prev = $("#academy-prev");
     const next = $("#academy-next");
@@ -1513,6 +1531,13 @@
     });
     $("#academy-prev")?.addEventListener("click", () => { activePage = Math.max(0, activePage - 1); renderLessons(); });
     $("#academy-next")?.addEventListener("click", () => { activePage += 1; renderLessons(); });
+    // Re-render on a live language switch so the English notice and the
+    // lang="fr" declaration follow the interface immediately.
+    if (globalThis.SoninkeI18n && typeof globalThis.SoninkeI18n.subscribe === "function") {
+      globalThis.SoninkeI18n.subscribe(() => {
+        if (modal && modal.classList.contains("visible")) renderLessons();
+      });
+    }
     $("#academy-quiz-options")?.addEventListener("click", event => {
       const audio = event.target.closest("[data-academy-audio]");
       if (audio && typeof playWordAudio === "function") {
