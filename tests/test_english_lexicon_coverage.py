@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.audit_english_lexicon_coverage import audit_rows, review_error
+from scripts.audit_english_lexicon_coverage import audit_rows, audit_source_file, review_error
 
 
 def row(record_id, english=""):
@@ -40,6 +40,29 @@ class EnglishCoverageAuditTests(unittest.TestCase):
         self.assertEqual(summary["missing_english"], 1)
         self.assertEqual(queue[0]["existing_english"], "")
         self.assertEqual(queue[0]["review_status"], "needs_review")
+
+    def test_csv_supplemental_source_inventory_counts_english_columns(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "supplemental.csv"
+            path.write_text(
+                "id;soninke;francais\\nA;ka;maison\\nB;ta;pied\\n",
+                encoding="utf-8",
+            )
+            result = audit_source_file(path)
+            self.assertEqual(result["lexical_records_with_french"], 2)
+            self.assertEqual(result["english_field_present"], 0)
+
+    def test_json_source_inventory_counts_french_lexical_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "reference.json"
+            path.write_text(
+                '{"proverbs":[{"soninke":"x","french":"meaning"},'
+                '{"soninke":"y","french":"sense","english":"draft"}]}',
+                encoding="utf-8",
+            )
+            result = audit_source_file(path)
+            self.assertEqual(result["lexical_records_with_french"], 2)
+            self.assertEqual(result["english_field_present"], 1)
 
     def test_duplicate_ids_fail_closed(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
