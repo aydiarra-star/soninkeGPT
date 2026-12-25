@@ -5,7 +5,15 @@ on:
     branches:
       - main
     paths:
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "data/translation/english-review-status.json"
+      - "reports/english-lexical-inventory.json"
+      - "reports/english-lexical-inventory.md"
+      - "reports/english-review-queue.csv"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -109,7 +117,15 @@ on:
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
       - "tests/test_validated_lexicon_reintegration.py"
+      - "data/source/**"
+      - "data/candidates/**"
       - "app.js"
+      - "scripts/audit_english_lexicon_coverage.py"
+      - "tests/test_english_lexicon_coverage.py"
+      - "data/translation/english-review-status.json"
+      - "reports/english-lexical-inventory.json"
+      - "reports/english-lexical-inventory.md"
+      - "reports/english-review-queue.csv"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -224,6 +240,24 @@ jobs:
         run: python -m unittest tests/test_referent_attestations.py
       - name: Validate owner-confirmed lexical reintegration
         run: python -m unittest tests/test_validated_lexicon_reintegration.py
+      - name: Audit English lexical translation coverage without promoting drafts
+        run: |
+          python3 -m unittest tests/test_english_lexicon_coverage.py
+          python3 scripts/audit_english_lexicon_coverage.py \
+            --inventory-output reports/english-lexical-inventory.json \
+            --report-output reports/english-lexical-inventory.md \
+            --queue-output reports/english-review-queue.csv
+          python3 scripts/audit_english_lexicon_coverage.py --check
+      - name: Publish the English review queue
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-review-queue
+          path: |
+            reports/english-review-queue.csv
+            reports/english-lexical-inventory.json
+            reports/english-lexical-inventory.md
+          if-no-files-found: ignore
       - name: Reject unapproved duplicate lexicon headwords
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
