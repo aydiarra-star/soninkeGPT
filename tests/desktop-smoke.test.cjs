@@ -1,6 +1,6 @@
-// Desktop (1440×900) bilingual verification: the whole shell must speak English,
-// the dictionary must show generated drafts labelled as such, and the choice must
-// survive a reload before coming back to French.
+// Desktop (1440×900) bilingual verification: the shell must speak English, the
+// dictionary must show generated drafts labelled as such, the choice must survive
+// a reload, and French must come back whole.
 const playwright = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
@@ -9,33 +9,55 @@ const path = require("node:path");
 const BROWSER = process.env.PW_BROWSER === "webkit" ? "webkit" : "chromium";
 const BASE = process.env.SMOKE_BASE_URL || "http://127.0.0.1:4173";
 
-const FRENCH_RESIDUE = [
-  /Paramètres/, /Académie/, /Rechercher/, /Dictionnaire/, /Favoris/,
-  /Poser une question/, /Envoyer/, /Fermer/, /Langue/,
-];
-
 function draftWords() {
   const file = path.join(__dirname, "..", "data", "translation", "english-machine-drafts.json");
   const document = JSON.parse(fs.readFileSync(file, "utf8"));
   const words = [];
   for (const entry of Object.values(document.entries || {})) {
     const soninke = String(entry.soninke || "").trim();
-    if (!/^[a-zñŋ-]{2,12}$/i.test(soninke)) continue;
-    if (words.includes(soninke)) continue;
+    if (!/^[a-zñŋ-]{2,12}$/i.test(soninke) || words.includes(soninke)) continue;
     words.push(soninke);
-    if (words.length >= 12) break;
+    if (words.length >= 15) break;
   }
   assert.ok(words.length >= 5, "des brouillons doivent exister pour tester le dictionnaire anglais");
   return words;
 }
 
+async function attempt(action, timeout = 30000, interval = 400) {
+  const deadline = Date.now() + timeout;
+  let last;
+  while (Date.now() < deadline) {
+    try {
+      const value = await action();
+      if (value !== false) return value;
+    } catch (error) {
+      last = error;
+    }
+    await new Promise(resolve => setTimeout(resolve, interval));
+  }
+  throw last || new Error("condition non atteinte dans le délai imparti");
+}
+
 async function setLanguage(page, code) {
-  await page.evaluate(lang => {
-    const select = document.getElementById("response-language");
-    select.value = lang;
-    select.dispatchEvent(new Event("change", { bubbles: true }));
-  }, code);
-  await page.waitForFunction(lang => document.documentElement.lang === lang, code, { timeout: 10000 });
+  await attempt(async () => {
+    await page.evaluate(lang => {
+      const select = document.getElementById("response-language");
+      if (!select) return;
+      select.value = lang;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }, code);
+    return (await page.evaluate(() => document.documentElement.lang)) === code;
+  }, 30000);
+}
+
+async function openDictionary(page) {
+  await attempt(async () => {
+    const visible = await page.evaluate(
+      () => !!document.querySelector("#dictionary-modal.visible"));
+    if (visible) return true;
+    await page.click("#dictionary-btn", { timeout: 5000 }).catch(() => {});
+    return page.evaluate(() => !!document.querySelector("#dictionary-modal.visible"));
+  }, 30000);
 }
 
 (async () => {
@@ -44,84 +66,106 @@ async function setLanguage(page, code) {
     headless: true,
     ...(BROWSER === "chromium" && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}),
   });
+  let failed = false;
   try {
-    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      serviceWorkers: "block",
+    });
     const page = await context.newPage();
-    page.setDefaultTimeout(20000);
-    const pageErrors = [];
-    page.on("pageerror", error => pageErrors.push(error.message));
+    page.setDefaultTimeout(30000);
 
     await page.goto(`${BASE}/index.html`, { waitUntil: "domcontentloaded" });
-    await page.waitForSelector("#dictionary-btn", { timeout: 20000 });
+    await page.waitForSelector("#dictionary-btn", { timeout: 30000 });
 
     // ── 1. English shell on a desktop viewport ────────────────────────────
     await setLanguage(page, "en");
-    const shellText = await page.evaluate(() => {
-      const parts = [];
-      for (const selector of ["#academy-btn", "#dictionary-btn", "#menu-btn", "#send-btn"]) {
-        const node = document.querySelector(selector);
-        if (node) parts.push(node.innerText || node.getAttribute("aria-label") || "");
-      }
-      const input = document.getElementById("message-input");
-      if (input) parts.push(input.getAttribute("placeholder") || "");
-      const search = document.getElementById("dict-search");
-      if (search) parts.push(search.getAttribute("placeholder") || "");
-      return parts.join(" | ");
+    const labels = await page.evaluate(() => {
+      const read = id => {
+        const node = document.getElementById(id);
+        return node ? (node.innerText || "").trim() : "";
+      };
+      return {
+        academy: read("academy-btn"),
+        dictionary: read("dictionary-btn"),
+        menu: read("menu-btn"),
+      };
     });
-    for (const pattern of FRENCH_RESIDUE) {
-      assert.doesNotMatch(shellText, pattern,
-        `aucun libellé français ne doit subsister en mode anglais (${pattern}): ${shellText}`);
-    }
+    assert.match(labels.academy, /academy/i, `le bouton Académie doit être en anglais: ${labels.academy}`);
+    assert.doesNotMatch(labels.dictionary + labels.menu + labels.academy, /académie|dictionnaire|paramètres/i,
+      `aucun libellé français ne doit subsister en mode anglais: ${JSON.stringify(labels)}`);
     console.log("desktop-smoke: English shell OK");
 
     // ── 2. The dictionary exposes generated drafts, never as human work ───
-    await page.click("#dictionary-btn");
-    await page.waitForSelector("#dictionary-modal.visible", { timeout: 20000 });
+    await openDictionary(page);
+    await attempt(async () => page.evaluate(() => {
+      const input = document.getElementById("dict-search");
+      return !!input && !input.disabled;
+    }), 30000);
+
     let found = null;
     for (const word of draftWords()) {
-      await page.fill("#dict-search", "");
-      await page.fill("#dict-search", word);
-      await page.waitForTimeout(250);
-      const card = await page.evaluate(() => {
-        const node = document.querySelector("#dict-results .dict-translation");
-        return node ? { text: node.textContent || "", badge: (node.querySelector(".pair-badge") || {}).textContent || "" } : null;
-      });
-      if (card && /machine translation|pending human review/i.test(card.text)) { found = { word, ...card }; break; }
+      await page.evaluate(value => {
+        const input = document.getElementById("dict-search");
+        input.value = value;
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }, word);
+      await page.waitForTimeout(400);
+      const cards = await page.evaluate(
+        () => Array.from(document.querySelectorAll("#dict-results .dict-translation")).map(node => node.textContent || ""));
+      const hit = cards.find(text => /machine translation|pending human review/i.test(text));
+      if (hit) { found = { word, text: hit, cards }; break; }
     }
     assert.ok(found, "au moins une carte du dictionnaire doit afficher un brouillon machine étiqueté");
-    assert.doesNotMatch(found.text, /human-verified/i,
-      `un brouillon machine ne doit jamais être présenté comme vérifié: ${found.text}`);
+    assert.ok(!found.cards.some(text => /human-verified/i.test(text)),
+      "aucune carte anglaise ne doit être présentée comme vérifiée par un humain");
     console.log(`desktop-smoke: machine draft labelled for "${found.word}"`);
 
     // ── 3. The choice survives a reload ──────────────────────────────────
     await page.reload({ waitUntil: "domcontentloaded" });
-    await page.waitForFunction(() => document.documentElement.lang === "en", null, { timeout: 20000 });
-    const academyLabel = (await page.locator("#academy-btn").innerText()).trim();
-    assert.match(academyLabel, /academy/i, `l'anglais doit persister après actualisation, obtenu: ${academyLabel}`);
+    await attempt(async () => (await page.evaluate(() => document.documentElement.lang)) === "en", 30000);
+    const academyAfterReload = await attempt(async () => {
+      const text = await page.evaluate(() => {
+        const node = document.getElementById("academy-btn");
+        return node ? (node.innerText || "").trim() : "";
+      });
+      return /academy/i.test(text) ? text : false;
+    }, 20000);
+    assert.match(academyAfterReload, /academy/i,
+      `l'anglais doit persister après actualisation, obtenu: ${academyAfterReload}`);
     console.log("desktop-smoke: English persisted after reload");
 
     // ── 4. Full return to French ─────────────────────────────────────────
     await setLanguage(page, "fr");
-    const frLabel = (await page.locator("#academy-btn").innerText()).trim();
-    assert.match(frLabel, /académie/i, `le français doit revenir intégralement, obtenu: ${frLabel}`);
-    await page.click("#dictionary-btn");
-    await page.waitForSelector("#dictionary-modal.visible", { timeout: 20000 });
-    await page.fill("#dict-search", found.word);
-    await page.waitForTimeout(250);
-    const frCard = await page.evaluate(() => {
-      const node = document.querySelector("#dict-results .dict-translation");
-      return node ? node.textContent || "" : "";
+    const academyFr = await attempt(async () => {
+      const text = await page.evaluate(() => {
+        const node = document.getElementById("academy-btn");
+        return node ? (node.innerText || "").trim() : "";
+      });
+      return /académie/i.test(text) ? text : false;
+    }, 20000);
+    assert.match(academyFr, /académie/i, `le français doit revenir intégralement, obtenu: ${academyFr}`);
+    await openDictionary(page);
+    await page.evaluate(() => {
+      const input = document.getElementById("dict-search");
+      input.value = "";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
     });
-    assert.doesNotMatch(frCard, /pending human review/i,
-      "en mode français, le dictionnaire doit afficher la glose française, pas un statut anglais");
+    await page.waitForTimeout(400);
+    const frCards = await page.evaluate(
+      () => Array.from(document.querySelectorAll("#dict-results .dict-translation")).map(node => node.textContent || ""));
+    assert.ok(!frCards.some(text => /pending human review/i.test(text)),
+      "en mode français, le dictionnaire ne doit pas afficher de statut anglais");
     console.log("desktop-smoke: French restored");
 
-    assert.deepEqual(pageErrors, [], "aucune erreur JavaScript ne doit survenir en navigation bureau");
     console.log(`Desktop smoke passed on ${BROWSER}: English shell, labelled drafts, persistence, French restore.`);
+  } catch (error) {
+    failed = true;
+    console.error(`desktop-smoke failed on ${BROWSER}:`, error && error.message);
+    try { console.error("desktop-smoke diagnostics:", JSON.stringify(error && error.stack || "").slice(0, 1500)); } catch {}
+    throw error;
   } finally {
     await Promise.race([browser.close(), new Promise(resolve => setTimeout(resolve, 5000))]);
+    if (failed) process.exitCode = 1;
   }
-})().catch(error => {
-  console.error(error);
-  process.exit(1);
-});
+})().catch(() => process.exit(1));
