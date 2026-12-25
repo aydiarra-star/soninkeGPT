@@ -10,6 +10,7 @@
     "human_verified": 0,
     "machine_translated": 896,
     "existing_english_preserved": 2,
+    "provider_suggested": 0,
     "untranslated": 4805,
     "untranslated_reasons": {
       "ambiguous_gloss": 30,

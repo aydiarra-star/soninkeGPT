@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "policy": "Propositions machines. Jamais human_verified. Le cache rend la régénération déterministe et utilisable en CI sans réseau.",
+  "entries": {}
+}

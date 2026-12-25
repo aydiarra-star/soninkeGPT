@@ -145,6 +145,12 @@ Une nouvelle entrée dont le français permet une traduction obtient donc son
 anglais **dans la même PR**, et la PR échoue si le fichier généré n'est pas
 committé. Les mêmes contrôles existent pour l'inventaire (`reports/`).
 
+### Couverture restante et fournisseur externe
+
+La stratégie mesurée (chiffres, architecture, coûts et confidentialité des
+fournisseurs, secrets à configurer) est décrite dans
+[`ENGLISH-TRANSLATION-STRATEGY.md`](ENGLISH-TRANSLATION-STRATEGY.md).
+
 ### Limite assumée
 
 Le glossaire pivot est **extensible mais partiel** : il ne couvre pas les 5 868
