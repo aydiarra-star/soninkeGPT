@@ -7,6 +7,9 @@ on:
     paths:
       - "app.js"
       - "scripts/write_corpus_version.js"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
       - "data/corpus-version.json"
       - ".github/workflows/deploy-pages.yml"
       - "ui-language.js"
@@ -59,6 +62,9 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
       - "tests/test_validated_lexicon_reintegration.py"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
@@ -210,6 +216,12 @@ jobs:
         run: npm ci
       - name: Generate and validate corpus fingerprint
         run: node scripts/write_corpus_version.js
+      - name: Enforce validated English for changed lexical entries
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: |
+          python -m unittest tests/test_english_lexicon_gate.py
+          python scripts/validate_english_lexicon.py --base-ref "$BASE_REF"
       - name: Run linguistic and audio regression tests
         run: |
           node tests/voice.test.cjs
