@@ -235,6 +235,7 @@ assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
 const activeEnglishLexiconText = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
 const activeEnglishRows = vm.runInContext(`parseCSV(${JSON.stringify(activeEnglishLexiconText)}, ';')`, sandbox);
 vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + ';', sandbox);
+// Legacy English CSV cells are not human-review records: keep them hidden until an exact review exists.
 assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
   'Une valeur anglaise présente dans le CSV actif reste masquée sans fiche humaine exacte');
 assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
