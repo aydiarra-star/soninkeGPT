@@ -235,9 +235,10 @@ assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
 const activeEnglishLexiconText = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
 const activeEnglishRows = vm.runInContext(`parseCSV(${JSON.stringify(activeEnglishLexiconText)}, ';')`, sandbox);
 vm.runInContext('state.entries = ' + JSON.stringify(activeEnglishRows) + ';', sandbox);
-assert.match(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /sire/);
-assert.match(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), /Alla/);
-assert.doesNotMatch(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), /bo/);
+assert.equal(vm.runInContext("buildEnglishLocalFallback('Good')", sandbox), '',
+  'Une valeur anglaise présente dans le CSV actif reste masquée sans fiche humaine exacte');
+assert.equal(vm.runInContext("buildEnglishLocalFallback('God')", sandbox), '',
+  'Une valeur anglaise présente dans le CSV actif reste masquée sans fiche humaine exacte');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').english, 'good');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'Alla').english, 'God');
 assert.equal(activeEnglishRows.find(row => row.soninke === 'sire').variantes, '',
