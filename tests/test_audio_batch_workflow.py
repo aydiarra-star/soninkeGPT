@@ -5,7 +5,9 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 import sys
 sys.path.insert(0, str(ROOT / "scripts"))
-from generate_voice import key
+from generate_voice import apply_validated_queue_provenance, key
+import tempfile
+import csv
 WORKFLOW = ROOT / ".github/workflows/generate-next-100-audios.yml"
 
 
@@ -14,6 +16,27 @@ class AudioBatchWorkflowTests(unittest.TestCase):
         self.assertNotEqual(key("xaña"), key("xaɲa"))
         self.assertEqual(key("Xaña"), key("xaña"))
         self.assertEqual(key("xaña"), key("xaña"))
+
+    def test_rebuilt_manifest_keeps_validated_queue_provenance_without_validating_audio(self):
+        with tempfile.TemporaryDirectory() as directory:
+            queue = Path(directory) / "queue.csv"
+            queue.write_text(
+                'soninke;francais;validation_status;source\\n'
+                '"xaña";"chasser";"valide_par_referent_linguistique";"lexique-valide.csv"\\n',
+                encoding="utf-8",
+            )
+            memory = {"audio": [
+                {"text": "xaña", "kind": "voice_clone_unreviewed", "source": "old.csv", "francais": ""},
+                {"text": "xana", "kind": "voice_clone_unreviewed", "source": "other.csv"},
+                {"text": "xaña2", "kind": "voice_clone_validated", "source": "keep.csv"},
+            ]}
+            result = apply_validated_queue_provenance(memory, queue)
+            self.assertEqual(result["audio"][0]["source"], "lexique-valide.csv")
+            self.assertEqual(result["audio"][0]["francais"], "chasser")
+            self.assertEqual(result["audio"][0]["generation_queue"], str(queue))
+            self.assertEqual(result["audio"][0]["kind"], "voice_clone_unreviewed")
+            self.assertEqual(result["audio"][1]["source"], "other.csv")
+            self.assertEqual(result["audio"][2]["source"], "keep.csv")
 
     @classmethod
     def setUpClass(cls):
