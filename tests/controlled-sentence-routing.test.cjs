@@ -23,7 +23,7 @@ const sandbox = {
 };
 
 vm.createContext(sandbox);
-vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
@@ -56,7 +56,7 @@ vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
   for (const incomplete of ['Demain je pars au travail', 'Le vieux est malade', "Les enfants sont à l'école"]) {
     const answer = evaluate('grammarAnswer(' + JSON.stringify(incomplete) + ')');
     assert(
-      !/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(answer),
+      !/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
       'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
     );
   }
