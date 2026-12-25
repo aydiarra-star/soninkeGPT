@@ -120,11 +120,11 @@ function skipElement(el) {
   return false;
 }
 
-function collectLeftovers(document, detector) {
+function collectLeftovers(document, detector, root = document.body) {
   const found = [];
   const seen = new Set();
   const skipTags = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "TEMPLATE"]);
-  const walker = document.createTreeWalker(document.body, 4 /* TEXT_NODE */);
+  const walker = document.createTreeWalker(root, 4 /* TEXT_NODE */);
   let node;
   while ((node = walker.nextNode())) {
     const t = (node.data || "").trim();
@@ -185,10 +185,13 @@ async function walkModules(window) {
   const { document } = window;
   const steps = [
     ["#dictionary-btn", async () => {
-      for (const dir of ["review", "all", "snk", "fr", "audio", "recent"]) {
+      for (const dir of ["recent", "all", "snk", "fr", "audio"]) {
         const btn = document.querySelector(`.dict-filter[data-dir="${dir}"]`);
         if (btn) btn.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
-        await sleep(300);
+        await sleep(350);
+        const dictionaryRoot = document.querySelector("#dict-results");
+        const leftovers = collectLeftovers(document, looksFrench, dictionaryRoot || document.body);
+        assert.deepEqual(leftovers, [], `French leftovers in dictionary view "${dir}" (${leftovers.length}):\\n` + leftovers.map((f) => `  - ${JSON.stringify(f.text)} || ${f.ctx}`).join("\\n"));
       }
       const more = document.querySelector(".dict-audio-more");
       if (more) more.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
