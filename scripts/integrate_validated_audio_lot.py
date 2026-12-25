@@ -67,6 +67,7 @@ def main():
     existing = {norm(x.get("text")): x for x in current.get("audio", []) if x.get("text")}
     paths = {x.get("url") for x in current.get("audio", [])}
     imported = []
+    already_present = []
     hashes = set()
     for item in candidates:
         word = item["text"]
@@ -81,11 +82,19 @@ def main():
         if digest in hashes:
             raise SystemExit(f"Duplicate WAV content detected for {word}")
         hashes.add(digest)
+        target = ROOT / rel
         if norm(word) in existing:
-            raise SystemExit(f"Audio identity already exists in main manifest: {word}")
+            prior = existing[norm(word)]
+            if prior.get("url") != str(rel) or not target.is_file():
+                raise SystemExit(f"Conflicting existing audio identity: {word}")
+            if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
+                raise SystemExit(f"Existing audio differs from lot-22 artifact: {word}")
+            if prior.get("kind") != "voice_clone_validated":
+                raise SystemExit(f"Existing identity is not already validated: {word}")
+            already_present.append({"text": word, "url": str(rel), "sha256": digest})
+            continue
         if str(rel) in paths:
             raise SystemExit(f"Audio path already exists in main manifest: {rel}")
-        target = ROOT / rel
         if target.exists():
             if hashlib.sha256(target.read_bytes()).hexdigest() != digest:
                 raise SystemExit(f"Refusing to overwrite existing audio: {rel}")
@@ -114,10 +123,13 @@ def main():
     report.write_text(json.dumps({
         "batch": BATCH,
         "user_confirmation": "199 audios explicitly listened to and validated by the user",
-        "imported": len(imported),
+        "imported": len(imported) + len(already_present),
+        "newly_added": len(imported),
+        "already_present_identical_and_validated": already_present,
         "excluded": ["ra"],
         "status": "voice_clone_validated",
         "sha256_unique": len(hashes),
+        "newly_added_sha256_unique": len(imported),
         "queue": "data/source/audio-lot-22-validated-queue.csv"
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Imported {len(imported)} user-validated lot-22 WAVs; ra excluded.")
