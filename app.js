@@ -2578,9 +2578,9 @@ function grammarAnswer(sourceText) {
 
   if (!composed || !composed.sentence) {
     if (composed && composed.unresolvedRequiredSlot) {
-      let out = `La phrase n'est pas composée : un complément nécessaire n'a pas de correspondance lexicale confirmée.\\n\\n`;
-      for (const note of composed.notes || []) out += `- ${note}\\n`;
-      out += `\\nAucune phrase complète n'est proposée tant que ce complément n'est pas confirmé.\\n\\n${levelNote()}`;
+      let out = `La phrase n'est pas composée : un complément nécessaire n'a pas de correspondance lexicale confirmée.\n\n`;
+      for (const note of composed.notes || []) out += `- ${note}\n`;
+      out += `\nAucune phrase complète n'est proposée tant que ce complément n'est pas confirmé.\n\n${levelNote()}`;
       return out;
     }
     if (composed && composed.pendingEntries) {
