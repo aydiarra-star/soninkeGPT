@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "policy": "Une traduction anglaise n'est vérifiée que par une fiche de ce registre : status=verified, review_method=human, reviewer non vide, reviewed_at ISO valide, identité lexicale (soninke, french, variants, english) identique. Un statut lexical (valide_par_referent_linguistique, validated, approved, confirmed) ne vaut jamais validation anglaise.",
+  "entries": {},
+  "source_entries": {}
+}
