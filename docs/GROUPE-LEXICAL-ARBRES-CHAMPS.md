@@ -620,3 +620,48 @@ Les formes ci-dessous ont été repérées dans un support pédagogique en ligne
 - Le support pédagogique ne donne pas systématiquement de références dialectales ni de sources primaires ; les formes y sont donc classées « piste secondaire ».
 - Les formes `xoliŋe`, `jaxatanŋe`, `kase`, `honde`, `hururu`, `denxu` et `tuhule` ne sont pas promues au corpus actif.
 - Les graphies et distinctions de cette section doivent être confrontées à des locuteurs, notamment pour le Gajaaga/Bakel.
+
+
+### W. Complément documenté — maïs, mil, sorgho, préparation et lexique alimentaire
+
+Source principale : Monique Chastanet, « Introduction et place du maïs au Sahel occidental (Sénégal–Mauritanie) », dans *Plantes et paysages d’Afrique. Une histoire à explorer*, Karthala–CRA, 1998, p. 253–267. L’autrice traite principalement du Gajaaga sénégalais et du Gidimaxa mauritanien, mais précise les provenances des formes. Les transcriptions sont conservées comme publiées ; elles ne sont pas automatiquement converties en orthographe normalisée.
+
+**W1. Catégories et noms de céréales**
+- `yilli mise` = « mil mince », appellation du mil dans le passage consacré aux céréales soninkées.
+- `yilli yaxare` = « mil féminin / femelle », autre appellation du mil donnée dans le même passage. Garder distinct de `yilli mise`.
+- `yille` = sorgho dans la distinction lexicale présentée par l’autrice ; le terme peut aussi désigner le mil et, plus largement, l’ensemble des céréales cultivées. Ne pas imposer un seul sens hors contexte.
+- `makka me` = forme citée dans la phrase « le maïs se dit makka me en soninké » ; conserver exactement comme séquence source, sans décider si `me` est une particule ou un élément lexical.
+- `fanan moye` = expression traduite par « qui mûrit la première », qualificatif rapporté pour le maïs précoce ; conserver comme expression, pas comme nom de variété.
+
+**W2. Sortes et appellations de maïs — provenance à maintenir**
+- `Dokhoroné` = appellation relevée au Gidimaxa par Colombani ; Chastanet propose avec prudence une forme soninkée possible `duxorone`, en la reliant à `xoro` (« grandir ») et au maïs hâtif. Conserver `Dokhoroné` et `duxorone` séparément, avec statut hypothétique pour la seconde.
+- `makka xoore` = « grand maïs », forme que Chastanet rapproche de « maka koré » transcrit par Colombani au Gidimaxa. Garder les deux transcriptions séparées : `makka xoore` / « maka koré ».
+- `dunbe` = maïs rouge, forme signalée au Gidimaxa par Bradley et al. ; l’article ne donne pas le nom de l’autre sorte mentionnée dans cette source.
+- `koytane` et `salaba` = noms de sortes de maïs rapportés pour le Jaahunu par Pollet et Winter, sans traduction. Les formes sont déjà consignées dans la section T ; cette section W confirme la référence et la provenance, sans créer de doublons.
+- `makka` et `sata makka` = appellations relevées au Gajaaga pour deux maïs que les informateurs décrivent respectivement comme jaune et blanc. Les conserver comme noms de sortes, sans extrapoler à toutes les variétés locales.
+
+**W3. Expressions de couleur et expressions culturelles**
+- `makka ji` = littéralement « eau de maïs », expression citée pour une nuance de jaune.
+- `makka renme` = « enfant du maïs », appellation expliquée par l’autrice à propos d’épis multicolores donnés aux petites filles comme poupées.
+- `ceero fate` = « peau de perroquet », expression décrivant une nuance de vert ; déjà consignée en T, rappelée ici uniquement pour sa relation avec les descriptions du maïs.
+- `dere xayen xawora` = « semblable à une feuille fraîche », expression décrivant une autre nuance de vert ; déjà consignée en T, sans nouvelle entrée dupliquée.
+
+**W4. Préparations et consommations du maïs**
+- `makka buyinte` = épis de maïs frais grillés.
+- `makka soronte` = épis de maïs frais bouillis.
+- `makka bojunge` = grains de maïs secs égrenés puis bouillis avec du sel.
+- `sonbi` = bouillie faite à partir de brisures ; l’autrice indique qu’elle peut être salée ou consommée avec du lait caillé. Forme déjà repérée en V8 : conserver les deux attestations et leur source.
+- `fonde` = bouillie de petites boulettes obtenues à partir de couscous, accompagnées de lait caillé, de miel ou de sucre et de parfums.
+- `suure` = pâte épaisse, également préparée avec des grains de maïs immatures pilés puis cuits en période de disette.
+- `futo` = couscous, terme cité dans la description des préparations de farine ou de brisures.
+- `sanpa` = nom donné aux mils et sorghos que l’on mange crus lorsque les grains sont encore laiteux ; forme rapportée à Javara en février 1983. Les tiges de certaines formes sont décrites comme sucrées. Ne pas confondre avec un nom de céréale distinct.
+
+**W5. Expressions sociales et lexicales autour du mil**
+- `yillen daroye` = expression traduite par « le respect du mil », liée à l’éducation des enfants autour du plat commun : bien se tenir, manger de la main droite et ne pas gaspiller.
+- `sooge` = variété native de mil mentionnée dans un chant de mariage avec `jaaje` et le maïs ; conserver comme nom de variété, distinct de `yilli mise` et `yilli yaxare`.
+
+**W6. Précautions documentaires**
+- Les formes du Gidimaxa (`Dokhoroné`, `duxorone`, `makka xoore`, `dunbe`) ne doivent pas être présentées comme attestations directes du Gajaaga/Bakel.
+- Les formes Jaahunu (`koytane`, `salaba`) restent régionales et non traduites.
+- L’autrice souligne que les noms des sortes de maïs varient selon les pays soninkés et parfois selon les sources d’un même jamaane. Les catégories « sorte », « race » et « variété » sont donc conservées sans équivalence botanique forcée.
+- Toutes les entrées de W restent documentaires ; aucune n’est promue automatiquement au lexique actif, au RAG ou à l’application avant validation.
