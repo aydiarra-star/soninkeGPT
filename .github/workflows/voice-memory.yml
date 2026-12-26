@@ -9,8 +9,28 @@ on:
       source_ref:
         description: "Branche contenant la file audio validée à générer"
         required: true
-        default: "audio-next/validated-l57-l70"
+        default: "main"
         type: string
+      queue_path:
+        description: "Chemin du CSV de formes validées à traiter"
+        required: true
+        default: "data/candidates/lot-audio-batch-15-validated-2026-12-20.csv"
+        type: string
+      expected_rows:
+        description: "Nombre de lignes attendu dans la file"
+        required: true
+        default: 100
+        type: number
+      expected_distinct:
+        description: "Nombre de formes distinctes attendu"
+        required: true
+        default: 100
+        type: number
+      expected_missing:
+        description: "Nombre de formes devant être absentes de l'audio"
+        required: true
+        default: 100
+        type: number
       batch_limit:
         description: "Nombre maximal de nouveaux WAV à produire"
         required: true
@@ -25,7 +45,6 @@ on:
       - main
     paths:
       - "data/source/lexique-soninke-fr-base.csv"
-      - "data/candidates/**/*.csv"
       - "data/source/reports/**/*.csv"
 
 permissions:
@@ -47,18 +66,29 @@ jobs:
       - name: Récupérer la file validée sans remplacer la mémoire principale
         env:
           SOURCE_REF: ${{ inputs.source_ref || github.ref_name }}
+          QUEUE_PATH: ${{ inputs.queue_path || 'data/candidates/lot-l57-l70-2026-12-19.csv' }}
         run: |
           set -euo pipefail
+          case "$QUEUE_PATH" in
+            data/candidates/*.csv) ;;
+            *) echo "::error::La file doit être un CSV situé dans data/candidates/"; exit 1 ;;
+          esac
           git fetch origin "$SOURCE_REF"
-          mkdir -p data/candidates
-          git show "FETCH_HEAD:data/candidates/lot-l57-l70-2026-12-19.csv" > data/candidates/lot-l57-l70-2026-12-19.csv
-          test -s data/candidates/lot-l57-l70-2026-12-19.csv
+          mkdir -p "$(dirname "$QUEUE_PATH")"
+          git show "FETCH_HEAD:${QUEUE_PATH}" > "$QUEUE_PATH"
+          test -s "$QUEUE_PATH"
       - name: Auditer la file validée avant toute génération
+        env:
+          QUEUE_PATH: ${{ inputs.queue_path || 'data/candidates/lot-l57-l70-2026-12-19.csv' }}
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
           python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
           python -m unittest discover -s tests -p "test_generate_voice_noop.py"
-          python scripts/validate_l57_l70_audio_queue.py
+          python scripts/validate_l57_l70_audio_queue.py \
+            --candidate "$QUEUE_PATH" \
+            --expected-rows "${{ inputs.expected_rows || '138' }}" \
+            --expected-distinct "${{ inputs.expected_distinct || '134' }}" \
+            --expected-missing "${{ inputs.expected_missing || '0' }}"
 
       - name: Cache Hugging Face model files
         uses: actions/cache@v4
@@ -73,7 +103,9 @@ jobs:
           python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
 
       - name: Générer les mots manquants avec les références vocales authentiques
-        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }} --validated-queue data/candidates/lot-l57-l70-2026-12-19.csv
+        env:
+          QUEUE_PATH: ${{ inputs.queue_path || 'data/candidates/lot-l57-l70-2026-12-19.csv' }}
+        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }} --validated-queue "$QUEUE_PATH"
 
       - name: Exclure la copie temporaire de la référence vocale
         if: always()
