@@ -2443,6 +2443,28 @@ function grammarAnswer(sourceText) {
   // relations exactes doivent rester visibles : ne pas choisir la première ligne.
   const normSrc = normalizeWord(sourceText).replace(/[?.!…]+$/, "").trim();
   const normPhrase = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim();
+
+  // Paires exactes confirmées explicitement par le référent le 26-12-2026.
+  // Ne pas généraliser ces validations à d'autres phrases ou structures.
+  const referentConfirmed = [
+    { fr: "travail demain", snk: "Kumbene n goli", meaning: "Travail demain !" },
+    { fr: "je viendrais travailler demain", snk: "N yi rini goli kumbene", meaning: "Je viendrais travailler demain." }
+  ].find((item) => normPhrase(item.fr) === normSrc);
+  if (referentConfirmed) {
+    let out = "**Formulation confirmée par le référent**\\n";
+    out += soninkeBlock(referentConfirmed.snk, referentConfirmed.meaning, "phrase");
+    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\\n\\n";
+    out += levelNote();
+    return out;
+  }
+
+  // « Demain je travaille » ne doit pas être confondu avec les deux paires confirmées.
+  if (normSrc === "demain je travaille") {
+    return "**Aucune équivalence complète confirmée pour cette phrase**\\n\\n" +
+      "Le référent a confirmé « Kumbene n goli » au sens de « Travail demain ! » et « N yi rini goli kumbene » au sens de « Je viendrais travailler demain ». " +
+      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\\n\\n" +
+      levelNote();
+  }
   const sampleHits = normSrc ? state.samples.filter((sample) =>
     normPhrase(sample.french) === normSrc && !isExcludedForm(sample.soninke)
   ) : [];
