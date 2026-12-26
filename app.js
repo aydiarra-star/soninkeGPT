@@ -4171,8 +4171,10 @@ function buildEnglishLocalFallback(query) {
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
-    const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent_linguistique/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
+    const statusTokens = String(entry.statut || "").toLocaleLowerCase("en")
+      .split(/[;,|]+/).map((token) => token.trim()).filter(Boolean);
+    if (!statusTokens.includes("valide_par_referent_linguistique") ||
+        statusTokens.some((token) => /^(?:non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete)(?:_|$)/.test(token))) return false;
     const englishForms = [
       ...splitValues(entry.english),
       ...splitValues(entry.anglais),
