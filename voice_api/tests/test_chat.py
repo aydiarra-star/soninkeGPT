@@ -34,6 +34,28 @@ class ChatEndpointTests(unittest.TestCase):
             self.assertIn("Je suis SoninkeGPT", system_prompt)
             self.assertIn("toutes les langues", system_prompt)
 
+    def test_global_quality_research_and_continuity_rules_apply_to_every_mode(self):
+        expected = (
+            "RÈGLES GÉNÉRALES DE SONINKEGPT",
+            "CONTINUITÉ",
+            "sépare explicitement les faits établis",
+            "Ne fusionne jamais deux entrées",
+            "une source externe ne valide jamais à elle seule",
+            "ne prétends pas avoir consulté Internet",
+            "botanique",
+            "demandes futures",
+        )
+        for mode in ("general", "translation_vocabulary", "culture_history"):
+            with self.subTest(mode=mode), patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+                "main.urllib.request.urlopen", return_value=self.groq_response()
+            ) as urlopen:
+                response = self.client.post("/api/chat", json={"message": "Fais une recherche sur un arbre soninké.", "mode": mode})
+            self.assertEqual(response.status_code, 200)
+            body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+            prompt = body["messages"][0]["content"]
+            for rule in expected:
+                self.assertIn(rule, prompt)
+
     def test_teaching_requests_receive_a_concrete_corpus_first_lesson_instruction(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()
