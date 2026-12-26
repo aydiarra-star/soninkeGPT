@@ -1008,6 +1008,26 @@ function soninkeForms(markdownText) {
   for (const m of text.matchAll(/\{\{audio:([^}]+)\}\}/g)) forms.push(m[1]);
   for (const m of text.matchAll(/\{\{pair:([^|}]+)\|/g)) forms.push(m[1]);
   for (const m of text.matchAll(/\*\*([^*]+)\*\*/g)) forms.push(m[1]);
+
+  // Repère les mots soninkés écrits directement dans la réponse.
+  // Leur lecture reste regroupée derrière l'unique commande de la réponse.
+  const stop = new Set(["avec","dans","pour","sans","sous","sur","chez","entre","vers","mais","donc","car","que","qui","quoi","dont","elle","elles","nous","vous","leur","leurs","mon","ton","son","notre","votre","mes","tes","ses","les","des","une","aux","est","sont","être","avoir","fait","faire","mot","mots","sens","comme","plus","très","bien","non","oui","pas","par","tout","tous","cette","ces","cela","ceci","ainsi","alors","quand","comment","pourquoi"]);
+  const plain = text
+    .replace(/\{\{(?:pair|audio):[^}]+\}\}/g, " ")
+    .replace(/\x60{3}[\s\S]*?\x60{3}/g, " ");
+  for (const line of plain.split(/\r?\n/)) {
+    if (/^\s*\x60{3}/.test(line)) continue;
+    const matches = [...line.matchAll(/[A-Za-zÀ-ÿŋñɲ'’-]+/g)]
+      .filter(m => m[0].length >= 3 && !stop.has(normalizeAudioKey(m[0])) && findAudioInfo(m[0]));
+    const explicit = /(?:soninké|soninke|forme|mot)\s*[:«"“]/i.test(line) ||
+      matches.some(({index}) => /[«"“']\s*$/.test(line.slice(0,index)));
+    const singleWordLine = matches.length === 1 &&
+      line.trim().replace(/^[^A-Za-zÀ-ÿŋñɲ]+|[^A-Za-zÀ-ÿŋñɲ]+$/g, "") === matches[0][0];
+    if (matches.length >= 2 || explicit || singleWordLine) {
+      for (const match of matches) forms.push(match[0]);
+    }
+  }
+
   const unique = [...new Set(forms.map((f) => f.trim()).filter(Boolean))];
   return unique.filter((form) => !isExcludedForm(form) && (findAudioInfo(form) ||
     buildSoninkePhraseSegments(form).length > 0 ||
@@ -3354,96 +3374,31 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   if (att.level === "unknown" || att.level === "excluded") {
     return '<div class="soninke-pair soninke-pair-unverified" role="note"><strong>Forme non affichée</strong><p>Cette forme ne possède pas de correspondance attestée dans le corpus validé.</p></div>';
   }
-  const fullSegments = buildSoninkePhraseSegments(snk);
-  const hasFullAudio = Boolean(att.audio || findAudioInfo(snk) || fullSegments.length > 0);
-  const partialSegments = !hasFullAudio && snk.split(/\s+/).length > 1
-    ? extractAvailableAudioSegments(snk)
-    : [];
-  const hasPartialAudio = !hasFullAudio && partialSegments.length > 0;
   const type = ["mot", "phrase", "expression"].includes(rawType)
     ? rawType
     : snk.split(/\s+/).length > 1 ? "phrase" : "mot";
   const fav = isFavorite(snk, fr);
-  const audioLabel = hasFullAudio ? "Écouter" : hasPartialAudio ? "Écouter les segments" : "Audio à venir";
-  const audioCls = hasFullAudio || hasPartialAudio ? "audio-play-btn" : "audio-play-btn audio-unavailable";
-  const audioTitle = hasFullAudio
-    ? `Écouter « ${snk} » avec la voix de référence`
-    : hasPartialAudio
-      ? `Lire dans l'ordre les segments audio disponibles de « ${snk} » ; certains mots n'ont pas encore d'enregistrement`
-      : `Aucun enregistrement complet pour « ${snk} » : aucun substitut synthétique n'est utilisé`;
   const safeSnk = esc(snk);
   const safeFr = esc(fr);
-  const safeAudioTitle = esc(audioTitle);
-  // Lecteur natif visible uniquement lorsqu'un enregistrement exact existe pour la forme.
-  // Les phrases sans WAV dédié conservent leur lecture segmentée actuelle.
-  const exactAudio = type === "mot" && !/\\s/.test(snk) ? findAudioInfo(snk) : null;
-  const audioSrc = typeof exactAudio?.url === "string" ? exactAudio.url.trim() : "";
-  const safeAudioSrc = /^audio\/[\p{L}\p{N}._/-]+\.wav$/u.test(audioSrc) &&
-    audioSrc.split("/").every((part) => part && part !== "." && part !== "..")
-    ? esc(audioSrc)
-    : "";
-  const audioPlayerHtml = safeAudioSrc
-    ? `<audio class="response-audio-player" controls preload="none" playsinline src="${safeAudioSrc}" aria-label="Écouter ${safeSnk}"></audio>`
-    : "";
-  const partialHtml = partialSegments.map((seg) => {
-    const w = esc(seg.text);
-    const t = esc(`Écouter « ${seg.text} » avec la voix de référence`);
-    return `<button type="button" class="audio-play-btn" data-audio-word="${w}" title="${t}" aria-label="${t}">${ICONS.speaker}<span>${w}</span></button>`;
-  }).join("");
   return `<div class="soninke-pair" data-snk="${safeSnk}" data-fr="${safeFr}">
   <div class="pair-snk-row">
     <div class="pair-snk-block">
-    <span class="pair-lang is-target">Soninké</span>
-    <span class="pair-snk" lang="snk">${safeSnk}</span>
+      <span class="pair-lang is-target">Soninké</span>
+      <span class="pair-snk" lang="snk">${safeSnk}</span>
     </div>
-    <button type="button" class="${audioCls}" data-audio-word="${safeSnk}" title="${safeAudioTitle}" aria-label="${safeAudioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
     <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${safeSnk}" data-fav-fr="${safeFr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${safeSnk}">${fav ? ICONS.starFilled : ICONS.star}</button>
   </div>
-  ${audioPlayerHtml}
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
   <div class="pair-fr">${safeFr}</div>
-  <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span>${partialHtml}</div>
+  <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span></div>
 </div>`;
 }
 
-// ── Rendu Markdown + boutons audio de référence ──
-// Ajoute les commandes d'écoute aux formes soninkées écrites directement dans une réponse,
-// même lorsque le générateur n'a pas émis de marqueur {{pair:...}} ou {{audio:...}}.
+// Les réponses gardent une seule commande d'écoute globale dans la barre d'actions.
+// Les formes restent en texte dans les cartes : aucun bouton audio répété mot par mot.
 function decorateInlineSoninkeAudio(sourceText) {
-  const saved = [];
-  const buttons = [];
-  let source = String(sourceText || "").replace(/\{\{(?:pair|audio):[^}]+\}\}/g, (match) => {
-    const marker = "@@SONINKE_AUDIO_BLOCK_" + saved.length + "@@";
-    saved.push(match);
-    return marker;
-  });
-  const stop = new Set(["avec","dans","pour","sans","sous","sur","chez","entre","vers","mais","donc","car","que","qui","quoi","dont","elle","elles","nous","vous","leur","leurs","mon","ton","son","notre","votre","mes","tes","ses","les","des","une","aux","est","sont","être","avoir","fait","faire","mot","mots","sens","comme","plus","très","bien","non","oui","pas","par","tout","tous","cette","ces","cela","ceci","ainsi","alors","quand","comment","pourquoi"]);
-  const pattern = /[A-Za-zÀ-ÿŋñɲ'’-]+/g;
-  source = source.split(/(\r?\n)/).map((line) => {
-    if (!line || /^\s*```/.test(line)) return line;
-    const tokens = [...line.matchAll(pattern)];
-    const matches = [];
-    for (const token of tokens) {
-      const word = token[0];
-      if (word.length < 3 || stop.has(normalizeAudioKey(word)) || !findAudioInfo(word)) continue;
-      matches.push({start: token.index, end: token.index + word.length, text: word});
-    }
-    const explicit = /(?:soninké|soninke|forme|mot)\s*[:«"“]/i.test(line) || matches.some(({start,end}) => /[«"“']\s*$/.test(line.slice(0,start)) && /^\s*[»"”']/.test(line.slice(end)));
-    if (matches.length < 2 && !explicit && !(matches.length === 1 && line.trim().replace(/^[^A-Za-zÀ-ÿŋñɲ]+|[^A-Za-zÀ-ÿŋñɲ]+$/g, "") === matches[0]?.text)) return line;
-    let out = line;
-    for (const match of matches.reverse()) {
-      const safe = esc(match.text);
-      const label = esc("Écouter « " + match.text + " » avec la voix de référence");
-      const button = '<button type="button" class="audio-play-btn audio-inline-btn" data-audio-word="' + safe + '" title="' + label + '" aria-label="' + label + '">' + ICONS.speaker + '</button>';
-      const marker = "@@SONINKE_AUDIO_BUTTON_" + buttons.length + "@@";
-      buttons.push(button);
-      out = out.slice(0, match.end) + marker + out.slice(match.end);
-    }
-    return out;
-  }).join("");
-  source = source.replace(/@@SONINKE_AUDIO_BLOCK_(\d+)@@/g, (_, index) => saved[Number(index)] || "");
-  return {text: source, buttons};
+  return { text: String(sourceText || ""), buttons: [] };
 }
 
 function renderMarkdown(text) {
@@ -3470,7 +3425,7 @@ function renderMarkdown(text) {
     const title = esc(hasReferenceAudio
       ? `Écouter « ${word} » avec la voix de référence`
       : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`);
-    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${safeWord}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
+    return `<span class="soninke-audio-text" title="${title}" lang="snk">${safeWord}</span>`;
   });
   html = html.replace(/\x60\x60\x60(\w*)\n([\s\S]*?)\x60\x60\x60/g, (_, lang, code) =>
     `<pre><code class="language-${lang}">${code.trim()}</code></pre>`
@@ -3588,12 +3543,9 @@ function renderMessages() {
         <div class="message-body">
           <div class="message-text">${renderMarkdown(msg.content)}</div>
           <div class="message-actions">
-            <button type="button" class="msg-action-btn" data-speak-index="${idx}" title="Écouter les formes soninké de la réponse" aria-label="Écouter la réponse">
+            ${soninkeForms(msg.content).length ? `<button type="button" class="msg-action-btn" data-speak-soninke-index="${idx}" title="Écouter le soninké de cette réponse" aria-label="Écouter le soninké">
               ${ICONS.speakerLarge}<span>Écouter</span>
-            </button>
-            <button type="button" class="msg-action-btn" data-speak-soninke-index="${idx}" title="Écouter uniquement le soninké" aria-label="Écouter uniquement le soninké">
-              ${ICONS.speaker}<span>Soninké</span>
-            </button>
+            </button>` : ""}
             <button type="button" class="msg-action-btn" data-explain-index="${idx}" title="Traduire les formes soninké en français" aria-label="Comprendre en français">
               ${ICONS.translate}<span>Français</span>
             </button>
