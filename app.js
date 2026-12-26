@@ -11,6 +11,7 @@
 
 // ── Constants ──
 const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
+const CORPUS_VERSION_URL = "data/corpus-version.json";
 const REFERENCE_CORPUS_URL = "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
 const PRONOUNS_URL = "data/source/pronoms-personnels-valides-2026-10-25.csv";
@@ -98,6 +99,8 @@ const state = {
   favoriteFilter: "all",
   level: "debutant",
   dataReady: null,
+  corpusVersion: "",
+  pendingCorpusVersion: "",
   shiftHeld: false,
 };
 
@@ -2608,7 +2611,8 @@ function sentenceToCompose(message) {
   if (isTranslationAsk && targetPhrase) return targetPhrase;
   const looksFrenchSentence = FR_SUBJECT_PRONOUN_RE.test(trimmed)
     || /^(?:est-ce que|qu'est-ce que)\s+\S+\s+\S+/i.test(trimmed)
-    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed);
+    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed)
+    || /^(?:aujourd'hui|demain|hier|ce matin|ce soir)\s+\S+/i.test(trimmed);
   if (looksFrenchSentence && !/\b(tradui|signifie|veut\s+dire)\b/i.test(trimmed)) return trimmed.replace(/[?.!]+$/, "");
   return "";
 }
@@ -3755,10 +3759,10 @@ function inferConversationalMode(message) {
   if (/\b(traduis|traduire|traduction|traduisez|comment dit-on|comment on dit|comment dire|en soninke|phrase en soninke|phrase soninke|fais une phrase|former une phrase|conjugue|conjuguer|mets en soninke)\b/.test(text)) {
     return "translation_vocabulary";
   }
-  // Toute question non vide passe par le mode conversationnel afin que les
-  // demandes libres et les recherches d'un seul mot puissent aussi exploiter
-  // le contexte lexical récupéré ci-dessous. Les intentions explicites restent
-  // spécialisées par les règles précédentes.
+  // Une phrase française autonome à traduire doit rejoindre le mode lexical
+  // pour recevoir les règles et exemples grammaticaux, même sans « traduis ».
+  if (sentenceToCompose(message)) return "translation_vocabulary";
+  // Toute autre question non vide passe par le mode conversationnel général.
   return "general";
 }
 
@@ -4132,11 +4136,26 @@ function buildLocalCorpusContext(query) {
     sources.push({ type: "lexique", id: String(entry.id || ""), label: entry.soninke + " — " + entry.francais, status });
   }
 
-  const grammarMatches = (state.grammarRules || []).map((rule) => {
+  const rankedGrammarRules = (state.grammarRules || []).map((rule) => {
     const indexedTerms = new Set((rule.terms || []).map(grammarKey).filter(Boolean));
     const matched = [...grammarQueryTerms].filter((term) => indexedTerms.has(term) || [...indexedTerms].some((indexed) => term.length >= 5 && indexed.length >= 5 && (indexed.startsWith(term) || term.startsWith(indexed))));
     return { rule, score: matched.length, matched };
-  }).filter((item) => item.score > 0).sort((a, b) => b.score - a.score || String(a.rule.id).localeCompare(String(b.rule.id))).slice(0, 4);
+  }).sort((a, b) => b.score - a.score || String(a.rule.id).localeCompare(String(b.rule.id)));
+  // Une phrase inédite peut ne contenir aucun mot-clé grammatical explicite.
+  // Pour les demandes longues, fournir aussi des exemples de constructions
+  // proches afin que le moteur distant puisse formuler une hypothèse clairement
+  // non validée au lieu de s'arrêter faute de règle correspondant au mot près.
+  const compositionQueryText = String(query || "").trim();
+  const isExplicitCompositionRequest = /^(?:traduis?|traduisez|traduction|comment dire|comment on dit|compose|formule|mets en sonink[ée])\b/i.test(compositionQueryText);
+  const isStandaloneTemporalSentence = /^(?:aujourd'hui|aujourd’hui|demain|hier|ce matin|ce soir|maintenant)\b/i.test(compositionQueryText) &&
+    !/[?？]/u.test(compositionQueryText);
+  const isSentenceCompositionQuery = compositionQueryText.split(/\s+/).filter(Boolean).length >= 5 &&
+    (isExplicitCompositionRequest || isStandaloneTemporalSentence) &&
+    !/^(?:quel temps|quelle météo|je veux apprendre|explique|comment fonctionne|pourquoi|est-ce que)\b/i.test(compositionQueryText);
+  const matchedGrammarRules = rankedGrammarRules.filter((item) => item.score > 0).slice(0, 4);
+  const grammarMatches = isSentenceCompositionQuery
+    ? [...matchedGrammarRules, ...rankedGrammarRules.filter((item) => !matchedGrammarRules.some((selected) => selected.rule.id === item.rule.id)).slice(0, Math.max(0, 8 - matchedGrammarRules.length))]
+    : matchedGrammarRules;
   const grammarLines = grammarMatches.map(({ rule, matched }) => "RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
     " | Termes correspondants : " + matched.join(", ") + " | Règles : " + (rule.facts || []).slice(0, 8).join(" ") +
     ((rule.examples || []).length ? " | Exemples présents dans les données : " + rule.examples.slice(0, 6).join(" ; ") : ""));
@@ -5011,8 +5030,8 @@ async function fetchTextSafe(url) {
     : null;
   try {
     const r = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+      ? await fetch(url, { signal: controller.signal, cache: "no-store" })
+      : await fetch(url, { cache: "no-store" });
     return r.ok ? await r.text() : "";
   } catch {
     return "";
@@ -5028,8 +5047,8 @@ async function fetchJsonSafe(url) {
     : null;
   try {
     const response = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+      ? await fetch(url, { signal: controller.signal, cache: "no-store" })
+      : await fetch(url, { cache: "no-store" });
     return response.ok ? await response.json() : null;
   } catch {
     return null;
@@ -5067,6 +5086,7 @@ async function loadAllData() {
     grammarPayload,
     referenceCorpusPayload,
     culturalAudioPayload,
+    corpusVersionPayload,
   ] = await Promise.all([
     fetchTextSafe(DATA_URL),
     fetchTextSafe(MANIFEST_URL),
@@ -5093,7 +5113,9 @@ async function loadAllData() {
     fetchJsonSafe("data/grammaire/grammar-retrieval.json"),
     fetchJsonSafe(REFERENCE_CORPUS_URL),
     fetchJsonSafe("data/cultural-audio.json"),
+    fetchJsonSafe(CORPUS_VERSION_URL),
   ]);
+  state.corpusVersion = String(corpusVersionPayload?.version || "");
   if (typeof window !== "undefined" && typeof window.setTimeout === "function") {
     await new Promise(resolve => window.setTimeout(resolve, 0));
   }
@@ -5817,6 +5839,38 @@ async function loadAllData() {
   console.info("[SoninkeGPT startup] ready", state.entries.length, state.audioByWord.size, Math.round(Date.now() - startupStartedAt), "ms");
 }
 
+// Le déploiement publie une empreinte des ressources lexicales et grammaticales.
+// Les onglets déjà ouverts détectent cette empreinte et rechargent le corpus sans
+// interrompre une saisie, une réponse en cours, un enregistrement ou un audio.
+async function checkForCorpusUpdates() {
+  if (!state.corpusVersion) return false;
+  try {
+    const latest = await fetchJsonSafe(CORPUS_VERSION_URL + "?check=" + Date.now());
+    const nextVersion = String(latest?.version || "");
+    if (!nextVersion || nextVersion === state.corpusVersion) return false;
+    state.pendingCorpusVersion = nextVersion;
+    const input = $("#message-input");
+    const recording = state.recorder && state.recorder.state === "recording";
+    const playingAudio = state.currentAudio && !state.currentAudio.paused;
+    const safeToReload = !document.hidden && !state.isGenerating && !state.listening &&
+      !recording && !playingAudio && !(input && String(input.value || "").trim());
+    if (!safeToReload) return false;
+    if (window.location && typeof window.location.reload === "function") {
+      window.location.reload();
+      return true;
+    }
+  } catch { /* Une indisponibilité temporaire du manifeste ne bloque pas le chat. */ }
+  return false;
+}
+
+function initCorpusUpdateWatcher() {
+  if (!state.corpusVersion || typeof window.setInterval !== "function") return;
+  window.setInterval(() => { void checkForCorpusUpdates(); }, 180000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) void checkForCorpusUpdates();
+  });
+}
+
 function updateCorpusStatus() {
   const count = state.entries.length;
   const audioCount = state.audioByWord.size;
@@ -6393,6 +6447,7 @@ async function init() {
 
   state.dataReady = loadAllData();
   await state.dataReady;
+  initCorpusUpdateWatcher();
 
   // Le corpus est chargé : rafraîchir les statuts de validation affichés
   renderFavorites();

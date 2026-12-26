@@ -2,16 +2,41 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
+let latestCorpusVersion = null;
+let reloadCount = 0;
 const sandbox = {
-  console, document: { querySelector: () => null, querySelectorAll: () => [] }, window: {},
+  console,
+  document: { querySelector: () => null, querySelectorAll: () => [], hidden: false, addEventListener: () => {} },
+  window: { location: { reload: () => { reloadCount += 1; } }, setInterval: () => 1 },
   localStorage: { getItem: () => null, setItem: () => {} },
-  fetch: async (url) => { try { const content = fs.readFileSync(url, 'utf8'); return { ok: true, text: async () => content, json: async () => JSON.parse(content) }; } catch { return { ok: false, text: async () => '' }; } }
+  fetch: async (url) => {
+    const cleanUrl = String(url).split("?")[0];
+    if (cleanUrl === "data/corpus-version.json" && latestCorpusVersion) {
+      return { ok: true, text: async () => JSON.stringify(latestCorpusVersion), json: async () => latestCorpusVersion };
+    }
+    try {
+      let content = fs.readFileSync(cleanUrl, "utf8");
+      if (cleanUrl === "data/source/lexique-soninke-fr-base.csv") {
+        content += "\nSNK-TEST-NEW;testformzzq;test-only fixture;nom;test_fixture;valide_par_referent_linguistique;;;;;test-only fixture";
+      }
+      return { ok: true, text: async () => content, json: async () => JSON.parse(content) };
+    } catch { return { ok: false, text: async () => "" }; }
+  }
 };
 vm.createContext(sandbox);
 vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
   const evaluate = expression => vm.runInContext(expression, sandbox);
+  assert(evaluate("state.entries.some(entry => entry.soninke === 'testformzzq')"),
+    'Une nouvelle entrée du fichier lexical doit être chargée automatiquement et intégrée à l’index au démarrage');
+  const fixtureContext = evaluate("buildLocalCorpusContext('test-only fixture').context");
+  assert(fixtureContext.includes("testformzzq"),
+    'Une nouvelle entrée doit être immédiatement exploitable par la recherche conversationnelle après rechargement du corpus');
+  latestCorpusVersion = { version: "new-lexicon-version" };
+  assert.equal(await evaluate("checkForCorpusUpdates()"), true,
+    'Un onglet ouvert doit détecter une nouvelle empreinte de corpus et déclencher le rafraîchissement');
+  assert.equal(reloadCount, 1, 'Le rafraîchissement doit être déclenché une seule fois après détection d’une nouvelle version');
   assert.equal(evaluate('state.grammarRules.length'), 11, 'Les onze groupes grammaticaux doivent être chargés');
   const pronouns = evaluate("buildLocalCorpusContext('Explique les pronoms personnels').context");
   assert(pronouns.includes('Séries de pronoms personnels') && pronouns.includes('nke (1sg)') && pronouns.includes('i (3pl)'));
@@ -42,6 +67,19 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   const imminentParaphrase = evaluate("buildLocalCorpusContext('Quelle construction exprime une action qui va débuter ?').context");
   assert(imminentParaphrase.includes('Action imminente'),
     'Une paraphrase avec débuter doit retrouver la construction imminente');
+  assert.equal(
+    evaluate("inferConversationalMode(\"Aujourd'hui c'est un jour de repos\")"),
+    'translation_vocabulary',
+    'Une phrase française autonome doit être envoyée au moteur de composition même sans demande explicite de traduction'
+  );
+  assert.equal(
+    evaluate("sentenceToCompose(\"Aujourd'hui c'est un jour de repos\")"),
+    "Aujourd'hui c'est un jour de repos",
+    'Les phrases commençant par un complément temporel doivent être reconnues'
+  );
+  const unseenSentence = evaluate(`buildLocalCorpusContext("Aujourd'hui c'est un jour de repos").context`);
+  assert((unseenSentence.match(/RÈGLE GRAMMATICALE INDEXÉE/g) || []).length >= 6,
+    'Une phrase inédite doit transmettre plusieurs exemples grammaticaux au moteur de composition');
   const irrelevant = evaluate("buildLocalCorpusContext('bonjour').context");
   assert(!irrelevant.includes('RÈGLE GRAMMATICALE INDEXÉE'));
   assert(evaluate("buildLocalCorpusContext('pronoms').sources.length <= 10"));

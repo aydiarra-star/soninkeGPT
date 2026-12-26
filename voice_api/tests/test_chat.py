@@ -70,6 +70,34 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Ne cite jamais de source", body["messages"][0]["content"])
         self.assertNotIn("données, statuts et provenance", body["messages"][0]["content"])
 
+    def test_translation_mode_requests_a_labeled_indicative_composition(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("Hypothèse de composition — non validée.")
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Aujourd'hui c'est un jour de repos",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": (
+                        "LEXIQUE | Soninké: lenki | Français: aujourd'hui | Statut: validé\\n"
+                        "LEXIQUE | Soninké: koota | Français: jour | Statut: validé\\n"
+                        "LEXIQUE | Soninké: tuma | Français: repos | Statut: validé\\n"
+                        "RÈGLE GRAMMATICALE INDEXÉE | Exemples de constructions disponibles"
+                    ),
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        system_prompt = body["messages"][0]["content"]
+        self.assertIn("ne t'arrête pas automatiquement à une liste de mots", system_prompt)
+        self.assertIn("Hypothèse de composition — non validée", system_prompt)
+        self.assertIn("par analogie avec les exemples réellement fournis", system_prompt)
+        self.assertIn("N'invente aucun morphème soninké", system_prompt)
+        self.assertIn("lenki", system_prompt)
+        self.assertIn("koota", system_prompt)
+        self.assertIn("tuma", system_prompt)
+
     def test_general_mode_uses_corpus_context_for_short_lexical_queries(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()

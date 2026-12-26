@@ -7,6 +7,12 @@ on:
       - ui/lesson-cards-identity-corpus-guard-2026-12-26
     paths:
       - "app.js"
+      - "scripts/write_corpus_version.js"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
+      - "data/corpus-version.json"
+      - ".github/workflows/deploy-pages.yml"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -58,6 +64,9 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
       - "tests/test_validated_lexicon_reintegration.py"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
@@ -120,8 +129,14 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/validate_english_lexicon.py"
+      - "tests/test_english_lexicon_gate.py"
+      - "data/validation/english-lexicon-status.json"
       - "tests/test_validated_lexicon_reintegration.py"
       - "app.js"
+      - "scripts/write_corpus_version.js"
+      - "data/corpus-version.json"
+      - ".github/workflows/deploy-pages.yml"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -184,6 +199,8 @@ jobs:
     steps:
       - name: Checkout pull request revision
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -191,6 +208,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check scripts/write_corpus_version.js
           node --check ui-language.js
           node --check tests/ui-language.test.cjs
           node --check i18n-catalog.js
@@ -224,6 +242,14 @@ jobs:
           node --check tests/public-response-privacy.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
+      - name: Generate and validate corpus fingerprint
+        run: node scripts/write_corpus_version.js
+      - name: Enforce validated English for changed lexical entries
+        env:
+          BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before || 'origin/main' }}
+        run: |
+          python -m unittest tests/test_english_lexicon_gate.py
+          python scripts/validate_english_lexicon.py --base-ref "$BASE_REF"
       - name: Run linguistic and audio regression tests
         timeout-minutes: 30
         run: |
