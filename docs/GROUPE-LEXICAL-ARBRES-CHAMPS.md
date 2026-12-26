@@ -776,3 +776,31 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - `Séguéréyé` (période de cueillette, graphie communautaire), `yaare` (glaner), `segere` (ramasser) et les verbes composés déjà documentés (`budu bagande`, `jongon kareye`, `jaaji kateye`, `kese fateye`, `dere fateye`, `fa yangandi`) relèvent de catégories différentes : période, gestes généraux ou techniques précises.
 - La formule « battre le `jaage` » est déjà consignée comme variante graphique à contrôler de `jaaje` ; elle peut désigner plus largement la cueillette en période de famine. Ne pas créer une nouvelle espèce ou une céréale séparée à partir de cette seule graphie.
 - Toutes les données de AA restent documentaires, avec leurs provenances distinctes. Elles ne sont pas normalisées, fusionnées ou intégrées automatiquement au lexique actif, au RAG ou à l'application.
+
+
+### AB. Variantes de transcription dans les études sur les plantes de famine
+
+**AB1. Boscia senegalensis : graphies et composé**
+- `mandaaxe` = graphie relevée dans une version de l'étude de Chastanet pour les fruits de `Boscia senegalensis`; conserver à côté de `mandaxxe`, sans correction automatique.
+- `juujo n renme` = forme composée publiée dans une version antérieure de l'étude, alors que le chapitre ultérieur donne la forme courte `juujo`. Conserver les deux attestations et leur contexte éditorial ; ne pas supprimer `n renme` ni conclure que les deux formes sont librement interchangeables.
+- `gijile` est explicitement donné comme nom pulaar dans le passage ; il ne doit pas être rangé parmi les noms soninkés.
+
+**AB2. Raphionacme brownii : graphies du tubercule**
+- `janna` = transcription de l'article antérieur de Chastanet pour le tubercule sauvage identifié comme `Raphionacme brownii`.
+- `jannwa` = forme transcrite dans le chapitre ultérieur. Conserver les deux formes comme attestations éditoriales distinctes ; la relation phonologique, dialectale ou typographique n'est pas établie.
+- Ne pas attribuer automatiquement ces formes à d'autres tubercules ni les confondre avec `yelle`, catégorie générale des tubercules.
+
+**AB3. Crateva religiosa : graphies**
+- `sunaame` = graphie donnée dans une version de l'étude pour les feuilles de `Crateva religiosa`.
+- `sundaame` = graphie conservée dans le chapitre ultérieur et déjà enregistrée dans le dossier.
+- Garder les deux transcriptions séparées jusqu'à vérification sur les pages imprimées et auprès de locuteurs ; aucune fusion automatique.
+
+**AB4. Nénuphar : précision botanique variable selon les publications**
+- `bude` est associé aux fruits et tubercules de nénuphar. Une version antérieure mentionne `Nymphaea micrantha`, tandis que le chapitre ultérieur se limite à `Nymphaea` sp. ; conserver cette différence de précision taxonomique.
+- La forme botanique `Nymphea` qui apparaît dans certains extraits/OCR est une graphie fautive ou une erreur de reconnaissance probable ; ne pas la recopier comme nom scientifique corrigé. La graphie botanique actuelle à vérifier est `Nymphaea`.
+- Le nom vernaculaire `bude` ne doit pas être réduit à une espèce unique sur la seule base de ces deux publications.
+
+**AB5. Limites de l'inventaire**
+- Chastanet précise que son étude n'est pas un inventaire ethnobotanique systématique et mentionne d'autres plantes citées par les informateurs qu'elle n'a pas pu identifier. L'absence de noms ou d'identifications dans le texte ne doit pas être comblée par conjecture.
+- Les formes de AB sont des attestations publiées, avec des différences de version et de transcription ; elles restent à comparer aux formes orales du Gajaaga/Bakel.
+- Aucune de ces graphies n'est fusionnée ou intégrée automatiquement au lexique actif, au RAG ou à l'application.
