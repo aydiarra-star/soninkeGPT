@@ -592,7 +592,7 @@ assert(contributionButton && contributionButton.includes('data-open-panel="commu
   'Le menu doit ouvrir le panneau de contribution linguistique');
 assert(contributionModal && contributionModal.includes('community-contribution-form'),
   'Le panneau doit proposer un formulaire de contribution');
-assert(contributionModal.includes('non') && contributionModal.includes('intégré au corpus'),
+assert(contributionModal.includes("Rien n'est ajouté automatiquement au corpus") && contributionModal.includes('ni ajoutée au corpus'),
   'Le panneau doit expliquer que les propositions ne sont pas intégrées automatiquement');
 assert(js.includes('openCommunityContributionPanel'),
   'Le bouton de contribution doit avoir un gestionnaire d’ouverture');
