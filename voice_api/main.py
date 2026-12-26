@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 import json
+import re
 import threading
 import time
 import urllib.parse
@@ -233,6 +234,23 @@ def chat(request: ChatRequest):
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Si les éléments fournis ne suffisent pas, explique précisément ce qui manque et demande une "
             "précision utile (phrase complète, sens visé ou variante régionale)."
+        )
+
+    teaching_request = bool(re.search(
+        r"\\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\\b",
+        user_message.lower(),
+    ))
+    if teaching_request:
+        mode_instructions += (
+            "\\n\\nDEMANDE D'ENSEIGNEMENT — PRIORITÉ PÉDAGOGIQUE : "
+            "L'utilisateur veut apprendre, pas recevoir un catalogue de tes capacités. Commence immédiatement "
+            "par une micro-leçon concrète et courte : un objectif, une forme ou expression exacte présente "
+            "dans le contexte fourni, son sens uniquement s'il y figure, puis un exercice simple. "
+            "Respecte mot pour mot les graphies et statuts du contexte. N'invente jamais une traduction, "
+            "une prononciation, une règle ni une phrase. Si le contexte ne contient aucune donnée exploitable, "
+            "ne fabrique pas d'exemple soninké : enseigne brièvement une méthode d'apprentissage sûre et "
+            "demande ensuite quel thème l'utilisateur souhaite travailler. Évite les listes génériques de "
+            "domaines possibles et ne parle pas de l'absence de contexte comme d'une erreur technique."
         )
 
     context_block = request.corpus_context.strip()
