@@ -4,7 +4,7 @@
   "batch_limit": 200,
   "queue": "data/source/audio-lot-22-validated-queue.csv",
   "validation_rule": "only_explicitly_validated_by_referent",
-  "requested_at": "2026-12-24",
-  "requested_by": "user",
-  "request_id": "audio-lot-22"
+  "requested_at": "2026-12-24T16:10:00+01:00",
+  "requested_by": "user-confirmed",
+  "request_id": "audio-lot-22-200-2026-12-24-confirmed"
 }
