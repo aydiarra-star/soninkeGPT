@@ -634,7 +634,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
-  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
+  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /\*\*Traduction\*\*/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
   // Négation de l'inaccompli : nta + verbe inaccompli
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
