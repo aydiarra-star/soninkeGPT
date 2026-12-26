@@ -4230,7 +4230,7 @@ async function generateConversationResponse(message, conversation) {
   // En interface anglaise, leur explication doit elle aussi être en anglais.
   const greetingInput = String(message || "").trim();
   if (responseLanguage === "en" && /^(bonjour|bonsoir|salut|hello|hi|hey|coucou)[!.?\s]*$/i.test(greetingInput)) {
-    return "**Soninke greeting**\\n\\n" +
+    return "**Soninke greetings**\\n\\n" +
       "- **Xa wouy Diom** — a greeting listed in the project's local phrasebook.\\n\\n" +
       "This is a phrasebook entry, not a universal translation for every greeting context.";
   }
