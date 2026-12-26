@@ -220,12 +220,12 @@ const PHRASEBOOK = [
 // ════════════════════════════════════════════════════════════
 
 const ATTESTATION = {
-  referent: { rank: 4, label: "Attesté · référent", cls: "is-attested" },
-  corpus: { rank: 3, label: "Attesté · corpus", cls: "is-attested" },
+  referent: { rank: 4, label: "Forme confirmée", cls: "is-attested" },
+  corpus: { rank: 3, label: "Forme disponible", cls: "is-attested" },
   composed: { rank: 1, label: "Hypothèse de composition · non validée", cls: "is-review" },
   review: { rank: 2, label: "À vérifier", cls: "is-review" },
   reference: { rank: 3, label: "Voix de référence", cls: "is-attested" },
-  unknown: { rank: 0, label: "Non attesté dans le corpus", cls: "is-unknown" },
+  unknown: { rank: 0, label: "Sens non établi", cls: "is-unknown" },
   excluded: { rank: -1, label: "Forme écartée · non soninké", cls: "is-unknown" },
 };
 
@@ -362,11 +362,11 @@ function isEntryPending(entry) {
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
-    ? String(sample?.french || "Sens à vérifier") + " · validation linguistique à confirmer (statut candidat)"
-    : String(sample?.french || "Traduction non renseignée");
+    ? String(sample?.french || "Sens à confirmer") + " · sens à confirmer"
+    : String(sample?.french || "Sens non renseigné pour le moment.");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
-    out += "*Exemple conservé comme candidat : validation linguistique à confirmer.*\n";
+    out += "*Sens à confirmer.*\n";
   }
   return out;
 }
@@ -2431,31 +2431,29 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
 
   // Sécurité linguistique : ne pas transformer une liste de correspondances
   // françaises en phrase soninkée en conservant l'ordre du français.
-  let out = "**Correspondances lexicales trouvées — phrase non composée**\n";
-  out += "*Je n'ai pas trouvé de phrase complète attestée ni de règle grammaticale suffisante pour composer cette structure sans risque d'erreur.*\n\n";
+  let out = "**Mots et expressions proches**\n";
+  out += "*Je n’ai pas assez d’éléments fiables pour proposer une phrase complète.*\n\n";
   if (result.mapped && result.mapped.length) {
-    out += "**Mots/expression retrouvés dans le lexique**\n";
+    out += "**Mots et expressions associés**\n";
     for (const item of result.mapped.slice(0, currentLevel().maxEntries)) {
-      const status = item.entry ? (isEntryPending(item.entry) ? " · validation à vérifier" : " · validation confirmée") : "";
+      const status = item.entry && isEntryPending(item.entry) ? " · sens à confirmer" : "";
       const phraseStatus = item.phrase && isPhrasebookPending(item.phrase)
-        ? " · correspondance à vérifier avec le référent"
+        ? " · sens à confirmer"
         : "";
       const ambiguityStatus = item.ambiguous
-        ? " · une possibilité parmi plusieurs formes du répertoire"
+        ? " · plusieurs formulations possibles"
         : "";
       out += "- Français : « " + (item.fr || item.token || "") + " » → Soninké : « " + item.snk + " »" + status + phraseStatus + ambiguityStatus + "\n";
     }
     out += "\n";
   }
   if (result.missingFrench.length) {
-    out += "**Éléments sans correspondance lexicale** : " + result.missingFrench.join(", ") +
-      ". Je ne les invente pas.\n\n";
+    out += "**Sens non trouvé pour** : " + result.missingFrench.join(", ") +
+      ". Je préfère ne pas deviner.\n\n";
   }
-  if (extraNote) out += "*Motif : " + extraNote + "*\n\n";
   const audioSegments = extractAvailableAudioSegments(result.mapped.map((x) => x.snk).join(" "));
-  if (audioSegments.length) out += "*Audios de référence disponibles pour écouter les formes individuelles : " +
-    audioSegments.map((x) => x.text).join(" · ") + ". L'audio ne valide pas la traduction de la phrase entière.*\n\n";
-  out += "Pour fournir une phrase fiable, il faut retrouver une phrase complète attestée ou ajouter la règle grammaticale manquante et la faire vérifier par le référent linguistique.\n\n";
+  if (audioSegments.length) out += "*Vous pouvez écouter séparément : " + audioSegments.map((x) => x.text).join(" · ") + ".*\n\n";
+  out += "Pour proposer une phrase naturelle, il me faut un exemple complet ou une règle grammaticale suffisamment claire.\n\n";
   out += levelNote();
   return out;
 }
@@ -2652,11 +2650,12 @@ function formatEntryBullet(e, includeExample = false) {
   if (!e || isExcludedForm(e.soninke)) return "";
   const parts = [e.francais];
   if (e.categorie) parts.push(`(${e.categorie})`);
-  if (isEntryPending(e)) parts.push("à vérifier");
+  const meaningNeedsReview = isEntryPending(e) || /a_verifier|candidat|candidate|unverified|non validé|à vérifier/i.test(e.definitionStatut || "");
+  if (meaningNeedsReview) parts.push("sens à confirmer");
   let out = soninkeBlock(e.soninke, parts.filter(Boolean).join(" · "));
-  if (e.variantes) out += `Variantes attestées : ${e.variantes}\n\n`;
+  if (e.variantes) out += `Variantes : ${e.variantes}\n\n`;
   if (e.definition) {
-    const garde = /a_clarifier|redigee_a_valider/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : "";
+    const garde = /a_clarifier|redigee_a_valider|a_verifier|candidat|candidate|unverified|non validé/i.test(e.definitionStatut || "") ? " (sens à confirmer)" : "";
     out += `Définition : ${e.definition}${garde}\n\n`;
   }
 
@@ -2672,7 +2671,7 @@ function formatPhrasebookBullet(p) {
   if (!p || isExcludedForm(p.snk)) return "";
   const details = [];
   if (p.alt.length) details.push(`variantes : ${p.alt.join(", ")}`);
-  if (isPhrasebookPending(p)) details.push("à vérifier avec le référent");
+  if (isPhrasebookPending(p)) details.push("sens à confirmer");
   const fr = p.fr + (details.length ? ` · ${details.join(" · ")}` : "");
   let out = soninkeBlock(p.snk, fr, "expression");
   // Les notes de provenance restent dans les données internes, pas dans les réponses publiques.
@@ -2860,9 +2859,9 @@ function unknownAnswer(term) {
 
 function formatRichTermResponse(term, lk, pb, direction) {
   const level = currentLevel();
-  const exact = lk.exact.filter((e) => !isExcludedForm(e.soninke));
-  const starts = lk.starts.filter((e) => !isExcludedForm(e.soninke));
-  const contains = lk.contains.filter((e) => !isExcludedForm(e.soninke));
+  const exact = lk.exact.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
+  const starts = lk.starts.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
+  const contains = lk.contains.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
   const results = [...exact];
   const seen = new Set(results.map((e) => e.id));
   for (const e of [...starts, ...contains]) {
@@ -2886,31 +2885,31 @@ function formatRichTermResponse(term, lk, pb, direction) {
   let response = "";
   if (heroSnk) {
     let heroLabel = heroPhrase && isPhrasebookPending(heroPhrase)
-      ? `${heroFr || "Sens à préciser par le référent"} · à vérifier avec le référent`
+      ? `${heroFr || "Sens à préciser"} · sens à confirmer`
       : !heroPhrase && heroEntry && isEntryPending(heroEntry)
-        ? `${heroFr || "Sens à préciser par le référent"} · à vérifier avec le référent`
-        : (heroFr || "Sens à préciser par le référent");
-    if (heroAmbiguous) heroLabel += " · une possibilité parmi plusieurs formes";
+        ? `${heroFr || "Sens à préciser"} · sens à confirmer`
+        : (heroFr || "Sens à préciser");
+    if (heroAmbiguous) heroLabel += " · plusieurs formulations possibles";
     response += soninkeBlock(heroSnk, heroLabel, visiblePb.length ? "expression" : null);
   }
 
   if (visiblePb.length > 1) {
-    response += "**Autres expressions du répertoire local**\n";
+    response += "**Expressions proches**\n";
     for (const phrase of visiblePb.filter((item) => item !== heroPhrase).slice(0, level.maxEntries)) {
       response += formatPhrasebookBullet(phrase);
     }
   }
 
   if (results.length > 0) {
-    response += `**Entrées du lexique (${results.length})**\n`;
+    response += `**Mots associés (${results.length})**\n`;
     for (const e of results.slice(0, level.maxEntries)) {
       response += formatEntryBullet(e, level !== "debutant" && results.length <= 3);
     }
   }
 
-  const samples = findMatchingSamples([term]);
+  const samples = findMatchingSamples([term]).filter((sample) => !isSamplePending(sample));
   if (samples.length > 0) {
-    response += "**Exemples de phrases attestées**\n";
+    response += "**Exemples d'utilisation**\n";
     for (const s of samples.slice(0, level.maxSamples)) {
       response += formatSampleBlock(s);
     }
@@ -2972,15 +2971,14 @@ function generateResponse(message) {
         addExactExpression(p.snk, p.fr, p.note, isPhrasebookPending(p));
       }
     }
+    const pendingExactSamples = [];
     for (const sample of state.samples) {
-      if (normalizeWord(sample.french || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        addExactExpression(
-          sample.soninke,
-          sample.french,
-          "Exemple de phrase du corpus",
-          isSamplePending(sample)
-        );
+      if (normalizeWord(sample.french || "").replace(/[.!?;:,]+$/g, "") !== exactFrenchQuery) continue;
+      if (isSamplePending(sample)) {
+        pendingExactSamples.push(sample);
+        continue;
       }
+      addExactExpression(sample.soninke, sample.french, "", false);
     }
     for (const audio of state.audioByWord.values()) {
       if (normalizeWord(audio.francais || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
@@ -2988,20 +2986,23 @@ function generateResponse(message) {
       }
     }
     for (const entry of state.entries) {
+      if (isEntryPending(entry)) continue;
       if (normalizeWord(entry.francais || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        const entryPending = isEntryPending(entry);
-        addExactExpression(entry.soninke, entry.francais, "", entryPending);
+        addExactExpression(entry.soninke, entry.francais, "", false);
       }
     }
+    if (!exactExpressions.length && pendingExactSamples.length) {
+      return "Cette correspondance reste à confirmer avant toute traduction.\n\n" + levelNote();
+    }
     if (exactExpressions.length) {
-      let out = "**Expression correspondante dans le corpus SoninkeGPT**\n";
+      let out = "**Traduction**\n";
       for (const item of exactExpressions.slice(0, 5)) {
         const label = item.pending
-          ? `${item.fr} · correspondance à vérifier avec le référent`
+          ? `${item.fr} · sens à confirmer`
           : item.fr;
         out += soninkeBlock(item.snk, label, "expression");
       }
-      out += `La correspondance complète est prioritaire sur les mots isolés.\n\n${levelNote()}`;
+      out += `L’expression complète est prioritaire sur les mots isolés.\n\n${levelNote()}`;
       return out;
     }
   }
@@ -4761,7 +4762,7 @@ function renderDictResults() {
           </div>
           <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>
           <div class="dict-meta">
-            <span class="pair-badge ${a.unmapped ? "is-review" : a.cultural ? "is-attested" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Prononciation validée · texte à vérifier" : "Prononciation validée par l'utilisateur") : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
+            <span class="pair-badge ${a.unmapped ? "is-review" : a.cultural ? "is-attested" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Prononciation validée · sens à confirmer" : "Prononciation validée par l'utilisateur") : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
             ${a.cultural ? `<span>${esc(a.category === "proverb" ? "Proverbe" : a.category === "riddle" ? "Devinette" : "Expression")}</span>` : ""}
             ${a.traduction_statut ? '<span class="pair-badge ' + (a.traduction_statut === "valide_par_referent_linguistique" ? "is-attested" : "is-review") + '">' + (a.traduction_statut === "valide_par_referent_linguistique" ? "Traduction validée par le référent" : a.traduction_statut === "candidat_source_a_valider" ? "Traduction du dictionnaire · à confirmer" : a.traduction_statut === "a_identifier" ? "Traduction à identifier" : "Traduction à vérifier") + '</span>' : ""}
             ${a.lemme_canonique ? '<span>Entrée de référence : ' + esc(a.lemme_canonique) + '</span>' : ""}
