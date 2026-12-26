@@ -77,8 +77,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const identity = evaluate("generateResponse('Qui es-tu ?')");
   assert(identity.includes("Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée."),
     'La présentation officielle de SoninkeGPT doit être utilisée');
-  assert(identity.includes("grâce à un corpus linguistique et audio authentique."),
-    'La présentation doit rappeler le corpus linguistique et audio authentique');
+  assert(identity.includes("grâce à des mots, expressions, exemples et enregistrements authentiques."),
+    'La présentation doit valoriser les mots, expressions, exemples et enregistrements authentiques sans exposer les détails internes.');
 
   // Les formes soninkées exactes utilisent l'index lexical sans perdre les sens concurrents.
   const indexedTimi = evaluate("lookupTerm('Timi').exact.map(entry => entry.francais)");
