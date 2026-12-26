@@ -2744,6 +2744,14 @@ a,
   color: var(--text);
   white-space: nowrap;
 }
+.response-language-control::after {
+  content: "▾";
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
 .response-language-control::before {
   content: "🌐";
   display: inline-block;
