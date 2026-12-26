@@ -759,3 +759,20 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 **Z5. Statut documentaire**
 - `menenŋe` est une attestation lexicale historique importante pour le dossier Gajaaga/Bakel, mais la plante et ses usages sont décrits à partir de souvenirs recueillis plusieurs décennies après leur disparition ou leur raréfaction.
 - Ne pas créer de fichier audio, ne pas intégrer au lexique actif ou au RAG, et ne pas fusionner avec `tiga`, `sesame` en français ou un taxon scientifique sans validation linguistique et botanique distincte.
+
+
+### AA. Calendrier de cueillette, saisons de disette et surveillance des champs
+
+**AA1. Période de cueillette rapportée dans une source communautaire**
+- `Séguéréyé` = graphie française publiée pour la période de cueillette des fruits sauvages, située par l'auteur à la fin de la saison des pluies et après la moisson. La graphie semble être une transcription communautaire non normalisée ; la conserver exactement comme source secondaire, sans la convertir en forme officielle ni la fusionner avec `segere` (« ramasser ») sans analyse linguistique.
+- `Xatandé` = graphie publiée pour une étape de la saison des pluies durant laquelle les jeunes surveillent les champs contre les oiseaux et autres animaux nuisibles. L'article explique que cette période permet aussi de repérer les lieux où les fruits sauvages seront abondants. Conserver comme terme saisonnier rapporté, à faire confirmer localement.
+- Ces deux graphies proviennent d'un récit communautaire sur la cueillette, non d'une transcription linguistique normalisée. Elles ne constituent pas encore des formes directement validées par le référent.
+
+**AA2. Terme régional de période de soudure**
+- `kineeye` = période de mars à juin mentionnée par Chastanet à propos du Xanyaga (Mali), pendant laquelle des habitants se nourrissaient principalement de plantes de cueillette afin de préserver les réserves de céréales pour l'hivernage.
+- Provenance explicitement Xanyaga/Mali dans le passage ; ne pas présenter `kineeye` comme nom de saison du Gajaaga/Bakel. Conserver cette forme dans la documentation comparative régionale.
+
+**AA3. Distinction entre période, activité et techniques**
+- `Séguéréyé` (période de cueillette, graphie communautaire), `yaare` (glaner), `segere` (ramasser) et les verbes composés déjà documentés (`budu bagande`, `jongon kareye`, `jaaji kateye`, `kese fateye`, `dere fateye`, `fa yangandi`) relèvent de catégories différentes : période, gestes généraux ou techniques précises.
+- La formule « battre le `jaage` » est déjà consignée comme variante graphique à contrôler de `jaaje` ; elle peut désigner plus largement la cueillette en période de famine. Ne pas créer une nouvelle espèce ou une céréale séparée à partir de cette seule graphie.
+- Toutes les données de AA restent documentaires, avec leurs provenances distinctes. Elles ne sont pas normalisées, fusionnées ou intégrées automatiquement au lexique actif, au RAG ou à l'application.
