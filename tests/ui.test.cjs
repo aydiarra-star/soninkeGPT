@@ -137,6 +137,12 @@ assert(css.includes('--primary: #B8860B'), 'Teinte dorée #B8860B conservée');
 assert(css.includes('--bg: #FAF6E9'), 'Teinte crème #FAF6E9 conservée');
 assert(css.includes('--primary-ink: #5E4517') && css.includes('--primary-deep: #3B2C12'), 'Teintes marron conservées');
 
+// Les réponses pédagogiques disposent de cartes compactes et de styles mobiles dédiés.
+assert(css.includes('.lesson-card') && css.includes('.lesson-card-title') && css.includes('.lesson-section-title'),
+  'Les leçons du chat doivent être présentées en cartes pédagogiques');
+assert(css.includes('.soninke-pair-unverified'),
+  'Les formes sans attestation doivent disposer d’un état visuel explicite');
+
 // 3b. Intégrité 100 % des IDs DOM référencés entre index.html et app.js
 const htmlIds = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]));
 const jsIds = [...new Set([...js.matchAll(/["']#([a-zA-Z0-9_-]+)["']/g)].map(m => m[1]))];
