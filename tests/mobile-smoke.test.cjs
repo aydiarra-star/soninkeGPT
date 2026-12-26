@@ -1,4 +1,4 @@
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 
 (async () => {
@@ -9,9 +9,11 @@ const assert = require("node:assert/strict");
       error => { clearTimeout(timer); reject(error); },
     );
   });
-  console.log("mobile-smoke: launching Chromium");
-  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, "Chromium launch");
-  console.log("mobile-smoke: Chromium launched");
+  const engine = process.env.BROWSER_ENGINE === "webkit" ? webkit : chromium;
+  const engineName = process.env.BROWSER_ENGINE === "webkit" ? "WebKit" : "Chromium";
+  console.log(`mobile-smoke: launching ${engineName}`);
+  const browser = await withTimeout(engine.launch({ headless: true, ...(engine === chromium && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, `${engineName} launch`);
+  console.log(`mobile-smoke: ${engineName} launched`);
   const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -295,7 +297,7 @@ const assert = require("node:assert/strict");
 
     assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur during mobile navigation");
     assert.deepEqual(failedRequests, [], "No required page requests should fail");
-    console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites, settings and language hot switch.");
+    console.log(`${engineName} mobile browser smoke tests passed: lesson cards, input, menu, Academy, voice, dictionary, favorites, settings and language hot switch.`);
   } finally {
     // A renderer stuck in a long synchronous task can also make browser.close()
     // wait forever. Bound cleanup so CI reports the original startup failure.
