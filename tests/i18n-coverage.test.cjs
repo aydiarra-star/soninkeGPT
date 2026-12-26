@@ -21,6 +21,28 @@ function entryFor(fullKey) {
 }
 
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const normalizeText = (value) => String(value)
+  .replace(/&nbsp;/g, " ")
+  .replace(/&amp;/g, "&")
+  .replace(/&#39;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/ /g, " ")
+  .replace(/ /g, " ")
+  .trim();
+
+// The community form uses explicit FR/EN data attributes rather than data-i18n
+// hooks. Verify each French label against the catalog before excluding it from
+// the generic visible-text scan below.
+const communityFrench = new Set(
+  [...html.matchAll(/data-community-fr="([^"]+)"/g)].map((match) => normalizeText(match[1]))
+);
+const catalogFrench = new Set(
+  Object.values(catalog.modules).flatMap((entries) =>
+    Object.values(entries).map((entry) => normalizeText(entry.fr)))
+);
+for (const label of communityFrench) {
+  assert.ok(catalogFrench.has(label), `community FR label is missing from the catalog: "${label}"`);
+}
 
 // ── 1. Every data-i18n* hook resolves to a catalog entry ────────────
 const hookRe = /data-i18n(?:-placeholder|-aria-label|-title|-fr)?\s*=\s*"([^"]+)"/g;
@@ -47,6 +69,7 @@ while ((m = textRe.exec(html))) {
   // Skip Soninke / technical fragments and non-catalogued data prompts.
   if (/^[A-Za-zÀ-ÿ0-9 .,'’()\/-]{1,40}$/.test(raw) && !FR_FW.test(raw)) continue;
   const norm = raw.replace(/ /g, " ").replace(/ /g, " ").trim();
+  if (communityFrench.has(norm)) continue;
   const hit = Object.values(catalog.modules).some((entries) =>
     Object.values(entries).some((e) =>
       String(e.fr).replace(/ /g, " ").replace(/ /g, " ").trim() === norm));
