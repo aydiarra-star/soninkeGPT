@@ -4418,6 +4418,8 @@ function closeAllModals() {
     anDutuModal.setAttribute("aria-hidden", "true");
     $("#an-dutu-btn")?.setAttribute("aria-expanded", "false");
   }
+  const contributionModal = $("#community-contribution-modal");
+  if (contributionModal) contributionModal.setAttribute("aria-hidden", "true");
   syncNavActiveState();
 }
 
@@ -4441,6 +4443,18 @@ function openSettingsPanel() {
     modal.classList.add("visible");
     syncNavActiveState();
   }
+}
+
+function openCommunityContributionPanel() {
+  closeAllModals();
+  closeSidebar();
+  const modal = $("#community-contribution-modal");
+  if (!modal) return;
+  modal.classList.add("visible");
+  modal.setAttribute("aria-hidden", "false");
+  syncNavActiveState();
+  const field = $("#community-contribution-form-value");
+  if (field) field.focus();
 }
 
 // Écoute d'un extrait réel de la voix de référence, avec sa traduction.
@@ -5789,6 +5803,39 @@ function initEvents() {
   if (sidebarVoice) sidebarVoice.addEventListener("click", openVoicePanel);
   const voiceModalClose = $("#voice-modal-close");
   if (voiceModalClose) voiceModalClose.addEventListener("click", closeAllModals);
+
+  const contributionsButton = $("#contributions-btn");
+  if (contributionsButton) contributionsButton.addEventListener("click", openCommunityContributionPanel);
+  const contributionClose = $("#community-contribution-close");
+  if (contributionClose) contributionClose.addEventListener("click", closeAllModals);
+  const contributionForm = $("#community-contribution-form");
+  if (contributionForm) {
+    contributionForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const getValue = (id) => String($(id)?.value || "").trim();
+      const formValue = getValue("#community-contribution-form-value");
+      if (!formValue) {
+        $("#community-contribution-form-value")?.focus();
+        return;
+      }
+      const fields = [
+        ["Type", getValue("#community-contribution-type")],
+        ["Forme soninkée proposée", formValue],
+        ["Sens / traduction", getValue("#community-contribution-meaning")],
+        ["Exemple / contexte", getValue("#community-contribution-example")],
+        ["Région / variante", getValue("#community-contribution-region")],
+        ["Précisions", getValue("#community-contribution-notes")],
+      ];
+      const draft = "PROPOSITION LINGUISTIQUE SONINKEGPT\\n" +
+        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\\n") +
+        "\\n\\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.";
+      const copied = await copyToClipboard(draft);
+      const status = $("#community-contribution-status");
+      if (status) status.textContent = copied
+        ? "Proposition copiée. Elle reste un brouillon sur votre appareil : elle n'a pas été transmise et n'est pas intégrée au corpus."
+        : "Proposition préparée, mais la copie automatique a échoué. Aucun envoi ni ajout au corpus n'a eu lieu.";
+    });
+  }
 
   const quickTranslateForm = $("#quick-translate-form");
   if (quickTranslateForm) {
