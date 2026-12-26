@@ -170,3 +170,15 @@ Un billet publié sur Soninkara le 3 décembre 2009 évoque des souvenirs de cue
 
 - Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chapitre XI, pp. 254–271 ; PDF IRD : https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/34407.pdf.
 - Témoignage communautaire secondaire : « Souvenirs : La cueillette de fruits sauvages dans le monde Soninké », Soninkara.com, 3 décembre 2009 ; à vérifier localement avant attribution dialectale.
+
+## K. Attestations confirmées par le référent — Bakel / Gajaaga
+
+Les trois formes suivantes ont été fournies directement par le référent comme appartenant au parler de Bakel. Le référent a confirmé le 26 décembre 2026 les deux identifications ci-dessous et précisé qu'il s'agit de deux arbres différents.
+
+| Forme conservée | Identification française / botanique | Statut et précaution |
+|---|---|---|
+| `gellé` | Palmier doum (`Hyphaene thebaica`) | Identification validée explicitement par le référent pour Bakel, à la suite de la piste documentaire `gelle` = palmier doum. Conserver l'accent de la forme locale `gellé` ; ne pas la remplacer par `gelle` ni fusionner avec `sanbe` sans preuve linguistique supplémentaire. |
+| `kayé yité` | Rônier (`Borassus aethiopum`) | Identification validée explicitement par le référent pour Bakel. À conserver comme appellation distincte de `gellé`, qui désigne un autre arbre. Ne pas réduire automatiquement l'expression à `Kaye` sans étude de sa segmentation. |
+| `mada` | Non identifié | Attestation directe du référent pour Bakel ; nom français et espèce botanique inconnus. Garder sans glose inventée. |
+
+**Portée de la validation :** il s'agit d'une validation du référent pour les appellations et les identifications rapportées, pas d'une validation générale de toutes les variétés soninkées ni d'une intégration au lexique actif. Les trois entrées restent documentaires ; aucun RAG, index de production ou audio n'est modifié.
