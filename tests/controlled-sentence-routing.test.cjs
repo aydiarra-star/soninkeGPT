@@ -155,6 +155,13 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   }
   assert.equal(remoteCalls, 0, 'Les mots anglais explicitement validés ne doivent pas appeler le LLM distant.');
 
+  // Le statut doit être un jeton complet, pas une simple sous-chaîne.
+  const entriesBeforeStatusProbe = evaluate('state.entries.length');
+  evaluate('state.entries.push({ soninke: "FAUX-STATUS", english: "statusprobe", statut: "candidate;valide_par_referent_linguistique" })');
+  assert.equal(evaluate('buildEnglishLocalFallback("statusprobe")'), '',
+    'Un statut candidat contenant le jeton de validation ne doit pas être accepté.');
+  evaluate('state.entries.splice(' + entriesBeforeStatusProbe + ')');
+
   // Bonjour et un mot soninké exact du lexique restent dans le moteur local.
   sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'fr';
   remoteCalls = 0;
