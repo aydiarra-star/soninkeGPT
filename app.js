@@ -2920,9 +2920,8 @@ function generateResponse(message) {
       exactExpressions.push({ snk, fr: fr || trimmed, note, pending });
     };
     for (const p of PHRASEBOOK) {
-      if (isPhrasebookPending(p)) continue;
       if (normalizeWord(p.fr).replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        addExactExpression(p.snk, p.fr, p.note, false);
+        addExactExpression(p.snk, p.fr, p.note, isPhrasebookPending(p));
       }
     }
     for (const sample of state.samples) {
