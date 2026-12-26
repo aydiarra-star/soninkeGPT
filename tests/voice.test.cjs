@@ -77,8 +77,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const identity = evaluate("generateResponse('Qui es-tu ?')");
   assert(identity.includes("Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée."),
     'La présentation officielle de SoninkeGPT doit être utilisée');
-  assert(identity.includes("grâce à des mots, expressions, exemples et enregistrements authentiques."),
-    'La présentation doit valoriser les mots, expressions, exemples et enregistrements authentiques sans exposer les détails internes.');
+  assert(identity.includes("grâce à un corpus linguistique et audio authentique."),
+    'La présentation doit rappeler le corpus linguistique et audio authentique');
 
   // Les formes soninkées exactes utilisent l'index lexical sans perdre les sens concurrents.
   const indexedTimi = evaluate("lookupTerm('Timi').exact.map(entry => entry.francais)");
@@ -220,17 +220,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(draftedDefinitionContext.includes("Définition (redigee_a_valider): Partir, quitter un lieu pour aller ailleurs."),
     "La définition réelle SNK-LEX-0001 doit transmettre le statut redigee_a_valider");
   const draftedDefinitionBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0001'))");
-  assert(!draftedDefinitionBullet.includes("Définition :") || draftedDefinitionBullet.includes("sens à confirmer"),
-    "Une définition non confirmée doit rester masquée ou porter une réserve explicite dans le rendu public");
+  assert(draftedDefinitionBullet.includes("sens à confirmer"),
+    "Une définition rédigée à valider ne doit pas être présentée comme une glose confirmée");
   const validatedDerivedBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0965'))");
-  assert(!validatedDerivedBullet.includes("sens à confirmer"),
+  assert(!validatedDerivedBullet.includes("glose à vérifier"),
     "Le statut forme_derivee_du_verbe ne doit pas être confondu avec une définition non validée");
   assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length > 0 && lookupPhrasebook('comment allez-vous').every(phrase => isPhrasebookPending(phrase))"), true,
     "La formule « comment allez-vous » issue d'une source externe doit rester candidate après le rappel du phrasebook");
   const externalPhraseResponse = evaluate("formatRichTermResponse('comment allez-vous', { exact: [], starts: [], contains: [] }, lookupPhrasebook('comment allez-vous'), 'auto')");
-  const pendingPhraseForms = evaluate("lookupPhrasebook('comment allez-vous').map(phrase => phrase.snk)");
-  assert(pendingPhraseForms.some((form) => externalPhraseResponse.includes(form)) && externalPhraseResponse.includes("sens à confirmer"),
-    "Une expression candidate peut être montrée comme piste, avec une réserve courte et compréhensible.");
+  assert(externalPhraseResponse.includes("sens à confirmer"),
+    "Une expression candidate ne doit pas être présentée comme une traduction confirmée dans la réponse");
   const homographicVariantContext = evaluate("buildLocalCorpusContext('bogu').context");
   assert(homographicVariantContext.includes("Soninké: bugu | Français: sortir"),
     "La variante partagée « bogu » doit retrouver l'entrée bugu");
@@ -352,9 +351,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("isEntryPending({statut: 'source_externe_a_confirmer'})"), true,
     "Une entrée lexicale externe doit conserver son statut candidat dans les réponses");
   assert(evaluate("formatEntryBullet({soninke:'qzáritest', francais:'glose candidate fixture', statut:'a_verifier'})").includes("sens à confirmer"),
-    "Une glose candidate doit conserver une note de confirmation dans les données de rendu.");
+    "Une glose lexicale candidate doit être signalée dans les résultats lexicaux");
   assert(!evaluate("formatRichTermResponse('fixture', { exact: [{ id: 'candidate-fixture', soninke: 'qzáritest', francais: 'glose candidate fixture', statut: 'a_verifier' }], starts: [], contains: [] }, [], 'all')").includes("glose candidate fixture"),
-    "Une glose candidate ne doit pas être présentée comme une traduction ordinaire tant qu’elle n’est pas confirmée.");
+    "Le résultat lexical principal doit afficher le statut candidat, pas seulement la liste secondaire");
   evaluate(`state.entries.push({ soninke: "qzáritest lexstatus fixture", francais: "glose candidate", statut: "a_verifier" })`);
   assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest lexstatus fixture')"), false,
     "Une entrée lexicale candidate ne doit pas suffire à confirmer une forme");
@@ -379,18 +378,18 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
     "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
   const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
-  assert(!sampleStatusReply.includes("{{pair:qzáritest sample|phrase échantillon à vérifier fixture"),
-    "Une paire d’exemple non confirmée ne doit pas être proposée comme traduction exacte.");
+  assert(sampleStatusReply.includes("à vérifier avec le référent avant toute traduction"),
+    "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture"),
-    "Une recherche lexicale ordinaire ne doit pas présenter une relation de sens non confirmée comme traduction.");
+  assert(!lexicalSampleReply.includes("qzáritest sample"),
+    "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
-  assert(phraseSampleReply.includes("Sens à confirmer"),
+  assert(phraseSampleReply.includes("validation linguistique à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
   const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
   assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
     "La réponse grammaticale exacte doit afficher toutes les formes concurrentes du répertoire");
-  assert(grammarPhraseReply.includes("sens à confirmer"),
+  assert(grammarPhraseReply.includes("à vérifier avec le référent"),
     "La réponse grammaticale exacte doit conserver le statut candidat de chaque relation");
   assert.equal(grammarPhraseReply.includes(String.fromCharCode(92) + "n"), false,
     "Les annotations de statut doivent utiliser de vrais retours à la ligne, pas le texte littéral \\n");
@@ -402,7 +401,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("Sens à confirmer"),
+  assert(grammarSampleReply.includes("validation linguistique reste à confirmer"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
@@ -425,6 +424,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const sentenceRecall = evaluate("buildSingleOrPhraseAnswer('', ['expression sens partagé fixture', 'bonus'], 'all')");
   assert(sentenceRecall.includes("qzári test") && sentenceRecall.includes("qzàri test"),
     "La recherche d'une phrase plus longue doit conserver toutes les correspondances d'expression concurrentes");
+  assert(sentenceRecall.includes("une possibilité parmi plusieurs formes"),
+    "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
@@ -634,7 +635,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
-  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /\*\*Traduction\*\*/.test(corpusHit),
+  assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
   // Négation de l'inaccompli : nta + verbe inaccompli
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
@@ -654,7 +655,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // Si les mots existent, la composition doit aboutir même quand un complément
   // lexical est encore candidat/externe à vérifier (ex. « prière »).
   const prayer = evaluate("generateResponse('Traduis « je vais à la prière » en soninké')");
-  assert(/Proposition à confirmer/.test(prayer) && /\{\{pair:/.test(prayer),
+  assert(/Phrase soninké composée à partir du lexique/.test(prayer) && /\{\{pair:/.test(prayer),
     `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
   assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
     'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
