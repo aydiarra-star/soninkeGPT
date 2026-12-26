@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const academyPracticeJs = fs.readFileSync('academy-practice.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -419,8 +421,6 @@ assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations
   'Les interactions doivent être installées avant la lecture des conversations');
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync('academy.js', 'utf8');
-const academyPracticeJs = fs.readFileSync('academy-practice.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
