@@ -140,6 +140,12 @@ state.audioReferenceCount = function () {
 
 // ── Expressions attestées du corpus soninké ──
 const PHRASEBOOK = [
+  { fr: "tôt le matin les femmes du village vont au fleuve", snk: "Suxuba fane debén yaxaru daga hanŋe", alt: [], note: "Formulation et traduction explicitement confirmées par le référent le 2026-12-26." },
+  { fr: "le vieux est malade", snk: "Yougo xasse", alt: ["Yougo xirisse tewoyi ya"], note: "Deux formulations explicitement confirmées par le référent pour le même sens le 2026-12-26 ; conserver les graphies fournies." },
+  { fr: "les enfants sont à l’école", snk: "Lemunu Mpai ecolu", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26. La précision « xaranka » est conservée dans la validation documentaire, sans être transformée en variante de phrase." },
+  { fr: "nous sommes à Dakar", snk: "o fay Dakar", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26." },
+  { fr: "j’étais malade", snk: "n tewoyi ten ŋa ŋi", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26." },
+  { fr: "ils étaient prêts", snk: "O Moxo gomu", alt: ["o duguta"], note: "Deux formulations explicitement confirmées par le référent pour le même sens le 2026-12-26 ; conserver les graphies fournies." },
   { fr: "bonjour maman", snk: "an wouydiom ma", alt: [], note: "forme fournie par le référent linguistique : salutation adressée à maman" },
   { fr: "bonjour", snk: "Xa wouy Diom", alt: ["an wouydiom", "an moxo", "qa moxo"], note: "Xa wouy Diom = salutation respectueuse (pluriel) · an wouydiom = à une personne · an moxo / qa moxo = comment ça va" },
   { fr: "salut", snk: "Xa wouy Diom", alt: ["an wouydiom", "an moxo"], note: "salutation courante" },
@@ -1958,7 +1964,7 @@ function parseFrenchStructure(text) {
 
   // Détecter la copule avant l'analyse du sujet : le groupe nominal français
   // peut être absent du lexique et ne doit pas masquer « sont à ... ».
-  const rawCopulaTail = work.match(/\b(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
+  const rawCopulaTail = work.match(/\b(?:suis|es|est|sommes|etes|sont|etais|etait|etaient)\s+(.+)$/i);
   if (rawCopulaTail && (/^(?:a|au|aux|dans|en|chez|sur|sous|devant|derriere)\s+/i.test(rawCopulaTail[1]) || !hasFrenchVerb(rawCopulaTail[1]))) {
     g.copuleMissing = true;
     return g;
