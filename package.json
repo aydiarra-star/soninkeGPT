@@ -14,6 +14,6 @@
     "test:i18n": "node tests/i18n-catalog.test.cjs && node tests/ui-language.test.cjs && node tests/i18n-coverage.test.cjs && node tests/i18n-runtime.test.cjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^27.2.0"
   }
 }
