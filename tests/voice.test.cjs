@@ -379,18 +379,18 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
     "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
   const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
-  assert(sampleStatusReply.includes("correspondance à vérifier avec le référent"),
+  assert(sampleStatusReply.includes("sens à confirmer"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(lexicalSampleReply.includes("validation linguistique à confirmer"),
-    "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
+  assert(!lexicalSampleReply.includes("qzáritest sample"),
+    "Une recherche lexicale ordinaire ne doit pas présenter un exemple non confirmé comme traduction.");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
-  assert(phraseSampleReply.includes("validation linguistique à confirmer"),
+  assert(phraseSampleReply.includes("Sens à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
   const grammarPhraseReply = evaluate("grammarAnswer('expression sens partagé fixture')");
   assert(grammarPhraseReply.includes("qzári test") && grammarPhraseReply.includes("qzàri test"),
     "La réponse grammaticale exacte doit afficher toutes les formes concurrentes du répertoire");
-  assert(grammarPhraseReply.includes("à vérifier avec le référent"),
+  assert(grammarPhraseReply.includes("sens à confirmer"),
     "La réponse grammaticale exacte doit conserver le statut candidat de chaque relation");
   assert.equal(grammarPhraseReply.includes(String.fromCharCode(92) + "n"), false,
     "Les annotations de statut doivent utiliser de vrais retours à la ligne, pas le texte littéral \\n");
