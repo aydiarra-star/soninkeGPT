@@ -69,6 +69,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(lessonHtml.includes('N ga moula na Soninkanxannen xara') && lessonHtml.includes('Je veux apprendre la langue soninké.'), 'La paire soninké-français doit être rendue dans une fiche');
   assert.equal(evaluate("attestationOf('N ga moula na Soninkanxannen xara').level"), 'referent',
     'La phrase fournie par le référent doit conserver son statut exact de validation');
+  assert.equal(evaluate("attestationOf('N toxo ...').level"), 'corpus',
+    'La validation explicite d’une phrase ne doit pas être étendue aux autres phrases du livret');
   const identity = evaluate("generateResponse('Qui es-tu ?')");
   assert(identity.includes("Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée."),
     'La présentation officielle de SoninkeGPT doit être utilisée');
