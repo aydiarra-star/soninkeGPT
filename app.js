@@ -2815,7 +2815,7 @@ function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
         else {
           out += formatPhrasebookBullet(m.phrase);
           if (m.ambiguous) {
-            out += "*Une possibilité parmi plusieurs formes documentées; aucune variante n'est choisie automatiquement.*\n";
+            out += "*Plusieurs formulations possibles ; aucune n’est choisie automatiquement.*\n";
           }
         }
       }
