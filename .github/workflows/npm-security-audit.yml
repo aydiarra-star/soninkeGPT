@@ -31,7 +31,7 @@ jobs:
       - name: Install the exact audited lockfile
         run: npm ci
       - name: Require zero npm vulnerabilities and preserve JSON report
-        run: npm audit --audit-level=high --json > npm-audit-report.json
+        run: npm audit --audit-level=low --json > npm-audit-report.json
       - name: Run i18n regression tests
         run: npm test
       - name: Run application, linguistic, audio and grammar unit tests
@@ -39,7 +39,7 @@ jobs:
       - name: Run mobile browser interaction smoke tests
         timeout-minutes: 8
         run: |
-          npm install --no-save playwright@1.57.0
+          npm install --no-save --package-lock=false playwright@1.57.0
           npx playwright install chromium
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
