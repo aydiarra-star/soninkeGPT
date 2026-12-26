@@ -378,7 +378,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
     "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
   const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
-  assert(sampleStatusReply.includes("à vérifier avec le référent avant toute traduction"),
+  assert(sampleStatusReply.includes("reste à confirmer avant toute traduction"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
   assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture") && lexicalSampleReply.includes("phrase échantillon confirmée fixture"),
