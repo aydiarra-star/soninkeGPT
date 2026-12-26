@@ -21,16 +21,16 @@
       units: [
         "Découvrir les cinq voyelles et les vingt-et-une consonnes de l’alphabet de référence",
         "Distinguer les graphèmes ɲ et ŋ et connaître la notation ñ lorsqu’elle est utilisée",
-        "Lire des syllabes et des formes attestées en respectant les voyelles longues et les consonnes doubles",
+        "Lire les syllabes en respectant les voyelles longues et les consonnes doubles",
         "Reconnaître les nombres documentés et leurs formes principales, sans évaluer le zéro à confirmer",
         "Découvrir les premières situations de communication à partir des formulations réellement validées",
         "Réviser les leçons, vérifier les acquis et identifier les points à retravailler"
       ],
       skills: [
         "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
-        "Lire des formes du corpus sans confondre les variantes ni généraliser les correspondances",
+        "Lire des mots et reconnaître les variantes sans les confondre",
         "Associer les valeurs numériques aux formes principales évaluables",
-        "Comprendre les premières expressions et formulations uniquement lorsqu’elles sont attestées"
+        "Découvrir les premières expressions du quotidien et comprendre leurs nuances"
       ],
       entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
       completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
@@ -53,7 +53,7 @@
       ],
       skills: [
         "Retrouver une forme connue à partir de son sens et inversement",
-        "Comprendre des phrases simples construites avec des formes attestées",
+        "Comprendre des phrases simples et reconnaître les mots qui les composent",
         "Participer à un échange familier à partir de modèles validés",
         "Lire un court texte en repérant les mots déjà étudiés"
       ],
@@ -73,7 +73,7 @@
         "Temps, aspect et repères temporels à partir d’exemples vérifiés",
         "Négation, interrogation et possession en contexte",
         "Relations entre les mots et organisation de l’information",
-        "Raconter une expérience avec des phrases attestées",
+        "Raconter une expérience avec des phrases simples et naturelles",
         "Compréhension de textes et d’échanges plus longs"
       ],
       skills: [
@@ -83,7 +83,7 @@
         "Produire un court récit en s’appuyant sur des modèles vérifiés"
       ],
       entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
-      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent.",
+      completion: "Comprendre des textes, analyser les phrases et construire un récit cohérent.",
       successCriteria: [
         "Obtenir au moins 80 % aux évaluations lexicales et de compréhension effectivement disponibles.",
         "Repérer correctement les structures grammaticales uniquement lorsqu’elles sont documentées et enseignées.",
@@ -148,7 +148,7 @@
     [
       "Révision de l’alphabet et de la lecture",
       "Lire les graphèmes, distinguer les voyelles et consonnes et repérer les lettres propres à l’orthographe soninké.",
-      "Graphèmes et sons validés; syllabes déjà attestées; lecture guidée de formes du corpus.",
+      "Graphèmes et sons, syllabes et lecture guidée de mots simples.",
       "Lecture à voix haute uniquement avec les enregistrements de référence disponibles.",
       "Lecture exacte des formes étudiées; aucune prononciation générée."
     ],
@@ -289,7 +289,7 @@
       "Comprendre des échanges naturels et suivre plusieurs tours de parole.",
       "Enregistrements de référence; segmentation; tours de parole; variantes attestées.",
       "Écoute détaillée et restitution du contenu.",
-      "Interaction orale évaluée seulement avec corpus de dialogues suffisant."
+      "L’expression orale sera proposée dès que des dialogues fiables seront disponibles."
     ],
     [
       "Nuances et contexte culturel",
@@ -325,27 +325,27 @@
   // Enrichissement progressif : quatre unités supplémentaires par niveau, sans ajouter de formes soninkées non validées.
   LEVEL_LESSON_PLANS.elementaire.push(
     ["Compréhension et mémorisation thématique", "Organiser les formes déjà étudiées par domaines de la vie quotidienne et retrouver leur sens sans confondre les variantes.", "Fiches thématiques; familles de sens; variantes graphiques distinctes; formes dont le statut est confirmé.", "Classement, rappel actif et association forme-traduction à partir des entrées disponibles.", "Une forme n’est intégrée qu’avec une traduction et un statut suffisamment confirmés."],
-    ["Décrire et comparer à partir de modèles", "Repérer les mots descriptifs et les oppositions réellement illustrées dans le corpus.", "Adjectifs attestés; oppositions documentées; exemples complets lorsqu’ils existent; limites des généralisations.", "Repérage des éléments descriptifs et comparaison de fiches lexicales validées.", "Aucune opposition ni phrase descriptive n’est créée par simple substitution."],
+    ["Décrire et comparer à partir de modèles", "Repérer les mots descriptifs et comparer leurs sens dans des exemples.", "Adjectifs attestés; oppositions documentées; exemples complets lorsqu’ils existent; limites des généralisations.", "Repérage des éléments descriptifs et comparaison de fiches lexicales validées.", "Aucune opposition ni phrase descriptive n’est créée par simple substitution."],
     ["Lire des consignes et des textes courts", "Développer une lecture autonome de contenus courts dont les formes et le sens sont contrôlés.", "Mots connus; expressions complètes; segmentation prudente; compréhension explicite.", "Lecture silencieuse, repérage des informations et restitution en français.", "Le texte doit être complet et validé; les lacunes ne sont jamais reconstituées."],
     ["Réemploi et bilan élémentaire", "Réinvestir les acquis dans des tâches de reconnaissance, de compréhension et de restitution adaptées.", "Révision cumulative; formes maîtrisées; erreurs fréquentes; disponibilité audio réelle.", "Évaluation mixte de vocabulaire, lecture, écoute disponible et restitution guidée.", "Le niveau est validé sur les compétences effectivement évaluables, sans pénaliser les contenus absents."]
   );
 
   LEVEL_LESSON_PLANS.intermediaire.push(
     ["Comparer des variantes et des constructions", "Distinguer les variantes lexicales et grammaticales sans les considérer automatiquement comme interchangeables.", "Formes parallèles; contextes d’emploi; contrastes attestés; divergences encore ouvertes.", "Tableaux de comparaison construits uniquement à partir de paires confirmées.", "Aucune variante n’est fusionnée et aucune règle n’est déduite d’un seul exemple."],
-    ["Développer la compréhension de dialogues", "Suivre plusieurs interventions et identifier les informations explicites, les reprises et les changements de sujet.", "Dialogues complets; tours de parole; lexique connu; enregistrements de référence disponibles.", "Écoute ou lecture guidée, identification des interlocuteurs et restitution structurée.", "Aucun dialogue pédagogique n’est fabriqué pour combler une lacune du corpus."],
+    ["Développer la compréhension de dialogues", "Suivre plusieurs interventions et identifier les informations explicites, les reprises et les changements de sujet.", "Dialogues complets; tours de parole; lexique connu; enregistrements de référence disponibles.", "Écoute ou lecture guidée, identification des interlocuteurs et restitution structurée.", "Les dialogues ne sont proposés que lorsqu’ils sont fiables."],
     ["Raconter et ordonner des faits", "Comprendre l’organisation temporelle d’un récit à partir de constructions et de repères attestés.", "Repères temporels; enchaînement des faits; marqueurs confirmés; modèles narratifs complets.", "Remise en ordre d’informations explicitement présentes et résumé en français.", "La production soninkée est limitée aux patrons narratifs suffisamment documentés."],
     ["Évaluation intégrée intermédiaire", "Combiner compréhension lexicale, analyse grammaticale et restitution cohérente sur des contenus plus longs.", "Révision des structures confirmées; compréhension écrite et orale; analyse de formes; autoévaluation.", "Étude d’un texte ou dialogue validé, questions de compréhension et analyse de modèles.", "Les notions en attente de validation ne sont ni notées ni présentées comme acquises."]
   );
 
   LEVEL_LESSON_PLANS.avance.push(
-    ["Cohésion et organisation du discours", "Étudier les relations entre propositions et les moyens de continuité du discours lorsqu’ils sont attestés.", "Reprises lexicales; connecteurs documentés; progression thématique; structures complexes confirmées.", "Annotation de textes authentifiés et repérage des liens explicitement exprimés.", "Aucun connecteur ni schéma syntaxique n’est extrapolé à partir d’une traduction française."],
+    ["Cohésion et organisation du discours", "Étudier les liens entre les propositions et la continuité du discours à partir d’exemples fiables.", "Reprises lexicales; connecteurs documentés; progression thématique; structures complexes confirmées.", "Annotation de textes authentifiés et repérage des liens explicitement exprimés.", "Aucun connecteur ni schéma syntaxique n’est extrapolé à partir d’une traduction française."],
     ["Nuances lexicales et polysémie", "Interpréter une forme selon son contexte et distinguer ses sens confirmés de ses emplois encore incertains.", "Entrées polysémiques; exemples contextualisés; expressions figées; variantes de sens.", "Étude de cas, choix du sens adapté et justification à partir du contexte disponible.", "Un sens secondaire n’est enseigné que s’il est documenté et suffisamment confirmé."],
     ["Argumenter et expliquer", "Analyser la construction d’une explication ou d’une argumentation sans inventer de patrons de phrase.", "Textes explicatifs; prises de position authentifiées; enchaînement des idées; vocabulaire abstrait validé.", "Plan de discours, repérage des arguments et restitution structurée en français.", "La production longue reste guidée par des modèles complets et validés."],
     ["Évaluation de compréhension avancée", "Mesurer la capacité à interpréter, reformuler et comparer des contenus authentiques complexes.", "Textes et audios validés; implicite seulement lorsqu’il est établi; nuances; variation documentée.", "Dossier de compréhension, reformulation contextualisée et justification des choix lexicaux.", "Les interprétations discutables sont signalées et ne deviennent pas des réponses uniques imposées."]
   );
 
   LEVEL_LESSON_PLANS.maitrise.push(
-    ["Analyse linguistique autonome", "Examiner les structures, les variantes et les choix de formulation en distinguant faits observés et hypothèses.", "Corpus de textes; structures récurrentes; variantes; limites des généralisations; terminologie contrôlée.", "Annotation argumentée d’un extrait et formulation de constats appuyés sur plusieurs occurrences.", "Toute règle générale doit reposer sur plusieurs exemples concordants et rester révisable."],
+    ["Analyse linguistique autonome", "Examiner les structures, les variantes et les choix de formulation en distinguant faits observés et hypothèses.", "Textes, structures récurrentes, variantes et nuances de formulation.", "Annotation argumentée d’un extrait et formulation de constats appuyés sur plusieurs occurrences.", "Toute règle générale doit reposer sur plusieurs exemples concordants et rester révisable."],
     ["Médiation interculturelle contextualisée", "Expliquer les références, expressions et usages culturels sans détacher une forme de sa situation.", "Expressions contextualisées; proverbes confirmés; interlocuteurs; situation et intention documentées.", "Étude de situations authentifiées et comparaison de reformulations possibles.", "Aucune interprétation culturelle spéculative n’est présentée comme une vérité."],
     ["Production écrite et orale encadrée", "Préparer des productions longues en s’appuyant sur des modèles et des structures dont l’usage est confirmé.", "Organisation du texte; cohérence; structures complexes disponibles; vocabulaire validé; audio de référence.", "Préparation, rédaction ou prise de parole guidée, puis révision avec critères explicites.", "La correction automatique ne sanctionne jamais une construction qui n’a pas été documentée."],
     ["Projet final de maîtrise", "Mobiliser les compétences de lecture, d’écoute, d’analyse, de rédaction et de médiation dans un dossier cohérent.", "Sélection de contenus authentifiés; analyse des variantes; traduction contextualisée; bilan des incertitudes.", "Dossier final avec compréhension, restitution, analyse linguistique et production encadrée.", "La validation porte sur les compétences démontrées et distingue clairement les éléments certains des éléments à confirmer."]
@@ -423,7 +423,7 @@
         { form: "ake", french: "il / elle" }, { form: "oku", french: "nous" },
         { form: "xaku", french: "vous" }, { form: "iku", french: "ils / elles" }
       ],
-      note: "Le corpus du projet distingue une série brève et une série longue. La série longue peut avoir une valeur de sujet ou d’emphase selon le contexte ; ne les mélange pas automatiquement."
+      note: "Le soninké distingue une série brève et une série longue. La série longue peut exprimer le sujet ou l’emphase selon le contexte ; ne les confonds pas automatiquement."
     },
     {
       id: "numbers",
@@ -509,7 +509,7 @@
   const BEGINNER_GUIDES = {
   "alphabet-vowels": [
     "Reconnaître les cinq voyelles et leur graphie.",
-    "Repérer chaque voyelle dans la fiche alphabet ; les lire séparément ; retrouver celles qui apparaissent dans les formes du corpus.",
+    "Repérer chaque voyelle dans la fiche alphabet, la lire séparément et la retrouver dans les mots étudiés.",
     "L’apprenant reconnaît et recopie les cinq voyelles sans les confondre."
   ],
   "alphabet-consonants": [
@@ -539,7 +539,7 @@
   ],
   "greetings": [
     "Reconnaître les salutations selon le contexte.",
-    "Classer les formes disponibles ; écouter celles qui ont un audio complet ; distinguer salutation et réponse quand le corpus le permet.",
+    "Classer les expressions, écouter les enregistrements disponibles et distinguer salutation et réponse.",
     "L’apprenant reconnaît les salutations réellement présentes et leur traduction."
   ],
   "courtesy": [
@@ -555,7 +555,7 @@
   "people": [
     "Désigner des personnes avec le vocabulaire disponible.",
     "Repérer les mots désignant des personnes ; distinguer les catégories de personnes ; réviser les formes et traductions attestées.",
-    "L’apprenant identifie les mots de personne présents dans le corpus."
+    "L’apprenant reconnaît les mots qui désignent les personnes."
   ],
   "family": [
     "Nommer les membres de la famille et préciser les relations.",
@@ -585,7 +585,7 @@
   "days-time": [
     "Se repérer dans le temps quotidien.",
     "Regrouper les moments de la journée et les repères calendaires ; comparer les formes disponibles ; réviser les traductions sans compléter les séries absentes.",
-    "L’apprenant reconnaît les repères temporels présents dans le corpus."
+    "L’apprenant reconnaît les repères temporels dans les exemples."
   ],
   "places": [
     "Nommer les lieux de la vie quotidienne.",
@@ -681,8 +681,8 @@
     ["questions", "Poser des questions simples", "Distinguer questions oui/non et questions ouvertes à partir de modèles attestés.", "grammaire", ["question", "qui", "quoi", "où", "quand", "comment", "pourquoi", "combien"], "interrogatif|question"],
     ["possession", "Exprimer l’appartenance", "Comprendre les relations entre possesseur et nom possédé dans des exemples vérifiés.", "grammaire", ["posséder", "appartenir", "mon", "ton", "son", "notre", "votre", "leur"], "possessif|possession"],
     ["singular-plural", "Singulier et pluriel", "Repérer les marques et alternances du nombre sans appliquer une règle unique à tous les noms.", "grammaire", ["singulier", "pluriel", "plusieurs", "un", "deux"], "pluriel|nombre|numeral"],
-    ["reading", "Lire un court texte guidé", "Réutiliser les mots et structures déjà étudiés ; le texte n’est proposé que s’il existe dans le corpus.", "lecture", [], "phrase|texte"],
-    ["dialogue", "Tenir un premier dialogue", "Enchaîner les actes de communication à partir de répliques déjà présentes dans le corpus.", "conversation", [], "dialogue|conversation|phrase"],
+    ["reading", "Lire un court texte guidé", "Réutiliser les mots et structures déjà étudiés ; un texte est proposé lorsqu’un exemple fiable est disponible.", "lecture", [], "phrase|texte"],
+    ["dialogue", "Tenir un premier dialogue", "Enchaîner des répliques simples pour apprendre à tenir une conversation.", "conversation", [], "dialogue|conversation|phrase"],
     ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation", [], ""]
   ].map(([id, title, objective, skill, terms, categoryPattern], index) => ({
     id, order: index + 1, title, objective, skill, terms, categoryPattern,
@@ -1141,18 +1141,18 @@
         : lesson.id === "pronouns" ? "pronouns"
           : lesson.id.startsWith("alphabet-") || lesson.id === "syllables" || lesson.id === "length-tone" ? "alphabet" : null;
     const module = moduleId && core.FOUNDATION_MODULES.find(item => item.id === moduleId);
-    const moduleHint = module ? `<p class="setting-info">Cette leçon s’appuie sur la fiche « ${esc(module.title)} » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.</p>` : "";
+    const moduleHint = module ? `<p class="setting-info">Cette leçon s’appuie sur la fiche « ${esc(module.title)} » présentée plus haut. Étudiez-la, puis entraînez-vous avec les mots et expressions proposés.</p>` : "";
     const rows = matched.map(item => {
       const id = `debutant:${core.key(item.form)}`;
       const done = progress.completed.includes(id);
       const coverage = audioState(item.form, item.french);
       const audio = ["exact", "segments-complets", "segments-partiels"].includes(coverage)
         ? `<button type="button" class="btn-secondary" data-academy-audio="${esc(item.form)}">Écouter</button>`
-        : `<span class="setting-info">${coverage === "a-verifier" ? "Audio à vérifier" : "Audio non disponible"}</span>`;
+        : `<span class="setting-info">${coverage === "a-verifier" ? "Audio à venir" : "Audio non disponible"}</span>`;
       return `<li><strong lang="snk">${esc(item.form)}</strong><span> — ${esc(item.french)}</span><div class="academy-lesson-actions">${audio}<button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button></div></li>`;
     }).join("");
     const corpus = matched.length
-      ? `<h5 data-academy-corpus-list>Formes du corpus associées à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
+      ? `<h5 data-academy-corpus-list>Mots et expressions liés à cette leçon (${matched.length})</h5><ul>${rows}</ul>`
       : '<p class="setting-info">Aucune forme du niveau débutant ne correspond actuellement à ce thème. La leçon reste au programme, mais aucun exemple soninké ne sera inventé. Elle sera enrichie lorsque des formes validées seront disponibles.</p>';
     const practice = matched.length ? `
       <section class="academy-guided-practice" aria-label="Entraînement guidé">
@@ -1225,7 +1225,7 @@
       </details>
       <section class="academy-curriculum" aria-labelledby="academy-curriculum-title">
         <h4 id="academy-curriculum-title">Parcours débutant — 29 leçons</h4>
-        <p class="setting-info">Ouvrez une leçon pour consulter les formes réellement disponibles dans le corpus. Les contenus manquants restent signalés comme tels.</p>
+        <p class="setting-info">Ouvrez une leçon pour découvrir les mots et expressions disponibles. Les audios manquants sont indiqués simplement.</p>
         <ol class="academy-beginner-curriculum">${globalThis.SoninkeAcademyCore.BEGINNER_CURRICULUM.map(lesson => {
           const beginnerItems = globalThis.SoninkeAcademyCore.getBeginnerCurriculumItems(lessons);
           const sourceItems = beginnerItems;
@@ -1257,7 +1257,7 @@
     return `<section class="academy-level-pathway" aria-label="Plan pédagogique du niveau ${esc(globalThis.SoninkeAcademyCore.LEVEL_LABELS[pathway.id])}">
       <h3>Plan pédagogique — ${esc(globalThis.SoninkeAcademyCore.LEVEL_LABELS[pathway.id])}</h3>
       <p>${esc(pathway.purpose)}</p>
-      <p class="setting-info">${availableCount} forme(s) du corpus validé actuellement disponible(s) dans cette catégorie. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes.</p>
+      <p class="setting-info">${availableCount} mot(s) et expression(s) disponible(s) dans cette catégorie.</p>
       <h4>Parcours prévu</h4><ol>${list(pathway.units)}</ol>
       <h4>Compétences visées</h4><ul>${list(pathway.skills)}</ul>
       <p class="setting-info"><strong>Prérequis :</strong> ${esc(pathway.entry)}</p>
@@ -1385,7 +1385,7 @@
       const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form, item.french));
       if (!activity || activity.options.length < 2) {
         // Ne jamais transformer silencieusement un QCM en question à choix unique.
-        host.innerHTML = '<p class="setting-info">QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.</p>';
+        host.innerHTML = '<p class="setting-info">Cet exercice n’est pas disponible pour le moment : il manque deux réponses suffisamment distinctes.</p>';
         answered = true;
         $("#academy-quiz-next").disabled = false;
         return;
@@ -1417,7 +1417,7 @@
     host.querySelectorAll("button, input").forEach(control => { control.disabled = true; });
     $("#academy-quiz-feedback").textContent = correct
       ? "Bonne réponse. Continue ainsi !"
-      : `Pas encore. La réponse du corpus est : ${type === "translate" ? item.french : item.form}`;
+      : `Pas encore. La bonne réponse est : ${type === "translate" ? item.french : item.form}`;
     $("#academy-quiz-next").disabled = false;
     saveProgress();
   }
