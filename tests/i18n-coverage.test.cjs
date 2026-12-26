@@ -30,18 +30,19 @@ const normalizeText = (value) => String(value)
   .replace(/ /g, " ")
   .trim();
 
-// The community form uses explicit FR/EN data attributes rather than data-i18n
-// hooks. Verify each French label against the catalog before excluding it from
-// the generic visible-text scan below.
+// The community menu label is intentionally translated through paired
+// data-community-fr / data-community-en attributes, not the generic catalog.
+// Verify that every French label has a non-empty English counterpart before
+// excluding the French value from the generic visible-text scan below.
 const communityFrench = new Set(
   [...html.matchAll(/data-community-fr="([^"]+)"/g)].map((match) => normalizeText(match[1]))
 );
-const catalogFrench = new Set(
-  Object.values(catalog.modules).flatMap((entries) =>
-    Object.values(entries).map((entry) => normalizeText(entry.fr)))
-);
-for (const label of communityFrench) {
-  assert.ok(catalogFrench.has(label), `community FR label is missing from the catalog: "${label}"`);
+const communityBilingualLabels = [...html.matchAll(/data-community-fr="([^"]+)"[^>]*data-community-en="([^"]+)"/g)];
+assert.equal(communityBilingualLabels.length, communityFrench.size,
+  "every community FR label must have a paired EN label");
+for (const [, french, english] of communityBilingualLabels) {
+  assert.ok(normalizeText(french), "community FR label must not be empty");
+  assert.ok(normalizeText(english), "community EN label must not be empty");
 }
 
 // ── 1. Every data-i18n* hook resolves to a catalog entry ────────────
