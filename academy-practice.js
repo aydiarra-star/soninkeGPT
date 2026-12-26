@@ -304,7 +304,7 @@
     // avec repli sur le libellé français historique.
     const heading = detail.querySelector("h5[data-academy-corpus-list]")
       || [...detail.querySelectorAll("h5")]
-        .find(node => node.textContent.trim().startsWith("Mots et expressions liés"));
+        .find(node => node.textContent.trim().startsWith("Formes du corpus associées"));
     const list = heading && heading.nextElementSibling;
     if (!list || list.tagName !== "UL") return [];
     return [...list.querySelectorAll(":scope > li")].map(row => {
