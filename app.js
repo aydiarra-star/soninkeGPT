@@ -140,6 +140,12 @@ state.audioReferenceCount = function () {
 
 // ── Expressions attestées du corpus soninké ──
 const PHRASEBOOK = [
+  { fr: "tôt le matin les femmes du village vont au fleuve", snk: "Suxuba fane debén yaxaru daga hanŋe", alt: [], note: "Formulation et traduction explicitement confirmées par le référent le 2026-12-26." },
+  { fr: "le vieux est malade", snk: "Yougo xasse", alt: ["Yougo xirisse tewoyi ya"], note: "Deux formulations explicitement confirmées par le référent pour le même sens le 2026-12-26 ; conserver les graphies fournies." },
+  { fr: "les enfants sont à l’école", snk: "Lemunu Mpai ecolu", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26. La précision « xaranka » est conservée dans la validation documentaire, sans être transformée en variante de phrase." },
+  { fr: "nous sommes à Dakar", snk: "o fay Dakar", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26." },
+  { fr: "j’étais malade", snk: "n tewoyi ten ŋa ŋi", alt: [], note: "Formulation explicitement confirmée par le référent le 2026-12-26." },
+  { fr: "ils étaient prêts", snk: "O Moxo gomu", alt: ["o duguta"], note: "Deux formulations explicitement confirmées par le référent pour le même sens le 2026-12-26 ; conserver les graphies fournies." },
   { fr: "bonjour maman", snk: "an wouydiom ma", alt: [], note: "forme fournie par le référent linguistique : salutation adressée à maman" },
   { fr: "bonjour", snk: "Xa wouy Diom", alt: ["an wouydiom", "an moxo", "qa moxo"], note: "Xa wouy Diom = salutation respectueuse (pluriel) · an wouydiom = à une personne · an moxo / qa moxo = comment ça va" },
   { fr: "salut", snk: "Xa wouy Diom", alt: ["an wouydiom", "an moxo"], note: "salutation courante" },
@@ -394,6 +400,15 @@ function attestationOf(form) {
 
   if (isExcludedForm(form)) return { level: "excluded", ...ATTESTATION.excluded };
 
+  // Une validation explicite du référent pour une phrase exacte prime sur
+  // une entrée lexicale homonyme ou une attestation générique du corpus.
+  // Cette priorité reste limitée aux relations datées et explicitement confirmées.
+  const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
+  const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
+  if (confirmedPhrase && /confirm(?:ée|ées) par le référent(?: pour le même sens)? le 2026-12-26/i.test(String(confirmedPhrase.note || ""))) {
+    return { level: "referent", ...ATTESTATION.referent, phrase: confirmedPhrase, audio: findAudioInfo(form) };
+  }
+
   // 1. Entrée lexicale (validée par le référent, corpus, ou source externe)
   const entryMatches = indexedSoninkeMatches("entries", form);
   if (entryMatches.length) {
@@ -409,12 +424,11 @@ function attestationOf(form) {
   }
 
   // 2. Livret d'expressions
-  const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
-  const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
   if (confirmedPhrase) {
     // La validation humaine est strictement limitée à la phrase explicitement confirmée.
     // Les autres notes « fournie par le référent » ne valent pas validation globale.
-    const phraseLevel = normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
+    const phraseLevel = /confirm(?:ée|ées) par le référent(?: pour le même sens)? le 2026-12-26/i.test(String(confirmedPhrase.note || "")) ||
+      normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
       ? "referent"
       : "corpus";
     return { level: phraseLevel, ...ATTESTATION[phraseLevel], phrase: confirmedPhrase, audio: findAudioInfo(form) };
@@ -1865,7 +1879,7 @@ const FR_SUBJECT_PRONOUN_RE = /^(je|j'|tu|t'|il|elle|on|nous|vous|ils|elles)\s+/
 const FR_NP_SUBJECT_RE = /^(?:(le|la|les|un|une|du|de la|des|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s+|(l'|d'))([a-zàâäçéèêëîïôöùûüœ]+(?:\s+[a-zàâäçéèêëîïôöùûüœ]+)?)\s+(?=\S)/i;
 const FR_FUT_PERIPH_RE = /^(?:vais|vas|va|allons|allez|vont)\s+(.+)$/i;
 const FR_PAST_AVOIR_RE = /^(?:ai|as|a|avons|avez|ont)\s+(.+)$/i;
-const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i;
+const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|etais|etait|etaient|étais|était|étaient)\s+(.+)$/i;
 const FR_FUT_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:rai|ras|ra|rons|rez|ront)$/i;
 const FR_IMPF_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:ais|ait|ions|iez|aient)$/i;
 const FR_TIME_LIST = ["tous les jours", "chaque jour", "aujourd'hui", "demain", "hier", "toujours", "jamais", "maintenant"];
@@ -1955,6 +1969,14 @@ function parseFrenchStructure(text) {
   };
 
   let work = normalizeWord(original).replace(/^(?:est-ce que|qu'est-ce que)\s+/i, "");
+
+  // Détecter la copule avant l'analyse du sujet : le groupe nominal français
+  // peut être absent du lexique et ne doit pas masquer « sont à ... ».
+  const rawCopulaTail = work.match(/\b(?:suis|es|est|sommes|etes|sont|etais|etait|etaient)\s+(.+)$/i);
+  if (rawCopulaTail && (/^(?:a|au|aux|dans|en|chez|sur|sous|devant|derriere)\s+/i.test(rawCopulaTail[1]) || !hasFrenchVerb(rawCopulaTail[1]))) {
+    g.copuleMissing = true;
+    return g;
+  }
 
   // 1. Sujet : pronom (courte ou élidée) puis groupe nominal attesté
   const subjM = work.match(FR_SUBJECT_PRONOUN_RE);
@@ -2443,6 +2465,30 @@ function grammarAnswer(sourceText) {
   // relations exactes doivent rester visibles : ne pas choisir la première ligne.
   const normSrc = normalizeWord(sourceText).replace(/[?.!…]+$/, "").trim();
   const normPhrase = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim();
+
+  // Paires exactes confirmées explicitement par le référent le 26-12-2026.
+  // Ne pas généraliser ces validations à d'autres phrases ou structures.
+  const referentConfirmed = [
+    { fr: "travail demain", snk: "Kumbene n goli", meaning: "Travail demain !" },
+    { fr: "je viendrais travailler demain", snk: "N yi rini goli kumbene", meaning: "Je viendrais travailler demain." }
+  ].find((item) => normPhrase(item.fr) === normSrc);
+  if (referentConfirmed) {
+    let out = "**Formulation confirmée par le référent**\n";
+    out += soninkeBlock(referentConfirmed.snk, referentConfirmed.meaning, "phrase");
+    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\n\n";
+    out += levelNote();
+    return out;
+  }
+
+  // La virgule après l’adverbe ne doit pas contourner le garde-fou de cette phrase.
+  const temporalGuardPhrase = normSrc.replace(/^demain,\s+/, "demain ");
+  // « Demain je travaille » ne doit pas être confondu avec les deux paires confirmées.
+  if (temporalGuardPhrase === "demain je travaille") {
+    return "**Aucune équivalence complète confirmée pour cette phrase**\n\n" +
+      "Le référent a confirmé « Kumbene n goli » au sens de « Travail demain ! » et « N yi rini goli kumbene » au sens de « Je viendrais travailler demain ». " +
+      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\n\n" +
+      levelNote();
+  }
   const sampleHits = normSrc ? state.samples.filter((sample) =>
     normPhrase(sample.french) === normSrc && !isExcludedForm(sample.soninke)
   ) : [];
@@ -2496,7 +2542,7 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return fallbackComposedPhrase(sourceText, "La copule française « être » n'a pas de correspondance autonome confirmée dans le lexique.");
+  if (parsed.copuleMissing) return "La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\n\n" + levelNote();
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;

@@ -51,6 +51,7 @@ on:
       - "tests/fixtures/retrieval-evaluation-v1.json"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
+      - "tests/referent-confirmed-temporal-pairs.test.cjs"
       - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
       - "data/candidates/attestations-referent-2026-12-24.csv"
@@ -150,6 +151,7 @@ on:
       - "tests/voice.test.cjs"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
+      - "tests/referent-confirmed-temporal-pairs.test.cjs"
       - "tests/fixtures/grammar-query-guardrails-v1.json"
       - "data/grammaire/grammar-retrieval.json"
       - "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json"
@@ -218,6 +220,7 @@ jobs:
           node --check tests/academy.test.cjs
           node --check tests/grammar-context.test.cjs
           node --check tests/grammar-query-guardrails.test.cjs
+          node --check tests/referent-confirmed-temporal-pairs.test.cjs
           node --check tests/public-response-privacy.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
@@ -228,6 +231,7 @@ jobs:
           node tests/approved-lexicon-recall-audit.test.cjs
           node tests/grammar-context.test.cjs
           node tests/grammar-query-guardrails.test.cjs
+          node tests/referent-confirmed-temporal-pairs.test.cjs
           node tests/public-response-privacy.test.cjs
           node tests/ui.test.cjs
           node tests/ui-language.test.cjs
