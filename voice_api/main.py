@@ -126,7 +126,7 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
             detail="Trop de propositions envoyées. Réessayez un peu plus tard.",
         )
 
-    database_url = os.getenv("DATABASE_URL")
+    database_url = os.getenv("SONINKEGPT_CONTRIBUTIONS_DATABASE_URL")
     if not database_url:
         raise HTTPException(status_code=503, detail="La file de contributions n'est pas encore configurée.")
 
@@ -140,7 +140,7 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
                 cursor.execute(
                     """
                     SELECT id
-                    FROM public.community_contributions
+                    FROM community.community_contributions
                     WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
                       AND status <> 'rejected'
                     ORDER BY created_at DESC
