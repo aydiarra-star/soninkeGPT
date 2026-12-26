@@ -30,7 +30,7 @@
         "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
         "Lire des mots et reconnaître les variantes sans les confondre",
         "Associer les valeurs numériques aux formes principales évaluables",
-        "Découvrir les premières expressions du quotidien et comprendre leurs nuances"
+        "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées"
       ],
       entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
       completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
@@ -47,9 +47,9 @@
         "Révision de la lecture, de la prononciation et de l’orthographe",
         "Vocabulaire de la vie quotidienne organisé par thèmes",
         "Décrire les personnes, les objets et les lieux",
-        "Exprimer des actions et construire des phrases simples",
-        "Poser des questions et répondre dans des échanges courts",
-        "Comprendre de courts dialogues et textes adaptés"
+        "Reconnaître et réutiliser des phrases simples à partir de modèles confirmés",
+        "Comprendre des questions et réponses lorsque des modèles complets sont confirmés",
+        "Comprendre des dialogues et textes courts validés"
       ],
       skills: [
         "Retrouver une forme connue à partir de son sens et inversement",
@@ -73,7 +73,7 @@
         "Temps, aspect et repères temporels à partir d’exemples vérifiés",
         "Négation, interrogation et possession en contexte",
         "Relations entre les mots et organisation de l’information",
-        "Raconter une expérience avec des phrases simples et naturelles",
+        "Préparer un récit guidé à partir de phrases et modèles confirmés",
         "Compréhension de textes et d’échanges plus longs"
       ],
       skills: [
@@ -83,7 +83,7 @@
         "Produire un court récit en s’appuyant sur des modèles vérifiés"
       ],
       entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
-      completion: "Comprendre des textes, analyser les phrases et construire un récit cohérent.",
+      completion: "Comprendre les textes validés, analyser les phrases documentées et construire un récit guidé à partir de modèles confirmés.",
       successCriteria: [
         "Obtenir au moins 80 % aux évaluations lexicales et de compréhension effectivement disponibles.",
         "Repérer correctement les structures grammaticales uniquement lorsqu’elles sont documentées et enseignées.",
