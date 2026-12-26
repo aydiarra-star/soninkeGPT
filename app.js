@@ -3324,23 +3324,26 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
     : hasPartialAudio
       ? `Lire dans l'ordre les segments audio disponibles de « ${snk} » ; certains mots n'ont pas encore d'enregistrement`
       : `Aucun enregistrement complet pour « ${snk} » : aucun substitut synthétique n'est utilisé`;
+  const safeSnk = esc(snk);
+  const safeFr = esc(fr);
+  const safeAudioTitle = esc(audioTitle);
   const partialHtml = partialSegments.map((seg) => {
     const w = esc(seg.text);
-    const t = `Écouter « ${w} » avec la voix de référence`;
+    const t = esc(`Écouter « ${seg.text} » avec la voix de référence`);
     return `<button type="button" class="audio-play-btn" data-audio-word="${w}" title="${t}" aria-label="${t}">${ICONS.speaker}<span>${w}</span></button>`;
   }).join("");
-  return `<div class="soninke-pair" data-snk="${snk}" data-fr="${fr}">
+  return `<div class="soninke-pair" data-snk="${safeSnk}" data-fr="${safeFr}">
   <div class="pair-snk-row">
     <div class="pair-snk-block">
     <span class="pair-lang is-target">Soninké</span>
-    <span class="pair-snk" lang="snk">${snk}</span>
+    <span class="pair-snk" lang="snk">${safeSnk}</span>
     </div>
-    <button type="button" class="${audioCls}" data-audio-word="${snk}" title="${audioTitle}" aria-label="${audioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
-    <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${snk}" data-fav-fr="${fr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${snk}">${fav ? ICONS.starFilled : ICONS.star}</button>
+    <button type="button" class="${audioCls}" data-audio-word="${safeSnk}" title="${safeAudioTitle}" aria-label="${safeAudioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
+    <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${safeSnk}" data-fav-fr="${safeFr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${safeSnk}">${fav ? ICONS.starFilled : ICONS.star}</button>
   </div>
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
-  <div class="pair-fr">${fr}</div>
+  <div class="pair-fr">${safeFr}</div>
   <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span>${partialHtml}</div>
 </div>`;
 }
@@ -3359,11 +3362,12 @@ function renderMarkdown(text) {
   );
   html = html.replace(/\{\{audio:([^}]+)\}\}/g, (_, rawWord) => {
     const word = rawWord.trim();
+    const safeWord = esc(word);
     const hasReferenceAudio = !!findAudioInfo(word);
-    const title = hasReferenceAudio
+    const title = esc(hasReferenceAudio
       ? `Écouter « ${word} » avec la voix de référence`
-      : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`;
-    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${word}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
+      : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`);
+    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${safeWord}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
   });
   html = html.replace(/\x60\x60\x60(\w*)\n([\s\S]*?)\x60\x60\x60/g, (_, lang, code) =>
     `<pre><code class="language-${lang}">${code.trim()}</code></pre>`
