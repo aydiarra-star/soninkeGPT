@@ -2522,9 +2522,9 @@ function grammarAnswer(sourceText) {
     { fr: "je viendrais travailler demain", snk: "N yi rini goli kumbene", meaning: "Je viendrais travailler demain." }
   ].find((item) => normPhrase(item.fr) === normSrc);
   if (referentConfirmed) {
-    let out = "**Formulation confirmée par le référent**\\n";
+    let out = "**Formulation confirmée par le référent**\n";
     out += soninkeBlock(referentConfirmed.snk, referentConfirmed.meaning, "phrase");
-    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\\n\\n";
+    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\n\n";
     out += levelNote();
     return out;
   }
@@ -2532,9 +2532,9 @@ function grammarAnswer(sourceText) {
   // Ne pas confondre « travail demain ! » avec la phrase déclarative
   // « Demain je travaille » : aucune équivalence complète n'a été confirmée pour cette dernière.
   if (normSrc === "demain je travaille") {
-    return "**Aucune équivalence complète confirmée pour cette phrase**\\n\\n" +
+    return "**Aucune équivalence complète confirmée pour cette phrase**\n\n" +
       "Le référent a confirmé « Kumbene n goli » au sens de « Travail demain ! » et « N yi rini goli kumbene » au sens de « Je viendrais travailler demain ». " +
-      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\\n\\n" +
+      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\n\n" +
       levelNote();
   }
 
