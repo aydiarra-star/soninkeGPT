@@ -5834,35 +5834,81 @@ function initEvents() {
         return;
       }
       const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
-      const fields = language === "en" ? [
-        ["Type", getValue("#community-contribution-type")],
-        ["Suggested Soninke form", formValue],
-        ["Meaning / translation", getValue("#community-contribution-meaning")],
-        ["Example / context", getValue("#community-contribution-example")],
-        ["Region / variant", getValue("#community-contribution-region")],
-        ["Additional notes", getValue("#community-contribution-notes")],
-      ] : [
-        ["Type", getValue("#community-contribution-type")],
-        ["Forme soninkée proposée", formValue],
-        ["Sens / traduction", getValue("#community-contribution-meaning")],
-        ["Exemple / contexte", getValue("#community-contribution-example")],
-        ["Région / variante", getValue("#community-contribution-region")],
-        ["Précisions", getValue("#community-contribution-notes")],
-      ];
-      const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\n") +
-        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
-        (language === "en"
-          ? "\n\nStatus: draft prepared by the user; not submitted, not validated, and not added to the corpus."
-          : "\n\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.");
-      const copied = await copyToClipboard(draft);
+      const typeMap = {
+        Mot: "word",
+        Expression: "expression",
+        Phrase: "sentence",
+        Proverbe: "proverb",
+        Devinette: "riddle",
+        Correction: "correction",
+      };
+      const contribution = {
+        contribution_type: typeMap[getValue("#community-contribution-type")] || "word",
+        soninke_form: formValue,
+        meaning: getValue("#community-contribution-meaning"),
+        example: getValue("#community-contribution-example"),
+        region: getValue("#community-contribution-region"),
+        notes: getValue("#community-contribution-notes"),
+        submitted_language: language,
+        website: getValue("#community-contribution-website"),
+      };
       const status = $("#community-contribution-status");
-      if (status) status.textContent = copied
-        ? (language === "en"
-          ? "Suggestion copied. It remains a draft on your device: it has not been submitted or added to the corpus."
-          : "Proposition copiée. Elle reste un brouillon sur votre appareil : elle n'a pas été transmise et n'est pas intégrée au corpus.")
-        : (language === "en"
-          ? "Suggestion prepared, but automatic copying failed. Nothing was submitted or added to the corpus."
-          : "Proposition préparée, mais la copie automatique a échoué. Aucun envoi ni ajout au corpus n'a eu lieu.");
+      const submitButton = contributionForm.querySelector('button[type="submit"]');
+      if (submitButton) submitButton.disabled = true;
+      if (status) status.textContent = language === "en" ? "Sending your suggestion securely…" : "Envoi sécurisé de votre proposition…";
+      try {
+        const apiBase = String(window.SONINKEGPT_API_BASE || "").replace(/\/+$/, "");
+        if (!apiBase) throw new Error("API unavailable");
+        const response = await fetch(apiBase + "/api/contributions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(contribution),
+        });
+        if (!response.ok) throw new Error("Submission failed");
+        const result = await response.json();
+        if (!result.accepted) throw new Error("Submission not accepted");
+        if (status) {
+          status.textContent = result.status === "duplicate"
+            ? (language === "en"
+              ? "Received and flagged as a possible duplicate. A reviewer must check it. It has not been added to the official corpus."
+              : "Proposition reçue et signalée comme doublon possible. Un référent doit la vérifier. Elle n'est pas ajoutée au corpus officiel.")
+            : (language === "en"
+              ? "Suggestion received and queued for human review. It is not validated and has not been added to the official corpus or audio."
+              : "Proposition reçue et mise en attente de vérification humaine. Elle n'est pas validée et n'est ajoutée ni au corpus officiel ni aux audios.");
+        }
+        contributionForm.reset();
+      } catch (error) {
+        const fields = language === "en" ? [
+          ["Type", getValue("#community-contribution-type")],
+          ["Suggested Soninke form", formValue],
+          ["Meaning / translation", getValue("#community-contribution-meaning")],
+          ["Example / context", getValue("#community-contribution-example")],
+          ["Region / variant", getValue("#community-contribution-region")],
+          ["Additional notes", getValue("#community-contribution-notes")],
+        ] : [
+          ["Type", getValue("#community-contribution-type")],
+          ["Forme soninkée proposée", formValue],
+          ["Sens / traduction", getValue("#community-contribution-meaning")],
+          ["Exemple / contexte", getValue("#community-contribution-example")],
+          ["Région / variante", getValue("#community-contribution-region")],
+          ["Précisions", getValue("#community-contribution-notes")],
+        ];
+        const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\n") +
+          fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
+          (language === "en"
+            ? "\n\nStatus: local draft only; not submitted, not validated, and not added to the corpus."
+            : "\n\nStatut : brouillon local uniquement ; non transmis, non validé et non intégré au corpus.");
+        const copied = await copyToClipboard(draft);
+        if (status) status.textContent = copied
+          ? (language === "en"
+            ? "The server could not be reached. Your suggestion was copied as a local draft only; it was not submitted."
+            : "Le serveur est inaccessible. Votre proposition a seulement été copiée comme brouillon local ; elle n'a pas été transmise.")
+          : (language === "en"
+            ? "The server could not be reached and copying failed. Nothing was submitted; your form remains available."
+            : "Le serveur est inaccessible et la copie a échoué. Rien n'a été transmis ; votre formulaire est conservé.");
+      } finally {
+        if (submitButton) submitButton.disabled = false;
+      }
     });
   }
 
