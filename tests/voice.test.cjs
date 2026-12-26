@@ -351,7 +351,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Un exemple non revalidé ne doit pas devenir une traduction confirmée par la recherche exacte");
   assert.equal(evaluate("isEntryPending({statut: 'source_externe_a_confirmer'})"), true,
     "Une entrée lexicale externe doit conserver son statut candidat dans les réponses");
-  assert(evaluate("formatEntryBullet({soninke:'qzáritest', francais:'glose candidate fixture', statut:'a_verifier'})").includes("à vérifier"),
+  assert(evaluate("formatEntryBullet({soninke:'qzáritest', francais:'glose candidate fixture', statut:'a_verifier'})").includes("sens à confirmer"),
     "Une glose lexicale candidate doit être signalée simplement dans les résultats lexicaux");
   assert(!evaluate("formatRichTermResponse('fixture', { exact: [{ id: 'candidate-fixture', soninke: 'qzáritest', francais: 'glose candidate fixture', statut: 'a_verifier' }], starts: [], contains: [] }, [], 'all')").includes("glose candidate fixture"),
     "Une glose candidate ne doit pas être présentée comme une traduction ordinaire tant qu’elle n’est pas confirmée.");
