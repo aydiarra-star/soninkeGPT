@@ -4093,9 +4093,20 @@ function buildEnglishLocalFallback(query) {
   if (!key) return "";
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
+  const isExplicitlyValidatedEnglishGloss = (entry) => {
+    const statuses = String(entry?.statut || "").toLocaleLowerCase("en")
+      .split(/[;,|]+/).map((value) => value.trim()).filter(Boolean);
+    const approved = new Set([
+      "valide_par_referent_linguistique",
+      "valide_par_referent",
+      "validation_referent_utilisateur"
+    ]);
+    const pending = /(?:^|_)(?:a_verifier|candidate|pending|review|verify|clarif|draft|non_valide|invalide|refus|rejete)(?:_|$)/;
+    return statuses.some((status) => approved.has(status)) &&
+      !statuses.some((status) => pending.test(status));
+  };
   const matches = state.entries.filter((entry) => {
-    const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
+    if (!isExplicitlyValidatedEnglishGloss(entry)) return false;
     const englishForms = [
       ...splitValues(entry.english),
       ...splitValues(entry.anglais),
@@ -4113,7 +4124,6 @@ function buildEnglishLocalFallback(query) {
   return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
-
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
