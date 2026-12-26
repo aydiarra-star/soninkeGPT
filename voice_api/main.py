@@ -152,7 +152,7 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
                 status = "duplicate" if duplicate else "pending"
                 cursor.execute(
                     """
-                    INSERT INTO public.community_contributions (
+                    INSERT INTO community.community_contributions (
                         contribution_type, soninke_form, meaning, example,
                         region, notes, submitted_language, status, duplicate_of
                     )
