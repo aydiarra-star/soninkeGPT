@@ -1008,6 +1008,26 @@ function soninkeForms(markdownText) {
   for (const m of text.matchAll(/\{\{audio:([^}]+)\}\}/g)) forms.push(m[1]);
   for (const m of text.matchAll(/\{\{pair:([^|}]+)\|/g)) forms.push(m[1]);
   for (const m of text.matchAll(/\*\*([^*]+)\*\*/g)) forms.push(m[1]);
+
+  // Repère les mots soninkés écrits directement dans la réponse.
+  // Leur lecture reste regroupée derrière l'unique commande de la réponse.
+  const stop = new Set(["avec","dans","pour","sans","sous","sur","chez","entre","vers","mais","donc","car","que","qui","quoi","dont","elle","elles","nous","vous","leur","leurs","mon","ton","son","notre","votre","mes","tes","ses","les","des","une","aux","est","sont","être","avoir","fait","faire","mot","mots","sens","comme","plus","très","bien","non","oui","pas","par","tout","tous","cette","ces","cela","ceci","ainsi","alors","quand","comment","pourquoi"]);
+  const plain = text
+    .replace(/\{\{(?:pair|audio):[^}]+\}\}/g, " ")
+    .replace(/\x60{3}[\s\S]*?\x60{3}/g, " ");
+  for (const line of plain.split(/\r?\n/)) {
+    if (/^\s*\x60{3}/.test(line)) continue;
+    const matches = [...line.matchAll(/[A-Za-zÀ-ÿŋñɲ'’-]+/g)]
+      .filter(m => m[0].length >= 3 && !stop.has(normalizeAudioKey(m[0])) && findAudioInfo(m[0]));
+    const explicit = /(?:soninké|soninke|forme|mot)\s*[:«"“]/i.test(line) ||
+      matches.some(({index}) => /[«"“']\s*$/.test(line.slice(0,index)));
+    const singleWordLine = matches.length === 1 &&
+      line.trim().replace(/^[^A-Za-zÀ-ÿŋñɲ]+|[^A-Za-zÀ-ÿŋñɲ]+$/g, "") === matches[0][0];
+    if (matches.length >= 2 || explicit || singleWordLine) {
+      for (const match of matches) forms.push(match[0]);
+    }
+  }
+
   const unique = [...new Set(forms.map((f) => f.trim()).filter(Boolean))];
   return unique.filter((form) => !isExcludedForm(form) && (findAudioInfo(form) ||
     buildSoninkePhraseSegments(form).length > 0 ||
