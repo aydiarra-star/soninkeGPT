@@ -44,7 +44,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert(!punctuatedDeclarative.includes('{{pair:Kumbene n goli|'), 'Ne pas réutiliser la première paire avec une virgule.');
 
 
-  for (const sentence of ['Le vieux est malade', "Les enfants sont à l'école", "Nous sommes à Dakar", "J'étais malade", "Ils étaient prêts"]) {
+  for (const sentence of ['Une personne est malade', "Les enfants sont à l'école", "Nous sommes à Dakar"]) {
     const answer = evaluate('grammarAnswer(' + JSON.stringify(sentence) + ')');
     assert(/La phrase n'est pas composée/.test(answer), 'Une structure avec copule non confirmée doit être bloquée : ' + sentence);
     assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer), 'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);
@@ -63,6 +63,8 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     const matches = evaluate('lookupPhrasebook(' + JSON.stringify(item.fr) + ')');
     const exact = matches.find(phrase => phrase.snk === item.snk);
     assert(exact, 'La formulation confirmée doit être retrouvable : ' + item.fr);
+    const answer = evaluate('grammarAnswer(' + JSON.stringify(item.fr) + ')');
+    assert(answer.includes('{{pair:' + item.snk + '|'), 'La réponse doit afficher la formulation confirmée : ' + item.fr);
     assert(!evaluate('isPhrasebookPending(' + JSON.stringify(exact) + ')'),
       'Une formulation explicitement validée ne doit pas rester candidate : ' + item.fr);
     assert.equal(evaluate('attestationOf(' + JSON.stringify(item.snk) + ').level'), 'referent',
