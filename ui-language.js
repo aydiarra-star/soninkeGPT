@@ -299,8 +299,7 @@
     const select = typeof doc.getElementById === "function" ? doc.getElementById("response-language") : null;
     if (select) {
       select.value = english ? "en" : "fr";
-      const label = byKey.get("common.response_language");
-      if (label) select.setAttribute("aria-label", english ? label.en : label.fr);
+      select.setAttribute("aria-label", english ? "Choose FR or EN" : "Choisir FR ou EN");
     }
     applyKeyedHooks(english);
     applyTextNodes(english);
