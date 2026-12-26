@@ -21,7 +21,7 @@
       units: [
         "Découvrir les cinq voyelles et les vingt-et-une consonnes de l’alphabet de référence",
         "Distinguer les graphèmes ɲ et ŋ et connaître la notation ñ lorsqu’elle est utilisée",
-        "Lire les syllabes en respectant les voyelles longues et les consonnes doubles",
+        "Lire des syllabes et des formes attestées en respectant les voyelles longues et les consonnes doubles",
         "Reconnaître les nombres documentés et leurs formes principales, sans évaluer le zéro à confirmer",
         "Découvrir les premières situations de communication à partir des formulations réellement validées",
         "Réviser les leçons, vérifier les acquis et identifier les points à retravailler"
@@ -53,7 +53,7 @@
       ],
       skills: [
         "Retrouver une forme connue à partir de son sens et inversement",
-        "Comprendre des phrases simples et reconnaître les mots qui les composent",
+        "Comprendre des phrases simples construites avec des formes attestées",
         "Participer à un échange familier à partir de modèles validés",
         "Lire un court texte en repérant les mots déjà étudiés"
       ],
