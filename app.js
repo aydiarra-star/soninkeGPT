@@ -1959,7 +1959,7 @@ function parseFrenchStructure(text) {
   // Détecter la copule avant l'analyse du sujet : le groupe nominal français
   // peut être absent du lexique et ne doit pas masquer « sont à ... ».
   const rawCopulaTail = work.match(/\b(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
-  if (rawCopulaTail && (/^(?:à|au|aux|dans|en|chez|sur|sous|devant|derrière)\s+/i.test(rawCopulaTail[1]) || !hasFrenchVerb(rawCopulaTail[1]))) {
+  if (rawCopulaTail && (/^(?:a|au|aux|dans|en|chez|sur|sous|devant|derriere)\s+/i.test(rawCopulaTail[1]) || !hasFrenchVerb(rawCopulaTail[1]))) {
     g.copuleMissing = true;
     return g;
   }
