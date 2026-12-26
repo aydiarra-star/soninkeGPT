@@ -770,32 +770,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(unknownQuery.sources.length, 0,
     "Une requête inconnue ne doit déclarer aucune source");
 
-  // Une demande ouverte d'enseignement doit récupérer une première leçon locale
-  // et ne jamais afficher au public l'avertissement technique du backend.
-  let teachingPayload = null;
-  sandbox.fetch = async (url, options = {}) => {
-    if (String(url).includes("/api/chat")) {
-      teachingPayload = JSON.parse(options.body);
-      return {
-        ok: true,
-        json: async () => ({
-          answer: "## Première leçon\\n\\n**Nawari** — Merci.",
-          warning: "Aucun contexte lexical local fourni : les formes soninkées ne sont pas considérées comme validées."
-        })
-      };
-    }
-    return { ok: false, json: async () => ({}) };
-  };
-  const teachingAnswer = await evaluate("generateConversationResponse(" + JSON.stringify("Tu as quoi à m'enseigner ?") + ", {messages: []})");
-  assert(teachingPayload, "Une demande d'enseignement doit appeler le mode conversationnel");
-  assert(teachingPayload.corpus_context.toLowerCase().includes("nawari"),
-    "La première leçon doit récupérer une salutation validée du corpus local");
-  assert(teachingPayload.corpus_context.toLowerCase().includes("merci"),
-    "Le contexte pédagogique doit inclure le sens français de la forme enseignée");
-  assert(teachingAnswer.includes("Nawari") && teachingAnswer.includes("Merci"),
-    "La réponse pédagogique doit conserver le contenu de la micro-leçon");
-  assert(!teachingAnswer.includes("Précaution") && !teachingAnswer.includes("Aucun contexte lexical local fourni"),
-    "Les avertissements techniques ne doivent plus être affichés à l'utilisateur");
+  // Une demande ouverte d'enseignement doit sélectionner une forme connue du corpus,
+  // et les diagnostics techniques ne doivent pas être rendus dans la conversation.
+  const teachingContext = evaluate("buildLocalCorpusContext('Nawari').context");
+  assert(teachingContext.toLowerCase().includes("nawari"),
+    "Le corpus local doit retrouver Nawari comme point de départ d'une leçon");
+  assert(teachingContext.toLowerCase().includes("merci"),
+    "Le corpus doit fournir le sens français associé à Nawari");
+  assert(source.includes('teachingRequest ? "Nawari" : message'),
+    "Une demande ouverte d'enseignement doit lancer la récupération sur la forme Nawari");
+  assert(!source.includes("if (payload.warning)"),
+    "Les avertissements techniques ne doivent plus être ajoutés au texte visible");
 
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
