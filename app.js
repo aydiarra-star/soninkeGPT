@@ -4227,13 +4227,13 @@ async function generateConversationResponse(message, conversation) {
   // Les salutations reconnues restent disponibles dans les deux langues.
   // En interface anglaise, leur explication doit elle aussi être en anglais.
   const greetingInput = String(message || "").trim();
-  if (responseLanguage === "en" && /^(bonjour|bonsoir|salut|hello|hi|hey|coucou)[!.?\\s]*$/i.test(greetingInput)) {
-    return "**Soninke greetings**\\n\\n" +
-      "- **Xa wouy Diom** — respectful greeting (plural).\\n" +
-      "- **an wouydiom** — greeting one person.\\n" +
-      "- **an moxo** — hello, how are you? (singular).\\n" +
-      "- **qa moxo** — hello, how are you? (plural).\\n" +
-      "- **bisimilla** — welcome; glad you have arrived.\\n\\n" +
+  if (responseLanguage === "en" && /^(bonjour|bonsoir|salut|hello|hi|hey|coucou)[!.?\s]*$/i.test(greetingInput)) {
+    return "**Soninke greetings**\n\n" +
+      "- **Xa wouy Diom** — respectful greeting (plural).\n" +
+      "- **an wouydiom** — greeting one person.\n" +
+      "- **an moxo** — hello, how are you? (singular).\n" +
+      "- **qa moxo** — hello, how are you? (plural).\n" +
+      "- **bisimilla** — welcome; glad you have arrived.\n\n" +
       "These are documented greeting forms from the local Soninke corpus.";
   }
 
