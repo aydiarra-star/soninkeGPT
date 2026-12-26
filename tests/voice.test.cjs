@@ -71,6 +71,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     'La phrase fournie par le référent doit conserver son statut exact de validation');
   assert.equal(evaluate("attestationOf('N toxo ...').level"), 'corpus',
     'La validation explicite d’une phrase ne doit pas être étendue aux autres phrases du livret');
+  const safePairHtml = evaluate("renderSoninkePair('N ga moula na Soninkanxannen xara', 'glose \\\" onmouseover=\\\"alert(1)', 'phrase')");
+  assert(!safePairHtml.includes(' onmouseover="alert(1)'), 'Les gloses des fiches ne doivent pas injecter d’attribut HTML');
+  assert(safePairHtml.includes('&quot;'), 'Les attributs des fiches doivent échapper les guillemets');
   const identity = evaluate("generateResponse('Qui es-tu ?')");
   assert(identity.includes("Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée."),
     'La présentation officielle de SoninkeGPT doit être utilisée');
