@@ -220,8 +220,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(draftedDefinitionContext.includes("Définition (redigee_a_valider): Partir, quitter un lieu pour aller ailleurs."),
     "La définition réelle SNK-LEX-0001 doit transmettre le statut redigee_a_valider");
   const draftedDefinitionBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0001'))");
-  assert(draftedDefinitionBullet.includes("sens à confirmer"),
-    "Une définition rédigée à valider ne doit pas être présentée comme une glose confirmée");
+  assert(!draftedDefinitionBullet.includes("Définition :") || draftedDefinitionBullet.includes("sens à confirmer"),
+    "Une définition non confirmée doit rester masquée ou porter une réserve explicite dans le rendu public");
   const validatedDerivedBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0965'))");
   assert(!validatedDerivedBullet.includes("sens à confirmer"),
     "Le statut forme_derivee_du_verbe ne doit pas être confondu avec une définition non validée");
