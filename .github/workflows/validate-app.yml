@@ -180,8 +180,10 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout main
+      - name: Checkout pull request revision
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
