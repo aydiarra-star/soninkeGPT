@@ -33,7 +33,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     'Demain je travaille',
     'Demain je pars au travail',
     'Le vieux est malade',
-    "Les enfants sont à l'école"
+    "Les enfants sont à l'école",
+    "Le vieux était malade",
+    "Les enfants étaient à l'école"
   ];
 
   for (const sentence of sentenceCases) {
@@ -79,6 +81,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
       !/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
       'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
     );
+    if (/^(Le vieux|Les enfants) (est|sont|était|étaient)/i.test(incomplete)) {
+      assert(/La phrase n'est pas composée/.test(answer), 'Toute structure avec copule non confirmée doit être bloquée explicitement : ' + incomplete);
+    }
     if (incomplete === 'Le vieux est malade') {
       assert(/La phrase n'est pas composée/.test(answer), 'La phrase avec copule ou lexique non confirmé doit être bloquée explicitement.');
       assert(!/xaase/i.test(answer), 'Ne jamais utiliser xaase (termitе) pour traduire « vieux ».');
