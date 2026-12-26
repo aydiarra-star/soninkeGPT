@@ -105,7 +105,7 @@
     if (!filtered.length) return '<p class="setting-info">Aucun thème ne correspond à cette recherche.</p>';
     return filtered.map(article=>{
       const done=read.has(article.id), paragraphs=article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("");
-      return `<article class="an-dutu-article${done?" is-read":""}"><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
+      return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
     }).join("");
   }
 
