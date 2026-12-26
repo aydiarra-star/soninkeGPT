@@ -182,3 +182,73 @@ Les trois formes suivantes ont été fournies directement par le référent comm
 | `mada` | Non identifié | Attestation directe du référent pour Bakel ; nom français et espèce botanique inconnus. Garder sans glose inventée. |
 
 **Portée de la validation :** il s'agit d'une validation du référent pour les appellations et les identifications rapportées, pas d'une validation générale de toutes les variétés soninkées ni d'une intégration au lexique actif. Les trois entrées restent documentaires ; aucun RAG, index de production ou audio n'est modifié.
+
+
+## L. Compléments validés par le référent — Bakel / Gajaaga (26 décembre 2026)
+
+Ces attestations proviennent directement du référent. Elles documentent le parler local indiqué, sans prétendre représenter toutes les variétés soninkées. Les graphies sont conservées exactement ; aucune entrée n'est automatiquement injectée dans le lexique actif.
+
+| Forme(s) conservée(s) | Identification rapportée | Statut / règle de conservation |
+|---|---|---|
+| `khamé` | `Guiera senegalensis` | Identification et nom local confirmés par le référent pour Bakel. À relier à l'entrée documentaire `tuuro` seulement après vérification : ne pas fusionner les formes sur la seule identité botanique. |
+| `Bambaghé` | `Pterocarpus lucens` | Identification et nom local confirmés par le référent pour Bakel ; usage confirmé : production de charbon de bois. |
+| `yaahé` | `Piliostigma reticulatum` | Identification confirmée par le référent. |
+| `xande` | `Combretum micranthum` | Identification rapportée/confirmée dans le relevé local ; conserver la graphie avec `x`. |
+| `mada`, `madd`, `maad`, `tole` | Liane saba (`Saba senegalensis`) | Le référent précise que ces formes renvoient à la même plante dans son relevé de Bakel. Conserver les quatre formes comme formes distinctes liées par une relation d'équivalence rapportée ; ne pas normaliser leur orthographe. |
+| `Touroumba`, `turunba` | Identification botanique non résolue dans le dossier Bakel | Le référent confirme que ces deux formes sont pareilles/variantes. Un document d'Orkadiéré associe `turunba` à `Calotropis procera`, mais cette donnée régionale ne suffit pas à fixer l'identification pour Bakel. Garder la correspondance botanique en suspens. |
+| `Wayé`, `waayé` | Identification botanique à conserver avec provenance | Le référent confirme que ces deux formes sont pareilles/variantes. Une source d'Orkadiéré les associe à `Mitragyna inermis`, tandis qu'une autre piste documentaire a été rapprochée d'une espèce différente ; ne pas trancher ni généraliser à Bakel sans retour aux sources primaires. |
+
+**Rappel des attestations précédentes :** `gellé` = palmier doum (`Hyphaene thebaica`) et `kayé yité` = rônier (`Borassus aethiopum`) sont deux arbres différents selon le référent. Les formes `mada` et ses variantes ci-dessus remplacent la note antérieure qui indiquait `mada` comme non identifié ; cette ancienne note est désormais obsolète.
+
+## M. Inventaire de la végétation ligneuse du département de Bakel — Kamara (2024)
+
+Malang Kamara, *Caractéristiques des espèces productrices de produits forestiers non ligneux dans le département de Bakel, Sénégal*, mémoire de Master, Université Assane Seck de Ziguinchor, 2024. Le tableau 4, p. 24 du mémoire, énumère 28 espèces ligneuses observées dans l'échantillon de végétation. L'étude porte sur les communes de Gabou (arrondissement de Moudéry), Gathiary et Toumboura (arrondissement de Kéniaba), et remercie les populations de ces communes (pp. 6 et ii).
+
+**Distinction méthodologique à préserver :** le résumé annonce 26 espèces, 20 genres et 10 familles pour l'inventaire des espèces productrices de PFNL (p. vi), tandis que la section 3.1.5 annonce 28 espèces ligneuses, 22 genres et 12 familles pour la végétation ligneuse (p. 23), détaillées dans le tableau 4 (p. 24). Ces nombres ne sont pas contradictoires : ils décrivent deux ensembles/volets d'inventaire différents. Ne pas écrire que le tableau 4 contient 26 espèces.
+
+| Nom scientifique tel qu'imprimé dans le tableau 4 | Nom français usuel de travail | État dans le dossier |
+|---|---|---|
+| `Sclerocarya birrea` | Prunier d'Afrique | Espèce recensée dans l'inventaire ligneux de Bakel ; nom soninké local non établi ici. |
+| `Annona senegalensis` | Anone du Sénégal | Recensée ; nom soninké local non établi. |
+| `Saba senegalensis` | Liane saba | Recensée ; formes locales `mada`, `madd`, `maad`, `tole` rapportées par le référent. |
+| `Borassus aethiopum` | Rônier | Recensé ; `kayé yité` confirmé par le référent. |
+| `Adansonia digitata` | Baobab | Recensé ; `kide` fourni par le référent et attesté par Chastanet. |
+| `Bombax costatum` | Kapokier rouge | Recensé ; nom soninké local non établi. |
+| `Anogeissus leiocarpa` (orthographe du mémoire : `leicarpus`) | Anogeissus | Recensé ; nom soninké local non établi. Conserver la graphie botanique source et signaler la variante/erreur apparente sans la corriger silencieusement. |
+| `Combretum glutinosum` | Kinkéliba des savanes | Recensé ; nom soninké local non établi. |
+| `Combretum micranthum` | Kinkéliba | Recensé ; `xande` est une identification locale rapportée par le référent. |
+| `Guiera senegalensis` | Guiera | Recensé ; `khamé` confirmé par le référent ; garder `tuuro` séparé en attendant vérification linguistique. |
+| `Terminalia macroptera` | Terminalia | Recensé ; nom soninké local non établi. |
+| `Acacia ataxacantha` | Acacia épineux | Recensé ; nom soninké local non établi. |
+| `Acacia nilotica` | Acacia nilotica | Recensé ; ne pas attribuer automatiquement `diabé`, attesté dans le document d'Orkadiéré. |
+| `Acacia senegal` | Gommier blanc | Recensé ; ne pas attribuer automatiquement `dibé`, attesté dans le document d'Orkadiéré. |
+| `Acacia seyal` | Acacia seyal | Recensé ; ne pas attribuer automatiquement `gese`, attesté dans le document d'Orkadiéré. |
+| `Dichrostachys cinerea` | Dichrostachys | Recensé ; nom soninké local non établi. |
+| `Bauhinia rufescens` | Bauhinia | Recensé ; nom soninké local non établi. |
+| `Piliostigma reticulatum` | Piliostigma | Recensé ; `yaahé` confirmé par le référent. |
+| `Piliostigma thonningii` (graphie du mémoire : `tonningui`) | Piliostigma | Recensé ; espèce distincte de `P. reticulatum`, nom local non établi. |
+| `Cordyla pinnata` | Dimb | Recensé ; nom soninké local non établi. |
+| `Pterocarpus erinaceus` | Vène | Recensé ; nom soninké local non établi. |
+| `Pterocarpus lucens` | Pterocarpus lucens | Recensé ; `Bambaghé` confirmé par le référent, avec usage charbon de bois. |
+| `Tamarindus indica` | Tamarinier | Recensé ; `xaralle` reste une équivalence rapportée par Girier à contrôler sur la page imprimée. |
+| `Ziziphus mauritiana` | Jujubier | Recensé ; `fa` attesté par Chastanet, Gajaaga/Gooy, p. 261. |
+| `Gardenia ternifolia` | Gardenia | Recensé ; nom soninké local non établi. |
+| `Sterculia setigera` | Sterculia | Recensé ; nom soninké local non établi. |
+| `Grewia bicolor` | Grewia | Recensé ; nom soninké local non établi. |
+| `Balanites aegyptiaca` | Dattier du désert | Recensé ; `sexenne` attesté par Chastanet, Gajaaga/Gooy, p. 262. |
+
+**Précaution taxonomique :** le tableau du mémoire comporte des graphies scientifiques avec erreurs typographiques/OCR apparentes (par exemple `Sclerocary abirrea`, `Anogeissus leicarpus`, `Combretum glitunosum`, `Piliostigma tonningui`, `Pterocarpus errinaceus`). Le tableau ci-dessus reprend les noms corrigés les plus probables pour faciliter la lecture, tout en signalant explicitement les formes imprimées lorsque la différence est visible. Toute normalisation définitive doit être contrôlée avec une base botanique taxonomique ; la graphie originale du mémoire reste la référence documentaire.
+
+### Résultats de l'étude utiles au dossier
+
+- L'étude combine une enquête auprès de 69 personnes et un inventaire forestier par placettes dans les forêts de terroir des trois communes (résumé, p. vi).
+- Les produits du baobab sont les plus souvent cités comme bénéfiques (43,6 %). Les usages déclarés des PFNL se répartissent entre commercialisation (49,35 %), alimentation (37,66 %), transformation (7,14 %) et pharmacopée (5,85 %) (résumé, p. vi).
+- Le mémoire rapporte des menaces perçues : émondage abusif (37,85 %), feux de brousse (23,14 %), mauvaises techniques d'exploitation (15,26 %), surexploitation (7,2 %) et surpâturage (6,04 %) (résumé, p. vi).
+- L'analyse de la végétation ligneuse indique que `Acacia seyal` est l'espèce la plus représentée dans l'échantillon (40,5 %), suivie de `Ziziphus mauritiana` (23,5 %) et `Acacia senegal` (20,1 %) (section 3.1.5, p. 23).
+- La régénération naturelle rapportée est forte pour `Ziziphus mauritiana` (40 %) et `Acacia seyal` (37 %), mais faible pour `Acacia senegal` (19 %) et `Adansonia digitata` (5 %) (p. 26).
+
+Ces résultats sont des données de l'ensemble de la zone d'étude, pas des attestations linguistiques soninkées. Le mémoire précise que les communautés enquêtées sont plurilingues/pluriethniques ; les noms vernaculaires ne doivent donc pas être inférés à partir des seuls noms scientifiques.
+
+### Référence
+
+- Malang Kamara, *Caractéristiques des espèces productrices de produits forestiers non ligneux dans le département de Bakel, Sénégal*, mémoire de Master, Université Assane Seck de Ziguinchor, année universitaire 2023–2024, soutenu le 9 octobre 2024. PDF : https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2333/kamara_memoire_2024.pdf?isAllowed=y&sequence=1. Voir résumé p. vi, zone d'étude p. 6, végétation ligneuse et tableau 4 pp. 23–24, régénération p. 26.
