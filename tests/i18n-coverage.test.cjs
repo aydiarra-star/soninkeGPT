@@ -21,6 +21,30 @@ function entryFor(fullKey) {
 }
 
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+const normalizeText = (value) => String(value)
+  .replace(/&nbsp;/g, " ")
+  .replace(/&amp;/g, "&")
+  .replace(/&#39;/g, "'")
+  .replace(/&quot;/g, '"')
+  .replace(/ /g, " ")
+  .replace(/ /g, " ")
+  .trim();
+
+// The community menu label is intentionally translated through paired
+// data-community-fr / data-community-en attributes, not the generic catalog.
+// Verify that every French label has a non-empty English counterpart before
+// excluding the French value from the generic visible-text scan below.
+const communityFrench = new Set(
+  [...html.matchAll(/data-community-fr="([^"]+)"/g)].map((match) => normalizeText(match[1]))
+);
+const communityBilingualLabels = [...html.matchAll(/data-community-fr="([^"]+)"[^>]*data-community-en="([^"]+)"/g)];
+const pairedCommunityFrench = new Set(communityBilingualLabels.map(([, french]) => normalizeText(french)));
+assert.deepEqual([...communityFrench].filter((label) => !pairedCommunityFrench.has(label)), [],
+  "every distinct community FR label must have a paired EN label");
+for (const [, french, english] of communityBilingualLabels) {
+  assert.ok(normalizeText(french), "community FR label must not be empty");
+  assert.ok(normalizeText(english), "community EN label must not be empty");
+}
 
 // ── 1. Every data-i18n* hook resolves to a catalog entry ────────────
 const hookRe = /data-i18n(?:-placeholder|-aria-label|-title|-fr)?\s*=\s*"([^"]+)"/g;
@@ -47,6 +71,7 @@ while ((m = textRe.exec(html))) {
   // Skip Soninke / technical fragments and non-catalogued data prompts.
   if (/^[A-Za-zÀ-ÿ0-9 .,'’()\/-]{1,40}$/.test(raw) && !FR_FW.test(raw)) continue;
   const norm = raw.replace(/ /g, " ").replace(/ /g, " ").trim();
+  if (communityFrench.has(norm)) continue;
   const hit = Object.values(catalog.modules).some((entries) =>
     Object.values(entries).some((e) =>
       String(e.fr).replace(/ /g, " ").replace(/ /g, " ").trim() === norm));

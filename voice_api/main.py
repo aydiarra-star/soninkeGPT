@@ -8,15 +8,18 @@ from __future__ import annotations
 
 import os
 import json
+import threading
+import time
 import urllib.parse
 import urllib.request
 import urllib.error
 from io import BytesIO
 from typing import Literal, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
+import psycopg
 from pydantic import BaseModel, Field
 
 APP_NAME = "SoninkeGPT Voice API"
@@ -24,6 +27,28 @@ MAX_AUDIO_BYTES = int(os.getenv("MAX_AUDIO_BYTES", str(20 * 1024 * 1024)))
 MAX_CHAT_MESSAGE_CHARS = int(os.getenv("MAX_CHAT_MESSAGE_CHARS", "4000"))
 MAX_CHAT_HISTORY_MESSAGES = int(os.getenv("MAX_CHAT_HISTORY_MESSAGES", "20"))
 MAX_CORPUS_CONTEXT_CHARS = int(os.getenv("MAX_CORPUS_CONTEXT_CHARS", "12000"))
+CONTRIBUTION_RATE_LIMIT_MAX = max(1, int(os.getenv("CONTRIBUTION_RATE_LIMIT_MAX", "5")))
+CONTRIBUTION_RATE_LIMIT_WINDOW = max(60, int(os.getenv("CONTRIBUTION_RATE_LIMIT_WINDOW", "900")))
+_contribution_attempts: dict[str, list[float]] = {}
+_contribution_rate_lock = threading.Lock()
+
+def _allow_contribution_submission(client_key: str, now: float | None = None) -> bool:
+    """Small per-process abuse guard; no IP address is persisted."""
+    current = time.monotonic() if now is None else now
+    cutoff = current - CONTRIBUTION_RATE_LIMIT_WINDOW
+    with _contribution_rate_lock:
+        if len(_contribution_attempts) > 10000:
+            for key in list(_contribution_attempts)[:5000]:
+                if not _contribution_attempts[key] or _contribution_attempts[key][-1] <= cutoff:
+                    _contribution_attempts.pop(key, None)
+        attempts = [stamp for stamp in _contribution_attempts.get(client_key, []) if stamp > cutoff]
+        if len(attempts) >= CONTRIBUTION_RATE_LIMIT_MAX:
+            _contribution_attempts[client_key] = attempts
+            return False
+        attempts.append(current)
+        _contribution_attempts[client_key] = attempts
+        return True
+
 ALLOWED_ORIGINS = [
     origin.strip().rstrip("/")
     for origin in os.getenv(
@@ -58,6 +83,18 @@ class ChatRequest(BaseModel):
     web_search: bool = False
 
 
+class CommunityContributionRequest(BaseModel):
+    contribution_type: Literal["word", "expression", "sentence", "proverb", "riddle", "correction"]
+    soninke_form: str = Field(min_length=1, max_length=240)
+    meaning: str = Field(default="", max_length=1000)
+    example: str = Field(default="", max_length=1200)
+    region: str = Field(default="", max_length=160)
+    notes: str = Field(default="", max_length=1000)
+    submitted_language: Literal["fr", "en"] = "fr"
+    # Honeypot: real visitors leave this hidden field empty.
+    website: str = Field(default="", max_length=200)
+
+
 @app.get("/")
 def health():
     return {
@@ -73,6 +110,80 @@ def health():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.post("/api/contributions", status_code=202)
+def submit_community_contribution(request: CommunityContributionRequest, http_request: Request):
+    """Store a community suggestion for human review; never modify the official corpus."""
+    if request.website.strip():
+        # Quietly accept bot submissions without persisting them.
+        return {"accepted": True, "status": "received"}
+
+    client_key = http_request.client.host if http_request.client else "unknown"
+    if not _allow_contribution_submission(client_key):
+        raise HTTPException(
+            status_code=429,
+            detail="Trop de propositions envoyées. Réessayez un peu plus tard.",
+        )
+
+    database_url = os.getenv("SONINKEGPT_CONTRIBUTIONS_DATABASE_URL")
+    if not database_url:
+        raise HTTPException(status_code=503, detail="La file de contributions n'est pas encore configurée.")
+
+    soninke_form = request.soninke_form.strip()
+    if not soninke_form:
+        raise HTTPException(status_code=422, detail="La forme soninkée est obligatoire.")
+
+    try:
+        with psycopg.connect(database_url, connect_timeout=5) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT id
+                    FROM community.community_contributions
+                    WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
+                      AND status <> 'rejected'
+                    ORDER BY created_at DESC
+                    LIMIT 1
+                    """,
+                    (soninke_form,),
+                )
+                duplicate = cursor.fetchone()
+                status = "duplicate" if duplicate else "pending"
+                cursor.execute(
+                    """
+                    INSERT INTO community.community_contributions (
+                        contribution_type, soninke_form, meaning, example,
+                        region, notes, submitted_language, status, duplicate_of
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        request.contribution_type,
+                        soninke_form,
+                        request.meaning.strip(),
+                        request.example.strip(),
+                        request.region.strip(),
+                        request.notes.strip(),
+                        request.submitted_language,
+                        status,
+                        duplicate[0] if duplicate else None,
+                    ),
+                )
+    except psycopg.Error as exc:
+        print(f"Community contribution storage error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=503,
+            detail="Impossible d'enregistrer la proposition pour le moment. Réessayez plus tard.",
+        ) from None
+
+    return {
+        "accepted": True,
+        "status": status,
+        "human_review_required": True,
+        "added_to_corpus": False,
+        "audio_modified": False,
+    }
 
 
 @app.post("/api/chat")
