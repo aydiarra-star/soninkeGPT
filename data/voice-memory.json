@@ -46196,6 +46196,12 @@
       "url": "audio/generated/2446539c5312704f6e83175c.wav"
     },
     {
+      "text": "Lemunu Mpai ecolu",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/6a459f286350dff336cb385d.wav"
+    },
+    {
       "text": "lenbe",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -49856,6 +49862,12 @@
       "url": "audio/generated/baa6a5b87a8d0d2627089103.wav"
     },
     {
+      "text": "n tewoyi ten ŋa ŋi",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/cdc0fe782db60a57c1d02574.wav"
+    },
+    {
       "text": "N toron wa mobili direxannen di",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "J'entends le bruit d'un véhicule",
@@ -51098,6 +51110,18 @@
       "url": "audio/generated/50ff9b40cba422a47cdd48f7.wav"
     },
     {
+      "text": "o duguta",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/b435aa8895f391091d70865e.wav"
+    },
+    {
+      "text": "o fay Dakar",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/13e159870153b5362c679cf0.wav"
+    },
+    {
       "text": "O ga da fo be xara lenki, axa na a tanga o do koye riye naxa",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Ce que nous avons appris aujourd'hui, apprenez-le par coeur d'ici la semaine prochaine",
@@ -51156,6 +51180,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Nous n'avons pas pu partir à ce moment-là avant 9h ou bien un peu après 9h",
       "url": "audio/generated/ee446cf67a664f94e6ce79dd.wav"
+    },
+    {
+      "text": "O Moxo gomu",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/52049dab0a4186e0eda38269.wav"
     },
     {
       "text": "O n katta kaane",
@@ -56214,6 +56244,12 @@
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/3517ff7c2bf37916107fc9b3.wav"
+    },
+    {
+      "text": "Suxuba fane debén yaxaru daga hanŋe",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/3f9642ce21a8a3be54f38afa.wav"
     },
     {
       "text": "suxuban salle",
@@ -64542,6 +64578,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "vanner d'une certaine manière",
       "url": "audio/generated/a75fab2c644a6e482038e70b.wav"
+    },
+    {
+      "text": "Yougo xasse",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/26c711b910870259a454da01.wav"
+    },
+    {
+      "text": "Yougo xirisse tewoyi ya",
+      "source": "app.js:PHRASEBOOK",
+      "francais": "",
+      "url": "audio/generated/605b274bbd97913c049861f2.wav"
     },
     {
       "text": "Yoxanna",
