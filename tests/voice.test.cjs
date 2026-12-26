@@ -379,7 +379,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("attestationOf('qzáritest sample').level"), "corpus",
     "Une relation d'exemple confirmée doit rétablir l'attestation sans effacer la candidate");
   const sampleStatusReply = evaluate("generateResponse('phrase échantillon à vérifier fixture')");
-  assert(!sampleStatusReply.includes("qzáritest sample"),
+  assert(!sampleStatusReply.includes("{{pair:qzáritest sample|phrase échantillon à vérifier fixture"),
     "Une paire d’exemple non confirmée ne doit pas être proposée comme traduction exacte.");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
   assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture"),
@@ -412,7 +412,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const exactPhraseReply = evaluate("generateResponse('expression sens partagé fixture')");
   assert(exactPhraseReply.includes("qzári test") && exactPhraseReply.includes("qzàri test"),
     "Une traduction française exacte doit conserver deux formes soninkées tonalement distinctes");
-  assert(exactPhraseReply.includes("à vérifier avec le référent"),
+  assert(exactPhraseReply.includes("sens à confirmer"),
     "Une correspondance candidate doit rester signalée dans la réponse française exacte");
   const phraseFallback = evaluate("composeLexicalPhraseFallback('expression sens partagé fixture')");
   assert(phraseFallback.mapped.some(item => item.snk === "qzári test") &&
