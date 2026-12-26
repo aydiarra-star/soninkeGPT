@@ -4,11 +4,12 @@ from unittest.mock import MagicMock, patch
 import psycopg
 from fastapi.testclient import TestClient
 
-from main import app
+from main import app, _contribution_attempts
 
 
 class CommunityContributionTests(unittest.TestCase):
     def setUp(self):
+        _contribution_attempts.clear()
         self.client = TestClient(app)
 
     @staticmethod
@@ -65,6 +66,17 @@ class CommunityContributionTests(unittest.TestCase):
         insert_params = cursor.execute.call_args_list[1].args[1]
         self.assertEqual(insert_params[7], "duplicate")
         self.assertEqual(insert_params[8], "existing-id")
+
+    def test_rate_limit_blocks_sixth_submission_from_same_client(self):
+        connection, cursor = self.database_mock()
+        cursor.fetchone.return_value = None
+        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}, clear=True), patch(
+            "main.psycopg.connect", return_value=connection
+        ):
+            responses = [self.client.post("/api/contributions", json=self.payload()) for _ in range(6)]
+
+        self.assertTrue(all(response.status_code == 202 for response in responses[:5]))
+        self.assertEqual(responses[5].status_code, 429)
 
     def test_missing_database_configuration_returns_service_unavailable(self):
         with patch.dict("os.environ", {}, clear=True):
