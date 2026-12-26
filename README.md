@@ -39,6 +39,13 @@ flèche verticale, avec le statut d'attestation. Les titres de l'accueil et les
 formes soninké utilisent une fonte éditoriale pour distinguer la langue du texte
 d'interface.
 
+## Groupes lexicaux documentaires
+
+- [KANMU — Ciel, univers, temps, saisons et phénomènes atmosphériques](docs/GROUPES-LEXICAUX-KANMU-JI.md#kanmu--ciel-univers-temps-saisons-et-phénomènes-atmosphériques)
+- [JI — Eau, hydrologie et terres du fleuve](docs/GROUPES-LEXICAUX-KANMU-JI.md#ji--eau-hydrologie-et-terres-du-fleuve)
+
+Ces groupes conservent les recherches et les formes candidates séparément du lexique validé. Ils ne sont pas chargés dans les réponses de production avant validation du référent.
+
 ## Documentation linguistique
 
 - [Contrôle linguistique et statuts d'attestation](docs/LINGUISTIC-QUALITY.md)
