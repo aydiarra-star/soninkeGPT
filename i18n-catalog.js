@@ -1321,6 +1321,12 @@ window.SONINKEGPT_I18N_CATALOG = {
       "use_a_passphrase_of_12_to_256_characters": { fr: "Utilisez une phrase secrète de 12 à 256 caractères.", en: "Use a passphrase of 12 to 256 characters." },
     },
     forms: {
+      "community_suggestion_example_label": { fr: "Exemple d'utilisation et contexte", en: "Usage example and context" },
+      "community_suggestion_intro": { fr: "Proposez un mot, une expression ou un élément de tradition orale.", en: "Suggest a word, expression, or item of oral tradition." },
+      "community_suggestion_local_only_status": { fr: "Phase préparatoire : la proposition sera préparée sur cet appareil, mais ne sera pas encore transmise ni ajoutée au corpus.", en: "Preparation stage: the suggestion will be prepared on this device only. It will not be submitted or added to the corpus." },
+      "community_suggestion_meaning_label": { fr: "Sens ou traduction proposée", en: "Suggested meaning or translation" },
+      "community_suggestion_not_validation": { fr: "Une proposition n'est pas une validation.", en: "A suggestion is not a validation." },
+      "community_suggestion_review_policy": { fr: "Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.", en: "Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio." },
       "close": { fr: "Fermer", en: "Close" },
       "complementary_review_step": { fr: "Étape de revue complémentaire", en: "Complementary review step" },
       "copied": { fr: "Copié", en: "Copied" },
