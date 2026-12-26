@@ -382,8 +382,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!sampleStatusReply.includes("qzáritest sample"),
     "Une paire d’exemple non confirmée ne doit pas être proposée comme traduction exacte.");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(!lexicalSampleReply.includes("qzáritest sample"),
-    "Une recherche lexicale ordinaire ne doit pas présenter un exemple non confirmé comme traduction.");
+  assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture"),
+    "Une recherche lexicale ordinaire ne doit pas présenter une relation de sens non confirmée comme traduction.");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
   assert(phraseSampleReply.includes("Sens à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
