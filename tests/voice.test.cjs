@@ -770,5 +770,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(unknownQuery.sources.length, 0,
     "Une requête inconnue ne doit déclarer aucune source");
 
+  // Une demande ouverte d'enseignement doit sélectionner une forme connue du corpus,
+  // et les diagnostics techniques ne doivent pas être rendus dans la conversation.
+  const teachingContext = evaluate("buildLocalCorpusContext('Nawari').context");
+  assert(teachingContext.toLowerCase().includes("nawari"),
+    "Le corpus local doit retrouver Nawari comme point de départ d'une leçon");
+  assert(teachingContext.toLowerCase().includes("merci"),
+    "Le corpus doit fournir le sens français associé à Nawari");
+  assert(source.includes('teachingRequest ? "Nawari" : message'),
+    "Une demande ouverte d'enseignement doit lancer la récupération sur la forme Nawari");
+  assert(!source.includes("if (payload.warning)"),
+    "Les avertissements techniques ne doivent plus être ajoutés au texte visible");
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();

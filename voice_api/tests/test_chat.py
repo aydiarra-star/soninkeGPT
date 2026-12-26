@@ -34,6 +34,26 @@ class ChatEndpointTests(unittest.TestCase):
             self.assertIn("Je suis SoninkeGPT", system_prompt)
             self.assertIn("toutes les langues", system_prompt)
 
+    def test_teaching_requests_receive_a_concrete_corpus_first_lesson_instruction(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Tu as quoi à m'enseigner ?",
+                    "mode": "general",
+                    "corpus_context": "Soninké: Nawari | Français: Merci | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        prompt = body["messages"][0]["content"]
+        self.assertIn("DEMANDE D'ENSEIGNEMENT", prompt)
+        self.assertIn("Commence immédiatement par une micro-leçon", prompt)
+        self.assertIn("Soninké: Nawari | Français: Merci | Statut: validé", prompt)
+        self.assertIn("N'invente jamais une traduction", prompt)
+
     def test_chat_uses_openai_when_groq_key_is_missing(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test-openai-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response("English answer.")
