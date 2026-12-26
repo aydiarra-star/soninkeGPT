@@ -1980,6 +1980,15 @@ function parseFrenchStructure(text) {
     }
   }
 
+  // Une copule française suivie d'un état ou d'un lieu ne doit pas être
+  // réinterprétée comme un verbe lexical. Sans règle de copule confirmée,
+  // on bloque la composition plutôt que de juxtaposer des mots.
+  const copulaTail = work.match(/(?:^|\\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\\s+(.+)$/i);
+  if (copulaTail && ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1]))) {
+    g.copuleMissing = true;
+    return g;
+  }
+
   // 2. Négation en tête du groupe verbal (« ne/n'/n'a »)
   if (/^(?:ne\s+|n'|n'a\s+)/i.test(work)) {
     g.negation = true;
@@ -2520,7 +2529,7 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return fallbackComposedPhrase(sourceText, "La copule française « être » n'a pas de correspondance autonome confirmée dans le lexique.");
+  if (parsed.copuleMissing) return "La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\\n\\n" + levelNote();
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;
