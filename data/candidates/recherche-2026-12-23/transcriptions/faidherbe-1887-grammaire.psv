@@ -1,0 +1,132 @@
+# Faidherbe, Langues sénégalaises, 1887, « Notions de grammaire sarakholé ou soninké », p. 39-53.
+# Colonnes : rubrique|français|soninké (graphie de 1887)|page|remarque OCR
+pronom|moi|nké|42|
+pronom|toi|anké|42|
+pronom|lui|aké|42|
+pronom|nous|okou|42|
+pronom|vous|akhakou|42|
+pronom|eux|ikhounga|42|
+pluriel|femme / femmes|iakharé / iakharou|42|OCR takharé
+pluriel|case / cases|kompé / kompou|42|
+pluriel|pot en terre / pots en terre|goudia / goudiou|42|OCR joudia au singulier
+pluriel|cheval / chevaux|si / sini|42|OCR sint
+pluriel|tourterelle / tourterelles|bedi / bedini|42|
+pluriel|chaudron / chaudrons|barama / baramani|42|OCR baramanti
+genitif|le cheval du roi|tounka niougo tchi|42|
+genitif|le fusil de Samba|Samba marafa|42|
+genitif|la chanson du griot|niakho mala ntiougué|42|
+pronom_objet|Samba a frappé|Samba da katou|43|
+pronom_objet|Samba m'a frappé|Samba din katou|43|
+pronom_objet|Samba t'a frappé|Samba dan katou|43|
+pronom_objet|Samba l'a frappé|Samba da ké nkatou|43|
+pronom_objet|Samba nous a frappés|Samba do kou nkatou|43|
+pronom_objet|Samba vous a frappés|Samba dakha kou nkatou|43|
+pronom_objet|Samba les a frappés|Samba di katou|43|
+possessif|ma case|nkompé|43|
+possessif|ta case|ankompé|43|
+possessif|sa case|akompé|44|
+possessif|notre case|okompé|44|
+possessif|votre case|akhakompé|44|
+possessif|leur case|ikompé|44|OCR 1kompé
+possessif_pronom|le mien|nkhallé|44|
+possessif_pronom|le tien|ankhallé|44|
+possessif_pronom|le sien|akhallé|44|
+possessif_pronom|le nôtre|okhallé|44|
+possessif_pronom|le vôtre|akhakhallé|44|
+possessif_pronom|le leur|ikhallé|44|
+demonstratif|ce bœuf-ci|ké na|44|OCR sé na
+demonstratif|ce bœuf-là|kéléré na|44|
+demonstratif|ces bœufs-ci|kou nani|44|
+demonstratif|ces bœufs-là|koutourou nani|44|OCR nant
+comparatif|Fathma est maigre|Fathma a khouma|44|
+interrogatif|Qui a frappé cet enfant ?|Kon da ké léminé katou ?|45|ordre des mots rétabli d'après la règle énoncée à la page 46, à contrôler
+interrogatif|Quels hommes sont venus ?|Kan iougou li ?|45|
+interrogatif|Quelle femme est morte cette nuit ?|Kan iakharé inkari ouri ?|45|OCR vouri
+syntaxe_sov|J'ai bu du lait|Nda khatté mmini|46|OCR da
+syntaxe_sov|Mon père aime ma mère|Mpaba aimma moulla|46|
+syntaxe_sov|Demba Ndiay a mangé du couscous|Demba ndiay da fouto gniga|46|
+syntaxe_sov|Le roi me donnera un fusil|Tounka niougo nga marafa kinni nga|46|OCR nisugo, marafu
+avoir|j'ai un cheval|Si nmakha|47|
+avoir|tu as un cheval|Si anmakha|47|
+avoir|il a un cheval|Si amakha|47|
+avoir|nous avons un cheval|Si omakha|47|
+avoir|vous avez un cheval|Si akhamakha|47|
+avoir|ils ont un cheval|Si imakha|47|OCR immakha
+etre_lieu|je suis à Bakel|Nga Bakel|47|
+etre_lieu|tu es à Bakel|Anga Bakel|47|
+etre_lieu|il est à Bakel|Aa Bakel|47|
+etre_lieu|nous sommes à Bakel|Oia Bakel|47|
+etre_lieu|vous êtes à Bakel|Khaia Bakel|47|
+etre_lieu|ils sont à Bakel|Ia Bakel|47|OCR la
+etre_attribut|je suis pêcheur|Louballé ani|46|valeurs de personne à contrôler
+etre_attribut|nous sommes pêcheurs|Louballou iané|47|OCR iané, voir ianoé au passé
+etre_attribut|vous êtes pêcheurs|Louballou ianakhé|47|
+etre_attribut|ils sont pêcheurs|Louballou iani|47|
+passe|j'ai frappé|Nda katou|48|
+passe|tu as frappé|Anda katou|48|
+passe|il a frappé|Ada katou|48|
+passe|nous avons frappé|Oda katou|48|
+passe|vous avez frappé|Akhada katou|48|
+passe|ils ont frappé|Ida katou|48|
+passe|j'ai mangé|Nighé|48|
+passe|tu as mangé|Anighé|48|
+passe|il a mangé|Aïghé|48|
+passe|nous avons mangé|Oighé|48|
+passe|vous avez mangé|Khaighé|48|
+passe|ils ont mangé|Iighé|48|OCR Tighé
+present_futur|je mange ou je mangerai|Nighéné|50|
+present_futur|il mange ou il mangera|A ighéné|50|
+present_futur|nous mangeons ou nous mangerons|O ighéné|50|
+present_futur|vous mangez ou vous mangerez|Akha ighéné|50|
+present_futur|ils mangent ou ils mangeront|I ighéné|50|OCR T'ighéné
+imperatif|frappe|Akatou|50|
+imperatif|frappez|Kha katou|50|
+imperatif|danse|Réghé|50|
+imperatif|dansez|Kha réghé|50|
+imperatif|mange|Ighé|50|
+imperatif|mangez|Kha ighé|50|
+imperatif|aime|Moulla|50|
+imperatif|aimez|Kha moulla|50|
+negation_passe|je n'ai pas frappé|Nma katou|50|
+negation_passe|tu n'as pas frappé|Anma katou|50|
+negation_passe|il n'a pas frappé|Ama katou|50|
+negation_passe|nous n'avons pas frappé|Oma katou|51|
+negation_passe|vous n'avez pas frappé|Akhama katou|51|
+negation_passe|ils n'ont pas frappé|Ima katou|51|
+negation_passe|je n'ai pas écrit|Nma safa|51|
+negation_passe|je n'ai pas dansé|Nma réghé|51|
+negation_present|je n'ai pas aimé|Nta moulla|51|
+negation_present|tu n'as pas aimé|Annta moulla|51|
+negation_present|il n'a pas aimé|Anta moulla|51|
+negation_present|nous n'avons pas aimé|Onta moulla|51|
+negation_present|vous n'avez pas aimé|Akha nta moulla|51|
+negation_present|ils n'ont pas aimé|Inta moulla|51|
+prohibitif|ne frappe pas|Ma kha katou|51|
+prohibitif|ne frappez pas|Kha makha katou|51|
+prohibitif|ne danse pas|Ma kha réghé|51|
+conjonction|Samba et Demba sont stupides|Samba ado Demba a ouakha|52|
+conjonction|Samba est venu et est parti|Samba ri a daga|52|
+conjonction|Je te donnerai ce cheval, mais tu ne le vendras pas|Nga ké si kinnanga kha makha khobo|52|OCR hé
+conjonction|Ma mère veut que je parte demain|Mma iamoulla na ndaga khoumbou|52|OCR iamoullu
+conjonction|Je reste ici jusqu'à ce que tu reviennes|Nga takhounou iré hat anga rini|52|
+adverbe|bien : fais bien cela|Ké dabari siri|52|OCR hé
+adverbe|mal : il a mal fait cela|Ada ké dabari bourou|52|
+adverbe|un peu : emporte un peu de cela|Follémané voutou kédou|52|
+adverbe|jamais : il ne rit jamais|A nta soin abada|52|
+adverbe|longtemps : il a couru longtemps|A dalla ourounou|52|
+adverbe|où|minna|53|
+adverbe|ici|iré|53|OCR tré
+adverbe|là-bas|ké temba|53|
+adverbe|dedans|nokhon|53|
+adverbe|dehors|sella|53|
+adverbe|assez|oacé|53|
+adverbe|après : nous allons manger, après nous partirons|Ona ighé kempallé ona daga|53|
+adverbe|maintenant|sasa|53|
+adverbe|avant-hier|dar mé|53|
+adverbe|hier|dar|53|
+adverbe|hier au soir|ouri|53|
+adverbe|aujourd'hui|lenki|53|
+adverbe|bientôt|fonné sa|53|
+adverbe|demain|khoumbané|53|
+adverbe|après-demain|khoumbané fulla|53|
+adverbe|longtemps|dalla|53|
