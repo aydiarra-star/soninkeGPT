@@ -428,3 +428,61 @@ Conserver :
 - L'article sur le Folo est une source communautaire régionale ; il est utile pour les usages et les formes explicitement données, mais doit rester identifié comme tel.
 - Les formes de poissons ne reçoivent aucune espèce scientifique tant qu'une identification indépendante n'est pas documentée.
 - Toute forme ressemblant à une entrée existante reste distincte jusqu'à preuve explicite de variante ou d'identité.
+
+
+## U. Agriculture du Gajaaga — cultures, terroirs, opérations et outils
+
+Complément tiré de Monique Chastanet, « Cultures et outils agricoles en pays soninke (Gajaaga et Gidimaxa) », Cahiers ORSTOM, série Sciences humaines, vol. XX, nos 3–4, 1984, p. 453–459. La source distingue explicitement le Gajaaga (région de Bakel) du Gidimaxa (région de Sélibaly, Mauritanie). Les formes sont recopiées telles qu'elles apparaissent dans le texte et les tableaux ; les graphies issues de l'OCR doivent être contrôlées sur le fac-similé avant toute normalisation.
+
+### U1. Terroirs, champs et terres cultivables
+
+- `te-zoore` = « grand champ » familial (culture d'hivernage).
+- `salluma` = « champs individuels » ; la source indique aussi l'emploi de `te-xoore` et `salluma` pour les champs d'arachide des femmes. Conserver la forme et son contexte d'emploi.
+- `ji-n-killu` = « chemins de l'eau », terme collectif pour des terres de bas-fonds inondables par les eaux de pluie et de ruissellement.
+- `raqe` et `parawolle` = catégories de terres de bas-fonds mentionnées dans l'étude ; la relation précise entre ces deux termes et `ji-n-killu` doit être conservée telle que décrite, sans les traiter comme synonymes absolus.
+- `xaare` = mare / dépression profonde où l'eau peut séjourner plusieurs semaines ; la source décrit leur culture en riz inondé pendant l'hivernage.
+- `falo` et `kollanga` = termes signalés comme probablement empruntés au pulaar, surtout dans le vocabulaire des terroirs de décrue. À conserver comme termes de contact linguistique, non comme lexique patrimonial soninké confirmé.
+- `ji-n-batte` = « trace de l'eau » et `ji-n-kalle` = « mort par l'eau » ; expressions soninkées données comme équivalents descriptifs du pulaar `waalo`. Ne pas confondre avec des noms de plantes.
+
+### U2. Répartition des cultures et noms de céréales
+
+- `maaro` = riz ; `tiga` = arachide, formes données explicitement dans le tableau des cultures.
+- `suuma` = petit mil anciennement cultivé au Gidimaxa, sur sols sableux ; l'étude indique son recul au profit de variétés hâtives de sorgho en raison de la sécheresse.
+- `feela` et `nyeniko` = variétés hâtives de sorgho citées au Gidimaxa. Les graphies sont à vérifier sur l'image de la page, et leur provenance Gidimaxa doit rester attachée aux formes.
+- Pour le fonio, Chastanet distingue au Gajaaga `binne`, `dara` et `gajane` ; au Gidimaxa et au Xanyaaga, elle donne `binne`, `baqqe` et `garaje`. Ces séries désignent trois types/variétés de fonio avec cycles et caractères différents. `binne` est commun aux deux ensembles dans cette source ; les autres formes restent attachées à leur région et ne doivent pas être fusionnées.
+- `yille n xabiilani` = expression rapportée pour « l'ensemble des céréales cultivées », ou selon le sens de `yille`, les différentes espèces et variétés de sorgho et de petit mil. Le terme `xabiila` sert à classer les végétaux à différents niveaux (famille, genre, espèce ou variété) ; ne pas lui attribuer une taxonomie botanique fixe.
+- Le texte sur l'histoire du sésame au pays soninké, fondé notamment sur un proverbe recueilli dans la région de Bakel, distingue plusieurs espèces cultivées ou de cueillette : *Sesamum indicum*, *Sesamum radiatum*, *Sesamum alatum* et *Ceratotheca sesamoides*. Aucun nom soninké précis de ces espèces n'est établi dans le résumé consulté : ne pas inventer d'équivalence lexicale.
+
+### U3. Opérations agricoles — formes du tableau ORSTOM
+
+Le tableau 3 donne les noms suivants pour les opérations culturales. Les capitales sont celles de la publication ; les formes doivent être vérifiées sur le fac-similé car l'OCR peut altérer les lettres :
+
+- `SAGANDE` = défrichage / préparation des champs.
+- `GOOLIYE` = désherbage en culture d'hivernage.
+- `JALLANDE` = désherbage en culture de décrue.
+- `SANGALLUNDE` = clôturer les champs.
+- `KOBINDE` = labour.
+- `TIFINDE` = semis.
+- `SOXOYE` = sarclage.
+- `DIQUITANDE` = démariage.
+- `LORINDE` = repiquage.
+- `JINGI-KAREYE` = délimiter les champs par des haies mortes d'herbes.
+- `TANGAHDE` = gardiennage (forme publiée, transcription à vérifier).
+- `SANJAANE` = récolte par blocs de culture et par quartiers.
+
+Ne pas assimiler ces formes aux entrées proches d'autres lexiques sans comparaison phonologique. En particulier, `GOOLIYE` est à conserver distinct de `gooli` (défricher) du glossaire communautaire jusqu'à vérification ; les formes peuvent être apparentées, mais la source ne suffit pas à conclure.
+
+### U4. Outils agricoles
+
+- `SAXAADE` = houe à semer / outil servant à faire un trou (pieu plantoir), dans le tableau des houes.
+- `SEWUTA`, `SEWUTA-N-RENNE`, `TIFI-SEWUTA` = noms de houes de semis et de repiquage attribués au Gajaaga ; la publication distingue `SEWUTA-TOORE`.
+- `SOLI` = appellation donnée au Gidimaxa pour l'outil correspondant dans le tableau ; ne pas fusionner avec les formes Gajaaga.
+- `TONGE-KUMA` = houe de sarclo-binage (forme ancienne signalée dans le tableau).
+- `BIFI-GONNE` = appellation Gajaaga d'une houe de sarclo-binage ; `MUSU-DABA` = appellation Gidimaxa correspondante. Conserver la distinction régionale.
+- `KOJA` / `KOJO` : le tableau donne `KOJA` et note explicitement `KOJO` comme forme bambara. Ne pas traiter la forme bambara comme soninké.
+- `jappaade` et `doppaade` sont cités dans le passage comparatif sur des outils du Fuuta Tooro ; l'article précise qu'ils ont probablement été empruntés au milieu haalpulaar, même si leur appellation peut être soninkisée. Les garder comme formes de contact, non comme vocabulaire patrimonial Gajaaga sûr.
+- `tonge` est présenté comme nom générique soninké de la houe à long manche dans la légende comparative des outils ; l'article mentionne aussi son usage pour le sarclage du sorgho et du maïs. La casse et la forme exacte doivent être contrôlées sur le fac-similé.
+
+### U5. Statut documentaire
+
+Cette source est particulièrement pertinente pour le dossier Gajaaga/Bakel, mais certains tableaux regroupent les cultures ou outils du Gajaaga et du Gidimaxa. Chaque entrée doit donc conserver sa région, son rôle agricole, la page/table d'origine et le niveau de certitude de transcription. Les noms français ou scientifiques des cultures ne doivent pas être transformés en noms soninkés. Les formes douteuses de l'OCR restent des transcriptions provisoires et ne doivent pas être intégrées au lexique actif avant vérification de la page scannée et validation linguistique.
