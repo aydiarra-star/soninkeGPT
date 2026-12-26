@@ -4460,14 +4460,14 @@ function openCommunityContributionPanel() {
 
 function syncCommunityContributionLanguage() {
   const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
-  $("#community-contribution-modal [data-community-fr][data-community-en]").forEach((node) => {
+  $$("[data-community-fr][data-community-en]").forEach((node) => {
     node.textContent = node.dataset["community" + (language === "en" ? "En" : "Fr")];
   });
-  $("#community-contribution-modal [data-community-placeholder-fr][data-community-placeholder-en]").forEach((node) => {
+  $$("#community-contribution-modal [data-community-placeholder-fr][data-community-placeholder-en]").forEach((node) => {
     node.placeholder = node.dataset["communityPlaceholder" + (language === "en" ? "En" : "Fr")];
   });
-  const type = $("#community-contribution-type");
-  if (type) type.value = type.value || "Mot";
+  const closeButton = $("#community-contribution-close");
+  if (closeButton) closeButton.setAttribute("aria-label", language === "en" ? closeButton.dataset.communityAriaEn : closeButton.dataset.communityAriaFr);
 }
 
 // Écoute d'un extrait réel de la voix de référence, avec sa traduction.
@@ -5819,6 +5819,7 @@ function initEvents() {
 
   const contributionsButton = $("#contributions-btn");
   if (contributionsButton) contributionsButton.addEventListener("click", openCommunityContributionPanel);
+  syncCommunityContributionLanguage();
   window.SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage);
   const contributionClose = $("#community-contribution-close");
   if (contributionClose) contributionClose.addEventListener("click", closeAllModals);
@@ -5848,11 +5849,11 @@ function initEvents() {
         ["Région / variante", getValue("#community-contribution-region")],
         ["Précisions", getValue("#community-contribution-notes")],
       ];
-      const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\\n") +
-        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\\n") +
+      const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\n") +
+        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
         (language === "en"
-          ? "\\n\\nStatus: draft prepared by the user; not submitted, not validated, and not added to the corpus."
-          : "\\n\\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.");
+          ? "\n\nStatus: draft prepared by the user; not submitted, not validated, and not added to the corpus."
+          : "\n\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.");
       const copied = await copyToClipboard(draft);
       const status = $("#community-contribution-status");
       if (status) status.textContent = copied
