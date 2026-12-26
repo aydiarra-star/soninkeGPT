@@ -698,3 +698,36 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Les formes de légumes et condiments citées en X3 sont des rappels de contrôle documentaire, pas des entrées nouvelles ni des validations locales.
 - Les noms scientifiques du sésame sont des taxons botaniques, pas des mots soninkés.
 - Toutes les données de X restent dans le dossier de recherche. Aucune intégration automatique au lexique actif, au RAG ou à l'application avant validation.
+
+
+### Y. Parties consommées, préparations de cueillette et expressions composées
+
+**Y1. Catégories lexicales des parties végétales**
+- `dere` = « feuilles » dans la description de la cueillette en Gajaaga. Chastanet précise que le terme s'étend aussi à la sauce préparée avec des feuilles, qu'elles proviennent de plantes sauvages ou cultivées. Conserver cette extension sémantique (partie végétale → préparation culinaire) ; ne pas réduire `dere` à un simple nom de feuille.
+- `yitti renme` et `renme` = termes employés pour les fruits ; selon le contexte, ils peuvent désigner la pulpe (`tiye`) ou les graines (`funse`). Ces formes figurent déjà dans V : cette section précise leur fonctionnement sémantique, sans créer de doublons.
+- `funse` = graines de céréales ou de fruits, catégorie à la fois morphologique et fonctionnelle : Chastanet relève que les graines peuvent être transformées en farine.
+- `yelle` = tubercules, notamment ceux du nénuphar (`bude`) et de `jannwa` (Raphionacme brownii). Forme déjà répertoriée en V ; conserver cette précision.
+- La classification de Chastanet distingue quatre catégories : feuilles (`dere`), fruits (`yitti renme` / `renme`), graines (`funse`) et tubercules (`yelle`). Ce système ne doit pas être confondu avec une classification botanique scientifique.
+
+**Y2. Composés documentés**
+- `jaaji funse` = graines de fonio sauvage ; composé explicitement donné par Chastanet. Relier à `jaaje` (fonio sauvage) sans fusionner les formes ni extrapoler à toutes les variétés de fonio.
+- `budi yelle` = tubercules de nénuphar ; composé explicitement donné par Chastanet. Relier au nom de plante `bude`, en conservant exactement la graphie `budi` dans le composé.
+- `budi funse` = graines de nénuphar ; composé explicitement donné par Chastanet. Ne pas le confondre avec `budi yelle`.
+- Ces composés sont des attestations documentaires rapportées dans l'étude sur la cueillette en pays soninké ; leur statut de formes actuelles à Bakel doit rester à confirmer auprès de locuteurs.
+
+**Y3. Modes de préparation et consommation rapportés**
+- Les feuilles utilisées comme condiments peuvent être consommées crues ou bouillies avec du sel, parfois accompagnées d'arachides.
+- Certains fruits de cueillette sont réduits en farine ; la farine ou la pâte permet notamment de préparer une nourriture de substitution en période de pénurie.
+- Les tubercules sont bouillis comme des patates douces.
+- Les feuilles du baobab (`kide`) sont décrites comme utilisées dans la sauce accompagnant la pâte de mil (`suure`), ou séchées et pilées avant d'être mélangées au couscous de mil (`futo`) pour en lier les grains.
+- Les préparations et usages ci-dessus sont des données ethnographiques de Chastanet ; ils ne signifient pas que chaque plante citée soit encore consommée aujourd'hui, ni que les pratiques soient identiques dans tous les villages.
+
+**Y4. Forme du nom du ver-guide : `xinu` / `xina`**
+- Une reproduction du texte de Chastanet transcrit `xinu` pour le ver utilisé dans le récit de recherche du fonio sauvage, tandis qu'une autre transcription de l'extrait et une reprise antérieure dans le dossier donnent `xina`.
+- Conserver `xinu` et `xina` comme deux formes documentaires distinctes tant que la lecture de la page originale et la variation dialectale n'ont pas été vérifiées. Ne pas corriger l'une par l'autre et ne pas les déclarer variantes confirmées.
+- `Xina n Sanba` est rapporté comme nom d'honneur / désignation louangeuse du ver dans le chant de cueillette. Garder la majuscule et l'espacement tels que transcrits dans la source.
+
+**Y5. Limites et statut**
+- Les expressions composées de Y2 sont des unités lexicales documentées, mais elles ne sont pas automatiquement des entrées du lexique actif.
+- Les descriptions culinaires ne fournissent pas à elles seules de nouvelles traductions soninkées pour les patates douces, citrouilles, melons ou haricots ; aucun nom ne doit être inventé à partir des cultures mentionnées dans le dossier Folo.
+- Les formes de Y sont archivées avec leur source et leur contexte. Elles ne sont ni normalisées ni fusionnées automatiquement et ne sont pas intégrées au RAG ou à l'application sans validation.
