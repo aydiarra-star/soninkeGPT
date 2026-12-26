@@ -654,7 +654,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // Si les mots existent, la composition doit aboutir même quand un complément
   // lexical est encore candidat/externe à vérifier (ex. « prière »).
   const prayer = evaluate("generateResponse('Traduis « je vais à la prière » en soninké')");
-  assert(/Phrase soninké composée à partir du lexique/.test(prayer) && /\{\{pair:/.test(prayer),
+  assert(/Proposition à confirmer/.test(prayer) && /\{\{pair:/.test(prayer),
     `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
   assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
     'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
