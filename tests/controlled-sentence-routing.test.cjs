@@ -138,12 +138,26 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     'Un mot anglais isolé non vérifié ne doit jamais être envoyé au LLM distant.');
 
   // Les salutations reconnues ne doivent pas être classées comme mots anglais inconnus.
+  let helloGreetingAnswer = '';
   for (const greeting of ['Hello', 'Bonjour']) {
     const greetingAnswer = await evaluate('generateConversationResponse(' + JSON.stringify(greeting) + ', { messages: [] })');
     assert(/Soninke greetings/.test(greetingAnswer),
       'Une salutation reconnue doit recevoir une réponse locale entièrement anglaise : ' + greeting);
+    if (greeting === 'Hello') helloGreetingAnswer = greetingAnswer;
   }
   assert.equal(remoteCalls, 0, 'Les salutations en interface anglaise ne doivent pas appeler le LLM distant.');
+  assert(helloGreetingAnswer.includes("\n") && !helloGreetingAnswer.includes("\\n"),
+    'La réponse des salutations doit contenir de vrais retours à la ligne, pas les caractères littéraux \\n.');
+
+  // Les formes soninkées exactes doivent rester consultables dans l’interface anglaise.
+  remoteCalls = 0;
+  const sireAnswer = await evaluate('generateConversationResponse("sire", { messages: [] })');
+  assert(/Validated Soninke–English dictionary matches/.test(sireAnswer) && /good/.test(sireAnswer),
+    'La forme soninkée sire doit retrouver uniquement sa glose anglaise explicitement validée.');
+  const dagaAnswer = await evaluate('generateConversationResponse("Daga", { messages: [] })');
+  assert(/Soninke dictionary entry found/.test(dagaAnswer) && /No confirmed English gloss/.test(dagaAnswer),
+    'Une forme soninkée candidate doit être retrouvée sans inventer une glose anglaise.');
+  assert.equal(remoteCalls, 0, 'Les recherches de formes soninkées exactes en interface anglaise doivent rester locales.');
 
   // Les seules gloses anglaises actives sont les deux équivalences validées
   // explicitement dans le registre principal : good et God.
