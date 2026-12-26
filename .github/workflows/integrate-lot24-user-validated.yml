@@ -29,13 +29,13 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh run download 51818262018 --repo "$GITHUB_REPOSITORY" --name soninkegpt-lot24-200-audios-review --dir /tmp/lot24-artifact
-          test -s /tmp/lot24-artifact/voice-memory.json
-          test -s /tmp/lot24-artifact/voice-generation-errors.csv
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17868759514/zip" > /tmp/lot24-artifact.zip
+          unzip -t /tmp/lot24-artifact.zip >/dev/null
+          test -s /tmp/lot24-artifact.zip
       - name: Integrate only the 199 user-confirmed WAVs
         run: |
           python -m py_compile scripts/integrate_lot24_user_validated.py
-          python scripts/integrate_lot24_user_validated.py --artifact /tmp/lot24-artifact/soninkegpt-lot24-200-audios-review.zip --repo-root .
+          python scripts/integrate_lot24_user_validated.py --artifact /tmp/lot24-artifact.zip --repo-root .
       - name: Verify the exact non-destructive change set
         run: |
           python - <<'PY'
