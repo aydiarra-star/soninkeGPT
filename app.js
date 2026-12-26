@@ -357,7 +357,7 @@ function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
     ? String(sample?.french || "Sens à confirmer") + " · sens à confirmer"
-    : String(sample?.french || "Traduction non renseignée");
+    : String(sample?.french || "Sens non renseigné pour le moment.");
   let out = soninkeBlock(sample?.soninke, label, "phrase");
   if (pending) {
     out += "*Sens à confirmer.*\n";
@@ -2429,7 +2429,6 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
     out += "**Sens non trouvé pour** : " + result.missingFrench.join(", ") +
       ". Je préfère ne pas deviner.\n\n";
   }
-  if (extraNote) out += "*Motif : " + extraNote + "*\n\n";
   const audioSegments = extractAvailableAudioSegments(result.mapped.map((x) => x.snk).join(" "));
   if (audioSegments.length) out += "*Vous pouvez écouter séparément : " + audioSegments.map((x) => x.text).join(" · ") + ".*\n\n";
   out += "Pour proposer une phrase naturelle, il me faut un exemple complet ou une règle grammaticale suffisamment claire.\n\n";
@@ -2483,8 +2482,8 @@ function grammarAnswer(sourceText) {
           : phrase.fr;
         out += soninkeBlock(phrase.snk, label, "phrase");
         out += pending
-          ? "*Cette correspondance reste candidate et n'est pas présentée comme une traduction confirmée.*\n"
-          : "*Entrée du répertoire local; cela ne constitue pas à elle seule une validation grammaticale indépendante.*\n";
+          ? "*Sens à confirmer.*\n"
+          : "";
       }
       out += "\n";
     }
@@ -2508,7 +2507,7 @@ function grammarAnswer(sourceText) {
     const guess = parsed.verbWord || "";
     let out = guess
       ? `Je ne peux pas confirmer que « ${guess} » s'emploie comme verbe en soninké.\n\n` +
-        `Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${guess} » au lexique.\n\n`
+        `Il me manque le verbe « ${guess} » pour compléter cette phrase avec précision.\n\n`
        : `Je ne peux pas encore construire cette phrase avec suffisamment de certitude.\n\n`;
     const near = guess ? findSimilarEntries(guess, 4).filter((e) => /verbe/i.test(e.categorie || "")) : [];
     if (near.length) {
@@ -3067,10 +3066,10 @@ function generateResponse(message) {
     const quoted = trimmed.match(/[«"“]([^»"”]+)[»"”]/);
     if (quoted && quoted[1].trim()) return proofreadPhrase(quoted[1].trim());
     return `Indiquez votre phrase entre guillemets, par exemple : « an wouydiom ».\n\n` +
-      `**Méthode de correction**\n` +
-      `- chaque mot est comparé au lexique soninké et aux enregistrements de référence ;\n` +
-      `- un mot inconnu est signalé, jamais remplacé par une invention ;\n` +
-      `- l'ordre grammatical d'une phrase complète doit être validé par un locuteur référent.\n\n` +
+      `**Comment se passe la correction ?**\n` +
+      `- chaque mot est rapproché des mots soninkés connus ;\n` +
+      `- un mot inconnu n'est jamais remplacé au hasard ;\n` +
+      `- pour corriger une phrase entière, il faut aussi vérifier l'ordre naturel des mots.\n\n` +
       levelNote();
   }
 
@@ -3277,7 +3276,7 @@ function proofreadPhrase(phrase) {
   }
   out += `\n`;
   if (unknown.length) {
-    out += `**Formes non vérifiées : ${unknown.map((r) => r.clean).join(", ")}**\n\n`;
+    out += `**Mots à confirmer : ${unknown.map((r) => r.clean).join(", ")}**\n\n`;
     out += `Je préfère ne pas inventer de correction. Ces mots demandent encore une confirmation.\n\n`;
   } else {
     out += `Les mots peuvent être reconnus séparément, mais l’ordre et l’accord de la phrase complète demandent encore une confirmation.\n\n`;
@@ -4582,7 +4581,7 @@ function renderFavorites() {
       return `<div class="favorite-item" data-fav-key="${esc(favoriteKey(f.snk, f.fr))}">
         <div class="favorite-item-main">
           <div class="favorite-item-snk" lang="snk">${esc(f.snk)}</div>
-          <div class="favorite-item-fr">${esc(f.fr || "Traduction non renseignée")}</div>
+          <div class="favorite-item-fr">${esc(f.fr || "Sens non renseigné pour le moment.")}</div>
           <div class="favorite-item-meta">${typeLabel} · ${audio ? "Voix de référence disponible" : "Audio de référence à enregistrer"}</div>
         </div>
         <div class="favorite-item-actions">
