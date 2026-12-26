@@ -19,7 +19,7 @@ const sandbox = {
 };
 
 vm.createContext(sandbox);
-vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
