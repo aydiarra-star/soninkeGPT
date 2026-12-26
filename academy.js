@@ -21,16 +21,16 @@
       units: [
         "Découvrir les cinq voyelles et les vingt-et-une consonnes de l’alphabet de référence",
         "Distinguer les graphèmes ɲ et ŋ et connaître la notation ñ lorsqu’elle est utilisée",
-        "Lire des syllabes et des formes attestées en respectant les voyelles longues et les consonnes doubles",
+        "Lire les syllabes en respectant les voyelles longues et les consonnes doubles",
         "Reconnaître les nombres documentés et leurs formes principales, sans évaluer le zéro à confirmer",
         "Découvrir les premières situations de communication à partir des formulations réellement validées",
         "Réviser les leçons, vérifier les acquis et identifier les points à retravailler"
       ],
       skills: [
         "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
-        "Lire des formes du corpus sans confondre les variantes ni généraliser les correspondances",
+        "Lire les mots confirmés et reconnaître leurs variantes documentées",
         "Associer les valeurs numériques aux formes principales évaluables",
-        "Comprendre les premières expressions et formulations uniquement lorsqu’elles sont attestées"
+        "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances."
       ],
       entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
       completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
@@ -47,13 +47,13 @@
         "Révision de la lecture, de la prononciation et de l’orthographe",
         "Vocabulaire de la vie quotidienne organisé par thèmes",
         "Décrire les personnes, les objets et les lieux",
-        "Exprimer des actions et construire des phrases simples",
-        "Poser des questions et répondre dans des échanges courts",
-        "Comprendre de courts dialogues et textes adaptés"
+        "Reconnaître et réutiliser des phrases simples à partir de modèles confirmés",
+        "Comprendre des questions et réponses lorsque des modèles complets sont confirmés",
+        "Comprendre des dialogues et textes courts validés"
       ],
       skills: [
         "Retrouver une forme connue à partir de son sens et inversement",
-        "Comprendre des phrases simples construites avec des formes attestées",
+        "Comprendre des phrases simples et reconnaître les mots qui les composent",
         "Participer à un échange familier à partir de modèles validés",
         "Lire un court texte en repérant les mots déjà étudiés"
       ],
@@ -73,7 +73,7 @@
         "Temps, aspect et repères temporels à partir d’exemples vérifiés",
         "Négation, interrogation et possession en contexte",
         "Relations entre les mots et organisation de l’information",
-        "Raconter une expérience avec des phrases attestées",
+        "Préparer un récit guidé à partir de phrases et modèles confirmés",
         "Compréhension de textes et d’échanges plus longs"
       ],
       skills: [
@@ -83,7 +83,7 @@
         "Produire un court récit en s’appuyant sur des modèles vérifiés"
       ],
       entry: "Maîtriser les bases lexicales et les structures simples avant d’aborder les contrastes grammaticaux.",
-      completion: "Valider la compréhension de textes, l’analyse de structures attestées et la production guidée d’un récit cohérent.",
+      completion: "Comprendre les textes validés, analyser les phrases documentées et construire un récit guidé à partir de modèles confirmés.",
       successCriteria: [
         "Obtenir au moins 80 % aux évaluations lexicales et de compréhension effectivement disponibles.",
         "Repérer correctement les structures grammaticales uniquement lorsqu’elles sont documentées et enseignées.",
@@ -1093,7 +1093,7 @@
     const { done, total } = globalThis.SoninkeAcademyCore.getProgressSummary(lessons, progress.completed);
     const label = $("#academy-progress-label");
     const bar = $("#academy-progress-bar");
-    if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Corpus en cours de chargement";
+    if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Préparation des leçons…";
     if (bar) bar.style.width = total ? `${Math.min(100, done / total * 100)}%` : "0%";
   }
 
@@ -1294,7 +1294,7 @@
       const audioStatus = available ? audioLabel : coverage === "a-verifier" ? "Audio à vérifier" : "Sans enregistrement";
       return `<article class="academy-lesson${done ? " done" : ""}">
         <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
-        <p>${esc(item.french)} · ${esc(item.category)} · ${audioStatus}</p></div>
+        <p class="academy-lesson-meaning">${esc(item.french)}</p><span class="academy-lesson-category">${esc(item.category)}</span><span class="academy-lesson-audio-status">${audioStatus}</span></div>
         <div class="academy-lesson-actions">
           <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
           <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
@@ -1387,7 +1387,7 @@
       const activity = globalThis.SoninkeAcademyCore.createActivity(item, type, [item.french, ...pool], audioState(item.form, item.french));
       if (!activity || activity.options.length < 2) {
         // Ne jamais transformer silencieusement un QCM en question à choix unique.
-        host.innerHTML = '<p class="setting-info">QCM indisponible : le corpus ne fournit pas deux traductions distinctes pour cette question.</p>';
+        host.innerHTML = '<p class="setting-info">Cet exercice n’est pas disponible pour le moment : il manque deux réponses suffisamment distinctes.</p>';
         answered = true;
         $("#academy-quiz-next").disabled = false;
         return;
@@ -1419,7 +1419,7 @@
     host.querySelectorAll("button, input").forEach(control => { control.disabled = true; });
     $("#academy-quiz-feedback").textContent = correct
       ? "Bonne réponse. Continue ainsi !"
-      : `Pas encore. La réponse du corpus est : ${type === "translate" ? item.french : item.form}`;
+      : `Pas encore. La bonne réponse est : ${type === "translate" ? item.french : item.form}`;
     $("#academy-quiz-next").disabled = false;
     saveProgress();
   }
