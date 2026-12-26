@@ -126,7 +126,18 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   }
 
   assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
-  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN.');
+
+  // Un mot anglais isolé sans glose anglaise explicitement validée ne doit
+  // jamais être traduit par le service distant (ex. « Tomorrow »).
+  remoteCalls = 0;
+  sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'en';
+  const tomorrowAnswer = await evaluate('generateConversationResponse("Tomorrow", { messages: [] })');
+  assert(/No confirmed English–Soninke dictionary entry/i.test(tomorrowAnswer),
+    '« Tomorrow » doit rester sans traduction tant qu’aucune glose anglaise n’est validée.');
+  assert.equal(remoteCalls, 0,
+    'Un mot anglais isolé non vérifié ne doit jamais être envoyé au LLM distant.');
+
+  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN, plus strict English single-word abstention.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
