@@ -72,6 +72,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 1,
     "Les cartes déjà balisées ne doivent pas recevoir de bouton audio en double");
 
+  const wordCardHtml = evaluate("renderSoninkePair('daga', 'partir', 'mot')");
+  assert(wordCardHtml.includes('class="response-audio-player"'),
+    "Une carte de mot avec WAV exact doit afficher un lecteur audio natif");
+  assert(wordCardHtml.includes('src="audio/daga.wav"'),
+    "Le lecteur doit pointer vers l'enregistrement exact du mot");
+  const phraseCardHtml = evaluate("renderSoninkePair('daga goli', 'travailler en partant', 'phrase')");
+  assert(!phraseCardHtml.includes('class="response-audio-player"'),
+    "Une phrase sans WAV dédié ne doit pas afficher à tort le lecteur d'un seul mot");
+
   // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
   const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
   assert(lessonHtml.includes('class="lesson-card"'), 'Une réponse structurée en leçon doit devenir une carte pédagogique');
