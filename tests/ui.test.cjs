@@ -582,3 +582,24 @@ assert.ok(js.includes('Afficher les ${nextCount} enregistrements suivants'),
   'Le lecteur doit proposer une commande pour afficher la page suivante');
 assert.match(js, /dictAudioDisplayLimit \+= MAX_DISPLAY/,
   'La pagination doit permettre de parcourir tous les enregistrements sans plafond de 100');
+
+
+// 8. Contribution linguistique communautaire : entrée de menu, panneau accessible
+// et aucune fausse confirmation d'envoi ou d'intégration au corpus.
+const contributionButton = extractElementById(html, 'contributions-btn');
+const contributionModal = extractElementById(html, 'community-contribution-modal');
+assert(contributionButton && contributionButton.includes('data-open-panel="community-contribution-modal"'),
+  'Le menu doit ouvrir le panneau de contribution linguistique');
+assert(contributionModal && contributionModal.includes('community-contribution-form'),
+  'Le panneau doit proposer un formulaire de contribution');
+assert(contributionModal.includes("Rien n'est ajouté automatiquement au corpus") && contributionModal.includes('ni aux audios validés'),
+  'Le panneau doit expliquer que les propositions ne sont pas intégrées automatiquement');
+assert(js.includes('openCommunityContributionPanel'),
+  'Le bouton de contribution doit avoir un gestionnaire d’ouverture');
+assert(contributionModal.includes('data-community-en="Community language contributions"') &&
+  contributionModal.includes('data-community-en="Suggested Soninke form"'),
+  'Le panneau doit proposer une interface anglaise complète');
+assert(js.includes('SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage)'),
+  'Le panneau et son entrée de menu doivent suivre le changement FR/EN');
+assert(js.includes('non transmis, non validé et non intégré au corpus'),
+  'La préparation locale ne doit jamais être présentée comme un envoi ou une validation');

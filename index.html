@@ -52,6 +52,10 @@
         <span class="sidebar-action-label" data-i18n="navigation.dictionary">Lexique Audio</span>
         <span class="badge" id="lexicon-count">—</span>
       </button>
+      <button type="button" class="sidebar-action" id="contributions-btn" data-open-panel="community-contribution-modal" aria-controls="community-contribution-modal" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+        <span class="sidebar-action-label" data-community-fr="Contribution linguistique" data-community-en="Community contributions">Contribution linguistique</span>
+      </button>
       <button type="button" class="sidebar-action" id="favorites-btn" data-open-panel="favorites-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
         <span class="sidebar-action-label" data-i18n="navigation.favorites">Favoris</span>
@@ -516,6 +520,51 @@
   </div>
 </div>
 
+
+<!-- Contribution linguistique communautaire : propositions isolées du corpus officiel -->
+<div class="modal-overlay" id="community-contribution-modal" aria-hidden="true">
+  <div class="modal modal-wide community-contribution-modal" role="dialog" aria-modal="true" aria-labelledby="community-contribution-title" tabindex="-1">
+    <div class="modal-header">
+      <div>
+        <h3 id="community-contribution-title" data-community-fr="Contribution linguistique communautaire" data-community-en="Community language contributions">Contribution linguistique communautaire</h3>
+        <p class="setting-info" data-community-fr="Proposez un mot, une expression ou un élément de tradition orale." data-community-en="Suggest a word, expression, or item of oral tradition.">Proposez un mot, une expression ou un élément de tradition orale.</p>
+      </div>
+      <button type="button" class="modal-close" id="community-contribution-close" aria-label="Fermer" data-community-aria-fr="Fermer" data-community-aria-en="Close">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body community-contribution-body">
+      <div class="community-contribution-notice" role="note">
+        <strong data-community-fr="Une proposition n'est pas une validation." data-community-en="A suggestion is not a validation.">Une proposition n'est pas une validation.</strong>
+        <p data-community-fr="Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés." data-community-en="Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio.">Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.</p>
+      </div>
+      <form id="community-contribution-form" class="community-contribution-form">
+        <input id="community-contribution-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" maxlength="200">
+        <label for="community-contribution-type" data-community-fr="Type de contribution" data-community-en="Contribution type">Type de contribution</label>
+        <select id="community-contribution-type" required>
+          <option value="Mot" data-community-fr="Mot" data-community-en="Word">Mot</option>
+          <option value="Expression" data-community-fr="Expression" data-community-en="Expression">Expression</option>
+          <option value="Phrase" data-community-fr="Phrase / exemple" data-community-en="Sentence / example">Phrase / exemple</option>
+          <option value="Proverbe" data-community-fr="Proverbe" data-community-en="Proverb">Proverbe</option>
+          <option value="Devinette" data-community-fr="Devinette" data-community-en="Riddle">Devinette</option>
+          <option value="Correction" data-community-fr="Correction / variante" data-community-en="Correction / variant">Correction / variante</option>
+        </select>
+        <label for="community-contribution-form-value" data-community-fr="Forme soninkée proposée" data-community-en="Suggested Soninke form">Forme soninkée proposée</label>
+        <input id="community-contribution-form-value" name="soninke" maxlength="240" required autocomplete="off" placeholder="Écrivez la forme en soninké" data-community-placeholder-fr="Écrivez la forme en soninké" data-community-placeholder-en="Enter the Soninke form">
+        <label for="community-contribution-meaning" data-community-fr="Sens ou traduction proposée" data-community-en="Suggested meaning or translation">Sens ou traduction proposée</label>
+        <textarea id="community-contribution-meaning" name="meaning" maxlength="1000" rows="3" placeholder="En français ou en anglais" data-community-placeholder-fr="En français ou en anglais" data-community-placeholder-en="In French or English"></textarea>
+        <label for="community-contribution-example" data-community-fr="Exemple d'utilisation et contexte" data-community-en="Usage example and context">Exemple d'utilisation et contexte</label>
+        <textarea id="community-contribution-example" name="example" maxlength="1200" rows="3" placeholder="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-fr="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-en="In which sentence or situation is this form used?"></textarea>
+        <label for="community-contribution-region" data-community-fr="Région / variante (facultatif)" data-community-en="Region / variant (optional)">Région / variante (facultatif)</label>
+        <input id="community-contribution-region" name="region" maxlength="160" autocomplete="off" placeholder="Village, région ou pays si connu" data-community-placeholder-fr="Village, région ou pays si connu" data-community-placeholder-en="Village, region or country, if known">
+        <label for="community-contribution-notes" data-community-fr="Précisions (facultatif)" data-community-en="Additional notes (optional)">Précisions (facultatif)</label>
+        <textarea id="community-contribution-notes" name="notes" maxlength="1000" rows="2" placeholder="Prononciation, variante, remarque grammaticale…" data-community-placeholder-fr="Prononciation, variante, remarque grammaticale…" data-community-placeholder-en="Pronunciation, variant, grammatical note…"></textarea>
+        <button type="submit" class="btn-primary" data-community-fr="Envoyer ma proposition" data-community-en="Submit my suggestion">Envoyer ma proposition</button>
+        <p id="community-contribution-status" class="setting-info" aria-live="polite" data-community-fr="Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios." data-community-en="Your suggestion will be sent to the community review queue. It will not be added automatically to the corpus or audio.">Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios.</p>
+      </form>
+    </div>
+  </div>
+</div>
 
 <!-- Onglet 4 : Paramètres -->
 <div class="modal-overlay" id="settings-modal">
