@@ -96,7 +96,11 @@
       "Sens à comparer": "Compare meanings",
       "Cette correspondance reste à confirmer avant toute traduction.": "This match still needs confirmation before any translation.",
       "Sens non établi": "Meaning not established",
-      "Plusieurs formulations possibles": "Several possible formulations"
+      "Plusieurs formulations possibles": "Several possible formulations",
+      "Mots associés": "Associated words",
+      "Expressions proches": "Related expressions",
+      "Exemples d'utilisation": "Usage examples",
+      "Sens non renseigné pour le moment.": "Meaning not provided yet."
     },
     "academy": {
       "Réviser mes erreurs": "Review my mistakes",
