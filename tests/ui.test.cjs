@@ -376,7 +376,7 @@ assert(academyScript.includes('button.focus()'),
   'La fermeture de l’Académie doit rendre le focus au bouton déclencheur');
 assert(html.includes('aria-labelledby="academy-title" tabindex="-1"'),
   'La boîte de dialogue Académie doit être focalisable programmatiquement');
-assert(html.includes('src="app.js?v=20261223-english-lexicon-1"'),
+assert(html.includes('src="app.js?v=20261226-pedagogical-cards-1"'),
   'Le cache du script principal doit être renouvelé après le correctif de démarrage mobile');
 assert(css.includes('.academy-pagination .setting-info { flex:1 1 100%; order:-1; }'),
   'Sur mobile, le libellé de pagination doit occuper sa propre ligne');
@@ -590,7 +590,7 @@ const academyMainScript = academyScriptSources.map(src => src.match(/(?:^|\/)aca
 const academyPracticeScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy-practice\.js\?v=([^&"]+)/)).find(Boolean);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
-assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
+assert.equal(academyMainScript[1], '20261226-pedagogical-cards-1',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
