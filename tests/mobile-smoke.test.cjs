@@ -138,6 +138,31 @@ const assert = require("node:assert/strict");
     const languageTarget = await languageControl.boundingBox();
     assert(languageTarget && languageTarget.height >= 44, "Language selector touch target must be at least 44px high");
     assert(languageTarget.width >= 56, "Language selector touch target must be at least 56px wide");
+    await languageSelect.focus();
+    const focusStyle = await languageControl.evaluate(el => ({
+      outlineStyle: getComputedStyle(el).outlineStyle,
+      outlineWidth: getComputedStyle(el).outlineWidth,
+    }));
+    assert.notEqual(focusStyle.outlineStyle, "none", "Keyboard focus must be visible on the language selector");
+    assert(Number.parseFloat(focusStyle.outlineWidth) >= 2, "Keyboard focus outline must be at least 2px");
+
+    // Narrow portrait and landscape layouts must keep the selector and app in-frame.
+    await page.setViewportSize({ width: 320, height: 740 });
+    const narrowFrame = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+      selector: (() => { const r = document.querySelector(".response-language-control").getBoundingClientRect(); return { width: r.width, height: r.height }; })(),
+    }));
+    assert(narrowFrame.documentWidth <= narrowFrame.viewportWidth + 1, "320px mobile layout must not overflow horizontally");
+    assert(narrowFrame.selector.width >= 56 && narrowFrame.selector.height >= 44, "Selector touch target must remain accessible at 320px");
+    await page.setViewportSize({ width: 844, height: 390 });
+    const landscapeFrame = await page.evaluate(() => ({
+      documentWidth: document.documentElement.scrollWidth,
+      viewportWidth: window.innerWidth,
+    }));
+    assert(landscapeFrame.documentWidth <= landscapeFrame.viewportWidth + 1, "Landscape layout must not overflow horizontally");
+    await page.setViewportSize({ width: 390, height: 844 });
+
     await languageSelect.tap();
     await languageSelect.selectOption("en");
     await page.waitForFunction(() => document.documentElement.lang === "en", null, { timeout: 5000 });
