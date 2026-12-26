@@ -38,6 +38,11 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert(!declarative.includes('{{pair:N yi rini goli kumbene|'), 'Ne pas utiliser la seconde paire comme traduction de « Demain je travaille ».');
   assert(!declarative.includes('{{pair:Kumbene n goli|'), 'Ne pas utiliser la première paire comme traduction de « Demain je travaille ».');
 
+  const punctuatedDeclarative = evaluate('grammarAnswer("Demain, je travaille.")');
+  assert(/Ces deux formulations ne sont pas interchangeables/.test(punctuatedDeclarative), 'La virgule et la ponctuation finale ne doivent pas contourner le garde-fou.');
+  assert(!punctuatedDeclarative.includes('{{pair:N yi rini goli kumbene|'), 'Ne pas réutiliser la seconde paire avec une virgule.');
+  assert(!punctuatedDeclarative.includes('{{pair:Kumbene n goli|'), 'Ne pas réutiliser la première paire avec une virgule.');
+
   console.log('Referent-confirmed temporal sentence pairs passed.');
 })().catch(error => {
   console.error(error);
