@@ -947,6 +947,15 @@ svg { display: block; flex-shrink: 0; }
   overflow-wrap: anywhere;
 }
 
+/* Cartes pédagogiques du chat : lisibles sur téléphone et sans Markdown brut. */
+.lesson-card { display:grid; gap:10px; margin:12px 0; padding:16px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface-raised); box-shadow:var(--shadow-sm); }
+.lesson-card-title { margin:0 0 2px; padding-bottom:10px; border-bottom:1px solid var(--line); color:var(--text); font-size:17px; line-height:1.35; }
+.lesson-section-title { margin:8px 0 0; color:var(--primary-ink); font-size:13px; font-weight:750; line-height:1.4; }
+.lesson-card .soninke-pair { margin:2px 0 6px; }
+.soninke-pair-unverified { border-left-color:var(--line-strong); background:var(--surface-soft); }
+.soninke-pair-unverified strong { display:block; color:var(--text-muted); }
+.soninke-pair-unverified p { margin:4px 0 0; color:var(--text-muted); font-size:12px; }
+
 .message-text p { margin-bottom: 10px; }
 .message-text p:last-child { margin-bottom: 0; }
 .message-text strong { font-weight: 650; }
@@ -2436,6 +2445,10 @@ svg { display: block; flex-shrink: 0; }
 .academy-curriculum-detail li { padding:5px 0; }
 .academy-curriculum-detail .academy-lesson-actions { margin-top:5px; flex-wrap:wrap; }
 @media (max-width:560px) {
+  .lesson-card { gap:8px; margin:9px 0; padding:12px; border-radius:var(--radius-md); }
+  .lesson-card-title { font-size:16px; }
+  .lesson-section-title { margin-top:6px; font-size:12.5px; }
+
   .academy-curriculum-choice { align-items:flex-start; flex-direction:column; gap:4px; }
 }
 

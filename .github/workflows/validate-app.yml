@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ui/lesson-cards-identity-corpus-guard-2026-12-26
     paths:
       - "app.js"
       - "ui-language.js"
@@ -179,7 +180,7 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout main
+      - name: Checkout pull request revision
         uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -287,10 +288,12 @@ jobs:
           # The Academy browser test launches Playwright's own Chromium binary,
           # which is not provided by the system Chrome installation above.
           npx playwright install chromium
+          npx playwright install webkit --with-deps
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
           node tests/mobile-smoke.test.cjs
+          BROWSER_ENGINE=webkit node tests/mobile-smoke.test.cjs
           node tests/academy.browser.test.cjs
           node tests/an-dutu-restore-browser.test.cjs
 

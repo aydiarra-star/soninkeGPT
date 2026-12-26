@@ -1,4 +1,4 @@
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 
 (async () => {
@@ -9,9 +9,11 @@ const assert = require("node:assert/strict");
       error => { clearTimeout(timer); reject(error); },
     );
   });
-  console.log("mobile-smoke: launching Chromium");
-  const browser = await withTimeout(chromium.launch({ headless: true, ...(process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, "Chromium launch");
-  console.log("mobile-smoke: Chromium launched");
+  const engine = process.env.BROWSER_ENGINE === "webkit" ? webkit : chromium;
+  const engineName = process.env.BROWSER_ENGINE === "webkit" ? "WebKit" : "Chromium";
+  console.log(`mobile-smoke: launching ${engineName}`);
+  const browser = await withTimeout(engine.launch({ headless: true, ...(engine === chromium && process.env.CHROME_BIN ? { executablePath: process.env.CHROME_BIN } : {}) }), 60000, `${engineName} launch`);
+  console.log(`mobile-smoke: ${engineName} launched`);
   const page = await withTimeout(browser.newPage({
     viewport: { width: 390, height: 844 },
     deviceScaleFactor: 2,
@@ -113,6 +115,91 @@ const assert = require("node:assert/strict");
     }
     await page.locator("#message-input").fill("test tactile");
     assert.equal(await page.locator("#message-input").inputValue(), "test tactile");
+
+    // Render a real SoninkeGPT lesson card in the mobile viewport and verify
+    // the French/soninke pair, clean headings and absence of horizontal overflow.
+    const lessonCardMetrics = await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.className = "message-text";
+      fixture.style.cssText = "position:fixed;inset:0 auto auto 0;width:100vw;max-width:100vw;z-index:99999;background:transparent;";
+      fixture.innerHTML = renderMarkdown([
+        "## Leçon 1 : Exprimer son intention",
+        "",
+        "🇸🇳 N ga moula na Soninkanxannen xara",
+        "🔊 Écouter la prononciation",
+        "🇫🇷 Je veux apprendre la langue soninké.",
+        "",
+        "## 📖 Comprendre la phrase",
+        "Une phrase fournie et confirmée par le référent.",
+        "",
+        "## 🎯 S’entraîner",
+        "Répète la phrase."
+      ].join("\n"));
+      document.body.appendChild(fixture);
+      const card = fixture.querySelector(".lesson-card");
+      const rect = card?.getBoundingClientRect();
+      const pair = card?.querySelector(".soninke-pair");
+      const metrics = {
+        exists: Boolean(card),
+        title: card?.querySelector(".lesson-card-title")?.textContent.trim() || "",
+        rawMarkdown: card?.textContent.includes("##") || false,
+        soninke: pair?.querySelector(".pair-snk")?.textContent.trim() || "",
+        french: pair?.querySelector(".pair-fr")?.textContent.trim() || "",
+        cardWidth: rect?.width || 0,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth
+      };
+      fixture.remove();
+      return metrics;
+    });
+    assert.equal(lessonCardMetrics.exists, true, "A lesson response must render as a pedagogical card");
+    assert.match(lessonCardMetrics.title, /Leçon 1 : Exprimer son intention/);
+    assert.equal(lessonCardMetrics.rawMarkdown, false, "Markdown heading markers must never be visible");
+    assert.match(lessonCardMetrics.soninke, /N ga moula na Soninkanxannen xara/);
+    assert.match(lessonCardMetrics.french, /Je veux apprendre la langue soninké/);
+    assert(lessonCardMetrics.cardWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must fit the mobile viewport");
+    assert(lessonCardMetrics.documentWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must not introduce horizontal page overflow");
+
+    // Re-check the same lesson layout at a desktop viewport, then restore mobile
+    // dimensions for the remaining touch-navigation checks.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopCardMetrics = await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.className = "message-text";
+      fixture.style.cssText = "position:fixed;inset:0 auto auto 0;width:100vw;max-width:100vw;z-index:99999;background:transparent;";
+      fixture.innerHTML = renderMarkdown([
+        "## Leçon 1 : Exprimer son intention",
+        "",
+        "🇸🇳 N ga moula na Soninkanxannen xara",
+        "🔊 Écouter la prononciation",
+        "🇫🇷 Je veux apprendre la langue soninké.",
+        "",
+        "## 📖 Comprendre la phrase",
+        "Une phrase fournie et confirmée par le référent.",
+        "",
+        "## 🎯 S’entraîner",
+        "Répète la phrase."
+      ].join("\n"));
+      document.body.appendChild(fixture);
+      const card = fixture.querySelector(".lesson-card");
+      const rect = card?.getBoundingClientRect();
+      const metrics = {
+        exists: Boolean(card),
+        title: card?.querySelector(".lesson-card-title")?.textContent.trim() || "",
+        rawMarkdown: card?.textContent.includes("##") || false,
+        cardWidth: rect?.width || 0,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth
+      };
+      fixture.remove();
+      return metrics;
+    });
+    assert.equal(desktopCardMetrics.exists, true, "The lesson card must also render on desktop");
+    assert.match(desktopCardMetrics.title, /Leçon 1 : Exprimer son intention/);
+    assert.equal(desktopCardMetrics.rawMarkdown, false, "Desktop headings must not expose Markdown markers");
+    assert(desktopCardMetrics.cardWidth <= desktopCardMetrics.viewportWidth + 1, "The desktop lesson card must fit its viewport");
+    assert(desktopCardMetrics.documentWidth <= desktopCardMetrics.viewportWidth + 1, "The desktop lesson card must not introduce horizontal overflow");
+    await page.setViewportSize({ width: 390, height: 844 });
 
     // Focused mobile controls must not trigger iOS Safari's automatic page zoom.
     const mobileFrame = await page.evaluate(() => ({
@@ -250,7 +337,7 @@ const assert = require("node:assert/strict");
 
     assert.deepEqual(pageErrors, [], "No uncaught JavaScript errors should occur during mobile navigation");
     assert.deepEqual(failedRequests, [], "No required page requests should fail");
-    console.log("Mobile browser smoke tests passed: input, menu, Academy, voice, dictionary, favorites, settings and language hot switch.");
+    console.log(`${engineName} mobile browser smoke tests passed: lesson cards, input, menu, Academy, voice, dictionary, favorites, settings and language hot switch.`);
   } finally {
     // A renderer stuck in a long synchronous task can also make browser.close()
     // wait forever. Bound cleanup so CI reports the original startup failure.

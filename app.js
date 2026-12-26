@@ -216,7 +216,7 @@ const PHRASEBOOK = [
 const ATTESTATION = {
   referent: { rank: 4, label: "Attesté · référent", cls: "is-attested" },
   corpus: { rank: 3, label: "Attesté · corpus", cls: "is-attested" },
-  composed: { rank: 3, label: "Composé · lexique attesté", cls: "is-attested" },
+  composed: { rank: 1, label: "Hypothèse de composition · non validée", cls: "is-review" },
   review: { rank: 2, label: "À vérifier", cls: "is-review" },
   reference: { rank: 3, label: "Voix de référence", cls: "is-attested" },
   unknown: { rank: 0, label: "Non attesté dans le corpus", cls: "is-unknown" },
@@ -412,7 +412,12 @@ function attestationOf(form) {
   const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
   const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
   if (confirmedPhrase) {
-    return { level: "corpus", ...ATTESTATION.corpus, phrase: confirmedPhrase, audio: findAudioInfo(form) };
+    // La validation humaine est strictement limitée à la phrase explicitement confirmée.
+    // Les autres notes « fournie par le référent » ne valent pas validation globale.
+    const phraseLevel = normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
+      ? "referent"
+      : "corpus";
+    return { level: phraseLevel, ...ATTESTATION[phraseLevel], phrase: confirmedPhrase, audio: findAudioInfo(form) };
   }
   const pendingPhrase = phraseMatches[0] || null;
 
@@ -3010,7 +3015,7 @@ function generateResponse(message) {
 
   // 5. Présentation / identité
   if (/(qui es[- ]tu|qui [êe]tes[- ]vous|tu es qui|c'est quoi soninkegpt|pr[ée]sente[- ]toi|ton nom)/i.test(lower)) {
-    return `Je suis **SoninkeGPT**, l'assistant vocal de la langue soninké. Je travaille uniquement avec le corpus vérifié : **${state.entries.length} entrées lexicales** et **${state.audioReferenceCount()} enregistrements de référence**.\n\n` +
+    return `Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée. Je t'aide à apprendre, comprendre et pratiquer grâce à un corpus linguistique et audio authentique.\n\n` +
       `**Se présenter avec des formes attestées**\n` +
       soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
       soninkeBlock("nké", "je, moi", "mot") +
@@ -3299,6 +3304,9 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const fr = String(rawFr || "").trim();
   if (!snk) return "";
   const att = attestationOf(snk);
+  if (att.level === "unknown" || att.level === "excluded") {
+    return '<div class="soninke-pair soninke-pair-unverified" role="note"><strong>Forme non affichée</strong><p>Cette forme ne possède pas de correspondance attestée dans le corpus validé.</p></div>';
+  }
   const fullSegments = buildSoninkePhraseSegments(snk);
   const hasFullAudio = Boolean(att.audio || findAudioInfo(snk) || fullSegments.length > 0);
   const partialSegments = !hasFullAudio && snk.split(/\s+/).length > 1
@@ -3316,89 +3324,79 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
     : hasPartialAudio
       ? `Lire dans l'ordre les segments audio disponibles de « ${snk} » ; certains mots n'ont pas encore d'enregistrement`
       : `Aucun enregistrement complet pour « ${snk} » : aucun substitut synthétique n'est utilisé`;
+  const safeSnk = esc(snk);
+  const safeFr = esc(fr);
+  const safeAudioTitle = esc(audioTitle);
   const partialHtml = partialSegments.map((seg) => {
     const w = esc(seg.text);
-    const t = `Écouter « ${w} » avec la voix de référence`;
+    const t = esc(`Écouter « ${seg.text} » avec la voix de référence`);
     return `<button type="button" class="audio-play-btn" data-audio-word="${w}" title="${t}" aria-label="${t}">${ICONS.speaker}<span>${w}</span></button>`;
   }).join("");
-  return `<div class="soninke-pair" data-snk="${snk}" data-fr="${fr}">
+  return `<div class="soninke-pair" data-snk="${safeSnk}" data-fr="${safeFr}">
   <div class="pair-snk-row">
     <div class="pair-snk-block">
     <span class="pair-lang is-target">Soninké</span>
-    <span class="pair-snk" lang="snk">${snk}</span>
+    <span class="pair-snk" lang="snk">${safeSnk}</span>
     </div>
-    <button type="button" class="${audioCls}" data-audio-word="${snk}" title="${audioTitle}" aria-label="${audioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
-    <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${snk}" data-fav-fr="${fr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${snk}">${fav ? ICONS.starFilled : ICONS.star}</button>
+    <button type="button" class="${audioCls}" data-audio-word="${safeSnk}" title="${safeAudioTitle}" aria-label="${safeAudioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
+    <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${safeSnk}" data-fav-fr="${safeFr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${safeSnk}">${fav ? ICONS.starFilled : ICONS.star}</button>
   </div>
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
-  <div class="pair-fr">${fr}</div>
+  <div class="pair-fr">${safeFr}</div>
   <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span>${partialHtml}</div>
 </div>`;
 }
 
 // ── Rendu Markdown + boutons audio de référence ──
 function renderMarkdown(text) {
-  let html = esc(text);
-
-  // Marqueurs {{pair:SONINKÉ|FRANÇAIS|type}} → bloc SONINKÉ ↓ FRANÇAIS
+  const source = String(text || "");
+  const isLesson = /^(?:#{1,6}\s*)?Leçon\s+\d+\s*:/im.test(source.trim());
+  const prepared = source.replace(
+    /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
+    (_, snk, fr) => `{{pair:${snk.trim()}|${fr.trim()}|phrase}}`
+  );
+  let html = esc(prepared);
   html = html.replace(/\{\{pair:([^|}]+)\|([^|}]*)\|?([^|}]*)\}\}/g,
     (_, snk, fr, type) => renderSoninkePair(snk, fr, (type || "").trim())
   );
-
-  // Marqueurs {{audio:MOT}} → bouton de lecture de la voix de référence
   html = html.replace(/\{\{audio:([^}]+)\}\}/g, (_, rawWord) => {
     const word = rawWord.trim();
+    const safeWord = esc(word);
     const hasReferenceAudio = !!findAudioInfo(word);
-    const title = hasReferenceAudio
+    const title = esc(hasReferenceAudio
       ? `Écouter « ${word} » avec la voix de référence`
-      : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`;
-    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${word}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${word}</span></button>`;
+      : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`);
+    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${safeWord}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
   });
-
-  // Code blocks
-  html = html.replace(/```(\w*)\n([\s\S]*?)```/g, (_, lang, code) =>
+  html = html.replace(/\x60\x60\x60(\w*)\n([\s\S]*?)\x60\x60\x60/g, (_, lang, code) =>
     `<pre><code class="language-${lang}">${code.trim()}</code></pre>`
   );
-
-  // Inline code
-  html = html.replace(/`([^`]+)`/g, "<code>$1</code>");
-
-  // Bold & Italic
+  html = html.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
-
-  // Links
   html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-
-  // Horizontal rule
+  html = html.replace(/^(?:#{1,6}[ \t]*)?(Leçon\s+\d+\s*:\s*.+)$/gim,
+    '<h3 class="lesson-card-title">$1</h3>');
+  html = html.replace(/^#{1,6}[ \t]*(.+)$/gm,
+    '<h4 class="lesson-section-title">$1</h4>');
+  html = html.replace(/^((?:📖|🎯)[ \t]*.+)$/gm,
+    '<h4 class="lesson-section-title">$1</h4>');
+  html = html.replace(/(<\/h[34]>)(?=\r?\n)/g, "$1\n\n");
   html = html.replace(/^---$/gm, "<hr>");
-
-  // Nested & flat lists
   html = html.replace(/^  - (.+)$/gm, '<li class="sub-li">$1</li>');
   html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(?:<li(?:\s+class="sub-li")?>[\s\S]*?<\/li>\s*)+/g, (match) => `<ul>${match.trim()}</ul>`);
-
-  // Paragraphs
-  html = html
-    .split(/\n\n+/)
-    .map((block) => {
-      block = block.trim();
-      if (!block) return "";
-      if (
-        block.startsWith("<ul>") ||
-        block.startsWith("<ol>") ||
-        block.startsWith("<pre>") ||
-        block.startsWith('<div class="soninke-pair"') ||
-        block === "<hr>"
-      ) {
-        return block;
-      }
-      return `<p>${block.replace(/\n/g, "<br>")}</p>`;
-    })
-    .join("\n");
-
-  return html;
+  html = html.replace(/(?:<li(?:\s+class="sub-li")?>[\s\S]*?<\/li>\s*)+/g,
+    (match) => `<ul>${match.trim()}</ul>`);
+  const rendered = html.split(/\n\n+/).map((block) => {
+    block = block.trim();
+    if (!block) return "";
+    if (block.startsWith("<ul>") || block.startsWith("<ol>") || block.startsWith("<pre>")
+      || block.startsWith("<h3 ") || block.startsWith("<h4 ")
+      || block.startsWith('<div class="soninke-pair"') || block === "<hr>") return block;
+    return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+  }).join("\n");
+  return isLesson ? `<article class="lesson-card" aria-label="Leçon de soninké">${rendered}</article>` : rendered;
 }
 
 // ── Rendu de la conversation (avec actions audio toujours visibles sur mobile & desktop) ──
