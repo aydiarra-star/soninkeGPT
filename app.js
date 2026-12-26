@@ -4224,6 +4224,15 @@ async function generateConversationResponse(message, conversation) {
       ? formatControlledSentenceAnswerInEnglish(localResponse)
       : localResponse;
   }
+  // En anglais, un mot isolé ne doit pas être « traduit » par le LLM à partir
+  // d'une simple proximité ou d'un contexte implicite. Seuls les champs anglais
+  // explicitement validés du lexique peuvent fournir une équivalence.
+  const englishSingleWord = String(message || "").trim();
+  if (responseLanguage === "en" && /^[A-Za-z][A-Za-z'-]*$/.test(englishSingleWord)) {
+    const confirmedEnglishMatch = buildEnglishLocalFallback(englishSingleWord);
+    if (confirmedEnglishMatch) return confirmedEnglishMatch;
+    return "*No confirmed English–Soninke dictionary entry is available for this word. I will not infer a translation from a French gloss, a similar-looking form, or an unverified example. The English gloss must be checked by a competent Soninke speaker first.*";
+  }
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
