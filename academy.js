@@ -1296,7 +1296,7 @@
         '<div class="academy-lesson-copy"><h4>' + (index + 1) + '. <span lang="snk">' + esc(item.form) + '</span></h4>' +
         '<p class="academy-lesson-meaning">' + esc(item.french) + '</p>' +
         '<span class="academy-lesson-category">' + esc(item.category) + '</span>' +
-        '<span class="academy-lesson-audio-status">' + audioStatus + '</span></div>' +
+        '<span class="academy-lesson-category academy-lesson-audio-status">' + audioStatus + '</span></div>' +
         '<div class="academy-lesson-actions">' +
         '<button type="button" class="academy-listen" data-academy-audio="' + esc(item.form) + '"' +
         (available ? "" : " disabled") + '>' + (available ? (coverage === "exact" ? "Écouter" : "Écouter les segments") : audioStatus) + '</button>' +
