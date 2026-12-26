@@ -286,7 +286,7 @@ const assert = require("node:assert/strict");
         const recentResult = await page.locator("#dict-results").innerText();
         assert.match(recentResult, /N d'in sin wurundi/i, "The newly restored riddle must be visible in the dictionary");
         assert.match(recentResult, /Une sueur/i, "The riddle's source answer must be displayed");
-        assert.match(recentResult, /À vérifier/i, "Documentary candidates must remain marked for review");
+        assert.match(recentResult, /Sens à confirmer/i, "Documentary candidates must remain clearly marked without internal workflow wording");
         await page.locator("#dict-search").fill("");
         await page.locator('.dict-filter[data-dir="review"]').tap();
         await page.locator("#dict-search").fill("Lella");
