@@ -596,5 +596,10 @@ assert(contributionModal.includes("Rien n'est ajouté automatiquement au corpus"
   'Le panneau doit expliquer que les propositions ne sont pas intégrées automatiquement');
 assert(js.includes('openCommunityContributionPanel'),
   'Le bouton de contribution doit avoir un gestionnaire d’ouverture');
+assert(contributionModal.includes('data-community-en="Community language contributions"') &&
+  contributionModal.includes('data-community-en="Suggested Soninke form"'),
+  'Le panneau doit proposer une interface anglaise complète');
+assert(js.includes('SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage)'),
+  'Le panneau et son entrée de menu doivent suivre le changement FR/EN');
 assert(js.includes('non transmis, non validé et non intégré au corpus'),
   'La préparation locale ne doit jamais être présentée comme un envoi ou une validation');
