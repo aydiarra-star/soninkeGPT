@@ -448,7 +448,6 @@ assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations
   'Les interactions doivent être installées avant la lecture des conversations');
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
