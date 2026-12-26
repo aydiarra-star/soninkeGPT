@@ -113,6 +113,12 @@ assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveauté
 assert(dictModal.includes('data-dir="review"') && dictModal.includes('Comparer les sens'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
+assert(dictionaryRenderer.includes("Prononciation validée · sens à confirmer"),
+  "Une prononciation validée ne doit pas faire passer un texte culturel candidat pour un sens confirmé.");
+assert(dictionaryRenderer.includes("Forme confirmée") && dictionaryRenderer.includes("Forme disponible"),
+  "Le dictionnaire doit conserver une distinction lisible entre les formes confirmées et disponibles.");
+assert(js.includes("Proposition à confirmer"),
+  "Une phrase composée doit conserver un repère visible indiquant qu’elle reste à confirmer.");
 assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Sens proposé B'),
   'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
