@@ -1876,7 +1876,7 @@ const FR_SUBJECT_PRONOUN_RE = /^(je|j'|tu|t'|il|elle|on|nous|vous|ils|elles)\s+/
 const FR_NP_SUBJECT_RE = /^(?:(le|la|les|un|une|du|de la|des|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s+|(l'|d'))([a-zàâäçéèêëîïôöùûüœ]+(?:\s+[a-zàâäçéèêëîïôöùûüœ]+)?)\s+(?=\S)/i;
 const FR_FUT_PERIPH_RE = /^(?:vais|vas|va|allons|allez|vont)\s+(.+)$/i;
 const FR_PAST_AVOIR_RE = /^(?:ai|as|a|avons|avez|ont)\s+(.+)$/i;
-const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i;
+const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|etais|etait|etaient|étais|était|étaient)\s+(.+)$/i;
 const FR_FUT_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:rai|ras|ra|rons|rez|ront)$/i;
 const FR_IMPF_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:ais|ait|ions|iez|aient)$/i;
 const FR_TIME_LIST = ["tous les jours", "chaque jour", "aujourd'hui", "demain", "hier", "toujours", "jamais", "maintenant"];
@@ -2514,6 +2514,30 @@ function grammarAnswer(sourceText) {
   // relations exactes doivent rester visibles : ne pas choisir la première ligne.
   const normSrc = normalizeWord(sourceText).replace(/[?.!…]+$/, "").trim();
   const normPhrase = (value) => normalizeWord(value || "").replace(/[?.!…]+$/, "").trim();
+
+  // Paires exactes confirmées explicitement par le référent le 26-12-2026.
+  // Ne pas généraliser ces validations à d'autres phrases ou structures.
+  const referentConfirmed = [
+    { fr: "travail demain", snk: "Kumbene n goli", meaning: "Travail demain !" },
+    { fr: "je viendrais travailler demain", snk: "N yi rini goli kumbene", meaning: "Je viendrais travailler demain." }
+  ].find((item) => normPhrase(item.fr) === normSrc);
+  if (referentConfirmed) {
+    let out = "**Formulation confirmée par le référent**\n";
+    out += soninkeBlock(referentConfirmed.snk, referentConfirmed.meaning, "phrase");
+    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\n\n";
+    out += levelNote();
+    return out;
+  }
+
+  // Ne pas confondre « travail demain ! » avec la phrase déclarative
+  // « Demain je travaille » : aucune équivalence complète n'a été confirmée pour cette dernière.
+  if (normSrc === "demain je travaille") {
+    return "**Aucune équivalence complète confirmée pour cette phrase**\n\n" +
+      "Le référent a confirmé « Kumbene n goli » au sens de « Travail demain ! » et « N yi rini goli kumbene » au sens de « Je viendrais travailler demain ». " +
+      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\n\n" +
+      levelNote();
+  }
+
   const sampleHits = normSrc ? state.samples.filter((sample) =>
     normPhrase(sample.french) === normSrc && !isExcludedForm(sample.soninke)
   ) : [];
@@ -2644,6 +2668,8 @@ function grammarAnswer(sourceText) {
 function sentenceToCompose(message) {
   const trimmed = String(message || "").trim();
   if (!trimmed) return "";
+  const normalizedSentence = normalizeWord(trimmed).replace(/[?.!…]+$/, "").trim();
+  if (["travail demain", "je viendrais travailler demain", "demain je travaille"].includes(normalizedSentence)) return trimmed.replace(/[?.!…]+$/, "");
   const { targetPhrase, words } = extractTargetPhraseAndWords(trimmed);
   const isTranslationAsk = /en\s+sonink[ée]|en\s+fran[çc]ais|tradui|comment\s+dit|comment\s+dire/i.test(trimmed);
   if (isTranslationAsk && targetPhrase && targetPhrase.split(/\s+/).length >= 2) return targetPhrase;
@@ -4174,12 +4200,15 @@ function formatControlledSentenceAnswerInEnglish(localAnswer) {
   const forms = [...new Set(pairs.map((match) => String(match[1] || "").trim()).filter(Boolean))];
   const isComposed = /Phrase soninké composée à partir du lexique/i.test(String(localAnswer || ""));
   const isPending = /à vérifier|validation linguistique à confirmer|candidat/i.test(String(localAnswer || ""));
+  const isReferentConfirmed = /Formulation confirmée par le référent/i.test(String(localAnswer || ""));
   const blocks = forms.map((form) => `{{pair:${form}|Requested sentence|phrase}}`).join("\n\n");
   const note = isPending
     ? "At least one lexical form or phrase match is still awaiting linguistic review. Do not treat it as confirmed."
-    : isComposed
-      ? "This sentence was composed by the local grammar engine from documented forms and rules. It is not an attested corpus sentence and still requires review by a competent Soninke speaker."
-      : "This is a phrase or example retrieved from the local corpus. Lexical validation and pronunciation validation are separate.";
+    : isReferentConfirmed
+      ? "The meaning of this exact French–Soninke phrase pair was explicitly confirmed by the project's linguistic reference speaker. This confirmation does not extend to other sentences."
+      : isComposed
+        ? "This sentence was composed by the local grammar engine from documented forms and rules. It is not an attested corpus sentence and still requires review by a competent Soninke speaker."
+        : "This is a phrase or example retrieved from the local corpus. Lexical validation and pronunciation validation are separate.";
   return "**Soninke sentence**\n\n" + blocks + "\n\n*" + note + "*";
 }
 

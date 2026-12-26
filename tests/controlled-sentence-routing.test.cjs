@@ -33,7 +33,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     'Demain je travaille',
     'Demain je pars au travail',
     'Le vieux est malade',
-    "Les enfants sont à l'école"
+    "Les enfants sont à l'école",
+    "Le vieux était malade",
+    "Les enfants étaient à l'école"
   ];
 
   for (const sentence of sentenceCases) {
@@ -49,12 +51,28 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 
   const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
   assert(
-    tomorrowComposition.includes("N yi rini goli kumbene"),
-    'Le compositeur doit utiliser le sujet, le marqueur de futur, le verbe et l’adverbe attestés.'
+    ! /\{\{pair:N yi rini goli kumbene\|/.test(tomorrowComposition),
+    'Ne pas présenter « N yi rini goli kumbene » (« Je viendrais travailler demain ») comme traduction de « Demain je travaille ».'
   );
   assert(
-    tomorrowComposition.includes("composition automatique à confirmer"),
-    'Une phrase nouvellement composée doit rester explicitement distincte d’une phrase attestée.'
+    /Ces deux formulations ne sont pas interchangeables/.test(tomorrowComposition),
+    'La phrase française « Demain je travaille » doit rester distincte des deux formulations confirmées.'
+  );
+
+  const confirmedWorkTomorrow = evaluate('grammarAnswer("Travail demain !")');
+  assert(
+    confirmedWorkTomorrow.includes("Kumbene n goli") && /Formulation confirmée par le référent/.test(confirmedWorkTomorrow),
+    'La formulation exacte « Travail demain ! » doit restituer la paire explicitement confirmée.'
+  );
+  const confirmedComeWorkTomorrow = evaluate('grammarAnswer("Je viendrais travailler demain")');
+  assert(
+    confirmedComeWorkTomorrow.includes("N yi rini goli kumbene") && /Formulation confirmée par le référent/.test(confirmedComeWorkTomorrow),
+    'La formulation exacte « Je viendrais travailler demain » doit restituer la paire explicitement confirmée.'
+  );
+  const englishConfirmed = evaluate('formatControlledSentenceAnswerInEnglish(generateResponse("Je viendrais travailler demain"))');
+  assert(
+    /explicitly confirmed by the project's linguistic reference speaker/i.test(englishConfirmed),
+    'La validation humaine doit être expliquée en anglais sans réintroduire de réserve française.'
   );
 
   for (const incomplete of ['Demain je pars au travail', 'Le vieux est malade', "Les enfants sont à l'école"]) {
@@ -63,6 +81,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
       !/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
       'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
     );
+    if (/^(Le vieux|Les enfants) (est|sont|était|étaient)/i.test(incomplete)) {
+      assert(/La phrase n'est pas composée/.test(answer), 'Toute structure avec copule non confirmée doit être bloquée explicitement : ' + incomplete);
+    }
     if (incomplete === 'Le vieux est malade') {
       assert(/La phrase n'est pas composée/.test(answer), 'La phrase avec copule ou lexique non confirmé doit être bloquée explicitement.');
       assert(!/xaase/i.test(answer), 'Ne jamais utiliser xaase (termitе) pour traduire « vieux ».');
