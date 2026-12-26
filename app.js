@@ -405,7 +405,7 @@ function attestationOf(form) {
   // Cette priorité reste limitée aux relations datées et explicitement confirmées.
   const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
   const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
-  if (confirmedPhrase && /confirmée par le référent le 2026-12-26/i.test(String(confirmedPhrase.note || ""))) {
+  if (confirmedPhrase && /confirm(?:ée|ées) par le référent(?: pour le même sens)? le 2026-12-26/i.test(String(confirmedPhrase.note || ""))) {
     return { level: "referent", ...ATTESTATION.referent, phrase: confirmedPhrase, audio: findAudioInfo(form) };
   }
 
@@ -427,7 +427,7 @@ function attestationOf(form) {
   if (confirmedPhrase) {
     // La validation humaine est strictement limitée à la phrase explicitement confirmée.
     // Les autres notes « fournie par le référent » ne valent pas validation globale.
-    const phraseLevel = /confirmée par le référent le 2026-12-26/i.test(String(confirmedPhrase.note || "")) ||
+    const phraseLevel = /confirm(?:ée|ées) par le référent(?: pour le même sens)? le 2026-12-26/i.test(String(confirmedPhrase.note || "")) ||
       normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
       ? "referent"
       : "corpus";
