@@ -2533,9 +2533,9 @@ function grammarAnswer(sourceText) {
   }
 
   const audioNote = sentencePresenceNote(composed.sentence);
-  let out = `**Phrase soninké composée à partir du lexique**\n`;
+  let out = `**Proposition à confirmer**\n`;
   out += soninkeBlock(composed.sentence, parsed.original, "phrase");
-  out += `*Structure proposée à titre indicatif ; la phrase complète reste à confirmer.*\n\n`;
+  out += `*La phrase complète reste à confirmer.*\n\n`;
   if (audioNote) out += `*${audioNote}*\n\n`;
   if (composed.notes && composed.notes.length) {
     out += `**Pour une phrase 100 % complète**\n`;
