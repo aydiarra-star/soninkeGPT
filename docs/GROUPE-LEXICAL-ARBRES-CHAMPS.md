@@ -193,7 +193,7 @@ Ces attestations proviennent directement du référent. Elles documentent le par
 | `khamé` | `Guiera senegalensis` | Identification et nom local confirmés par le référent pour Bakel. À relier à l'entrée documentaire `tuuro` seulement après vérification : ne pas fusionner les formes sur la seule identité botanique. |
 | `Bambaghé` | `Pterocarpus lucens` | Identification et nom local confirmés par le référent pour Bakel ; usage confirmé : production de charbon de bois. |
 | `yaahé` | `Piliostigma reticulatum` | Identification confirmée par le référent. |
-| `xande` | `Combretum micranthum` | Identification rapportée/confirmée dans le relevé local ; conserver la graphie avec `x`. |
+| `xande` | `Combretum micranthum` | Forme figurant dans les notes de recherche antérieures ; la provenance précise et l'attribution à Bakel ne sont pas établies ici. Conserver la graphie avec `x` sans la présenter comme validation directe du référent. |
 | `mada`, `madd`, `maad`, `tole` | Liane saba (`Saba senegalensis`) | Le référent précise que ces formes renvoient à la même plante dans son relevé de Bakel. Conserver les quatre formes comme formes distinctes liées par une relation d'équivalence rapportée ; ne pas normaliser leur orthographe. |
 | `Touroumba`, `turunba` | Identification botanique non résolue dans le dossier Bakel | Le référent confirme que ces deux formes sont pareilles/variantes. Un document d'Orkadiéré associe `turunba` à `Calotropis procera`, mais cette donnée régionale ne suffit pas à fixer l'identification pour Bakel. Garder la correspondance botanique en suspens. |
 | `Wayé`, `waayé` | Identification botanique à conserver avec provenance | Le référent confirme que ces deux formes sont pareilles/variantes. Une source d'Orkadiéré les associe à `Mitragyna inermis`, tandis qu'une autre piste documentaire a été rapprochée d'une espèce différente ; ne pas trancher ni généraliser à Bakel sans retour aux sources primaires. |
@@ -216,7 +216,7 @@ Malang Kamara, *Caractéristiques des espèces productrices de produits forestie
 | `Bombax costatum` | Kapokier rouge | Recensé ; nom soninké local non établi. |
 | `Anogeissus leiocarpa` (orthographe du mémoire : `leicarpus`) | Anogeissus | Recensé ; nom soninké local non établi. Conserver la graphie botanique source et signaler la variante/erreur apparente sans la corriger silencieusement. |
 | `Combretum glutinosum` | Kinkéliba des savanes | Recensé ; nom soninké local non établi. |
-| `Combretum micranthum` | Kinkéliba | Recensé ; `xande` est une identification locale rapportée par le référent. |
+| `Combretum micranthum` | Kinkéliba | Recensé ; `xande` est une correspondance documentaire antérieure dont la provenance doit être recontrôlée ; pas de validation directe du référent établie ici. |
 | `Guiera senegalensis` | Guiera | Recensé ; `khamé` confirmé par le référent ; garder `tuuro` séparé en attendant vérification linguistique. |
 | `Terminalia macroptera` | Terminalia | Recensé ; nom soninké local non établi. |
 | `Acacia ataxacantha` | Acacia épineux | Recensé ; nom soninké local non établi. |
