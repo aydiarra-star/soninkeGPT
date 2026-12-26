@@ -74,6 +74,9 @@ def integrate(artifact_zip: Path, repo_root: Path) -> dict:
     queue_by_key = {key(row.get("soninke", "")): row for row in queue}
     if "" in queue_by_key or len(queue_by_key) != 200:
         raise ValueError("Identités vides ou doublons dans la file lot 24.")
+    valid_statuses = {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent"}
+    if any(key(row.get("validation_status", "")) not in valid_statuses or not row.get("francais", "").strip() for row in queue):
+        raise ValueError("Une entrée de la file n’a pas de validation référent ou de glose française.")
 
     with zipfile.ZipFile(artifact_zip) as archive:
         names = set(archive.namelist())
