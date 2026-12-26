@@ -4452,9 +4452,22 @@ function openCommunityContributionPanel() {
   if (!modal) return;
   modal.classList.add("visible");
   modal.setAttribute("aria-hidden", "false");
+  syncCommunityContributionLanguage();
   syncNavActiveState();
   const field = $("#community-contribution-form-value");
   if (field) field.focus();
+}
+
+function syncCommunityContributionLanguage() {
+  const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
+  $("#community-contribution-modal [data-community-fr][data-community-en]").forEach((node) => {
+    node.textContent = node.dataset["community" + (language === "en" ? "En" : "Fr")];
+  });
+  $("#community-contribution-modal [data-community-placeholder-fr][data-community-placeholder-en]").forEach((node) => {
+    node.placeholder = node.dataset["communityPlaceholder" + (language === "en" ? "En" : "Fr")];
+  });
+  const type = $("#community-contribution-type");
+  if (type) type.value = type.value || "Mot";
 }
 
 // Écoute d'un extrait réel de la voix de référence, avec sa traduction.
@@ -5806,6 +5819,7 @@ function initEvents() {
 
   const contributionsButton = $("#contributions-btn");
   if (contributionsButton) contributionsButton.addEventListener("click", openCommunityContributionPanel);
+  window.SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage);
   const contributionClose = $("#community-contribution-close");
   if (contributionClose) contributionClose.addEventListener("click", closeAllModals);
   const contributionForm = $("#community-contribution-form");
@@ -5818,7 +5832,15 @@ function initEvents() {
         $("#community-contribution-form-value")?.focus();
         return;
       }
-      const fields = [
+      const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
+      const fields = language === "en" ? [
+        ["Type", getValue("#community-contribution-type")],
+        ["Suggested Soninke form", formValue],
+        ["Meaning / translation", getValue("#community-contribution-meaning")],
+        ["Example / context", getValue("#community-contribution-example")],
+        ["Region / variant", getValue("#community-contribution-region")],
+        ["Additional notes", getValue("#community-contribution-notes")],
+      ] : [
         ["Type", getValue("#community-contribution-type")],
         ["Forme soninkée proposée", formValue],
         ["Sens / traduction", getValue("#community-contribution-meaning")],
@@ -5826,14 +5848,20 @@ function initEvents() {
         ["Région / variante", getValue("#community-contribution-region")],
         ["Précisions", getValue("#community-contribution-notes")],
       ];
-      const draft = "PROPOSITION LINGUISTIQUE SONINKEGPT\n" +
-        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
-        "\n\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.";
+      const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\\n") +
+        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\\n") +
+        (language === "en"
+          ? "\\n\\nStatus: draft prepared by the user; not submitted, not validated, and not added to the corpus."
+          : "\\n\\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.");
       const copied = await copyToClipboard(draft);
       const status = $("#community-contribution-status");
       if (status) status.textContent = copied
-        ? "Proposition copiée. Elle reste un brouillon sur votre appareil : elle n'a pas été transmise et n'est pas intégrée au corpus."
-        : "Proposition préparée, mais la copie automatique a échoué. Aucun envoi ni ajout au corpus n'a eu lieu.";
+        ? (language === "en"
+          ? "Suggestion copied. It remains a draft on your device: it has not been submitted or added to the corpus."
+          : "Proposition copiée. Elle reste un brouillon sur votre appareil : elle n'a pas été transmise et n'est pas intégrée au corpus.")
+        : (language === "en"
+          ? "Suggestion prepared, but automatic copying failed. Nothing was submitted or added to the corpus."
+          : "Proposition préparée, mais la copie automatique a échoué. Aucun envoi ni ajout au corpus n'a eu lieu.");
     });
   }
 
