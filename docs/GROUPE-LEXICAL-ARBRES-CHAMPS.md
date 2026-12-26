@@ -486,3 +486,99 @@ Ne pas assimiler ces formes aux entrées proches d'autres lexiques sans comparai
 ### U5. Statut documentaire
 
 Cette source est particulièrement pertinente pour le dossier Gajaaga/Bakel, mais certains tableaux regroupent les cultures ou outils du Gajaaga et du Gidimaxa. Chaque entrée doit donc conserver sa région, son rôle agricole, la page/table d'origine et le niveau de certitude de transcription. Les noms français ou scientifiques des cultures ne doivent pas être transformés en noms soninkés. Les formes douteuses de l'OCR restent des transcriptions provisoires et ne doivent pas être intégrées au lexique actif avant vérification de la page scannée et validation linguistique.
+
+
+## V. Graines, céréales, plantes spontanées et gestes de cueillette — complément Chastanet
+
+Complément établi à partir de Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chap. XI, p. 254–287, particulièrement p. 269–271 et p. 261–263. L'autrice précise que ses enquêtes orales ont été recueillies de 1980 à 1986 principalement au Gajaaga, mais aussi au Gidimaxa, au Xanyaga, au Bundu et au Fuuta Tooro. Les formes sont donc étiquetées par aire quand la source le permet ; elles ne sont pas toutes des attestations strictement bakéloises. La publication avertit que son étude n'est pas un inventaire ethnobotanique exhaustif et que certains savoirs ou identifications restent incertains.
+
+### V1. Parties des plantes, graines et fruits
+
+- `dere` = feuilles ; par extension, le terme désigne aussi la sauce préparée avec des feuilles pour accompagner le couscous.
+- `yitti renme` = fruits ; `renme` = fruits, forme courte également donnée par l'autrice.
+- `tiye` = pulpe (sens possible du fruit lorsqu'aucune précision n'est ajoutée).
+- `funse` = graines de céréales ou de fruits ; peut aussi désigner les graines contenues dans un fruit.
+- `yelle` = tubercules.
+- `jaaji funse` = graines de fonio sauvage.
+- `budi yelle` = tubercules de nénuphar.
+- `budi funse` = graines de nénuphar.
+- `xabiila` = « famille » ou « branche » végétale, catégorie populaire pouvant désigner selon le contexte une famille, un genre, une espèce ou une variété botanique.
+- `xabiilani` = formes/classes végétales ou « sortes » dans le passage sur les variétés de fonio.
+- `yille n xabiilani` = expression pouvant désigner l'ensemble des céréales cultivées ou les différentes espèces et variétés de sorgho et de petit mil, selon le sens donné à `yille`.
+
+Ne pas fusionner `funse` avec `hunce` du lexique comparatif CNRS : les deux formes sont documentées dans des sources différentes et doivent rester distinctes tant qu'une comparaison phonologique n'a pas été menée. De même, conserver `yitti renme`, `renme` et le terme comparatif `yittirenme` comme formes de sources distinctes.
+
+### V2. Céréales, variétés et ressources spontanées
+
+- `ville` = mil dans un passage de Chastanet (p. 261). Conserver cette graphie imprimée séparément de `yille` jusqu'à vérification de l'édition et du système de transcription ; ne pas corriger silencieusement.
+- `yille` = mil dans d'autres passages de la même étude.
+- `sooge` = petit mil, cité dans un chant de mariage en parallèle avec `jaaje` et le maïs frais.
+- `jaaje` = fonio sauvage, indiqué comme *Panicum* sp. ; l'autrice précise que le nom peut désigner plusieurs espèces et éventuellement d'autres graminées spontanées.
+- `jaage` = graphie qui apparaît dans l'expression « battre le jaage » à un endroit de la publication ; conserver cette forme d'impression comme variante documentaire à vérifier, sans la normaliser automatiquement en `jaaje`.
+- `sangannwe` = petit mil sauvage, signalé comme plus rare ou moins apprécié.
+- `jongoone` = graines récupérées dans les fourmilières ; produit de cueillette constitué de graines rassemblées par les insectes, et non nom d'une céréale cultivée.
+- `fayi jo` = son / résidu de céréales.
+- `kage` = balle de mil.
+- `kaga n daare` = aire où la récolte précédente a été battue et vanné ; expression citée dans le contexte de la localisation des fourmilières.
+- `menennwe` = ancienne plante cultivée dont l'identification botanique est inconnue ; certains informateurs la décrivent comme graminée, d'autres comme arbuste. Elle aurait pu remplacer l'arachide dans la sauce et servir à fabriquer du savon. L'autrice indique qu'aucun semis n'a été retrouvé par elle et que les témoignages divergent sur sa culture. Garder comme entrée à identification ouverte.
+- `beliwelengel` = nom pulaar donné en parallèle de `menennwe` ; ne pas le classer comme forme soninkée.
+
+### V3. Noms et expressions de récolte, glanage et traitement
+
+- `yaare` = glaner ; terme général de récolte cité aussi pour les plantes cultivées.
+- `segere` = ramasser ; terme général également utilisé pour des produits cultivés.
+- `budu bagande` = faire sortir / récolter le nénuphar de la mare.
+- `jongon kareye` = casser / détruire la fourmilière pour récupérer le `jongoone`.
+- `jaaji kateye` = battre les épis de fonio.
+- `kese fateye` = couper les feuilles de `kese` (*Cassia tora* ou *C. obtusifolia* selon le passage).
+- `dere fateye` = couper des feuilles, expression plus générale.
+- `fa yangandi` = faire tomber les fruits du jujubier.
+- `kotolle bagande` = cueillir le coton.
+- `yilli kateye` = battre le mil après la moisson.
+- `yilli` = forme présente dans l'expression de battage du mil ; conserver sans la ramener automatiquement à `yille`.
+- `jiggeye` = forme mentionnée dans le passage relatif aux expéditions à la recherche de mil ; sens lexical exact à vérifier, ne pas lui attribuer une traduction définitive.
+- `solle` = bâton recourbé utilisé pour faire tomber les fruits du baobab ; outil de cueillette, à distinguer des noms d'arbres.
+- `sewuta` = houe utilisée notamment pour creuser les fourmilières lors de la récolte du `jongoone`. La forme est également présente dans l'étude des outils agricoles de 1984 ; garder les deux attestations et leurs contextes.
+
+### V4. Plats, aliments et termes de subsistance présents dans la même source
+
+- `biraado` = nourriture de base / vivres, notamment les céréales ; terme respectueux associé à `bire` (« vivre »).
+- `karaado` = viande ou poisson accompagnant les céréales, puis par extension la sauce ou l'accompagnement.
+- `vigande` = repas, terme présenté comme plus neutre.
+- `nafaxxa` = nourriture / dépense quotidienne affectée à l'alimentation ; l'autrice le signale comme emprunté à l'arabe.
+- `suure` = pâte de mil.
+- `futo` = couscous de mil.
+- `sonbi` = bouillie.
+- `jukka` = préparation de feuilles bouillies avec du sel, parfois avec arachides et poisson ; la composition peut varier selon les témoignages.
+- `Bakkari xamisa` = nom de préparation à base de feuilles, cité dans la liste des sauces/plats de cueillette.
+- `Sanba kiye` = nom de préparation à base de feuilles, cité dans la même liste.
+- `mara n renme` = « petit grenier » du Gidimaxa mauritanien, réservé notamment à des produits de cueillette ; ne pas attribuer cet usage au Gajaaga, où l'autrice n'a pas observé d'équivalent.
+- `sanjan yille` = « mil de la récolte », part reçue en contrepartie de l'aide apportée aux travaux familiaux.
+- `yille n daroye` = « respect du mil », expression à portée alimentaire, familiale et sociale.
+- `gind baane` = « une seule marmite », symbole du repas pris en commun par le groupe domestique.
+- `gina n taxande` = « partage de la marmite », expression désignant une scission temporaire ou définitive des ménages en période de crise.
+
+### V5. Récolte de plantes spontanées et expressions culturelles
+
+- `gunne n tanbo` = « dette/emprunt à la brousse », expression citée dans le chant de cueillette ; elle exprime l'idée de recevoir de la brousse sans contracter une dette envers une personne.
+- `jaaje kateye` et l'expression « battre le `jaaje` » peuvent, dans le contexte de crise, désigner plus largement l'activité de cueillette.
+- `jongoone` apparaît également dans l'expression historique « l'année du jongoone », nom donné à une période de famine au Gajaaga (1905–1907).
+- `sefete` apparaît dans « l'année du sefete » pour la crise de 1914 au Gajaaga ; l'autrice relie ce nom à *Leptadenia hastata*. Conserver `sefete` distinct de `sejefe` et `serefate` jusqu'à vérification de la transcription et des variantes orales.
+- `Jaaje`, `Kese` et `Bude` sont aussi rapportés comme prénoms de circonstance liés à des naissances pendant une famine ; garder la majuscule de ces occurrences comme prénoms et les distinguer des noms de plantes en minuscules.
+- `bude` = nénuphar dans le passage ethnobotanique ; l'article distingue quatre types de nénuphar selon la couleur, la taille et l'aspect des graines, sans donner ici quatre noms soninkés séparés.
+- `budu xaare` = « mare aux nénuphars », expression citée dans un chant.
+- `xina` = ver dans le récit de cueillette du fonio ; `Xina n Sanba` est une appellation honorifique / un surnom du ver dans le chant, pas un nom de plante.
+- `jannwa` = tubercule sauvage identifié provisoirement comme *Raphionacme brownii* ; l'autrice indique que l'identification de certaines plantes spontanées est approximative.
+- `gijile` = appellation pulaar de *Boscia senegalensis* donnée entre parenthèses ; les formes soninkées indiquées dans le même passage sont `mandaxxe` et `juujo`. Ne pas enregistrer `gijile` comme mot soninké.
+
+### V6. Formes comparatives à conserver sans fusion
+
+Le lexique CNRS comparatif fournit également des formes de parties végétales dans un parler soninké différent, avec notation tonale : `yitte` (arbre), `diga` (forêt), `yittirenme` (fruit), `hunce` (graine), `dare` (feuille), `ñiime` (racine), `korome` (écorce), `huuge` (fleur), `sokke` (herbe). Ces formes sont conservées comme attestations comparatives et ne remplacent pas les graphies du dossier Gajaaga. En particulier, `hunce` ne remplace pas `funse`, `ñiime` ne remplace pas `ñiimê` d'une autre transcription, et `yittirenme` ne remplace pas `yitti renme`.
+
+### V7. Statut et contrôle
+
+- Les formes de V1 à V5 proviennent principalement de l'enquête de Chastanet sur le pays soninké du Sénégal, surtout le Gajaaga/Gooy, mais certaines données sont explicitement comparatives ou liées au Gidimaxa ; la région doit rester attachée à chaque entrée.
+- La publication donne une transcription phonétique officielle sénégalaise et précise que les témoignages peuvent être contradictoires ; elle signale elle-même des identifications approximatives et des savoirs en voie de disparition.
+- Les formes imprimées proches (`ville`/`yille`, `jaage`/`jaaje`, `bude`/`budu`, `sefete`/`sejefe`/`serefate`) restent séparées jusqu'à examen du fac-similé et validation par des locuteurs.
+- Les termes explicitement pulaar ou empruntés (`beliwelengel`, `gijile`, `nafaxxa`) sont documentés pour comparaison mais ne sont pas versés au noyau patrimonial soninké.
+- Toutes ces entrées sont enregistrées dans le dossier documentaire de recherche ; elles ne deviennent pas automatiquement des entrées du lexique actif, du RAG ou de l'application avant validation linguistique.
