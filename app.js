@@ -2761,14 +2761,14 @@ function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
     }
 
     if (wordMappings.length > 0) {
-      out += "**Correspondances mot à mot du lexique**\n";
+      out += "**Mots et expressions associés**\n";
       out += "*Ces mots sont présentés séparément ; leur association ne forme pas encore une phrase confirmée.*\n\n";
       for (const m of wordMappings.slice(0, level.maxEntries)) {
         if (m.entry) out += formatEntryBullet(m.entry);
         else {
           out += formatPhrasebookBullet(m.phrase);
           if (m.ambiguous) {
-            out += "*Une possibilité parmi plusieurs formes documentées; aucune variante n'est choisie automatiquement.*\n";
+            out += "*Plusieurs formulations possibles selon le contexte.*\n";
           }
         }
       }
@@ -2780,7 +2780,7 @@ function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
 
     const fallback = fallbackComposedPhrase(targetPhrase || words.join(" "));
     if (fallback) return fallback;
-    out += "Je n’ai pas trouvé assez de correspondances lexicales pour composer cette phrase. Aucun mot manquant n’est inventé.\n\n";
+    out += "Je n’ai pas assez d’éléments pour construire une phrase naturelle. Je préfère ne pas deviner les mots manquants.\n\n";
     out += levelNote();
     return out;
   }
