@@ -3919,7 +3919,7 @@ function buildLocalCorpusContext(query) {
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
-  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\\s,;]+(?:et\\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
+  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\s,;]+(?:et\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
   if (/\bpronoms?\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("pronom");
     grammarQueryTerms.add("pronoms");
@@ -4236,9 +4236,9 @@ async function generateConversationResponse(message, conversation) {
   // Les salutations reconnues et les recherches exactes d'un mot soninké déjà
   // présent dans le lexique restent locales : ne pas déléguer ces requêtes au LLM.
   const localFrenchQuery = String(message || "").trim();
-  const isDirectLocalGreeting = /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|merci|nawari|nawaari)[!.?\\s]*$/i.test(localFrenchQuery);
+  const isDirectLocalGreeting = /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|merci|nawari|nawaari)[!.?\s]*$/i.test(localFrenchQuery);
   const localSoninkeKey = normalizeWord(localFrenchQuery);
-  const isExactLocalSoninkeHeadword = Boolean(localSoninkeKey) && !/\\s/.test(localSoninkeKey) &&
+  const isExactLocalSoninkeHeadword = Boolean(localSoninkeKey) && !/\s/.test(localSoninkeKey) &&
     state.entries.some((entry) => normalizeWord(entry.soninke || "") === localSoninkeKey);
   if (responseLanguage !== "en" && (isDirectLocalGreeting || isExactLocalSoninkeHeadword)) return localResponse;
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
