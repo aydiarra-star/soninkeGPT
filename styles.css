@@ -2632,22 +2632,6 @@ svg { display: block; flex-shrink: 0; }
 }
 
  
-/* Sélecteur de langue des réponses, indépendant des données du corpus. */
-.response-language-control {
-  display: inline-flex; align-items: center; height: 32px; padding: 0 7px;
-  border: 1px solid var(--line-strong); border-radius: var(--radius-full);
-  background: var(--surface);
-}
-.response-language-control select {
-  max-width: 48px; border: 0; outline: 0; background: transparent;
-  color: var(--text); font: inherit; font-size: 11px; font-weight: 650; cursor: pointer;
-}
-@media (max-width: 520px) {
-  .topbar-right { gap: 5px; }
-  .response-language-control { height: 30px; padding: 0 5px; }
-}
-
-
 /* ── Mobile stability: prevent focus zoom and keep the app frame steady ── */
 html {
   min-height: 100%;
@@ -2727,4 +2711,87 @@ a,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+
+/* Sélecteur de langue compact — conserve le select natif et son accessibilité. */
+.response-language-control {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 56px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  white-space: nowrap;
+}
+.response-language-control::before {
+  content: "🌐";
+  display: inline-block;
+  font-size: 10px;
+  line-height: 1;
+}
+.response-language-control::after {
+  content: "▾";
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 1;
+  pointer-events: none;
+}
+.response-language-control select {
+  position: relative;
+  z-index: 1;
+  width: 23px;
+  max-width: 23px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .response-language-control {
+    height: 44px;
+    min-height: 44px;
+    min-width: 56px;
+    padding: 0 7px;
+    gap: 3px;
+  }
+  .response-language-control select {
+    width: 23px;
+    max-width: 23px;
+    font-size: 16px;
+    transform: scale(.75);
+    transform-origin: center;
+  }
+}
+
+
+/* Le choix de langue appartient au menu latéral, sous Paramètres. */
+.sidebar-language-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 12px 3px;
+}
+.sidebar-language-row .response-language-control {
+  flex: 0 0 auto;
+}
+.response-language-control:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
