@@ -93,14 +93,14 @@
       "Forme confirmée": "Confirmed form",
       "Forme disponible": "Available form",
       "Prononciation validée · sens à confirmer": "Pronunciation confirmed · meaning to be confirmed",
-      "Sens à comparer": "Compare meanings",
-      "Lire les mots confirmés et reconnaître leurs variantes documentées": "Read confirmed words and recognise their documented variants"
+      "Sens à comparer": "Compare meanings"
     },
     "academy": {
       "Réviser mes erreurs": "Review my mistakes",
       "Recommencer la leçon": "Restart the lesson",
       "Chaque forme non ambiguë retenue pour cette leçon donne lieu à deux exercices : retrouver son sens en français, puis écrire sa forme en soninké.": "Each unambiguous form selected for this lesson has two exercises: identify its French meaning, then write its Soninke form.",
-      "Les exercices s’appuient sur les fiches de référence et les formes confirmées disponibles à chaque niveau. Les contenus absents ou ambigus sont écartés. Seuil de réussite : 80 %.": "Exercises use reference cards and confirmed forms available at each level. Missing or ambiguous content is excluded. Passing score: 80%."
+      "Les exercices s’appuient sur les fiches de référence et les formes confirmées disponibles à chaque niveau. Les contenus absents ou ambigus sont écartés. Seuil de réussite : 80 %.": "Exercises use reference cards and confirmed forms available at each level. Missing or ambiguous content is excluded. Passing score: 80%.",
+      "Lire les mots confirmés et reconnaître leurs variantes documentées": "Read confirmed words and recognise their documented variants"
     },
     "anDutu": {
       "Enregistrer mon brouillon": "Save my draft",
