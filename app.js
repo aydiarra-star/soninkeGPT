@@ -3305,7 +3305,7 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   if (!snk) return "";
   const att = attestationOf(snk);
   if (att.level === "unknown" || att.level === "excluded") {
-    return '<div class="soninke-pair soninke-pair-unverified" role="note"><strong>Forme non affichée</strong><p>Cette forme ne possède pas de correspondance attestée dans le corpus validé.</p></div>';
+    return '<div class="soninke-pair soninke-pair-unverified" role="note"><strong>Forme non affichée</strong><p>Je ne peux pas proposer cette forme sans certitude. Essayez une autre formulation.</p></div>';
   }
   const fullSegments = buildSoninkePhraseSegments(snk);
   const hasFullAudio = Boolean(att.audio || findAudioInfo(snk) || fullSegments.length > 0);
@@ -4800,7 +4800,7 @@ function renderDictResults() {
   container.innerHTML = results
     .map((e) => {
       const att = e.isCandidate
-        ? { cls: "is-review", label: "À vérifier" }
+        ? { level: "review", cls: "is-review", label: "À vérifier" }
         : e.isReferenceRecord
           ? { cls: "is-attested", label: e.translationMissing ? "Forme attestée · traduction non fournie" : "Validé dans le corpus" }
           : attestationOf(e.soninke);
