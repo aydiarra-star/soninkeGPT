@@ -158,6 +158,47 @@ const assert = require("node:assert/strict");
     assert(lessonCardMetrics.cardWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must fit the mobile viewport");
     assert(lessonCardMetrics.documentWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must not introduce horizontal page overflow");
 
+    // Re-check the same lesson layout at a desktop viewport, then restore mobile
+    // dimensions for the remaining touch-navigation checks.
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const desktopCardMetrics = await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.className = "message-text";
+      fixture.style.cssText = "position:fixed;inset:0 auto auto 0;width:100vw;max-width:100vw;z-index:99999;background:transparent;";
+      fixture.innerHTML = renderMarkdown([
+        "## Leçon 1 : Exprimer son intention",
+        "",
+        "🇸🇳 N ga moula na Soninkanxannen xara",
+        "🔊 Écouter la prononciation",
+        "🇫🇷 Je veux apprendre la langue soninké.",
+        "",
+        "## 📖 Comprendre la phrase",
+        "Une phrase fournie et confirmée par le référent.",
+        "",
+        "## 🎯 S’entraîner",
+        "Répète la phrase."
+      ].join("\n"));
+      document.body.appendChild(fixture);
+      const card = fixture.querySelector(".lesson-card");
+      const rect = card?.getBoundingClientRect();
+      const metrics = {
+        exists: Boolean(card),
+        title: card?.querySelector(".lesson-card-title")?.textContent.trim() || "",
+        rawMarkdown: card?.textContent.includes("##") || false,
+        cardWidth: rect?.width || 0,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth
+      };
+      fixture.remove();
+      return metrics;
+    });
+    assert.equal(desktopCardMetrics.exists, true, "The lesson card must also render on desktop");
+    assert.match(desktopCardMetrics.title, /Leçon 1 : Exprimer son intention/);
+    assert.equal(desktopCardMetrics.rawMarkdown, false, "Desktop headings must not expose Markdown markers");
+    assert(desktopCardMetrics.cardWidth <= desktopCardMetrics.viewportWidth + 1, "The desktop lesson card must fit its viewport");
+    assert(desktopCardMetrics.documentWidth <= desktopCardMetrics.viewportWidth + 1, "The desktop lesson card must not introduce horizontal overflow");
+    await page.setViewportSize({ width: 390, height: 844 });
+
     // Focused mobile controls must not trigger iOS Safari's automatic page zoom.
     const mobileFrame = await page.evaluate(() => ({
       viewportScale: window.visualViewport?.scale ?? 1,
