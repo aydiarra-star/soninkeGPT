@@ -1327,6 +1327,8 @@ window.SONINKEGPT_I18N_CATALOG = {
       "community_suggestion_meaning_label": { fr: "Sens ou traduction proposée", en: "Suggested meaning or translation" },
       "community_suggestion_not_validation": { fr: "Une proposition n'est pas une validation.", en: "A suggestion is not a validation." },
       "community_suggestion_review_policy": { fr: "Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.", en: "Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio." },
+      "community_suggestion_send": { fr: "Envoyer ma proposition", en: "Submit my suggestion" },
+      "community_suggestion_submission_status": { fr: "Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios.", en: "Your suggestion will be sent to the community review queue for human review. It will not be added automatically to the corpus or to audio." },
       "close": { fr: "Fermer", en: "Close" },
       "complementary_review_step": { fr: "Étape de revue complémentaire", en: "Complementary review step" },
       "copied": { fr: "Copié", en: "Copied" },
