@@ -4162,7 +4162,11 @@ async function generateConversationResponse(message, conversation) {
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
-  const retrieved = buildLocalCorpusContext(message);
+  const teachingRequest = /\\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\\b/.test(normalizeWord(message));
+  // Pour une demande d'enseignement ouverte, récupérer une première leçon
+  // à partir de salutations attestées au lieu d'envoyer un contexte vide.
+  const retrievalQuery = teachingRequest ? "bonjour merci au revoir" : message;
+  const retrieved = buildLocalCorpusContext(retrievalQuery);
   const history = (conversation?.messages || [])
     .slice(0, -1)
     .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
@@ -4185,10 +4189,8 @@ async function generateConversationResponse(message, conversation) {
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
-    if (payload.warning) {
-      const warningLabel = responseLanguage === "en" ? "Caution" : "Précaution";
-      answer += "\n\n*" + warningLabel + ": " + String(payload.warning) + "*";
-    }
+    // Les diagnostics de récupération restent dans les métadonnées API ;
+    // ne pas exposer les avertissements techniques dans la conversation.
     return answer;
   } catch {
     if (responseLanguage === "en") {
