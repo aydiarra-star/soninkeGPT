@@ -48,18 +48,18 @@ Les équivalences botaniques sont des identifications documentaires à revérifi
 
 | Forme conservée | Identification / glose rapportée | État / précaution |
 |---|---|---|
-| `fa` | jujubier | Nom d'espèce rapporté ; variété et référence exacte à compléter. |
-| `nete` | néré | Nom d'espèce rapporté ; variété et référence exacte à compléter. |
-| `kide` | baobab (`Adansonia digitata`) | Forme donnée par le référent ; une source forestière malienne rapporte « Kidé (Sarakolé) ». |
-| `kiide` | baobab | Variante documentaire à conserver séparément de `kide` jusqu'à vérification dialectale/orthographique. |
-| `sexenne` | dattier du désert | Identification rapportée ; nom scientifique et source exacte à contrôler. |
+| `fa` | jujubier (`Ziziphus mauritiana`) | Attesté explicitement par Chastanet, étude du Gooy/Gajaaga, p. 261 ; fruits cueillis régulièrement. |
+| `nete` | néré / arbre à farine (`Parkia biglobosa`) | Attesté explicitement par Chastanet, étude du Gooy/Gajaaga, p. 261 ; fruits récoltés comme aliment d'appoint. |
+| `kide` | baobab (`Adansonia digitata`) | Forme donnée par le référent et attestée par Chastanet, Gooy/Gajaaga, p. 261 ; fruits et feuilles récoltés. |
+| `kiide` | baobab | Forme distinctement imprimée dans Girier, *Parlons soninké* (1996), pp. 268–269 ; Chastanet écrit `kide` p. 261. Garder les deux graphies séparées, aucune normalisation automatique. |
+| `sexenne` | dattier du désert (`Balanites aegyptiaca`) | Attesté par Chastanet, Gooy/Gajaaga, p. 262, parmi les fruits cueillis en période de famine. |
 | `xaralle` | tamarinier | Identification rapportée ; conserver la forme sans fusion avec d'autres graphies. |
 | `yaafe` | identification non établie | Ne pas attribuer d'espèce par supposition. |
-| `dinde` | figuier (`Ficus`, possiblement `Ficus sycomorus`) | Identification à confirmer ; garder distinct de `dindé`. |
+| `dinde` | figuier (`Ficus syncomorus`, graphie de la source) | Attesté par Chastanet, Gooy/Gajaaga, p. 262 ; forme exacte conservée, nom botanique à contrôler. Garder distinct de `dindé`. |
 | `dindé` | figuier (`Ficus`, possiblement `Ficus sycomorus`) | Variante graphique relevée ; ne pas fusionner avant contrôle de la source. |
-| `mandaxxe` | Boscia du Sénégal (`Boscia senegalensis`) | Équivalence rapportée dans Chastanet/IRD ; page et variété à retrouver. |
-| `juujo` | Boscia du Sénégal (`Boscia senegalensis`) | Forme associée dans les relevés ; synonymie avec `mandaxxe` à confirmer, ne pas fusionner. |
-| `sundaame` | Crateva (`Crateva religiosa`) | Équivalence rapportée dans Chastanet/IRD ; page et variété à retrouver. |
+| `mandaxxe` | Boscia du Sénégal (`Boscia senegalensis`) | Attesté par Chastanet, Gooy/Gajaaga, p. 262, avec `juujo` ; récolté en période de famine. |
+| `juujo` | Boscia du Sénégal (`Boscia senegalensis`) | Attesté par Chastanet, Gooy/Gajaaga, p. 262, avec `mandaxxe` ; synonymie exacte et statut de variante à confirmer. |
+| `sundaame` | Crateva (`Crateva religiosa`) | Attesté par Chastanet, Gooy/Gajaaga, p. 262 ; feuilles mentionnées parmi les plantes consommées en période de pénurie. |
 | `xaarite` | karité (`Vitellaria paradoxa`) | Équivalence rapportée dans le lexique Girier ; référence précise à compléter. |
 | `bantine` | fromager | Identification rapportée mais espèce exacte à préciser. |
 | `gaawa` | Celtis (`Celtis integrifolia`) | Équivalence rapportée dans le lexique Girier ; variété à confirmer. |
@@ -93,8 +93,8 @@ Ces formes ont été mentionnées au cours du relevé, mais leur sens exact, leu
 | Forme conservée | Glose / identification rapportée | Précaution |
 |---|---|---|
 | `kese` | casse fétide | Peut désigner une plante non arborescente ; ne pas classer comme arbre confirmé. |
-| `sejefe` | `Leptadenia hastata` | Plante non nécessairement arborescente ; conserver séparément. |
-| `serefate` | `Leptadenia hastata` | Forme associée dans les relevés ; synonymie avec `sejefe` à confirmer. |
+| `sejefe` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 262, écrit `sejefe` ou `serefate` ; plante non arborescente, garder séparément. |
+| `serefate` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 262, écrit `sejefe` ou `serefate` ; relation exacte entre formes à vérifier auprès des locuteurs. |
 
 ## F. Provenance et limites documentaires
 
@@ -110,3 +110,30 @@ Les formes `kide` et `Fassobara` ont été explicitement fournies par le référ
 4. Distinguer homonymes, variantes orthographiques, variantes dialectales et synonymes réels.
 5. Faire valider séparément les gloses françaises et anglaises à partir des sens attestés.
 6. N'ouvrir qu'ensuite une proposition séparée d'intégration au lexique actif, accompagnée de tests de non-régression.
+
+
+## H. Attestations primaires désormais localisées
+
+### Monique Chastanet — Gooy / ancien Gajaaga
+
+Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chapitre XI, pp. 254–271 (PDF IRD consulté).
+
+- **P. 255** : l'autrice précise que les termes soninké sont transcrits selon l'alphabet phonétique officiel du Sénégal.
+- **P. 255–256** : elle situe son enquête principalement au Gajaaga et précise que le Gooy est une ancienne province de l'État soninké du Gajaaga ; les témoignages ont été recueillis de 1980 à 1986 au Gajaaga, mais aussi dans d'autres régions qu'il faut garder distinctes.
+- **P. 261** : attestations explicites : fa = jujubier (*Ziziphus mauritiana*), nete = arbre à farine/néré (*Parkia biglobosa*), kide = baobab (*Adansonia digitata*). L'étude décrit les fruits et feuilles du baobab comme ressources alimentaires ; elle ne constitue pas un inventaire exhaustif.
+- **P. 262** : sexenne = *Balanites aegyptiaca* ; mandaxxe ou juujo = *Boscia senegalensis* ; sejefe ou serefate = *Leptadenia hastata* ; dinde = *Ficus syncomorus* (graphie botanique reproduite telle que dans le texte) ; sundaame = *Crateva religiosa*.
+- **P. 262, note 15** : Chastanet distingue une pratique observée au Gidimaxa mauritanien de ce qu'elle a observé au Gajaaga. Ne pas transférer automatiquement une pratique ou une appellation d'une région à l'autre.
+
+Cette source est particulièrement utile parce qu'elle relie plusieurs noms soninkés à des espèces botaniques et précise le terrain Gajaaga/Gooy. Elle ne suffit toutefois pas à certifier que chaque forme est identique dans tous les villages de Bakel ou de Moudéry.
+
+### Christian Girier — *Parlons soninké*
+
+Christian Girier, *Parlons soninké*, L'Harmattan, 1996, ISBN 2-7384-3769-9, pp. 268–269 : lexique botanique bilingue. L'extraction du PDF présente une mise en colonnes/OCR imparfaite ; les formes yitte, dare, niime, dinde, tuuro, xaame, sanbe, tuudo, xiile, nete, xaralle, kiide, xaarite, bantine et gaawa sont repérées dans cette section. Les correspondances exactes doivent être contrôlées visuellement sur la page imprimée avant de considérer chaque paire forme–espèce comme définitivement établie.
+
+### Source comparative CNRS — lexique des noms
+
+Le lexique CNRS « Soninké : lexique (noms) » atteste notamment yitte « arbre », diga « forêt », yittirenme « fruit », hunce « graine », dare « feuille », ñiime « racine », korome « écorce », huuge « fleur » et sokke « herbe ». La variété et le terrain précis de cette liste doivent être établis avant transfert au Gajaaga/Bakel.
+
+### Conséquence pour le dossier
+
+Les entrées fa, nete, kide, sexenne, mandaxxe, juujo, sejefe, serefate, dinde et sundaame disposent maintenant d'une référence paginée de terrain Gajaaga/Gooy. Elles restent dans le dossier documentaire : aucune validation communautaire locale, intégration au lexique actif, génération audio ou modification du RAG n'est effectuée par cette mise à jour.
