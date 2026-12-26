@@ -30,7 +30,7 @@
         "Identifier les 26 graphèmes de référence et retrouver leur repère de prononciation documenté",
         "Lire des mots et reconnaître les variantes sans les confondre",
         "Associer les valeurs numériques aux formes principales évaluables",
-        "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées"
+        "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances."
       ],
       entry: "Aucun prérequis linguistique : le parcours commence par l’alphabet et les repères de lecture.",
       completion: "Valider les étapes disponibles sur l’alphabet, la numération confirmée et les contenus débutants effectivement couverts, sans considérer les contenus absents comme acquis.",
