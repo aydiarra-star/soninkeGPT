@@ -1,6 +1,16 @@
 -- Community suggestions are stored separately from the validated Soninke corpus.
 -- Applying this migration never inserts, updates, or deletes lexical/audio corpus data.
-CREATE TABLE IF NOT EXISTS public.community_contributions (
+CREATE SCHEMA IF NOT EXISTS community;
+
+DO $
+BEGIN
+    IF to_regclass('community.community_contributions') IS NULL
+       AND to_regclass('public.community_contributions') IS NOT NULL THEN
+        ALTER TABLE public.community_contributions SET SCHEMA community;
+    END IF;
+END $;
+
+CREATE TABLE IF NOT EXISTS community.community_contributions (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     contribution_type text NOT NULL
         CHECK (contribution_type IN ('word', 'expression', 'sentence', 'proverb', 'riddle', 'correction')),
@@ -25,12 +35,12 @@ CREATE TABLE IF NOT EXISTS public.community_contributions (
 );
 
 CREATE INDEX IF NOT EXISTS community_contributions_status_created_idx
-    ON public.community_contributions (status, created_at DESC);
+    ON community.community_contributions (status, created_at DESC);
 
 CREATE INDEX IF NOT EXISTS community_contributions_form_lookup_idx
     ON public.community_contributions (lower(soninke_form));
 
-COMMENT ON TABLE public.community_contributions IS
+COMMENT ON TABLE community.community_contributions IS
     'Unvalidated community suggestions. Human review is required; this table is never the official corpus.';
-COMMENT ON COLUMN public.community_contributions.status IS
+COMMENT ON COLUMN community.community_contributions.status IS
     'pending/in_review/approved/rejected/duplicate are workflow states, not automatic corpus validation.';
