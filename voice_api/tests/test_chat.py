@@ -39,6 +39,11 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("If the user writes in French", body["messages"][0]["content"])
         self.assertEqual(body["messages"][-1]["content"], "Ma femme est partie au marché")
 
+    def test_health_endpoint_returns_ok(self):
+        response = self.client.get("/health")
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json(), {"status": "ok"})
+
     def test_chat_uses_groq_and_passes_corpus_context(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()
