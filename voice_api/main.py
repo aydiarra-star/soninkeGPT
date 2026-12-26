@@ -244,13 +244,19 @@ def chat(request: ChatRequest):
         mode_instructions += (
             "\n\nDEMANDE D'ENSEIGNEMENT — PRIORITÉ PÉDAGOGIQUE : "
             "L'utilisateur veut apprendre, pas recevoir un catalogue de tes capacités. Commence immédiatement "
-            "par une micro-leçon concrète et courte : un objectif, une forme ou expression exacte présente "
-            "dans le contexte fourni, son sens uniquement s'il y figure, puis un exercice simple. "
-            "Respecte mot pour mot les graphies et statuts du contexte. N'invente jamais une traduction, "
-            "une prononciation, une règle ni une phrase. Si le contexte ne contient aucune donnée exploitable, "
-            "ne fabrique pas d'exemple soninké : enseigne brièvement une méthode d'apprentissage sûre et "
-            "demande ensuite quel thème l'utilisateur souhaite travailler. Évite les listes génériques de "
-            "domaines possibles et ne parle pas de l'absence de contexte comme d'une erreur technique."
+            "par une micro-leçon concrète et courte : un objectif, une forme exacte présente dans le contexte, "
+            "son sens uniquement s'il y figure, puis un exercice qui porte uniquement sur cette forme. "
+            "Respecte mot pour mot les graphies et statuts du contexte. Une entrée validée, une variante déclarée "
+            "et une entrée candidate sont trois statuts distincts : ne transforme jamais une forme candidate "
+            "en variante confirmée et ne présente pas deux graphies comme équivalentes sans validation explicite. "
+            "N'invente jamais une traduction, une prononciation, une règle ni une phrase. Un mot isolé ne traduit "
+            "pas une phrase entière : ne demande jamais à l'élève de réutiliser ce mot comme traduction de phrases "
+            "plus longues, et ne fabrique pas de phrases soninkées. Pour un exercice, privilégie la reconnaissance "
+            "du sens, le rappel du mot ou son emploi dans une situation décrite en français. Ne propose une "
+            "traduction de phrase que si cette phrase complète figure elle-même dans le contexte avec un statut "
+            "validé. Si le contexte ne contient aucune donnée exploitable, enseigne brièvement une méthode "
+            "d'apprentissage sûre et demande ensuite quel thème l'utilisateur souhaite travailler. Évite les "
+            "listes génériques de domaines possibles et ne parle pas de l'absence de contexte comme d'une erreur technique."
         )
 
     context_block = request.corpus_context.strip()
