@@ -114,11 +114,19 @@ def integrate(artifact_zip: Path, repo_root: Path) -> dict:
 
         added, already = [], []
         file_records = []
+        gloss_mismatches = []
         for source_item in candidates:
             word_key = key(source_item["text"])
             row = queue_by_key[word_key]
+            # Pronunciation approval does not authorize rewriting lexical glosses.
+            # Keep the artifact metadata untouched and report any discrepancy
+            # against the already-approved queue for separate linguistic review.
             if key(row.get("francais", "")) != key(source_item.get("francais", "")):
-                raise ValueError(f"Glose discordante pour {source_item['text']}.")
+                gloss_mismatches.append({
+                    "text": source_item["text"],
+                    "approved_queue_gloss": row.get("francais", ""),
+                    "audio_artifact_gloss": source_item.get("francais", ""),
+                })
             rel = source_item.get("url", "")
             if not rel.startswith("audio/generated/") or not rel.endswith(".wav"):
                 raise ValueError(f"Chemin WAV inattendu pour {source_item['text']}: {rel}")
@@ -193,6 +201,7 @@ def integrate(artifact_zip: Path, repo_root: Path) -> dict:
             "failed_generation": ["Taafiya"],
             "pending_kept": ["Taafiya"],
             "pending_removed": removed_pending,
+            "gloss_mismatches_for_separate_review": gloss_mismatches,
             "files": file_records,
         }
         report_path = repo_root / "data/reports/lot24-integration-report.json"
