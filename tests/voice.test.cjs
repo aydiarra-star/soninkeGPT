@@ -62,6 +62,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 (async () => {
   await evaluate('loadAllData()');
 
+  const inlineAudioHtml = evaluate("renderMarkdown('Daga goli')");
+  assert.equal((inlineAudioHtml.match(/data-audio-word=/g) || []).length, 2,
+    "Une réponse écrite sans marqueur doit proposer l'écoute de chaque mot disposant d'un WAV de référence");
+  const quotedAudioHtml = evaluate("renderMarkdown('Le mot « daga » signifie partir.')");
+  assert(quotedAudioHtml.includes('data-audio-word="daga"'),
+    "Un mot soninké cité dans une explication doit recevoir son bouton d'écoute");
+  const markedAudioHtml = evaluate("renderMarkdown('{{pair:daga|partir|mot}}')");
+  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 1,
+    "Les cartes déjà balisées ne doivent pas recevoir de bouton audio en double");
+
   // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
   const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
   assert(lessonHtml.includes('class="lesson-card"'), 'Une réponse structurée en leçon doit devenir une carte pédagogique');
@@ -382,7 +392,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
   assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture") && lexicalSampleReply.includes("phrase échantillon confirmée fixture"),
-    "Une recherche lexicale doit écarter l’exemple candidat tout en conservant l’exemple confirmé.");
+    "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
   assert(phraseSampleReply.includes("sens à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
@@ -424,7 +434,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const sentenceRecall = evaluate("buildSingleOrPhraseAnswer('', ['expression sens partagé fixture', 'bonus'], 'all')");
   assert(sentenceRecall.includes("qzári test") && sentenceRecall.includes("qzàri test"),
     "La recherche d'une phrase plus longue doit conserver toutes les correspondances d'expression concurrentes");
-  assert(sentenceRecall.includes("plusieurs formulations possibles"),
+  assert(sentenceRecall.includes("une possibilité parmi plusieurs formes"),
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
   const entries = evaluate('state.entries');
