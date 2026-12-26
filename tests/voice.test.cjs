@@ -611,11 +611,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
     'Les mots sans correspondance doivent être signalés sans bloquer toute la composition');
   const fallbackReply = evaluate("fallbackComposedPhrase('je mange le riz chaque jour')");
-  assert(/Correspondances lexicales trouvées/i.test(fallbackReply),
+  assert(/Mots et expressions proches/i.test(fallbackReply),
     'Quand la grammaire est incertaine, la réponse doit présenter les correspondances lexicales');
   assert(!fallbackReply.includes(lexicalFallback.sentence),
     'Le fallback ne doit pas présenter l’assemblage dans l’ordre français comme une phrase soninkée');
-  assert(/Je n'ai pas trouvé de phrase complète attestée/i.test(fallbackReply),
+  assert(/Je n’ai pas assez d’éléments fiables pour proposer une phrase complète/i.test(fallbackReply),
     'Le fallback doit expliciter que la phrase complète n’est pas attestée');
 
   // ── Composition grammaticale : Sujet + Auxiliaire + Objet + Verbe (corpus attesté) ──
