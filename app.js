@@ -2920,18 +2920,15 @@ function generateResponse(message) {
       exactExpressions.push({ snk, fr: fr || trimmed, note, pending });
     };
     for (const p of PHRASEBOOK) {
+      if (isPhrasebookPending(p)) continue;
       if (normalizeWord(p.fr).replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        addExactExpression(p.snk, p.fr, p.note, isPhrasebookPending(p));
+        addExactExpression(p.snk, p.fr, p.note, false);
       }
     }
     for (const sample of state.samples) {
+      if (isSamplePending(sample)) continue;
       if (normalizeWord(sample.french || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        addExactExpression(
-          sample.soninke,
-          sample.french,
-          "Exemple de phrase du corpus",
-          isSamplePending(sample)
-        );
+        addExactExpression(sample.soninke, sample.french, "", false);
       }
     }
     for (const audio of state.audioByWord.values()) {
@@ -2940,9 +2937,9 @@ function generateResponse(message) {
       }
     }
     for (const entry of state.entries) {
+      if (isEntryPending(entry)) continue;
       if (normalizeWord(entry.francais || "").replace(/[.!?;:,]+$/g, "") === exactFrenchQuery) {
-        const entryPending = isEntryPending(entry);
-        addExactExpression(entry.soninke, entry.francais, "", entryPending);
+        addExactExpression(entry.soninke, entry.francais, "", false);
       }
     }
     if (exactExpressions.length) {
