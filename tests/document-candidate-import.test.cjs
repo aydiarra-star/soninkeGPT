@@ -118,7 +118,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     .some(entry => entry.soninke === proverbQuery),
     'Le proverbe restauré doit être retrouvable par son explication française');
   const display = evaluate("formatEntryBullet(lookupTerm('faŋŋume').exact.find(entry => entry.soninke === 'faŋŋume'))");
-  assert(/à vérifier/.test(display), 'L’affichage doit signaler explicitement la vérification requise');
+  assert(/à vérifier|sens à confirmer/.test(display), 'L’affichage doit signaler explicitement la vérification requise, avec le libellé public simplifié autorisé.');
   console.log('Document import passed: 489 candidate records, 32 proverbs/citations, 3 riddles, searchable index, and review-only attestation.');
 })().catch(error => {
   console.error(error);

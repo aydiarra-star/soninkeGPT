@@ -304,7 +304,7 @@
     // avec repli sur le libellé français historique.
     const heading = detail.querySelector("h5[data-academy-corpus-list]")
       || [...detail.querySelectorAll("h5")]
-        .find(node => node.textContent.trim().startsWith("Formes du corpus associées"));
+        .find(node => node.textContent.trim().startsWith("Mots et expressions liés"));
     const list = heading && heading.nextElementSibling;
     if (!list || list.tagName !== "UL") return [];
     return [...list.querySelectorAll(":scope > li")].map(row => {
@@ -331,7 +331,7 @@
     section.setAttribute("aria-label", "Exercices pratiques de la leçon");
     section.append(element("h5", "", "Entraînement actif"));
     section.append(element("p", "setting-info",
-      "Deux exercices par forme disponible : traduire vers le français, puis retrouver la forme soninkée. Les réponses sont comparées exactement aux entrées du corpus."));
+      "Chaque forme retenue pour l’entraînement donne lieu à deux exercices : retrouver son sens en français, puis écrire sa forme en soninké."));
     const previous = core.readProgress()[lessonId];
     const history = element("p", "academy-practice-history", previous
       ? `Votre progression : ${previous.attempts} séance(s) · dernier résultat ${previous.lastScore}% · meilleur résultat ${previous.bestScore}%.`
@@ -506,7 +506,7 @@
     panel.replaceChildren();
     panel.append(element("h4", "", "Évaluations progressives"));
     panel.append(element("p", "setting-info",
-      "Les étapes sont construites à partir des fiches de référence et des entrées lexicales attestées disponibles pour chaque niveau. Les contenus absents ou ambigus restent exclus. Seuil de réussite : 80 %."));
+      "Les exercices s’appuient sur les fiches et les mots étudiés à chaque niveau. Les contenus ambigus sont écartés. Seuil de réussite : 80 %."));
     const overview = element("ol", "academy-assessment-stages");
     records.forEach(({ stage, record }, index) => {
       const item = element("li", "", stage.title + " — " +

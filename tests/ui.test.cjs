@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const anDutuJs = fs.readFileSync('an-dutu.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -43,6 +45,10 @@ assert(js.includes("I won't guess a translation"),
 
 // Response language remains additive and separate from the validated corpus.
 const responseLanguage = extractElementById(html, 'response-language');
+assert(html.includes('class="response-language-visible"') && html.includes('FR/EN'),
+  'Le sélecteur de langue doit afficher clairement FR/EN tout en gardant le contrôle natif interactif.');
+assert(css.includes('.response-language-control select') && css.includes('opacity: 0'),
+  'Le sélecteur compact doit rester interactif sans afficher les options natives par-dessus son libellé.');
 assert(responseLanguage && responseLanguage.includes('value="fr"') && responseLanguage.includes('value="en"'),
   'Le sélecteur doit proposer le français et l’anglais');
 assert(js.includes('soninkegpt_response_language'), 'La préférence linguistique doit être persistée');
@@ -54,7 +60,7 @@ assert(html.includes('src="ui-language.js'), 'Le module de langue de l’interfa
 const welcomeScreen = extractElementById(html, 'welcome-screen');
 assert(welcomeScreen, '#welcome-screen must exist');
 assert(welcomeScreen.includes('Bienvenue sur SoninkeGPT'), 'Le titre Bienvenue sur SoninkeGPT doit être présent');
-assert(welcomeScreen.includes("L'assistant vocal de la langue soninké"), 'La sous-description doit être présente');
+assert(welcomeScreen.includes("L’assistant vocal pour découvrir et pratiquer le soninké"), 'La sous-description doit être présente');
 
 for (const forbiddenInHome of [
   'Parlez en soninké',
@@ -104,16 +110,22 @@ const dictModal = extractElementById(html, 'dictionary-modal');
 assert(dictModal && dictModal.includes('Écouter la voix de référence'), 'Lexique Audio doit contenir « Écouter la voix de référence »');
 assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveautés'),
   'Le dictionnaire doit ouvrir un onglet Nouveautés pour les dernières entrées');
-assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
+assert(dictModal.includes('data-dir="review"') && dictModal.includes('Comparer les sens'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
-assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),
+assert(dictionaryRenderer.includes("Prononciation validée · sens à confirmer"),
+  "Une prononciation validée ne doit pas faire passer un texte culturel candidat pour un sens confirmé.");
+assert(dictionaryRenderer.includes("Forme confirmée") && dictionaryRenderer.includes("Forme disponible"),
+  "Le dictionnaire doit conserver une distinction lisible entre les formes confirmées et disponibles.");
+assert(js.includes("Proposition à confirmer"),
+  "Une phrase composée doit conserver un repère visible indiquant qu’elle reste à confirmer.");
+assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Sens proposé B'),
   'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
   'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
 assert(dictionaryRenderer.includes('dictDirection === "recent"'),
   'Le filtre Nouveautés doit isoler les lots récemment intégrés');
-assert(dictionaryRenderer.includes('Traduction non fournie'),
+assert(dictionaryRenderer.includes('Sens non renseigné pour le moment'),
   'Les expressions sans glose doivent rester visibles sans traduction inventée');
 assert(dictModal.includes('Apprenez la langue') && dictModal.includes('Écoutez la prononciation authentique'), 'Lexique Audio doit regrouper apprentissage et écoute authentique');
 assert(dictModal.includes('Apprends-moi 5 mots'), 'Lexique Audio doit inclure les modules de vocabulaire');
@@ -215,7 +227,40 @@ const sandbox = {
   fetch: async () => ({ ok: false, text: async () => '' }),
 };
 vm.createContext(sandbox);
+
 vm.runInContext(js, sandbox);
+const simpleCard = vm.runInContext(
+  "renderMarkdown(" + JSON.stringify("### Signification\nUne explication simple.\n\n+ Premier exemple\n* Deuxième exemple") + ")",
+  sandbox
+);
+assert.match(simpleCard, /learning-card/,
+  "Chaque réponse doit être enveloppée dans une carte pédagogique commune.");
+assert.match(simpleCard, /lesson-section-title/,
+  "Les titres Markdown doivent devenir des titres visuels, jamais rester bruts.");
+assert.doesNotMatch(simpleCard, /###|^\s*[+*]\s/m,
+  "Les marqueurs de titres et de listes ne doivent jamais apparaître dans la réponse.");
+const unknownTranslation = vm.runInContext("unknownAnswer('xaral-test')", sandbox);
+assert.match(unknownTranslation, /xaral-test/,
+  "Une réponse inconnue doit reprendre le terme demandé sans afficher de placeholder.");
+assert.doesNotMatch(unknownTranslation, /\$\{term\}/,
+  "Le texte de repli ne doit pas exposer une interpolation non résolue.");
+const tableCard = vm.runInContext(
+  "renderMarkdown(" + JSON.stringify("### Détails\n\n| Élément | Forme | Sens |\n|--------|-------|------|\n| Verbe | xaji | malade |") + ")",
+  sandbox
+);
+assert.match(tableCard, /learning-table-cards/,
+  "Les tableaux doivent devenir des cartes lisibles sur mobile.");
+assert.match(tableCard, /learning-table-field/,
+  "Chaque cellule doit être présentée comme un champ lisible.");
+assert.doesNotMatch(tableCard, /\|[-| ]{3,}\|/,
+  "Les séparateurs de tableaux Markdown ne doivent jamais apparaître.");
+assert(css.includes(".learning-card") && css.includes(".learning-table-card"),
+  "La charte pédagogique commune et les cartes de tableau doivent être stylées.");
+assert(!academyJs.includes("Audio à vérifier"),
+  "L’Académie ne doit pas exposer les statuts techniques de validation audio.");
+assert(anDutuJs.includes("\${escapeHtml(article.status)}") && anDutuJs.includes("an-dutu-status"),
+  "An Dutu doit conserver les repères de contexte des articles dans une présentation discrète.");
+
 vm.runInContext(`
   state.entries = [
     { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
@@ -271,13 +316,13 @@ vm.runInContext(`
   assert.equal(isAttestedSoninkeSpan('qa moxo'), true, 'Une forme confirmée dans une relation reste attestée malgré une autre relation à vérifier');
   const pendingRelation = lookupPhrasebook('comment allez-vous');
   assert.equal(pendingRelation.some(p => isPhrasebookPending(p)), true, 'La relation française externe doit garder son statut à vérifier');
-  assert.match(formatPhrasebookBullet(pendingRelation[0]), /à vérifier avec le référent/i, 'Le statut de la relation à vérifier doit être visible');
+  assert.match(formatPhrasebookBullet(pendingRelation[0]), /sens à confirmer/i, 'Le statut de la relation à vérifier doit être visible');
   const pendingGrammarReply = grammarAnswer('comment allez-vous');
-  assert.match(pendingGrammarReply, /à vérifier avec le référent/i, 'La réponse grammaticale doit signaler une traduction en attente');
+  assert.match(pendingGrammarReply, /sens à confirmer/i, 'La réponse grammaticale doit signaler une traduction en attente');
   assert(!pendingGrammarReply.includes('source externe à confirmer'), 'Les notes internes de provenance ne doivent pas être exposées dans la réponse');
-  assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (à vérifier avec le référent)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
+  assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (sens à confirmer)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
   const pendingFallback = fallbackComposedPhrase('comment allez-vous');
-  assert(pendingFallback && /correspondance à vérifier avec le référent/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
+  assert(pendingFallback && /sens à confirmer/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
   assert.equal(isPhrasebookPending(PHRASEBOOK.find(p => p.fr === 'comment allez-vous')), true, 'Le marqueur de provenance à confirmer doit être reconnu');
   PHRASEBOOK.splice(0, PHRASEBOOK.length);
 `, sandbox);
@@ -409,7 +454,6 @@ assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations
   'Les interactions doivent être installées avant la lecture des conversations');
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
@@ -560,9 +604,9 @@ const academyMainScript = academyScriptSources.map(src => src.match(/(?:^|\/)aca
 const academyPracticeScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy-practice\.js\?v=([^&"]+)/)).find(Boolean);
 assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
-assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
+assert.equal(academyMainScript[1], '20261226-pedagogical-cards-2',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
-assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
+assert.equal(academyPracticeScript[1], '20261226-pedagogical-cards-2',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy\.js\?v=/.test(src)).length, 1,
   'Le script principal de l’Académie doit être chargé une seule fois');

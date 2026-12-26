@@ -2830,6 +2830,58 @@ a,
 }
 
 
+/* Langage visuel commun : une expérience pédagogique cohérente dans toute l’application. */
+.assistant-learning-card, .lesson-card {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  margin: 10px 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
+  overflow-wrap: anywhere;
+}
+.assistant-learning-card > p, .lesson-card > p { margin: 0; line-height: 1.65; }
+.assistant-learning-card > h4, .lesson-card > h4 { margin: 3px 0 0; color: var(--primary-ink); font-size: 13px; font-weight: 750; }
+.assistant-learning-card > h3, .lesson-card > h3 { margin: 0; }
+.assistant-learning-card .soninke-pair, .lesson-card .soninke-pair { margin: 2px 0; }
+.assistant-learning-card .pair-foot:empty, .lesson-card .pair-foot:empty { display: none; }
+
+.response-table-cards { display: grid; gap: 9px; min-width: 0; }
+.response-table-card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.response-table-card dl { display: grid; gap: 9px; margin: 0; }
+.response-table-field { display: grid; grid-template-columns: minmax(88px, .75fr) minmax(0, 1.4fr); gap: 10px; align-items: start; }
+.response-table-field dt { color: var(--text-faint); font-size: 11px; font-weight: 700; }
+.response-table-field dd { min-width: 0; margin: 0; color: var(--text); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+
+.dict-card, .academy-lesson, .an-dutu-article {
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+.academy-lesson { align-items: start; }
+.academy-lesson-copy { min-width: 0; }
+.academy-lesson-meaning { margin: 6px 0 5px !important; color: var(--text) !important; font-size: 14px !important; line-height: 1.5; }
+.academy-lesson-category { display: inline-flex; padding: 3px 8px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted); font-size: 10px; font-weight: 650; }
+.an-dutu-article h4 { line-height: 1.4; }
+.an-dutu-article p { line-height: 1.7; }
+
+@media (max-width: 560px) {
+  .assistant-learning-card, .lesson-card { gap: 10px; margin: 8px 0; padding: 13px; border-radius: var(--radius-md); }
+  .response-table-field { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .academy-lesson { grid-template-columns: minmax(0, 1fr); gap: 9px; padding: 12px; }
+  .academy-lesson-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+}
+
+
 /* ── Contribution linguistique communautaire ── */
 .community-contribution-body { display:grid; gap:16px; }
 .community-contribution-notice { padding:14px; border:1px solid var(--line); border-left:3px solid var(--primary); border-radius:12px; background:var(--surface-soft); }

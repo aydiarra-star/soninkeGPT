@@ -52,7 +52,48 @@
       "Liste lexicale validée par le référent linguistique": "Lexical list validated by the linguistic referent",
       "Validation du référent linguistique": "Validation by the linguistic referent",
       "Phrase audio validée par le référent": "Audio sentence validated by the referent",
-      "SoninkeGPT — L'assistant vocal de la langue soninké": "SoninkeGPT — Soninke language voice assistant"
+      "SoninkeGPT — L'assistant vocal de la langue soninké": "SoninkeGPT — Soninke language voice assistant",
+      "L’assistant vocal pour découvrir et pratiquer le soninké. Parlez, écoutez, apprenez avec des enregistrements authentiques.": "Your voice assistant for discovering and practising Soninke. Speak, listen and learn with authentic recordings.",
+      "Parlez et obtenez une réponse en soninké": "Speak and get an answer in Soninke",
+      "Dictez ou enregistrez votre voix en français ou en soninké. Les formes disponibles sont lues avec la voix de référence.": "Dictate or record your voice in French or Soninke. Available forms are played in the reference voice.",
+      "Correspondances Soninké → Français": "Soninke → French matches",
+      "Réponses fondées sur des formulations confirmées": "Answers based on confirmed expressions",
+      "Voix de référence du soninké": "Soninke reference voice",
+      "Fiches de vocabulaire et exemples": "Vocabulary cards and examples",
+      "Enregistrements authentiques de la voix de référence": "Authentic recordings in the reference voice",
+      "Nouveautés : mots, expressions, proverbes et devinettes. Les formulations à confirmer sont signalées discrètement.": "New: words, expressions, proverbs and riddles. Expressions that need confirmation are marked discreetly.",
+      "Certaines fiches présentent deux sens possibles pour aider à distinguer les nuances.": "Some cards show two possible meanings to help distinguish nuances.",
+      "Comparer les sens": "Compare meanings",
+      "Proverbes & récits soninkés": "Soninke proverbs & stories",
+      "Apprendre progressivement avec des mots, des expressions et des enregistrements authentiques.": "Learn step by step with words, expressions and authentic recordings.",
+      "Les leçons progressent des notions simples vers les expressions plus complexes. De nouveaux contenus sont ajoutés au fil des confirmations.": "Lessons progress from simple concepts to more complex expressions. New content is added as it is confirmed.",
+      "Préparation de vos leçons…": "Preparing your lessons…",
+      "Tous les audios utilisent les enregistrements de la voix de référence. Aucune voix de synthèse du navigateur n'est utilisée.": "All audio uses recordings of the reference voice. Browser-generated speech is never used.",
+      "SoninkeGPT privilégie les formulations fiables en soninké. Si une traduction reste incertaine, elle n’est pas présentée comme une certitude. Les formes issues d’autres langues sont écartées.": "SoninkeGPT prioritises reliable Soninke expressions. Uncertain translations are not presented as facts. Forms from other languages are excluded.",
+      "SoninkeGPT est un projet communautaire dédié à la préservation et à la transmission du soninké.": "SoninkeGPT is a community project dedicated to preserving and sharing Soninke.",
+      "La bibliothèque réunit": "The library brings together",
+      "mots et expressions.": "words and expressions.",
+      "Elle propose aussi": "It also offers",
+      "enregistrements audio authentiques.": "authentic audio recordings.",
+      "Lire les syllabes en respectant les voyelles longues et les consonnes doubles": "Read syllables while respecting long vowels and doubled consonants",
+      "Lire des mots et reconnaître les variantes sans les confondre": "Read words and recognise variants without confusing them",
+      "Découvrir les premières expressions du quotidien et comprendre leurs nuances": "Discover everyday expressions and understand their nuances",
+      "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances.": "Explore expressions with confirmed meanings and understand their nuances.",
+      "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées": "Discover expressions with confirmed meanings and explore their documented nuances",
+      "Proposition à confirmer": "Proposal to confirm",
+      "La phrase complète reste à confirmer.": "The full sentence still needs confirmation.",
+      "Plusieurs formulations possibles selon le contexte.": "Several possible expressions depending on context.",
+      "Mots et expressions proches": "Related words and expressions",
+      "Mots et expressions associés": "Related words and expressions",
+      "Je n’ai pas assez d’éléments fiables pour proposer une phrase complète.": "I don’t have enough reliable information to suggest a complete sentence.",
+      "Je préfère ne pas deviner.": "I’d rather not guess.",
+      "Sens non trouvé pour": "No meaning found for",
+      "Pour proposer une phrase naturelle, il me faut un exemple complet ou une règle grammaticale suffisamment claire.": "To suggest a natural sentence, I need a complete example or a sufficiently clear grammatical rule.",
+      "Sens à confirmer": "Meaning to be confirmed",
+      "Forme confirmée": "Confirmed form",
+      "Forme disponible": "Available form",
+      "Prononciation validée · sens à confirmer": "Pronunciation confirmed · meaning to be confirmed",
+      "Sens à comparer": "Compare meanings"
     },
     "academy": {
       "Réviser mes erreurs": "Review my mistakes",
@@ -136,6 +177,18 @@
     {
       "re": "^(\\d+) leçon terminée$",
       "en": "$1 lesson completed"
+    },
+    {
+      "re": "^Comparer les sens \\((\\d+)\\)$",
+      "en": "Compare meanings ($1)"
+    },
+    {
+      "re": "^(\\d+) mot\\(s\\) et expression\\(s\\) disponible\\(s\\) dans cette catégorie\\.$",
+      "en": "$1 words and expressions available in this category."
+    },
+    {
+      "re": "^Enregistrements de la voix de référence : (\\d+)\\. Aucune voix de synthèse du navigateur n’est utilisée\\.$",
+      "en": "Reference voice recordings: $1. No browser-generated speech is used."
     }
   ]
 }
