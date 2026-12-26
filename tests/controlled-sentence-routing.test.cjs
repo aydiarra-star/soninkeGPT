@@ -49,7 +49,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 
   const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
   assert(
-    !tomorrowComposition.includes("N yi rini goli kumbene"),
+    ! /\{\{pair:N yi rini goli kumbene\|/.test(tomorrowComposition),
     'Ne pas présenter « N yi rini goli kumbene » (« Je viendrais travailler demain ») comme traduction de « Demain je travaille ».'
   );
   assert(
