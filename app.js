@@ -3345,7 +3345,7 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
   <div class="pair-fr">${safeFr}</div>
-  <div class="pair-foot">${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : ""}${partialHtml}</div>
+  <div class="pair-foot">${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : att.level === "composed" ? '<span class="pair-badge is-review">Proposition à confirmer</span>' : att.level === "referent" ? '<span class="pair-badge is-attested">Forme confirmée</span>' : att.level === "corpus" ? '<span class="pair-badge is-attested">Forme disponible</span>' : ""}${partialHtml}</div>
 </div>`;
 }
 
@@ -4654,6 +4654,18 @@ function renderDictResults() {
     ` + matchingAudios
       .map((a) => {
         const fav = isFavorite(a.text, a.francais || "");
+        const audioStatus = a.unmapped
+          ? "Enregistrement à identifier"
+          : a.cultural && a.textStatus === "candidate_unverified"
+            ? "Prononciation validée · sens à confirmer"
+            : a.cultural
+              ? "Prononciation validée par l’utilisateur"
+              : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique")
+                ? "Prononciation validée par le référent"
+                : a.generated ? "Prononciation à confirmer" : "Enregistrement de référence";
+        const culturalCategory = a.cultural
+          ? '<span>' + esc(a.category === "proverb" ? "Proverbe" : a.category === "riddle" ? "Devinette" : "Expression") + '</span>'
+          : "";
         return `<div class="dict-card">
           <div class="dict-card-head">
             <h4 lang="snk">${esc(a.text)}</h4>
@@ -4661,6 +4673,7 @@ function renderDictResults() {
             <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "mot"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(a.text)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
           </div>
           <div class="dict-translation">${a.francais ? esc(a.francais) : "Sens non renseigné pour le moment."}</div>
+          <div class="dict-meta"><span class="pair-badge ${a.unmapped || a.generated || (a.cultural && a.textStatus === "candidate_unverified") ? "is-review" : "is-attested"}">${audioStatus}</span>${culturalCategory}</div>
         </div>`;
       })
       .join("");
@@ -4821,7 +4834,7 @@ function renderDictResults() {
         ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
         ${e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
-          ${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : ""}
+          ${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : att.level === "referent" ? '<span class="pair-badge is-attested">Forme confirmée</span>' : att.level === "corpus" || e.isReferenceRecord ? '<span class="pair-badge is-attested">Forme disponible</span>' : ""}
           ${e.categorie ? `<span>${esc(String(e.categorie).replace(/_/g, " "))}</span>` : ""}
         </div>
       </div>`;
