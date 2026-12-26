@@ -1876,7 +1876,7 @@ const FR_SUBJECT_PRONOUN_RE = /^(je|j'|tu|t'|il|elle|on|nous|vous|ils|elles)\s+/
 const FR_NP_SUBJECT_RE = /^(?:(le|la|les|un|une|du|de la|des|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s+|(l'|d'))([a-zàâäçéèêëîïôöùûüœ]+(?:\s+[a-zàâäçéèêëîïôöùûüœ]+)?)\s+(?=\S)/i;
 const FR_FUT_PERIPH_RE = /^(?:vais|vas|va|allons|allez|vont)\s+(.+)$/i;
 const FR_PAST_AVOIR_RE = /^(?:ai|as|a|avons|avez|ont)\s+(.+)$/i;
-const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i;
+const FR_PAST_ETRE_RE = /^(?:suis|es|est|sommes|etes|sont|etais|etait|etaient|étais|était|étaient)\s+(.+)$/i;
 const FR_FUT_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:rai|ras|ra|rons|rez|ront)$/i;
 const FR_IMPF_SIMPLE_RE = /^([a-zàâäçéèêëîïôöùûüœ]{2,}?)(?:ais|ait|ions|iez|aient)$/i;
 const FR_TIME_LIST = ["tous les jours", "chaque jour", "aujourd'hui", "demain", "hier", "toujours", "jamais", "maintenant"];
