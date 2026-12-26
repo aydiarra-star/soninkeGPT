@@ -237,12 +237,12 @@ def chat(request: ChatRequest):
         )
 
     teaching_request = bool(re.search(
-        r"\\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\\b",
+        r"\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\b",
         user_message.lower(),
     ))
     if teaching_request:
         mode_instructions += (
-            "\\n\\nDEMANDE D'ENSEIGNEMENT — PRIORITÉ PÉDAGOGIQUE : "
+            "\n\nDEMANDE D'ENSEIGNEMENT — PRIORITÉ PÉDAGOGIQUE : "
             "L'utilisateur veut apprendre, pas recevoir un catalogue de tes capacités. Commence immédiatement "
             "par une micro-leçon concrète et courte : un objectif, une forme ou expression exacte présente "
             "dans le contexte fourni, son sens uniquement s'il y figure, puis un exercice simple. "
