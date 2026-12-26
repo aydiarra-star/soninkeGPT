@@ -3376,7 +3376,7 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   }
   const type = ["mot", "phrase", "expression"].includes(rawType)
     ? rawType
-    : snk.split(/\\s+/).length > 1 ? "phrase" : "mot";
+    : snk.split(/\s+/).length > 1 ? "phrase" : "mot";
   const fav = isFavorite(snk, fr);
   const safeSnk = esc(snk);
   const safeFr = esc(fr);
