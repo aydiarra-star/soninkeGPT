@@ -229,6 +229,11 @@ assert.match(simpleCard, /lesson-section-title/,
   "Les titres Markdown doivent devenir des titres visuels, jamais rester bruts.");
 assert.doesNotMatch(simpleCard, /###|^\s*[+*]\s/m,
   "Les marqueurs de titres et de listes ne doivent jamais apparaître dans la réponse.");
+const unknownTranslation = vm.runInContext("unknownAnswer('xaral-test')", sandbox);
+assert.match(unknownTranslation, /xaral-test/,
+  "Une réponse inconnue doit reprendre le terme demandé sans afficher de placeholder.");
+assert.doesNotMatch(unknownTranslation, /\$\{term\}/,
+  "Le texte de repli ne doit pas exposer une interpolation non résolue.");
 const tableCard = vm.runInContext(
   "renderMarkdown(" + JSON.stringify("### Détails\n\n| Élément | Forme | Sens |\n|--------|-------|------|\n| Verbe | xaji | malade |") + ")",
   sandbox
