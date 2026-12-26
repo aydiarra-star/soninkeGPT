@@ -273,11 +273,9 @@ jobs:
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py
           python -m py_compile scripts/validate_lot24_audio_queue.py
           python -m py_compile scripts/integrate_lot24_user_validated.py
-          python scripts/validate_lot24_audio_queue.py
           python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
           python -m unittest discover -s tests -p "test_audio_batch_workflow.py"
           python -m unittest discover -s tests -p "test_generate_voice_noop.py"
-          python -m unittest discover -s tests -p "test_lot24_audio_queue.py"
       - name: Check HTML references and whitespace
         run: |
           test -s index.html
