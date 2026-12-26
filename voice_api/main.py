@@ -17,6 +17,7 @@ from typing import Literal, Optional
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
+import psycopg
 from pydantic import BaseModel, Field
 
 APP_NAME = "SoninkeGPT Voice API"
@@ -58,6 +59,18 @@ class ChatRequest(BaseModel):
     web_search: bool = False
 
 
+class CommunityContributionRequest(BaseModel):
+    contribution_type: Literal["word", "expression", "sentence", "proverb", "riddle", "correction"]
+    soninke_form: str = Field(min_length=1, max_length=240)
+    meaning: str = Field(default="", max_length=1000)
+    example: str = Field(default="", max_length=1200)
+    region: str = Field(default="", max_length=160)
+    notes: str = Field(default="", max_length=1000)
+    submitted_language: Literal["fr", "en"] = "fr"
+    # Honeypot: real visitors leave this hidden field empty.
+    website: str = Field(default="", max_length=200)
+
+
 @app.get("/")
 def health():
     return {
@@ -73,6 +86,73 @@ def health():
 @app.get("/health")
 def health_check():
     return {"status": "ok"}
+
+
+@app.post("/api/contributions", status_code=202)
+def submit_community_contribution(request: CommunityContributionRequest):
+    """Store a community suggestion for human review; never modify the official corpus."""
+    if request.website.strip():
+        # Quietly accept bot submissions without persisting them.
+        return {"accepted": True, "status": "received"}
+
+    database_url = os.getenv("DATABASE_URL")
+    if not database_url:
+        raise HTTPException(status_code=503, detail="La file de contributions n'est pas encore configurée.")
+
+    soninke_form = request.soninke_form.strip()
+    if not soninke_form:
+        raise HTTPException(status_code=422, detail="La forme soninkée est obligatoire.")
+
+    try:
+        with psycopg.connect(database_url, connect_timeout=5) as connection:
+            with connection.cursor() as cursor:
+                cursor.execute(
+                    """
+                    SELECT id
+                    FROM public.community_contributions
+                    WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
+                      AND status <> 'rejected'
+                    ORDER BY created_at DESC
+                    LIMIT 1
+                    """,
+                    (soninke_form,),
+                )
+                duplicate = cursor.fetchone()
+                status = "duplicate" if duplicate else "pending"
+                cursor.execute(
+                    """
+                    INSERT INTO public.community_contributions (
+                        contribution_type, soninke_form, meaning, example,
+                        region, notes, submitted_language, status, duplicate_of
+                    )
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    """,
+                    (
+                        request.contribution_type,
+                        soninke_form,
+                        request.meaning.strip(),
+                        request.example.strip(),
+                        request.region.strip(),
+                        request.notes.strip(),
+                        request.submitted_language,
+                        status,
+                        duplicate[0] if duplicate else None,
+                    ),
+                )
+    except psycopg.Error as exc:
+        print(f"Community contribution storage error: {type(exc).__name__}")
+        raise HTTPException(
+            status_code=503,
+            detail="Impossible d'enregistrer la proposition pour le moment. Réessayez plus tard.",
+        ) from None
+
+    return {
+        "accepted": True,
+        "status": status,
+        "human_review_required": True,
+        "added_to_corpus": False,
+        "audio_modified": False,
+    }
 
 
 @app.post("/api/chat")
