@@ -3919,7 +3919,7 @@ function buildLocalCorpusContext(query) {
   for (const term of broadGrammarTerms) grammarQueryTerms.delete(term);
 
   const pronounTokens = ["je", "tu", "il", "elle", "nous", "vous", "ils", "elles"];
-  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\s,;]+(?:et\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
+  const pronounListPattern = new RegExp("\\b(?:" + pronounTokens.join("|") + ")\\b(?:[\\s,;]+(?:et\\s+)?\\b(?:" + pronounTokens.join("|") + ")\\b)", "u");
   if (/\bpronoms?\b/u.test(grammarNormalizedQuery) || pronounListPattern.test(grammarNormalizedQuery)) {
     grammarQueryTerms.add("pronom");
     grammarQueryTerms.add("pronoms");
