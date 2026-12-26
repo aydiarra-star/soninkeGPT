@@ -47,7 +47,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   for (const sentence of ['Le vieux est malade', "Les enfants sont à l'école"]) {
     const answer = evaluate('grammarAnswer(' + JSON.stringify(sentence) + ')');
     assert(/La phrase n'est pas composée/.test(answer), 'Une structure avec copule non confirmée doit être bloquée : ' + sentence);
-    assert(!/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(answer), 'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);
+    assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer), 'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);
   }
 
   console.log('Referent-confirmed temporal sentence pairs passed.');
