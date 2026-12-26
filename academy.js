@@ -1301,7 +1301,8 @@
         </div>
       </article>`;
     }).join("");
-const pageLabel = $("#academy-page-label");
+    }).join("");
+    const pageLabel = $("#academy-page-label");
     const prev = $("#academy-prev");
     const next = $("#academy-next");
     if (pageLabel) pageLabel.textContent = `Leçon ${activePage + 1} / ${pageCount}`;
