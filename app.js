@@ -4171,8 +4171,10 @@ function buildEnglishLocalFallback(query) {
   const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
-    const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
+    const statusTokens = String(entry.statut || "").toLocaleLowerCase("en")
+      .split(/[;,|]+/).map((token) => token.trim()).filter(Boolean);
+    if (!statusTokens.includes("valide_par_referent_linguistique") ||
+        statusTokens.some((token) => /^(?:non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete)(?:_|$)/.test(token))) return false;
     const englishForms = [
       ...splitValues(entry.english),
       ...splitValues(entry.anglais),
@@ -4189,6 +4191,34 @@ function buildEnglishLocalFallback(query) {
       .flatMap(splitValues).filter(Boolean).join("; "));
   return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
+}
+
+function buildEnglishLocalSoninkeFallback(query) {
+  const key = normalizeWord(String(query || "").trim());
+  if (!key) return "";
+  const matches = state.entries.filter((entry) => normalizeWord(entry.soninke || "") === key).slice(0, 5);
+  if (!matches.length) return "";
+  const confirmed = matches.filter((entry) => {
+    const statusTokens = String(entry.statut || "").toLocaleLowerCase("en")
+      .split(/[;,|]+/).map((token) => token.trim()).filter(Boolean);
+    return statusTokens.includes("valide_par_referent_linguistique") &&
+      !statusTokens.some((token) => /^(?:non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete)(?:_|$)/.test(token));
+  });
+  const splitValues = (value) => (Array.isArray(value) ? value : String(value || "").split(/[;,|\n]+/))
+    .map((value) => String(value || "").trim()).filter(Boolean);
+  const withEnglish = confirmed.map((entry) => ({
+    entry,
+    glosses: [...splitValues(entry.english), ...splitValues(entry.anglais),
+      ...splitValues(entry.synonymes_en), ...splitValues(entry.synonyms_en),
+      ...splitValues(entry.definition_en), ...splitValues(entry.gloss_en)]
+  })).filter((item) => item.glosses.length);
+  if (withEnglish.length) {
+    return "**Validated Soninke–English dictionary matches**\n" +
+      withEnglish.map(({ entry, glosses }) => "- **" + entry.soninke + "** — " + [...new Set(glosses)].join("; ")).join("\n") +
+      "\n\nOnly explicitly confirmed English glosses are shown.";
+  }
+  return "**Soninke dictionary entry found**\n- **" + matches.map((entry) => entry.soninke).join("**, **") +
+    "**\n\nNo confirmed English gloss is available for this form. I will not infer one from a French gloss or an unverified example.";
 }
 
 function formatControlledSentenceAnswerInEnglish(localAnswer) {
@@ -4224,6 +4254,40 @@ async function generateConversationResponse(message, conversation) {
       ? formatControlledSentenceAnswerInEnglish(localResponse)
       : localResponse;
   }
+  // Les salutations reconnues restent disponibles dans les deux langues.
+  // En interface anglaise, leur explication doit elle aussi être en anglais.
+  const greetingInput = String(message || "").trim();
+  if (responseLanguage === "en" && /^(bonjour|bonsoir|salut|hello|hi|hey|coucou)[!.?\s]*$/i.test(greetingInput)) {
+    return "**Soninke greetings**\n\n" +
+      "- **Xa wouy Diom** — a greeting listed in the project's local phrasebook.\n\n" +
+      "This is a phrasebook entry, not a universal translation for every greeting context.";
+  }
+
+  // En interface anglaise, une forme soninkée exacte reste une recherche
+  // lexicale locale ; seule une glose anglaise explicitement confirmée est affichée.
+  const exactSoninkeLookup = String(message || "").trim();
+  if (responseLanguage === "en" && /^[\p{L}][\p{L}'-]*$/u.test(exactSoninkeLookup)) {
+    const soninkeMatch = buildEnglishLocalSoninkeFallback(exactSoninkeLookup);
+    if (soninkeMatch) return soninkeMatch;
+  }
+
+  // En anglais, un mot isolé ne doit pas être « traduit » par le LLM à partir
+  // d'une simple proximité ou d'un contexte implicite. Seuls les champs anglais
+  // explicitement validés du lexique peuvent fournir une équivalence.
+  const englishSingleWord = String(message || "").trim();
+  if (responseLanguage === "en" && /^[A-Za-z][A-Za-z'-]*$/.test(englishSingleWord)) {
+    const confirmedEnglishMatch = buildEnglishLocalFallback(englishSingleWord);
+    if (confirmedEnglishMatch) return confirmedEnglishMatch;
+    return "*No confirmed English–Soninke dictionary entry is available for this word. I will not infer a translation from a French gloss, a similar-looking form, or an unverified example. The English gloss must be checked by a competent Soninke speaker first.*";
+  }
+  // Les salutations reconnues et les recherches exactes d'un mot soninké déjà
+  // présent dans le lexique restent locales : ne pas déléguer ces requêtes au LLM.
+  const localFrenchQuery = String(message || "").trim();
+  const isDirectLocalGreeting = /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|merci|nawari|nawaari)[!.?\s]*$/i.test(localFrenchQuery);
+  const localSoninkeKey = normalizeWord(localFrenchQuery);
+  const isExactLocalSoninkeHeadword = Boolean(localSoninkeKey) && !/\s/.test(localSoninkeKey) &&
+    state.entries.some((entry) => normalizeWord(entry.soninke || "") === localSoninkeKey);
+  if (responseLanguage !== "en" && (isDirectLocalGreeting || isExactLocalSoninkeHeadword)) return localResponse;
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");

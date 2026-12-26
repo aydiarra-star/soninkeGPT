@@ -126,7 +126,67 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   }
 
   assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
-  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN.');
+
+  // Un mot anglais isolé sans glose anglaise explicitement validée ne doit
+  // jamais être traduit par le service distant (ex. « Tomorrow »).
+  remoteCalls = 0;
+  sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'en';
+  const tomorrowAnswer = await evaluate('generateConversationResponse("Tomorrow", { messages: [] })');
+  assert(/No confirmed English–Soninke dictionary entry/i.test(tomorrowAnswer),
+    '« Tomorrow » doit rester sans traduction tant qu’aucune glose anglaise n’est validée.');
+  assert.equal(remoteCalls, 0,
+    'Un mot anglais isolé non vérifié ne doit jamais être envoyé au LLM distant.');
+
+  // Les salutations reconnues ne doivent pas être classées comme mots anglais inconnus.
+  let helloGreetingAnswer = '';
+  for (const greeting of ['Hello', 'Bonjour']) {
+    const greetingAnswer = await evaluate('generateConversationResponse(' + JSON.stringify(greeting) + ', { messages: [] })');
+    assert(/Soninke greetings/.test(greetingAnswer),
+      'Une salutation reconnue doit recevoir une réponse locale entièrement anglaise : ' + greeting);
+    if (greeting === 'Hello') helloGreetingAnswer = greetingAnswer;
+  }
+  assert.equal(remoteCalls, 0, 'Les salutations en interface anglaise ne doivent pas appeler le LLM distant.');
+  assert(helloGreetingAnswer.includes("\n") && !helloGreetingAnswer.includes("\\n"),
+    'La réponse des salutations doit contenir de vrais retours à la ligne, pas les caractères littéraux \\n.');
+
+  // Les formes soninkées exactes doivent rester consultables dans l’interface anglaise.
+  remoteCalls = 0;
+  const sireAnswer = await evaluate('generateConversationResponse("sire", { messages: [] })');
+  assert(/Validated Soninke–English dictionary matches/.test(sireAnswer) && /good/.test(sireAnswer),
+    'La forme soninkée sire doit retrouver uniquement sa glose anglaise explicitement validée.');
+  const dagaAnswer = await evaluate('generateConversationResponse("Daga", { messages: [] })');
+  assert(/Soninke dictionary entry found/.test(dagaAnswer) && /No confirmed English gloss/.test(dagaAnswer),
+    'Une forme soninkée candidate doit être retrouvée sans inventer une glose anglaise.');
+  assert.equal(remoteCalls, 0, 'Les recherches de formes soninkées exactes en interface anglaise doivent rester locales.');
+
+  // Les seules gloses anglaises actives sont les deux équivalences validées
+  // explicitement dans le registre principal : good et God.
+  for (const [word, soninke] of [['good', 'sire'], ['God', 'Alla']]) {
+    const answer = await evaluate('generateConversationResponse(' + JSON.stringify(word) + ', { messages: [] })');
+    assert(answer.includes(soninke), 'La glose anglaise explicitement validée doit rester disponible : ' + word);
+    assert(/Validated English–Soninke matches/.test(answer),
+      'La correspondance anglaise doit provenir du dictionnaire local validé : ' + word);
+  }
+  assert.equal(remoteCalls, 0, 'Les mots anglais explicitement validés ne doivent pas appeler le LLM distant.');
+
+  // Le statut doit être un jeton complet, pas une simple sous-chaîne.
+  const entriesBeforeStatusProbe = evaluate('state.entries.length');
+  evaluate('state.entries.push({ soninke: "FAUX-STATUS", english: "statusprobe", statut: "candidate;valide_par_referent_linguistique" })');
+  assert.equal(evaluate('buildEnglishLocalFallback("statusprobe")'), '',
+    'Un statut candidat contenant le jeton de validation ne doit pas être accepté.');
+  evaluate('state.entries.splice(' + entriesBeforeStatusProbe + ')');
+
+  // Bonjour et un mot soninké exact du lexique restent dans le moteur local.
+  sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'fr';
+  remoteCalls = 0;
+  for (const word of ['Bonjour', 'Daga']) {
+    const expected = evaluate('generateResponse(' + JSON.stringify(word) + ')');
+    const actual = await evaluate('generateConversationResponse(' + JSON.stringify(word) + ', { messages: [] })');
+    assert.equal(actual, expected, 'La recherche locale doit conserver sa réponse propre pour : ' + word);
+  }
+  assert.equal(remoteCalls, 0, 'Bonjour et Daga ne doivent pas être envoyés au LLM distant.');
+
+  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN, confirmed English glosses, strict English single-word abstention, and local Bonjour/Daga routing.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
