@@ -295,7 +295,7 @@ const assert = require("node:assert/strict");
           "The document's conflicting gloss must be visible in the review-only tab");
         assert.match(collisionResult, /bonsoir.*salutation de l'après-midi/i,
           "The current lexicon gloss must be shown alongside the document gloss");
-        assert.match(collisionResult, /À arbitrer/i,
+        assert.match(collisionResult, /Sens à comparer/i,
           "Collision records must be explicitly marked as requiring arbitration");
         await page.locator("#dict-search").fill("");
       }
