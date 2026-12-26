@@ -1,0 +1,8 @@
+{
+  "lot": 25,
+  "batch_limit": 200,
+  "queue": "data/source/audio-lot-25-validated-queue.csv",
+  "based_on_main": "4afa30490cd236f333ef24f00209df6ba7922616",
+  "requested_at": "2026-12-26",
+  "policy": "Only referent-validated lexical entries with French glosses and no indexed or pre-existing exact audio. Generated audio remains unreviewed until explicit human listening validation."
+}
