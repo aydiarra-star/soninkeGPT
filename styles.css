@@ -2818,8 +2818,8 @@ a,
 .sidebar-language-row {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  padding: 5px 12px 3px;
+  justify-content: flex-start;
+  padding: 5px 10px 3px;
 }
 .sidebar-language-row .response-language-control {
   flex: 0 0 auto;
