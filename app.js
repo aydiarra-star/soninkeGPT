@@ -2459,7 +2459,7 @@ function grammarAnswer(sourceText) {
   }
 
   // La virgule après l’adverbe ne doit pas contourner le garde-fou de cette phrase.
-  const temporalGuardPhrase = normSrc.replace(/^demain,\\s+/, "demain ");
+  const temporalGuardPhrase = normSrc.replace(/^demain,\s+/, "demain ");
   // « Demain je travaille » ne doit pas être confondu avec les deux paires confirmées.
   if (temporalGuardPhrase === "demain je travaille") {
     return "**Aucune équivalence complète confirmée pour cette phrase**\n\n" +
