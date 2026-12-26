@@ -2721,9 +2721,10 @@ a,
   align-items: center;
   justify-content: center;
   gap: 3px;
-  height: 24px;
-  min-height: 24px;
-  padding: 0 5px;
+  height: 44px;
+  min-height: 44px;
+  min-width: 56px;
+  padding: 0 7px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
@@ -2764,9 +2765,10 @@ a,
 }
 @media (max-width: 520px) {
   .response-language-control {
-    height: 24px;
-    min-height: 24px;
-    padding: 0 5px;
+    height: 44px;
+    min-height: 44px;
+    min-width: 56px;
+    padding: 0 7px;
     gap: 3px;
   }
   .response-language-control select {
@@ -2788,4 +2790,8 @@ a,
 }
 .sidebar-language-row .response-language-control {
   flex: 0 0 auto;
+}
+.response-language-control:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
