@@ -790,7 +790,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(teachingPayload, "Une demande d'enseignement doit appeler le mode conversationnel");
   assert(teachingPayload.corpus_context.toLowerCase().includes("nawari"),
     "La première leçon doit récupérer une salutation validée du corpus local");
-  assert(teachingPayload.corpus_context.includes("merci") || teachingPayload.corpus_context.includes("Merci"),
+  assert(teachingPayload.corpus_context.toLowerCase().includes("merci"),
     "Le contexte pédagogique doit inclure le sens français de la forme enseignée");
   assert(teachingAnswer.includes("Nawari") && teachingAnswer.includes("Merci"),
     "La réponse pédagogique doit conserver le contenu de la micro-leçon");
