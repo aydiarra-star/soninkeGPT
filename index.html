@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#FAF6E9">
   <meta name="description" content="SoninkeGPT, l'assistant vocal de la langue soninké : traduction, prononciation authentique, apprentissage et préservation du soninké.">
   <title>SoninkeGPT — L'assistant vocal de la langue soninké</title>
-  <link rel="stylesheet" href="styles.css?v=20261226-compact-language-selector">
+  <link rel="stylesheet" href="styles.css?v=20261226-community-contribution-1">
 </head>
 <body>
 <div class="app-shell" id="app">
@@ -51,6 +51,10 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
         <span class="sidebar-action-label" data-i18n="navigation.dictionary">Lexique Audio</span>
         <span class="badge" id="lexicon-count">—</span>
+      </button>
+      <button type="button" class="sidebar-action" id="contributions-btn" data-open-panel="community-contribution-modal" aria-controls="community-contribution-modal" aria-expanded="false">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+        <span class="sidebar-action-label">Contribution linguistique</span>
       </button>
       <button type="button" class="sidebar-action" id="favorites-btn" data-open-panel="favorites-modal" aria-expanded="false">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>
@@ -517,6 +521,50 @@
 </div>
 
 
+<!-- Contribution linguistique communautaire : propositions isolées du corpus officiel -->
+<div class="modal-overlay" id="community-contribution-modal" aria-hidden="true">
+  <div class="modal modal-wide community-contribution-modal" role="dialog" aria-modal="true" aria-labelledby="community-contribution-title" tabindex="-1">
+    <div class="modal-header">
+      <div>
+        <h3 id="community-contribution-title">Contribution linguistique communautaire</h3>
+        <p class="setting-info">Proposez un mot, une expression ou un élément de tradition orale.</p>
+      </div>
+      <button type="button" class="modal-close" id="community-contribution-close" aria-label="Fermer">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="modal-body community-contribution-body">
+      <div class="community-contribution-notice" role="note">
+        <strong>Une proposition n'est pas une validation.</strong>
+        <p>Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.</p>
+      </div>
+      <form id="community-contribution-form" class="community-contribution-form">
+        <label for="community-contribution-type">Type de contribution</label>
+        <select id="community-contribution-type" required>
+          <option value="Mot">Mot</option>
+          <option value="Expression">Expression</option>
+          <option value="Phrase">Phrase / exemple</option>
+          <option value="Proverbe">Proverbe</option>
+          <option value="Devinette">Devinette</option>
+          <option value="Correction">Correction / variante</option>
+        </select>
+        <label for="community-contribution-form-value">Forme soninkée proposée</label>
+        <input id="community-contribution-form-value" name="soninke" maxlength="240" required autocomplete="off" placeholder="Écrivez la forme en soninké">
+        <label for="community-contribution-meaning">Sens ou traduction proposée</label>
+        <textarea id="community-contribution-meaning" name="meaning" maxlength="1000" rows="3" placeholder="En français ou en anglais"></textarea>
+        <label for="community-contribution-example">Exemple d'utilisation et contexte</label>
+        <textarea id="community-contribution-example" name="example" maxlength="1200" rows="3" placeholder="Dans quelle phrase ou situation cette forme est-elle utilisée ?"></textarea>
+        <label for="community-contribution-region">Région / variante (facultatif)</label>
+        <input id="community-contribution-region" name="region" maxlength="160" autocomplete="off" placeholder="Village, région ou pays si connu">
+        <label for="community-contribution-notes">Précisions (facultatif)</label>
+        <textarea id="community-contribution-notes" name="notes" maxlength="1000" rows="2" placeholder="Prononciation, variante, remarque grammaticale…"></textarea>
+        <button type="submit" class="btn-primary">Préparer ma proposition</button>
+        <p id="community-contribution-status" class="setting-info" aria-live="polite">Phase préparatoire : la proposition sera préparée sur cet appareil, mais ne sera pas encore transmise ni ajoutée au corpus.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- Onglet 4 : Paramètres -->
 <div class="modal-overlay" id="settings-modal">
   <div class="modal" role="dialog" aria-modal="true" aria-label="Paramètres">
@@ -614,7 +662,7 @@
 <script src="i18n-catalog.js?v=20261224-i18n-1" defer></script>
 <script src="ui-language.js?v=20261224-i18n-1" defer></script>
 <script src="voice-config.js?v=20261024-voice-api" defer></script>
-  <script src="app.js?v=20261223-english-lexicon-1" defer></script>
+  <script src="app.js?v=20261226-community-contribution-1" defer></script>
   <script src="academy-level-registry.js?v=20261222-level-registry-1" defer></script>
   <script src="academy.js?v=20261221-academy-runtime-3" defer></script>
   <script src="academy-practice.js?v=20261221-academy-runtime-3" defer></script>
