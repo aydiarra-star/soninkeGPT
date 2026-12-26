@@ -288,6 +288,10 @@ window.SONINKEGPT_I18N_CATALOG = {
       "this_match_still_needs_confirmation_before_any_translation": { fr: "Cette correspondance reste à confirmer avant toute traduction.", en: "This match still needs confirmation before any translation." },
       "meaning_not_established": { fr: "Sens non établi", en: "Meaning not established" },
       "several_possible_formulations": { fr: "Plusieurs formulations possibles", en: "Several possible formulations" },
+      "associated_words": { fr: "Mots associés", en: "Associated words" },
+      "related_expressions": { fr: "Expressions proches", en: "Related expressions" },
+      "usage_examples": { fr: "Exemples d\u0027utilisation", en: "Usage examples" },
+      "meaning_not_provided_yet": { fr: "Sens non renseigné pour le moment.", en: "Meaning not provided yet." },
     },
     academy: {
       "10_advanced_comprehension_assessment": { fr: "10. Évaluation de compréhension avancée", en: "10. Advanced comprehension assessment" },
