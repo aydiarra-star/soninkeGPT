@@ -665,3 +665,36 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Les formes Jaahunu (`koytane`, `salaba`) restent régionales et non traduites.
 - L’autrice souligne que les noms des sortes de maïs varient selon les pays soninkés et parfois selon les sources d’un même jamaane. Les catégories « sorte », « race » et « variété » sont donc conservées sans équivalence botanique forcée.
 - Toutes les entrées de W restent documentaires ; aucune n’est promue automatiquement au lexique actif, au RAG ou à l’application avant validation.
+
+
+### X. Légumineuses, variétés de mil, condiments et sésame — compléments lexicaux
+
+**X1. Légumineuses et plantes à graines**
+- `gajaane` = « pois de terre » dans le *Lexique Soninké du Mali* (forme et traduction du lexique secondaire consulté). Conserver comme entrée documentaire distincte ; la variété dialectale et l'attestation Gajaaga/Bakel ne sont pas établies.
+- `molle` = « haricot » dans le vocabulaire comparatif en ligne attribuant cette forme à un locuteur et au SIL 2016. La forme est déjà présente dans le dossier ; cette source constitue une attestation secondaire supplémentaire, pas une nouvelle entrée.
+- `mollo` = forme liée à `molle` dans la même ressource ; ne pas la traiter automatiquement comme une variante libre ou un synonyme. Une étude de morphologie nominale sur le parler de Jaahúnú donne également le contraste `mòllê` (forme non liée) → `mòllò-` (forme liée dans une composition). Garder la distinction morphologique et dialectale, sans extrapoler à Bakel.
+- `tiga` = arachide dans le support pédagogique Soninké 2 et dans le lexique secondaire ; forme déjà enregistrée. Ne pas confondre avec `gajaane`, traduit « pois de terre ».
+
+**X2. Variété de mil**
+- `gajaba` = variété de mil à cycle long et à forte teneur en sucre, décrite dans le *Lexique Soninké du Mali* comme « gros mil blanc ».
+- `seweli` = forme donnée comme synonyme de `gajaba` dans ce même lexique. Conserver les deux formes et le lien de synonymie rapporté par cette source, sans les fusionner ni présenter cette équivalence comme validée au Gajaaga.
+- Ces formes sont attribuées au lexique du Mali ; elles ne sont pas des attestations directes de Bakel/Gajaaga.
+
+**X3. Condiments et plantes alimentaires déjà enregistrés — contrôle des sources**
+- `saabali`, `sahe`, `saayisaayi` : formes déjà consignées pour le moringa dans le vocabulaire secondaire ; conserver chaque graphie et sa provenance, sans normalisation.
+- `sangume`, `Sangumme`, `sangunme` : formes déjà consignées pour l'oseille dans les ressources secondaires ; conserver la majuscule de `Sangumme` telle que publiée et ne pas fusionner automatiquement.
+- `basalle` et `jaba` : formes déjà consignées pour l'oignon dans le vocabulaire secondaire ; conserver séparément.
+- `jaxataɲɲe` et `jaxatanŋe` : formes déjà consignées pour le gombo dans deux ressources distinctes ; ne pas fusionner.
+- `xoliŋe` : forme déjà consignée pour l'aubergine africaine dans le support pédagogique ; provenance et variété à valider.
+
+**X4. Dossier historique du sésame — absence de nom soninké confirmé**
+- Monique Chastanet documente, à partir d'un proverbe recueilli dans la région de Bakel et d'enquêtes croisées, une ancienne culture et cueillette du sésame. Plusieurs espèces sont concernées : `Sesamum indicum`, `Sesamum radiatum`, `Sesamum alatum` et `Ceratotheca sesamoides`.
+- La publication consultée ne fournit pas, dans son résumé accessible, de forme lexicale soninkée explicitement donnée comme nom du sésame. Ne pas inventer ni déduire un mot à partir du nom botanique ou du proverbe : le nom local exact reste à retrouver dans le texte intégral, les archives et/ou auprès de locuteurs.
+- Les plantes spontanées mentionnées dans cette étude sont distinguées du sésame cultivé ; ne pas attribuer automatiquement le nom du sésame à toutes les espèces impliquées.
+
+**X5. Statut et précautions**
+- `gajaane`, `gajaba` et `seweli` sont des pistes du lexique du Mali, non des formes confirmées de Bakel.
+- Les formes `molle` / `mollo` peuvent illustrer une alternance de forme nominale libre et liée dans une variété donnée ; elles ne constituent pas une preuve de deux noms de haricots distincts.
+- Les formes de légumes et condiments citées en X3 sont des rappels de contrôle documentaire, pas des entrées nouvelles ni des validations locales.
+- Les noms scientifiques du sésame sont des taxons botaniques, pas des mots soninkés.
+- Toutes les données de X restent dans le dossier de recherche. Aucune intégration automatique au lexique actif, au RAG ou à l'application avant validation.
