@@ -832,3 +832,27 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Les formes `jaaji n duare`, `juuje`, `fayi fo` proviennent de la lecture du chapitre de Chastanet ; elles doivent être comparées aux autres éditions et à la transcription déjà enregistrée.
 - Les informations sur les quatre types de `bude` proviennent d'un récit communautaire publié sur Soninkara, et non d'une enquête botanique contrôlée.
 - Aucune graphie n'est fusionnée ou intégrée automatiquement au lexique actif, au RAG ou à l'application.
+
+
+### AD. Noms historiques de famine liés à la cueillette — Gajaaga / région de Bakel
+
+**AD1. Expressions historiques conservées**
+
+| Forme exacte publiée | Sens historique rapporté | Lieu / période | Précaution |
+|---|---|---|---|
+| `sefeten siine` | « année du `sefete` », plante identifiée comme `Leptadenia hastata` | Tiyabu ; crise de 1914, avec une occurrence également classée sous 1905–1907 dans le tableau historique | Conserver la forme composée complète ; ne pas la réduire au seul nom de plante. |
+| `jongoonen siine` | « année du `jongoone` », graines de céréales récupérées dans les fourmilières | Jawara ; période 1905–1907 | Le composé désigne une année marquée par le recours à cette ressource de famine, et non une espèce végétale. |
+
+**AD2. Interprétation et précautions**
+
+- Monique Chastanet explique que certains noms d'années de famine gardent la mémoire des stratégies de survie. `sefeten siine` renvoie à la consommation du `sefete`, identifié comme `Leptadenia hastata`; `jongoonen siine` renvoie à la collecte des graines de céréales trouvées dans les fourmilières, appelées `jongoone`.
+- Une autre présentation de l'étude situe explicitement `jongoonen siine` dans la période 1905–1907 à Jawara et `sefeten siine` à Tiyabu, avec une occurrence pour la crise de 1914. Les tableaux présentent des repères historiques et des témoignages ; ne pas imposer une chronologie plus précise que celle publiée.
+- Conserver les finales et la morphologie telles qu'imprimées : `sefeten` et `jongoonen` ne doivent pas être automatiquement remplacés par `sefete` et `jongoone`. Leur relation morphologique doit être étudiée séparément.
+- Ces expressions sont des noms historiques de période / mémoire collective, pas des appellations botaniques nouvelles et pas des noms génériques de saison.
+- Les lieux cités (Tiyabu, Jawara) doivent rester attachés à leurs données ; ne pas généraliser à tous les villages de Bakel ou à toutes les variétés soninkées.
+
+**AD3. Source**
+
+- Monique Chastanet, « Le temps, la mémoire et la vie : noms de famine et “noms de fatiguée” en pays soninké (Sénégal) », dans *Les ruses de l'historien*, Karthala, 2013, pp. 275–306, notamment le tableau des noms de famine dans la région de Bakel (pp. 281–282) et le passage sur la mémoire des recours à la cueillette.
+- La publication sur la cueillette de Chastanet reprend également l'explication de « l'année du jongoone » pour 1905–1907 et « l'année du sefete » pour la crise de 1914 au Gajaaga.
+- Les données restent historiques et documentaires ; elles ne valent pas validation orale contemporaine ni intégration au lexique actif, au RAG ou à l'application.
