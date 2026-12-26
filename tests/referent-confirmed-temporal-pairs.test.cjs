@@ -50,6 +50,30 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
     assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer), 'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);
   }
 
+
+  const confirmedSentences = [
+    { fr: 'tôt le matin les femmes du village vont au fleuve', snk: 'Suxuba fane debén yaxaru daga hanŋe' },
+    { fr: 'le vieux est malade', snk: 'Yougo xasse', alt: 'Yougo xirisse tewoyi ya' },
+    { fr: 'les enfants sont à l’école', snk: 'Lemunu Mpai ecolu' },
+    { fr: 'nous sommes à Dakar', snk: 'o fay Dakar' },
+    { fr: 'j’étais malade', snk: 'n tewoyi ten ŋa ŋi' },
+    { fr: 'ils étaient prêts', snk: 'O Moxo gomu', alt: 'o duguta' }
+  ];
+  for (const item of confirmedSentences) {
+    const matches = evaluate('lookupPhrasebook(' + JSON.stringify(item.fr) + ')');
+    const exact = matches.find(phrase => phrase.snk === item.snk);
+    assert(exact, 'La formulation confirmée doit être retrouvable : ' + item.fr);
+    assert(!evaluate('isPhrasebookPending(' + JSON.stringify(exact) + ')'),
+      'Une formulation explicitement validée ne doit pas rester candidate : ' + item.fr);
+    assert.equal(evaluate('attestationOf(' + JSON.stringify(item.snk) + ').level'), 'referent',
+      'La formulation principale doit porter le statut référent : ' + item.fr);
+    if (item.alt) {
+      assert((exact.alt || []).includes(item.alt), 'La variante fournie doit être conservée exactement : ' + item.alt);
+      assert.equal(evaluate('attestationOf(' + JSON.stringify(item.alt) + ').level'), 'referent',
+        'La variante explicitement confirmée doit porter le statut référent : ' + item.alt);
+    }
+  }
+
   console.log('Referent-confirmed temporal sentence pairs passed.');
 })().catch(error => {
   console.error(error);
