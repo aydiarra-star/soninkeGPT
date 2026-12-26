@@ -162,7 +162,7 @@
     [
       "Famille et entourage",
       "Comprendre et classer les termes familiaux déjà validés, en distinguant les relations documentées.",
-      "Lexique familial; distinctions de parenté attestées; variantes à conserver séparément.",
+      "Vocabulaire de la famille; distinctions de parenté et variantes à reconnaître.",
       "Classement thématique et compréhension de fiches lexicales.",
       "Aucune relation familiale déduite d’un terme non confirmé."
     ],
@@ -176,7 +176,7 @@
     [
       "Vie quotidienne et environnement",
       "Étendre le vocabulaire des objets, lieux et activités à partir des entrées contrôlées du lexique.",
-      "Objets et lieux; activités quotidiennes; regroupement par catégories attestées.",
+      "Objets, lieux et activités du quotidien.",
       "Recherche lexicale, reconnaissance et réemploi des formes composées déjà présentes.",
       "Pas de phrase libre produite par substitution de mots."
     ],
@@ -192,9 +192,9 @@
     [
       "Consolider la structure de la phrase",
       "Analyser l’ordre des constituants dans les phrases complètes confirmées.",
-      "Sujet et marqueurs; objet; forme verbale; comparaison de modèles attestés.",
+      "Sujet, marqueurs, objet et forme verbale : observer les modèles.",
       "Repérage des constituants dans des phrases publiées.",
-      "Aucune permutation ni substitution non attestée."
+      "Ne remplacez pas un mot par un autre sans vérifier son sens."
     ],
     [
       "Actions, temps et aspect",
@@ -227,7 +227,7 @@
     [
       "Lire et restituer un échange",
       "Comprendre un dialogue ou texte court suivi et restituer uniquement les informations explicites.",
-      "Textes authentifiés; vocabulaire connu; liens entre propositions déjà attestés.",
+      "Textes, vocabulaire connu et liens entre les propositions.",
       "Questions de compréhension et résumé français contrôlé.",
       "Pas de dialogue pédagogique inventé."
     ]
@@ -236,7 +236,7 @@
     [
       "Syntaxe et enchaînement",
       "Analyser les phrases longues et leurs relations internes à partir de données complètes.",
-      "Constituants; enchaînement; subordination si attestée; comparaison de structures.",
+      "Constituants, enchaînement des idées et comparaison des structures.",
       "Annotation de textes authentifiés et analyse guidée.",
       "Aucune règle générale tirée d’un exemple unique."
     ],
@@ -257,7 +257,7 @@
     [
       "Récit et explication",
       "Comprendre l’organisation d’un récit ou d’une explication à partir de textes validés.",
-      "Chronologie; reprises; informations explicites; connecteurs attestés.",
+      "Chronologie, reprises, informations explicites et connecteurs.",
       "Analyse de texte et restitution structurée en français.",
       "La production soninkée longue attend des modèles suffisants."
     ],
@@ -287,7 +287,7 @@
     [
       "Écoute et interaction soutenue",
       "Comprendre des échanges naturels et suivre plusieurs tours de parole.",
-      "Enregistrements de référence; segmentation; tours de parole; variantes attestées.",
+      "Enregistrements de référence, segmentation, tours de parole et variantes.",
       "Écoute détaillée et restitution du contenu.",
       "L’expression orale sera proposée dès que des dialogues fiables seront disponibles."
     ],
@@ -295,13 +295,13 @@
       "Nuances et contexte culturel",
       "Étudier les proverbes et expressions avec leurs usages et contextes documentés.",
       "Locutions; proverbes; contexte; sens littéral et sens établi.",
-      "Analyse contextualisée de cas attestés.",
+      "Analyse de situations en contexte.",
       "Aucune explication culturelle spéculative."
     ],
     [
       "Écriture structurée",
       "Observer l’organisation des textes écrits et préparer des productions guidées par des modèles validés.",
-      "Cohérence; progression; reprises; structures longues attestées.",
+      "Cohérence, progression des idées, reprises et phrases longues.",
       "Plan, analyse de modèle et rédaction guidée lorsque les patrons sont disponibles.",
       "Pas de correction automatique fondée sur une grammaire non validée."
     ],
@@ -309,7 +309,7 @@
       "Traduction et médiation",
       "Traduire en préservant le sens, le registre et les limites de l’information disponible.",
       "Équivalences; polysémie; expressions; contexte et variantes.",
-      "Traduction commentée et comparaison de solutions attestées.",
+      "Traduction expliquée et comparaison de plusieurs formulations.",
       "Les alternatives non vérifiées ne sont pas présentées comme équivalentes."
     ],
     [
@@ -325,15 +325,15 @@
   // Enrichissement progressif : quatre unités supplémentaires par niveau, sans ajouter de formes soninkées non validées.
   LEVEL_LESSON_PLANS.elementaire.push(
     ["Compréhension et mémorisation thématique", "Organiser les formes déjà étudiées par domaines de la vie quotidienne et retrouver leur sens sans confondre les variantes.", "Fiches thématiques; familles de sens; variantes graphiques distinctes; formes dont le statut est confirmé.", "Classement, rappel actif et association forme-traduction à partir des entrées disponibles.", "Une forme n’est intégrée qu’avec une traduction et un statut suffisamment confirmés."],
-    ["Décrire et comparer à partir de modèles", "Repérer les mots descriptifs et comparer leurs sens dans des exemples.", "Adjectifs attestés; oppositions documentées; exemples complets lorsqu’ils existent; limites des généralisations.", "Repérage des éléments descriptifs et comparaison de fiches lexicales validées.", "Aucune opposition ni phrase descriptive n’est créée par simple substitution."],
+    ["Décrire et comparer à partir de modèles", "Repérer les mots descriptifs et comparer leurs sens dans des exemples.", "Adjectifs, nuances de sens et exemples d’utilisation.", "Repérage des éléments descriptifs et comparaison de fiches lexicales validées.", "Aucune opposition ni phrase descriptive n’est créée par simple substitution."],
     ["Lire des consignes et des textes courts", "Développer une lecture autonome de contenus courts dont les formes et le sens sont contrôlés.", "Mots connus; expressions complètes; segmentation prudente; compréhension explicite.", "Lecture silencieuse, repérage des informations et restitution en français.", "Le texte doit être complet et validé; les lacunes ne sont jamais reconstituées."],
     ["Réemploi et bilan élémentaire", "Réinvestir les acquis dans des tâches de reconnaissance, de compréhension et de restitution adaptées.", "Révision cumulative; formes maîtrisées; erreurs fréquentes; disponibilité audio réelle.", "Évaluation mixte de vocabulaire, lecture, écoute disponible et restitution guidée.", "Le niveau est validé sur les compétences effectivement évaluables, sans pénaliser les contenus absents."]
   );
 
   LEVEL_LESSON_PLANS.intermediaire.push(
-    ["Comparer des variantes et des constructions", "Distinguer les variantes lexicales et grammaticales sans les considérer automatiquement comme interchangeables.", "Formes parallèles; contextes d’emploi; contrastes attestés; divergences encore ouvertes.", "Tableaux de comparaison construits uniquement à partir de paires confirmées.", "Aucune variante n’est fusionnée et aucune règle n’est déduite d’un seul exemple."],
+    ["Comparer des variantes et des constructions", "Distinguer les variantes lexicales et grammaticales sans les considérer automatiquement comme interchangeables.", "Variantes, contextes d’emploi et différences de sens.", "Tableaux de comparaison construits uniquement à partir de paires confirmées.", "Aucune variante n’est fusionnée et aucune règle n’est déduite d’un seul exemple."],
     ["Développer la compréhension de dialogues", "Suivre plusieurs interventions et identifier les informations explicites, les reprises et les changements de sujet.", "Dialogues complets; tours de parole; lexique connu; enregistrements de référence disponibles.", "Écoute ou lecture guidée, identification des interlocuteurs et restitution structurée.", "Les dialogues ne sont proposés que lorsqu’ils sont fiables."],
-    ["Raconter et ordonner des faits", "Comprendre l’organisation temporelle d’un récit à partir de constructions et de repères attestés.", "Repères temporels; enchaînement des faits; marqueurs confirmés; modèles narratifs complets.", "Remise en ordre d’informations explicitement présentes et résumé en français.", "La production soninkée est limitée aux patrons narratifs suffisamment documentés."],
+    ["Raconter et ordonner des faits", "Comprendre l’organisation temporelle d’un récit à partir de repères et d’exemples.", "Repères temporels; enchaînement des faits; marqueurs confirmés; modèles narratifs complets.", "Remise en ordre d’informations explicitement présentes et résumé en français.", "La production soninkée est limitée aux patrons narratifs suffisamment documentés."],
     ["Évaluation intégrée intermédiaire", "Combiner compréhension lexicale, analyse grammaticale et restitution cohérente sur des contenus plus longs.", "Révision des structures confirmées; compréhension écrite et orale; analyse de formes; autoévaluation.", "Étude d’un texte ou dialogue validé, questions de compréhension et analyse de modèles.", "Les notions en attente de validation ne sont ni notées ni présentées comme acquises."]
   );
 
@@ -544,7 +544,7 @@
   ],
   "courtesy": [
     "Comprendre les expressions de politesse et les réponses sociales.",
-    "Repérer les remerciements, excuses, accords et refus attestés ; écouter les audios disponibles ; réviser chaque expression avec son sens.",
+    "Découvrir les remerciements, les excuses, les accords et les refus ; écouter les audios et réviser le sens de chaque expression.",
     "L’apprenant reconnaît les expressions de politesse présentes dans la leçon."
   ],
   "pronouns": [
@@ -554,7 +554,7 @@
   ],
   "people": [
     "Désigner des personnes avec le vocabulaire disponible.",
-    "Repérer les mots désignant des personnes ; distinguer les catégories de personnes ; réviser les formes et traductions attestées.",
+    "Découvrir les mots qui désignent les personnes et apprendre leurs nuances.",
     "L’apprenant reconnaît les mots qui désignent les personnes."
   ],
   "family": [
@@ -564,7 +564,7 @@
   ],
   "people-description": [
     "Comprendre les mots qui décrivent une personne.",
-    "Repérer les adjectifs disponibles ; associer chaque forme à son sens ; observer les éventuelles oppositions seulement lorsqu’elles sont attestées.",
+    "Découvrir les adjectifs, leur sens et les nuances illustrées par des exemples.",
     "L’apprenant reconnaît les adjectifs présents et leur traduction."
   ],
   "home": [
@@ -589,7 +589,7 @@
   ],
   "places": [
     "Nommer les lieux de la vie quotidienne.",
-    "Classer les lieux par type ; identifier les lieux familiers ; réviser les formes attestées et leurs traductions.",
+    "Classer les lieux par type, reconnaître les lieux familiers et apprendre leur nom en soninké.",
     "L’apprenant reconnaît les lieux proposés et leur sens."
   ],
   "directions": [
@@ -599,22 +599,22 @@
   ],
   "market": [
     "Reconnaître les mots utiles au marché et aux échanges commerciaux.",
-    "Distinguer le lieu du marché, vendre, montrer sa marchandise, la quantité et le prix ; comparer les verbes sans construire une phrase non attestée ; aucun montant ni dialogue n’est inventé.",
+    "Découvrir le vocabulaire du marché : lieux, vente, marchandises, quantités et prix.",
     "L’apprenant reconnaît les formes commerciales disponibles et leur traduction."
   ],
   "verbs": [
     "Reconnaître les verbes fréquents.",
-    "Repérer les verbes dans la liste ; apprendre leur sens ; observer leurs emplois uniquement dans les phrases attestées.",
+    "Découvrir les verbes, apprendre leur sens et observer leurs usages.",
     "L’apprenant reconnaît les verbes proposés et leur traduction."
   ],
   "sentence-order": [
     "Observer l’ordre des mots dans une phrase simple.",
-    "Lire les phrases complètes attestées ; repérer les éléments récurrents ; comparer plusieurs exemples avant de formuler une règle.",
+    "Lire les phrases, repérer les éléments récurrents et comparer plusieurs exemples.",
     "L’apprenant décrit un ordre observé sans généraliser à partir d’un exemple unique."
   ],
   "present-future": [
     "Découvrir les repères temporels et aspectuels.",
-    "Comparer les phrases attestées ; identifier les marqueurs explicitement présents ; distinguer ce qui est observé de ce qui reste à confirmer.",
+    "Comparer les phrases et repérer les marqueurs qui changent leur sens.",
     "L’apprenant repère les contrastes enseignés sans inventer de conjugaison."
   ],
   "negation": [
@@ -624,7 +624,7 @@
   ],
   "questions": [
     "Comprendre les questions simples.",
-    "Repérer les mots interrogatifs attestés ; distinguer question ouverte et question oui/non si des exemples existent ; écouter les formulations disponibles.",
+    "Découvrir les mots interrogatifs et apprendre à poser des questions simples.",
     "L’apprenant identifie les formes interrogatives étudiées."
   ],
   "possession": [
@@ -634,7 +634,7 @@
   ],
   "singular-plural": [
     "Distinguer singulier et pluriel.",
-    "Comparer les formes attestées au singulier et au pluriel ; noter les alternances ; éviter de supposer une marque unique pour tous les noms.",
+    "Comparer le singulier et le pluriel et observer les changements de forme.",
     "L’apprenant reconnaît les oppositions effectivement illustrées."
   ],
   "reading": [
@@ -657,12 +657,12 @@
   const BEGINNER_CURRICULUM = [
     ["alphabet-vowels", "Lire les voyelles", "Reconnaître les cinq voyelles, leur qualité et leur place dans les mots.", "lecture", [], "alphabet"],
     ["alphabet-consonants", "Lire les consonnes", "Identifier les consonnes, y compris ɲ et ŋ, et distinguer les sons proches.", "lecture", [], "alphabet"],
-    ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts attestés.", "lecture", [], "alphabet"],
+    ["syllables", "Former et lire des syllabes", "Assembler consonnes et voyelles, repérer les syllabes et lire des mots courts.", "lecture", [], "alphabet"],
     ["length-tone", "Voyelles longues, consonnes doubles et tons", "Écouter les différences de durée, de gémination et de hauteur sans confondre les mots.", "écoute", [], "alphabet"],
     ["numbers", "Compter et reconnaître les nombres", "Mémoriser les nombres confirmés, lire les chiffres et compter dans des situations simples.", "vocabulaire", [], "numbers"],
     ["identity", "Dire son prénom et son nom", "Demander et donner son prénom et son nom avec les formulations déjà validées.", "conversation", ["prénom", "nom de famille"], "names"],
-    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et étudier les réponses disponibles dans le corpus.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], ""],
-    ["courtesy", "Politesse et vie sociale", "Étudier les remerciements, les excuses, l’accord et le refus lorsqu’ils sont attestés.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], ""],
+    ["greetings", "Saluer et prendre des nouvelles", "Reconnaître les salutations et apprendre les réponses du quotidien.", "conversation", ["bonjour", "salut", "bonsoir", "bienvenue", "salutation"], ""],
+    ["courtesy", "Politesse et vie sociale", "Apprendre à remercier, s’excuser, accepter et refuser.", "conversation", ["merci", "pardon", "excuse", "s'il vous plaît", "s'il te plaît", "oui", "non"], ""],
     ["pronouns", "Les pronoms personnels", "Distinguer les formes brèves et les formes longues/emphatiques selon leur emploi.", "grammaire", [], "pronom|pronoun"],
     ["people", "Présenter une autre personne", "Nommer une personne et comprendre les entrées lexicales relatives aux personnes.", "conversation", ["personne", "homme", "femme", "garçon", "fille", "ami", "amie", "enfant"], ""],
     ["family", "La famille et les liens de parenté", "Identifier les membres de la famille et parler de son entourage avec le vocabulaire validé.", "vocabulaire", ["famille", "père", "mère", "parent", "frère", "sœur", "soeur", "fils", "fille", "mari", "épouse", "oncle", "tante", "grand-père", "grand-mère"], "membre famille|parent"],
@@ -672,17 +672,17 @@
     ["body-health", "Le corps et les besoins essentiels", "Identifier les parties du corps et comprendre quelques besoins ou états courants.", "vocabulaire", ["corps", "tête", "œil", "oeil", "main", "pied", "bouche", "oreille", "nez", "malade", "douleur", "faim", "soif"], "partie du corps|organe|sante"],
     ["days-time", "Les jours et les moments de la journée", "Se repérer dans la journée, les jours et les expressions de temps disponibles.", "vocabulaire", ["jour", "nuit", "matin", "soir", "midi", "hier", "aujourd'hui", "demain", "semaine", "mois", "année", "heure"], "temps|jour|date"],
     ["places", "Le village, la ville et les lieux", "Nommer des lieux proches et comprendre où se trouve une personne ou une chose.", "vocabulaire", ["village", "ville", "pays", "maison", "marché", "école", "mosquée", "route", "gare", "lieu"], "lieu|toponyme"],
-    ["directions", "Demander et comprendre un chemin", "Reconnaître les directions et les indications spatiales simples attestées.", "conversation", ["droite", "gauche", "devant", "derrière", "près", "loin", "ici", "là-bas", "dessus", "dessous"], "direction|position|locatif"],
+    ["directions", "Demander et comprendre un chemin", "Apprendre à demander et comprendre des indications de direction.", "conversation", ["droite", "gauche", "devant", "derrière", "près", "loin", "ici", "là-bas", "dessus", "dessous"], "direction|position|locatif"],
     ["market", "Le marché et les achats", "Identifier les produits et les quantités ; aucun prix ou dialogue n’est inventé.", "conversation", ["acheter", "vendre", "marché", "prix", "argent", "combien", "quantité", "cher", "coûter"], "commerce|monnaie|quantitatif"],
     ["verbs", "Les verbes fréquents", "Reconnaître les verbes usuels et leur rôle dans une phrase courte.", "grammaire", ["aller", "venir", "faire", "dire", "voir", "savoir", "vouloir", "pouvoir", "manger", "boire", "dormir", "parler"], "verbe"],
-    ["sentence-order", "Construire une phrase simple", "Observer l’ordre des constituants à partir de phrases complètes déjà attestées.", "grammaire", [], "phrase|syntaxe"],
+    ["sentence-order", "Construire une phrase simple", "Observer l’ordre des mots dans des phrases simples.", "grammaire", [], "phrase|syntaxe"],
     ["present-future", "Parler d’une action en cours ou à venir", "Découvrir progressivement les marqueurs verbaux du temps uniquement avec des exemples vérifiés.", "grammaire", ["présent", "futur", "maintenant", "demain"], "marqueur|temps verbal|aspect"],
     ["negation", "Dire non et exprimer la négation", "Reconnaître les formes négatives dans des exemples validés et comprendre leur portée.", "grammaire", ["négation", "ne pas", "pas", "jamais"], "negation|negatif"],
-    ["questions", "Poser des questions simples", "Distinguer questions oui/non et questions ouvertes à partir de modèles attestés.", "grammaire", ["question", "qui", "quoi", "où", "quand", "comment", "pourquoi", "combien"], "interrogatif|question"],
+    ["questions", "Poser des questions simples", "Apprendre à poser des questions oui/non et des questions ouvertes.", "grammaire", ["question", "qui", "quoi", "où", "quand", "comment", "pourquoi", "combien"], "interrogatif|question"],
     ["possession", "Exprimer l’appartenance", "Comprendre les relations entre possesseur et nom possédé dans des exemples vérifiés.", "grammaire", ["posséder", "appartenir", "mon", "ton", "son", "notre", "votre", "leur"], "possessif|possession"],
     ["singular-plural", "Singulier et pluriel", "Repérer les marques et alternances du nombre sans appliquer une règle unique à tous les noms.", "grammaire", ["singulier", "pluriel", "plusieurs", "un", "deux"], "pluriel|nombre|numeral"],
     ["reading", "Lire un court texte guidé", "Réutiliser les mots et structures déjà étudiés ; un texte est proposé lorsqu’un exemple fiable est disponible.", "lecture", [], "phrase|texte"],
-    ["dialogue", "Tenir un premier dialogue", "Enchaîner des répliques simples pour apprendre à tenir une conversation.", "conversation", [], "dialogue|conversation|phrase"],
+    ["dialogue", "Tenir un premier dialogue", "Enchaîner des répliques simples pour tenir une conversation.", "conversation", [], "dialogue|conversation|phrase"],
     ["review", "Révision et bilan du niveau débutant", "Réinvestir les acquis à l’oral et à l’écrit et identifier les points à retravailler.", "évaluation", [], ""]
   ].map(([id, title, objective, skill, terms, categoryPattern], index) => ({
     id, order: index + 1, title, objective, skill, terms, categoryPattern,
@@ -972,7 +972,7 @@
     }
     if (type === "translate") return { ...base, instruction: "Retrouvez la traduction française de cette forme." };
     if (type === "write") return { ...base, instruction: "Écrivez la forme soninké correspondant à la traduction.", prompt: item.french };
-    return { ...base, instruction: "Reconstituez exactement cette expression attestée à partir de sa traduction.", prompt: item.french };
+    return { ...base, instruction: "Reconstituez l’expression à partir de sa traduction.", prompt: item.french };
   }
 
   function buildActivities(item, coverage, choicePool = []) {
@@ -1093,7 +1093,7 @@
     const { done, total } = globalThis.SoninkeAcademyCore.getProgressSummary(lessons, progress.completed);
     const label = $("#academy-progress-label");
     const bar = $("#academy-progress-bar");
-    if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Corpus en cours de chargement";
+    if (label) label.textContent = total ? `${done} / ${total} formes apprises` : "Préparation des leçons…";
     if (bar) bar.style.width = total ? `${Math.min(100, done / total * 100)}%` : "0%";
   }
 
