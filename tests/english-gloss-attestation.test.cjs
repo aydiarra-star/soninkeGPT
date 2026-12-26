@@ -33,7 +33,7 @@ vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
 
   const activeEnglishGlosses = evaluate(`state.entries.filter(entry =>
     String(entry.english || '').trim() &&
-    /^(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)(?:;|$)/i.test(String(entry.statut || ''))
+    String(entry.statut || '').split(/[;,|]+/).some(status => /^(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)$/i.test(status.trim()))
   ).map(entry => ({ soninke: entry.soninke, english: entry.english }))`);
   assert.equal(activeEnglishGlosses.length, 2,
     'The current source lexicon must expose exactly the two currently validated English glosses');
