@@ -1,0 +1,74 @@
+name: Integrer les 199 audios valides du lot 24
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot24-audio-integration-request.json"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: soninkegpt-lot24-user-validated-integration
+  cancel-in-progress: false
+
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download the exact preserved lot-24 artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh api --output /tmp/lot24-artifact.zip "repos/$GITHUB_REPOSITORY/actions/artifacts/17868759514/zip"
+          unzip -t /tmp/lot24-artifact.zip >/dev/null
+          test -s /tmp/lot24-artifact.zip
+      - name: Integrate only the 199 user-confirmed WAVs
+        run: |
+          python -m py_compile scripts/integrate_lot24_user_validated.py
+          python scripts/integrate_lot24_user_validated.py --artifact /tmp/lot24-artifact.zip --repo-root .
+      - name: Verify the exact non-destructive change set
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("data/reports/lot24-integration-report.json").read_text())
+          assert report["integrated_or_already_integrated"] == 199
+          assert report["failed_generation"] == ["Taafiya"]
+          assert report["pending_kept"] == ["Taafiya"]
+          assert report["newly_added"] + report["already_present_identically"] == 199
+          assert len(report["files"]) == report["newly_added"]
+          print("Lot 24 integration report: 199/199 user-confirmed WAVs accounted for.")
+          PY
+      - name: Create a review PR; never merge automatically
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot24-199-user-validated
+          base: main
+          delete-branch: false
+          title: "Intégrer les 199 audios validés — lot 24"
+          body: |
+            ## Lot 24 — intégration après confirmation humaine
+
+            - 199 WAV générés dans le run 51818262018 et explicitement confirmés comme validés par l’utilisateur le 26/12/2026.
+            - Chaque fichier est contrôlé (WAV lisible, non vide et non silencieux), sans régénération.
+            - Le manifeste est fusionné de manière non destructive avec main.
+            - Aucun audio existant n’est écrasé.
+            - Taafiya reste en attente : sa génération a échoué et aucun WAV valide n’est disponible.
+            - Aucun changement lexical ni traduction anglaise n’est inclus.
+
+            Cette PR ne se fusionne pas automatiquement.
+          commit-message: "Integrate 199 user-validated lot 24 audio files"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+            data/reports/lot24-integration-report.json

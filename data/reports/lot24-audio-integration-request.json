@@ -1,0 +1,12 @@
+{
+  "request": "integrate_user_validated_audio_batch",
+  "batch": "audio-lot-24-2026-12-25",
+  "source_workflow_run_id": 51818262018,
+  "source_artifact_id": 17868759514,
+  "source_artifact_sha256": "fdbee1c8c31a1ffd7f7689072b9d8a8f5e565c37992b3f2fd2122b8fbc922300",
+  "validated_by_user": true,
+  "validation_date": "2026-12-26",
+  "expected_wavs": 199,
+  "known_generation_failure": "Taafiya",
+  "policy": "integrate only the 199 existing confirmed WAVs; never regenerate or overwrite; keep Taafiya pending; create review PR only"
+}
