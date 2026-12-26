@@ -3395,6 +3395,79 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
 }
 
 // ── Rendu Markdown + boutons audio de référence ──
+// Ajoute les commandes d'écoute aux formes soninkées écrites directement dans une réponse,
+// même lorsque le générateur n'a pas émis de marqueur {{pair:...}} ou {{audio:...}}.
+function decorateInlineSoninkeAudio(sourceText) {
+  const protectedBlocks = [];
+  let source = String(sourceText || "").replace(/\\{\\{(?:pair|audio):[^}]+\\}\\}/g, (match) => {
+    const token = `\\uE000${protectedBlocks.length}\\uE001`;
+    protectedBlocks.push(match);
+    return token;
+  });
+  const frenchFunctionWords = new Set([
+    "avec", "dans", "pour", "sans", "sous", "sur", "chez", "entre", "vers",
+    "mais", "donc", "car", "que", "qui", "quoi", "dont", "elle", "elles",
+    "nous", "vous", "leur", "leurs", "mon", "ton", "son", "notre", "votre",
+    "mes", "tes", "ses", "les", "des", "une", "aux", "est", "sont", "être",
+    "avoir", "fait", "faire", "mot", "mots", "sens", "comme", "plus", "très",
+    "bien", "non", "oui", "pas", "par", "tout", "tous", "cette", "ces",
+    "cela", "ceci", "ainsi", "alors", "quand", "comment", "pourquoi"
+  ]);
+  const wordPattern = /[\\p{L}\\p{M}ŋñɲ'’\\-]+/gu;
+  source = source.split(/(\\r?\\n)/).map((line) => {
+    if (!line || /^\\s*```/.test(line)) return line;
+    const tokens = [...line.matchAll(wordPattern)];
+    if (!tokens.length) return line;
+    const matches = [];
+    for (let i = 0; i < tokens.length;) {
+      let found = null;
+      // Une expression disposant de son propre WAV prime sur les mots isolés.
+      for (let size = Math.min(5, tokens.length - i); size >= 2; size--) {
+        const phrase = tokens.slice(i, i + size).map((m) => m[0]).join(" ");
+        const audio = findAudioInfo(phrase);
+        if (audio) { found = { size, text: phrase }; break; }
+      }
+      if (!found) {
+        const word = tokens[i][0];
+        const key = normalizeAudioKey(word);
+        if (word.length >= 3 && !frenchFunctionWords.has(key) && findAudioInfo(word)) {
+          found = { size: 1, text: word };
+        }
+      }
+      if (found) {
+        const first = tokens[i];
+        const last = tokens[i + found.size - 1];
+        const start = first.index;
+        const end = last.index + last[0].length;
+        matches.push({ start, end, text: line.slice(start, end) });
+        i += found.size;
+      } else {
+        i++;
+      }
+    }
+    // Une seule coïncidence lexicale dans une phrase française est trop ambiguë.
+    // On l'accepte si elle est explicitement citée/mise en évidence ou si la ligne
+    // est clairement une forme soninkée isolée.
+    const explicit = /(?:soninké|soninke|forme|mot)\\s*[:«"“]/i.test(line)
+      || matches.some(({start,end}) => {
+        const before = line.slice(0, start);
+        const after = line.slice(end);
+        return /[«"“'`*]\\s*$/.test(before) && /^\\s*[»"”'`*]/.test(after);
+      });
+    if (matches.length < 2 && !explicit && !(matches.length === 1 && line.trim() === matches[0].text)) return line;
+    let out = line;
+    for (const match of matches.reverse()) {
+      const safe = esc(match.text);
+      const label = esc(`Écouter « ${match.text} » avec la voix de référence`);
+      const button = `<button type="button" class="audio-play-btn audio-inline-btn" data-audio-word="${safe}" title="${label}" aria-label="${label}">${ICONS.speaker}</button>`;
+      out = out.slice(0, match.end) + button + out.slice(match.end);
+    }
+    return out;
+  }).join("");
+  source = source.replace(/\\uE000(\\d+)\\uE001/g, (_, index) => protectedBlocks[Number(index)] || "");
+  return source;
+}
+
 function renderMarkdown(text) {
   // L'interface privilégie l'apprentissage : les métadonnées internes ne sont
   // pas répétées dans chaque réponse. Les contrôles de fiabilité restent côté moteur.
@@ -3406,7 +3479,7 @@ function renderMarkdown(text) {
     /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
     (_, snk, fr) => `{{pair:${snk.trim()}|${fr.trim()}|phrase}}`
   );
-  let html = esc(prepared);
+  const audioDecorated = decorateInlineSoninkeAudio(prepared);\n  let html = esc(audioDecorated);
   html = html.replace(/\{\{pair:([^|}]+)\|([^|}]*)\|?([^|}]*)\}\}/g,
     (_, snk, fr, type) => renderSoninkePair(snk, fr, (type || "").trim())
   );
