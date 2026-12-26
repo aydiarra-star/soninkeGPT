@@ -582,3 +582,41 @@ Le lexique CNRS comparatif fournit également des formes de parties végétales 
 - Les formes imprimées proches (`ville`/`yille`, `jaage`/`jaaje`, `bude`/`budu`, `sefete`/`sejefe`/`serefate`) restent séparées jusqu'à examen du fac-similé et validation par des locuteurs.
 - Les termes explicitement pulaar ou empruntés (`beliwelengel`, `gijile`, `nafaxxa`) sont documentés pour comparaison mais ne sont pas versés au noyau patrimonial soninké.
 - Toutes ces entrées sont enregistrées dans le dossier documentaire de recherche ; elles ne deviennent pas automatiquement des entrées du lexique actif, du RAG ou de l'application avant validation linguistique.
+
+
+### V8. Compléments issus de supports pédagogiques et lexicaux secondaires — à valider séparément
+
+Les formes ci-dessous ont été repérées dans un support pédagogique en ligne intitulé « Soninké 2 – Les types de nourriture » et dans des ressources lexicales secondaires. Elles sont enregistrées pour ne pas perdre les pistes, mais ne sont pas assimilées à des attestations locales Gajaaga/Bakel sans confirmation indépendante.
+
+**Légumes, condiments et plantes alimentaires**
+- `xoliŋe` = aubergine africaine, forme du support pédagogique.
+- `jaxatanŋe` = gombo, forme du support pédagogique ; conserver distincte de `jaxataɲɲe` du lexique secondaire.
+- `jaxataɲɲe` = gombo, forme du lexique en ligne ; ne pas fusionner automatiquement avec `jaxatanŋe`.
+- `basalle` = oignon, forme du lexique secondaire.
+- `jaba` = oignon, autre forme donnée dans ce lexique ; ne pas fusionner avec `basalle`.
+- `menteñe` = tomate, forme signalée dans une liste encyclopédique en ligne ; fiabilité et région non établies.
+- `hantambiré` = champignon, forme signalée dans la même liste encyclopédique ; identification botanique non précisée.
+- `kase` = herbe comestible dont les feuilles peuvent accompagner le couscous, forme donnée par le support pédagogique ; ne pas fusionner avec `kese` (*Cassia tora* / *C. obtusifolia*) de Chastanet.
+- `mollidare` = « feuilles de haricot » dans le support pédagogique ; expression composée à conserver telle quelle.
+
+**Plats, sauces et catégories alimentaires du support pédagogique**
+- `yigandindanbu` = intitulé « les types de nourritures » dans le support.
+- `yigeho` = aliment ; pluriel indiqué `yigehonu`.
+- `huto` = couscous.
+- `siranputo` = type de couscous préparé avec beaucoup de viande ; le support l'associe à certaines familles du Gidimaxa.
+- `Huton do dare` = couscous accompagné d'une sauce de légumes, expression du support.
+- `maafe` = sauce / plat appelé maafe dans le support.
+- `tigadege` = autre appellation de `maafe` dans le Gidimaxa selon le support.
+- `taxaye` = autre appellation de `maafe` dans le Gidimaxa selon le support.
+- `moxonji` et `maxaho` = formes données pour « sauce » ; conserver les deux graphies.
+- `sonbi` = bouillie, également attesté chez Chastanet ; garder les deux sources.
+- `honde` = bouillie, forme du support pédagogique.
+- `hururu` = galette préparée avec de l'huile et de la farine, selon le support.
+- `denxu` = galette traditionnelle soninké, selon le support.
+- `tuhule` = gâteau distribué aux enfants lors de certaines cérémonies funéraires, selon le support.
+- `birehonu` = intitulé de rubrique « les aliments » dans le support ; statut grammatical à contrôler.
+
+**Précautions**
+- Le support pédagogique ne donne pas systématiquement de références dialectales ni de sources primaires ; les formes y sont donc classées « piste secondaire ».
+- Les formes `xoliŋe`, `jaxatanŋe`, `kase`, `honde`, `hururu`, `denxu` et `tuhule` ne sont pas promues au corpus actif.
+- Les graphies et distinctions de cette section doivent être confrontées à des locuteurs, notamment pour le Gajaaga/Bakel.
