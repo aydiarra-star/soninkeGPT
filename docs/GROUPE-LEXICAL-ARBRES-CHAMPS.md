@@ -252,3 +252,118 @@ Ces résultats sont des données de l'ensemble de la zone d'étude, pas des atte
 ### Référence
 
 - Malang Kamara, *Caractéristiques des espèces productrices de produits forestiers non ligneux dans le département de Bakel, Sénégal*, mémoire de Master, Université Assane Seck de Ziguinchor, année universitaire 2023–2024, soutenu le 9 octobre 2024. PDF : https://rivieresdusud.uasz.sn/bitstream/handle/123456789/2333/kamara_memoire_2024.pdf?isAllowed=y&sequence=1. Voir résumé p. vi, zone d'étude p. 6, végétation ligneuse et tableau 4 pp. 23–24, régénération p. 26.
+
+
+## N. Groupe lexical — cultures, légumes, fruits cultivés et plantes alimentaires
+
+Cette section rassemble les formes explicitement données pendant les recherches. Les mots employés par des locuteurs soninkés mais possiblement empruntés au français sont conservés comme attestations d'usage, sans être présentés comme lexique patrimonial établi.
+
+| Forme exacte | Sens rapporté | Statut / précaution |
+|---|---|---|
+| `melon` | melon | Forme rapportée comme appellation utilisée ; origine française probable, nom patrimonial soninké non établi. |
+| `jieye` | citrouille | Attestation directe du référent ; conserver cette forme. Ne pas la remplacer par `mullunqe`. |
+| `mullunqe` | courge | Forme publiée dans une ressource lexicale ; source/variété à rattacher précisément. À conserver distincte de `jieye` (citrouille). |
+| `concombre` | concombre | Forme rapportée comme appellation utilisée ; emprunt au français probable, nom patrimonial soninké non établi. |
+| `manioc` | manioc | Appellation utilisée rapportée ; le nom soninké exact n'est pas établi par cette forme. |
+| `papaye` | papaye | Une note antérieure associait provisoirement `manioc` à papaye ; le référent a explicitement indiqué que ce n'est pas le nom exact soninké et que cela doit être vérifié. Conserver cette association comme incertitude, pas comme équivalence. |
+| `ñambi` | manioc ; igname | Le référent a donné `ñambi` pour les deux sens. Conserver deux sens/entrées distincts reliés à la même forme, sans déduire qu'il s'agit du même tubercule. |
+| `foronto` | piment | Attestation directe du référent. |
+| `mollé` | niébé | Attestation directe du référent ; accent final conservé. Ne pas fusionner automatiquement avec `molle` de Chastanet. |
+| `molle` | feuilles de haricot/niébé dans le contexte alimentaire de Chastanet | Forme imprimée par Chastanet, p. 261, dans la description des feuilles consommées en saison sèche ; provenance Gajaaga/Gooy. Garder distincte de `mollé` tant que le rapport linguistique n'est pas vérifié. |
+
+**Note de collecte :** les feuilles d'amarante ont été signalées comme non retenues dans cette collecte ; aucune forme lexicale n'a été fournie. Ne pas inventer d'entrée pour les feuilles d'amarante.
+
+## O. Groupe lexical — poissons du fleuve, mares et eaux intérieures
+
+Toutes les formes sont reproduites sans correction orthographique. Les gloses qui suivent sont limitées aux précisions explicitement disponibles.
+
+### O.1 Formes données directement par le référent
+
+| Forme exacte | Sens / identification rapporté(e) | Statut |
+|---|---|---|
+| `Talake` | nom d'un poisson | Attestation directe du référent ; identification zoologique et glose française plus précise non fournies. |
+| `Dudukoro` | poisson épineux | Attestation directe du référent ; conserver la forme et cette description. |
+| `Andiobe` | nom d'un poisson | Attestation directe ; identification plus précise non fournie. |
+| `Bona` | poisson gluant des mares | Attestation directe ; habitat et texture rapportés par le référent. |
+| `Xoxa` | nom d'un poisson | Attestation directe ; identification plus précise non fournie. |
+| `Dola` | nom d'un poisson | Attestation directe ; identification plus précise non fournie. |
+
+### O.2 Autres formes présentes dans une compilation antérieure, à recontrôler
+
+Les formes suivantes avaient été consignées dans une compilation précédente de recherche. Leur sens individuel, leur provenance et leur validation par le référent ne sont pas établis dans le présent dossier. Elles sont conservées pour éviter toute omission, mais ne doivent pas être publiées comme identifications confirmées :
+
+`Seeba`, `Wandoone`, `Fuura`, `Kerlegne`, `Bappoore`, `Dunbunne`, `Dimije`, `Dugande`, `Balde`, `Kawale`, `Sinjaane`, `Alluuxuune`, `Gicce`, `Kerlenŋe`, `Ditiine`, `Tanbo`.
+
+Aucune correspondance scientifique ne doit être attribuée à ces formes sans description, spécimen, photographie ou validation locale.
+
+## P. Groupe lexical — animaux domestiques et animaux sauvages
+
+Les formes ci-dessous ont été consignées dans une compilation antérieure de recherche sur les animaux. Les gloses et les identifications individuelles ne sont pas disponibles dans le relevé courant. Elles sont donc conservées exactement, sans traduction inventée, et leur statut reste « à reprendre / vérifier auprès du référent ».
+
+`Boore`, `Boorinxulle`, `Ciilili`, `Kuume`, `Ceero`, `Kanjanbare`, `Goppi-xoore`, `Kolicce`, `Karadige`, `Janba`, `Saaxo`, `Firin-firaane`, `Caakuuto`, `Xaaxe`, `Ciloone`, `Daminane`, `Kuuña`, `Kundiine`, `Fantanme`, `Jala`, `Ñange`, `Xaana`, `Kuuto`, `Jar`.
+
+**Classement en attente :** ne pas répartir ces formes entre bovins, ovins, caprins, équidés, animaux domestiques, oiseaux, reptiles ou mammifères sauvages tant que la glose de chacune n'a pas été retrouvée. Ne pas corriger les consonnes géminées, les diacritiques ou les traits d'union.
+
+## Q. Groupe lexical — compléments et pistes botaniques évoqués pendant les recherches
+
+Cette liste conserve les espèces botaniques évoquées au fil des recherches, y compris celles qui ne figurent pas dans le tableau 4 de Kamara (2024). Elle sert de registre de pistes botaniques, pas de preuve que toutes ces espèces sont présentes à Bakel ni qu'elles possèdent un nom soninké local identifié.
+
+| Nom scientifique | Nom français / identification de travail | Statut |
+|---|---|---|
+| `Cordyla pinnata` | dimb | Mentionné dans les recherches sur les fruits, mortiers, pilons et bois ; nom soninké local non confirmé. |
+| `Detarium microcarpum` | petit détar | Piste fruitière et ligneuse ; à distinguer de `Detarium senegalense`. |
+| `Detarium senegalense` | grand détar | Piste distincte de `D. microcarpum`. |
+| `Neocarya macrophylla` | pommier de Cayor | Piste de fruit sauvage. |
+| `Ximenia americana` | raisinier sauvage | Piste d'arbuste fruitier. |
+| `Strychnos spinosa` | prunier sauvage à gros fruits | Piste fruitière ; vérifier la présence locale. |
+| `Vitex doniana` | prunier noir africain | Piste fruitière. |
+| `Grewia tenax` | Grewia à fruits comestibles | Piste fruitière. |
+| `Gardenia erubescens` | gardénia sauvage | Piste fruitière. |
+| `Sarcocephalus latifolius` | pêcher africain | Piste botanique ; vérifier le nom français et l'espèce dans la source. |
+| `Ficus sur` | figuier sauvage | Piste botanique. |
+| `Khaya senegalensis` | caïlcédrat / acajou du Sénégal | Espèce montrée en image ; le référent a indiqué ne pas reconnaître cet arbre comme celui recherché à Bakel. Aucun nom local n'est attribué. |
+| `Diospyros mespiliformis` | ébénier d'Afrique | Piste fruitière et ligneuse. |
+| `Lannea microcarpa` | raisinier | Piste fruitière ; ne pas confondre avec `Ximenia americana`. |
+| `Faidherbia albida` | kad | Piste agroforestière ; nom soninké de Bakel non confirmé. |
+| `Vachellia nilotica` | acacia nilotica | Espèce botanique ; le nom `diabé` provient d'Orkadiéré, pas d'une validation de Bakel. |
+| `Vachellia seyal` | acacia seyal | Espèce botanique ; le nom `gese` provient d'Orkadiéré, pas d'une validation de Bakel. |
+| `Vachellia tortilis` subsp. `raddiana` | acacia parasol | Piste sahélienne ; nom local de Bakel non confirmé. |
+| `Senegalia senegal` (syn. `Acacia senegal`) | gommier blanc | Piste de gomme arabique et de fibres ; conserver les deux noms botaniques comme synonymie taxonomique, non comme variantes lexicales. |
+| `Calotropis procera` | pommier de Sodome | L'identification `turunba` provient d'Orkadiéré et n'est pas confirmée pour Bakel ; garder séparée de la variante locale `Touroumba` tant que l'espèce n'est pas établie. |
+| `Combretum glutinosum` | combretum / kinkéliba des savanes | Piste de teinture et d'usages ligneux ; ne pas confondre avec `Combretum micranthum`. |
+| `Sterculia setigera` | sterculia | Piste pour gomme et fibres. |
+| `Anogeissus leiocarpa` | bouleau d'Afrique | Piste pour tanins, teinture et bois ; nom local non établi. |
+
+### Noms régionaux non soninkés ou de langue non établie — conserver comme données de source
+
+| Forme exacte | Identification rapportée | Provenance / réserve |
+|---|---|---|
+| `dibé` | `Senegalia senegal` / gommier blanc | Document de développement local d'Orkadiéré ; ne pas attribuer automatiquement au Gajaaga/Bakel. |
+| `diabé` | `Vachellia nilotica` | Document d'Orkadiéré ; garder distinct de `dibé`. |
+| `gese` | `Vachellia seyal` | Document d'Orkadiéré ; nom local d'une autre zone. |
+| `taffé` | `Combretum glutinosum` | Document d'Orkadiéré / Matam ; provenance distincte. |
+| `waayé` | `Mitragyna inermis` | Association issue d'Orkadiéré ; le référent confirme `Wayé` / `waayé` comme variantes, mais l'identification pour Bakel reste à contrôler. |
+| `turunba` | `Calotropis procera` | Association issue d'Orkadiéré ; ne résout pas l'identification de `Touroumba` à Bakel. |
+| `Toudoio` | caïlcédrat (`Khaya senegalensis`) | Piste issue d'un répertoire malien ; ne pas attribuer à Bakel. |
+| `M'pekuba` | raisinier (`Lannea microcarpa`) | Nom vernaculaire dans un document du bassin du Sénégal ; langue et localité précises non établies. |
+| `N'Kunan` | prunier d'Afrique (`Sclerocarya birrea`) | Nom vernaculaire dans un document du bassin du Sénégal ; langue et localité précises non établies. |
+| `Sunsun` | ébénier d'Afrique (`Diospyros mespiliformis`) | Nom vernaculaire dans un document du bassin du Sénégal ; langue et localité précises non établies. |
+| `bani`, `banibaley` | vène (`Pterocarpus erinaceus`) | Pistes d'une source ancienne utilisant « Sarakolé » ; non confirmées à Bakel. |
+
+## R. Renvoi vers les groupes lexicaux déjà consolidés dans le dépôt
+
+Les groupes suivants sont conservés dans le dépôt principal et doivent être consultés en complément du présent inventaire, sans recopier ni fusionner leurs formes :
+
+- **KANMU — Ciel, univers, temps, saisons et phénomènes atmosphériques** : `docs/GROUPES-LEXICAUX-KANMU-JI.md`.
+- **JI — Eau, hydrologie et terres du fleuve** : `docs/GROUPES-LEXICAUX-KANMU-JI.md`.
+
+Ces deux groupes contiennent notamment les formes de ciel et de météo, les expressions et proverbes relevés, les termes d'eau et de fleuve, de puits et de puisage, les mouvements de l'eau, la noyade, les mares, les crues, les terres fluviales et les saisons. Leur contenu déjà fusionné dans `main` reste distinct du présent dossier de recherche sur les champs et la végétation.
+
+## S. Règle de complétude et contrôle anti-omission
+
+- Cette annexe rassemble toutes les formes lexicales et pistes explicitement retrouvées dans les recherches accessibles lors de la consolidation du 26 décembre 2026 ; elle ne prétend pas reconstituer des mots dont aucune forme exacte n'est disponible.
+- Les formes venant d'une compilation antérieure de l'assistant (notamment certaines listes de poissons et d'animaux) sont conservées comme pistes à vérifier, pas comme validations du référent.
+- Les noms français d'espèces, les noms scientifiques et les appellations vernaculaires externes sont conservés dans des colonnes distinctes des formes soninkées.
+- Les mots sans glose connue restent présents avec le statut « sens à retrouver » ; aucune entrée n'est supprimée parce qu'elle est incertaine.
+- Les graphies exactes, capitales, accents, ñ, ŋ, traits d'union et espaces internes sont préservés.
+- Toute correction ultérieure doit être additive : ajouter une note de correction et conserver la forme source antérieure.
