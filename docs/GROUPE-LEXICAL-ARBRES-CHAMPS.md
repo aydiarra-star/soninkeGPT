@@ -856,3 +856,64 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Monique Chastanet, « Le temps, la mémoire et la vie : noms de famine et “noms de fatiguée” en pays soninké (Sénégal) », dans *Les ruses de l'historien*, Karthala, 2013, pp. 275–306, notamment le tableau des noms de famine dans la région de Bakel (pp. 281–282) et le passage sur la mémoire des recours à la cueillette.
 - La publication sur la cueillette de Chastanet reprend également l'explication de « l'année du jongoone » pour 1905–1907 et « l'année du sefete » pour la crise de 1914 au Gajaaga.
 - Les données restent historiques et documentaires ; elles ne valent pas validation orale contemporaine ni intégration au lexique actif, au RAG ou à l'application.
+
+
+### AE. Répertoire élargi des noms historiques de famine — cercle de Bakel
+
+**AE1. Appellations relevées dans le tableau historique de Chastanet**
+
+Les expressions ci-dessous sont reproduites comme unités documentaires. Les lieux et dates sont ceux du tableau de Monique Chastanet ; ils ne constituent pas une chronologie villageoise exhaustive. Les formes sont conservées sans normalisation.
+
+| Période indiquée | Forme exacte publiée | Explication rapportée | Lieu(x) indiqué(s) |
+|---|---|---|---|
+| 1887–1888 | `Ma Demba dulle` | Famine de Ma Demba ; note de l'autrice : il s'agirait vraisemblablement du nom du chef de village à l'époque. | Mannayeli |
+| 1887–1888 | `Jaabe Booy siine` | Année de Jaabe Booy ; note : Jaabe Booy était alors le chef de village de Bakel. | Bakel, Yafera |
+| 1905–1907 | `dullu xooren siine` | Année de la grande famine. | Ku!ani (graphie/OCR de la source à contrôler) |
+| 1905–1907 | `Sire Njaay siine` | Année de Sire Njaay ; traitant de Kayes, de la maison Peyrissac, venu vendre du mil et des arachides dans les villages du Gooy. | Bakel, Ku!ani, Yafera |
+| 1905–1907 | `sefeten siine` | Année du `sefete`, identifié comme `Leptadenia hastata`, plante de cueillette. | Tiyabu |
+| 1905–1907 | `jongoonen siine` | Année du `jongoone`, graines de céréales trouvées dans les fourmilières. | Jawara |
+| 1913–1915 / 1914 selon les tableaux | `Baani dulle` | Famine du Baani, nom du bateau qui apporta des vivres de Saint-Louis. | Bakel |
+| 1914 | `Baani maarun siine` | Année du riz (`maaro`) du Baani. | Muderi, Jawara, Yelingara, Tiyabu, Ku!ani, Yafera… |
+| 1914 | `sefeten siine` | Année du `sefete`, `Leptadenia hastata`. | Tiyabu |
+| 1914 | `ma gombo dulle` | Famine décrite en français par Chastanet comme « la famine de l'attente dans le dénuement ». | Bakel |
+| 1914 | `n yanpalla dulle` | Famine décrite comme celle du besoin et du refus. | Muderi |
+| 1926–1928 / tableau 1927 | `a na xura dulle` | Famine où le mil s'est desséché après la formation de l'épi ; la note précise que `xura` signifie « blanchir ». | Bakel |
+| 1926–1928 / tableau 1927 | `boorisuttun siine` | Année où le mil s'est desséché lorsque l'épi avait la grosseur d'une queue de pigeon ; `boorisuttu` désigne la queue du pigeon. | Muderi, Jawara |
+| 1926–1928 / tableau 1927 | `xoyimeti dulle` | Famine de `xoyimeti`, évoquant des pots ou récipients en aluminium pour biscuits distribués par les Européens. | Bakel |
+| 1931–1934 | `burun siino` | Années des sauterelles / criquets. | Ku!ani, Yafera… |
+| 1948–1949 | `Jankemaxa siine` | Année de Jankemaxa ; la note indique qu'il s'agit d'un village du Bundu. | Yafera |
+| Années 1960–1980 | `siino xoto` | Années difficiles. | Tous les villages de la région |
+
+**AE2. Formes générales pour parler des années de crise**
+
+- `dulle n siine` = « année de la faim », expression citée dans l'étude historique de 1983.
+- `dullu xoore n siine` = « année de la grande faim », forme également citée dans cette étude.
+- `dullu n siinu` = pluriel rapporté pour « années de la faim ».
+- `sanjan line n siine` = « année de la bonne récolte ».
+- `sanjan linyu n siinu` = pluriel rapporté pour « années de bonnes récoltes ».
+- Les formes `dullu xooren siine` et `dullu xoore n siine` sont conservées séparément : elles apparaissent dans des transcriptions différentes et leur segmentation doit être vérifiée, pas corrigée automatiquement.
+
+**AE3. Termes et éléments lexicaux à isoler des expressions historiques**
+
+- `maaro` apparaît dans `Baani maarun siine`, traduit par « riz du Baani ». Garder le mot dans son contexte documentaire et ne pas créer de nouvelle équivalence si une entrée existe déjà ailleurs.
+- `sefete` est le nom de la plante de cueillette identifiée comme `Leptadenia hastata` dans le tableau ; le composé `sefeten siine` demeure une entrée distincte.
+- `jongoone` désigne ici les graines de céréales trouvées dans les fourmilières ; `jongoonen siine` est le nom historique de l'année associée à cette ressource.
+- `boorisuttu` est expliqué comme « queue du pigeon » dans la note de l'autrice ; il entre dans l'explication de `boorisuttun siine`, sans être un nom de céréale.
+- `xura` est glosé « blanchir » dans la note accompagnant `a na xura dulle`. Conserver cette glose comme donnée de source, sans extrapoler à d'autres emplois.
+- `buure` est mentionné dans l'étude de 1983 comme appellation d'une crise du début des années 1930, en référence aux sauterelles. Le tableau de 2013 donne `burun siino` pour 1931–1934 ; conserver ces formes séparément et vérifier leur relation.
+- `xoyimeti` est expliqué avec prudence comme évoquant des récipients en aluminium liés aux biscuits distribués par les Européens ; ne pas en faire une traduction certaine d'un objet précis.
+
+**AE4. Précautions historiques et linguistiques**
+
+- Chastanet souligne que les noms varient selon les villages et les témoins. Une même crise peut recevoir plusieurs appellations, et une appellation peut ne pas être partagée par toute la région.
+- `Baani dulle` est relié au bateau ayant apporté des secours ; `Baani maarun siine` met l'accent sur le riz distribué. Ces deux expressions sont distinctes et ne doivent pas être fusionnées.
+- `sefeten siine` est attesté dans le tableau pour 1905–1907 et de nouveau pour 1914 ; garder les deux occurrences historiques, sans supposer qu'il s'agit nécessairement d'un seul événement.
+- L'étude de 1983 indique que la crise associée à `jongoone` aurait « duré dix ans avant la famine de Baani » : cette durée appartient au témoignage historique rapporté et ne doit pas être convertie en dates certaines.
+- Les graphies des noms de lieux, notamment `Ku!ani`, sont affectées par l'OCR dans les copies consultées ; ne pas les normaliser sans vérification sur la page imprimée.
+- Les noms d'années, les noms de famine, les termes de ressources alimentaires et les mots de botanique constituent quatre catégories différentes. Les garder séparées dans SoninkeGPT.
+
+**AE5. Sources**
+
+- Monique Chastanet, « Le temps, la mémoire et la vie : noms de famine et “noms de fatiguée” en pays soninké (Sénégal) », dans *Les ruses de l'historien*, Karthala, 2013, pp. 275–306 ; tableau des noms de famine dans la région de Bakel, notamment pp. 281–282.
+- Monique Chastanet, « Les crises de subsistances dans les villages soninké du cercle de Bakel, de 1858 à 1945. Problèmes méthodologiques et perspectives de recherches », *Cahiers d'Études africaines*, 23(89), 1983, pp. 5–36 ; passage sur `dulle n siine`, `dullu xoore n siine`, `Baani dulle`, `boorsuttu siine`, `buure` et `jongoone`.
+- Les données restent des attestations historiques et documentaires ; elles ne constituent pas une validation orale contemporaine et ne sont pas intégrées au lexique actif, au RAG ou à l'application.
