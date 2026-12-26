@@ -310,13 +310,13 @@ vm.runInContext(`
   assert.equal(isAttestedSoninkeSpan('qa moxo'), true, 'Une forme confirmée dans une relation reste attestée malgré une autre relation à vérifier');
   const pendingRelation = lookupPhrasebook('comment allez-vous');
   assert.equal(pendingRelation.some(p => isPhrasebookPending(p)), true, 'La relation française externe doit garder son statut à vérifier');
-  assert.match(formatPhrasebookBullet(pendingRelation[0]), /à vérifier avec le référent/i, 'Le statut de la relation à vérifier doit être visible');
+  assert.match(formatPhrasebookBullet(pendingRelation[0]), /sens à confirmer/i, 'Le statut de la relation à vérifier doit être visible');
   const pendingGrammarReply = grammarAnswer('comment allez-vous');
-  assert.match(pendingGrammarReply, /à vérifier avec le référent/i, 'La réponse grammaticale doit signaler une traduction en attente');
+  assert.match(pendingGrammarReply, /sens à confirmer/i, 'La réponse grammaticale doit signaler une traduction en attente');
   assert(!pendingGrammarReply.includes('source externe à confirmer'), 'Les notes internes de provenance ne doivent pas être exposées dans la réponse');
-  assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (à vérifier avec le référent)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
+  assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (sens à confirmer)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
   const pendingFallback = fallbackComposedPhrase('comment allez-vous');
-  assert(pendingFallback && /correspondance à vérifier avec le référent/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
+  assert(pendingFallback && /sens à confirmer/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
   assert.equal(isPhrasebookPending(PHRASEBOOK.find(p => p.fr === 'comment allez-vous')), true, 'Le marqueur de provenance à confirmer doit être reconnu');
   PHRASEBOOK.splice(0, PHRASEBOOK.length);
 `, sandbox);
