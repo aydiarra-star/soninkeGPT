@@ -137,6 +137,14 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert.equal(remoteCalls, 0,
     'Un mot anglais isolé non vérifié ne doit jamais être envoyé au LLM distant.');
 
+  // Les salutations reconnues ne doivent pas être classées comme mots anglais inconnus.
+  for (const greeting of ['Hello', 'Bonjour']) {
+    const greetingAnswer = await evaluate('generateConversationResponse(' + JSON.stringify(greeting) + ', { messages: [] })');
+    assert(/Soninke greetings/.test(greetingAnswer),
+      'Une salutation reconnue doit recevoir une réponse locale entièrement anglaise : ' + greeting);
+  }
+  assert.equal(remoteCalls, 0, 'Les salutations en interface anglaise ne doivent pas appeler le LLM distant.');
+
   // Les seules gloses anglaises actives sont les deux équivalences validées
   // explicitement dans le registre principal : good et God.
   for (const [word, soninke] of [['good', 'sire'], ['God', 'Alla']]) {
