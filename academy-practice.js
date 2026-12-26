@@ -331,7 +331,7 @@
     section.setAttribute("aria-label", "Exercices pratiques de la leçon");
     section.append(element("h5", "", "Entraînement actif"));
     section.append(element("p", "setting-info",
-      "Chaque mot propose deux exercices : retrouver son sens en français, puis écrire sa forme en soninké."));
+      "Chaque forme retenue pour l’entraînement donne lieu à deux exercices : retrouver son sens en français, puis écrire sa forme en soninké."));
     const previous = core.readProgress()[lessonId];
     const history = element("p", "academy-practice-history", previous
       ? `Votre progression : ${previous.attempts} séance(s) · dernier résultat ${previous.lastScore}% · meilleur résultat ${previous.bestScore}%.`
