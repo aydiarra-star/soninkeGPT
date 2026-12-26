@@ -4659,14 +4659,7 @@ function renderDictResults() {
             <button type="button" class="audio-play-btn" data-audio-word="${esc(a.text)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(a.text)}">${ICONS.speaker}<span>Écouter</span></button>
             <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(a.text)}" data-fav-fr="${esc(a.francais || "")}" data-fav-type="${a.text.split(/\s+/).length > 1 ? "phrase" : "mot"}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(a.text)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
           </div>
-          <div class="dict-translation">${a.unmapped ? "Correspondance lexicale à identifier — fichier conservé sans attribution de mot." : a.francais ? esc(a.francais) : a.traduction_statut === "a_identifier" ? "Traduction à établir : la source lexicale ne fournit pas de glose exploitable." : "Traduction non renseignée"}</div>
-          <div class="dict-meta">
-            <span class="pair-badge ${a.unmapped ? "is-review" : a.cultural ? "is-attested" : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "is-attested" : a.generated ? "is-review" : "is-attested"}">${a.unmapped ? "WAV conservé · mot à identifier" : a.cultural ? (a.textStatus === "candidate_unverified" ? "Prononciation validée · texte à vérifier" : "Prononciation validée par l'utilisateur") : (a.linguistic_validation || a.validation_prononciation === "validee_par_referent" || a.validation_prononciation === "validee_par_referent_linguistique") ? "Prononciation validée par le référent" : a.generated ? "Audio généré · prononciation à valider" : "Enregistrement de référence"}</span>
-            ${a.cultural ? `<span>${esc(a.category === "proverb" ? "Proverbe" : a.category === "riddle" ? "Devinette" : "Expression")}</span>` : ""}
-            ${a.traduction_statut ? '<span class="pair-badge ' + (a.traduction_statut === "valide_par_referent_linguistique" ? "is-attested" : "is-review") + '">' + (a.traduction_statut === "valide_par_referent_linguistique" ? "Traduction validée par le référent" : a.traduction_statut === "candidat_source_a_valider" ? "Traduction du dictionnaire · à confirmer" : a.traduction_statut === "a_identifier" ? "Traduction à identifier" : "Traduction à vérifier") + '</span>' : ""}
-            ${a.lemme_canonique ? '<span>Entrée de référence : ' + esc(a.lemme_canonique) + '</span>' : ""}
-            <span>${esc(String(a.url || "").split("/").pop() || "")}</span>
-          </div>
+          <div class="dict-translation">${a.francais ? esc(a.francais) : "Sens non renseigné pour le moment."}</div>
         </div>`;
       })
       .join("");
@@ -4691,7 +4684,7 @@ function renderDictResults() {
   if (dictDirection === "review") {
     const reviewRecords = state.documentCollisionRecords || [];
     const reviewFilterButton = document.querySelector('.dict-filter[data-dir="review"]');
-    if (reviewFilterButton) reviewFilterButton.textContent = `À arbitrer (${reviewRecords.length})`;
+    if (reviewFilterButton) reviewFilterButton.textContent = `Comparer les sens (${reviewRecords.length})`;
     const filtered = reviewRecords
       .filter((row) => {
         if (!query) return true;
@@ -4709,27 +4702,21 @@ function renderDictResults() {
       })
       .sort((a, b) => Number(a.ordre_dans_rapport || 0) - Number(b.ordre_dans_rapport || 0));
     if (!filtered.length) {
-      container.innerHTML = `<div class="dict-empty">Aucune collision à arbitrer pour cette recherche.</div>`;
+      container.innerHTML = `<div class="dict-empty">Aucun cas de sens multiple pour cette recherche.</div>`;
       return;
     }
     const displayed = filtered.slice(0, MAX_DISPLAY);
     container.innerHTML = `
-      <div class="dict-review-summary">Affichage de ${displayed.length} fiche(s) sur ${filtered.length} résultat(s), parmi ${reviewRecords.length} collisions conservées. Ces gloses restent à arbitrer et ne sont pas des traductions validées.</div>
+      <div class="dict-review-summary">Deux sens possibles sont présentés côte à côte pour éviter de choisir automatiquement une traduction qui pourrait être incorrecte.</div>
       ` + displayed.map((row) => `
         <div class="dict-card dict-collision-card" data-collision-id="${esc(row.ordre_dans_rapport || "")}">
           <div class="dict-card-head">
             <h4 lang="snk">${esc(row.soninke)}</h4>
-            <span class="pair-badge is-review">À arbitrer</span>
+            <span class="pair-badge is-review">Sens à comparer</span>
           </div>
-          <div class="dict-translation"><strong>Glose du document :</strong> ${esc(row.francais_document)}</div>
-          <div class="dict-definition"><strong>Glose actuelle du lexique :</strong> ${esc(row.francais_lexique)}</div>
-          <div class="dict-meta">
-            <span>${esc(row.categorie_document)}</span>
-            <span>Classe : ${esc(String(row.classe_triage || "").replace(/_/g, " "))}</span>
-            <span>Risque : ${esc(row.niveau_risque)}</span>
-            <span>Action : ${esc(row.action_recommandee)}</span>
-            <span>Entrée actuelle : ${esc(row.id_lexique)}</span>
-          </div>
+          <div class="dict-translation"><strong>Sens proposé A :</strong> ${esc(row.francais_document)}</div>
+          <div class="dict-definition"><strong>Sens proposé B :</strong> ${esc(row.francais_lexique)}</div>
+          
         </div>`).join("");
     return;
   }
@@ -4833,7 +4820,7 @@ function renderDictResults() {
         ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
         ${e.isReferenceRecord && e.referenceType === "salutation" && e.referenceNotes ? `<div class="dict-definition">Type : ${esc(e.referenceNotes)}</div>` : ""}
         <div class="dict-meta">
-          <span class="pair-badge ${att.cls}">${att.label}</span>
+          ${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : ""}
           ${e.categorie ? `<span>${esc(String(e.categorie).replace(/_/g, " "))}</span>` : ""}
         </div>
       </div>`;
