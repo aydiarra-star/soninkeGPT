@@ -1277,7 +1277,7 @@
     activePage = Math.min(activePage, pageCount - 1);
     const foundations = activeLevel === "debutant" && activePage === 0 ? renderFoundationModules() : "";
     if (!items.length) {
-      host.innerHTML = foundations + pathwayHtml + '<p class="setting-info">Aucune forme suffisamment attestée dans cette catégorie pour le moment. Le corpus ne sera pas complété par des mots inventés.</p>';
+      host.innerHTML = foundations + pathwayHtml + '<p class="setting-info">Aucune leçon n’est disponible dans cette catégorie pour le moment. Choisissez un autre thème ou revenez bientôt.</p>';
       updateProgress();
       return;
     }
@@ -1286,20 +1286,18 @@
       const id = `${activeLevel}:${globalThis.SoninkeAcademyCore.key(item.form)}`;
       const done = progress.completed.includes(id);
       const coverage = audioState(item.form, item.french);
-      const audioLabel = coverage === "exact" ? "Écouter" :
-        coverage === "segments-complets" ? "Écouter les segments" :
-        coverage === "segments-partiels" ? "Segments partiels" :
-        coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir";
       const available = ["exact", "segments-complets", "segments-partiels"].includes(coverage);
-      const audioStatus = available ? audioLabel : coverage === "a-verifier" ? "Audio à vérifier" : "Sans enregistrement";
-      return `<article class="academy-lesson${done ? " done" : ""}">
-        <div><h4>${index + 1}. <span lang="snk">${esc(item.form)}</span></h4>
-        <p>${esc(item.french)} · ${esc(item.category)} · ${audioStatus}</p></div>
-        <div class="academy-lesson-actions">
-          <button type="button" class="academy-listen" data-academy-audio="${esc(item.form)}" ${available ? "" : "disabled"}>${available ? "Écouter" : coverage === "a-verifier" ? "Audio à vérifier" : "Audio à venir"}</button>
-          <button type="button" data-academy-done="${esc(id)}" aria-pressed="${done}">${done ? "Acquis ✓" : "Marquer appris"}</button>
-        </div>
-      </article>`;
+      const audioLabel = !available ? "Audio à venir" :
+        coverage === "exact" ? "Écouter" : "Écouter les segments";
+      return '<article class="academy-lesson' + (done ? " done" : "") + '">' +
+        '<div class="academy-lesson-copy"><h4>' + (index + 1) + '. <span lang="snk">' + esc(item.form) + '</span></h4>' +
+        '<p class="academy-lesson-meaning">' + esc(item.french) + '</p>' +
+        '<span class="academy-lesson-category">' + esc(item.category) + '</span></div>' +
+        '<div class="academy-lesson-actions">' +
+        '<button type="button" class="academy-listen" data-academy-audio="' + esc(item.form) + '"' +
+        (available ? "" : " disabled") + '>' + audioLabel + '</button>' +
+        '<button type="button" data-academy-done="' + esc(id) + '" aria-pressed="' + done + '">' +
+        (done ? "Acquis ✓" : "Marquer appris") + '</button></div></article>';
     }).join("");
     const pageLabel = $("#academy-page-label");
     const prev = $("#academy-prev");
