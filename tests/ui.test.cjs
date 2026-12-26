@@ -45,6 +45,10 @@ assert(js.includes("I won't guess a translation"),
 
 // Response language remains additive and separate from the validated corpus.
 const responseLanguage = extractElementById(html, 'response-language');
+assert(html.includes('class="response-language-visible"') && html.includes('FR/EN'),
+  'Le sélecteur de langue doit afficher clairement FR/EN tout en gardant le contrôle natif interactif.');
+assert(css.includes('.response-language-control select') && css.includes('opacity: 0'),
+  'Le sélecteur compact doit rester interactif sans afficher les options natives par-dessus son libellé.');
 assert(responseLanguage && responseLanguage.includes('value="fr"') && responseLanguage.includes('value="en"'),
   'Le sélecteur doit proposer le français et l’anglais');
 assert(js.includes('soninkegpt_response_language'), 'La préférence linguistique doit être persistée');
