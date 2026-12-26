@@ -37,7 +37,7 @@ class CommunityContributionTests(unittest.TestCase):
 
     def test_submission_is_persisted_as_pending_without_touching_corpus(self):
         connection, cursor = self.database_mock()
-        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}, clear=True), patch(
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
             "main.psycopg.connect", return_value=connection
         ) as connect:
             response = self.client.post("/api/contributions", json=self.payload(status="approved"))
@@ -56,7 +56,7 @@ class CommunityContributionTests(unittest.TestCase):
 
     def test_matching_form_is_flagged_as_duplicate_for_human_review(self):
         connection, cursor = self.database_mock(duplicate=("existing-id",))
-        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}, clear=True), patch(
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
             "main.psycopg.connect", return_value=connection
         ):
             response = self.client.post("/api/contributions", json=self.payload())
@@ -70,7 +70,7 @@ class CommunityContributionTests(unittest.TestCase):
     def test_rate_limit_blocks_sixth_submission_from_same_client(self):
         connection, cursor = self.database_mock()
         cursor.fetchone.return_value = None
-        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}, clear=True), patch(
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
             "main.psycopg.connect", return_value=connection
         ):
             responses = [self.client.post("/api/contributions", json=self.payload()) for _ in range(6)]
@@ -97,7 +97,7 @@ class CommunityContributionTests(unittest.TestCase):
         self.assertEqual(oversized.status_code, 422)
 
     def test_database_failure_does_not_confirm_submission(self):
-        with patch.dict("os.environ", {"DATABASE_URL": "postgresql://test"}, clear=True), patch(
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
             "main.psycopg.connect", side_effect=psycopg.OperationalError("unavailable")
         ):
             response = self.client.post("/api/contributions", json=self.payload())
