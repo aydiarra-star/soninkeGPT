@@ -1,0 +1,565 @@
+{
+  "schema_version": 1,
+  "group": "KANMU-JI",
+  "purpose": "research_prevalidation_only",
+  "production_eligible": false,
+  "audio_merge_eligible": false,
+  "entries": [
+    {
+      "id": "KANMU-001",
+      "group": "KANMU",
+      "source_form": "kanmu",
+      "proposed_gloss_fr": "ciel",
+      "variety": "à confirmer; source Parlons soninké",
+      "status": "documentation_only",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "Forme documentaire. Ne pas confondre avec une validation de production.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-002",
+      "group": "KANMU",
+      "source_form": "kiye",
+      "proposed_gloss_fr": "soleil; jour",
+      "variety": "à préciser",
+      "status": "documentation_only",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "Polysémie rapportée; distinguer les emplois en validation.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-003",
+      "group": "KANMU",
+      "source_form": "xaso",
+      "proposed_gloss_fr": "lune",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "Conserver séparément de qaso; ne pas fusionner sans preuve.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-004",
+      "group": "KANMU",
+      "source_form": "qaso",
+      "proposed_gloss_fr": "lune (variante rapportée)",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier KANMU"
+      ],
+      "notes": "Relation avec xaso non arbitrée.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-005",
+      "group": "KANMU",
+      "source_form": "saane",
+      "proposed_gloss_fr": "étoile",
+      "variety": "à préciser",
+      "status": "documentation_only",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-006",
+      "group": "KANMU",
+      "source_form": "niongumugu",
+      "proposed_gloss_fr": "étoile",
+      "variety": "à confirmer",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Source lexicale mentionnée dans le dossier KANMU"
+      ],
+      "notes": "Ne pas fusionner avec saane.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-007",
+      "group": "KANMU",
+      "source_form": "kanme",
+      "proposed_gloss_fr": "pluie / ciel (sens divergents)",
+      "variety": "sources/variétés à distinguer",
+      "status": "source_conflict",
+      "sources": [
+        "Parlons soninké, p. 254-255 : pluie",
+        "Ressource CNRS/LGIDF : ciel"
+      ],
+      "notes": "Conserver les deux attestations. Aucun sens canonique choisi.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-008",
+      "group": "KANMU",
+      "source_form": "ɲugu",
+      "proposed_gloss_fr": "vent fort apportant des nuages de pluie / orage",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique malien cité dans le dossier KANMU"
+      ],
+      "notes": "Garder la graphie source ɲ. Toute adaptation en ñ exige validation.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-009",
+      "group": "KANMU",
+      "source_form": "sanu",
+      "proposed_gloss_fr": "forme associée à ɲugu",
+      "variety": "à confirmer",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique malien cité dans le dossier KANMU"
+      ],
+      "notes": "Synonymie non confirmée.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-010",
+      "group": "KANMU",
+      "source_form": "xuraye",
+      "proposed_gloss_fr": "lumière; clarté",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier KANMU"
+      ],
+      "notes": "Conserver séparément de xureye.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-011",
+      "group": "KANMU",
+      "source_form": "xureye",
+      "proposed_gloss_fr": "lumière; clarté (forme associée)",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier KANMU"
+      ],
+      "notes": "Relation avec xuraye à confirmer.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "KANMU-012",
+      "group": "KANMU",
+      "source_form": "ñelunbe",
+      "proposed_gloss_fr": "éclair",
+      "variety": "à préciser",
+      "status": "documentation_only",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "Graphie telle que rapportée dans le dossier; vérifier la source primaire.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-001",
+      "group": "JI",
+      "source_form": "ji",
+      "proposed_gloss_fr": "eau",
+      "variety": "à préciser",
+      "status": "documentation_only",
+      "sources": [
+        "Sources lexicales du dossier JI"
+      ],
+      "notes": "",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-002",
+      "group": "JI",
+      "source_form": "lanbe",
+      "proposed_gloss_fr": "rivière; marigot",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier JI"
+      ],
+      "notes": "Ne pas fusionner avec hanŋe ou fanne.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-003",
+      "group": "JI",
+      "source_form": "hanŋe",
+      "proposed_gloss_fr": "grand fleuve",
+      "variety": "Gajaaga/Bakel à confirmer",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Dossier lexical Gajaaga/Bakel"
+      ],
+      "notes": "Maintenir distinct de lanbe.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-004",
+      "group": "JI",
+      "source_form": "fanne",
+      "proposed_gloss_fr": "cours d'eau permanent",
+      "variety": "source Parlons Soninké",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Parlons soninké, p. 254-255"
+      ],
+      "notes": "Ne pas fusionner avec lanbe.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-005",
+      "group": "JI",
+      "source_form": "xaare",
+      "proposed_gloss_fr": "lac; mare; marécage; dépression humide",
+      "variety": "Gajaaga / sources historiques à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Monique Chastanet, travaux historiques ORSTOM/IRD; dossier JI"
+      ],
+      "notes": "Homonyme xaare = karité à conserver dans une entrée distincte.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-006",
+      "group": "JI",
+      "source_form": "xaare",
+      "proposed_gloss_fr": "karité (homonyme)",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Source lexicale distincte citée dans le dossier JI"
+      ],
+      "notes": "Homonyme distinct du terme hydrologique; identifiant séparé.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-007",
+      "group": "JI",
+      "source_form": "ŋaame",
+      "proposed_gloss_fr": "inondation; crue",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali, entrée ŋaame"
+      ],
+      "notes": "Ne pas fusionner avec ŋàme (Kingi) ni ñaame (variante rapportée).",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-008",
+      "group": "JI",
+      "source_form": "ŋaami",
+      "proposed_gloss_fr": "être inondé; être submergé",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali, entrée ŋaame"
+      ],
+      "notes": "Paradigme à vérifier en variété Gajaaga/Bakel.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-009",
+      "group": "JI",
+      "source_form": "ŋaamindi",
+      "proposed_gloss_fr": "inonder (transitif)",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali, entrée ŋaame"
+      ],
+      "notes": "Paradigme à vérifier en variété Gajaaga/Bakel.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-010",
+      "group": "JI",
+      "source_form": "ŋàme",
+      "proposed_gloss_fr": "inondation; crue",
+      "variety": "Kingi (tonalité à préserver)",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Denis Creissels, 2016, parler du Kingi"
+      ],
+      "notes": "Forme tonale distincte de ŋaame.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-011",
+      "group": "JI",
+      "source_form": "ñaame",
+      "proposed_gloss_fr": "inondation (variante rapportée)",
+      "variety": "à confirmer",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier JI"
+      ],
+      "notes": "Conserver distinct de ŋaame.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-012",
+      "group": "JI",
+      "source_form": "seno",
+      "proposed_gloss_fr": "être propre; pur",
+      "variety": "source malienne; exemples Creissels à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali; Denis Creissels, 2016"
+      ],
+      "notes": "Vérifier la variété et les emplois avant intégration.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-013",
+      "group": "JI",
+      "source_form": "senne",
+      "proposed_gloss_fr": "propre; pur",
+      "variety": "à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Sources lexicales du dossier JI"
+      ],
+      "notes": "Relation avec seno à confirmer.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-014",
+      "group": "JI",
+      "source_form": "Siñan",
+      "proposed_gloss_fr": "sens non établi",
+      "variety": "forme fournie par le référent; variété à préciser",
+      "status": "owner_review_pending",
+      "sources": [
+        "Forme communiquée par le référent linguistique, 2026-12-26"
+      ],
+      "notes": "Conserver exactement Siñan. Ne pas normaliser en siŋa : ñ et ŋ sont distincts.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-015",
+      "group": "JI",
+      "source_form": "siŋa",
+      "proposed_gloss_fr": "rive; berge",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali"
+      ],
+      "notes": "À distinguer de sinŋa et de Siñan.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-016",
+      "group": "JI",
+      "source_form": "sinŋa",
+      "proposed_gloss_fr": "plateau; terre cultivée",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali"
+      ],
+      "notes": "Forme distincte de siŋa.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-017",
+      "group": "JI",
+      "source_form": "Yole",
+      "proposed_gloss_fr": "noyer (sens fourni par le référent)",
+      "variety": "forme fournie par le référent; variété à préciser",
+      "status": "owner_review_pending",
+      "sources": [
+        "Forme communiquée par le référent linguistique, 2026-12-26"
+      ],
+      "notes": "Conserver la casse et la forme exacte; ne pas assimiler à yoola/yoole sans validation.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-018",
+      "group": "JI",
+      "source_form": "yoola",
+      "proposed_gloss_fr": "noyer quelqu'un (transitif)",
+      "variety": "source malienne; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali"
+      ],
+      "notes": "Ne pas fusionner avec Yole ou yoole.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-019",
+      "group": "JI",
+      "source_form": "yoole",
+      "proposed_gloss_fr": "se noyer; sombrer; faire naufrage (intransitif)",
+      "variety": "sources lexicales; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Lexique Soninke du Mali; source lexicale associée"
+      ],
+      "notes": "Ne pas fusionner avec Yole ou yoola.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-020",
+      "group": "JI",
+      "source_form": "fara",
+      "proposed_gloss_fr": "terre basse; dépression fertile naturellement irriguée",
+      "variety": "Gajaaga/Bakel à confirmer",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Monique Chastanet, travaux historiques ORSTOM/IRD; dossier JI"
+      ],
+      "notes": "Définition contextuelle; vérifier les emplois régionaux.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-021",
+      "group": "JI",
+      "source_form": "khare",
+      "proposed_gloss_fr": "grande dépression",
+      "variety": "Goumal/Barkevi; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "J.-Y. Weigel, ORSTOM, 1978"
+      ],
+      "notes": "Transcription source à préserver; ne pas fusionner automatiquement avec xaare.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-022",
+      "group": "JI",
+      "source_form": "napo",
+      "proposed_gloss_fr": "petite dépression",
+      "variety": "Goumal/Barkevi; variété à préciser",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "J.-Y. Weigel, ORSTOM, 1978"
+      ],
+      "notes": "Contexte géographique et variété à documenter.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-023",
+      "group": "JI",
+      "source_form": "ji-n-batte",
+      "proposed_gloss_fr": "trace d'eau",
+      "variety": "Gajaaga/Gidimaxa",
+      "status": "documentation_only",
+      "sources": [
+        "Monique Chastanet, ORSTOM/IRD, 1984 et 2002, pp. 189–203"
+      ],
+      "notes": "Expression composée; conserver la segmentation source.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-024",
+      "group": "JI",
+      "source_form": "ji-n-kalle",
+      "proposed_gloss_fr": "mort par l'eau",
+      "variety": "Gajaaga/Gidimaxa",
+      "status": "documentation_only",
+      "sources": [
+        "Monique Chastanet, ORSTOM/IRD, 1984 et 2002, pp. 189–203"
+      ],
+      "notes": "Expression composée; glose à confirmer.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    },
+    {
+      "id": "JI-025",
+      "group": "JI",
+      "source_form": "ji-n-killu",
+      "proposed_gloss_fr": "chemins de l'eau; ensemble de terres basses",
+      "variety": "Gajaaga/Gidimaxa",
+      "status": "needs_linguistic_review",
+      "sources": [
+        "Monique Chastanet, ORSTOM/IRD, 1984 et 2002, pp. 189–203"
+      ],
+      "notes": "Conserver la segmentation et les termes associés dans le dossier documentaire.",
+      "production_eligible": false,
+      "audio_merge_eligible": false,
+      "decision": null
+    }
+  ]
+}
