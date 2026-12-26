@@ -4505,7 +4505,7 @@ function playReferenceSample() {
     ? available[referenceSampleCursor++ % available.length]
     : state.audioList.find((item) => item && item.url);
   if (!info) {
-    const emptyMsg = "Aucun enregistrement de référence n'est encore disponible dans le corpus local.";
+    const emptyMsg = "Aucun enregistrement de référence n’est disponible pour le moment.";
     showVoiceStatus(emptyMsg, 4200);
     const refStatus = $("#ref-voice-status");
     if (refStatus) {
@@ -5720,8 +5720,7 @@ function updateCorpusStatus() {
   }
   const refInfo = $("#reference-voice-info");
   if (refInfo) {
-    const model = state.referenceVoice && state.referenceVoice.model ? state.referenceVoice.model : "corpus du référent";
-    refInfo.textContent = `Voix de référence : ${model}, ${state.referenceVoice.references?.length || 0} enregistrements sources, ${audioCount} formes indexées. Aucune voix de synthèse du navigateur n'est utilisée.`;
+    refInfo.textContent = `Enregistrements de la voix de référence : ${audioCount}. Aucune voix de synthèse du navigateur n’est utilisée.`;
   }
   const audioFilterBtn = document.querySelector('.dict-filter[data-dir="audio"]');
   if (audioFilterBtn && audioCount) {
