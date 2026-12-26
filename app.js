@@ -4162,7 +4162,7 @@ async function generateConversationResponse(message, conversation) {
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
-  const teachingRequest = /\\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\\b/.test(normalizeWord(message));
+  const teachingRequest = /\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\b/.test(normalizeWord(message));
   // Pour une demande d'enseignement ouverte, récupérer une première leçon
   // à partir de salutations attestées au lieu d'envoyer un contexte vide.
   const retrievalQuery = teachingRequest ? "bonjour merci au revoir" : message;
