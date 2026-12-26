@@ -252,8 +252,8 @@ assert(css.includes(".assistant-learning-card") && css.includes(".response-table
   "La charte pédagogique commune et les cartes de tableau doivent être stylées.");
 assert(!academyJs.includes("Audio à vérifier"),
   "L’Académie ne doit pas exposer les statuts techniques de validation audio.");
-assert(!anDutuJs.includes("\${escapeHtml(article.status)}"),
-  "An Dutu ne doit pas exposer les statuts éditoriaux internes des articles.");
+assert(anDutuJs.includes("\${escapeHtml(article.status)}") && anDutuJs.includes("an-dutu-status"),
+  "An Dutu doit conserver les repères de contexte des articles dans une présentation discrète.");
 
 vm.runInContext(`
   state.entries = [
