@@ -425,7 +425,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const sentenceRecall = evaluate("buildSingleOrPhraseAnswer('', ['expression sens partagé fixture', 'bonus'], 'all')");
   assert(sentenceRecall.includes("qzári test") && sentenceRecall.includes("qzàri test"),
     "La recherche d'une phrase plus longue doit conserver toutes les correspondances d'expression concurrentes");
-  assert(sentenceRecall.includes("une possibilité parmi plusieurs formes"),
+  assert(sentenceRecall.includes("Plusieurs formulations possibles"),
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
   const entries = evaluate('state.entries');
