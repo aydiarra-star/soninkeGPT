@@ -786,7 +786,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     }
     return { ok: false, json: async () => ({}) };
   };
-  const teachingAnswer = await evaluate("generateConversationResponse(\\\"Tu as quoi à m'enseigner ?\\\", {messages: []})");
+  const teachingAnswer = await evaluate("generateConversationResponse(" + JSON.stringify("Tu as quoi à m'enseigner ?") + ", {messages: []})");
   assert(teachingPayload, "Une demande d'enseignement doit appeler le mode conversationnel");
   assert(teachingPayload.corpus_context.includes("Nawari"),
     "La première leçon doit récupérer une salutation validée du corpus local");
