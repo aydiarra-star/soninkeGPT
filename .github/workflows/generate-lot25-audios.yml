@@ -1,0 +1,144 @@
+name: Générer le lot audio Soninké 25 — 200 mots
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot25-audio-batch-request.json"
+  workflow_dispatch:
+
+concurrency:
+  group: soninkegpt-lot25-audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mémoriser la version exacte de main
+        run: |
+          echo "SONINKE_AUDIO_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          cp data/voice-memory.json /tmp/voice-memory-before.json
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier les références vocales authentiques
+        run: |
+          test -s audio/snk-00054.wav
+          test -s audio/snk-00258.wav
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav", "audio/snk-00258.wav"):
+              with wave.open(p, "rb") as w:
+                  assert w.getnframes() > 0 and w.getframerate() > 0
+          PY
+      - name: Valider les 200 mots avant génération
+        run: python scripts/validate_lot25_audio_queue.py
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+      - name: Indexer sans remplacer les audios existants
+        run: python scripts/generate_voice.py
+      - name: Générer exclusivement les 200 mots approuvés
+        run: python scripts/generate_voice.py --generate --device cpu --limit 200 --validated-queue data/source/audio-lot-25-validated-queue.csv
+      - name: Vérifier les 200 WAV et préserver toutes les validations antérieures
+        run: |
+          python scripts/validate_lot25_audio_queue.py --post-generation
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          before=json.loads(Path("/tmp/voice-memory-before.json").read_text(encoding="utf-8"))
+          after=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          current={(x.get("text"),x.get("url")):x for x in after.get("audio",[])}
+          fields=("kind","linguistic_validation","pronunciation_validation","validation_prononciation","validation_batch","validation_date","validated_by")
+          checked=0
+          for old in before.get("audio",[]):
+              if old.get("kind") != "voice_clone_validated":
+                  continue
+              new=current.get((old.get("text"),old.get("url")))
+              assert new is not None, f"Audio validé disparu: {old.get('text')}"
+              for field in fields:
+                  if field in old:
+                      assert new.get(field)==old[field], f"Validation modifiée: {old.get('text')} / {field}"
+              checked+=1
+          print(f"{checked} validations antérieures conservées à l'identique.")
+          PY
+          if git diff --name-status "$SONINKE_AUDIO_BASE_SHA" -- audio/ | grep -Ev '^A[[:space:]]'; then
+            echo "::error::Un audio existant a été modifié ou supprimé."
+            exit 1
+          fi
+          git diff --exit-code "$SONINKE_AUDIO_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
+      - name: Préparer uniquement les 200 audios du lot à écouter
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, json, shutil
+          from pathlib import Path
+          root=Path(".")
+          queue=list(csv.DictReader(Path("data/source/audio-lot-25-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          by_text={item.get("text","").casefold():item for item in memory.get("audio",[])}
+          out=Path("review-bundle")
+          (out/"audio/generated").mkdir(parents=True,exist_ok=True)
+          shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
+          shutil.copy2("data/source/audio-lot-25-validated-queue.csv",out/"audio-lot-25-validated-queue.csv")
+          copied=0
+          for row in queue:
+              item=by_text.get(row["soninke"].casefold())
+              if not item:
+                  continue
+              src=root/item["url"]
+              if src.is_file():
+                  shutil.copy2(src,out/item["url"])
+                  copied+=1
+          if Path("data/voice-generation-errors.csv").exists():
+              shutil.copy2("data/voice-generation-errors.csv",out/"voice-generation-errors.csv")
+          print(f"Audios copiés pour revue: {copied}/200")
+          PY
+      - name: Publier l'artefact pour écoute humaine
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot25-200-audios-review
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Refuser un lot basé sur une version obsolète de main
+        if: success()
+        run: |
+          git fetch origin main
+          CURRENT_MAIN="$(git rev-parse origin/main)"
+          if [ "$CURRENT_MAIN" != "$SONINKE_AUDIO_BASE_SHA" ]; then
+            echo "::error::main a avancé pendant la génération; aucun lot ne sera proposé."
+            exit 1
+          fi
+      - name: Proposer les audios en PR sans fusion automatique
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: \${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot25-200-\${{ github.run_number }}
+          base: main
+          delete-branch: false
+          title: "Revue humaine — lot audio 25 — 200 mots"
+          body: |
+            Lot 25: 200 formes déjà validées linguistiquement par le référent et sans audio exact indexé ni fichier WAV préexistant au contrôle.
+            Les 200 clones doivent rester voice_clone_unreviewed jusqu’à écoute et confirmation explicites de l’utilisateur.
+            Aucune source lexicale ni aucun audio validé antérieur n’est modifié.
+            Aucun audio n'est fusionné automatiquement dans main.
+          commit-message: "Préparer les 200 audios du lot 25 pour écoute"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
