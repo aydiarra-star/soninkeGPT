@@ -114,6 +114,9 @@ on:
       - "scripts/validate_lot24_audio_queue.py"
       - "tests/test_lot24_audio_queue.py"
       - ".github/workflows/generate-lot24-audios.yml"
+      - "scripts/integrate_lot24_user_validated.py"
+      - ".github/workflows/integrate-lot24-user-validated.yml"
+      - "data/reports/lot24-audio-integration-request.json"
   pull_request:
     paths:
       - "data/candidates/attestations-referent-2026-12-24.csv"
@@ -174,6 +177,9 @@ on:
       - "scripts/validate_lot24_audio_queue.py"
       - "tests/test_lot24_audio_queue.py"
       - ".github/workflows/generate-lot24-audios.yml"
+      - "scripts/integrate_lot24_user_validated.py"
+      - ".github/workflows/integrate-lot24-user-validated.yml"
+      - "data/reports/lot24-audio-integration-request.json"
 
 permissions:
   contents: read
@@ -266,6 +272,7 @@ jobs:
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py
           python -m py_compile scripts/validate_lot24_audio_queue.py
+          python -m py_compile scripts/integrate_lot24_user_validated.py
           python scripts/validate_lot24_audio_queue.py
           python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
           python -m unittest discover -s tests -p "test_audio_batch_workflow.py"
