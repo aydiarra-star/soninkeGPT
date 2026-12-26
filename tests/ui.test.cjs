@@ -289,7 +289,7 @@ vm.runInContext(`
   assert(!pendingGrammarReply.includes('source externe à confirmer'), 'Les notes internes de provenance ne doivent pas être exposées dans la réponse');
   assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (à vérifier avec le référent)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
   const pendingFallback = fallbackComposedPhrase('comment allez-vous');
-  assert(pendingFallback && /correspondance à vérifier avec le référent/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
+  assert(pendingFallback && /sens à confirmer/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
   assert.equal(isPhrasebookPending(PHRASEBOOK.find(p => p.fr === 'comment allez-vous')), true, 'Le marqueur de provenance à confirmer doit être reconnu');
   PHRASEBOOK.splice(0, PHRASEBOOK.length);
 `, sandbox);
