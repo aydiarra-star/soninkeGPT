@@ -1,0 +1,45 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const source = fs.readFileSync('app.js', 'utf8');
+const sandbox = {
+  console,
+  document: { querySelector: () => null, querySelectorAll: () => [] },
+  window: {},
+  localStorage: { getItem: () => null, setItem: () => {} },
+  fetch: async (url) => {
+    try {
+      const content = fs.readFileSync(url, 'utf8');
+      return { ok: true, text: async () => content, json: async () => JSON.parse(content) };
+    } catch {
+      return { ok: false, text: async () => '' };
+    }
+  }
+};
+
+vm.createContext(sandbox);
+vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+
+(async () => {
+  await vm.runInContext('loadAllData()', sandbox);
+  const evaluate = expression => vm.runInContext(expression, sandbox);
+
+  const workTomorrow = evaluate('grammarAnswer("Travail demain !")');
+  assert(workTomorrow.includes('Kumbene n goli'), 'La paire « Travail demain ! » doit restituer exactement « Kumbene n goli ».');
+  assert(/Formulation confirmée par le référent/.test(workTomorrow), 'La première paire doit porter son statut de confirmation humaine.');
+
+  const comeWorkTomorrow = evaluate('grammarAnswer("Je viendrais travailler demain")');
+  assert(comeWorkTomorrow.includes('N yi rini goli kumbene'), 'La paire « Je viendrais travailler demain » doit restituer exactement « N yi rini goli kumbene ».');
+  assert(/Formulation confirmée par le référent/.test(comeWorkTomorrow), 'La seconde paire doit porter son statut de confirmation humaine.');
+
+  const declarative = evaluate('grammarAnswer("Demain je travaille")');
+  assert(/Ces deux formulations ne sont pas interchangeables/.test(declarative), 'La distinction grammaticale doit être explicitée.');
+  assert(!declarative.includes('{{pair:N yi rini goli kumbene|'), 'Ne pas utiliser la seconde paire comme traduction de « Demain je travaille ».');
+  assert(!declarative.includes('{{pair:Kumbene n goli|'), 'Ne pas utiliser la première paire comme traduction de « Demain je travaille ».');
+
+  console.log('Referent-confirmed temporal sentence pairs passed.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});
