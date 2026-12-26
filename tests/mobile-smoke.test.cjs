@@ -179,7 +179,7 @@ const assert = require("node:assert/strict");
         tableConverted: Boolean(tableCard),
         rawPipes: text.includes("|"),
         technicalStatus: /statut dans le corpus|à vérifier/i.test(text),
-        soninke: tableCard?.querySelector(".learning-table-value")?.textContent.trim() || ""
+        soninke: Array.from(tableCard?.querySelectorAll(".learning-table-value") || []).some(node => node.textContent.trim() === "xaji")
       };
       fixture.remove();
       return result;
