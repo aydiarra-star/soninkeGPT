@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - ui/lesson-cards-identity-corpus-guard-2026-12-26
     paths:
       - "app.js"
       - "ui-language.js"
