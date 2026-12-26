@@ -353,6 +353,21 @@ function isEntryPending(entry) {
       .test(String(entry?.statut || entry?.status || ""));
 }
 
+// Une forme explicitement fournie par le référent reste utilisable pour la
+// composition, même si sa notice documentaire porte encore une étiquette de
+// vérification éditoriale. Les entrées uniquement externes/candidates restent bloquées.
+function isCompositionEntryPending(entry) {
+  if (!entry) return false;
+  const status = String(entry.statut || entry.status || "");
+  const hasHumanProvenance = /fourni_par_referent|valide_par_referent/i.test(status);
+  // Une provenance référent ne suffit pas si le statut documentaire garde
+  // explicitement une réserve (ex. candidat_dictionnaire_a_verifier).
+  const hasBlockingStatus = /source_externe_a_verifier|non_resolu|a_clarifier|a_verifier|candidat|en_attente|pending|review/i
+    .test(status);
+  if (hasHumanProvenance && !hasBlockingStatus && !entry.isCandidate) return false;
+  return !!entry.isCandidate || hasBlockingStatus || isEntryPending(entry);
+}
+
 function formatSampleBlock(sample) {
   const pending = isSamplePending(sample);
   const label = pending
@@ -1817,10 +1832,11 @@ function imperfectiveFormOf(verbBare) {
 function isComposedTokenAttested(token) {
   const tok = String(token || "").trim();
   if (!tok) return false;
+  const key = normalizeWord(tok);
   if (isAttestedSoninkeSpan(tok)) return true;
-  if (SONINKE_PRONOUNS.some((p) => p.short === tok || p.long === tok)) return true;
-  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba"].includes(tok)) return true;
-  const elided = tok.match(/^(n'|m'|l'|ŋ')(\S+)$/);
+  if (SONINKE_PRONOUNS.some((p) => normalizeWord(p.short) === key || normalizeWord(p.long) === key)) return true;
+  if (["wa", "di", "da", "ma", "maxa", "nta", "do", "fayi", "ba", "yi rini", "rini", "fayi rini"].includes(key)) return true;
+  const elided = key.match(/^(n'|m'|l'|ŋ')(\S+)$/);
   if (elided) {
     if (["di", "da"].includes(elided[2])) return true;
     if (isAttestedSoninkeSpan(elided[2])) return true;
@@ -1951,6 +1967,15 @@ function parseFrenchStructure(text) {
 
   let work = normalizeWord(original).replace(/^(?:est-ce que|qu'est-ce que)\s+/i, "");
 
+  // Un adverbe initial comme « demain » précède parfois le sujet français.
+  // Le retirer avant l'analyse du sujet évite de prendre l'adverbe pour un complément.
+  const leadingTime = FR_TIME_LIST.find((phrase) => work === phrase || work.startsWith(phrase + " "));
+  if (leadingTime) {
+    g.timeWord = leadingTime;
+    g.timeEntry = bestSoninkeEntry(lookupTerm(leadingTime), "adverbe|expression|nom", { directKey: leadingTime, strictContent: true });
+    work = work.slice(leadingTime.length).trim();
+  }
+
   // 1. Sujet : pronom (courte ou élidée) puis groupe nominal attesté
   const subjM = work.match(FR_SUBJECT_PRONOUN_RE);
   if (subjM) {
@@ -1973,6 +1998,15 @@ function parseFrenchStructure(text) {
         }
       }
     }
+  }
+
+  // Une copule française suivie d'un état ou d'un lieu ne doit pas être
+  // réinterprétée comme un verbe lexical (« vieux est malade », « enfants sont à l'école »).
+  // En l'absence d'une règle de copule confirmée, on bloque toute composition.
+  const copulaTail = work.match(/(?:^|\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
+  if (copulaTail && ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1]))) {
+    g.copuleMissing = true;
+    return g;
   }
 
   // 2. Négation en tête du groupe verbal (« ne/n'/n'a »)
@@ -2042,16 +2076,19 @@ function parseFrenchStructure(text) {
   {
     const flat = restTokens.join(" ");
     const placeM = flat.match(/(?:^|\s)(?:au|aux|a la|a l'|a|dans|chez|en|sur)\s+(.+)$/i);
-    if (placeM && placeM[1] && hasFrenchNounGuess(placeM[1])) {
+    if (placeM && placeM[1]) {
       g.placeWord = stripLeadingArticle(placeM[1]);
       const found = lookupFrenchNounPhrase(g.placeWord.split(/\s+/), 2, { definite: /(?:au|aux|a\s+la|a\s+l')/i.test(placeM[0]) });
-      if (found) {
+      const isPlaceNounCategory = (entry) =>
+        /^(?:nom|syntagme|lexeme|expression|partie_du_corps|numéral|nombre|nom_lieu_temps)$/i
+          .test(String(entry?.categorie || "").trim());
+      if (found && isPlaceNounCategory(found.entry)) {
         g.placeEntry = found.entry;
       } else {
-        // Les noms présents dans le lexique restent utilisables comme compléments,
-        // même si leur catégorie n'est pas encore normalisée.
+        // Un verbe ou un nom d'action (ex. goli « travailler ») ne devient
+        // jamais un lieu par simple proximité de glose avec « travail ».
         const lexicalPlace = bestSoninkeEntry(lookupTerm(g.placeWord), "", { directKey: g.placeWord, strictContent: true });
-        if (lexicalPlace && !/verbe_gerondif|nom_d_action/i.test(lexicalPlace.categorie || "")) g.placeEntry = lexicalPlace;
+        if (isPlaceNounCategory(lexicalPlace)) g.placeEntry = lexicalPlace;
       }
       const beforePlace = placeM.index === 0 ? "" : flat.slice(0, placeM.index).trim();
       restTokens.splice(0, restTokens.length, ...beforePlace.split(/\s+/).filter(Boolean));
@@ -2125,6 +2162,9 @@ function parseFrenchStructure(text) {
     }
   }
 
+  // « Demain » situe une action dans l'avenir : utiliser le marqueur de futur proche documenté.
+  if (g.timeWord === "demain" && g.tense === "imperfective") g.tense = "future";
+
   // Annotation explicite du futur lointain par l'utilisateur
   if (/futur lointain|plus tard(?:\s+que|\b)/i.test(original) && g.tense === "future") g.tense = "futureFar";
 
@@ -2142,6 +2182,33 @@ function composeSoninkeTranslation(g) {
   const verbImpf = imperfectiveFormOf(verbBare);
   const transitive = !!(g.objectEntry || g.objectWord || g.objectPronoun);
   const notes = [];
+  const pendingSlots = [
+    { entry: g.subjectEntry, french: "sujet" },
+    { entry: g.verbEntry, french: g.verbWord || "verbe" },
+    { entry: g.objectEntry, french: g.objectWord || "objet" },
+    { entry: g.adjectiveEntry, french: g.adjectiveWord || "adjectif" },
+    { entry: g.placeEntry, french: g.placeWord || "lieu" },
+    { entry: g.complementEntry, french: g.complementWord || "complément" },
+    { entry: g.timeEntry, french: g.timeWord || "temps" }
+  ].filter((slot) => slot.entry && isCompositionEntryPending(slot.entry));
+  const unresolvedSlots = [
+    { word: g.objectWord, entry: g.objectEntry, french: "objet" },
+    { word: g.placeWord, entry: g.placeEntry, french: "lieu" },
+    { word: g.complementWord, entry: g.complementEntry, french: "complément" },
+    { word: g.timeWord, entry: g.timeEntry, french: "temps" }
+  ].filter((slot) => slot.word && !slot.entry);
+  if (pendingSlots.length || unresolvedSlots.length) {
+    return {
+      sentence: null,
+      pendingEntries: true,
+      notes: [
+        ...pendingSlots.map(({ entry, french }) =>
+          `La correspondance française « ${french} » renvoie à la forme « ${entry.soninke} », présente dans le lexique mais à vérifier (${entry.statut || entry.status || "non confirmé"}).`),
+        ...unresolvedSlots.map(({ word, french }) =>
+          `La correspondance française « ${word} » (complément de type ${french}) n'a pas de forme lexicale confirmée.`)
+      ]
+    };
+  }
 
   let aux = "";
   let verbForm = verbBare;
@@ -2218,9 +2285,18 @@ function composeSoninkeTranslation(g) {
   else if (g.placeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.placeWord} » au lexique.`);
   if (g.complementEntry) parts.push(String(g.complementEntry.soninke).trim());
   else if (g.complementWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.complementWord} » au lexique.`);
-  if (g.timeEntry) parts.push(String(g.timeEntry.soninke).trim());
-  else if (g.timeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.timeWord} » au lexique.`);
+  if (g.timeEntry) {
+    parts.push(String(g.timeEntry.soninke).trim());
+    if (g.timeWord) notes.push(`La position finale de l’adverbe « ${g.timeWord} » est une composition indicative : elle doit être confirmée par un exemple grammatical validé.`);
+  } else if (g.timeWord) notes.push(`Pour compléter cette phrase avec précision, il faudrait ajouter le mot « ${g.timeWord} » au lexique.`);
   if (g.interrogative) parts.push("ba");
+
+  const unresolvedRequiredSlot =
+    (g.objectWord && !g.objectEntry) || g.objectPronoun ||
+    (g.placeWord && !g.placeEntry) ||
+    (g.complementWord && !g.complementEntry) ||
+    (g.timeWord && !g.timeEntry);
+  if (unresolvedRequiredSlot) return { sentence: null, unresolvedRequiredSlot: true, notes };
 
   const sentence = capitalizeFirst(parts.filter(Boolean).join(" ").replace(/\s+/g, " "));
   const missing = unattestedTokensOf(sentence);
@@ -2491,7 +2567,7 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return fallbackComposedPhrase(sourceText, "La copule française « être » n'a pas de correspondance autonome confirmée dans le lexique.");
+  if (parsed.copuleMissing) return `La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\n\n${levelNote()}`;
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;
@@ -2499,6 +2575,12 @@ function grammarAnswer(sourceText) {
   const composed = composeSoninkeTranslation(parsed);
 
   if (!parsed.verbEntry) {
+    // Si un complément de lieu est détecté mais que le verbe français n'est pas
+    // attesté, ne pas laisser le fallback lexical masquer la lacune de structure.
+    if (parsed.placeWord) {
+      const verb = parsed.verbWord || "verbe principal";
+      return `La phrase n'est pas composée : le verbe « ${verb} » et le complément de lieu « ${parsed.placeWord} » ne permettent pas une composition complète confirmée.\n\nAucune phrase complète n'est proposée : le verbe doit être identifié et le complément « ${parsed.placeWord} » doit avoir une correspondance lexicale et grammaticale confirmée.\n\n${levelNote()}`;
+    }
     const fallback = fallbackComposedPhrase(sourceText, "Le verbe principal n'a pas été identifié comme entrée verbale exacte; les correspondances sont lexicales et indicatives.");
     if (fallback) return fallback;
     const guess = parsed.verbWord || "";
@@ -2516,6 +2598,18 @@ function grammarAnswer(sourceText) {
   }
 
   if (!composed || !composed.sentence) {
+    if (composed && composed.unresolvedRequiredSlot) {
+      let out = `La phrase n'est pas composée : un complément nécessaire n'a pas de correspondance lexicale confirmée.\n\n`;
+      for (const note of composed.notes || []) out += `- ${note}\n`;
+      out += `\nAucune phrase complète n'est proposée tant que ce complément n'est pas confirmé.\n\n${levelNote()}`;
+      return out;
+    }
+    if (composed && composed.pendingEntries) {
+      let out = `La phrase n'est pas composée : au moins un mot nécessaire est encore à vérifier dans le lexique.\n\n`;
+      for (const note of composed.notes || []) out += `- ${note}\n`;
+      out += `\nAucune phrase complète n'est proposée tant que ces entrées ne sont pas confirmées.\n\n${levelNote()}`;
+      return out;
+    }
     const fallback = fallbackComposedPhrase(sourceText, "La composition grammaticale stricte n'a pas abouti; une composition lexicale indicative est fournie.");
     if (fallback) return fallback;
     if (composed && composed.notes && composed.notes.length) {
@@ -2556,8 +2650,9 @@ function sentenceToCompose(message) {
   if (words.length < 2) return "";
   if (isTranslationAsk && targetPhrase) return targetPhrase;
   const looksFrenchSentence = FR_SUBJECT_PRONOUN_RE.test(trimmed)
+    || /^(?:demain|aujourd'hui|hier|ce matin|ce soir|maintenant)\s+(?:je|tu|il|elle|on|nous|vous|ils|elles)\s+\S+/i.test(trimmed)
     || /^(?:est-ce que|qu'est-ce que)\s+\S+\s+\S+/i.test(trimmed)
-    || /^(?:le|la|l'|un|une|mon|ma|ton|ta|son|sa|notre|votre|leur)\s*\S+\s+\S+/i.test(trimmed);
+    || /^(?:le|la|les|l'|un|une|des|du|de la|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs)\s*\S+\s+\S+/i.test(trimmed);
   if (looksFrenchSentence && !/\b(tradui|signifie|veut\s+dire)\b/i.test(trimmed)) return trimmed.replace(/[?.!]+$/, "");
   return "";
 }
@@ -4070,9 +4165,36 @@ function buildEnglishLocalFallback(query) {
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
 
+function formatControlledSentenceAnswerInEnglish(localAnswer) {
+  const pairs = [...String(localAnswer || "").matchAll(/\{\{pair:([^|{}]+)\|([^|{}]+)\|phrase\}\}/g)];
+  if (!pairs.length) {
+    return "**A complete Soninke sentence cannot be confirmed from the currently documented vocabulary and grammar.**\n\n" +
+      "I will not fill missing words, grammatical markers, or word order by guessing. The missing lexical or grammatical evidence must be documented and checked with a competent Soninke speaker before a complete translation is presented.";
+  }
+  const forms = [...new Set(pairs.map((match) => String(match[1] || "").trim()).filter(Boolean))];
+  const isComposed = /Phrase soninké composée à partir du lexique/i.test(String(localAnswer || ""));
+  const isPending = /à vérifier|validation linguistique à confirmer|candidat/i.test(String(localAnswer || ""));
+  const blocks = forms.map((form) => `{{pair:${form}|Requested sentence|phrase}}`).join("\n\n");
+  const note = isPending
+    ? "At least one lexical form or phrase match is still awaiting linguistic review. Do not treat it as confirmed."
+    : isComposed
+      ? "This sentence was composed by the local grammar engine from documented forms and rules. It is not an attested corpus sentence and still requires review by a competent Soninke speaker."
+      : "This is a phrase or example retrieved from the local corpus. Lexical validation and pronunciation validation are separate.";
+  return "**Soninke sentence**\n\n" + blocks + "\n\n*" + note + "*";
+}
+
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
+  // Toute phrase française passe par le compositeur grammatical local, dans les deux langues.
+  // Le LLM distant ne peut ni remplacer sa composition contrôlée ni inventer une structure
+  // lorsque le parseur signale qu'une donnée lexicale ou grammaticale manque.
+  const sentenceSource = sentenceToCompose(message);
+  if (sentenceSource) {
+    return responseLanguage === "en"
+      ? formatControlledSentenceAnswerInEnglish(localResponse)
+      : localResponse;
+  }
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
@@ -5207,7 +5329,7 @@ async function loadAllData() {
           externalEntry.exemple_original = [
             externalEntry.exemple_original,
             "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
-          ].filter(Boolean).join("\\n");
+          ].filter(Boolean).join("\n");
         }
       }
       continue;

@@ -1,0 +1,117 @@
+const fs = require('node:fs');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+
+const source = fs.readFileSync('app.js', 'utf8');
+const sandbox = {
+  console,
+  document: { querySelector: () => null, querySelectorAll: () => [] },
+  window: {},
+  localStorage: { getItem: () => null, setItem: () => {} },
+  fetch: async (url) => {
+    try {
+      const content = fs.readFileSync(url, 'utf8');
+      return {
+        ok: true,
+        text: async () => content,
+        json: async () => JSON.parse(content)
+      };
+    } catch {
+      return { ok: false, text: async () => '' };
+    }
+  }
+};
+
+vm.createContext(sandbox);
+vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
+
+(async () => {
+  await vm.runInContext('loadAllData()', sandbox);
+  const evaluate = expression => vm.runInContext(expression, sandbox);
+
+  const sentenceCases = [
+    'Demain je travaille',
+    'Demain je pars au travail',
+    'Le vieux est malade',
+    "Les enfants sont à l'école"
+  ];
+
+  for (const sentence of sentenceCases) {
+    assert(
+      evaluate('Boolean(sentenceToCompose(' + JSON.stringify(sentence) + '))'),
+      'La phrase doit être reconnue comme demande de composition : ' + sentence
+    );
+  }
+
+  const missingWorkPlace = evaluate('grammarAnswer("Demain je pars au travail")');
+  assert(/daga/i.test(missingWorkPlace) && /Aucune phrase complète/i.test(missingWorkPlace),
+    'La forme « daga » encore candidate doit bloquer la phrase « Demain je pars au travail », sans phrase de remplacement. Réponse obtenue: ' + String(missingWorkPlace).slice(0, 1200));
+
+  const tomorrowComposition = evaluate('grammarAnswer("Demain je travaille")');
+  assert(
+    tomorrowComposition.includes("N yi rini goli kumbene"),
+    'Le compositeur doit utiliser le sujet, le marqueur de futur, le verbe et l’adverbe attestés.'
+  );
+  assert(
+    tomorrowComposition.includes("composition automatique à confirmer"),
+    'Une phrase nouvellement composée doit rester explicitement distincte d’une phrase attestée.'
+  );
+
+  for (const incomplete of ['Demain je pars au travail', 'Le vieux est malade', "Les enfants sont à l'école"]) {
+    const answer = evaluate('grammarAnswer(' + JSON.stringify(incomplete) + ')');
+    assert(
+      !/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
+      'Une structure incomplète ou grammaticalement non établie ne doit pas produire de phrase complète : ' + incomplete
+    );
+    if (incomplete === 'Le vieux est malade') {
+      assert(/La phrase n'est pas composée/.test(answer), 'La phrase avec copule ou lexique non confirmé doit être bloquée explicitement.');
+      assert(!/xaase/i.test(answer), 'Ne jamais utiliser xaase (termitе) pour traduire « vieux ».');
+    }
+  }
+
+  let remoteCalls = 0;
+  sandbox.fetch = async () => {
+    remoteCalls += 1;
+    return {
+      ok: true,
+      json: async () => ({ answer: 'UNCONTROLLED REMOTE ANSWER' })
+    };
+  };
+
+  for (const sentence of sentenceCases) {
+    const expected = evaluate('generateResponse(' + JSON.stringify(sentence) + ')');
+    const actual = await evaluate(
+      'generateConversationResponse(' + JSON.stringify(sentence) + ', { messages: [] })'
+    );
+    assert.equal(
+      actual,
+      expected,
+      'Le verdict du compositeur local ne doit pas être remplacé par le LLM distant : ' + sentence
+    );
+  }
+
+  sandbox.window.SONINKEGPT_RESPONSE_LANGUAGE = 'en';
+  for (const sentence of sentenceCases) {
+    const expected = evaluate('formatControlledSentenceAnswerInEnglish(generateResponse(' + JSON.stringify(sentence) + '))');
+    const actual = await evaluate(
+      'generateConversationResponse(' + JSON.stringify(sentence) + ', { messages: [] })'
+    );
+    assert.equal(
+      actual,
+      expected,
+      'La réponse anglaise doit conserver le résultat du compositeur local : ' + sentence
+    );
+    assert(!/à vérifier|Phrase soninké composée|traduction proposée/i.test(actual),
+      'Les explications anglaises ne doivent pas contenir de fuite française : ' + sentence);
+    if (expected.includes('{{pair:')) {
+      assert(/\{\{pair:[^|]+\|Requested sentence\|phrase\}\}/.test(actual),
+        'La réponse anglaise doit conserver les formes soninkées de la composition locale : ' + sentence);
+    }
+  }
+
+  assert.equal(remoteCalls, 0, 'Aucune phrase française ne doit être remplacée par une composition distante non contrôlée.');
+  console.log('Controlled sentence routing regression passed: ' + sentenceCases.length + ' French sentence cases in FR and EN.');
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

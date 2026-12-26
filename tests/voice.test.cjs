@@ -608,18 +608,29 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/\{\{pair:Lemine ke da maro ke n'yige\|/.test(past), `Accompli nominal attendu, obtenu : ${past.slice(0, 200)}`);
   const past2 = evaluate("generateResponse('Traduis « tu as bu le lait » en soninké')");
   assert(/\{\{pair:Anké n'di xati ke m'mini\|/.test(past2), `Accompli 2s attendu « Anké n'di xati ke m'mini », obtenu : ${past2.slice(0, 240)}`);
-  // Accompli intransitif : S + V + complément (attesté : « N daga » / « Aké n'daga sakha lenki »)
+  // « daga » porte encore le statut candidat_dictionnaire_a_verifier :
+  // il ne doit pas servir à composer une phrase complète tant que cette réserve subsiste.
   const intrans = evaluate("generateResponse('Traduis « je suis parti au marché hier » en soninké')");
-  assert(/\{\{pair:N daga saxa daru\|/.test(intrans), `Accompli intransitif attendu, obtenu : ${intrans.slice(0, 200)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(intrans),
+    `La forme « daga » non confirmée doit bloquer l'accompli intransitif, obtenu : ${intrans.slice(0, 240)}`);
+  assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(intrans),
+    'Aucune phrase complète ne doit être produite avec « daga » encore candidat.');
   const intrans3 = evaluate("generateResponse('Traduis « il est parti au marché hier » en soninké')");
-  assert(/\{\{pair:Aké n'daga saxa daru\|/.test(intrans3), `Accompli intransitif 3s attendu « Aké n'daga saxa daru », obtenu : ${intrans3.slice(0, 240)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(intrans3),
+    `La forme « daga » non confirmée doit bloquer l'accompli intransitif 3s, obtenu : ${intrans3.slice(0, 240)}`);
+  assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(intrans3),
+    'Aucune phrase complète 3s ne doit être produite avec « daga » encore candidat.');
   // Priorité absolue au corpus : la phrase enregistrée prime sur la recomposition
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
   assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
-  // Négation de l'inaccompli : nta + verbe inaccompli
+  // Négation de l'inaccompli : le marqueur est documenté, mais « lenki »
+  // reste à vérifier ; aucune phrase complète ne doit donc être présentée.
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
-  assert(/\{\{pair:O nta golini lenki\|/.test(neg), `Négation inaccompli attendue, obtenu : ${neg.slice(0, 200)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(neg),
+    `La forme lenki non confirmée doit bloquer la phrase complète, obtenu : ${neg.slice(0, 240)}`);
+  assert(!/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(neg),
+    'Une entrée temporelle non confirmée ne doit pas être présentée dans une phrase complète.');
   // Négation du passé : ma + verbe à sa base
   const negPast = evaluate("generateResponse('Traduis « elle n\\'a pas bu le lait » en soninké')");
   assert(/\{\{pair:A ma xati ke mini\|/.test(negPast), `Négation du passé attendue, obtenu : ${negPast.slice(0, 200)}`);
@@ -632,15 +643,15 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     'Le fallback ne doit pas afficher l’assemblage lexical complet comme phrase soninkée');
   assert(!/phrase composée automatiquement/i.test(missing),
     'Un fallback lexical incertain ne doit pas être présenté comme une phrase composée');
-  // Si les mots existent, la composition doit aboutir même quand un complément
-  // lexical est encore candidat/externe à vérifier (ex. « prière »).
+  // Une correspondance issue d'une source externe non confirmée (ex. « prière »)
+  // ne doit pas être transformée en phrase complète, même avec un verbe connu.
   const prayer = evaluate("generateResponse('Traduis « je vais à la prière » en soninké')");
-  assert(/Phrase soninké composée à partir du lexique/.test(prayer) && /\{\{pair:/.test(prayer),
-    `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
-  assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
-    'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
-  assert(/daga/i.test(prayer) && /ɲaagaye|naagaye/i.test(prayer),
-    `La phrase doit réutiliser le verbe « daga » et le complément lexical de prière, obtenu : ${prayer.slice(0, 360)}`);
+  assert(/La phrase n'est pas composée|à vérifier/i.test(prayer),
+    `La forme ɲaagaye non confirmée doit bloquer la phrase complète, obtenu : ${prayer.slice(0, 360)}`);
+  assert(/priere|ɲaagaye|naagaye/i.test(prayer),
+    'La correspondance candidate doit être identifiée sans être présentée comme confirmée');
+  assert(!/\\{\\{pair:[^|]+\\|[^|]+\\|phrase\\}\\}/.test(prayer),
+    'Aucune phrase complète ne doit contenir une forme externe non confirmée');
 
   // Une glose française pouvant correspondre à plusieurs formes soninkées ne doit jamais
   // être résolue silencieusement en choisissant la première ligne du lexique.
