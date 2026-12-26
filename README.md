@@ -43,6 +43,7 @@ d'interface.
 
 - [KANMU — Ciel, univers, temps, saisons et phénomènes atmosphériques](docs/GROUPES-LEXICAUX-KANMU-JI.md#kanmu--ciel-univers-temps-saisons-et-phénomènes-atmosphériques)
 - [JI — Eau, hydrologie et terres du fleuve](docs/GROUPES-LEXICAUX-KANMU-JI.md#ji--eau-hydrologie-et-terres-du-fleuve)
+- [Champs, arbres et végétation](docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md)
 
 Ces groupes conservent les recherches et les formes candidates séparément du lexique validé. Ils ne sont pas chargés dans les réponses de production avant validation du référent.
 
