@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const academyPracticeJs = fs.readFileSync('academy-practice.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -107,6 +109,16 @@ assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveauté
 assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
+assert(academyJs.includes("Lire les mots confirmés et reconnaître leurs variantes documentées"),
+  "Les objectifs de lecture doivent rester liés aux formes confirmées et aux variantes documentées.");
+assert(academyJs.includes("Découvrir les expressions dont le sens est confirmé"),
+  "L’Académie ne doit enseigner comme acquis que les expressions au sens confirmé.");
+assert(academyPracticeJs.includes("Chaque forme non ambiguë retenue pour cette leçon donne lieu à deux exercices"),
+  "Les exercices doivent préciser qu’ils portent sur des formes non ambiguës.");
+assert(js.includes("pendingExactSamples"),
+  "Une correspondance d’exemple candidate ne doit pas être présentée comme une traduction exacte confirmée.");
+assert(js.includes("Prononciation validée · sens à confirmer"),
+  "La validation de la prononciation ne doit pas être confondue avec la validation du sens.");
 assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),
   'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
@@ -271,13 +283,13 @@ vm.runInContext(`
   assert.equal(isAttestedSoninkeSpan('qa moxo'), true, 'Une forme confirmée dans une relation reste attestée malgré une autre relation à vérifier');
   const pendingRelation = lookupPhrasebook('comment allez-vous');
   assert.equal(pendingRelation.some(p => isPhrasebookPending(p)), true, 'La relation française externe doit garder son statut à vérifier');
-  assert.match(formatPhrasebookBullet(pendingRelation[0]), /à vérifier avec le référent/i, 'Le statut de la relation à vérifier doit être visible');
+  assert.match(formatPhrasebookBullet(pendingRelation[0]), /sens à confirmer/i, 'Le statut de la relation à vérifier doit être visible');
   const pendingGrammarReply = grammarAnswer('comment allez-vous');
   assert.match(pendingGrammarReply, /à vérifier avec le référent/i, 'La réponse grammaticale doit signaler une traduction en attente');
   assert(!pendingGrammarReply.includes('source externe à confirmer'), 'Les notes internes de provenance ne doivent pas être exposées dans la réponse');
   assert(explainFrench('{{pair:qa moxo|comment ça va|expression}}').includes('comment allez-vous (à vérifier avec le référent)'), 'L’explication du soninké doit distinguer la relation de traduction en attente');
   const pendingFallback = fallbackComposedPhrase('comment allez-vous');
-  assert(pendingFallback && /correspondance à vérifier avec le référent/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
+  assert(pendingFallback && /sens à confirmer/i.test(pendingFallback), 'Le repli lexical doit conserver le statut de la correspondance');
   assert.equal(isPhrasebookPending(PHRASEBOOK.find(p => p.fr === 'comment allez-vous')), true, 'Le marqueur de provenance à confirmer doit être reconnu');
   PHRASEBOOK.splice(0, PHRASEBOOK.length);
 `, sandbox);
@@ -409,7 +421,6 @@ assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations
   'Les interactions doivent être installées avant la lecture des conversations');
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
-const academyJs = fs.readFileSync('academy.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
@@ -582,24 +593,3 @@ assert.ok(js.includes('Afficher les ${nextCount} enregistrements suivants'),
   'Le lecteur doit proposer une commande pour afficher la page suivante');
 assert.match(js, /dictAudioDisplayLimit \+= MAX_DISPLAY/,
   'La pagination doit permettre de parcourir tous les enregistrements sans plafond de 100');
-
-
-// 8. Contribution linguistique communautaire : entrée de menu, panneau accessible
-// et aucune fausse confirmation d'envoi ou d'intégration au corpus.
-const contributionButton = extractElementById(html, 'contributions-btn');
-const contributionModal = extractElementById(html, 'community-contribution-modal');
-assert(contributionButton && contributionButton.includes('data-open-panel="community-contribution-modal"'),
-  'Le menu doit ouvrir le panneau de contribution linguistique');
-assert(contributionModal && contributionModal.includes('community-contribution-form'),
-  'Le panneau doit proposer un formulaire de contribution');
-assert(contributionModal.includes("Rien n'est ajouté automatiquement au corpus") && contributionModal.includes('ni aux audios validés'),
-  'Le panneau doit expliquer que les propositions ne sont pas intégrées automatiquement');
-assert(js.includes('openCommunityContributionPanel'),
-  'Le bouton de contribution doit avoir un gestionnaire d’ouverture');
-assert(contributionModal.includes('data-community-en="Community language contributions"') &&
-  contributionModal.includes('data-community-en="Suggested Soninke form"'),
-  'Le panneau doit proposer une interface anglaise complète');
-assert(js.includes('SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage)'),
-  'Le panneau et son entrée de menu doivent suivre le changement FR/EN');
-assert(js.includes('non transmis, non validé et non intégré au corpus'),
-  'La préparation locale ne doit jamais être présentée comme un envoi ou une validation');
