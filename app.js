@@ -1983,7 +1983,7 @@ function parseFrenchStructure(text) {
   // Une copule française suivie d'un état ou d'un lieu ne doit pas être
   // réinterprétée comme un verbe lexical. Sans règle de copule confirmée,
   // on bloque la composition plutôt que de juxtaposer des mots.
-  const copulaTail = work.match(/(?:^|\\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\\s+(.+)$/i);
+  const copulaTail = work.match(/(?:^|\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
   if (copulaTail && ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1]))) {
     g.copuleMissing = true;
     return g;
