@@ -400,6 +400,15 @@ function attestationOf(form) {
 
   if (isExcludedForm(form)) return { level: "excluded", ...ATTESTATION.excluded };
 
+  // Une validation explicite du référent pour une phrase exacte prime sur
+  // une entrée lexicale homonyme ou une attestation générique du corpus.
+  // Cette priorité reste limitée aux relations datées et explicitement confirmées.
+  const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
+  const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
+  if (confirmedPhrase && /confirmée par le référent le 2026-12-26/i.test(String(confirmedPhrase.note || ""))) {
+    return { level: "referent", ...ATTESTATION.referent, phrase: confirmedPhrase, audio: findAudioInfo(form) };
+  }
+
   // 1. Entrée lexicale (validée par le référent, corpus, ou source externe)
   const entryMatches = indexedSoninkeMatches("entries", form);
   if (entryMatches.length) {
@@ -415,8 +424,6 @@ function attestationOf(form) {
   }
 
   // 2. Livret d'expressions
-  const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
-  const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
   if (confirmedPhrase) {
     // La validation humaine est strictement limitée à la phrase explicitement confirmée.
     // Les autres notes « fournie par le référent » ne valent pas validation globale.
