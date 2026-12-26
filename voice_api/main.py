@@ -100,7 +100,7 @@ def chat(request: ChatRequest):
             "que la phrase complète n'est pas confirmée. Ne présente jamais une phrase composée comme "
             "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
-            "Réponds en français pour l'explication et demande une validation humaine si nécessaire."
+            "Demande une validation humaine lorsque les éléments sont insuffisants."
         )
     elif request.mode == "culture_history":
         mode_instructions = (
@@ -110,7 +110,7 @@ def chat(request: ChatRequest):
         )
     else:
         mode_instructions = (
-            "Tu es l'assistant général de SoninkeGPT. Réponds clairement en français, sauf demande contraire. "
+            "Tu es l'assistant général de SoninkeGPT. "
             "Pour chaque question, y compris une demande très courte ou un seul mot, examine d'abord le contexte "
             "du corpus local lorsqu'il est fourni. Pour une recherche de mot, compare la forme demandée aux formes "
             "soninkées, traductions françaises, variantes, définitions et exemples ; indique le sens correspondant "

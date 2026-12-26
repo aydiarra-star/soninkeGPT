@@ -190,6 +190,25 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Keep every Soninke form", system_prompt)
         self.assertIn("never rewrite or replace the original French corpus data", system_prompt)
         self.assertIn("Soninke: Nawari | Français: Merci", system_prompt)
+        self.assertNotIn("Réponds en français", system_prompt)
+        self.assertNotIn("Réponds clairement en français", system_prompt)
+        self.assertNotIn("Réponds en français pour l'explication", system_prompt)
+
+    def test_french_mode_keeps_french_response_instruction(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response("Réponse française.")
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Explique ce mot",
+                    "mode": "general",
+                    "response_language": "fr",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        system_prompt = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))["messages"][0]["content"]
+        self.assertIn("LANGUE DE RÉPONSE : réponds en français.", system_prompt)
 
     def test_chat_rejects_unsupported_response_language(self):
         response = self.client.post(
