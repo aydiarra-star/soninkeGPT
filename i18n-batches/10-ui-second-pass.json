@@ -74,7 +74,10 @@
       "La bibliothèque réunit": "The library brings together",
       "mots et expressions.": "words and expressions.",
       "Elle propose aussi": "It also offers",
-      "enregistrements audio authentiques.": "authentic audio recordings."
+      "enregistrements audio authentiques.": "authentic audio recordings.",
+      "Lire les syllabes en respectant les voyelles longues et les consonnes doubles": "Read syllables while respecting long vowels and doubled consonants",
+      "Lire des mots et reconnaître les variantes sans les confondre": "Read words and recognise variants without confusing them",
+      "Découvrir les premières expressions du quotidien et comprendre leurs nuances": "Discover everyday expressions and understand their nuances"
     },
     "academy": {
       "Réviser mes erreurs": "Review my mistakes",
@@ -158,6 +161,18 @@
     {
       "re": "^(\\d+) leçon terminée$",
       "en": "$1 lesson completed"
+    },
+    {
+      "re": "^Comparer les sens \\((\\d+)\\)$",
+      "en": "Compare meanings ($1)"
+    },
+    {
+      "re": "^(\\d+) mot\\(s\\) et expression\\(s\\) disponible\\(s\\) dans cette catégorie\\.$",
+      "en": "$1 words and expressions available in this category."
+    },
+    {
+      "re": "^Enregistrements de la voix de référence : (\\d+)\\. Aucune voix de synthèse du navigateur n’est utilisée\\.$",
+      "en": "Reference voice recordings: $1. No browser-generated speech is used."
     }
   ]
 }
