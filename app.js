@@ -3013,7 +3013,7 @@ function generateResponse(message) {
 
   // 5. Présentation / identité
   if (/(qui es[- ]tu|qui [êe]tes[- ]vous|tu es qui|c'est quoi soninkegpt|pr[ée]sente[- ]toi|ton nom)/i.test(lower)) {
-    return `Je suis SoninkeGPT, ton assistant dédié à la découverte et à l’apprentissage du soninké. Je t’aide à comprendre les mots, découvrir les expressions et pratiquer avec des enregistrements authentiques.\n\n` +
+    return `Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée. Je t'aide à apprendre, comprendre et pratiquer grâce à des mots, expressions, exemples et enregistrements authentiques.\n\n` +
       `**Quelques mots utiles pour se présenter**\n` +
       soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
       soninkeBlock("nké", "je, moi", "mot") +
@@ -3442,7 +3442,7 @@ function renderMarkdown(text) {
       || block.startsWith('<div class="soninke-pair"') || block === "<hr>") return block;
     return "<p>" + block.replace(/\n/g, "<br>") + "</p>";
   }).join("\n");
-  const classes = "assistant-learning-card" + (isLesson ? " lesson-card" : "");
+  const classes = isLesson ? "lesson-card" : "assistant-learning-card";
   return '<article class="' + classes + '" aria-label="Réponse pédagogique">' + rendered + "</article>";
 }
 
