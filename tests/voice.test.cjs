@@ -229,8 +229,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La formule « comment allez-vous » issue d'une source externe doit rester candidate après le rappel du phrasebook");
   const externalPhraseResponse = evaluate("formatRichTermResponse('comment allez-vous', { exact: [], starts: [], contains: [] }, lookupPhrasebook('comment allez-vous'), 'auto')");
   const pendingPhraseForms = evaluate("lookupPhrasebook('comment allez-vous').map(phrase => phrase.snk)");
-  assert(pendingPhraseForms.every((form) => !externalPhraseResponse.includes(form)),
-    "Une expression candidate doit rester absente des traductions ordinaires tant qu’elle n’est pas confirmée.");
+  assert(pendingPhraseForms.some((form) => externalPhraseResponse.includes(form)) && externalPhraseResponse.includes("sens à confirmer"),
+    "Une expression candidate peut être montrée comme piste, avec une réserve courte et compréhensible.");
   const homographicVariantContext = evaluate("buildLocalCorpusContext('bogu').context");
   assert(homographicVariantContext.includes("Soninké: bugu | Français: sortir"),
     "La variante partagée « bogu » doit retrouver l'entrée bugu");
@@ -402,12 +402,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const grammarSampleReply = evaluate("grammarAnswer('phrase complète multi-sens fixture')");
   assert(grammarSampleReply.includes("qzári phrase fixture") && grammarSampleReply.includes("qzàri phrase fixture"),
     "La réponse grammaticale exacte doit conserver plusieurs exemples français identiques");
-  assert(grammarSampleReply.includes("validation linguistique reste à confirmer"),
+  assert(grammarSampleReply.includes("Sens à confirmer"),
     "Un exemple non revalidé doit rester explicitement candidat dans la réponse grammaticale");
   const richAmbiguousReply = evaluate("formatRichTermResponse('expression sens partagé fixture', { exact: [], starts: [], contains: [] }, lookupPhrasebook('expression sens partagé fixture'), 'all')");
   assert(richAmbiguousReply.includes("qzári test") && richAmbiguousReply.includes("qzàri test"),
     "La réponse lexicale riche doit afficher toutes les formes concurrentes du livret");
-  assert(richAmbiguousReply.includes("une possibilité parmi plusieurs formes"),
+  assert(richAmbiguousReply.includes("plusieurs formulations possibles"),
     "La première forme affichée ne doit pas sembler être l'unique traduction préférée");
   const exactPhraseReply = evaluate("generateResponse('expression sens partagé fixture')");
   assert(exactPhraseReply.includes("qzári test") && exactPhraseReply.includes("qzàri test"),
