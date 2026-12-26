@@ -2823,7 +2823,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
     seen.add(e.id);
     if (results.length >= level.maxEntries) break;
   }
-  const visiblePb = pb.filter((p) => !isExcludedForm(p.snk) && !isPhrasebookPending(p));
+  const visiblePb = pb.filter((p) => !isExcludedForm(p.snk));
   // Pour la forme principale, préférer une relation confirmée lorsqu'elle existe.
   const heroPhrase = visiblePb.find((phrase) => !isPhrasebookPending(phrase)) || visiblePb[0] || null;
   const heroEntry = exact.find((entry) => !isEntryPending(entry)) ||
@@ -2842,7 +2842,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
       : !heroPhrase && heroEntry && isEntryPending(heroEntry)
         ? `${heroFr || "Sens à préciser"} · sens à confirmer`
         : (heroFr || "Sens à préciser");
-    if (heroAmbiguous) heroLabel += " · une possibilité parmi plusieurs formes";
+    if (heroAmbiguous) heroLabel += " · plusieurs formulations possibles";
     response += soninkeBlock(heroSnk, heroLabel, visiblePb.length ? "expression" : null);
   }
 
