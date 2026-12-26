@@ -79,7 +79,21 @@
       "Lire des mots et reconnaître les variantes sans les confondre": "Read words and recognise variants without confusing them",
       "Découvrir les premières expressions du quotidien et comprendre leurs nuances": "Discover everyday expressions and understand their nuances",
       "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances.": "Explore expressions with confirmed meanings and understand their nuances.",
-      "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées": "Discover expressions with confirmed meanings and explore their documented nuances"
+      "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées": "Discover expressions with confirmed meanings and explore their documented nuances",
+      "Proposition à confirmer": "Proposal to confirm",
+      "La phrase complète reste à confirmer.": "The full sentence still needs confirmation.",
+      "Plusieurs formulations possibles selon le contexte.": "Several possible expressions depending on context.",
+      "Mots et expressions proches": "Related words and expressions",
+      "Mots et expressions associés": "Related words and expressions",
+      "Je n’ai pas assez d’éléments fiables pour proposer une phrase complète.": "I don’t have enough reliable information to suggest a complete sentence.",
+      "Je préfère ne pas deviner.": "I’d rather not guess.",
+      "Sens non trouvé pour": "No meaning found for",
+      "Pour proposer une phrase naturelle, il me faut un exemple complet ou une règle grammaticale suffisamment claire.": "To suggest a natural sentence, I need a complete example or a sufficiently clear grammatical rule.",
+      "Sens à confirmer": "Meaning to be confirmed",
+      "Forme confirmée": "Confirmed form",
+      "Forme disponible": "Available form",
+      "Prononciation validée · sens à confirmer": "Pronunciation confirmed · meaning to be confirmed",
+      "Sens à comparer": "Compare meanings"
     },
     "academy": {
       "Réviser mes erreurs": "Review my mistakes",
