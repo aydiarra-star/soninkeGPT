@@ -1,0 +1,66 @@
+name: Préparer l'import des 99 audios validés — run 65
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Confirmer l'import des 99 nouveaux WAV validés"
+        required: true
+        type: choice
+        options:
+          - CONFIRMER
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  prepare-approved-audio:
+    if: inputs.confirm == 'CONFIRMER'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Télécharger l'artefact validé du run 65
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50485145893 --repo "${GITHUB_REPOSITORY}" --name "soninkegpt-lot-100-pour-validation" --dir /tmp/approved-lot
+
+      - name: Importer uniquement les 99 WAV nouveaux
+        run: |
+          python scripts/import_validated_voice_artifact.py --artifact-dir /tmp/approved-lot --expected-new-files 99
+          python scripts/generate_voice.py
+
+      - name: Vérifier les tests d'import et la mémoire vocale
+        run: |
+          python -m unittest discover -s tests -p "test_import_validated_voice_artifact.py"
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          csv_path = Path("data/source/audio-validation-referent-2026-12-19.csv")
+          urls = {line.strip().strip('"') for line in csv_path.read_text(encoding="utf-8").splitlines()[1:] if line.strip()}
+          validated = [x for x in data.get("audio", []) if x.get("url") in urls and x.get("kind") == "voice_clone_validated"]
+          new_urls = [u for u in urls if u.startswith("audio/generated/")]
+          if len(new_urls) < 99 or len(validated) < 99:
+              raise SystemExit(f"Validation incomplète : URLs={len(new_urls)}, audios validés={len(validated)}")
+          print(f"OK : {len(new_urls)} URLs validées ; {len(validated)} entrées vocales validées.")
+          PY
+
+      - name: Créer une branche d'intégration sans modifier main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c audio/validated-run-65
+          git add audio/generated data/voice-memory.json data/source/audio-validation-referent-2026-12-19.csv
+          git commit -m "Import 99 referent-validated Soninke voice audios"
+          git push origin HEAD

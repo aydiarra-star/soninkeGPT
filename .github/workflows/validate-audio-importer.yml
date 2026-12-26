@@ -1,0 +1,37 @@
+name: Validate approved audio importer
+
+on:
+  pull_request:
+    paths:
+      - "scripts/import_validated_voice_artifact.py"
+      - "scripts/generate_voice.py"
+      - "tests/test_import_validated_voice_artifact.py"
+      - ".github/workflows/import-validated-audio-run-65.yml"
+      - ".github/workflows/validate-audio-importer.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "scripts/import_validated_voice_artifact.py"
+      - "scripts/generate_voice.py"
+      - "tests/test_import_validated_voice_artifact.py"
+      - ".github/workflows/import-validated-audio-run-65.yml"
+      - ".github/workflows/validate-audio-importer.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-importer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier la syntaxe Python
+        run: |
+          python -m py_compile scripts/import_validated_voice_artifact.py scripts/generate_voice.py tests/test_import_validated_voice_artifact.py
+      - name: Exécuter les tests de sécurité de l'import
+        run: |
+          python -m unittest discover -s tests -p "test_import_validated_voice_artifact.py"
