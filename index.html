@@ -68,9 +68,9 @@
       </button>
       <div class="sidebar-language-row">
         <label class="response-language-control" for="response-language">
-          <span class="sr-only">Choisir FR ou EN</span>
+          <span class="sr-only">Langue des réponses</span>
           <span class="response-language-visible" aria-hidden="true">FR/EN</span>
-          <select id="response-language" aria-label="Choisir FR ou EN">
+          <select id="response-language" aria-label="Langue des réponses">
             <option value="fr">FR</option>
             <option value="en">EN</option>
           </select>
@@ -137,7 +137,7 @@
             <span class="welcome-mark" aria-hidden="true">S</span>
           </div>
           <h2 class="welcome-title" data-i18n="home.title">Bienvenue sur SoninkeGPT</h2>
-          <p class="welcome-subtitle">L'assistant vocal de la langue soninké. Parlez, écoutez, apprenez&nbsp;: chaque mot est prononcé avec la voix de référence du corpus.</p>
+          <p class="welcome-subtitle">L’assistant vocal pour découvrir et pratiquer le soninké. Parlez, écoutez, apprenez avec des enregistrements authentiques.</p>
         </div>
       </div>
 
@@ -194,8 +194,8 @@
       <div class="panel-callout">
         <div class="panel-callout-info">
           <span class="panel-eyebrow">Interaction vocale directe</span>
-          <h4 class="panel-callout-title">Parlez et obtenez la réponse en soninké attesté</h4>
-          <p class="panel-callout-desc">Dictez ou enregistrez votre voix en français ou en soninké. Chaque forme disponible est lue avec la voix de référence du corpus.</p>
+          <h4 class="panel-callout-title">Parlez et obtenez une réponse en soninké</h4>
+          <p class="panel-callout-desc">Dictez ou enregistrez votre voix en français ou en soninké. Les formes disponibles sont lues avec la voix de référence.</p>
         </div>
         <button type="button" class="btn-primary" id="welcome-mic-btn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M18.5 11v1a6.5 6.5 0 0 1-13 0v-1M12 18.5V21M8.5 21h7"/></svg>
@@ -219,7 +219,7 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h11l-2.5-2.5M20 17H9l2.5 2.5"/></svg>
             <div>
               <strong>Traduisez instantanément</strong>
-              <small>Correspondances attestées dans l'ordre Soninké → Français</small>
+              <small>Correspondances Soninké → Français</small>
             </div>
           </div>
         </div>
@@ -239,7 +239,7 @@
       <div class="panel-section">
         <div class="panel-section-header">
           <span class="panel-section-title">Expressions et dialogues rapides</span>
-          <span class="panel-section-note">Réponses issues du corpus uniquement</span>
+          <span class="panel-section-note">Réponses fondées sur des formulations confirmées</span>
         </div>
         <div class="suggestions">
           <button type="button" class="suggestion-card" data-prompt="Présente-toi en soninké">
@@ -285,7 +285,7 @@
       <div class="panel-callout">
         <div class="panel-callout-info">
           <span class="panel-eyebrow">Lecteur audio authentique</span>
-          <h4 class="panel-callout-title">Voix de référence du corpus soninké</h4>
+          <h4 class="panel-callout-title">Voix de référence du soninké</h4>
           <p class="panel-callout-desc">Écoutez un enregistrement vérifié du locuteur référent, sans aucune synthèse robotique.</p>
           <p class="panel-callout-status" id="ref-voice-status" hidden></p>
         </div>
@@ -301,14 +301,14 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
             <div>
               <strong>Apprenez la langue</strong>
-              <small>Fiches lexicales classées et exemples attestés</small>
+              <small>Fiches de vocabulaire et exemples</small>
             </div>
           </div>
           <div class="welcome-feature">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M11 5L6 9H2.5v6H6l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.8 5.2a9.5 9.5 0 0 1 0 13.6"/></svg>
             <div>
               <strong>Écoutez la prononciation authentique</strong>
-              <small>Enregistrements WAV validés du corpus</small>
+              <small>Enregistrements authentiques de la voix de référence</small>
             </div>
           </div>
         </div>
@@ -351,14 +351,14 @@
         <div class="panel-section-header">
           <span class="panel-section-title">Dictionnaire et enregistrements</span>
         </div>
-        <p class="panel-section-note">Nouveautés : mots, expressions, proverbes et devinettes du corpus. Les fiches à confirmer sont signalées « À vérifier ».</p>
-        <p class="panel-section-note">L’onglet « À arbitrer » conserve les 293 divergences du document face au lexique actuel, sans les présenter comme des traductions validées.</p>
+        <p class="panel-section-note">Nouveautés : mots, expressions, proverbes et devinettes. Les formulations à confirmer sont signalées discrètement.</p>
+        <p class="panel-section-note">Certaines fiches présentent deux sens possibles pour aider à distinguer les nuances.</p>
         <div class="dict-search-row">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7.5"/><path d="M20.5 20.5l-4.2-4.2"/></svg>
           <input type="search" id="dict-search" placeholder="Rechercher un mot soninké ou français" autocomplete="off" aria-label="Rechercher dans le lexique">
           <div class="dict-filters" role="tablist" aria-label="Filtrer les fiches du dictionnaire">
             <button type="button" class="dict-filter active" data-dir="recent">Nouveautés</button>
-            <button type="button" class="dict-filter" data-dir="review">À arbitrer</button>
+            <button type="button" class="dict-filter" data-dir="review">Comparer les sens</button>
             <button type="button" class="dict-filter" data-dir="all">Tout</button>
             <button type="button" class="dict-filter" data-dir="snk">Soninké</button>
             <button type="button" class="dict-filter" data-dir="fr">Français</button>
@@ -418,7 +418,7 @@
       <div class="panel-section panel-section-spaced">
         <div class="panel-section-header">
           <span class="panel-section-title">Explorer la tradition orale</span>
-          <span class="panel-section-note">Proverbes &amp; récits du corpus</span>
+          <span class="panel-section-note">Proverbes &amp; récits soninkés</span>
         </div>
         <div class="suggestions">
           <button type="button" class="suggestion-card" data-prompt="Donne-moi un proverbe soninké">
@@ -445,7 +445,7 @@
     <div class="modal-header">
       <div>
         <h3 id="academy-title">Académie Soninké</h3>
-        <p class="setting-info">Apprendre progressivement avec les formes et les audios du corpus.</p>
+        <p class="setting-info">Apprendre progressivement avec des mots, des expressions et des enregistrements authentiques.</p>
       </div>
       <button type="button" class="modal-close" id="academy-close" aria-label="Fermer">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -463,9 +463,9 @@
         <button type="button" class="academy-level" data-academy-level="avance">Avancé</button>
         <button type="button" class="academy-level" data-academy-level="maitrise">Maîtrise</button>
       </div>
-      <p class="academy-note" id="academy-note">Les étapes suivent les catégories grammaticales et la complexité des expressions attestées. La progression reste provisoire jusqu’à validation par le référent linguistique.</p>
+      <p class="academy-note" id="academy-note">Les leçons progressent des notions simples vers les expressions plus complexes. De nouveaux contenus sont ajoutés au fil des confirmations.</p>
       <div id="academy-lessons" class="academy-lessons">
-        <p class="setting-info">Chargement du corpus…</p>
+        <p class="setting-info">Préparation de vos leçons…</p>
       </div>
       <div class="academy-pagination">
         <button type="button" id="academy-prev" class="btn-secondary" disabled>Précédent</button>
@@ -602,7 +602,7 @@
             Tester la voix de référence
           </button>
         </div>
-        <p class="setting-info setting-voice-note" id="reference-voice-info">Tous les contenus audio passent par la voix de référence du corpus. Aucune voix de synthèse du navigateur n'est utilisée.</p>
+        <p class="setting-info setting-voice-note" id="reference-voice-info">Tous les audios utilisent les enregistrements de la voix de référence. Aucune voix de synthèse du navigateur n'est utilisée.</p>
       </div>
       <div class="setting-group">
         <label>Apparence</label>
@@ -621,11 +621,11 @@
       </div>
       <div class="setting-group">
         <label>Qualité linguistique</label>
-        <p class="setting-info">SoninkeGPT n'affiche que des formes attestées dans le corpus soninké. Une forme non vérifiée est signalée comme telle, jamais inventée. Les formes issues d'autres langues sont écartées.</p>
+        <p class="setting-info">SoninkeGPT privilégie les formulations fiables en soninké. Si une traduction reste incertaine, elle n’est pas présentée comme une certitude. Les formes issues d’autres langues sont écartées.</p>
       </div>
       <div class="setting-group">
         <label>À propos</label>
-        <p class="setting-info">SoninkeGPT est un projet communautaire dédié à la préservation et à la transmission de la langue soninké. Le corpus rassemble <strong id="about-count">—</strong> entrées lexicales et <strong id="about-audio-count">—</strong> enregistrements audio de référence.</p>
+        <p class="setting-info"><span>SoninkeGPT est un projet communautaire dédié à la préservation et à la transmission du soninké.</span> <span>La bibliothèque réunit</span> <strong id="about-count">—</strong> <span>mots et expressions.</span> <span>Elle propose aussi</span> <strong id="about-audio-count">—</strong> <span>enregistrements audio authentiques.</span></p>
       </div>
       <!-- Les ressources internes et la provenance ne sont pas exposées dans l'interface publique. -->
     </div>
