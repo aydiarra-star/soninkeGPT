@@ -4172,7 +4172,7 @@ function buildEnglishLocalFallback(query) {
     .map((value) => String(value || "").trim()).filter(Boolean);
   const matches = state.entries.filter((entry) => {
     const status = String(entry.statut || "").toLocaleLowerCase("en");
-    if (!/valide_par_referent|validated|approved|confirmed/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
+    if (!/valide_par_referent_linguistique/.test(status) || /non_valide|invalide|candidate|pending|review|verify|clarif|draft|refus|rejete/.test(status)) return false;
     const englishForms = [
       ...splitValues(entry.english),
       ...splitValues(entry.anglais),
@@ -4233,6 +4233,14 @@ async function generateConversationResponse(message, conversation) {
     if (confirmedEnglishMatch) return confirmedEnglishMatch;
     return "*No confirmed English–Soninke dictionary entry is available for this word. I will not infer a translation from a French gloss, a similar-looking form, or an unverified example. The English gloss must be checked by a competent Soninke speaker first.*";
   }
+  // Les salutations reconnues et les recherches exactes d'un mot soninké déjà
+  // présent dans le lexique restent locales : ne pas déléguer ces requêtes au LLM.
+  const localFrenchQuery = String(message || "").trim();
+  const isDirectLocalGreeting = /^(bonjour|bonsoir|salut|hello|hi|hey|coucou|merci|nawari|nawaari)[!.?\\s]*$/i.test(localFrenchQuery);
+  const localSoninkeKey = normalizeWord(localFrenchQuery);
+  const isExactLocalSoninkeHeadword = Boolean(localSoninkeKey) && !/\\s/.test(localSoninkeKey) &&
+    state.entries.some((entry) => normalizeWord(entry.soninke || "") === localSoninkeKey);
+  if (responseLanguage !== "en" && (isDirectLocalGreeting || isExactLocalSoninkeHeadword)) return localResponse;
   if (!shouldUseConversationalApi(message) && responseLanguage !== "en") return localResponse;
 
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
