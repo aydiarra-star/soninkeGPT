@@ -2992,7 +2992,7 @@ function generateResponse(message) {
       }
     }
     if (!exactExpressions.length && pendingExactSamples.length) {
-      return "Cette correspondance d’exemple est à vérifier avec le référent avant toute traduction.\n\n" + levelNote();
+      return "Cette correspondance reste à confirmer avant toute traduction.\n\n" + levelNote();
     }
     if (exactExpressions.length) {
       let out = "**Traduction**\n";
