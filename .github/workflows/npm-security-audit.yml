@@ -1,0 +1,60 @@
+name: npm dependency security audit
+
+on:
+  pull_request:
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/npm-security-audit.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-security-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+      - name: Install the exact audited lockfile
+        run: npm ci
+      - name: Require zero npm vulnerabilities and preserve JSON report
+        run: npm audit --audit-level=low --json > npm-audit-report.json
+      - name: Run i18n regression tests
+        run: npm test
+      - name: Run application, linguistic, audio and grammar unit tests
+        run: npm run test:unit
+      - name: Run mobile browser interaction smoke tests
+        timeout-minutes: 8
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install chromium
+          python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/mobile-smoke.test.cjs
+          node tests/academy.browser.test.cjs
+          node tests/an-dutu-restore-browser.test.cjs
+      - name: Preserve tested dependency lockfile and audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-security-validation
+          path: |
+            package.json
+            package-lock.json
+            npm-audit-report.json
+          if-no-files-found: error
+          retention-days: 14
