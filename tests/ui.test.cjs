@@ -107,6 +107,16 @@ assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveauté
 assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
+assert(academyJs.includes("Lire les mots confirmés et reconnaître leurs variantes documentées"),
+  "Les objectifs de lecture doivent rester liés aux formes confirmées et aux variantes documentées.");
+assert(academyJs.includes("Découvrir les expressions dont le sens est confirmé"),
+  "L’Académie ne doit enseigner comme acquis que les expressions au sens confirmé.");
+assert(academyPracticeJs.includes("Chaque forme non ambiguë retenue pour cette leçon donne lieu à deux exercices"),
+  "Les exercices doivent préciser qu’ils portent sur des formes non ambiguës.");
+assert(js.includes("pendingExactSamples"),
+  "Une correspondance d’exemple candidate ne doit pas être présentée comme une traduction exacte confirmée.");
+assert(js.includes("Prononciation validée · sens à confirmer"),
+  "La validation de la prononciation ne doit pas être confondue avec la validation du sens.");
 assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),
   'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
@@ -410,6 +420,7 @@ assert(initBlock.indexOf('initEvents();') < initBlock.indexOf('loadConversations
 
 // 7. Régressions d'ouverture de l'Académie et de disponibilité du chargement.
 const academyJs = fs.readFileSync('academy.js', 'utf8');
+const academyPracticeJs = fs.readFileSync('academy-practice.js', 'utf8');
 assert.match(academyJs, /button\.addEventListener\(["']click["']/,
   'Le bouton Académie doit recevoir directement son gestionnaire de clic');
 
