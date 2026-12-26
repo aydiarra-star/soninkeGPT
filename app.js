@@ -3395,6 +3395,44 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
 }
 
 // ── Rendu Markdown + boutons audio de référence ──
+// Ajoute les commandes d'écoute aux formes soninkées écrites directement dans une réponse,
+// même lorsque le générateur n'a pas émis de marqueur {{pair:...}} ou {{audio:...}}.
+function decorateInlineSoninkeAudio(sourceText) {
+  const saved = [];
+  const buttons = [];
+  let source = String(sourceText || "").replace(/\{\{(?:pair|audio):[^}]+\}\}/g, (match) => {
+    const marker = "@@SONINKE_AUDIO_BLOCK_" + saved.length + "@@";
+    saved.push(match);
+    return marker;
+  });
+  const stop = new Set(["avec","dans","pour","sans","sous","sur","chez","entre","vers","mais","donc","car","que","qui","quoi","dont","elle","elles","nous","vous","leur","leurs","mon","ton","son","notre","votre","mes","tes","ses","les","des","une","aux","est","sont","être","avoir","fait","faire","mot","mots","sens","comme","plus","très","bien","non","oui","pas","par","tout","tous","cette","ces","cela","ceci","ainsi","alors","quand","comment","pourquoi"]);
+  const pattern = /[A-Za-zÀ-ÿŋñɲ'’-]+/g;
+  source = source.split(/(\r?\n)/).map((line) => {
+    if (!line || /^\s*```/.test(line)) return line;
+    const tokens = [...line.matchAll(pattern)];
+    const matches = [];
+    for (const token of tokens) {
+      const word = token[0];
+      if (word.length < 3 || stop.has(normalizeAudioKey(word)) || !findAudioInfo(word)) continue;
+      matches.push({start: token.index, end: token.index + word.length, text: word});
+    }
+    const explicit = /(?:soninké|soninke|forme|mot)\s*[:«"“]/i.test(line) || matches.some(({start,end}) => /[«"“']\s*$/.test(line.slice(0,start)) && /^\s*[»"”']/.test(line.slice(end)));
+    if (matches.length < 2 && !explicit && !(matches.length === 1 && line.trim().replace(/^[^A-Za-zÀ-ÿŋñɲ]+|[^A-Za-zÀ-ÿŋñɲ]+$/g, "") === matches[0]?.text)) return line;
+    let out = line;
+    for (const match of matches.reverse()) {
+      const safe = esc(match.text);
+      const label = esc("Écouter « " + match.text + " » avec la voix de référence");
+      const button = '<button type="button" class="audio-play-btn audio-inline-btn" data-audio-word="' + safe + '" title="' + label + '" aria-label="' + label + '">' + ICONS.speaker + '</button>';
+      const marker = "@@SONINKE_AUDIO_BUTTON_" + buttons.length + "@@";
+      buttons.push(button);
+      out = out.slice(0, match.end) + marker + out.slice(match.end);
+    }
+    return out;
+  }).join("");
+  source = source.replace(/@@SONINKE_AUDIO_BLOCK_(\d+)@@/g, (_, index) => saved[Number(index)] || "");
+  return {text: source, buttons};
+}
+
 function renderMarkdown(text) {
   // L'interface privilégie l'apprentissage : les métadonnées internes ne sont
   // pas répétées dans chaque réponse. Les contrôles de fiabilité restent côté moteur.
@@ -3406,7 +3444,9 @@ function renderMarkdown(text) {
     /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
     (_, snk, fr) => `{{pair:${snk.trim()}|${fr.trim()}|phrase}}`
   );
-  let html = esc(prepared);
+  const inlineAudio = decorateInlineSoninkeAudio(prepared);
+  let html = esc(inlineAudio.text);
+  html = html.replace(/@@SONINKE_AUDIO_BUTTON_(\d+)@@/g, (_, index) => inlineAudio.buttons[Number(index)] || "");
   html = html.replace(/\{\{pair:([^|}]+)\|([^|}]*)\|?([^|}]*)\}\}/g,
     (_, snk, fr, type) => renderSoninkePair(snk, fr, (type || "").trim())
   );
