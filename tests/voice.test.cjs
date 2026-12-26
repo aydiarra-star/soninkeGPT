@@ -220,16 +220,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(draftedDefinitionContext.includes("Définition (redigee_a_valider): Partir, quitter un lieu pour aller ailleurs."),
     "La définition réelle SNK-LEX-0001 doit transmettre le statut redigee_a_valider");
   const draftedDefinitionBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0001'))");
-  assert(draftedDefinitionBullet.includes("glose à vérifier"),
+  assert(draftedDefinitionBullet.includes("sens à confirmer"),
     "Une définition rédigée à valider ne doit pas être présentée comme une glose confirmée");
   const validatedDerivedBullet = evaluate("formatEntryBullet(state.entries.find(entry => entry.id === 'SNK-LEX-0965'))");
-  assert(!validatedDerivedBullet.includes("glose à vérifier"),
+  assert(!validatedDerivedBullet.includes("sens à confirmer"),
     "Le statut forme_derivee_du_verbe ne doit pas être confondu avec une définition non validée");
   assert.equal(evaluate("lookupPhrasebook('comment allez-vous').length > 0 && lookupPhrasebook('comment allez-vous').every(phrase => isPhrasebookPending(phrase))"), true,
     "La formule « comment allez-vous » issue d'une source externe doit rester candidate après le rappel du phrasebook");
   const externalPhraseResponse = evaluate("formatRichTermResponse('comment allez-vous', { exact: [], starts: [], contains: [] }, lookupPhrasebook('comment allez-vous'), 'auto')");
-  assert(externalPhraseResponse.includes("à vérifier avec le référent"),
-    "Une expression candidate ne doit pas être présentée comme une traduction confirmée dans la réponse");
+  const pendingPhraseForms = evaluate("lookupPhrasebook('comment allez-vous').map(phrase => phrase.snk)");
+  assert(pendingPhraseForms.every((form) => !externalPhraseResponse.includes(form)),
+    "Une expression candidate doit rester absente des traductions ordinaires tant qu’elle n’est pas confirmée.");
   const homographicVariantContext = evaluate("buildLocalCorpusContext('bogu').context");
   assert(homographicVariantContext.includes("Soninké: bugu | Français: sortir"),
     "La variante partagée « bogu » doit retrouver l'entrée bugu");
