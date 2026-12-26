@@ -106,7 +106,7 @@ const dictModal = extractElementById(html, 'dictionary-modal');
 assert(dictModal && dictModal.includes('Écouter la voix de référence'), 'Lexique Audio doit contenir « Écouter la voix de référence »');
 assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveautés'),
   'Le dictionnaire doit ouvrir un onglet Nouveautés pour les dernières entrées');
-assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
+assert(dictModal.includes('data-dir="review"') && dictModal.includes('Comparer les sens'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
 assert(academyJs.includes("Lire les mots confirmés et reconnaître leurs variantes documentées"),
