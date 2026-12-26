@@ -5,6 +5,8 @@ const assert = require('node:assert/strict');
 const html = fs.readFileSync('index.html', 'utf8');
 const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
+const academyJs = fs.readFileSync('academy.js', 'utf8');
+const anDutuJs = fs.readFileSync('an-dutu.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -104,16 +106,16 @@ const dictModal = extractElementById(html, 'dictionary-modal');
 assert(dictModal && dictModal.includes('Écouter la voix de référence'), 'Lexique Audio doit contenir « Écouter la voix de référence »');
 assert(dictModal.includes('data-dir="recent"') && dictModal.includes('Nouveautés'),
   'Le dictionnaire doit ouvrir un onglet Nouveautés pour les dernières entrées');
-assert(dictModal.includes('data-dir="review"') && dictModal.includes('À arbitrer'),
+assert(dictModal.includes('data-dir="review"') && dictModal.includes('Comparer les sens'),
   'Le dictionnaire doit proposer un onglet séparé pour les 293 collisions à arbitrer');
 const dictionaryRenderer = js.slice(js.indexOf('function renderDictResults'), js.indexOf('// ── Sidebar Toggle'));
-assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),
+assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Sens proposé B'),
   'Le rendu À arbitrer doit afficher les deux gloses sans fusion automatique');
 assert(dictionaryRenderer.includes('state.referenceCorpusRecords'),
   'Le dictionnaire doit afficher aussi les proverbes, expressions et entrées du corpus de référence');
 assert(dictionaryRenderer.includes('dictDirection === "recent"'),
   'Le filtre Nouveautés doit isoler les lots récemment intégrés');
-assert(dictionaryRenderer.includes('Traduction non fournie'),
+assert(dictionaryRenderer.includes('Sens non renseigné pour le moment'),
   'Les expressions sans glose doivent rester visibles sans traduction inventée');
 assert(dictModal.includes('Apprenez la langue') && dictModal.includes('Écoutez la prononciation authentique'), 'Lexique Audio doit regrouper apprentissage et écoute authentique');
 assert(dictModal.includes('Apprends-moi 5 mots'), 'Lexique Audio doit inclure les modules de vocabulaire');
@@ -215,7 +217,35 @@ const sandbox = {
   fetch: async () => ({ ok: false, text: async () => '' }),
 };
 vm.createContext(sandbox);
+
 vm.runInContext(js, sandbox);
+const simpleCard = vm.runInContext(
+  "renderMarkdown(" + JSON.stringify("### Signification\nUne explication simple.\n\n+ Premier exemple\n* Deuxième exemple") + ")",
+  sandbox
+);
+assert.match(simpleCard, /assistant-learning-card/,
+  "Chaque réponse doit être enveloppée dans une carte pédagogique commune.");
+assert.match(simpleCard, /lesson-section-title/,
+  "Les titres Markdown doivent devenir des titres visuels, jamais rester bruts.");
+assert.doesNotMatch(simpleCard, /###|^\s*[+*]\s/m,
+  "Les marqueurs de titres et de listes ne doivent jamais apparaître dans la réponse.");
+const tableCard = vm.runInContext(
+  "renderMarkdown(" + JSON.stringify("### Détails\n\n| Élément | Forme | Sens |\n|--------|-------|------|\n| Verbe | xaji | malade |") + ")",
+  sandbox
+);
+assert.match(tableCard, /response-table-cards/,
+  "Les tableaux doivent devenir des cartes lisibles sur mobile.");
+assert.match(tableCard, /response-table-field/,
+  "Chaque cellule doit être présentée comme un champ lisible.");
+assert.doesNotMatch(tableCard, /\|[-| ]{3,}\|/,
+  "Les séparateurs de tableaux Markdown ne doivent jamais apparaître.");
+assert(css.includes(".assistant-learning-card") && css.includes(".response-table-card"),
+  "La charte pédagogique commune et les cartes de tableau doivent être stylées.");
+assert(!academyJs.includes("Audio à vérifier"),
+  "L’Académie ne doit pas exposer les statuts techniques de validation audio.");
+assert(!anDutuJs.includes("\${escapeHtml(article.status)}"),
+  "An Dutu ne doit pas exposer les statuts éditoriaux internes des articles.");
+
 vm.runInContext(`
   state.entries = [
     { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
