@@ -2750,6 +2750,14 @@ a,
   font-size: 12px;
   line-height: 1;
 }
+.response-language-control::after {
+  content: "▾";
+  display: inline-block;
+  color: var(--text-muted);
+  font-size: 10px;
+  line-height: 1;
+  pointer-events: none;
+}
 .response-language-visible {
   font-size: 12px;
   font-weight: 700;
