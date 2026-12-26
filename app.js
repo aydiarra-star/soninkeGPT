@@ -420,7 +420,8 @@ function attestationOf(form) {
   if (confirmedPhrase) {
     // La validation humaine est strictement limitée à la phrase explicitement confirmée.
     // Les autres notes « fournie par le référent » ne valent pas validation globale.
-    const phraseLevel = normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
+    const phraseLevel = /confirmée par le référent le 2026-12-26/i.test(String(confirmedPhrase.note || "")) ||
+      normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
       ? "referent"
       : "corpus";
     return { level: phraseLevel, ...ATTESTATION[phraseLevel], phrase: confirmedPhrase, audio: findAudioInfo(form) };
