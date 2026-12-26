@@ -114,6 +114,50 @@ const assert = require("node:assert/strict");
     await page.locator("#message-input").fill("test tactile");
     assert.equal(await page.locator("#message-input").inputValue(), "test tactile");
 
+    // Render a real SoninkeGPT lesson card in the mobile viewport and verify
+    // the French/soninke pair, clean headings and absence of horizontal overflow.
+    const lessonCardMetrics = await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.className = "message-text";
+      fixture.style.cssText = "position:fixed;inset:0 auto auto 0;width:100vw;max-width:100vw;z-index:99999;background:transparent;";
+      fixture.innerHTML = renderMarkdown([
+        "## Leçon 1 : Exprimer son intention",
+        "",
+        "🇸🇳 N ga moula na Soninkanxannen xara",
+        "🔊 Écouter la prononciation",
+        "🇫🇷 Je veux apprendre la langue soninké.",
+        "",
+        "## 📖 Comprendre la phrase",
+        "Une phrase fournie et confirmée par le référent.",
+        "",
+        "## 🎯 S’entraîner",
+        "Répète la phrase."
+      ].join("\\n"));
+      document.body.appendChild(fixture);
+      const card = fixture.querySelector(".lesson-card");
+      const rect = card?.getBoundingClientRect();
+      const pair = card?.querySelector(".soninke-pair");
+      const metrics = {
+        exists: Boolean(card),
+        title: card?.querySelector(".lesson-card-title")?.textContent.trim() || "",
+        rawMarkdown: card?.textContent.includes("##") || false,
+        soninke: pair?.querySelector(".pair-snk")?.textContent.trim() || "",
+        french: pair?.querySelector(".pair-fr")?.textContent.trim() || "",
+        cardWidth: rect?.width || 0,
+        viewportWidth: window.innerWidth,
+        documentWidth: document.documentElement.scrollWidth
+      };
+      fixture.remove();
+      return metrics;
+    });
+    assert.equal(lessonCardMetrics.exists, true, "A lesson response must render as a pedagogical card");
+    assert.match(lessonCardMetrics.title, /Leçon 1 : Exprimer son intention/);
+    assert.equal(lessonCardMetrics.rawMarkdown, false, "Markdown heading markers must never be visible");
+    assert.match(lessonCardMetrics.soninke, /N ga moula na Soninkanxannen xara/);
+    assert.match(lessonCardMetrics.french, /Je veux apprendre la langue soninké/);
+    assert(lessonCardMetrics.cardWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must fit the mobile viewport");
+    assert(lessonCardMetrics.documentWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must not introduce horizontal page overflow");
+
     // Focused mobile controls must not trigger iOS Safari's automatic page zoom.
     const mobileFrame = await page.evaluate(() => ({
       viewportScale: window.visualViewport?.scale ?? 1,
