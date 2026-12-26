@@ -367,3 +367,64 @@ Ces deux groupes contiennent notamment les formes de ciel et de météo, les exp
 - Les mots sans glose connue restent présents avec le statut « sens à retrouver » ; aucune entrée n'est supprimée parce qu'elle est incertaine.
 - Les graphies exactes, capitales, accents, ñ, ŋ, traits d'union et espaces internes sont préservés.
 - Toute correction ultérieure doit être additive : ajouter une note de correction et conserver la forme source antérieure.
+
+
+## T. Compléments retrouvés — cultures, décrue, cueillette et poissons
+
+Ajout documentaire du 26 décembre 2026. Ces éléments complètent les sections précédentes sans remplacer ni normaliser les formes déjà inscrites.
+
+### T1. Cultures, vivres et plantes cultivées — lexique secondaire
+
+Le site « Le vocabulaire - Soninké — structure et corpus » présente les formes suivantes, avec des indications de provenance (« locuteur », SIL 2016, glossaire). Elles ne constituent pas toutes une attestation propre au Gajaaga/Bakel :
+
+- `basalle` = oignon ; `jaba` = oignon. Formes distinctes, relation de variante non établie.
+- `jaxataɲɲe` = gombo.
+- `makka` = maïs ; `maka` = maïs. La source les relie comme variantes, mais conserver les deux graphies.
+- `maro` = riz ; `maaro` = riz. La source les relie comme variantes, mais conserver les deux graphies.
+- `molle` = haricot ; `mollo` = haricot. Ne pas fusionner automatiquement avec `mollé` (niébé) rapporté par l'utilisateur ni avec `molle` de Chastanet qui désigne les feuilles de niébé en saison sèche : noter les homographies et les sources distinctes.
+- `saabali` = moringa ; `sahe` = moringa ; `saayisaayi` = moringa. Ne pas créer de relation de variante entre ces formes sans vérification.
+- `sangume` = oseille ; `Sangumme` = forme avec capitale telle que présentée par la source ; `sangunme` = oseille. Graphies à conserver séparément.
+- `tiga` = arachide.
+- `yille` = mil ; `Yiile` = forme avec capitale telle que présentée dans la source. Conserver les deux graphies, vérifier la relation exacte.
+
+### T2. Vocabulaire de la décrue et des travaux du champ — source communautaire Gajaaga
+
+L'article communautaire « Les cultures de décrue ou “Folo” dans la région Soninke du Gajaaga » donne un lexique explicite :
+
+- `Foolo` ou `Dunde` = champ de décrue. Garder les deux formes et la majuscule de la source ; ne pas assimiler sans preuve à toutes les autres occurrences de `dunde` du dossier hydrologique.
+- `Bologanxore` = embarcadère de Bakel.
+- `Diatiande` = défrichage et enlèvement des mauvaises herbes.
+
+L'article décrit aussi les cultures de décrue : patates douces, citrouilles, melons, maïs et haricots, ainsi que l'utilisation des résidus de tiges et feuilles pour l'alimentation animale. Les noms français des cultures sont conservés comme contexte descriptif ; ils ne prouvent pas à eux seuls les formes soninkées exactes. La source mentionne `Dere` pour le couscous, à conserver comme forme rapportée par l'article, sans normalisation.
+
+### T3. Noms de poissons supplémentaires — source communautaire Gajaaga
+
+La même source énumère `Seba`, `Bapore`, `Xooxa`, `Kerlegne` comme noms de poissons soninkés. Ajouter les formes exactes `Seba`, `Bapore`, `Xooxa` sans les fusionner automatiquement avec les formes déjà présentes :
+- `Seba` ne doit pas être fusionné avec `Seeba`.
+- `Bapore` ne doit pas être fusionné avec `Bappoore`.
+- `Xooxa` ne doit pas être fusionné avec `Xoxa`.
+
+La source cite aussi `Kerlegne`, déjà présent dans la liste de pistes antérieures : conserver la nouvelle attestation communautaire comme provenance supplémentaire, sans lui attribuer une identification zoologique non donnée.
+
+### T4. Fonio sauvage et cueillette — Gajaaga et Gidimaxa à distinguer
+
+Dans son étude sur la cueillette, Monique Chastanet rapporte :
+- `jaaji n daare` = nom des lieux où pousse et se reproduit le fonio sauvage au Gajaaga.
+- `jaaji n dewure` = forme relevée au Gidimaxa ; la conserver dans une provenance régionale distincte, sans l'attribuer au Gajaaga.
+- `xina` = ver mentionné dans le récit de recherche des lieux de pousse du fonio sauvage ; conserver ce terme dans le vocabulaire ethnobiologique associé, sans l'ajouter à la liste des noms d'arbres ou de cultures.
+
+### T5. Variétés de maïs et expressions de couleur — source ethnobotanique
+
+Dans « Plantes et paysages d'Afrique », Chastanet rapporte pour le Gajaaga `makka` et `sata makka`, associés respectivement à du maïs « jaune » et du maïs « blanc ». Le même passage cite, chez Jaahunu, Po, `koytane` et `salaba` sans traduction. Il rapporte également les expressions `ceero fate` (« peau de perroquet ») et `dere xayen xawora` (« semblable à une feuille fraîche ») pour des nuances de vert dans le pays soninké et d'autres régions sahéliennes.
+
+Conserver :
+- `makka` et `sata makka` comme noms/expressions rapportés pour des types de maïs au Gajaaga ;
+- `koytane` et `salaba` comme formes citées sans glose dans une autre source/région ;
+- `ceero fate` et `dere xayen xawora` comme expressions de couleur, pas comme noms de plantes.
+
+### T6. Statut et précautions
+
+- Les données du lexique en ligne sont des données secondaires et leurs mentions de locuteur/SIL ne valent pas validation indépendante de chaque entrée.
+- L'article sur le Folo est une source communautaire régionale ; il est utile pour les usages et les formes explicitement données, mais doit rester identifié comme tel.
+- Les formes de poissons ne reçoivent aucune espèce scientifique tant qu'une identification indépendante n'est pas documentée.
+- Toute forme ressemblant à une entrée existante reste distincte jusqu'à preuve explicite de variante ou d'identité.
