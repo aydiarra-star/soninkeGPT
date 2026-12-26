@@ -132,7 +132,7 @@ const assert = require("node:assert/strict");
         "",
         "## 🎯 S’entraîner",
         "Répète la phrase."
-      ].join("\\n"));
+      ].join("\n"));
       document.body.appendChild(fixture);
       const card = fixture.querySelector(".lesson-card");
       const rect = card?.getBoundingClientRect();
