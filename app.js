@@ -2610,7 +2610,7 @@ function formatEntryBullet(e, includeExample = false) {
   let out = soninkeBlock(e.soninke, parts.filter(Boolean).join(" · "));
   if (e.variantes) out += `Variantes attestées : ${e.variantes}\n\n`;
   if (e.definition) {
-    const garde = /a_clarifier|redigee_a_valider/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : "";
+    const garde = /a_clarifier|redigee_a_valider/i.test(e.definitionStatut || "") ? " (sens à confirmer)" : "";
     out += `Définition : ${e.definition}${garde}\n\n`;
   }
 
@@ -2796,27 +2796,27 @@ function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
 
 function unknownAnswer(term) {
   const level = currentLevel();
-  const similar = findSimilarEntries(term, 5).filter((e) => !isExcludedForm(e.soninke));
-  let out = "Je ne trouve pas cette forme dans le corpus soninké vérifié. Je ne l'invente pas.\n\n";
+  const similar = findSimilarEntries(term, 5).filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
+  let out = "Je ne trouve pas encore de traduction fiable pour « ${term} ». Je préfère ne pas proposer une forme incertaine.\n\n";
   if (similar.length > 0) {
-    out += `**Formes les plus proches dans le lexique**\n`;
+    out += `**Mots proches**\n`;
     for (const e of similar.slice(0, level.maxEntries)) out += formatEntryBullet(e, level !== "debutant");
   } else {
-    out += "**Expressions attestées à réutiliser**\n";
+    out += "**Expressions utiles**\n";
     out += soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression");
     out += soninkeBlock("Toora nta", "Tout va bien.", "expression");
     out += soninkeBlock("Nawari", "Merci.", "mot");
   }
-  out += "Précisez le mot, l'orthographe approximative ou le thème (famille, corps, nombres, verbes) : je chercherai dans les entrées attestées.\n\n";
+  out += "Essayez une autre orthographe ou précisez le contexte pour affiner la réponse.\n\n";
   out += levelNote();
   return out;
 }
 
 function formatRichTermResponse(term, lk, pb, direction) {
   const level = currentLevel();
-  const exact = lk.exact.filter((e) => !isExcludedForm(e.soninke));
-  const starts = lk.starts.filter((e) => !isExcludedForm(e.soninke));
-  const contains = lk.contains.filter((e) => !isExcludedForm(e.soninke));
+  const exact = lk.exact.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
+  const starts = lk.starts.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
+  const contains = lk.contains.filter((e) => !isExcludedForm(e.soninke) && !isEntryPending(e));
   const results = [...exact];
   const seen = new Set(results.map((e) => e.id));
   for (const e of [...starts, ...contains]) {
@@ -2825,7 +2825,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
     seen.add(e.id);
     if (results.length >= level.maxEntries) break;
   }
-  const visiblePb = pb.filter((p) => !isExcludedForm(p.snk));
+  const visiblePb = pb.filter((p) => !isExcludedForm(p.snk) && !isPhrasebookPending(p));
   // Pour la forme principale, préférer une relation confirmée lorsqu'elle existe.
   const heroPhrase = visiblePb.find((phrase) => !isPhrasebookPending(phrase)) || visiblePb[0] || null;
   const heroEntry = exact.find((entry) => !isEntryPending(entry)) ||
@@ -2849,22 +2849,22 @@ function formatRichTermResponse(term, lk, pb, direction) {
   }
 
   if (visiblePb.length > 1) {
-    response += "**Autres expressions du répertoire local**\n";
+    response += "**Expressions proches**\n";
     for (const phrase of visiblePb.filter((item) => item !== heroPhrase).slice(0, level.maxEntries)) {
       response += formatPhrasebookBullet(phrase);
     }
   }
 
   if (results.length > 0) {
-    response += `**Entrées du lexique (${results.length})**\n`;
+    response += `**Mots associés (${results.length})**\n`;
     for (const e of results.slice(0, level.maxEntries)) {
       response += formatEntryBullet(e, level !== "debutant" && results.length <= 3);
     }
   }
 
-  const samples = findMatchingSamples([term]);
+  const samples = findMatchingSamples([term]).filter((sample) => !isSamplePending(sample));
   if (samples.length > 0) {
-    response += "**Exemples de phrases attestées**\n";
+    response += "**Exemples d'utilisation**\n";
     for (const s of samples.slice(0, level.maxSamples)) {
       response += formatSampleBlock(s);
     }
@@ -2948,14 +2948,14 @@ function generateResponse(message) {
       }
     }
     if (exactExpressions.length) {
-      let out = "**Expression correspondante dans le corpus SoninkeGPT**\n";
+      let out = "**Traduction**\n";
       for (const item of exactExpressions.slice(0, 5)) {
         const label = item.pending
-          ? `${item.fr} · correspondance à vérifier avec le référent`
+          ? `${item.fr} · sens à confirmer`
           : item.fr;
         out += soninkeBlock(item.snk, label, "expression");
       }
-      out += `La correspondance complète est prioritaire sur les mots isolés.\n\n${levelNote()}`;
+      out += `L’expression complète est prioritaire sur les mots isolés.\n\n${levelNote()}`;
       return out;
     }
   }
@@ -3344,19 +3344,63 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
   <div class="pair-fr">${safeFr}</div>
-  <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span>${partialHtml}</div>
+  <div class="pair-foot">${att.level === "review" ? '<span class="pair-badge is-review">Sens à confirmer</span>' : ""}${partialHtml}</div>
 </div>`;
 }
 
 // ── Rendu Markdown + boutons audio de référence ──
+function renderMarkdownTableCards(source) {
+  const lines = String(source || "").split(/\r?\n/);
+  const cards = [];
+  const output = [];
+  const parseCells = (line) => line.trim().replace(/^\|/, "").replace(/\|$/, "")
+    .split("|").map((cell) => cell.trim());
+  const isSeparator = (line) => {
+    const cells = parseCells(line);
+    return cells.length > 1 && cells.every((cell) => /^:?-{3,}:?$/.test(cell));
+  };
+  for (let index = 0; index < lines.length; index += 1) {
+    if (lines[index].trim().startsWith("|") && index + 1 < lines.length && isSeparator(lines[index + 1])) {
+      const headers = parseCells(lines[index]);
+      const rows = [];
+      index += 2;
+      while (index < lines.length && lines[index].trim().startsWith("|")) {
+        rows.push(parseCells(lines[index]));
+        index += 1;
+      }
+      index -= 1;
+      const cardHtml = rows.map((row) => {
+        const fields = headers.map((header, cellIndex) => {
+          const value = row[cellIndex] || "";
+          if (!value) return "";
+          const label = header || "Détail " + (cellIndex + 1);
+          return '<div class="response-table-field"><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>';
+        }).join("");
+        return '<article class="response-table-card" role="listitem"><dl>' + fields + '</dl></article>';
+      }).join("");
+      const token = "__SONINKE_TABLE_CARD_" + cards.length + "__";
+      cards.push('<section class="response-table-cards" role="list" aria-label="Détails">' + cardHtml + '</section>');
+      output.push(token);
+      continue;
+    }
+    output.push(lines[index]);
+  }
+  return { source: output.join("\n"), cards };
+}
+
+// Rendu pédagogique commun : cartes, tableaux lisibles et Markdown invisible.
 function renderMarkdown(text) {
-  const source = String(text || "");
-  const isLesson = /^(?:#{1,6}\s*)?Leçon\s+\d+\s*:/im.test(source.trim());
-  const prepared = source.replace(
+  const source = String(text || "").replace(/;{2,}/g, "").replace(/\+\*/g, "");
+  const tableResult = renderMarkdownTableCards(source);
+  const isLesson = /^(?:#{1,6}\s*)?Leçon\s+\d+\s*:/im.test(tableResult.source.trim());
+  const prepared = tableResult.source.replace(
     /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
-    (_, snk, fr) => `{{pair:${snk.trim()}|${fr.trim()}|phrase}}`
+    (_, snk, fr) => "{{pair:" + snk.trim() + "|" + fr.trim() + "|phrase}}"
   );
   let html = esc(prepared);
+  tableResult.cards.forEach((card, index) => {
+    html = html.replace("__SONINKE_TABLE_CARD_" + index + "__", card);
+  });
   html = html.replace(/\{\{pair:([^|}]+)\|([^|}]*)\|?([^|}]*)\}\}/g,
     (_, snk, fr, type) => renderSoninkePair(snk, fr, (type || "").trim())
   );
@@ -3365,12 +3409,14 @@ function renderMarkdown(text) {
     const safeWord = esc(word);
     const hasReferenceAudio = !!findAudioInfo(word);
     const title = esc(hasReferenceAudio
-      ? `Écouter « ${word} » avec la voix de référence`
-      : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`);
-    return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${safeWord}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
+      ? "Écouter « " + word + " » avec la voix de référence"
+      : "Aucun enregistrement de référence pour « " + word + " » : aucun substitut synthétique n'est utilisé");
+    return '<button type="button" class="audio-play-btn' + (hasReferenceAudio ? "" : " audio-unavailable") +
+      '" data-audio-word="' + safeWord + '" title="' + title + '" aria-label="' + title + '">' +
+      ICONS.speaker + '<span>' + (hasReferenceAudio ? "Écouter" : "Audio à venir") + "</span></button>";
   });
   html = html.replace(/\x60\x60\x60(\w*)\n([\s\S]*?)\x60\x60\x60/g, (_, lang, code) =>
-    `<pre><code class="language-${lang}">${code.trim()}</code></pre>`
+    '<pre><code class="language-' + lang + '">' + code.trim() + "</code></pre>"
   );
   html = html.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
   html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
@@ -3385,18 +3431,21 @@ function renderMarkdown(text) {
   html = html.replace(/(<\/h[34]>)(?=\r?\n)/g, "$1\n\n");
   html = html.replace(/^---$/gm, "<hr>");
   html = html.replace(/^  - (.+)$/gm, '<li class="sub-li">$1</li>');
-  html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
+  html = html.replace(/^(?:[-*+]|\d+[.)])[ \t]+(.+)$/gm, "<li>$1</li>");
   html = html.replace(/(?:<li(?:\s+class="sub-li")?>[\s\S]*?<\/li>\s*)+/g,
-    (match) => `<ul>${match.trim()}</ul>`);
+    (match) => "<ul>" + match.trim() + "</ul>");
   const rendered = html.split(/\n\n+/).map((block) => {
     block = block.trim();
     if (!block) return "";
+    const tableMatch = block.match(/^__SONINKE_TABLE_CARD_(\d+)__$/);
+    if (tableMatch) return tableResult.cards[Number(tableMatch[1])] || "";
     if (block.startsWith("<ul>") || block.startsWith("<ol>") || block.startsWith("<pre>")
       || block.startsWith("<h3 ") || block.startsWith("<h4 ")
       || block.startsWith('<div class="soninke-pair"') || block === "<hr>") return block;
-    return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+    return "<p>" + block.replace(/\n/g, "<br>") + "</p>";
   }).join("\n");
-  return isLesson ? `<article class="lesson-card" aria-label="Leçon de soninké">${rendered}</article>` : rendered;
+  const classes = "assistant-learning-card" + (isLesson ? " lesson-card" : "");
+  return '<article class="' + classes + '" aria-label="Réponse pédagogique">' + rendered + "</article>";
 }
 
 // ── Rendu de la conversation (avec actions audio toujours visibles sur mobile & desktop) ──
@@ -4757,7 +4806,7 @@ function renderDictResults() {
     .slice(0, dictDirection === "recent" && !query ? 100 : MAX_DISPLAY);
 
   if (!results.length) {
-    container.innerHTML = `<div class="dict-empty">Aucun résultat dans le corpus.</div>`;
+    container.innerHTML = `<div class="dict-empty">Aucun résultat pour cette recherche.</div>`;
     return;
   }
 
@@ -4777,8 +4826,8 @@ function renderDictResults() {
           <button type="button" class="audio-play-btn${audio ? "" : " audio-unavailable"}" data-audio-word="${esc(e.soninke)}" title="Écouter avec la voix de référence" aria-label="Écouter ${esc(e.soninke)}">${ICONS.speaker}</button>
           <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${esc(e.soninke)}" data-fav-fr="${esc(e.francais)}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="Ajouter ${esc(e.soninke)} aux favoris">${fav ? ICONS.starFilled : ICONS.star}</button>
         </div>
-        <div class="dict-translation">${e.translationMissing || !e.francais ? "Traduction non fournie" : esc(e.francais)}</div>
-        ${e.definition ? `<div class="dict-definition">${e.isReferenceRecord && e.referenceType === "proverbe" ? "Explication : " : ""}${esc(e.definition)}${/a_clarifier/i.test(e.definitionStatut || "") ? " (glose à vérifier)" : ""}</div>` : ""}
+        <div class="dict-translation">${e.translationMissing || !e.francais ? "Sens non renseigné pour le moment." : esc(e.francais)}</div>
+        ${e.definition ? `<div class="dict-definition">${e.isReferenceRecord && e.referenceType === "proverbe" ? "Explication : " : ""}${esc(e.definition)}${/a_clarifier/i.test(e.definitionStatut || "") ? " (sens à confirmer)" : ""}</div>` : ""}
         ${e.continuation ? `<div class="dict-definition">Suite transmise : ${esc(e.continuation)}</div>` : ""}
         ${e.isReferenceRecord && e.referenceType === "conjugaison" && e.referenceNotes ? `<div class="dict-definition">Temps : ${esc(e.referenceNotes)}</div>` : ""}
         ${e.isReferenceRecord && String(e.referenceType || "").startsWith("lexique-") && e.referenceNotes ? `<div class="dict-definition">Paradigme : ${esc(e.referenceNotes)}</div>` : ""}
