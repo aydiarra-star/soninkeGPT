@@ -8,13 +8,15 @@ from __future__ import annotations
 
 import os
 import json
+import threading
+import time
 import urllib.parse
 import urllib.request
 import urllib.error
 from io import BytesIO
 from typing import Literal, Optional
 
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from openai import OpenAI
 import psycopg
@@ -25,6 +27,28 @@ MAX_AUDIO_BYTES = int(os.getenv("MAX_AUDIO_BYTES", str(20 * 1024 * 1024)))
 MAX_CHAT_MESSAGE_CHARS = int(os.getenv("MAX_CHAT_MESSAGE_CHARS", "4000"))
 MAX_CHAT_HISTORY_MESSAGES = int(os.getenv("MAX_CHAT_HISTORY_MESSAGES", "20"))
 MAX_CORPUS_CONTEXT_CHARS = int(os.getenv("MAX_CORPUS_CONTEXT_CHARS", "12000"))
+CONTRIBUTION_RATE_LIMIT_MAX = max(1, int(os.getenv("CONTRIBUTION_RATE_LIMIT_MAX", "5")))
+CONTRIBUTION_RATE_LIMIT_WINDOW = max(60, int(os.getenv("CONTRIBUTION_RATE_LIMIT_WINDOW", "900")))
+_contribution_attempts: dict[str, list[float]] = {}
+_contribution_rate_lock = threading.Lock()
+
+def _allow_contribution_submission(client_key: str, now: float | None = None) -> bool:
+    """Small per-process abuse guard; no IP address is persisted."""
+    current = time.monotonic() if now is None else now
+    cutoff = current - CONTRIBUTION_RATE_LIMIT_WINDOW
+    with _contribution_rate_lock:
+        if len(_contribution_attempts) > 10000:
+            for key in list(_contribution_attempts)[:5000]:
+                if not _contribution_attempts[key] or _contribution_attempts[key][-1] <= cutoff:
+                    _contribution_attempts.pop(key, None)
+        attempts = [stamp for stamp in _contribution_attempts.get(client_key, []) if stamp > cutoff]
+        if len(attempts) >= CONTRIBUTION_RATE_LIMIT_MAX:
+            _contribution_attempts[client_key] = attempts
+            return False
+        attempts.append(current)
+        _contribution_attempts[client_key] = attempts
+        return True
+
 ALLOWED_ORIGINS = [
     origin.strip().rstrip("/")
     for origin in os.getenv(
@@ -89,11 +113,18 @@ def health_check():
 
 
 @app.post("/api/contributions", status_code=202)
-def submit_community_contribution(request: CommunityContributionRequest):
+def submit_community_contribution(request: CommunityContributionRequest, http_request: Request):
     """Store a community suggestion for human review; never modify the official corpus."""
     if request.website.strip():
         # Quietly accept bot submissions without persisting them.
         return {"accepted": True, "status": "received"}
+
+    client_key = http_request.client.host if http_request.client else "unknown"
+    if not _allow_contribution_submission(client_key):
+        raise HTTPException(
+            status_code=429,
+            detail="Trop de propositions envoyées. Réessayez un peu plus tard.",
+        )
 
     database_url = os.getenv("DATABASE_URL")
     if not database_url:
