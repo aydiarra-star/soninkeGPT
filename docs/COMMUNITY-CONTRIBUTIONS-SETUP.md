@@ -5,7 +5,7 @@ The community form sends proposals to the existing FastAPI service:
 - `POST /api/contributions`
 - Render service: `soninkegpt-voice-api`
 - PostgreSQL database: Neon project `soninkegpt-production`, database `soninkegpt`
-- Table: `public.community_contributions`
+- Table: `community.community_contributions`
 
 ## Database setup
 
@@ -19,12 +19,12 @@ The existing Render web service is reused; no additional service or paid databas
 
 The Render service must have:
 
-- `DATABASE_URL` pointing to the Neon `soninkegpt` database using the `soninkegpt_app` role.
+- `SONINKEGPT_CONTRIBUTIONS_DATABASE_URL` pointing to the Neon `soninkegpt` database using the restricted `soninkegpt_contrib_app` role.
 - `FRONTEND_ORIGINS` allowing the GitHub Pages origin `https://aydiarra-star.github.io`.
 
-Keep the connection string only in Render's Environment settings. Never put it in `voice-config.js`, `app.js`, HTML, or any public repository file. The browser calls the Render API; it never connects to Neon directly.
+Keep the connection string only in Render's Environment settings. The existing general-purpose `DATABASE_URL` is left untouched. Never put it in `voice-config.js`, `app.js`, HTML, or any public repository file. The browser calls the Render API; it never connects to Neon directly.
 
-The `DATABASE_URL` variable name is present on the Render service, but its value is intentionally not exposed during automated checks. Verify that it points to the Neon project above before enabling the endpoint in production.
+The dedicated `SONINKEGPT_CONTRIBUTIONS_DATABASE_URL` variable is saved on the Render service without triggering a deploy. Its value is intentionally never exposed in automated checks.
 
 ## Review and safety rules
 
