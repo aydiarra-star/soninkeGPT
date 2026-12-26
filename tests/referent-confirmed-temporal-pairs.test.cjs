@@ -44,7 +44,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert(!punctuatedDeclarative.includes('{{pair:Kumbene n goli|'), 'Ne pas réutiliser la première paire avec une virgule.');
 
 
-  for (const sentence of ['Le vieux est malade', "Les enfants sont à l'école", "Nous sommes à Dakar"]) {
+  for (const sentence of ['Le vieux est malade', "Les enfants sont à l'école", "Nous sommes à Dakar", "J'étais malade", "Ils étaient prêts"]) {
     const answer = evaluate('grammarAnswer(' + JSON.stringify(sentence) + ')');
     assert(/La phrase n'est pas composée/.test(answer), 'Une structure avec copule non confirmée doit être bloquée : ' + sentence);
     assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer), 'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);
