@@ -3376,7 +3376,7 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const safeAudioTitle = esc(audioTitle);
   // Lecteur natif visible uniquement lorsqu'un enregistrement exact existe pour la forme.
   // Les phrases sans WAV dédié conservent leur lecture segmentée actuelle.
-  const exactAudio = findAudioInfo(snk);
+  const exactAudio = type === "mot" && !/\\s/.test(snk) ? findAudioInfo(snk) : null;
   const audioSrc = typeof exactAudio?.url === "string" ? exactAudio.url.trim() : "";
   const safeAudioSrc = /^audio\/[\p{L}\p{N}._/-]+\.wav$/u.test(audioSrc) &&
     audioSrc.split("/").every((part) => part && part !== "." && part !== "..")
