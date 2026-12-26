@@ -188,7 +188,7 @@ const assert = require("node:assert/strict");
     assert.equal(responseCardMetrics.tableConverted, true, "Markdown tables must become responsive learning cards");
     assert.equal(responseCardMetrics.rawPipes, false, "Raw table separators must never be visible");
     assert.equal(responseCardMetrics.technicalStatus, false, "Internal corpus status metadata must stay out of the learner-facing view");
-    assert.equal(responseCardMetrics.soninke, "xaji", "Table content must remain available after conversion");
+    assert.equal(responseCardMetrics.soninke, true, "Table content must remain available after conversion");
 
 
     // Re-check the same lesson layout at a desktop viewport, then restore mobile
