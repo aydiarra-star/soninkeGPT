@@ -2793,3 +2793,15 @@ a,
     transform-origin: center;
   }
 }
+
+
+/* Le choix de langue appartient au menu latéral, sous Paramètres. */
+.sidebar-language-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 5px 12px 3px;
+}
+.sidebar-language-row .response-language-control {
+  flex: 0 0 auto;
+}
