@@ -3346,16 +3346,16 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
 // ── Rendu Markdown + boutons audio de référence ──
 function renderMarkdown(text) {
   const source = String(text || "");
-  const isLesson = /^(?:#{1,6}\\s*)?Leçon\\s+\\d+\\s*:/im.test(source.trim());
+  const isLesson = /^(?:#{1,6}\s*)?Leçon\s+\d+\s*:/im.test(source.trim());
   const prepared = source.replace(
-    /^🇸🇳[ \\t]*(.+?)[ \\t]*\\r?\\n(?:[ \\t]*🔊[^\\r\\n]*\\r?\\n)?[ \\t]*🇫🇷[ \\t]*(.+)$/gm,
+    /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
     (_, snk, fr) => `{{pair:${snk.trim()}|${fr.trim()}|phrase}}`
   );
   let html = esc(prepared);
-  html = html.replace(/\\{\\{pair:([^|}]+)\\|([^|}]*)\\|?([^|}]*)\\}\\}/g,
+  html = html.replace(/\{\{pair:([^|}]+)\|([^|}]*)\|?([^|}]*)\}\}/g,
     (_, snk, fr, type) => renderSoninkePair(snk, fr, (type || "").trim())
   );
-  html = html.replace(/\\{\\{audio:([^}]+)\\}\\}/g, (_, rawWord) => {
+  html = html.replace(/\{\{audio:([^}]+)\}\}/g, (_, rawWord) => {
     const word = rawWord.trim();
     const hasReferenceAudio = !!findAudioInfo(word);
     const title = hasReferenceAudio
@@ -3363,33 +3363,33 @@ function renderMarkdown(text) {
       : `Aucun enregistrement de référence pour « ${word} » : aucun substitut synthétique n'est utilisé`;
     return `<button type="button" class="audio-play-btn${hasReferenceAudio ? "" : " audio-unavailable"}" data-audio-word="${word}" title="${title}" aria-label="${title}">${ICONS.speaker}<span>${hasReferenceAudio ? "Écouter" : "Audio à venir"}</span></button>`;
   });
-  html = html.replace(/\x60\x60\x60(\\w*)\\n([\\s\\S]*?)\x60\x60\x60/g, (_, lang, code) =>
+  html = html.replace(/\x60\x60\x60(\w*)\n([\s\S]*?)\x60\x60\x60/g, (_, lang, code) =>
     `<pre><code class="language-${lang}">${code.trim()}</code></pre>`
   );
   html = html.replace(/\x60([^\x60]+)\x60/g, "<code>$1</code>");
-  html = html.replace(/\\*\\*(.+?)\\*\\*/g, "<strong>$1</strong>");
-  html = html.replace(/\\*(.+?)\\*/g, "<em>$1</em>");
-  html = html.replace(/\\[([^\\]]+)\\]\\(([^)]+)\\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  html = html.replace(/^(?:#{1,6}[ \\t]*)?(Leçon\\s+\\d+\\s*:\\s*.+)$/gim,
+  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  html = html.replace(/\*(.+?)\*/g, "<em>$1</em>");
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  html = html.replace(/^(?:#{1,6}[ \t]*)?(Leçon\s+\d+\s*:\s*.+)$/gim,
     '<h3 class="lesson-card-title">$1</h3>');
-  html = html.replace(/^#{1,6}[ \\t]*(.+)$/gm,
+  html = html.replace(/^#{1,6}[ \t]*(.+)$/gm,
     '<h4 class="lesson-section-title">$1</h4>');
-  html = html.replace(/^((?:📖|🎯)[ \\t]*.+)$/gm,
+  html = html.replace(/^((?:📖|🎯)[ \t]*.+)$/gm,
     '<h4 class="lesson-section-title">$1</h4>');
-  html = html.replace(/(<\\/h[34]>)(?=\\r?\\n)/g, "$1\\n\\n");
+  html = html.replace(/(<\/h[34]>)(?=\r?\n)/g, "$1\n\n");
   html = html.replace(/^---$/gm, "<hr>");
   html = html.replace(/^  - (.+)$/gm, '<li class="sub-li">$1</li>');
   html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(?:<li(?:\\s+class="sub-li")?>[\\s\\S]*?<\\/li>\\s*)+/g,
+  html = html.replace(/(?:<li(?:\s+class="sub-li")?>[\s\S]*?<\/li>\s*)+/g,
     (match) => `<ul>${match.trim()}</ul>`);
-  const rendered = html.split(/\\n\\n+/).map((block) => {
+  const rendered = html.split(/\n\n+/).map((block) => {
     block = block.trim();
     if (!block) return "";
     if (block.startsWith("<ul>") || block.startsWith("<ol>") || block.startsWith("<pre>")
       || block.startsWith("<h3 ") || block.startsWith("<h4 ")
       || block.startsWith('<div class="soninke-pair"') || block === "<hr>") return block;
-    return `<p>${block.replace(/\\n/g, "<br>")}</p>`;
-  }).join("\\n");
+    return `<p>${block.replace(/\n/g, "<br>")}</p>`;
+  }).join("\n");
   return isLesson ? `<article class="lesson-card" aria-label="Leçon de soninké">${rendered}</article>` : rendered;
 }
 
