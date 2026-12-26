@@ -151,7 +151,7 @@ const PHRASEBOOK = [
   { fr: "salut", snk: "Xa wouy Diom", alt: ["an wouydiom", "an moxo"], note: "salutation courante" },
   { fr: "bonsoir", snk: "lellaane", alt: ["Xa wouy Diom"], note: "salutation de l'après-midi / soir" },
   { fr: "bienvenue", snk: "bisimilla", alt: ["Xa wouy Diom"], note: "bonne arrivée, accueillir" },
-  { fr: "merci", snk: "nawari", alt: ["nawaari"], note: "remerciement · variante nawaari" },
+  { fr: "merci", snk: "nawari", alt: [], note: "forme de remerciement confirmée ; nawaari reste une entrée distincte à vérifier, sans équivalence enseignée" },
   { fr: "au revoir", snk: "oyi waxati", alt: ["hali telle"], note: "salutation de départ" },
   { fr: "comment vas-tu", snk: "i kera di", alt: ["an moxo", "qa moxo"], note: "demander des nouvelles" },
   { fr: "comment allez-vous", snk: "qa moxo", alt: ["Xa wouy Diom"], note: "pluriel / politesse · forme de source externe à confirmer" },
@@ -3064,11 +3064,17 @@ function generateResponse(message) {
       levelNote();
   }
 
-  // 3. Remerciements
-  if (!/tradui|comment\s+dit|comment\s+dire/i.test(lower) && /^(merci|nawari|nawaari)\b/i.test(lower) && trimmed.length < 36) {
+  // 3. Remerciements : distinguer la forme confirmée du candidat lexical.
+  if (!/tradui|comment\s+dit|comment\s+dire/i.test(lower) && /^nawaari\b/i.test(lower) && trimmed.length < 36) {
+    return `**Forme à vérifier**\n` +
+      `« nawaari » apparaît dans une entrée lexicale candidate. Son statut reste à vérifier : je ne la présente donc pas comme une variante confirmée de « nawari ».\n\n` +
+      `La forme confirmée dans le corpus pour « merci » est **Nawari**.\n\n` +
+      levelNote();
+  }
+  if (!/tradui|comment\s+dit|comment\s+dire/i.test(lower) && /^(merci|nawari)\b/i.test(lower) && trimmed.length < 36) {
     return `**Remercier en soninké**\n` +
       soninkeBlock("Nawari", "Merci.", "mot") +
-      soninkeBlock("nawaari", "Merci (variante orthographique).", "mot") +
+      `Cette leçon porte sur le mot « merci » uniquement. Pour traduire une phrase entière, il faut disposer de sa formulation complète validée.\n\n` +
       levelNote();
   }
 
