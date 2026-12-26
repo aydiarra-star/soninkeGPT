@@ -3422,7 +3422,7 @@ function renderMarkdown(text) {
       || block.startsWith('<div class="learning-table-cards"') || block === "<hr>") return block;
     return `<p>${block.replace(/\n/g, "<br>")}</p>`;
   }).join("\n");
-  return `<article class="learning-card${isLesson ? " lesson-card" : ""}" aria-label="Réponse pédagogique">${rendered}</article>`;
+  return `<article class="${isLesson ? "lesson-card learning-card" : "learning-card"}" aria-label="Réponse pédagogique">${rendered}</article>`;
 }
 
 // ── Rendu de la conversation (avec actions audio toujours visibles sur mobile & desktop) ──
