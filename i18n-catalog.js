@@ -285,6 +285,7 @@ window.SONINKEGPT_I18N_CATALOG = {
       "type_prefix": { fr: "Type : ", en: "Type: " },
       "validated_in_corpus": { fr: "Validé dans le corpus", en: "Validated in the corpus" },
       "write_in_french_or_soninke": { fr: "Écrivez en français ou en soninké…", en: "Write in French or Soninke…" },
+      "this_match_still_needs_confirmation_before_any_translati": { fr: "Cette correspondance reste à confirmer avant toute traduction.", en: "This match still needs confirmation before any translation." },
     },
     academy: {
       "10_advanced_comprehension_assessment": { fr: "10. Évaluation de compréhension avancée", en: "10. Advanced comprehension assessment" },
