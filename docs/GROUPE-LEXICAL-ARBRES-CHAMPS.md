@@ -804,3 +804,31 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Chastanet précise que son étude n'est pas un inventaire ethnobotanique systématique et mentionne d'autres plantes citées par les informateurs qu'elle n'a pas pu identifier. L'absence de noms ou d'identifications dans le texte ne doit pas être comblée par conjecture.
 - Les formes de AB sont des attestations publiées, avec des différences de version et de transcription ; elles restent à comparer aux formes orales du Gajaaga/Bakel.
 - Aucune de ces graphies n'est fusionnée ou intégrée automatiquement au lexique actif, au RAG ou à l'application.
+
+
+### AC. Fonio spontané, résidus de récolte et types de nénuphar — variantes supplémentaires
+
+**AC1. Fonio sauvage : noms de lieux et nom du produit**
+- `jaaji n duare` = graphie imprimée dans le passage de Chastanet qui désigne au Gajaaga les lieux connus où le fonio sauvage pousse et se reproduit d'année en année.
+- `jaaji n daare` = autre transcription déjà consignée dans le dossier pour ces lieux au Gajaaga. Garder les deux graphies comme attestations éditoriales distinctes ; vérifier la page imprimée et les formes orales avant de conclure à une variante dialectale ou à une erreur OCR.
+- `jaaji n dewure` = forme attribuée au Gidimaxa dans le même passage ; ne pas la fusionner avec les formes du Gajaaga.
+- `juuje` = forme transcrite dans le chant du ver-guide pour le fonio recherché, dans les lignes où le ver est nommé `xinu` et honoré comme `Xina n Sanba`. La forme `jaaje` est donnée ailleurs dans le chapitre pour le fonio sauvage. Conserver `juuje` comme forme contextuelle distincte à vérifier, sans la normaliser.
+- Le texte précise que `jaaje` peut recouvrir plusieurs espèces de `Panicum` ou d'autres graminées sauvages ; le nom vernaculaire ne permet donc pas une identification botanique unique.
+
+**AC2. Résidus de céréales**
+- `fayi fo` = « son » / résidu de céréales dans le chapitre de Chastanet (p. 263).
+- `fayi jo` = forme déjà enregistrée dans le dossier pour le son / résidu de céréales dans une autre transcription ou reprise documentaire.
+- Conserver `fayi fo` et `fayi jo` séparément, sans correction automatique : l'écart de consonne doit être contrôlé sur les éditions imprimées et auprès de locuteurs.
+- `kage` = balle de mil, forme distincte du son `fayi fo` / `fayi jo`.
+- `kaga n daare` = aire où la récolte précédente a été battue et vannée, lieu où les femmes recherchent plus facilement les fourmilières contenant du `jongoone`. Forme déjà consignée ; cette section précise son rôle dans le savoir écologique.
+
+**AC3. Nénuphar : quatre types décrits dans le récit communautaire**
+- Un récit communautaire Soninkara décrit quatre types de `bude`, distingués selon la couleur, la grosseur et l'aspect des graines. Il indique des appellations imagées associées à des groupes ethniques : `Fuule` (Peul), « Soninké », « Bambara » et « Diola ».
+- Le récit précise que le type appelé « Soninké » est particulièrement apprécié et décrit ses graines comme plus grosses, noires et huileuses. Il ne donne toutefois pas de formes soninkées distinctes et sûres pour les quatre types.
+- `Fuule` est ici un qualificatif rapporté dans un récit communautaire ; ne pas le présenter comme nom soninké d'une variété botanique ni comme preuve d'une origine ethnique réelle de la plante.
+- La distinction entre types de `bude` est une information ethnobotanique et culturelle ; aucune équivalence à une espèce ou sous-espèce de `Nymphaea` n'est établie.
+
+**AC4. Limites et provenance**
+- Les formes `jaaji n duare`, `juuje`, `fayi fo` proviennent de la lecture du chapitre de Chastanet ; elles doivent être comparées aux autres éditions et à la transcription déjà enregistrée.
+- Les informations sur les quatre types de `bude` proviennent d'un récit communautaire publié sur Soninkara, et non d'une enquête botanique contrôlée.
+- Aucune graphie n'est fusionnée ou intégrée automatiquement au lexique actif, au RAG ou à l'application.
