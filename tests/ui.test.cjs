@@ -56,7 +56,7 @@ assert(html.includes('src="ui-language.js'), 'Le module de langue de l’interfa
 const welcomeScreen = extractElementById(html, 'welcome-screen');
 assert(welcomeScreen, '#welcome-screen must exist');
 assert(welcomeScreen.includes('Bienvenue sur SoninkeGPT'), 'Le titre Bienvenue sur SoninkeGPT doit être présent');
-assert(welcomeScreen.includes("L'assistant vocal de la langue soninké"), 'La sous-description doit être présente');
+assert(welcomeScreen.includes("L’assistant vocal pour découvrir et pratiquer le soninké"), 'La sous-description doit être présente');
 
 for (const forbiddenInHome of [
   'Parlez en soninké',
