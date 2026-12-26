@@ -159,6 +159,37 @@ const assert = require("node:assert/strict");
     assert.match(lessonCardMetrics.french, /Je veux apprendre la langue soninké/);
     assert(lessonCardMetrics.cardWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must fit the mobile viewport");
     assert(lessonCardMetrics.documentWidth <= lessonCardMetrics.viewportWidth + 1, "The lesson card must not introduce horizontal page overflow");
+    const responseCardMetrics = await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.className = "message-text";
+      fixture.style.cssText = "position:fixed;inset:0 auto auto 0;width:100vw;max-width:100vw;z-index:99999;background:transparent;";
+      fixture.innerHTML = renderMarkdown([
+        "Je suis malade",
+        "",
+        "| Élément | Forme soninké | Statut dans le corpus |",
+        "| --- | --- | --- |",
+        "| Verbe | xaji | à vérifier |"
+      ].join("\\n"));
+      document.body.appendChild(fixture);
+      const card = fixture.querySelector(".learning-card");
+      const tableCard = fixture.querySelector(".learning-table-card");
+      const text = fixture.textContent || "";
+      const result = {
+        exists: Boolean(card),
+        tableConverted: Boolean(tableCard),
+        rawPipes: text.includes("|"),
+        technicalStatus: /statut dans le corpus|à vérifier/i.test(text),
+        soninke: tableCard?.querySelector(".learning-table-value")?.textContent.trim() || ""
+      };
+      fixture.remove();
+      return result;
+    });
+    assert.equal(responseCardMetrics.exists, true, "Every assistant response must use the shared learning card");
+    assert.equal(responseCardMetrics.tableConverted, true, "Markdown tables must become responsive learning cards");
+    assert.equal(responseCardMetrics.rawPipes, false, "Raw table separators must never be visible");
+    assert.equal(responseCardMetrics.technicalStatus, false, "Internal corpus status metadata must stay out of the learner-facing view");
+    assert.equal(responseCardMetrics.soninke, "xaji", "Table content must remain available after conversion");
+
 
     // Re-check the same lesson layout at a desktop viewport, then restore mobile
     // dimensions for the remaining touch-navigation checks.
