@@ -2451,18 +2451,18 @@ function grammarAnswer(sourceText) {
     { fr: "je viendrais travailler demain", snk: "N yi rini goli kumbene", meaning: "Je viendrais travailler demain." }
   ].find((item) => normPhrase(item.fr) === normSrc);
   if (referentConfirmed) {
-    let out = "**Formulation confirmée par le référent**\\n";
+    let out = "**Formulation confirmée par le référent**\n";
     out += soninkeBlock(referentConfirmed.snk, referentConfirmed.meaning, "phrase");
-    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\\n\\n";
+    out += "*Le sens de cette formulation précise a été confirmé par le référent linguistique.*\n\n";
     out += levelNote();
     return out;
   }
 
   // « Demain je travaille » ne doit pas être confondu avec les deux paires confirmées.
   if (normSrc === "demain je travaille") {
-    return "**Aucune équivalence complète confirmée pour cette phrase**\\n\\n" +
+    return "**Aucune équivalence complète confirmée pour cette phrase**\n\n" +
       "Le référent a confirmé « Kumbene n goli » au sens de « Travail demain ! » et « N yi rini goli kumbene » au sens de « Je viendrais travailler demain ». " +
-      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\\n\\n" +
+      "Ces deux formulations ne sont pas interchangeables. Je ne présente donc pas l'une d'elles comme traduction de « Demain je travaille ».\n\n" +
       levelNote();
   }
   const sampleHits = normSrc ? state.samples.filter((sample) =>
@@ -5227,7 +5227,7 @@ async function loadAllData() {
           externalEntry.exemple_original = [
             externalEntry.exemple_original,
             "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
-          ].filter(Boolean).join("\\n");
+          ].filter(Boolean).join("\n");
         }
       }
       continue;
