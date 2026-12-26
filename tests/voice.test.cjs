@@ -381,8 +381,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(sampleStatusReply.includes("à vérifier avec le référent avant toute traduction"),
     "Une paire d'exemple non revalidée doit rester signalée dans une recherche française exacte");
   const lexicalSampleReply = evaluate("formatRichTermResponse('qzáritest', { exact: [], starts: [], contains: [] }, [], 'all')");
-  assert(!lexicalSampleReply.includes("qzáritest sample"),
-    "Une recherche lexicale doit aussi conserver le statut des exemples non revalidés");
+  assert(!lexicalSampleReply.includes("phrase échantillon à vérifier fixture") && lexicalSampleReply.includes("phrase échantillon confirmée fixture"),
+    "Une recherche lexicale doit écarter l’exemple candidat tout en conservant l’exemple confirmé.");
   const phraseSampleReply = evaluate("buildSingleOrPhraseAnswer('', ['qzáritest', 'sample'], 'all')");
   assert(phraseSampleReply.includes("validation linguistique à confirmer"),
     "Une recherche de phrase doit conserver le statut des exemples non revalidés");
