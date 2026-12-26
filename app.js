@@ -2601,10 +2601,9 @@ function findSimilarEntries(term, limit = 5) {
 }
 
 function formatEntryBullet(e, includeExample = false) {
-  if (!e || isExcludedForm(e.soninke)) return "";
+  if (!e || isExcludedForm(e.soninke) || isEntryPending(e)) return "";
   const parts = [e.francais];
   if (e.categorie) parts.push(`(${e.categorie})`);
-  if (isEntryPending(e)) parts.push("sens à confirmer");
   let out = soninkeBlock(e.soninke, parts.filter(Boolean).join(" · "));
   if (e.variantes) out += `Variantes : ${e.variantes}\n\n`;
   if (e.definition) {
