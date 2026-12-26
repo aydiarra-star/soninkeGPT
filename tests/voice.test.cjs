@@ -52,13 +52,28 @@ assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu goli').length")
   'Les segments audio disponibles doivent être récupérés même si un mot manque');
 assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu daga').length"), 2,
   'La lecture partielle doit conserver les répétitions et leur ordre');
-assert.equal(evaluate("renderSoninkePair('daga inconnu goli', 'phrase indicative', 'phrase').includes('Écouter les segments')"), true,
-  'Une phrase composée avec des audios partiels doit proposer leur lecture');
+assert.equal(evaluate("renderSoninkePair('daga inconnu goli', 'phrase indicative', 'phrase').includes('Forme non affichée')"), true,
+  'Une phrase sans attestation exacte ne doit pas être présentée comme du soninké validé');
+assert.equal(evaluate("renderSoninkePair('daga inconnu goli', 'phrase indicative', 'phrase').includes('daga inconnu goli')"), false,
+  'Une forme inconnue doit être masquée plutôt que validée par la seule présence de segments audio');
 assert.equal(evaluate("explainFrench('**Xa wouy Diom**').includes('bonjour')"), true);
 assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
 (async () => {
   await evaluate('loadAllData()');
+
+  // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
+  const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
+  assert(lessonHtml.includes('class="lesson-card"'), 'Une réponse structurée en leçon doit devenir une carte pédagogique');
+  assert(lessonHtml.includes('class="lesson-card-title"') && !lessonHtml.includes('##'), 'Les titres Markdown doivent être rendus sans préfixes visibles');
+  assert(lessonHtml.includes('N ga moula na Soninkanxannen xara') && lessonHtml.includes('Je veux apprendre la langue soninké.'), 'La paire soninké-français doit être rendue dans une fiche');
+  assert.equal(evaluate("attestationOf('N ga moula na Soninkanxannen xara').level"), 'referent',
+    'La phrase fournie par le référent doit conserver son statut exact de validation');
+  const identity = evaluate("generateResponse('Qui es-tu ?')");
+  assert(identity.includes("Je suis SoninkeGPT, ton assistant dédié à la découverte et à l'apprentissage de la langue soninkée."),
+    'La présentation officielle de SoninkeGPT doit être utilisée');
+  assert(identity.includes("grâce à un corpus linguistique et audio authentique."),
+    'La présentation doit rappeler le corpus linguistique et audio authentique');
 
   // Les formes soninkées exactes utilisent l'index lexical sans perdre les sens concurrents.
   const indexedTimi = evaluate("lookupTerm('Timi').exact.map(entry => entry.francais)");
