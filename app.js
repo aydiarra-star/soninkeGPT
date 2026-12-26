@@ -4224,6 +4224,19 @@ async function generateConversationResponse(message, conversation) {
       ? formatControlledSentenceAnswerInEnglish(localResponse)
       : localResponse;
   }
+  // Les salutations reconnues restent disponibles dans les deux langues.
+  // En interface anglaise, leur explication doit elle aussi être en anglais.
+  const greetingInput = String(message || "").trim();
+  if (responseLanguage === "en" && /^(bonjour|bonsoir|salut|hello|hi|hey|coucou)[!.?\\s]*$/i.test(greetingInput)) {
+    return "**Soninke greetings**\\n\\n" +
+      "- **Xa wouy Diom** — respectful greeting (plural).\\n" +
+      "- **an wouydiom** — greeting one person.\\n" +
+      "- **an moxo** — hello, how are you? (singular).\\n" +
+      "- **qa moxo** — hello, how are you? (plural).\\n" +
+      "- **bisimilla** — welcome; glad you have arrived.\\n\\n" +
+      "These are documented greeting forms from the local Soninke corpus.";
+  }
+
   // En anglais, un mot isolé ne doit pas être « traduit » par le LLM à partir
   // d'une simple proximité ou d'un contexte implicite. Seuls les champs anglais
   // explicitement validés du lexique peuvent fournir une équivalence.
