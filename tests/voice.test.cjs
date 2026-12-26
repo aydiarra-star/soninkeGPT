@@ -63,23 +63,29 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   await evaluate('loadAllData()');
 
   const inlineAudioHtml = evaluate("renderMarkdown('Daga goli')");
-  assert.equal((inlineAudioHtml.match(/data-audio-word=/g) || []).length, 2,
-    "Une réponse écrite sans marqueur doit proposer l'écoute de chaque mot disposant d'un WAV de référence");
+  assert.equal((inlineAudioHtml.match(/data-audio-word=/g) || []).length, 0,
+    "Les réponses ne doivent plus afficher un bouton audio à côté de chaque mot");
+  assert.equal(evaluate("soninkeForms('Daga goli').length"), 2,
+    "Les mots soninkés avec WAV doivent rester détectés pour la lecture groupée");
   const quotedAudioHtml = evaluate("renderMarkdown('Le mot « daga » signifie partir.')");
-  assert(quotedAudioHtml.includes('data-audio-word="daga"'),
-    "Un mot soninké cité dans une explication doit recevoir son bouton d'écoute");
+  assert.equal((quotedAudioHtml.match(/data-audio-word=/g) || []).length, 0,
+    "Un mot cité ne doit pas recevoir un bouton audio individuel");
+  assert(evaluate("soninkeForms('Le mot « daga » signifie partir.').includes('daga')"),
+    "Un mot cité doit rester disponible pour la lecture groupée");
   const markedAudioHtml = evaluate("renderMarkdown('{{pair:daga|partir|mot}}')");
-  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 1,
-    "Les cartes déjà balisées ne doivent pas recevoir de bouton audio en double");
+  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 0,
+    "Une carte balisée ne doit pas ajouter de commande audio individuelle");
+  assert.equal(evaluate("soninkeForms('{{pair:daga|partir|mot}}').length"), 1,
+    "Une forme balisée doit rester disponible pour la commande unique");
 
   const wordCardHtml = evaluate("renderSoninkePair('daga', 'partir', 'mot')");
-  assert(wordCardHtml.includes('class="response-audio-player"'),
-    "Une carte de mot avec WAV exact doit afficher un lecteur audio natif");
-  assert(wordCardHtml.includes('src="audio/daga.wav"'),
-    "Le lecteur doit pointer vers l'enregistrement exact du mot");
+  assert(!wordCardHtml.includes('class="response-audio-player"'),
+    "Une carte de mot ne doit plus afficher son propre lecteur audio");
+  assert(!wordCardHtml.includes('data-audio-word='),
+    "Une carte ne doit pas ajouter de bouton audio individuel");
   const phraseCardHtml = evaluate("renderSoninkePair('daga goli', 'travailler en partant', 'phrase')");
   assert(!phraseCardHtml.includes('class="response-audio-player"'),
-    "Une phrase sans WAV dédié ne doit pas afficher à tort le lecteur d'un seul mot");
+    "Une phrase sans WAV dédié ne doit pas afficher un lecteur audio individuel");
 
   // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
   const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
