@@ -1984,7 +1984,7 @@ function parseFrenchStructure(text) {
   // réinterprétée comme un verbe lexical. Sans règle de copule confirmée,
   // on bloque la composition plutôt que de juxtaposer des mots.
   const copulaTail = work.match(/(?:^|\s)(?:suis|es|est|sommes|etes|sont|étais|était|étaient)\s+(.+)$/i);
-  if (copulaTail && ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1]))) {
+  if (copulaTail && (/^à\s+/i.test(copulaTail[1]) || ((!g.subjectPronoun && !g.subjectEntry) || !hasFrenchVerb(copulaTail[1])))) {
     g.copuleMissing = true;
     return g;
   }
@@ -2529,7 +2529,7 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return "La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\\n\\n" + levelNote();
+  if (parsed.copuleMissing) return "La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\n\n" + levelNote();
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;
@@ -5238,7 +5238,7 @@ async function loadAllData() {
           externalEntry.exemple_original = [
             externalEntry.exemple_original,
             "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
-          ].filter(Boolean).join("\n");
+          ].filter(Boolean).join("\\n");
         }
       }
       continue;
