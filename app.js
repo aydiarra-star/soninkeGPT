@@ -3374,6 +3374,17 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const safeSnk = esc(snk);
   const safeFr = esc(fr);
   const safeAudioTitle = esc(audioTitle);
+  // Lecteur natif visible uniquement lorsqu'un enregistrement exact existe pour la forme.
+  // Les phrases sans WAV dédié conservent leur lecture segmentée actuelle.
+  const exactAudio = findAudioInfo(snk);
+  const audioSrc = typeof exactAudio?.url === "string" ? exactAudio.url.trim() : "";
+  const safeAudioSrc = /^audio\/[\p{L}\p{N}._/-]+\.wav$/u.test(audioSrc) &&
+    audioSrc.split("/").every((part) => part && part !== "." && part !== "..")
+    ? esc(audioSrc)
+    : "";
+  const audioPlayerHtml = safeAudioSrc
+    ? `<audio class="response-audio-player" controls preload="none" playsinline src="${safeAudioSrc}" aria-label="Écouter ${safeSnk}"></audio>`
+    : "";
   const partialHtml = partialSegments.map((seg) => {
     const w = esc(seg.text);
     const t = esc(`Écouter « ${seg.text} » avec la voix de référence`);
@@ -3388,6 +3399,7 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
     <button type="button" class="${audioCls}" data-audio-word="${safeSnk}" title="${safeAudioTitle}" aria-label="${safeAudioTitle}">${ICONS.speaker}<span>${audioLabel}</span></button>
     <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${safeSnk}" data-fav-fr="${safeFr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${safeSnk}">${fav ? ICONS.starFilled : ICONS.star}</button>
   </div>
+  ${audioPlayerHtml}
   <div class="pair-arrow" aria-hidden="true">↓</div>
   <span class="pair-lang">Français</span>
   <div class="pair-fr">${safeFr}</div>
