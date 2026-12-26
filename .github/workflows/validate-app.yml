@@ -179,7 +179,7 @@ jobs:
   validate:
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout main
+      - name: Checkout pull request revision
         uses: actions/checkout@v4
       - name: Setup Node.js
         uses: actions/setup-node@v4
