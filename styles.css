@@ -947,6 +947,18 @@ svg { display: block; flex-shrink: 0; }
   overflow-wrap: anywhere;
 }
 
+/* Présentation pédagogique unifiée pour toutes les réponses de l'assistant. */
+.learning-card { display:grid; gap:10px; min-width:0; margin:10px 0; padding:15px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface-raised); box-shadow:var(--shadow-sm); }
+.learning-card > p { margin:0 0 7px; }
+.learning-card > p:last-child { margin-bottom:0; }
+.learning-card .soninke-pair { margin:2px 0 6px; }
+.learning-table-cards { display:grid; gap:9px; min-width:0; }
+.learning-table-card { display:grid; gap:8px; min-width:0; padding:11px 12px; border:1px solid var(--line); border-radius:var(--radius-md); background:var(--surface-soft); }
+.learning-table-field { display:grid; grid-template-columns:minmax(88px, 34%) minmax(0,1fr); gap:9px; align-items:start; }
+.learning-table-label { color:var(--text-muted); font-size:11px; font-weight:700; }
+.learning-table-value { min-width:0; overflow-wrap:anywhere; color:var(--text); font-size:13px; }
+@media (max-width:420px) { .learning-card { padding:13px; border-radius:14px; } .learning-table-field { grid-template-columns:1fr; gap:2px; } }
+
 /* Cartes pédagogiques du chat : lisibles sur téléphone et sans Markdown brut. */
 .lesson-card { display:grid; gap:10px; margin:12px 0; padding:16px; border:1px solid var(--line); border-radius:var(--radius-lg); background:var(--surface-raised); box-shadow:var(--shadow-sm); }
 .lesson-card-title { margin:0 0 2px; padding-bottom:10px; border-bottom:1px solid var(--line); color:var(--text); font-size:17px; line-height:1.35; }

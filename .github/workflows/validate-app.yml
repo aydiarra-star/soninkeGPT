@@ -225,7 +225,9 @@ jobs:
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
       - name: Run linguistic and audio regression tests
+        timeout-minutes: 30
         run: |
+          set -euxo pipefail
           node tests/voice.test.cjs
           node tests/retrieval-evaluation.test.cjs
           node tests/approved-lexicon-recall-audit.test.cjs
