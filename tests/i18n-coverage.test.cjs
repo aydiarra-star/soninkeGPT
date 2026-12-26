@@ -38,8 +38,9 @@ const communityFrench = new Set(
   [...html.matchAll(/data-community-fr="([^"]+)"/g)].map((match) => normalizeText(match[1]))
 );
 const communityBilingualLabels = [...html.matchAll(/data-community-fr="([^"]+)"[^>]*data-community-en="([^"]+)"/g)];
-assert.equal(communityBilingualLabels.length, communityFrench.size,
-  "every community FR label must have a paired EN label");
+const pairedCommunityFrench = new Set(communityBilingualLabels.map(([, french]) => normalizeText(french)));
+assert.deepEqual([...communityFrench].filter((label) => !pairedCommunityFrench.has(label)), [],
+  "every distinct community FR label must have a paired EN label");
 for (const [, french, english] of communityBilingualLabels) {
   assert.ok(normalizeText(french), "community FR label must not be empty");
   assert.ok(normalizeText(english), "community EN label must not be empty");
