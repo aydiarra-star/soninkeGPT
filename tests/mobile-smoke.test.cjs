@@ -131,6 +131,21 @@ const assert = require("node:assert/strict");
     await page.locator("#menu-btn").tap();
     assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true);
 
+    // The compact language selector must remain genuinely tappable on mobile.
+    const languageControl = page.locator(".sidebar-language-row .response-language-control");
+    const languageSelect = page.locator("#response-language");
+    assert.equal(await languageControl.isVisible(), true, "Language selector must be visible inside the open sidebar");
+    const languageTarget = await languageControl.boundingBox();
+    assert(languageTarget && languageTarget.height >= 44, "Language selector touch target must be at least 44px high");
+    assert(languageTarget.width >= 56, "Language selector touch target must be at least 56px wide");
+    await languageSelect.tap();
+    await languageSelect.selectOption("en");
+    await page.waitForFunction(() => document.documentElement.lang === "en", null, { timeout: 5000 });
+    assert.equal(await languageSelect.inputValue(), "en", "Tapping the sidebar selector must switch the UI to English");
+    await languageSelect.selectOption("fr");
+    await page.waitForFunction(() => document.documentElement.lang === "fr", null, { timeout: 5000 });
+    assert.equal(await languageSelect.inputValue(), "fr", "The sidebar selector must switch back to French");
+
     await page.locator("#academy-btn").tap();
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), true);
     await page.locator("#academy-close").tap();
