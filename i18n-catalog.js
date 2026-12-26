@@ -57,6 +57,7 @@ window.SONINKEGPT_I18N_CATALOG = {
       "discover_expressions_with_confirmed_meanings_and_explore_the": { fr: "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées", en: "Discover expressions with confirmed meanings and explore their documented nuances" },
       "e_g_hello_thank_you_the_child_eats_rice": { fr: "Ex. bonjour, merci, l'enfant mange le riz…", en: "E.g. hello, thank you, the child eats rice…" },
       "explicit_validation_by_the_linguistic_referent": { fr: "Validation explicite du référent linguistique", en: "Explicit validation by the linguistic referent" },
+      "explore_expressions_with_confirmed_meanings_and_understand_t": { fr: "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances.", en: "Explore expressions with confirmed meanings and understand their nuances." },
       "explore_oral_tradition": { fr: "Explorer la tradition orale", en: "Explore oral tradition" },
       "export_an_encrypted_backup": { fr: "Exporter une sauvegarde chiffrée", en: "Export an encrypted backup" },
       "export_the_encrypted_media": { fr: "Exporter les médias chiffrés", en: "Export the encrypted media" },
