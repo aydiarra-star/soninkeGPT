@@ -5219,7 +5219,7 @@ async function loadAllData() {
           externalEntry.exemple_original = [
             externalEntry.exemple_original,
             "Arbitrage en attente : la source externe rattache « tawo » à cette forme, mais cette variante n'est pas utilisée pour la recherche directe après confirmation distincte du référent pour Tawo. La ligne source reste conservée."
-          ].filter(Boolean).join("\\n");
+          ].filter(Boolean).join("\n");
         }
       }
       continue;
@@ -5826,9 +5826,9 @@ function initEvents() {
         ["Région / variante", getValue("#community-contribution-region")],
         ["Précisions", getValue("#community-contribution-notes")],
       ];
-      const draft = "PROPOSITION LINGUISTIQUE SONINKEGPT\\n" +
-        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\\n") +
-        "\\n\\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.";
+      const draft = "PROPOSITION LINGUISTIQUE SONINKEGPT\n" +
+        fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
+        "\n\nStatut : brouillon préparé par l'utilisateur ; non transmis, non validé et non intégré au corpus.";
       const copied = await copyToClipboard(draft);
       const status = $("#community-contribution-status");
       if (status) status.textContent = copied
