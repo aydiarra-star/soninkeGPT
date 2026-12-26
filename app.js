@@ -2604,11 +2604,12 @@ function formatEntryBullet(e, includeExample = false) {
   if (!e || isExcludedForm(e.soninke)) return "";
   const parts = [e.francais];
   if (e.categorie) parts.push(`(${e.categorie})`);
-  if (isEntryPending(e)) parts.push("sens à confirmer");
+  const meaningNeedsReview = isEntryPending(e) || /a_verifier|candidat|candidate|unverified|non validé|à vérifier/i.test(e.definitionStatut || "");
+  if (meaningNeedsReview) parts.push("sens à confirmer");
   let out = soninkeBlock(e.soninke, parts.filter(Boolean).join(" · "));
   if (e.variantes) out += `Variantes : ${e.variantes}\n\n`;
   if (e.definition) {
-    const garde = /a_clarifier|redigee_a_valider/i.test(e.definitionStatut || "") ? " (sens à confirmer)" : "";
+    const garde = /a_clarifier|redigee_a_valider|a_verifier|candidat|candidate|unverified|non validé/i.test(e.definitionStatut || "") ? " (sens à confirmer)" : "";
     out += `Définition : ${e.definition}${garde}\n\n`;
   }
 
