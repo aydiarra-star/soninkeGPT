@@ -1,30 +1,14 @@
 {
   "modules": {
     "forms": {
-      "community_suggestion_example_label": [
-        "Exemple d'utilisation et contexte",
-        "Usage example and context"
-      ],
-      "community_suggestion_intro": [
-        "Proposez un mot, une expression ou un élément de tradition orale.",
-        "Suggest a word, expression, or item of oral tradition."
-      ],
-      "community_suggestion_local_only_status": [
-        "Phase préparatoire : la proposition sera préparée sur cet appareil, mais ne sera pas encore transmise ni ajoutée au corpus.",
-        "Preparation stage: the suggestion will be prepared on this device only. It will not be submitted or added to the corpus."
-      ],
-      "community_suggestion_meaning_label": [
-        "Sens ou traduction proposée",
-        "Suggested meaning or translation"
-      ],
-      "community_suggestion_not_validation": [
-        "Une proposition n'est pas une validation.",
-        "A suggestion is not a validation."
-      ],
-      "community_suggestion_review_policy": [
-        "Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.",
-        "Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio."
-      ]
+      "community_suggestion_example_label": ["Exemple d'utilisation et contexte", "Usage example and context"],
+      "community_suggestion_intro": ["Proposez un mot, une expression ou un élément de tradition orale.", "Suggest a word, expression, or item of oral tradition."],
+      "community_suggestion_local_only_status": ["Phase préparatoire : la proposition sera préparée sur cet appareil, mais ne sera pas encore transmise ni ajoutée au corpus.", "Preparation stage: the suggestion will be prepared on this device only. It will not be submitted or added to the corpus."],
+      "community_suggestion_meaning_label": ["Sens ou traduction proposée", "Suggested meaning or translation"],
+      "community_suggestion_not_validation": ["Une proposition n'est pas une validation.", "A suggestion is not a validation."],
+      "community_suggestion_review_policy": ["Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.", "Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio."],
+      "community_suggestion_send": ["Envoyer ma proposition", "Submit my suggestion"],
+      "community_suggestion_submission_status": ["Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios.", "Your suggestion will be sent to the community review queue for human review. It will not be added automatically to the corpus or to audio."]
     }
   }
 }
