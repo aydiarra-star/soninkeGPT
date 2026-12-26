@@ -169,7 +169,7 @@ const assert = require("node:assert/strict");
         "| Élément | Forme soninké | Statut dans le corpus |",
         "| --- | --- | --- |",
         "| Verbe | xaji | à vérifier |"
-      ].join("\\n"));
+      ].join("\n"));
       document.body.appendChild(fixture);
       const card = fixture.querySelector(".learning-card");
       const tableCard = fixture.querySelector(".learning-table-card");
