@@ -3350,7 +3350,11 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
 
 // ── Rendu Markdown + boutons audio de référence ──
 function renderMarkdown(text) {
-  const source = String(text || "");
+  // L'interface privilégie l'apprentissage : les métadonnées internes ne sont
+  // pas répétées dans chaque réponse. Les contrôles de fiabilité restent côté moteur.
+  const source = String(text || "").split(/\r?\n/)
+    .filter(line => !/^\s*(?:statut(?: dans le corpus)?|présence dans le corpus|source interne)\s*[:：]/i.test(line))
+    .join("\n");
   const isLesson = /^(?:#{1,6}\s*)?Leçon\s+\d+\s*:/im.test(source.trim());
   const prepared = source.replace(
     /^🇸🇳[ \t]*(.+?)[ \t]*\r?\n(?:[ \t]*🔊[^\r\n]*\r?\n)?[ \t]*🇫🇷[ \t]*(.+)$/gm,
@@ -3387,16 +3391,38 @@ function renderMarkdown(text) {
   html = html.replace(/^  - (.+)$/gm, '<li class="sub-li">$1</li>');
   html = html.replace(/^- (.+)$/gm, "<li>$1</li>");
   html = html.replace(/(?:<li(?:\s+class="sub-li")?>[\s\S]*?<\/li>\s*)+/g,
-    (match) => `<ul>${match.trim()}</ul>`);
-  const rendered = html.split(/\n\n+/).map((block) => {
+    match => `<ul>${match.trim()}</ul>`);
+
+  // Les tableaux deviennent des fiches empilées : aucune barre verticale ni
+  // ligne Markdown brute ne doit apparaître, même sur un petit écran.
+  html = html.replace(/(^|\n)((?:\|[^\n]*\|\r?\n?){3,})/g, (whole, prefix, table) => {
+    const rows = table.trim().split(/\r?\n/).map(line =>
+      line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim())
+    );
+    if (rows.length < 3 || !rows[1].every(cell => /^:?-{3,}:?$/.test(cell))) return whole;
+    const headers = rows[0];
+    const visible = headers.map((header, index) => ({ header, index }))
+      .filter(item => !/^(?:statut|statut dans le corpus|validation|source)$/i.test(item.header));
+    const cards = rows.slice(2).filter(row => row.some(Boolean)).map(row => {
+      const fields = visible.map(({header,index}) => {
+        const value = row[index] || "";
+        return value ? `<div class="learning-table-field"><span class="learning-table-label">${header}</span><span class="learning-table-value">${value}</span></div>` : "";
+      }).join("");
+      return `<article class="learning-table-card">${fields}</article>`;
+    }).join("");
+    return `${prefix}<div class="learning-table-cards">${cards}</div>\n`;
+  });
+
+  const rendered = html.split(/\n\n+/).map(block => {
     block = block.trim();
     if (!block) return "";
     if (block.startsWith("<ul>") || block.startsWith("<ol>") || block.startsWith("<pre>")
       || block.startsWith("<h3 ") || block.startsWith("<h4 ")
-      || block.startsWith('<div class="soninke-pair"') || block === "<hr>") return block;
+      || block.startsWith('<div class="soninke-pair"')
+      || block.startsWith('<div class="learning-table-cards"') || block === "<hr>") return block;
     return `<p>${block.replace(/\n/g, "<br>")}</p>`;
   }).join("\n");
-  return isLesson ? `<article class="lesson-card" aria-label="Leçon de soninké">${rendered}</article>` : rendered;
+  return `<article class="learning-card${isLesson ? " lesson-card" : ""}" aria-label="Réponse pédagogique">${rendered}</article>`;
 }
 
 // ── Rendu de la conversation (avec actions audio toujours visibles sur mobile & desktop) ──
