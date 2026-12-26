@@ -776,14 +776,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(teachingContext.toLowerCase().includes("nawari"),
     "Le corpus local doit retrouver Nawari comme point de départ d'une leçon");
   const thankYouLesson = evaluate("generateResponse('merci')");
-  assert(/\\{\\{pair:Nawari\\|Merci\\|mot\\}\\}/.test(thankYouLesson),
+  assert(/\{\{pair:Nawari\|Merci\|mot\}\}/.test(thankYouLesson),
     "La leçon « merci » doit enseigner la forme confirmée Nawari");
   assert(!/nawaari/i.test(thankYouLesson),
     "La leçon confirmée ne doit pas fusionner nawaari avec Nawari");
   const candidateFormReply = evaluate("generateResponse('nawaari')");
   assert(/entrée lexicale candidate|à vérifier/i.test(candidateFormReply),
     "nawaari doit conserver son statut candidat à vérifier");
-  assert(!/\\{\\{pair:nawaari\\|/i.test(candidateFormReply),
+  assert(!/\{\{pair:nawaari\|/i.test(candidateFormReply),
     "Une forme candidate ne doit pas être rendue comme forme attestée");
   assert(source.includes('alt: [], note: "forme de remerciement confirmée'),
     "Le livret local ne doit plus déclarer nawaari comme variante de Nawari");
