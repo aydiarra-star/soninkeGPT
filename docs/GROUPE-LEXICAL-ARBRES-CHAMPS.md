@@ -731,3 +731,31 @@ Source principale : Monique Chastanet, « Introduction et place du maïs au Sahe
 - Les expressions composées de Y2 sont des unités lexicales documentées, mais elles ne sont pas automatiquement des entrées du lexique actif.
 - Les descriptions culinaires ne fournissent pas à elles seules de nouvelles traductions soninkées pour les patates douces, citrouilles, melons ou haricots ; aucun nom ne doit être inventé à partir des cultures mentionnées dans le dossier Folo.
 - Les formes de Y sont archivées avec leur source et leur contexte. Elles ne sont ni normalisées ni fusionnées automatiquement et ne sont pas intégrées au RAG ou à l'application sans validation.
+
+
+### Z. Sésame ancien, `menenŋe`, proverbe et usages oléagineux
+
+**Z1. Nom soninké retrouvé pour le sésame ancien**
+- `menenŋe` = nom soninké de la plante évoquée dans le proverbe étudié par Monique Chastanet et identifiée historiquement comme du sésame. Cette forme corrige et complète la réserve de X4 : il existe bien un nom soninké documenté, même si l'espèce botanique exacte correspondant à chaque témoignage reste à distinguer.
+- Le proverbe recueilli dans un village soninké de la haute vallée du Sénégal est transcrit : `Ucce gabe an na menenŋen futon kita`. Traduction littérale donnée par l'autrice : « Il faut beaucoup de temps pour avoir du couscous de menenŋe » / « Cela demande beaucoup de temps pour préparer du couscous avec du menenŋe ». Le proverbe exprime le doute sur une amélioration ou une guérison annoncée.
+- L'enquête s'appuie notamment sur des informateurs du Gajaaga, dans la région de Bakel ; l'autrice rapporte le souvenir d'une culture de `menenŋe` dans les années 1940, notamment par deux femmes qui l'associaient au fonio sur un sol argileux. D'autres témoignages le décrivent comme plante de cueillette. Conserver cette pluralité des pratiques et des souvenirs.
+- La forme `menenŋen` dans le proverbe est conservée exactement dans la phrase source ; ne pas la remplacer automatiquement par `menenŋe`. La relation morphologique doit être analysée séparément.
+
+**Z2. Usages alimentaires, huile et savon**
+- Les graines de `menenŋe` pouvaient être consommées crues ; elles étaient le plus souvent pilées puis cuites dans des sauces accompagnant les céréales, notamment le `dere`, à la place des arachides.
+- Une huile était extraite des graines pilées et bouillies dans l'eau, puis récupérée à la surface. En période de pénurie, le résidu de cette extraction pouvait servir à préparer un « couscous » de famine.
+- Plusieurs informateurs ont également rapporté la fabrication de savon à partir des graines de `menenŋe` mélangées à de la cendre. L'autrice précise qu'aucun n'a évoqué l'utilisation des feuilles.
+- Ne pas attribuer automatiquement ces usages à l'arachide `tiga` : l'étude présente justement `menenŋe` comme une ressource ancienne distincte, dont l'arachide cultivée a pu prendre la place.
+
+**Z3. Identification botanique : conserver l'incertitude**
+- L'étude distingue plusieurs espèces possibles dans l'histoire du sésame au haut Sénégal : `Sesamum indicum` (sésame cultivé), `Sesamum radiatum` (sésame noir, cultivé ou spontané), `Sesamum alatum` (sésame de la gazelle, spontané et parfois cultivé près des villages) et `Ceratotheca sesamoides` (faux sésame).
+- Les contradictions des témoignages (plante cultivée ou de cueillette, aspect et usages) ne doivent pas être effacées en imposant une seule espèce à `menenŋe`. L'identification historique du groupe de plantes comme sésame est étayée ; l'équivalence exclusive `menenŋe` = une seule espèce botanique n'est pas établie.
+- Le terme pulaar `beliwelengel`, rapporté par des Peuls du Boundou et du Fuuta Tooro, est un nom dans une autre langue : ne pas l'intégrer comme variante soninkée.
+
+**Z4. Forme liée au fonio dans le témoignage**
+- `fuñanŋe` = forme transcrite par Chastanet pour le fonio dans le souvenir d'un informateur du Gajaaga qui associait cette culture à `menenŋe`. Conserver la forme exacte et le contexte individuel ; ne pas la substituer automatiquement à `fuñanŋe` absent des autres listes ni la déclarer forme générale du mot « fonio ».
+- Les formes `binne`, `dura`, `gajane` et les formes régionales déjà consignées dans le dossier restent inchangées.
+
+**Z5. Statut documentaire**
+- `menenŋe` est une attestation lexicale historique importante pour le dossier Gajaaga/Bakel, mais la plante et ses usages sont décrits à partir de souvenirs recueillis plusieurs décennies après leur disparition ou leur raréfaction.
+- Ne pas créer de fichier audio, ne pas intégrer au lexique actif ou au RAG, et ne pas fusionner avec `tiga`, `sesame` en français ou un taxon scientifique sans validation linguistique et botanique distincte.
