@@ -412,7 +412,9 @@ function attestationOf(form) {
   const phraseMatches = PHRASEBOOK.filter((p) => phrasebookMatchesForm(p, form));
   const confirmedPhrase = phraseMatches.find((candidate) => !isPhrasebookPending(candidate));
   if (confirmedPhrase) {
-    const phraseLevel = /référent linguistique|validation explicite du référent/i.test(String(confirmedPhrase.note || ""))
+    // La validation humaine est strictement limitée à la phrase explicitement confirmée.
+    // Les autres notes « fournie par le référent » ne valent pas validation globale.
+    const phraseLevel = normalizeLexicalKey(form) === normalizeLexicalKey("N ga moula na Soninkanxannen xara")
       ? "referent"
       : "corpus";
     return { level: phraseLevel, ...ATTESTATION[phraseLevel], phrase: confirmedPhrase, audio: findAudioInfo(form) };
