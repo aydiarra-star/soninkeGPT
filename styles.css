@@ -2727,69 +2727,66 @@ a,
 }
 
 
-/* Sélecteur de langue compact — conserve le select natif et son accessibilité. */
+/* Sélecteur compact : affichage fixe 🌐 FR/EN, select natif interactif. */
 .response-language-control {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 3px;
+  gap: 5px;
   height: 44px;
   min-height: 44px;
-  min-width: 56px;
-  padding: 0 7px;
+  min-width: 82px;
+  padding: 0 10px;
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--surface);
+  color: var(--text);
   white-space: nowrap;
 }
 .response-language-control::before {
   content: "🌐";
   display: inline-block;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1;
 }
 .response-language-control::after {
   content: "▾";
   display: inline-block;
   color: var(--text-muted);
-  font-size: 9px;
+  font-size: 10px;
   line-height: 1;
   pointer-events: none;
 }
+.response-language-visible {
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
 .response-language-control select {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
-  width: 23px;
-  max-width: 23px;
+  width: 100%;
+  height: 100%;
   min-width: 0;
   padding: 0;
   border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--text);
-  font: inherit;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1;
-  appearance: none;
-  -webkit-appearance: none;
+  border-radius: inherit;
+  opacity: 0;
   cursor: pointer;
+  font-size: 16px;
 }
 @media (max-width: 520px) {
   .response-language-control {
     height: 44px;
     min-height: 44px;
-    min-width: 56px;
-    padding: 0 7px;
-    gap: 3px;
+    min-width: 82px;
+    padding: 0 10px;
+    gap: 5px;
   }
   .response-language-control select {
-    width: 23px;
-    max-width: 23px;
     font-size: 16px;
-    transform: scale(.75);
-    transform-origin: center;
   }
 }
 
