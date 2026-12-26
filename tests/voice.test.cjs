@@ -352,9 +352,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("isEntryPending({statut: 'source_externe_a_confirmer'})"), true,
     "Une entrée lexicale externe doit conserver son statut candidat dans les réponses");
   assert(evaluate("formatEntryBullet({soninke:'qzáritest', francais:'glose candidate fixture', statut:'a_verifier'})").includes("à vérifier"),
-    "Une glose lexicale candidate doit être signalée dans les résultats lexicaux");
-  assert(evaluate("formatRichTermResponse('fixture', { exact: [{ id: 'candidate-fixture', soninke: 'qzáritest', francais: 'glose candidate fixture', statut: 'a_verifier' }], starts: [], contains: [] }, [], 'all')").includes("glose candidate fixture · à vérifier avec le référent"),
-    "Le résultat lexical principal doit afficher le statut candidat, pas seulement la liste secondaire");
+    "Une glose lexicale candidate doit être signalée simplement dans les résultats lexicaux");
+  assert(!evaluate("formatRichTermResponse('fixture', { exact: [{ id: 'candidate-fixture', soninke: 'qzáritest', francais: 'glose candidate fixture', statut: 'a_verifier' }], starts: [], contains: [] }, [], 'all')").includes("glose candidate fixture"),
+    "Une glose candidate ne doit pas être présentée comme une traduction ordinaire tant qu’elle n’est pas confirmée.");
   evaluate(`state.entries.push({ soninke: "qzáritest lexstatus fixture", francais: "glose candidate", statut: "a_verifier" })`);
   assert.equal(evaluate("isAttestedSoninkeSpan('qzáritest lexstatus fixture')"), false,
     "Une entrée lexicale candidate ne doit pas suffire à confirmer une forme");
