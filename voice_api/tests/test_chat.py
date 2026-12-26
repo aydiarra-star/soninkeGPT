@@ -53,6 +53,9 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Commence immédiatement par une micro-leçon", prompt)
         self.assertIn("Soninké: Nawari | Français: Merci | Statut: validé", prompt)
         self.assertIn("N'invente jamais une traduction", prompt)
+        self.assertIn("ne présente pas deux graphies comme équivalentes sans validation explicite", prompt)
+        self.assertIn("Un mot isolé ne traduit pas une phrase entière", prompt)
+        self.assertIn("Ne propose une traduction de phrase que si cette phrase complète figure elle-même", prompt)
 
     def test_chat_uses_openai_when_groq_key_is_missing(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test-openai-key"}, clear=True), patch(
