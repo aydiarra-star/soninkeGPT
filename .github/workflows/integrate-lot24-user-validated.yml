@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17868759514/zip" > /tmp/lot24-artifact.zip
+          gh api --output /tmp/lot24-artifact.zip "repos/$GITHUB_REPOSITORY/actions/artifacts/17868759514/zip"
           unzip -t /tmp/lot24-artifact.zip >/dev/null
           test -s /tmp/lot24-artifact.zip
       - name: Integrate only the 199 user-confirmed WAVs
