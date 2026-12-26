@@ -1225,6 +1225,17 @@ svg { display: block; flex-shrink: 0; }
   border-radius: var(--radius-sm);
 }
 
+/* Lecteur natif des WAV de référence dans les cartes de réponse. */
+.response-audio-player {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: 40px;
+  margin: 8px 0 2px;
+  border-radius: var(--radius-sm);
+}
+
+
 .french-explanation {
   margin-top: 10px;
   padding: 10px 12px;
