@@ -8,5 +8,6 @@
   "validation_date": "2026-12-26",
   "expected_wavs": 199,
   "known_generation_failure": "Taafiya",
-  "policy": "integrate only the 199 existing confirmed WAVs; never regenerate or overwrite; keep Taafiya pending; create review PR only"
+  "policy": "integrate only the 199 existing confirmed WAVs; never regenerate or overwrite; keep Taafiya pending; create review PR only",
+  "retry_after_download_fix": 1
 }
