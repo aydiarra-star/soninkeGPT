@@ -87,14 +87,15 @@ Ces formes ont été mentionnées au cours du relevé, mais leur sens exact, leu
 - `séméné`
 - `goro`
 - `xillé`
+- `jaaje` (fonio spontané / graminée sauvage ; Chastanet, p. 263, précise que le terme peut désigner plusieurs espèces et parfois d'autres graminées : ne pas fixer une espèce unique).
 
 ## E. Plantes non nécessairement arborescentes — à garder hors de la liste des arbres confirmés
 
 | Forme conservée | Glose / identification rapportée | Précaution |
 |---|---|---|
-| `kese` | casse fétide | Peut désigner une plante non arborescente ; ne pas classer comme arbre confirmé. |
-| `sejefe` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 262, écrit `sejefe` ou `serefate` ; plante non arborescente, garder séparément. |
-| `serefate` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 262, écrit `sejefe` ou `serefate` ; relation exacte entre formes à vérifier auprès des locuteurs. |
+| `kese` | casse fétide (`Cassia tora` ou `Cassia obtusifolia`) | Chastanet, Gajaaga/Gooy, p. 261 : feuilles récoltées pendant l'hivernage et utilisées à la place des feuilles de haricot (`molle`) consommées en saison sèche. Plante non arborescente. |
+| `sejefe` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 263, écrit `sejefe` ou `serefate` ; feuilles récoltées en période de famine. Plante non arborescente, garder séparément. |
+| `serefate` | `Leptadenia hastata` | Chastanet, Gooy/Gajaaga, p. 263, écrit `sejefe` ou `serefate` ; feuilles récoltées en période de famine. Relation exacte entre formes à vérifier auprès des locuteurs. |
 
 ## F. Provenance et limites documentaires
 
@@ -137,3 +138,35 @@ Le lexique CNRS « Soninké : lexique (noms) » atteste notamment yitte « arbre
 ### Conséquence pour le dossier
 
 Les entrées fa, nete, kide, sexenne, mandaxxe, juujo, sejefe, serefate, dinde et sundaame disposent maintenant d'une référence paginée de terrain Gajaaga/Gooy. Elles restent dans le dossier documentaire : aucune validation communautaire locale, intégration au lexique actif, génération audio ou modification du RAG n'est effectuée par cette mise à jour.
+
+
+## I. Usages alimentaires et calendrier de cueillette — Gooy / Gajaaga
+
+Les pages 261–263 de Chastanet permettent de distinguer les espèces non seulement par leur nom, mais aussi par leur fonction et leur période de récolte. Ces informations sont des données ethnobotaniques historiques du Gooy/Gajaaga, recueillies principalement entre 1980 et 1986 ; elles ne doivent pas être projetées automatiquement sur tous les villages actuels.
+
+| Forme | Partie récoltée et usage rapporté | Rythme / contexte |
+|---|---|---|
+| `fa` | Fruits du jujubier ; consommés aussi hors des repas. | Cueillette régulière, aliment d'appoint. |
+| `nete` | Fruits de l'arbre à farine / néré. | Cueillette régulière, aliment d'appoint. |
+| `kide` | Fruits et feuilles du baobab ; feuilles fraîches dans la sauce de la pâte de mil `suure`, ou séchées et pilées puis mélangées au couscous de mil `futo` pour en lier les grains. | Cueillette régulière ; réserves de produits, notamment baobab, constituées par les femmes au Gajaaga. |
+| `kese` | Feuilles de casse fétide ; remplacent en hivernage les feuilles de haricot `molle` consommées en saison sèche. | Cueillette saisonnière régulière. |
+| `sexenne` | Fruits du dattier du désert. | Plante de famine, récoltée seulement en période de nécessité. |
+| `mandaxxe` / `juujo` | Fruits de `Boscia senegalensis`. | Plante de famine ; récolte en période de pénurie. |
+| `sejefe` / `serefate` | Feuilles de `Leptadenia hastata`. | Plante de famine. |
+| `dinde` | Fruits de `Ficus syncomorus` (graphie botanique de la source). | Mentionné moins fréquemment parmi les ressources de famine. |
+| `sundaame` | Feuilles de `Crateva religiosa`. | Mentionné moins fréquemment parmi les ressources de famine. |
+| `bude` | Fruits et tubercules de nénuphar (`Nymphaea` sp.). | Récolté en période de famine ; espèce précise non déterminée. |
+| `jaaje` | Fonio spontané (`Panicum` sp. selon l'autrice, qui avertit que le nom peut couvrir plusieurs espèces ou d'autres graminées). | Ressource importante de soudure, mûrissant pendant la période difficile de juillet à septembre. |
+
+**Précautions de lecture :** Chastanet indique expressément que son chapitre n'est pas un inventaire ethnobotanique systématique ni exhaustif (p. 261). Les feuilles de baobab sont décrites comme riches en protéines, calcium, vitamines et sels minéraux (pp. 261–262), mais les données nutritionnelles citées ne sont pas une analyse locale de consommation. La note 15 (p. 261) distingue le stockage observé au Gidimaxa mauritanien de la gestion des réserves par les femmes au Gajaaga : ne pas confondre ces deux terrains.
+
+L'autrice précise aussi que les fruits de `Balanites aegyptiaca`, `Boscia senegalensis` et les feuilles de `Leptadenia hastata` relèvent des plantes de famine (p. 263), contrairement aux aliments d'appoint réguliers `fa`, `nete` et `kide` (p. 261). Cette différence de calendrier et de statut alimentaire est importante et doit rester attachée aux fiches correspondantes.
+
+### Témoignage communautaire secondaire à vérifier
+
+Un billet publié sur Soninkara le 3 décembre 2009 évoque des souvenirs de cueillette de fruits sauvages : `Fa` (jujube), `Sexene` (Balanites), `Tuuro` et `bude` (nénuphar). Il décrit la récolte des fruits de `Fa` et `Sexene`, le ramassage des fruits tombés de `Tuuro`, et la cueillette de plusieurs types de `bude`. Le lieu exact, le village et la variété linguistique du témoignage ne sont pas suffisamment précisés ; cette source est conservée comme piste communautaire secondaire, non comme preuve dialectale Gajaaga/Bakel/Moudéry. Elle recoupe cependant plusieurs noms de Chastanet et signale `Tuuro` comme arbre fruitier dans ce souvenir, ce qui justifie une enquête locale supplémentaire.
+
+## J. Références et limites mises à jour
+
+- Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chapitre XI, pp. 254–271 ; PDF IRD : https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/34407.pdf.
+- Témoignage communautaire secondaire : « Souvenirs : La cueillette de fruits sauvages dans le monde Soninké », Soninkara.com, 3 décembre 2009 ; à vérifier localement avant attribution dialectale.
