@@ -1125,6 +1125,17 @@ svg { display: block; flex-shrink: 0; }
   transition: border-color var(--transition-fast), background var(--transition-fast), color var(--transition-fast);
 }
 
+.audio-inline-btn {
+  min-width: 25px;
+  min-height: 25px;
+  width: 25px;
+  padding: 2px;
+  margin: 0 2px;
+  vertical-align: middle;
+}
+
+.audio-inline-btn svg { width: 14px; height: 14px; }
+
 .audio-play-btn:hover {
   border-color: var(--primary-ink);
   background: var(--primary-ink);
