@@ -54,7 +54,6 @@ window.SONINKEGPT_I18N_CATALOG = {
       "dictate_or_record_your_voice_in_french_or_soninke_available": { fr: "Dictez ou enregistrez votre voix en français ou en soninké. Les formes disponibles sont lues avec la voix de référence.", en: "Dictate or record your voice in French or Soninke. Available forms are played in the reference voice." },
       "dictionary_translation_to_confirm": { fr: "Traduction du dictionnaire · à confirmer", en: "Dictionary translation · to confirm" },
       "discover_everyday_expressions_and_understand_their_nuances": { fr: "Découvrir les premières expressions du quotidien et comprendre leurs nuances", en: "Discover everyday expressions and understand their nuances" },
-      "explore_expressions_with_confirmed_meanings_and_understand_t": { fr: "Découvrir les expressions dont le sens est confirmé et comprendre leurs nuances.", en: "Explore expressions with confirmed meanings and understand their nuances." },
       "discover_expressions_with_confirmed_meanings_and_explore_the": { fr: "Découvrir les expressions dont le sens est confirmé et observer leurs nuances documentées", en: "Discover expressions with confirmed meanings and explore their documented nuances" },
       "e_g_hello_thank_you_the_child_eats_rice": { fr: "Ex. bonjour, merci, l'enfant mange le riz…", en: "E.g. hello, thank you, the child eats rice…" },
       "explicit_validation_by_the_linguistic_referent": { fr: "Validation explicite du référent linguistique", en: "Explicit validation by the linguistic referent" },
