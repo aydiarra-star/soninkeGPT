@@ -286,6 +286,8 @@ window.SONINKEGPT_I18N_CATALOG = {
       "validated_in_corpus": { fr: "Validé dans le corpus", en: "Validated in the corpus" },
       "write_in_french_or_soninke": { fr: "Écrivez en français ou en soninké…", en: "Write in French or Soninke…" },
       "this_match_still_needs_confirmation_before_any_translation": { fr: "Cette correspondance reste à confirmer avant toute traduction.", en: "This match still needs confirmation before any translation." },
+      "meaning_not_established": { fr: "Sens non établi", en: "Meaning not established" },
+      "several_possible_formulations": { fr: "Plusieurs formulations possibles", en: "Several possible formulations" },
     },
     academy: {
       "10_advanced_comprehension_assessment": { fr: "10. Évaluation de compréhension avancée", en: "10. Advanced comprehension assessment" },
