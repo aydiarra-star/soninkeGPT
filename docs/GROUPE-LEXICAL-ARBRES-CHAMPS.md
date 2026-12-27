@@ -1047,3 +1047,49 @@ Chastanet rapporte, en s'appuyant notamment sur C. Monteil et J.-H. Saint-Père,
 - Idrissa Cisse et Véronique Fourault Cauet, « Le bassin d’approvisionnement en bois-énergie de Bakel (Sénégal) : dépasser la seule distance pour penser la complexité géographique », *Suds*, no 289, 2024, pp. 219–246, DOI : 10.4000/12qn7. L'article décrit le bassin transfrontalier d'approvisionnement et les pratiques de prélèvement autour de Bakel.
 - Source de contexte géographique, écologique et économique uniquement ; aucune forme lexicale soninkée nouvelle n'en est extraite.
 - Cette section reste documentaire : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
+
+
+## AH — Usages des ligneux : bois de service, artisanat, alimentation et pistes ethnobotaniques comparatives
+
+### AH1. Bois de service, construction et artisanat — données comparatives
+
+- Une étude sur les services écosystémiques ligneux dans la Réserve de biosphère du Ferlo (Sénégal) distingue le bois de service pour la construction et le bois d'artisanat. Elle cite notamment `Guiera senegalensis`, `Mitragyna inermis`, `Grewia bicolor` et `Bombax costatum` pour les deux catégories ; `Combretum glutinosum` et, dans une moindre mesure, `Pterocarpus lucens` sont surtout utilisés comme bois de service pour perches et piquets.
+- Cette source concerne le Ferlo et non le Gajaaga. Elle peut orienter des questions d'enquête sur les perches, piquets et pièces artisanales, mais ne prouve pas ces usages à Bakel.
+- Pour Bakel, le témoignage direct déjà conservé reste : `Bambaghé` = `Pterocarpus lucens`, utilisé pour produire du charbon. Ne pas remplacer cet usage local validé par les usages du Ferlo.
+
+### AH2. `khamé` / `Guiera senegalensis` : pistes d'usages à vérifier localement
+
+- Le témoignage direct du référent pour Bakel/Gajaaga établit `khamé` = `Guiera senegalensis` et son usage comme bois de chauffe.
+- Une synthèse ethnobotanique ouest-africaine rapporte, pour `Guiera senegalensis` selon les pays et les sources, des usages des feuilles comme condiment dans des soupes, des feuilles ou bourgeons confits comme substitut de câpres, ainsi que l'emploi de la fumée des rameaux pour éloigner les mouches des parcs à bétail. Ces mentions ne sont pas localisées spécifiquement à Bakel.
+- Ces usages sont des pistes comparatives, pas des attestations soninkées de Bakel. Il faut demander séparément si les feuilles de `khamé` entrent dans une préparation alimentaire locale, si ses rameaux ont un usage lié aux animaux, et si ces pratiques sont encore connues.
+- Les travaux pharmacologiques et ethnobotaniques sur les usages médicinaux de `Guiera senegalensis` compilent des pratiques de plusieurs pays. Ils ne permettent pas d'attribuer une indication thérapeutique à `khamé` au Gajaaga. Ne pas transformer ces données en conseils de santé.
+
+### AH3. `yaahé` / `Piliostigma reticulatum` : fonctions potentielles, sans extrapolation
+
+- Le référent a validé pour Bakel/Gajaaga `yaahé` = `Piliostigma reticulatum`.
+- Des travaux conduits au Burkina Faso décrivent pour cette espèce des usages comme bois de feu, matière de cordage pour les toitures, préparation d'un condiment acide à partir des feuilles, et usages de feuilles ou racines dans la pharmacopée locale.
+- Ces données burkinabè ne constituent pas une preuve d'usage à Bakel. Elles sont consignées uniquement pour construire une grille d'enquête : bois de chauffe, liens et cordages, toiture, feuilles alimentaires, usages des racines et feuilles.
+- Ne pas attribuer à `yaahé` un usage médicinal local sans témoignage direct, source Gajaaga ou validation indépendante.
+
+### AH4. `mada` / `Saba senegalensis` : rappel des usages comparatifs
+
+- Le dossier conserve déjà les graphies `mada`, `madd`, `maad` et `tole` comme formes liées à la liane `Saba senegalensis`, sans effacer leurs différences graphiques.
+- Une étude ethnobotanique menée à Bignona (Casamance) mentionne les fruits et les racines de `Saba senegalensis`, avec des usages alimentaires et des usages traditionnels rapportés dans cette région.
+- Cette étude ne documente pas le Gajaaga et ne suffit pas à attribuer un usage médicinal à `mada` à Bakel. Pour le dossier local, conserver uniquement les usages directement confirmés par le référent ; les autres restent des questions ouvertes.
+
+### AH5. Questions d'enquête à conserver
+
+- `khamé` : outre le bois de chauffe, ses feuilles sont-elles utilisées en cuisine ? Ses rameaux servent-ils à quelque chose dans l'élevage ou l'artisanat ?
+- `Bambaghé` : le bois est-il réservé au charbon ou sert-il aussi aux perches, manches, piquets ou autres objets ?
+- `yaahé` : existe-t-il des usages des feuilles, fruits, écorces, racines, fibres ou branches à Bakel ?
+- `mada` / `madd` / `maad` / `tole` : quels usages précis sont associés aux fruits, à la pulpe, aux graines, aux racines ou à la liane ?
+- Pour chaque réponse future, noter la localité, la langue du témoin, la graphie exacte, la partie utilisée, le procédé, le contexte d'usage, la génération qui connaît la pratique et le statut (témoignage direct, publication, hypothèse).
+- Ne jamais demander ni publier de posologie ou de traitement médicinal comme recommandation ; documenter les témoignages historiques sans les présenter comme des soins validés.
+
+### AH6. Sources et statut documentaire
+
+- « Perceptions communautaires sur les services écosystémiques d’approvisionnement fournis par le peuplement ligneux de la Réserve de Biosphère du Ferlo (Sénégal) », *VertigO*, vol. 14, no 2, septembre 2014 : usages de construction et d'artisanat, notamment perches et piquets. Source comparative Ferlo, non Gajaaga.
+- *Arbres, arbustes et lianes d’Afrique de l’Ouest*, notice `Guiera senegalensis` : compilation d'usages alimentaires, agroécologiques et de fumigation selon plusieurs pays ; les mentions doivent rester attribuées à leur pays/source d'origine.
+- Étude sur `Guiera senegalensis` et `Piliostigma reticulatum` au Burkina Faso : bois de feu, cordage, préparation de feuilles et pharmacopée, données burkinabè uniquement.
+- Badji et al., « Ethnobotanical Survey and Quantitative Indices Assessment of Traditional Medicinal Uses of *Stylochaeton hypogaeus* Lepr. in Bignona, Senegal », *European Journal of Medicinal Plants*, vol. 37, no 1, 2026, pp. 107–119 : mention comparative de `Saba senegalensis`, données de Casamance.
+- Aucune nouvelle forme soninkée ni aucun nouvel usage local de Bakel n'est établi par ces sources. Cette section reste un inventaire de pistes comparatives ; aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
