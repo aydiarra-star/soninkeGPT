@@ -4,6 +4,22 @@ const assert = require('node:assert/strict');
 
 const csvPath = 'data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv';
 const csv = fs.readFileSync(csvPath, 'utf8');
+const researchDocument = fs.readFileSync('docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md', 'utf8');
+assert(researchDocument.length > 100000, 'Le dossier arbres/champs doit rester complet');
+const researchHeadings = [...researchDocument.matchAll(/^#{1,6}\\s+(.+)$/gm)].map(match => match[1]);
+assert(researchHeadings.length > 0, 'Le dossier doit conserver ses titres');
+assert.equal(new Set(researchHeadings).size, researchHeadings.length, 'Les titres Markdown du dossier doivent être uniques');
+const be15 = researchDocument.match(/^### BE15[\\s\\S]*?(?=^### BE16|\\Z)/m)?.[0] || '';
+const be16 = researchDocument.match(/^### BE16[\\s\\S]*$/m)?.[0] || '';
+assert(be15.includes('Niger') && be15.includes('Soudan') && be15.includes('Mali'),
+  'Le calendrier comparatif doit conserver les régions de ses sources');
+assert(be16.includes('`gellé`') && be16.includes('*Hyphaene thebaica*') &&
+  be16.includes('Bakel / Gajaaga') &&
+  be16.includes('pendant la saison sèche et après l’hivernage') &&
+  be16.includes('sans fournir de mois précis'),
+  'Le témoignage local sur gellé doit rester explicite sans inventer de mois');
+assert(!researchDocument.includes('](http://'), 'Les références documentaires doivent utiliser HTTPS');
+
 const source = fs.readFileSync('app.js', 'utf8');
 const sandbox = {
   console,
