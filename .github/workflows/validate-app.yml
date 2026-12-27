@@ -5,7 +5,9 @@ on:
     branches:
       - main
       - ui/lesson-cards-identity-corpus-guard-2026-12-26
+      - fix/progressive-soninke-lessons-2026-12-27
     paths:
+      - ".github/workflows/validate-app.yml"
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
