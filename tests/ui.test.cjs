@@ -262,6 +262,8 @@ assert.match(localTemporalAnswer, /koota/);
 assert.match(localTemporalAnswer, /règle grammaticale déjà validée/);
 const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure est-il ?')", sandbox);
 assert.match(localClockAnswer, /Heure locale/);
+const tomorrowAnswer = vm.runInContext("temporalLocalFallback('Quelle date sera-t-on demain ?')", sandbox);
+assert.match(tomorrowAnswer, /Date de demain/);
 assert.doesNotMatch(localClockAnswer, /Mots soninkés attestés disponibles/);
 
 
