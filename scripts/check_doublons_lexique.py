@@ -96,8 +96,19 @@ def main(argv: list[str]) -> int:
                 bool(lot)
                 and len(anciennes) <= 1
                 and all(o["statut"] == LOT_TW_STATUS for o in lot)
-                and all(gloses_lot)
-                and len(gloses_lot) == len(set(gloses_lot))
+                and (
+                    (all(gloses_lot) and len(gloses_lot) == len(set(gloses_lot)))
+                    # Une forme validée sans glose reste un enregistrement
+                    # distinct à compléter : ne pas l'effacer ni lui inventer
+                    # le sens d'une entrée externe homographe.
+                    or (
+                        len(lot) == 1
+                        and len(anciennes) == 1
+                        and not glose_cle(lot[0]["francais"])
+                        and bool(lot[0]["variantes"].strip())
+                        and bool(glose_cle(anciennes[0]["francais"]))
+                    )
+                )
             )
 
             gloses_recherche = [glose_cle(o["francais"]) for o in recherches]
