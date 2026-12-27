@@ -85,8 +85,8 @@ def main(argv: list[str]) -> int:
             # centrales, ni répéter exactement une glose déjà présente.
             recherches = [
                 o for o in tete_uniques
-                if re.fullmatch(r"SNK-(?:ETH|RES)-\\d+", o["id"])
-                and re.search(r"(?:RES|ETHNO)-\\d{3,4}", o["source"])
+                if re.fullmatch(r"SNK-(?:ETH|RES)-\d+", o["id"])
+                and re.search(r"(?:RES|ETHNO)-\d{3,4}", o["source"])
                 and re.search(r"(?:a_verifier|a_clarifier)", o["statut"])
             ]
             centrales = [o for o in tete_uniques if o not in recherches]
@@ -95,7 +95,7 @@ def main(argv: list[str]) -> int:
                 texte = unicodedata.normalize("NFD", texte.casefold())
                 texte = "".join(c for c in texte if not unicodedata.combining(c))
                 texte = re.sub(r"[^a-z0-9ñŋɓɗƴɛɔ ]", " ", texte)
-                return re.sub(r"\\s+", " ", texte).strip()
+                return re.sub(r"\s+", " ", texte).strip()
 
             gloses_recherche = [glose_cle(o["francais"]) for o in recherches]
             integration_documentaire_valide = (
