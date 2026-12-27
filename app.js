@@ -3036,7 +3036,7 @@ function classifyTemporalQuestion(message) {
     { type: "month", pattern: /\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\b/u },
     { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
     { type: "season", pattern: /\b(quelle saison|saison actuelle|dans quelle saison|what season is it|current season)\b/u },
-    { type: "relative", pattern: /\b(aujourd hui|aujourdhui|today|maintenant|en ce moment|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow|la veille|le lendemain|prochainement|la semaine prochaine|next week|le mois prochain|next month|l annee prochaine|next year|la semaine derniere|last week|le mois dernier|last month|l annee derniere|last year)\b/u },
+    { type: "relative", pattern: /\b(aujourd(?:'| )hui|aujourdhui|today|maintenant|en ce moment|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow|la veille|le lendemain|prochainement|la semaine prochaine|next week|le mois prochain|next month|l annee prochaine|next year|la semaine derniere|last week|le mois dernier|last month|l annee derniere|last year)\b/u },
     { type: "period", pattern: /\b(quel moment de la journee|moment de la journee|matin|matinee|morning|midi|noon|apres midi|afternoon|soir|soiree|evening|minuit|midnight|nuit|night|semaine|week end|weekend|trimestre|semestre|saison|season|siecle|century)\b/u }
   ];
 
@@ -3045,9 +3045,9 @@ function classifyTemporalQuestion(message) {
 
   // A bare lexical query such as "jour en soninké" is not a request for today's date.
   const interrogative = /\b(quel|quelle|quels|quelles|combien|quand|what|when|how|donne|indique|sommes nous|est il|is it)\b/u.test(text);
-  const currentAnchor = /\b(aujourd hui|aujourdhui|today|maintenant|right now|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|next|dernier|derniere|last|hier|yesterday|demain|tomorrow)\b/u.test(text);
+  const currentAnchor = /\b(aujourd(?:'| )hui|aujourdhui|today|maintenant|right now|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|next|dernier|derniere|last|hier|yesterday|demain|tomorrow)\b/u.test(text);
   const temporalNoun = /\b(heure|jour|date|mois|annee|semaine|moment|saison|periode|calendrier|time|day|month|year|week|season)\b/u.test(text);
-  const bareRelative = /^(aujourd hui|aujourdhui|today|maintenant|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow)[?.! ]*$/u.test(text);
+  const bareRelative = /^(aujourd(?:'| )hui|aujourdhui|today|maintenant|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow)[?.! ]*$/u.test(text);
   if (!interrogative && !(currentAnchor && temporalNoun) && !bareRelative) return null;
 
   return [...new Set(matched)];
@@ -3125,7 +3125,7 @@ function temporalLocalFallback(message) {
   const wantsYear = intents.includes("year");
   const wantsMonth = intents.includes("month");
   const wantsWeekday = intents.includes("weekday");
-  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui|today)\b/u.test(text);
+  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd(?:'| )hui|aujourdhui|today)\b/u.test(text);
   const wantsSeason = intents.includes("season");
   const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
   let out = "**Repères temporels exacts**\n";
@@ -3180,7 +3180,7 @@ function temporalLocalFallback(message) {
   if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\n";
 
   const lexical = [];
-  if (/\b(aujourd hui|aujourdhui|today)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
+  if (/\b(aujourd(?:'| )hui|aujourdhui|today)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
   if (/\b(jour|date|semaine|weekday)\b/u.test(text)) lexical.push(["koota", "jour"]);
   if (/\b(hier|veille|yesterday)\b/u.test(text)) lexical.push(["daru", "hier"]);
   if (/\b(demain|lendemain|tomorrow)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
