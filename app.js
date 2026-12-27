@@ -2847,7 +2847,7 @@ function detectDirection(message) {
 
 // ── Générateur complet de réponses (100% garanti sur toute question) ──
 function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
-  const level = currentLevel();\n\n  // Les questions calendaires utilisent l'horloge locale réelle, jamais une date devinée.\n  if (isTemporalQuestion(trimmed)) return temporalLocalFallback(trimmed);
+  const level = currentLevel();
 
   // 1. D'abord tester l'expression complète (ex. « bonjour », « lemine ke », « Daga goli »)
   if (targetPhrase) {
@@ -3071,6 +3071,9 @@ function generateResponse(message) {
   const ortho = normalizeSoninkeOrtho(trimmed);
   const direction = detectDirection(trimmed);
   const level = currentLevel();
+
+  // Les questions calendaires utilisent l'horloge locale réelle, jamais une date devinée.
+  if (isTemporalQuestion(trimmed)) return temporalLocalFallback(trimmed);
 
   // 0. Forme explicitement écartée (non soninké) : jamais présentée comme du soninké
   const excludedMatch = [...state.guard].find(
@@ -4358,7 +4361,8 @@ async function generateConversationResponse(message, conversation) {
         mode,
         response_language: responseLanguage,
         history,
-        corpus_context: retrieved.context,\n        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
+        corpus_context: retrieved.context,
+        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
         web_search: mode === "culture_history"
       })
     });
