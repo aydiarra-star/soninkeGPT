@@ -39,8 +39,8 @@ for (const form of fishForms) {
   assert.equal(matches[0].categorie, 'nom', form + ' must be categorized as a noun');
 }
 
-const tooxe = byForm('Tooxe');
-assert.equal(tooxe.length, 1, 'Tooxe must have exactly one central entry');
+const tooxe = byForm('tooxe');
+assert.equal(tooxe.length, 1, 'tooxe must have exactly one central entry');
 assert.match(tooxe[0].francais.toLowerCase(), /mal|douleur/, 'Tooxe must mean pain / hurt');
 assert.doesNotMatch(tooxe[0].francais.toLowerCase(), /poisson|poison|venin/, 'Tooxe must not retain the erroneous fish/poison senses');
 assert.equal(tooxe[0].statut, 'valide_par_referent_linguistique');
@@ -48,6 +48,7 @@ assert.match(tooxe[0].exemple_original, /tooxinte nia ni/);
 assert.match(tooxe[0].exemple_original, /ça fait mal/);
 assert.match(tooxe[0].definition, /piqûre de l’abeille fait mal/);
 assert.equal(tooxe[0].english, '', 'English gloss must remain pending separate verification');
+assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe').length, 1, 'Case-only duplicates of tooxe must be consolidated');
 assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe' && /poisson|poison|venin/i.test(row.francais)).length, 0,
   'No case variant of Tooxe may retain the incorrect fish/poison meanings');
 
