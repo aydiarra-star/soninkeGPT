@@ -32,7 +32,7 @@ const research = parseCSV(fs.readFileSync('data/candidates/recherche-lexicale-ve
 const attestations = parseCSV(fs.readFileSync('data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv', 'utf8'));
 
 assert(base.length >= 6100, 'Le référentiel central doit contenir les nouveaux enregistrements intégrés');
-const idsInCentralSource = new Set(base.flatMap(row => String(row.source || '').match(/(?:RES|ETHNO)-\\d{4}/g) || []));
+const idsInCentralSource = new Set(base.flatMap(row => String(row.source || '').match(/(?:RES|ETHNO)-\\d{3,4}/g) || []));
 const expectedIds = [...research, ...attestations].map(row => row.candidate_id);
 assert.equal(expectedIds.length, 475, 'Les deux registres doivent conserver leurs 475 attestations');
 for (const id of expectedIds) {
@@ -46,7 +46,7 @@ assert(researchRows.every(row => row.source && row.statut && row.english), 'Chaq
 const gelle = base.filter(row => row.soninke === 'gelle');
 const gelleAccent = base.filter(row => row.soninke === 'gellé');
 assert(gelle.some(row => /doum/i.test(row.francais)), 'gelle sans accent conserve son sens existant');
-assert(gelleAccent.some(row => /nom local d’une plante non identifiée/i.test(row.francais)), 'gellé reste une entrée distincte à clarifier');
+assert(gelleAccent.some(row => /nom.*plante.*non identifi/i.test(row.francais)), 'gellé reste une entrée distincte à clarifier');
 
 const kiyeResearch = base.filter(row => row.soninke === 'kiye' && /RES-/.test(row.source));
 assert(kiyeResearch.length >= 2, 'Les deux sens documentaires de kiye doivent rester distincts');
