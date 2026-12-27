@@ -1,0 +1,29 @@
+name: Validate lexical recovery registry
+
+on:
+  pull_request:
+    paths:
+      - "docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md"
+      - "tests/test_lexical_recovery_registry.py"
+      - ".github/workflows/lexical-recovery-registry.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md"
+      - "tests/test_lexical_recovery_registry.py"
+      - ".github/workflows/lexical-recovery-registry.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  registry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate recovered lexical registry
+        run: python -m unittest tests/test_lexical_recovery_registry.py
