@@ -1748,3 +1748,27 @@ Complément apporté par le témoin local :
 Conserver cette distinction entre l’écorce destinée aux cordes et celle des branches fragiles destinée aux fils, sans supposer que les deux produits sont identiques ni inventer d’étapes intermédiaires. Le témoignage ne précise pas encore comment les fils sont assemblés, torsadés ou utilisés.
 
 Identification de la plante déjà validée séparément par le témoin : `kide` = baobab (*Adansonia digitata*). Région : Gajaaga, autour de Bakel. Il s’agit d’une attestation directe locale, à distinguer des descriptions ethnobotaniques générales.
+
+
+## BA — Fibres de kide : fils, ficelles et usages comparatifs
+
+### BA1. Témoignage direct — Gajaaga autour de Bakel
+
+L'utilisateur confirme que l'écorce de `kide` (*Adansonia digitata*) prélevée sur les branches sert à fabriquer des cordes. La transformation dépend de l'usage final : l'écorce des branches fragiles sert à fabriquer des fils. L'écorce peut être pliée ou transformée en fil. Ne pas confondre ce témoignage avec les procédés décrits pour l'écorce du tronc dans les synthèses générales. Aucun usage précis de couture, d'attache d'objets ou de réparation n'a encore été confirmé localement.
+
+### BA2. Comparaisons documentaires, non transférables automatiquement à Bakel
+
+- PROTA, repris par Pl@ntUse, décrit pour *A. digitata* des fibres d'écorce utilisées dans diverses régions pour ficelles, cordages, filets de pêche, pièges, sacs, paniers et nattes. La description générale mentionne surtout l'écorce de la partie inférieure du tronc ; elle ne décrit pas le procédé local rapporté ici pour les branches fragiles.
+- Une étude ethnobotanique sénégalaise signale l'écorce de baobab comme cordage pour la confection de cases et de palissades, ainsi que pour attacher des fagots de bois et des épis de mil. Cette information est conservée comme comparaison sénégalaise, sans l'attribuer spécifiquement au Gajaaga.
+- Une notice ethnobotanique vétérinaire de Côte d'Ivoire mentionne une fibre d'écorce utilisée pour suturer une plaie de paroi abdominale chez les animaux. Cette pratique est extérieure au Gajaaga et ne permet pas de conclure que les fils locaux servaient à coudre.
+
+### BA3. État des connaissances et précautions
+
+Usages directement confirmés dans le témoignage local : cordes à partir de l'écorce des branches ; fils à partir de l'écorce des branches fragiles. La forme exacte de l'objet final détermine le traitement de l'écorce. Les usages de couture, filets, pièges, sacs, paniers, nattes, liens de fagots et liens d'épis restent des comparaisons régionales ou des pistes, pas des attestations locales supplémentaires. Ne pas inventer les étapes techniques, le nom soninké du fil ou des objets, ni l'identification de fibres issues d'autres espèces.
+
+### BA4. Références documentaires
+
+- PROTA, *Adansonia digitata*, fiche de synthèse sur les usages de la fibre d'écorce ; version française consultable sur Pl@ntUse : https://plantuse.plantnet.org/fr/Adansonia_digitata_%28PROTA%29
+- Ndiaye et al., étude ethnobotanique sénégalaise signalant l'usage de l'écorce de baobab et de *Piliostigma reticulatum* comme cordage : https://rivieresdusud.uasz.sn/xmlui/bitstream/handle/123456789/664/ndiaye_article_2017.pdf?isAllowed=y&sequence=1
+- PRÉLUDE, notice ethnobotanique vétérinaire sur les fibres d'écorce utilisées pour une suture en Côte d'Ivoire : https://www.ethnopharmacologia.org/recherche-dans-prelude/?plant_id=383
+
