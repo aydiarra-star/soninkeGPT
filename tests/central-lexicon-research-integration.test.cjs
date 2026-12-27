@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 function parseCSV(text, delimiter = ';') {
-  const clean = String(text || '').replace(/^\\uFEFF/, '');
+  const clean = String(text || '').replace(/^\uFEFF/, '');
   const rows = [];
   let row = [], cell = '', quoted = false;
   for (let i = 0; i < clean.length; i++) {
@@ -12,8 +12,8 @@ function parseCSV(text, delimiter = ';') {
       else quoted = !quoted;
     } else if (ch === delimiter && !quoted) {
       row.push(cell); cell = '';
-    } else if ((ch === '\\n' || ch === '\\r') && !quoted) {
-      if (ch === '\\r' && clean[i + 1] === '\\n') i++;
+    } else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
       row.push(cell);
       if (row.some(value => value.trim())) rows.push(row);
       row = []; cell = '';
@@ -32,14 +32,14 @@ const research = parseCSV(fs.readFileSync('data/candidates/recherche-lexicale-ve
 const attestations = parseCSV(fs.readFileSync('data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv', 'utf8'));
 
 assert(base.length >= 6100, 'Le référentiel central doit contenir les nouveaux enregistrements intégrés');
-const idsInCentralSource = new Set(base.flatMap(row => String(row.source || '').match(/(?:RES|ETHNO)-\\d{3,4}/g) || []));
+const idsInCentralSource = new Set(base.flatMap(row => String(row.source || '').match(/(?:RES|ETHNO)-\d{3,4}/g) || []));
 const expectedIds = [...research, ...attestations].map(row => row.candidate_id);
 assert.equal(expectedIds.length, 475, 'Les deux registres doivent conserver leurs 475 attestations');
 for (const id of expectedIds) {
   assert(idsInCentralSource.has(id), 'La provenance du registre doit être présente dans le lexique central : ' + id);
 }
 
-const researchRows = base.filter(row => /^SNK-(?:ETH|RES)-\\d+$/.test(row.id));
+const researchRows = base.filter(row => /^SNK-(?:ETH|RES)-\d+$/.test(row.id));
 assert(researchRows.length >= 420, 'Les entrées documentaires et attestations doivent être intégrées au lexique central');
 assert(researchRows.every(row => row.source && row.statut && row.english), 'Chaque ligne intégrée conserve provenance, statut et anglais');
 
