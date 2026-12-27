@@ -25,6 +25,9 @@ const lot = parseCsv(fs.readFileSync('data/candidates/lot-referent-2026-12-18.cs
 const l57 = parseCsv(fs.readFileSync('data/candidates/lot-l57-l70-2026-12-19.csv', 'utf8'), ',');
 const lexicon = parseCsv(fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8'), ';');
 const report = fs.readFileSync('data/source/reports/suivi-famille-salutations-religion-2026-12-27.md', 'utf8');
+const externalAudit = parseCsv(fs.readFileSync('data/candidates/reconciliation-soninkara-212-2026-12-27.csv', 'utf8'), ';');
+const normalizeForm = value => String(value || '').normalize('NFC').toLocaleLowerCase('fr');
+const externalConfirmedByForm = new Map(externalAudit.map(r => [normalizeForm(r.soninke), r]));
 
 const expected = [
   ['LOT18-SNK-066', 'faaba-tugunne', 'famille'],
@@ -87,13 +90,29 @@ for (const [id, form, status] of activeChecks) {
   assert(report.includes(id) && report.includes(status.split(';')[0]),
     'Report must preserve the exact status of ' + id);
 }
-const normalize = s => String(s || '').normalize('NFC').toLocaleLowerCase('fr');
+const normalize = normalizeForm;
 for (const [, form] of expected) {
-  assert(!lexicon.some(r => normalize(r.soninke) === normalize(form)),
-    'Referent-confirmed candidate must not be duplicated in the central lexicon: ' + form);
-  assert(!lexicon.some(r => String(r.variantes || '').split(/[;,|]/)
-    .some(v => normalize(v.trim()) === normalize(form))),
-    'Referent-confirmed candidate must not be duplicated as a variant: ' + form);
+  const key = normalize(form);
+  const external = externalConfirmedByForm.get(key);
+  const exactRows = lexicon.filter(r => normalize(r.soninke) === key);
+  const variantRows = lexicon.filter(r => String(r.variantes || '').split(/[;,|]/)
+    .some(v => normalize(v.trim()) === key));
+  if (external && external.validation_status === 'valide_par_referent') {
+    assert.equal(exactRows.length, 1,
+      'Externally reconciled referent-confirmed form must have exactly one central research record: ' + form);
+    assert(exactRows[0].id.startsWith('SNK-RES-') &&
+      String(exactRows[0].source || '').includes('candidate_id=' + external.candidate_id) &&
+      /a_verifier/.test(exactRows[0].statut || '') &&
+      /source_externe_a_verifier/.test(exactRows[0].statut || ''),
+      'Externally reconciled form must remain traceable and dialect/source review-only: ' + form);
+    assert.equal(variantRows.length, 0,
+      'Externally reconciled form must not also be duplicated as a variant: ' + form);
+  } else {
+    assert.equal(exactRows.length, 0,
+      'Unreconciled referent-confirmed candidate must not be duplicated in the central lexicon: ' + form);
+    assert.equal(variantRows.length, 0,
+      'Unreconciled referent-confirmed candidate must not be duplicated as a variant: ' + form);
+  }
 }
 
 const l57ByForm = new Map(l57.map(r => [r.soninke, r]));
