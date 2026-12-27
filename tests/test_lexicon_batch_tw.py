@@ -16,7 +16,7 @@ def batch_rows():
     with LEXICON.open(encoding="utf-8", newline="") as stream:
         return [
             row for row in csv.DictReader(stream, delimiter=";")
-            if row["source"] == BATCH_SOURCE
+            if BATCH_SOURCE in row["source"]
         ]
 
 
@@ -62,10 +62,18 @@ class ApprovedTWBatchTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
-    def test_tinne_updates_existing_validated_list_without_duplicate(self):
+    def test_tinne_keeps_documentary_homonym_separate_from_validated_batch(self):
         with LEXICON.open(encoding="utf-8", newline="") as stream:
-            base_rows = list(csv.DictReader(stream, delimiter=";"))
-        self.assertEqual(sum(row["soninke"].casefold() == "tinne" for row in base_rows), 0)
+            lexicon_rows = list(csv.DictReader(stream, delimiter=";"))
+        documentary_tinne = [
+            row for row in lexicon_rows
+            if row["soninke"].casefold() == "tinne"
+            and row["source"] == "Girier — lexique · RES-0011"
+        ]
+        self.assertEqual(len(documentary_tinne), 1)
+        self.assertEqual(documentary_tinne[0]["francais"], "pied / base de l’arbre")
+        self.assertEqual(documentary_tinne[0]["statut"], "a_verifier")
+
         with VALIDATED_LIST.open(encoding="utf-8", newline="") as stream:
             rows = list(csv.DictReader(stream, delimiter=";"))
         tinne = next(row for row in rows if row["soninke"].casefold() == "tinne")
