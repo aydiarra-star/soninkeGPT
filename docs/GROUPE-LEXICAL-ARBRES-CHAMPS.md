@@ -1462,3 +1462,45 @@ Pendant la récolte du nénuphar, un chant comprend la formule rythmique `donpo`
 - Les enquêtes orales ont été recueillies de 1980 à 1986, principalement au Gajaaga, avec comparaisons régionales explicitement signalées. Les observations relatives au Gidimaxa restent étiquetées Gidimaxa.
 - La source indique qu'au Gajaaga le panier spécifique du fonio avait déjà disparu au moment de l'enquête. Il s'agit donc d'une description historique d'un savoir-faire, non d'une affirmation sur les équipements encore utilisés aujourd'hui.
 - Dossier de recherche documentaire uniquement : aucune intégration automatique au lexique actif, au RAG ou aux audios validés.
+
+
+## AQ — Rônier (`kayé yité`) : parties de l'arbre, vannerie et limites des comparaisons régionales
+
+### AQ1. Identification locale déjà attestée
+
+- L'appellation directement confirmée par l'utilisateur pour le Gajaaga/Bakel est `kayé yité` = rônier, identifié comme *Borassus aethiopum*.
+- `gellé` reste une autre entrée : palmier doum, *Hyphaene thebaica*. Ne pas fusionner le rônier et le doum, même si leurs feuilles peuvent servir à des ouvrages de vannerie dans certaines régions.
+- Cette section documente des usages botaniques et artisanaux comparatifs ; elle n'ajoute pas automatiquement de nouveaux noms soninkés.
+
+### AQ2. Parties du rônier et usages décrits dans la littérature ouest-africaine
+
+Une notice ancienne consacrée au *Borassus aethiopum* en Afrique occidentale distingue plusieurs matières premières :
+
+- **Tronc / stipe** : les troncs mâles, décrits comme plus pleins et résistants, sont utilisés dans différentes régions pour des pilotis, piliers, passerelles, poteaux et éléments de construction. Les troncs femelles peuvent être creux ; des tronçons refendus ont été employés pour des gouttières, piquets, palissades ou chevrons.
+- **Feuilles** : couverture de cases, paniers, valises, nattes, couffins et éventails dans les usages recensés par cette source.
+- **Nervures** : cordes et autres éléments de ligature.
+- **Pétioles** : palissades et cadres ou supports selon les régions.
+- **Fibres à la base des pétioles** : matières pour la brosserie et la corderie ; la source signale également des usages de couture/réparation de calebasses dans certains contextes.
+
+Cette publication de 1930 concerne l'Afrique occidentale à une échelle large. Elle mentionne notamment des peuplements dans le bassin de la Falémé et dans le cercle de Kayes, mais ne constitue pas une enquête linguistique ou ethnographique spécifique au Gajaaga/Bakel. Ces usages ne doivent donc pas être présentés comme des pratiques locales confirmées sans témoignage supplémentaire.
+
+### AQ3. Comparaisons artisanales, à ne pas attribuer au Gajaaga
+
+- Des études sur le Togo et le Bénin décrivent l'emploi des segments foliaires tressés pour les nattes et paniers, ainsi que l'usage des troncs en planches, poutres et matériaux de construction.
+- Des sources sur la Casamance mentionnent des paniers, corbeilles, vans, nasses, nattes, cordages, brosses et balais fabriqués à partir des feuilles ou fibres du rônier. Ce contexte diola/casamancais est distinct du Gajaaga.
+- Une fiche agroforestière mondiale recense, selon les pays, des fibres de feuilles, des paniers, nattes, balais, pièges à poissons, filets et matériaux de construction. Cette fiche est comparative et ne prouve aucun de ces usages au Bakel.
+- La littérature générale mentionne aussi des usages alimentaires du fruit et de la sève dans certaines régions. Aucun procédé alimentaire précis n'est ajouté ici au dossier local sans attestation soninkée de Bakel.
+
+### AQ4. Vannerie : chaîne opératoire à documenter localement
+
+Pour le Gajaaga, les points suivants restent des questions de terrain et non des faits établis par les sources comparatives : choix de la feuille (jeune feuille non déployée ou feuille adulte), moment de coupe, séparation du limbe et des nervures, humidification ou séchage des lanières, préparation des liens, motifs de tressage, noms des outils, noms des objets finis, répartition des tâches entre femmes et hommes, apprentissage et commercialisation.
+
+Ne pas importer dans le dossier les noms vernaculaires haoussa, zarma, diola, wolof, peuls ou mandingues cités dans les publications comparatives. Ne pas inventer de lexèmes soninkés pour les techniques ou les objets.
+
+### AQ5. Références et statut
+
+- « Le Borassus aethiopum de l'Afrique Occidentale et son utilisation », *Journal d'agriculture traditionnelle et de botanique appliquée*, 1930, vol. 10, notice historique sur les peuplements et les usages du rônier en Afrique occidentale.
+- Michon et al., « Notes on Borassus aethiopum Mart., a Multi-Purpose Palm in Togo and Benin », *PALMS*, vol. 62(2), 2018 : comparaison des usages au Togo et au Bénin.
+- World Agroforestry, fiche *Borassus aethiopum* : synthèse multi-pays des usages du bois, des feuilles, des fibres et des fruits.
+- Étude sur les arbres à usages culturels en Basse-Casamance : comparaison régionale, non transposable automatiquement au Gajaaga.
+- Statut : identification `kayé yité` = *Borassus aethiopum* conservée comme attestation locale directe ; usages artisanaux ci-dessus classés comme documentation comparative tant qu'ils ne sont pas confirmés à Bakel. Aucun changement du lexique actif, du RAG ou des audios validés.
