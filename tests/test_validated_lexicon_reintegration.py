@@ -1,4 +1,5 @@
 import csv
+import json
 import unicodedata
 import unittest
 from pathlib import Path
@@ -153,6 +154,30 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
             "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json",
         ):
             self.assertTrue((Path(".") / path).is_file(), path)
+
+    def test_xoso_month_homonym_and_lot22_200_audio_provenance(self):
+        with Path("data/source/audio-lot-22-validated-queue.csv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter=";"))
+        xoso_month = [row for row in rows if row["soninke"] == "Xoso"]
+        self.assertEqual(len(xoso_month), 1)
+        self.assertEqual(xoso_month[0]["francais"], "Mois, lune")
+        self.assertEqual(xoso_month[0]["validation_status"], "valide_par_referent_linguistique")
+
+        manifest = json.loads(Path("data/voice-validation-lots.json").read_text(encoding="utf-8"))
+        lot22 = next(row for row in manifest if row["queue"] == "data/source/audio-lot-22-validated-queue.csv")
+        self.assertIn("Xoso", lot22["words"])
+        self.assertEqual(lot22["file_count"], 199)
+        self.assertEqual(lot22["excluded_queue_entries"], ["ra"])
+
+        report = json.loads(Path("data/reports/lot-22-audio-integration-2026-12-25.json").read_text(encoding="utf-8"))
+        self.assertEqual(report["imported"], 200)
+        self.assertEqual(report["sha256_unique"], 200)
+        self.assertEqual(report["supplemental_queue_entries"][0]["text"], "ra")
+        self.assertEqual(report["supplemental_queue_entries"][0]["queue"], "data/source/audio-lot-23-single-audio-queue.csv")
+
+        homonyms = Path("data/source/lexique-homonymes-valides-2026-10-25.csv").read_text(encoding="utf-8")
+        self.assertIn("xoso1 [verbe]: vaincre", homonyms)
+        self.assertIn("xoso2 [verbe]: casser, briser, vaincre", homonyms)
 
     def test_lot27_800_validated_rows_preserve_799_forms_and_special_cases(self):
         path = Path("data/review/lot27-candidates-800-validation-queue.csv")
