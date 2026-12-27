@@ -18,7 +18,7 @@ Statut : `valide_par_referent_linguistique` pour le sens explicitement confirmé
 
 ## Correction de Tooxe
 
-La forme `Tooxe` ne signifie ni « poisson » ni « poison / venin » dans la correction du référent du 2026-12-27. Le sens confirmé est « mal ; douleur ; faire mal ».
+La forme canonique `tooxe` (également saisie `Tooxe` en début de phrase) ne signifie ni « poisson » ni « poison / venin » dans la correction du référent du 2026-12-27. Les deux anciennes lignes ne sont pas maintenues séparément : leurs provenances sont réunies dans une seule entrée centrale, sans doublon lié à la majuscule. Le sens confirmé est « mal ; douleur ; faire mal ».
 
 Exemple fourni par le référent :
 
