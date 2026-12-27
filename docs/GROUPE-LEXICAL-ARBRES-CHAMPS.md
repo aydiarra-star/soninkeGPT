@@ -2081,3 +2081,14 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - Orwa et al. (2009), Agroforestree Database, *Hyphaene thebaica* : https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hyphaene_thebaica.PDF
 - *Agroforesterie pratique à l’usage des agents de terrain en Afrique tropicale sèche*, tableau des périodes de disponibilité : https://louisagbokou.com/wp-content/uploads/2017/08/agroforesterie-pratique.pdf
 - Répertoire des espèces forestières du Mali, fiche *Hyphaene thebaica* (calendrier janvier-mars) : https://www.scribd.com/document/849422543/Repertoire-Especes-Forestieres-Du-Mali-Version-202-250324-150352
+
+
+### BE16 — Période locale de disponibilité des fruits : saison sèche et après l’hivernage
+
+- **Forme locale :** `gellé`.
+- **Identification botanique :** palmier doum, *Hyphaene thebaica*, déjà validée par le référent pour Bakel.
+- **Zone :** témoignage direct du référent, dans le contexte de Bakel / Gajaaga.
+- **Période rapportée :** le référent indique que les fruits sont trouvés **pendant la saison sèche et après l’hivernage**.
+- **Portée exacte :** conserver les deux indications saisonnières telles qu’elles ont été données. Elles documentent la disponibilité locale des fruits, sans fournir de mois précis ni établir une limite stricte entre les périodes.
+- **Précaution :** ne pas convertir cette observation en calendrier mensuel, ne pas déduire que les fruits sont absents pendant tout l’hivernage et ne pas remplacer ce témoignage par les calendriers du Niger, du Mali ou du Soudan présentés en BE15.
+- **Statut :** attestation directe locale, complémentaire aux témoignages sur la consommation crue ou bouillie du fruit et sur la chair blanche intérieure. Aucune nouvelle identification botanique, forme linguistique ou pratique de récolte n’est déduite.
