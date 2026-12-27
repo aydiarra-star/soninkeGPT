@@ -285,3 +285,20 @@ Les sources comparatives Mali, Kingi, Mauritanie et autres régions ne constitue
 Le premier index de récupération a été fusionné via PR #361 ; ce suivi ajoute les formes récupérées après recoupement et leurs tests. Ce registre reste un index de récupération et non une preuve que chaque donnée est déjà dans Supabase, dans l'index RAG ou dans le lexique actif. Les dossiers #324/#326/#328/#330 et les lots #339/#358/#359 déjà fusionnés restent la source de vérité pour leurs périmètres. Les PR #355 et #360 sont encore à traiter ; les 757 gloses anglaises du lot 27 et la forme `Tinte` sans glose française sont des points bloquants identifiés.
 
 La récupération des conversations n'est pas encore exhaustive : les résumés ne restituent pas tous les messages sources mot à mot. Les formes dont le contexte manque restent explicitement marquées à récupérer plutôt que complétées par conjecture.
+
+## 12. Intégration des corrections directement confirmées — PR #366
+
+Les formes et sens suivants sont intégrés au registre lexical central avec provenance de validation utilisateur et gloses anglaises dérivées des gloses françaises :
+
+- `xude` = « ver » au sens général ; distinct de `dugunoxo`.
+- `dugunoxo` = « ver de terre utilisé comme appât pour pêcher les poissons » ; sens précis conservé séparément de `xude`.
+- `bante` = « absent » ; conservé en homonymie de l'entrée verbale `bante` = « absenter », avec catégorie grammaticale à préciser.
+- `bala` / `bara` = forme liée/variante verbale « refuser » ; l'entrée `bala` = « être coincé » reste distincte.
+- `balaaxu` = « refus » (nom), distinct de l'entrée existante « absence ».
+- `bentu` = « casser, rompre » ; statut mis à jour selon la confirmation directe du référent.
+- `Ni xutu jara` = « je me venge » ; graphie et traduction conservées exactement.
+- `xoso2` conserve le sens documentaire « vaincre », mais le référent confirme « casser, briser, se casser, se briser » ; le sens « vaincre » reste explicitement à vérifier.
+- `xoso3` = « mois, lune », à part des deux emplois verbaux `xoso1` et `xoso2`. La provenance du lot 22 et les 200 audios confirmés (199 du lot 22 + `ra` du lot 23) sont conservés.
+- `tooxe` reste « mal / douleur » et n'est pas réinterprété comme poisson ou poison.
+
+Les entrées homonymes ne sont pas fusionnées par simple identité de graphie. Les gloses anglaises sont des traductions des gloses françaises, pas des validations linguistiques supplémentaires.
