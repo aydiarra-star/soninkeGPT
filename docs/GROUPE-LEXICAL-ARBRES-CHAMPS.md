@@ -1970,3 +1970,24 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 **Références :**
 - PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
 - *Contribution à une meilleure connaissance des aliments locaux négligés au Sénégal*, passage consacré à *Hyphaene thebaïca* (p. 57 du document) : https://www.mcours.net/fra19/fra19rapham1669.pdf
+
+
+### BE9 — Anatomie alimentaire du fruit et comparaison des consommations
+
+- **Espèce concernée :** *Hyphaene thebaica*, forme locale gellé.
+- **Parties distinguées dans les descriptions botaniques :**
+  - péricarpe : enveloppe externe ;
+  - mésocarpe : couche fibreuse brunâtre, décrite comme comestible ;
+  - endocarpe : coque ligneuse dure ;
+  - graine / albumen : partie interne, à distinguer de la chair et de la coque.
+- **Donnée sénégalaise comparative :** le document *Contribution à une meilleure connaissance des aliments locaux négligés au Sénégal* décrit le mésocarpe comme fibreux et comestible. Il rapporte aussi, sans établir que ces pratiques concernent le Gajaaga/Bakel, l’aspiration d’un liquide sucré dans le fruit en formation, la transformation de l’enveloppe du fruit mûr en farine pour bouillie ou boisson après macération, et la consommation d’amandes germées lorsque l’albumen se ramollit.
+- **Donnée nigérienne comparative :** un document technique sur les ressources forestières du Niger indique séparément la consommation de la pulpe du fruit et celle de l’albumen, liquide ou solide. Il ne faut pas transposer ces détails au témoignage local.
+- **Donnée PROTA :** le mésocarpe n’est pas comestible chez tous les arbres ; celui de certains individus est apprécié. La source distingue aussi l’endosperme des graines immatures, consommé cru ou bouilli dans le nord du Nigeria, du mésocarpe du fruit.
+- **Témoignage direct Gajaaga/Bakel conservé séparément :** l’utilisateur mange le fruit de gellé, le trouve très bon, et indique qu’on peut le bouillir pour le manger plus facilement ou le manger cru, avec prudence pour les dents. La partie exacte consommée n’a pas été précisée ; ne pas la déduire du vocabulaire botanique des sources.
+- **Conclusion documentaire :** le témoignage confirme deux modes locaux de consommation du fruit, mais ne permet pas de dire si la cuisson porte sur le fruit entier, sur la chair seule, ni d’identifier la partie dure qui expose les dents. Ces détails restent ouverts.
+- **Statut :** comparaison bibliographique, distincte de l’attestation locale. Aucun nouveau nom soninké ni aucune recette supplémentaire ne sont ajoutés.
+
+**Références :**
+- *Contribution à une meilleure connaissance des aliments locaux négligés au Sénégal*, p. 57 : https://www.mcours.net/fra19/fra19rapham1669.pdf
+- PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
+- Ressources forestières du Niger, fiche *Hyphaene thebaica* : https://cgspace.cgiar.org/server/api/core/bitstreams/810ad9e6-d436-4bd8-9b7b-c8586b612496/content
