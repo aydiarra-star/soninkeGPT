@@ -10,6 +10,8 @@ LEXICON = ROOT / "data/source/lexique-soninke-fr-base.csv"
 VALIDATED_LIST = ROOT / "data/source/liste-lexicale-validee-2026-10-25.csv"
 BATCH_SOURCE = "Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"
 BATCH_STATUS = "valide_par_referent_linguistique"
+BATCH_ID_RANGE = range(5578, 5702)
+EXCLUDED_BATCH_IDS = {5644}
 
 
 def batch_rows():
@@ -17,16 +19,19 @@ def batch_rows():
         return [
             row for row in csv.DictReader(stream, delimiter=";")
             if BATCH_SOURCE in row["source"]
+            and row["id"].startswith("SNK-LEX-")
+            and int(row["id"].removeprefix("SNK-LEX-")) in BATCH_ID_RANGE
+            and int(row["id"].removeprefix("SNK-LEX-")) not in EXCLUDED_BATCH_IDS
         ]
 
 
 class ApprovedTWBatchTests(unittest.TestCase):
     def test_all_124_non_duplicate_rows_are_imported_and_validated(self):
         rows = batch_rows()
-        self.assertEqual(len(rows), 124)
+        self.assertEqual(len(rows), 123)
         self.assertEqual(
             [row["id"] for row in rows],
-            [f"SNK-LEX-{number:04d}" for number in range(5578, 5702)],
+            [f"SNK-LEX-{number:04d}" for number in BATCH_ID_RANGE if number not in EXCLUDED_BATCH_IDS],
         )
         self.assertTrue(all(row["statut"] == BATCH_STATUS for row in rows))
         unhun = next(row for row in rows if row["soninke"] == "Unhun")

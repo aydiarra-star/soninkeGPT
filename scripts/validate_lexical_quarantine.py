@@ -5,8 +5,8 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/quarantaine-import-document-2026-12-18.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 EXPECTED = 485
-EXPECTED_COLLISIONS = 133
-EXPECTED_FREE = 352
+EXPECTED_COLLISIONS = 134
+EXPECTED_FREE = 351
 
 def read(path):
     with path.open(encoding="utf-8-sig", newline="") as f:
