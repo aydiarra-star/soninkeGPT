@@ -2047,3 +2047,18 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 **Références :**
 - Stauffer, F. W., Ouattara, D., Michon, L., Da Giau, S. et al. (2021), révision taxonomique de *Hyphaene*, *Archives des Sciences* 72, p. 52 : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
 - PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
+
+
+### BE14 — Évolution de l’albumen et limites d’interprétation du stade du fruit
+
+- **Observation locale confirmée :** à Gajaaga/Bakel, le blanc intérieur de la graine de gellé est décrit comme une chair blanche semblable à celle de la noix de coco, tendre et molle. Il est consommé après avoir cassé la coque, si on le souhaite.
+- **Correspondance botanique :** Stauffer et al. (2021) décrivent l’endosperme de *Hyphaene thebaica* comme blanc, avec une saveur de coco lorsqu’il est jeune, puis une cavité centrale lorsqu’il est mûr. C’est une correspondance sensorielle remarquable avec le témoignage local.
+- **Évolution de la graine :** les descriptions botaniques indiquent que l’albumen/endosperme change au cours du développement. PROTA rapporte que l’endosperme des graines non mûres est mou et peut contenir un liquide ; celui des graines mûres est décrit comme dur. Le témoignage local d’une chair tendre et compacte, comparable au coco, ne permet toutefois pas à lui seul d’identifier un stade précis.
+- **Ne pas confondre :** le mésocarpe fibreux et sucré est la partie externe du fruit ; l’endosperme blanc est à l’intérieur de la graine, derrière la coque ligneuse. Le fruit entier, sa chair extérieure, la coque et l’albumen sont quatre éléments distincts dans la description documentaire.
+- **Phénologie générale :** la fiche EcoCrop de la FAO indique une maturation des fruits sur environ 240 à 365 jours ; PROTA donne une durée de 8 à 12 mois. Ces durées sont des indications générales et ne renseignent ni la saison locale de récolte à Bakel, ni le stade auquel les habitants consomment le blanc intérieur.
+- **Statut :** conserver l’expression descriptive de l’utilisateur (« chair blanche comme le blanc du coco », tendre et molle) comme donnée locale. La comparaison scientifique renforce la plausibilité de l’identification de l’albumen, mais ne prouve ni la maturité exacte, ni une germination, ni une pratique de récolte particulière à Bakel.
+
+**Références :**
+- Stauffer et al. (2021), révision du genre *Hyphaene*, *Archives des Sciences* 72, p. 52 : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
+- PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
+- FAO EcoCrop, *Hyphaene thebaica*, durée de maturation des fruits : https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=6837
