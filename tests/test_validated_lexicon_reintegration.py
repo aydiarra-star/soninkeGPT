@@ -145,7 +145,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertEqual(len(tinte), 1)
         self.assertEqual(tinte[0]["francais"], "")
         self.assertEqual(tinte[0]["review_status"], "validated_by_referent")
-        self.assertIn("glose française manquante", tinte[0]["notes_referent"].lower())
+        self.assertIn("glose_francaise_manquante", tinte[0]["review_flags"])
 
         audio_queue = Path("data/source/audio-lot-27-validated-queue.csv")
         with audio_queue.open(encoding="utf-8-sig", newline="") as handle:
