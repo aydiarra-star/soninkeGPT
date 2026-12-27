@@ -4,6 +4,8 @@
 
 Ce suivi relie les audits thématiques du lot du 18 décembre aux validations ultérieures du registre L57-L70. Il ne transforme pas une proximité de forme, de sens ou de domaine en identité lexicale.
 
+**Mise à jour du 27 décembre 2026 :** le référent a confirmé les 69 formes et gloses du lot du 18 décembre. Cette confirmation porte sur les formes et leurs gloses françaises; elle ne valide pas automatiquement les rapprochements, variantes, homonymies ou segmentations proposés dans les tableaux ci-dessous. Ces distinctions restent séparées.
+
 Règles appliquées :
 - préserver les graphies transmises, y compris les traits d'union et les voyelles ;
 - distinguer les sens, catégories grammaticales et fonctions sociales ;
