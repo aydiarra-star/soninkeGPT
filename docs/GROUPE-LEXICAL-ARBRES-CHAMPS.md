@@ -1772,3 +1772,34 @@ Usages directement confirmés dans le témoignage local : cordes à partir de l'
 - Ndiaye et al., étude ethnobotanique sénégalaise signalant l'usage de l'écorce de baobab et de *Piliostigma reticulatum* comme cordage : https://rivieresdusud.uasz.sn/xmlui/bitstream/handle/123456789/664/ndiaye_article_2017.pdf?isAllowed=y&sequence=1
 - PRÉLUDE, notice ethnobotanique vétérinaire sur les fibres d'écorce utilisées pour une suture en Côte d'Ivoire : https://www.ethnopharmacologia.org/recherche-dans-prelude/?plant_id=383
 
+
+
+## BB — Objets possibles en fibres de kide : état des attestations
+
+### BB1. Usages locaux confirmés dans le Gajaaga autour de Bakel
+
+Le témoignage direct confirme uniquement :
+- l'écorce prélevée sur les branches de `kide` (*Adansonia digitata*) sert à fabriquer des cordes ;
+- l'écorce des branches fragiles sert à fabriquer des fils ;
+- le traitement varie selon l'objet que l'on souhaite obtenir ; l'écorce peut être pliée ou transformée en fil.
+
+Aucun objet fini précis (filet, sac, natte, panier, harnais, couture, piège ou instrument) n'est encore identifié par le témoignage. Ne pas les enregistrer comme usages locaux acquis.
+
+### BB2. Objets attestés dans les sources comparatives
+
+- PROTA décrit les fibres d'écorce du baobab pour cordes, ficelles, cordes d'instruments, pièges, filets de pêche, pagnes, sacs, paniers, nattes et chapeaux imperméables. La fiche précise que la fibre est généralement prélevée sur la partie inférieure du tronc ; cette méthode ne doit pas remplacer le témoignage local portant sur les branches.
+- Une étude sénégalaise sur les ressources ligneuses rapporte l'écorce du baobab et celle de *Piliostigma reticulatum* comme cordage pour cases, palissades et attaches de fagots de bois ou d'épis de mil. Il s'agit d'une comparaison sénégalaise ; ne pas en déduire que tous ces usages sont attestés à Bakel.
+- Une étude ethnobotanique du Togo rapporte des fibres d'écorce pour cordage et objets artisanaux, mais dans des groupes et contextes togolais distincts. Elle confirme la diversité des usages possibles, pas leur présence au Gajaaga.
+- Une notice du Nord-Cameroun mentionne des cordes en fibres d'écorce et des jupes de ficelles chez les Fali. Cette information reste extérieure au corpus soninké.
+
+### BB3. Conclusion méthodologique
+
+La corde et le fil sont les deux productions locales confirmées à ce stade. Les objets cités dans les sources comparatives constituent des pistes d'enquête, jamais des équivalents automatiques. Ne pas attribuer aux fils locaux un usage de couture, d'attache, de pêche ou de tissage sans nouvelle attestation du Gajaaga. Aucun nom soninké de ces objets n'est ajouté ici.
+
+### BB4. Références
+
+- PROTA, *Adansonia digitata L.*, fiche d'usages : https://prota.prota4u.org/protav8.asp?g=pe&p=Adansonia+digitata+L. ; version française : https://plantuse.plantnet.org/fr/Adansonia_digitata_%28PROTA%29
+- Ndiaye et al., étude ethnobotanique sénégalaise, passage sur l'écorce de baobab et les cordages : https://rivieresdusud.uasz.sn/xmlui/bitstream/handle/123456789/664/ndiaye_article_2017.pdf?isAllowed=y&sequence=1
+- « Connaissances ethnobotaniques du baobab (*Adansonia digitata* L.) au Togo » : https://popups.uliege.be/1780-4507/index.php?id=12272
+- Malzy, P. (1954), « Quelques plantes du Nord Cameroun et leurs utilisations », notice ethnobotanique PRELUDE : https://www.ethnopharmacologia.org/recherche-dans-prelude/?plant_id=383
+
