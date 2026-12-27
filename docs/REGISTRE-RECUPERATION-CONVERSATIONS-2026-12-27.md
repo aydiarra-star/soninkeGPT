@@ -165,6 +165,34 @@ Ces grands dossiers sont déjà présents dans le dépôt et ont des tests dédi
 | KANMU et JI | `data/grammaire/grammar-retrieval.json` et `data/source/lexique-soninke-fr-base.csv` | 37 identifiants KANMU-001–012 et JI-001–025 représentés au lexique central ; PR #330 fusionnée. |
 | Ciel, univers, temps, saisons, climat, eau et inondations | dossier de recherche KANMU/JI et sources Chastanet/ORSTOM-IRD | Formes et divergences préservées ; ne pas fusionner `xaso` / `qaso`, ni les formes de crue sans arbitrage. |
 
+### Formes botaniques, anatomiques et hydrologiques récupérées
+
+**Arbres, plantes et parties végétales :**
+- `gellé` — paniers / nattes ; attestation locale rapportée, détails à vérifier.
+- `khamé` — *Guiera senegalensis* ; identification locale déjà validée.
+- `kide` — *Adansonia digitata* (baobab), attestation documentaire à comparer.
+- `nete` — *Parkia biglobosa* (néré), attestation documentaire à comparer.
+- `sexenne` — *Balanites aegyptiaca*, attestation documentaire à comparer.
+- `gowé` / `gawé` — paire de formes à conserver ; sens et identification à retrouver.
+- `yíttè` — arbre ; `yíttírénmè` — fruit ; `dárè` — feuille ; `ñìimê` — racine ; `kórómè` — écorce ; `hùugê` — fleur ; `sókkè` — herbe.
+- `yaahé`, `xande`, `turunba` / `Touroumba`, `waayé` / `Wayé` : identifications détaillées ci-dessous ; garder les graphies et divergences documentaires.
+
+**Parenté, personnes et parties du corps — formes tonales relevées :**
+- `tóxò` — prénom ; `jànmû` — nom.
+- `yàxàrê` — femme ; `yúgò` — homme ; `sèrê` — homme.
+- `lémínè` — enfant ; `yàqqê` — épouse ; `kìinê` — mari / bœuf porteur.
+- `sàaxê` — mère ; `hàabê` — père ; `yáaxè` — œil ; `Súgò` — chèvre.
+- Statut : formes issues d'un inventaire de recherche ; préserver les tons et les sens rapportés, sans promotion Gajaaga/Bakel tant que la variété et l'attestation ne sont pas confirmées.
+
+**Ciel, temps, saisons, climat et eau :**
+- `kiye` — soleil / jour.
+- `xaso` / `qaso` — lune ; ne pas fusionner automatiquement.
+- `ñugu ji` — eau des Pléiades ; `jin buru` — mauvaise pluie.
+- `baawo` / `getimaare` — formes à comparer.
+- `ŋaame` / `ŋaami` / `ŋaamindi` — inondation / crue ; conserver les graphies distinctes.
+- `alimansoco`, `xaare`, `kaawa` / `kaawandi` / `kaawaye`, `ji-n-batte`, `ji-n-kalle`, `gede`, `fara`, `xomi` — formes du dossier hydrologie/climat ; les sens individuels non explicitement récupérés restent à vérifier.
+- Sources de recherche à garder liées : Monique Chastanet, IRD/Ibis Press (2002), pp. 189–203 ; ORSTOM/IRD (1984), enquêtes Gajaaga/Bakel et Gidimaxa. Les données Kingi, Mali et autres variétés restent comparatives.
+
 ### Corrections botaniques et fruits retrouvées
 
 - `yaahé` — *Piliostigma reticulatum*.
