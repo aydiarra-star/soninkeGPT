@@ -1736,3 +1736,15 @@ Ne pas attribuer automatiquement ces cordes à la pêche, à l’élevage, à l�
 - Statut : attestation locale confirmée ; détails techniques complémentaires ouverts.
 
 Conserver cette entrée sans la fusionner avec les descriptions générales d’extraction de fibres sur le tronc. Aucune intégration automatique au lexique actif ou au RAG n’est autorisée par cette seule mise à jour documentaire.
+
+
+## AZ — Kide : distinction entre écorce pour cordes et écorce pour fils (témoignage direct, Gajaaga autour de Bakel)
+
+Complément apporté par le témoin local :
+- L’écorce utilisée pour fabriquer des cordes est prélevée sur une branche.
+- La manière de la préparer dépend de ce que l’utilisateur veut en faire : elle peut être pliée ou transformée en fil.
+- Précision supplémentaire : l’écorce des branches fragiles sert à fabriquer des fils.
+
+Conserver cette distinction entre l’écorce destinée aux cordes et celle des branches fragiles destinée aux fils, sans supposer que les deux produits sont identiques ni inventer d’étapes intermédiaires. Le témoignage ne précise pas encore comment les fils sont assemblés, torsadés ou utilisés.
+
+Identification de la plante déjà validée séparément par le témoin : `kide` = baobab (*Adansonia digitata*). Région : Gajaaga, autour de Bakel. Il s’agit d’une attestation directe locale, à distinguer des descriptions ethnobotaniques générales.
