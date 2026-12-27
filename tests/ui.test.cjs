@@ -255,6 +255,8 @@ const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-2
 assert.equal(fixedTemporalFacts.year, '2026');
 assert.ok(fixedTemporalFacts.timezone, 'Le contexte temporel doit déclarer le fuseau local.');
 assert.ok(fixedTemporalFacts.weekday_fr && fixedTemporalFacts.month_fr && fixedTemporalFacts.day);
+assert.equal(fixedTemporalFacts.relative_dates.tomorrow, 'lundi 28 décembre 2026');
+assert.equal(fixedTemporalFacts.relative_dates.yesterday, 'samedi 26 décembre 2026');
 const localTemporalAnswer = vm.runInContext("temporalLocalFallback('Quel jour sommes-nous aujourd’hui ?')", sandbox);
 assert.match(localTemporalAnswer, /Date locale/);
 assert.match(localTemporalAnswer, /lenki/);
