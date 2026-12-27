@@ -60,6 +60,42 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(!JSON.stringify(context).includes('LOT18-SNK-002'),
     'Les notes d’arbitrage ne doivent pas devenir des traductions ou synonymes recherchables');
 
+  // Guard the exact current status of active lexical matches: phonetic or semantic
+  // proximity must never silently promote a December 18 review-only candidate.
+  const expectedCentralStatuses = {
+    'SNK-LEX-1867': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-1868': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-3869': 'source_externe_a_verifier',
+    'SNK-LEX-4517': 'source_externe_a_verifier',
+    'SNK-LEX-1910': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-3349': 'source_externe_a_verifier',
+    'SNK-LEX-3401': 'source_externe_a_verifier',
+    'SNK-LEX-3936': 'source_externe_a_verifier',
+    'SNK-LEX-4243': 'source_externe_a_verifier',
+    'SNK-LEX-4560': 'source_externe_a_verifier',
+    'SNK-LEX-5512': 'source_externe_a_verifier',
+    'SNK-LEX-1884': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-2905': 'valide_par_referent_linguistique',
+    'SNK-LEX-2906': 'valide_par_referent_linguistique',
+    'SNK-LEX-0558': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-0561': 'candidat_dictionnaire_a_verifier',
+    'SNK-LEX-3232': 'valide_par_referent_linguistique',
+  };
+  for (const [id, expectedStatus] of Object.entries(expectedCentralStatuses)) {
+    const active = entries.find(item => item.id === id);
+    assert(active, 'Le rapprochement central doit rester présent : ' + id);
+    assert.equal(active.statut, expectedStatus,
+      'Le statut de ' + id + ' ne doit pas être promu ou dégradé par proximité lexicale');
+  }
+  for (const form of ['faaba-tugunne', 'faaba-xoore', 'maharaba', 'mba',
+    'sallifana', 'saxufo', 'suxufo', 'faajiri', 'sun-xaso', 'annabi',
+    'aljanna', 'almaami', 'amiina', 'junuubu', 'debere']) {
+    const candidate = rows.find(row => row.soninke === form);
+    assert(candidate, 'Le candidat doit rester dans le lot de revue : ' + form);
+    assert.equal(candidate.validation_status, 'a_verifier',
+      'Le candidat ne doit pas hériter du statut d’un rapprochement : ' + form);
+  }
+
   console.log('December 18 candidate import passed: 69 forms searchable, all review-only, no automatic phonetic merge.');
 })().catch(error => {
   console.error(error);
