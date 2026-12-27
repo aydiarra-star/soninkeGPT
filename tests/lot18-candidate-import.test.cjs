@@ -26,7 +26,9 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ",")');
   assert.equal(rows.length, 69, 'Les 69 formes fournies le 18 décembre doivent être conservées');
   assert(rows.every(row => row.validation_status === 'valide_par_referent'),
-    'Aucune des 69 formes ne doit être promue sans validation explicite');
+    'Les 69 formes doivent conserver leur validation explicite');
+  assert(rows.every(row => row.english && row.english_status === 'traduit_depuis_glose_francaise'),
+    'Les 69 gloses anglaises doivent être présentes et traçables');
 
   await evaluate('loadAllData()');
   const entries = evaluate('state.entries');
@@ -57,7 +59,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(!evaluate("lookupTerm('saxufo').exact").some(entry => entry.soninke === 'soxufo'),
     'Saxufo ne doit pas être fusionné automatiquement avec soxufo');
   assert(evaluate("lookupTerm('maharaba').exact").some(entry => entry.id === 'LOT18-SNK-068'),
-    'La réponse masculine à une salutation doit être consultable comme candidate');
+    'La réponse masculine à une salutation doit être consultable comme entrée validée');
   const context = evaluate("buildLocalCorpusContext('Rapprochement phonétique fort avec soxufo')");
   assert(!JSON.stringify(context).includes('LOT18-SNK-002'),
     'Les notes d’arbitrage ne doivent pas devenir des traductions ou synonymes recherchables');
