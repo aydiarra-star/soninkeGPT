@@ -27,7 +27,11 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
                     if f"Dossier KANMU-JI — {source_id};" in row["source"]
                 ]
                 self.assertEqual(len(matches), 1, f"{source_id} must be represented exactly once")
-                self.assertIn(f"statut original :", matches[0]["definition"])
+                definition = matches[0]["definition"]
+                self.assertIn("statut original :", definition)
+                self.assertIn("Métadonnées originales KANMU-JI:", definition)
+                self.assertRegex(definition, r"variété source = .+; production_eligible = false")
+                self.assertIn("audio_merge_eligible = false; decision = null.", definition)
 
     def test_new_records_remain_review_only(self):
         expected = {
