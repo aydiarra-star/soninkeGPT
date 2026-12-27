@@ -3241,7 +3241,6 @@ function generateResponse(message) {
       soninkeBlock("Xa wouy Diom", "Bonjour ! (salutation respectueuse)", "expression") +
       soninkeBlock("an moxo ?", "Comment ça va ? (singulier)", "expression") +
       soninkeBlock("Toora nta", "Tout va bien.", "expression") +
-      soninkeBlock("i kera di ?", "Comment vas-tu ?", "expression") +
       soninkeBlock("nawari", "Merci.", "mot") +
       soninkeBlock("oyi waxati", "Au revoir.", "expression") +
       `Écoutez chaque réplique et répétez-la : toutes les formes sont attestées dans le corpus.\n\n` +
