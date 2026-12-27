@@ -238,6 +238,25 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
+
+// Temporal questions must use the device's actual local clock and never fabricate a Soninke sentence.
+assert.equal(vm.runInContext("isTemporalQuestion('Quel jour sommes-nous aujourd’hui ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('En quelle année sommes-nous ?')", sandbox), true);
+const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-27T15:30:00Z'))", sandbox);
+assert.equal(fixedTemporalFacts.year, '2026');
+assert.ok(fixedTemporalFacts.timezone, 'Le contexte temporel doit déclarer le fuseau local.');
+const localTemporalAnswer = vm.runInContext("temporalLocalFallback('Quel jour sommes-nous aujourd’hui ?')", sandbox);
+assert.match(localTemporalAnswer, /Date locale/);
+assert.match(localTemporalAnswer, /lenki/);
+assert.match(localTemporalAnswer, /koota/);
+assert.match(localTemporalAnswer, /ne fabrique pas une phrase soninkée/);
+const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure est-il ?')", sandbox);
+assert.match(localClockAnswer, /Heure locale/);
+assert.doesNotMatch(localClockAnswer, /Soninké[^\\n]*lenki/);
+
+
 vm.runInContext(`
   state.entries = [
     { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },
