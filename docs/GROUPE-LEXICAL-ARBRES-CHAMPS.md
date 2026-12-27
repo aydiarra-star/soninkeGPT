@@ -1930,3 +1930,13 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - World Agroforestry, *Useful Trees and Shrubs of Ethiopia*, fiche *Hyphaene thebaica* : https://apps.worldagroforestry.org/usefultrees/pdflib/Hyphaene_thebaica_ETH.pdf
 - Nalado et al. (2023), « Ethnobotanical Survey of *Hyphaene thebaica* Products and their uses among Inhabitants of Katsina Metropolis », *UMYU Scientifica* 2(4), 189–194 : https://doi.org/10.56919/usci.2324.023
 
+
+
+### BE7 — Témoignage direct : consommation du fruit de gellé
+
+- **Forme locale :** `gellé`.
+- **Identification botanique :** palmier doum, *Hyphaene thebaica* (identification déjà validée par l’utilisateur).
+- **Zone du témoignage :** contexte de Gajaaga/Bakel, selon les informations locales déjà consignées dans ce dossier.
+- **Attestation directe :** l’utilisateur déclare avoir lui-même consommé le fruit de `gellé` et le trouver « très bon ».
+- **Portée exacte :** cette attestation confirme que le fruit est consommé et apprécié par au moins un locuteur/témoin local. Elle ne précise ni la partie exacte consommée (pulpe, chair ou autre), ni le stade de maturité, ni une préparation, ni la fréquence ou la généralité de cet usage.
+- **Statut :** témoignage direct de consommation et d’appréciation gustative ; conserver séparément des descriptions alimentaires comparatives issues de la littérature. Ne pas généraliser à toute la population ni inventer de recette.
