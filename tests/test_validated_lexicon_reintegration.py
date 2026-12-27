@@ -190,3 +190,6 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         self.assertIn("Aucun audio du lot 27 n'est validé", text)
         self.assertIn("ne jamais remplacer un audio validé", text)
+
+if __name__ == "__main__":
+    unittest.main()
