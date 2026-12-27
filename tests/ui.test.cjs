@@ -573,7 +573,7 @@ assert(academyMainScript, 'Le script principal de l’Académie doit être charg
 assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
 assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
   'Le script principal doit utiliser le cache-buster runtime actualisé');
-assert.equal(academyPracticeScript[1], '20261221-academy-runtime-3',
+assert.equal(academyPracticeScript[1], '20261227-tap-answer-2',
   'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
 assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy\.js\?v=/.test(src)).length, 1,
   'Le script principal de l’Académie doit être chargé une seule fois');
