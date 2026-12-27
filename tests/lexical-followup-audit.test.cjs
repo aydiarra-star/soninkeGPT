@@ -49,7 +49,7 @@ for (const [id, form, category] of expected) {
   assert(row, 'Candidate source missing: ' + id);
   assert.equal(row.soninke, form, 'Candidate form mismatch: ' + id);
   assert.equal(row.categorie_proposee, category, 'Candidate category mismatch: ' + id);
-  assert.equal(row.validation_status, 'a_verifier', 'Candidate must remain review-only: ' + form);
+  assert.equal(row.validation_status, 'valide_par_referent', 'Candidate must retain explicit referent validation: ' + form);
   assert(report.includes(id) && report.includes('`' + form + '`'),
     'Follow-up report must trace the source ID and exact form: ' + id);
 }
@@ -59,7 +59,7 @@ assert.equal(expected.filter(x => x[2] === 'salutations').length, 2);
 assert.equal(expected.filter(x => x[2] === 'religion').length, 11);
 const halaki = candidateById.get('LOT18-SNK-010');
 assert(halaki && halaki.soninke === 'halaki' && halaki.categorie_proposee === 'verbe' &&
-  halaki.validation_status === 'a_verifier',
+  halaki.validation_status === 'valide_par_referent',
   'halaki must stay in the verb track, outside the 15-form thematic count');
 assert(report.includes('LOT18-SNK-010') && report.includes('chantier verbal'));
 
@@ -90,10 +90,10 @@ for (const [id, form, status] of activeChecks) {
 const normalize = s => String(s || '').normalize('NFC').toLocaleLowerCase('fr');
 for (const [, form] of expected) {
   assert(!lexicon.some(r => normalize(r.soninke) === normalize(form)),
-    'Review-only candidate must not have become an active headword: ' + form);
+    'Referent-confirmed candidate must not be duplicated in the central lexicon: ' + form);
   assert(!lexicon.some(r => String(r.variantes || '').split(/[;,|]/)
     .some(v => normalize(v.trim()) === normalize(form))),
-    'Review-only candidate must not have become an active variant: ' + form);
+    'Referent-confirmed candidate must not be duplicated as a variant: ' + form);
 }
 
 const l57ByForm = new Map(l57.map(r => [r.soninke, r]));
@@ -111,4 +111,4 @@ for (const form of confirmed) {
     'Report must preserve the separately validated L57-L70 form: ' + form);
 }
 assert.equal(confirmed.length, 14);
-console.log('Lexical follow-up audit passed: 15 review-only candidates, 13 active status references, 14 separate L57-L70 validations; no candidate promoted.');
+console.log('Lexical follow-up audit passed: 15 referent-confirmed forms, 13 separate active status references, 14 L57-L70 validations; no duplicate central promotion.');
