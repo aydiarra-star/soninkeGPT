@@ -1616,3 +1616,21 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 - Silva-RIAT, « Le Ronier », notice artisanale sur les feuilles, fibres et racines de *Borassus aethiopum* ; données comparatives, noms vernaculaires explicitement attribués à d'autres langues.
 - Hyphaene, « Field Mission Senegal 2018 » : observation d'objets artisanaux en feuilles de rônier dans la région de Thiès.
 - Synthèse régionale sur les produits ligneux et non ligneux en Afrique de l'Ouest : usages comparatifs de *Calotropis procera*, du doum et du rônier, non spécifiques au Gajaaga.
+
+
+## AU. Feuilles de baobab dans le traitement des poteries du Gajaaga et du Bundu
+
+### AU1. Attestation ethnographique et ethnoarchéologique
+- Cameron D. Gokee, dans sa thèse *Daily Life in the Land of Bambuk: An Archaeological Study of Political Economy at Diouboye* (University of Michigan, 2012), rapporte pour le Gajaaga et le Bundu une tradition céramique dans laquelle des potiers soninkés, peuls et malinkés préparent l'argile avec du grog (tessons pilés) et de la paille, montent des colombins sur une base moulée, raclent verticalement les bords, puis décorent les jarres par incisions et impressions à la roulette.
+- La même description indique un revêtement organique sombre produit à partir de feuilles de baobab (*Adansonia digitata*). Il s'agit d'un usage technique des feuilles, distinct de leur emploi alimentaire déjà documenté pour `kide`.
+- La source présente cette tradition comme partagée par plusieurs groupes de potiers du Gajaaga et du Bundu : ne pas la qualifier d'exclusivement soninkée, ni supposer que tous les ateliers ou villages l'appliquaient.
+- L'auteur renvoie aux travaux de Gelbert (1999, 2001, 2003) pour cette tradition. Cette information concerne la technologie céramique et ne fournit aucun nouveau nom soninké de plante ou d'ustensile.
+
+### AU2. Conséquences pour le dossier ethnobotanique
+- Ajouter un usage matériel de *Adansonia digitata* : feuilles utilisées pour produire un revêtement organique sombre appliqué aux jarres.
+- Maintenir séparés les usages déjà connus de `kide` : feuilles alimentaires/séchées et pilées, et feuilles utilisées dans le traitement de surface de poteries.
+- Ne pas confondre ce revêtement organique avec une glaçure minérale, ni inventer un nom local pour la préparation, la matière ou l'étape technique.
+- Cette attestation concerne Gajaaga et Bundu à l'échelle régionale ; elle ne permet pas d'attribuer automatiquement la pratique à chaque village du Gajaaga ni de la relier à un lexème particulier.
+
+### AU3. Référence
+- Gokee, Cameron D. (2012), *Daily Life in the Land of Bambuk: An Archaeological Study of Political Economy at Diouboye*, PhD dissertation, University of Michigan, chapitre 4, discussion des traditions céramiques du Gajaaga et du Bundu, autour de la p. 146 de la pagination imprimée du PDF (section « Atlantic Era Components in the Madina-Sadatou Study Area »). L'auteur s'appuie notamment sur Gelbert (1999, 2001, 2003).
