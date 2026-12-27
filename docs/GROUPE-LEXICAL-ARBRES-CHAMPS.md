@@ -1848,3 +1848,38 @@ L'utilisateur confirme que, dans le Gajaaga autour de Bakel, les feuilles de `ge
 
 Ne pas en déduire la technique détaillée, la partie précise de la feuille employée (limbe, nervure, pétiole), les étapes de préparation, ni d'autres objets non confirmés. Les descriptions botaniques comparatives de la section BC2–BC3 restent distinctes de ce témoignage.
 
+
+
+## BD — gellé : préparation des feuilles et techniques de tressage, comparaison régionale
+
+### BD1. Procédé technique décrit par PROTA — comparaison, non témoignage de Bakel
+
+La fiche PROTA décrit la préparation générale des feuilles de *Hyphaene thebaica* pour la vannerie :
+1. Séparer les segments de la feuille.
+2. Les mouiller pour les assouplir.
+3. Retirer la nervure médiane.
+4. Diviser le limbe en bandes.
+5. Adapter la largeur des bandes à l'objet à confectionner.
+
+Cette séquence est une description documentaire générale. Elle ne doit pas être présentée comme le procédé exact utilisé par les artisanes du Gajaaga tant qu'un témoignage local ne l'a pas confirmé.
+
+### BD2. Formes et assemblages possibles dans les sources
+
+Les références botaniques et comparatives décrivent le tressage de bandes en nattes, paniers et récipients ; les nervures médianes peuvent servir de structure ou d'armature. La fiche PROTA mentionne aussi des éventails, chapeaux, passoires, bols, sacs, cordes et filets. Ces objets ne sont pas tous attestés dans le Gajaaga : seuls les paniers et les nattes en feuilles de `gellé` ont été confirmés par l'utilisateur.
+
+### BD3. Précaution régionale importante : mission de terrain au Sénégal en 2018
+
+Le compte rendu de la mission scientifique Hyphaene au Sénégal en 2018 signale la présence de *H. thebaica* autour de Matam, mais rapporte que les chercheurs ont trouvé peu d'objets de cette espèce sur le marché de Matam ; plusieurs objets observés semblaient provenir du Mali. Le compte rendu indique aussi que les usages artisanaux locaux du palmier étaient peu visibles dans les villages visités. Cette observation ne contredit pas le témoignage direct sur Bakel : elle concerne d'autres localités et une enquête ponctuelle. Elle montre surtout qu'il ne faut pas généraliser à toute la vallée du Sénégal ni confondre provenance commerciale et fabrication locale.
+
+### BD4. Attestations locales du Gajaaga conservées séparément
+
+- Nom local validé : `gellé` = *Hyphaene thebaica*.
+- Témoignage direct : les feuilles servent à fabriquer des paniers et des nattes dans le Gajaaga autour de Bakel.
+- Les étapes exactes de préparation, le type de feuille (jeune ou âgée), la largeur des bandes, les motifs, les points de tressage, les outils et les noms soninkés des techniques ne sont pas encore documentés localement.
+
+### BD5. Références
+
+- PROTA, *Hyphaene thebaica*, préparation après récolte et usages : https://plantuse.plantnet.org/fr/Hyphaene_thebaica_%28PROTA%29
+- Mission Hyphaene au Sénégal, 2018, observations autour de Matam et du marché local : https://www.hyphaene.org/index.php/fieldwork/field-mission-senegal-2018
+- Stauffer et al., *The Palm flora of West Africa*, Archives des Sciences 72 (2021), p. 1–77, usages artisanaux comparatifs : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
+
