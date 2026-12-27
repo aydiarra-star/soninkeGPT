@@ -61,10 +61,10 @@ Les formes `baraaje` (« grâce divine »), `jaabe` (« parole d'un marabout »,
 
 1. **Parenté :** confirmer si les graphies avec trait d'union `faaba-tugunne` et `faaba-xoore` sont des segmentations possibles des formes sans trait d'union déjà enregistrées ; garder explicitement le contraste cadet/aîné.
 2. **Salutations :** fournir un dialogue naturel complet qui établit la relation éventuelle entre `mba` et `nba`, ainsi que l'usage autonome de `maharaba`.
-3. **Prières :** préciser la prononciation, la variété et des phrases naturelles pour `sallifana`, `saxufo`, `suxufo` et `faajiri).
+3. **Prières :** préciser la prononciation, la variété et des phrases naturelles pour `sallifana`, `saxufo`, `suxufo` et `faajiri`.
 4. **Calendrier religieux :** confirmer la segmentation de `sun-xaso` / `sunxaso`.
-5. **Termes religieux :** confirmer la prononciation et l'autonomie de `annabi`, `aljanna`, `almaami), `amiina) et fournir un contexte d'emploi pour `debere`.
-6. **Péché :** arbitrer oralement `junuubu) face à `junubu), sans toucher à la fiche déjà validée.
+5. **Termes religieux :** confirmer la prononciation et l'autonomie de `annabi`, `aljanna`, `almaami`, `amiina` et fournir un contexte d'emploi pour `debere`.
+6. **Péché :** arbitrer oralement `junuubu` face à `junubu`, sans toucher à la fiche déjà validée.
 
 ## 5. Bilan de statut
 
