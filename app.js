@@ -3037,7 +3037,7 @@ function classifyTemporalQuestion(message) {
     { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
     { type: "season", pattern: /\b(quelle saison|saison actuelle|dans quelle saison|what season is it|current season)\b/u },
     { type: "relative", pattern: /\b(aujourd hui|aujourdhui|maintenant|en ce moment|hier|avant hier|demain|apres demain|la veille|le lendemain|prochainement|la semaine prochaine|le mois prochain|l annee prochaine|la semaine derniere|le mois dernier|l annee derniere)\b/u },
-    { type: "period", pattern: /\b(matin|matinee|midi|apres midi|soir|soiree|minuit|nuit|semaine|week end|weekend|trimestre|semestre|saison|siecle)\b/u }
+    { type: "period", pattern: /\b(quel moment de la journee|moment de la journee|matin|matinee|midi|apres midi|soir|soiree|minuit|nuit|semaine|week end|weekend|trimestre|semestre|saison|siecle)\b/u }
   ];
 
   const matched = intents.filter((item) => item.pattern.test(text)).map((item) => item.type);
