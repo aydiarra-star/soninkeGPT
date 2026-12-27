@@ -52,7 +52,7 @@ jobs:
       - name: Indexer sans remplacer les audios existants
         run: python scripts/generate_voice.py
       - name: Générer exclusivement les 200 mots approuvés
-        run: python scripts/generate_voice.py --generate --device cpu --limit 200 --validated-queue data/source/audio-lot-25-validated-queue.csv
+        run: python scripts/generate_voice.py --generate --device cpu --limit 200 --validated-queue data/source/audio-lot-26-validated-queue.csv
       - name: Vérifier les 200 WAV et préserver toutes les validations antérieures
         run: |
           python scripts/validate_lot26_audio_queue.py --post-generation
@@ -87,13 +87,13 @@ jobs:
           import csv, json, shutil
           from pathlib import Path
           root=Path(".")
-          queue=list(csv.DictReader(Path("data/source/audio-lot-25-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          queue=list(csv.DictReader(Path("data/source/audio-lot-26-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
           memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
           by_text={item.get("text","").casefold():item for item in memory.get("audio",[])}
           out=Path("review-bundle")
           (out/"audio/generated").mkdir(parents=True,exist_ok=True)
           shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
-          shutil.copy2("data/source/audio-lot-25-validated-queue.csv",out/"audio-lot-25-validated-queue.csv")
+          shutil.copy2("data/source/audio-lot-26-validated-queue.csv",out/"audio-lot-26-validated-queue.csv")
           copied=0
           for row in queue:
               item=by_text.get(row["soninke"].casefold())
@@ -134,7 +134,7 @@ jobs:
           delete-branch: false
           title: "Revue humaine — lot audio 25 — 200 mots"
           body: |
-            Lot 25: 200 formes déjà validées linguistiquement par le référent et sans audio exact indexé ni fichier WAV préexistant au contrôle.
+            Lot 26: 200 formes déjà validées linguistiquement par le référent et sans audio exact indexé ni fichier WAV préexistant au contrôle.
             Les 200 clones doivent rester voice_clone_unreviewed jusqu’à écoute et confirmation explicites de l’utilisateur.
             Aucune source lexicale ni aucun audio validé antérieur n’est modifié.
             Aucun audio n'est fusionné automatiquement dans main.
