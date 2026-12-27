@@ -2034,3 +2034,16 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - **Portée :** cette comparaison décrit l’aspect et la consistance perçus ; elle ne signifie pas que la partie est botaniquement identique à la chair de noix de coco. Elle ne permet pas, à elle seule, de déterminer le stade de maturité ou de germination de la graine.
 - **Statut :** témoignage direct local, complémentaire aux attestations précédentes sur le fruit bouilli ou cru et sur la consommation facultative du blanc intérieur. Ne pas remplacer cette description par « gel », « liquide » ou « graine germée ».
 
+
+
+### BE13 — Correspondance botanique précise : albumen blanc à saveur de coco lorsqu’il est jeune
+
+- **Témoignage direct Gajaaga/Bakel :** le blanc intérieur de la graine de gellé est décrit comme une chair blanche comparable à la chair de noix de coco, tendre et molle, consommée après ouverture de la coque.
+- **Correspondance publiée particulièrement pertinente :** Stauffer et al. (2021), dans leur révision taxonomique du genre *Hyphaene*, décrivent chez *H. thebaica* un endosperme blanc qui présente une « coconut flavour when young » (saveur de coco lorsqu’il est jeune) et une cavité centrale lorsqu’il est mûr. Cette description correspond étroitement à la comparaison sensorielle donnée par l’utilisateur, sans démontrer à elle seule que les fruits consommés à Bakel sont au même stade de développement.
+- **Distinction avec le mésocarpe :** la chair fibreuse extérieure du fruit (mésocarpe) est une partie distincte de l’endosperme blanc situé dans la graine. Les deux parties ne doivent pas être confondues dans la fiche alimentaire.
+- **Consistance et stade :** PROTA indique que l’endosperme des graines immatures est tendre, avec une cavité contenant un liquide, et que celui des graines mûres devient dur. L’article taxonomique précise également le changement entre saveur de coco à l’état jeune et cavité centrale à maturité. Ces descriptions rendent plausible un lien entre la texture rapportée et un stade jeune, mais le témoignage local ne précise pas le stade exact ; ne pas le fixer sans confirmation.
+- **Statut :** comparaison bibliographique forte pour la saveur et la couleur, associée à une attestation sensorielle directe locale. Ne pas transformer la comparaison « comme la chair blanche du coco » en identité botanique ou en diagnostic certain de maturité.
+
+**Références :**
+- Stauffer, F. W., Ouattara, D., Michon, L., Da Giau, S. et al. (2021), révision taxonomique de *Hyphaene*, *Archives des Sciences* 72, p. 52 : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
+- PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
