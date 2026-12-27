@@ -5686,7 +5686,8 @@ async function loadAllData() {
       source: "Lot lexical fourni par le référent — 2026-12-18; validation explicite du référent — 2026-12-27",
       statut: row.validation_status || "a_verifier",
       variantes: "",
-      exemple_original: row.notes || "",
+      // Les notes d’arbitrage restent dans le registre de revue; elles ne sont pas des exemples de langue.
+      exemple_original: "",
       isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.validation_status || ""),
     }, { checkVariants: false, allowHomonyms: true });
   }
