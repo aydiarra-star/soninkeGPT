@@ -1,4 +1,4 @@
-name: Générer le lot audio Soninké 25 — 200 mots
+name: Générer le lot audio Soninké 26 — 200 mots
 on:
   push:
     branches: [main]
@@ -132,7 +132,7 @@ jobs:
           branch: audio-review/lot26-200-\${{ github.run_number }}
           base: main
           delete-branch: false
-          title: "Revue humaine — lot audio 25 — 200 mots"
+          title: "Revue humaine — lot audio 26 — 200 mots"
           body: |
             Lot 26: 200 formes déjà validées linguistiquement par le référent et sans audio exact indexé ni fichier WAV préexistant au contrôle.
             Les 200 clones doivent rester voice_clone_unreviewed jusqu’à écoute et confirmation explicites de l’utilisateur.
