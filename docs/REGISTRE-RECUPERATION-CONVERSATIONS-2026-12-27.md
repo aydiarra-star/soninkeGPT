@@ -32,20 +32,62 @@ Ces formes ont été relevées dans les échanges « Poursuite des mots graphiqu
 
 | Formes exactes relevées | Statut | Action |
 |---|---|---|
-| `kutu kutu`, `kutukutunde`, `kutu-kutu` | à rattacher à la source | Vérifier si répétition, dérivation ou variantes distinctes. |
-| `wuruwuruye`, `wuru-wuru` | à rattacher à la source | Conserver forme attachée et forme avec trait d'union. |
-| `sanqi-sanqi` | à rattacher à la source | Glose et variété à retrouver. |
-| `fonne-fonne` | à rattacher à la source | Glose et variété à retrouver. |
-| `buru-buru` | à rattacher à la source | Glose et variété à retrouver. |
-| `baane-baane` | à rattacher à la source | Glose et variété à retrouver. |
-| `fillo-fillo` | à rattacher à la source | Glose et variété à retrouver. |
+| `kutu kutu`, `kutukutunde`, `kutu-kutu` | à rattacher à la source | Glose proposée pour `kutu-kutu` : « morceler » ; non validée par l'utilisateur. Vérifier répétition/dérivation. |
+| `wuruwuruye`, `wuru-wuru` | à rattacher à la source | Glose proposée pour `wuru-wuru` : « courir très vite / se précipiter » ; non validée par l'utilisateur. |
+| `sanqi-sanqi` | à rattacher à la source | Glose proposée dans un ancien relevé : « disperser complètement » ; non validée par l'utilisateur. |
+| `fonne-fonne` | à rattacher à la source | Glose proposée : « un petit peu / peu à peu » ; non validée par l'utilisateur. |
+| `buru-buru` | à rattacher à la source | Glose proposée : « à l'excès » ; non validée par l'utilisateur. |
+| `baane-baane` | à rattacher à la source | Glose proposée : « un à un » ; non validée par l'utilisateur. |
+| `fillo-fillo` | à rattacher à la source | Glose proposée : « deux à deux » ; non validée par l'utilisateur. |
 | `koota wo koota`, `sere wo sere`, `debe wo debe` | à rattacher à la source | Préserver comme séquences multi-mots ; ne pas attacher les éléments. |
 | `do no` / `doono` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
 | `ga nta` / `ganta` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
 | `ma nta` / `manta` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
-| `yige raxe` / `yigeraxe` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
-| `mini raxe` / `miniraxe` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `yige raxe` / `yigeraxe` | paire à arbitrer | Paire proposée comme forme libre / lexicalisée ; glose non récupérée. |
+| `mini raxe` / `miniraxe` | paire à arbitrer | Paire proposée comme forme libre / lexicalisée ; glose non récupérée. |
 | `kara`, `kari`, `kare`, `wari` | formes à réexaminer | Le résumé antérieur associait des sens, mais l'attestation complète manque ; ne pas importer ces gloses sur la seule base du résumé. |
+
+
+
+### 2.1 Oppositions tonales relevées — non validées
+
+Les oppositions suivantes ont été proposées dans le travail de mots graphiques. Conserver les tons et les graphies exactes, mais ne pas les promouvoir comme sens validés sans confirmation du référent :
+
+| Forme | Glose de travail | Statut |
+|---|---|---|
+| `qáwá` | être humide | proposition documentaire / non validée |
+| `qáwà` | se ressembler | proposition documentaire / non validée |
+| `kárá` | casser | proposition documentaire / non validée |
+| `kàrá` | mourir | proposition documentaire / non validée |
+
+### 2.2 Textiles, vêtements et couture — relevé comparatif Kingi
+
+Les gloses ci-dessous sont celles d'un relevé comparatif antérieur. Elles ne constituent pas une validation Gajaaga/Bakel et ne doivent pas être fusionnées avec des formes proches sans preuve.
+
+| Forme exacte | Glose de travail | Statut |
+|---|---|---|
+| `Kotolle` | coton | Kingi / comparatif ; non validé à Bakel |
+| `Hariire` | soie | Kingi / comparatif ; non validé à Bakel |
+| `Geese` | fil | Kingi / comparatif ; non validé à Bakel |
+| `Meselle` | aiguille | Kingi / comparatif ; non validé à Bakel |
+| `Xemeccu` | ciseaux | Kingi / comparatif ; non validé à Bakel |
+| `Fendeli` | pagne de dessous | Kingi / comparatif ; non validé à Bakel |
+| `Kufune` | bonnet | Kingi / comparatif ; non validé à Bakel |
+| `Belifata` | pagne des fillettes | Kingi / comparatif ; non validé à Bakel |
+| `Wuno` / `ñuno` | pantalon | conserver les deux graphies ; non validé à Bakel |
+| `Doroke` | chemise | Kingi / comparatif ; non validé à Bakel |
+| `Doroka-xoore` | grand boubou | Kingi / comparatif ; non validé à Bakel |
+| `Kamisoolu` | camisole | Kingi / comparatif ; non validé à Bakel |
+| `gèesê` | fil de chaîne | notation tonale source ; non validé à Bakel |
+| `hàllê` | fil de coton | notation tonale source ; non validé à Bakel |
+| `kòtóllè` | coton | notation tonale source ; non validé à Bakel |
+| `mèséllè` | aiguille | notation tonale source ; non validé à Bakel |
+| `gàrâ` / `gàrâ` | indigo / teinture | conserver les notations exactes ; relation à vérifier |
+| `líhí` | coudre / être cousu | glose de travail ; non validé à Bakel |
+| `lúusá` | coudre de manière espacée | glose de travail ; non validé à Bakel |
+| `yirhame` | pagne / tissu | glose de travail ; non validé à Bakel |
+| `tama` | pièce de tissu tissée | glose de travail ; non validé à Bakel |
+| `bakha khoulé`, `bakha biné`, `bula`, `yiraame` | glose non récupérée | formes à conserver sans traduction inventée |
 
 ## 3. Lots et listes lexicales récupérés
 
