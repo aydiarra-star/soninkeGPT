@@ -112,7 +112,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
             self.assertIn(form, text)
         self.assertIn("non validé à Bakel", text)
 
-    def test_lot3_25_forms_are_user_validated_separately_from_audio(self):
+    def test_lot3_25_audio_items_are_user_validated_separately_from_lexical_glosses(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         self.assertIn("Je valide les 25", text)
         self.assertIn("validation des **25 enregistrements audio**", text)
