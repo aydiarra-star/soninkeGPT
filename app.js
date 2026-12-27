@@ -3036,8 +3036,8 @@ function classifyTemporalQuestion(message) {
     { type: "month", pattern: /\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\b/u },
     { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
     { type: "season", pattern: /\b(quelle saison|saison actuelle|dans quelle saison|what season is it|current season)\b/u },
-    { type: "relative", pattern: /\b(aujourd hui|aujourdhui|maintenant|en ce moment|hier|avant hier|demain|apres demain|la veille|le lendemain|prochainement|la semaine prochaine|le mois prochain|l annee prochaine|la semaine derniere|le mois dernier|l annee derniere)\b/u },
-    { type: "period", pattern: /\b(quel moment de la journee|moment de la journee|matin|matinee|midi|apres midi|soir|soiree|minuit|nuit|semaine|week end|weekend|trimestre|semestre|saison|siecle)\b/u }
+    { type: "relative", pattern: /\b(aujourd hui|aujourdhui|today|maintenant|en ce moment|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow|la veille|le lendemain|prochainement|la semaine prochaine|next week|le mois prochain|next month|l annee prochaine|next year|la semaine derniere|last week|le mois dernier|last month|l annee derniere|last year)\b/u },
+    { type: "period", pattern: /\b(quel moment de la journee|moment de la journee|matin|matinee|morning|midi|noon|apres midi|afternoon|soir|soiree|evening|minuit|midnight|nuit|night|semaine|week end|weekend|trimestre|semestre|saison|season|siecle|century)\b/u }
   ];
 
   const matched = intents.filter((item) => item.pattern.test(text)).map((item) => item.type);
@@ -3045,9 +3045,9 @@ function classifyTemporalQuestion(message) {
 
   // A bare lexical query such as "jour en soninké" is not a request for today's date.
   const interrogative = /\b(quel|quelle|quels|quelles|combien|quand|what|when|how|donne|indique|sommes nous|est il|is it)\b/u.test(text);
-  const currentAnchor = /\b(aujourd hui|aujourdhui|maintenant|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|dernier|derniere|hier|demain)\b/u.test(text);
+  const currentAnchor = /\b(aujourd hui|aujourdhui|today|maintenant|right now|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|next|dernier|derniere|last|hier|yesterday|demain|tomorrow)\b/u.test(text);
   const temporalNoun = /\b(heure|jour|date|mois|annee|semaine|moment|saison|periode|calendrier|time|day|month|year|week|season)\b/u.test(text);
-  const bareRelative = /^(aujourd hui|aujourdhui|maintenant|hier|avant hier|demain|apres demain|yesterday|tomorrow)[?.! ]*$/u.test(text);
+  const bareRelative = /^(aujourd hui|aujourdhui|today|maintenant|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow)[?.! ]*$/u.test(text);
   if (!interrogative && !(currentAnchor && temporalNoun) && !bareRelative) return null;
 
   return [...new Set(matched)];
