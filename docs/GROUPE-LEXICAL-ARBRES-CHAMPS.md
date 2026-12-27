@@ -1273,3 +1273,49 @@ L'article mentionne également les espèces suivantes parmi les légumes-feuille
 - Office des lacs et cours d'eau, « Projet de restauration des lacs de Bakel », décembre 2026 : https://www.olac.sn/nos-projets/projet-de-restauration-des-lacs-de-bakel.
 - Les sources écologiques générales citées pour les plantes aquatiques du bassin inférieur ne prouvent pas leur présence dans les mares de Bakel.
 - Section documentaire de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios. Les formes lexicales historiques restent inchangées ; aucune nouvelle appellation soninkée n'est créée.
+
+
+## AM — Plantes herbacées des plaines inondables et pâturages de décrue : inventaire comparatif, sans attribution dialectale
+
+### AM1. Cadre écologique du lit majeur
+
+La végétation de la vallée dépend des hauteurs et durées de submersion ainsi que des sols. Une synthèse écologique du bassin distingue, dans la plaine inondable d’eau douce, des forêts-galeries et des mares / prairies humides qui alternent selon les conditions hydrologiques. Cette synthèse cite notamment des Cyperaceae, des graminées aquatiques et des prairies herbacées. Elle décrit la moyenne vallée dans son ensemble, pas un relevé floristique précis de Bakel : les taxons ci-dessous sont donc des pistes de terrain, non des attestations locales soninkées.
+
+### AM2. Taxons à rechercher sur le terrain
+
+**Mares et dépressions temporairement inondées**
+- Cyperaceae — famille de cypéracées, sans identification au genre ni à l’espèce dans le passage consulté.
+- *Echinochloa* spp. — graminées des milieux humides ; le genre est cité sans détermination d’espèce dans cette liste écologique.
+- *Oryza barthii* — riz sauvage mentionné pour les zones humides de la vallée.
+- *Typha domingensis* — massettes / typhas des marais.
+- *Phragmites australis* — roseau commun, cité dans les milieux humides.
+
+**Prairies herbacées inondables**
+- *Panicum laetum* — graminée des prairies humides.
+- *Chloris prieurii* — graminée des prairies.
+- *Dactyloctenium aegyptium* — graminée des prairies.
+
+La source indique que ces habitats constituent aussi des zones importantes pour les poissons et les oiseaux migrateurs. Elle ne dit pas que ces espèces sont toutes comestibles, cueillies ou utilisées par les Soninkés : aucun usage alimentaire ou médicinal ne doit être ajouté sans témoignage ou source ethnobotanique distincte.
+
+### AM3. Espèces à distinguer dans les comparaisons régionales
+
+- *Echinochloa colona* est signalée comme graminée de forte valeur pastorale dans la vallée ; ne pas lui attribuer automatiquement un usage alimentaire humain.
+- *Sporobolus robustus* est décrit comme graminée pérenne autrefois étendue sur de grandes surfaces de plaine inondable, avec un recul important dans le delta inférieur.
+- *Pistia stratiotes* et *Salvinia molesta* sont mentionnées comme plantes aquatiques exotiques envahissantes dans les secteurs influencés par les aménagements du delta. Ce ne sont pas des noms à verser dans un inventaire de plantes alimentaires traditionnelles.
+- *Paspalum vaginatum* est également cité dans le contexte des plantes aquatiques / invasives de la basse vallée.
+
+### AM4. Archéobotanique et continuité de la cueillette
+
+Gallagher, McIntosh et Murray (2015) synthétisent environ 25 000 restes botaniques identifiés, provenant de 292 échantillons de flottation issus de sept sites de la moyenne vallée du Sénégal. Les sites étudiés comprennent Walaldé, Sincu Bara, Siwré et des secteurs de Cubalel. Le mil perlé (*Pennisetum glaucum*) est présent tout au long de la séquence étudiée ; le jujubier (*Ziziphus* sp.) est le deuxième genre le plus fréquemment identifié, mais sa présence varie fortement selon les sites. Les auteurs signalent aussi des fruits d’autres arbres et des plantes herbacées sauvages compatibles avec un environnement sahélien riverain. Ils concluent à la poursuite de l’exploitation de plantes sauvages sur une longue durée.
+
+Limite majeure : les résultats archéobotaniques ne fournissent pas, dans ce résumé, les noms soninkés ni une preuve directe d’usage contemporain à Bakel. Ils confortent l’intérêt de documenter séparément fruits sauvages, graines de graminées et herbes des mares, sans permettre de leur attribuer des noms ou usages non attestés.
+
+### AM5. Protocole de collecte orale à Bakel / Gajaaga
+
+Pour chaque plante observée, consigner séparément : forme soninkée exacte ; prononciation et locuteur ; village / rive / terroir ; habitat (mare, bord de mare, prairie humide, cuvette, rive, champ de décrue) ; saison et stade de récolte ; partie utilisée ; usage (aliment, fourrage, remède, matériau, autre) ; préparation ; fréquence actuelle ou souvenir ancien ; photographie et échantillon botanique si autorisés. Ne pas fusionner les noms de plantes ressemblantes et ne pas déduire une comestibilité de la seule présence dans une prairie humide.
+
+### AM6. Sources et statut
+
+- Taïbi, A.N., Kane, A., Bourlet, M., Lorin, M. & Ballouche, A. (2023), “The Senegal River, a Disturbed Lifeline in the Sahel”, dans *River Culture: Life as a Dance to the Rhythm of the Waters*, UNESCO Publishing, pp. 79–113, DOI 10.54677/YRPT3013. Source écologique de bassin ; utile pour les habitats et taxons, mais non spécifique au Gajaaga.
+- Gallagher, D., McIntosh, S. & Murray, S. (2015), “Agriculture & wild plant use in the Middle Senegal River Valley, ca. 800 BCE – 1000 CE”, *Atti della Società dei Naturalisti e Matematici di Modena*, 146, pp. 105–107. Source archéobotanique régionale ; aucune forme soninkée n’est fournie dans le passage consulté.
+- Statut de toutes les espèces de cette section : pistes botaniques comparatives à vérifier à Bakel ; aucune nouvelle entrée lexicale soninkée validée par cette section.
