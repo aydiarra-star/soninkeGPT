@@ -1,155 +1,143 @@
-# Registre de récupération lexicale — conversations du 27 décembre 2026
+# Registre maître de récupération des recherches lexicales — 27 décembre 2026
 
-**Nature :** registre de consolidation additif, récupéré depuis les conversations et les validations explicites disponibles.  
-**Portée :** ne remplace pas le lexique actif et ne déclenche aucun import automatique. Les graphies, homonymes, variantes, sens, exemples et statuts sont conservés séparément.  
-**Règle :** une validation utilisateur porte uniquement sur l'information explicitement confirmée. Une validation audio ne valide pas à elle seule une glose.
+**But :** servir d'index unique vers toutes les recherches, listes, mots, groupes de mots, expressions, phrases, corrections et lots retrouvés dans les conversations SoninkeGPT.
 
-## 1. Corrections directement validées par l'utilisateur
+**Politique :** consolidation additive seulement. Ne pas écraser les formes, sens, homonymes, variantes, graphies tonales, provenances, variétés ou statuts. La validation d'une glose ne valide pas automatiquement la prononciation ; la validation d'un audio ne valide pas automatiquement le sens. Aucune phrase soninkée ne doit être fabriquée en concaténant des mots isolés.
 
-| Forme | Sens / traduction | Statut | Note de conservation |
+## 1. Corrections lexicales directement confirmées par le référent
+
+| Forme exacte | Sens confirmé | Statut | Règle |
 |---|---|---|---|
-| xude | ver (sens général) | user_validated | Ne pas restreindre au ver de terre utilisé comme appât. |
-| dugunoxo | ver de terre utilisé comme appât pour pêcher les poissons | user_validated | Sens précis, distinct de xude ; ne pas fusionner les deux entrées. |
-| Ni xutu jara | je me venge | user_validated | Conserver exactement cette graphie et cette traduction ; ne pas extrapoler d'autres formes. |
-| bala | bara — forme verbale « refuser » | user_validated | Conserver bala et bara comme formes liées/variantes verbales. |
-| bara | bala — forme verbale « refuser » | user_validated | Ne pas confondre avec le nom balaaxu. |
-| balaaxu | refus (nom) | user_validated | Entrée nominale distincte des verbes bala/bara. |
-| bante | absent | user_validated | Forme voulue ; corrige la confusion antérieure benti = absent. |
-| benti | sens documentaire à examiner | needs_review | Garder séparément ; ne pas lui attribuer le sens « absent ». |
-| bentu | casser, rompre | user_validated | Entrée distincte. |
-| tooxe | mal / douleur (faire mal) | user_validated | Ne signifie ni poisson ni poison/venin. |
-| tooxinte nia ni | ça fait mal | user_validated | Exemple exact fourni ; contexte : piqûre d'abeille. |
+| `xoso` | casser, briser ; se casser, se briser | user_validated | Sens confirmé par le référent ; le dictionnaire possède aussi une collision `xoso1` / `xoso2` (dont « vaincre »). Rattacher la validation au sens « casser » sans fusionner les deux homonymes ni effacer « vaincre ». |
+| `xude` | ver (sens général) | user_validated | Sens général. |
+| `dugunoxo` | ver de terre utilisé comme appât pour pêcher les poissons | user_validated | Sens spécialisé ; entrée distincte de `xude`. |
+| `bante` | absent | user_validated | Forme voulue ; ne pas écrire `benti` pour ce sens. |
+| `benti` | sens documentaire à examiner | needs_review | Garder séparé de `bante`. |
+| `bentu` | casser, rompre | user_validated | Ne pas confondre avec `xoso` sans preuve d'équivalence. |
+| `bala` / `bara` | forme verbale « refuser » | user_validated | Conserver les deux formes liées selon la validation ; ne pas les normaliser l'une en l'autre. |
+| `balaaxu` | refus (nom) | user_validated | Nom distinct des formes verbales. |
+| `tooxe` (saisie aussi `Tooxe`) | mal ; douleur ; faire mal | user_validated | Exclure les anciennes gloses « poisson », « poison », « venin ». |
+| `tooxinte nia ni` | « ça fait mal » | user_validated | Exemple exact du référent ; contexte : piqûre d'abeille. |
+| `Ni xutu jara` | « je me venge » | user_validated | Phrase entière validée ; ne pas extrapoler les sens isolés de `xutu` ou `jara`. |
 
-## 2. Groupes répétitifs, distributifs et intensifs
+### Corroboration documentaire sans fusion
 
-Les formes suivantes ont été relevées dans le travail sur les mots graphiques. Conserver les formes séparées, attachées et avec trait d'union comme attestations distinctes tant que leur équivalence n'est pas établie.
+- `binbaga` — « se venger » et `binbagande` — « vengeance » sont des formes documentaires distinctes de la phrase directement validée `Ni xutu jara`. Garder la phrase utilisateur et les entrées documentaires séparées jusqu'à arbitrage linguistique.
+- `bante` a des formes dérivées documentaires `bantene` et `bante-ye` dans le document de référence ; ne pas déduire d'autres dérivés.
+- Les formes `xoso`, `bentu` et `tooxe` ne doivent pas être fusionnées par ressemblance de sens. Pour `xoso`, préserver explicitement les deux fiches homonymes `xoso1` et `xoso2` du rapport d'arbitrage ; la validation récente confirme le sens « casser / briser » mais ne tranche pas l'autre fiche.
 
-| Forme | Sens relevé | Statut |
+## 2. Groupes de mots graphiques, répétitions et constructions
+
+Ces formes ont été relevées dans les échanges « Poursuite des mots graphiques » et « Diversifier les enregistrements ». Les résumés disponibles ne restituent pas toujours le contexte ni la glose exacte. **Les formes sont conservées, mais les sens ci-dessous ne sont pas complétés par conjecture.**
+
+| Formes exactes relevées | Statut | Action |
 |---|---|---|
-| kutu kutu | répétition / forme à comparer | source_attested_to_review |
-| kutukutunde | forme dérivée / répétitive à examiner | source_attested_to_review |
-| wuruwuruye | forme dérivée / répétitive à examiner | source_attested_to_review |
-| kutu-kutu | morceler | source_attested_to_review |
-| wuru-wuru | courir très vite ; se précipiter | source_attested_to_review |
-| sanqi-sanqi | disperser complètement | source_attested_to_review |
-| fonne-fonne | un petit peu ; peu à peu | source_attested_to_review |
-| buru-buru | à l'excès | source_attested_to_review |
-| baane-baane | un à un | source_attested_to_review |
-| fillo-fillo | deux à deux | source_attested_to_review |
-| koota wo koota | construction distributive à comparer | source_attested_to_review |
-| sere wo sere | construction distributive à comparer | source_attested_to_review |
-| debe wo debe | construction distributive à comparer | source_attested_to_review |
+| `kutu kutu`, `kutukutunde`, `kutu-kutu` | à rattacher à la source | Vérifier si répétition, dérivation ou variantes distinctes. |
+| `wuruwuruye`, `wuru-wuru` | à rattacher à la source | Conserver forme attachée et forme avec trait d'union. |
+| `sanqi-sanqi` | à rattacher à la source | Glose et variété à retrouver. |
+| `fonne-fonne` | à rattacher à la source | Glose et variété à retrouver. |
+| `buru-buru` | à rattacher à la source | Glose et variété à retrouver. |
+| `baane-baane` | à rattacher à la source | Glose et variété à retrouver. |
+| `fillo-fillo` | à rattacher à la source | Glose et variété à retrouver. |
+| `koota wo koota`, `sere wo sere`, `debe wo debe` | à rattacher à la source | Préserver comme séquences multi-mots ; ne pas attacher les éléments. |
+| `do no` / `doono` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `ga nta` / `ganta` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `ma nta` / `manta` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `yige raxe` / `yigeraxe` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `mini raxe` / `miniraxe` | paire à arbitrer | Ne pas fusionner la forme libre et la forme attachée. |
+| `kara`, `kari`, `kare`, `wari` | formes à réexaminer | Le résumé antérieur associait des sens, mais l'attestation complète manque ; ne pas importer ces gloses sur la seule base du résumé. |
 
-## 3. Composés, formes libres et formes liées
+## 3. Lots et listes lexicales récupérés
 
-| Formes à préserver | Relation à examiner | Statut |
+### 3.1 Lot 27 — 800 validations explicites
+
+- Le référent a confirmé **800/800 lignes** le 27 décembre 2026.
+- **799 formes distinctes** ; les 800 lignes gardent les sens et homonymes distincts.
+- Correction explicite : `Maro` = « riz », et non `mano`.
+- Les deux sens de `ñambi` (igname / manioc) restent deux lignes distinctes.
+- `Tinte` est confirmé comme forme, mais sa glose française manque ; aucune traduction ne doit être inventée.
+- Registre de décision : `data/review/lot27-candidates-800-validation-queue.csv`.
+- File de travail audio : `data/source/audio-lot-27-validated-queue.csv`.
+- Audit d'intégration lexicale : `data/reports/lot27-lexicon-integration-audit.json`.
+- PR de validation et préparation audio : [#355](https://github.com/aydiarra-star/soninkeGPT/pull/355).
+- PR de mise à jour des statuts lexicaux : [#360](https://github.com/aydiarra-star/soninkeGPT/pull/360).
+
+**État vérifié :** PR #355 et #360 ouvertes et non fusionnées au moment de cette récupération. La PR #360 signale 757 gloses anglaises encore à traduire depuis le français et 1 glose française manquante (`Tinte`). Ne pas fusionner la mise à jour du lot 27 avant la couverture anglaise exigée, la vérification des doublons et les tests. Aucun audio du lot 27 n'est validé : l'écoute explicite reste obligatoire.
+
+### 3.2 Lot L57–L70
+
+Les 138 fiches sources sont conservées dans `data/candidates/lot-l57-l70-2026-12-19.csv`. La PR #358, fusionnée, a intégré 22 sens lexicaux validés qui manquaient et 12 variantes régionales confirmées, sans écraser les homonymes. Les formes non intégrées restent disponibles dans le fichier source. Distinguer les formes déjà présentes (`toori`, `tene`, `tugume`, `tone`, `teppu`, `toxono`) des nouvelles fiches.
+
+### 3.3 Lots historiques et candidats CNRS/LGIDF
+
+- PR #356 fusionnée : 212 fiches de recherche linguistiquement confirmées par le référent, mais maintenues dans `data/candidates/` et non automatiquement promues au lexique actif ; droits de réutilisation encore à vérifier.
+- PR #357 fusionnée : 107 candidats historiques avec statut de validation linguistique mis à jour ; les fiches restent candidates et les licences CC BY 4.0 / droits non clarifiés restent exclues.
+- PR #353 fusionnée : `Alikeebu`, `Alimaami`, `Aliyatiime`, `Ala` conservés comme candidats à vérifier ; validation audio ne vaut pas validation lexicale.
+
+### 3.4 Lot lexical T–W et nombres
+
+- Le lot T–W du 22 décembre : 124 lignes intégrées ; `Tinne` déjà présent dans la liste validée, sans doublon. Le test du lot vérifie les identifiants attendus et les statuts.
+- PR #359 fusionnée : nombres cardinaux confirmés et variantes `Filli`, `Sikki`, `Naxati`, `Karagi`, `tanmi`, `tanfille`, `keme`, `kamo filli` (« deux cents ») et `wujune` (« mille »). Les gloses anglaises sont dérivées du français.
+
+### 3.5 Liste de 25 formes rapportée dans le résumé d'un échange
+
+Le résumé d'un échange « Diversifier les enregistrements » restitue les formes ci-dessous avec des gloses de travail. Le message source complet n'a pas été récupéré ici : **ne pas marquer cette liste comme une validation indépendante tant que le fil exact n'a pas été relu.**
+
+`barati`, `baratinte`, `baratibare`, `baraxate`, `baraxato`, `baraxatonde`, `bare`, `barigon`, `bariki`, `basa`, `basalle`, `bataaxe`, `batalla`, `bati`, `batikanxoore`, `batise`, `batiye`, `battaana`, `battamaxe`, `battara`, `battaranlenme`, `battaransere`, `allanbatte`, `batula`, `batundo`.
+
+Les gloses associées dans un ancien résumé sont à revoir avec le fil d'origine avant de les reporter au lexique actif. Ne pas confondre cette liste de 25 formes avec le lot 01 de collecte de phrases : ses éléments 51–75 sont des prompts français et ne contiennent aucune formulation soninkée validée.
+
+## 4. Poissons, pêche et douleur — distinctions validées
+
+### Six formes génériques pour « poisson »
+
+Les six graphies validées le 27 décembre restent six entrées distinctes :
+- `Ñaxe`
+- `ɲexen`
+- `nexe`
+- `fenin`
+- `ñeexe`
+- `ɲexe`
+
+La validation porte sur le sens « poisson », pas sur une synonymie, une variété dialectale ou une espèce zoologique. Ne pas convertir automatiquement `ɲ` en `ñ`.
+
+### Variétés et pêche
+
+- `bakkata`, `boona`, `bapore`, `bapoore` : variétés de poissons confirmées ; garder les graphies séparées et les gloses détaillées de l'entrée centrale.
+- `bisi` : matériel / pratique de pêche au fretin ; ce n'est pas une espèce de poisson.
+- `dolla` : candidat documentaire à vérifier, non promu.
+- `tooxe` n'appartient pas au champ « poisson » : sens « mal / douleur / faire mal ».
+
+Référence de contrôle : PR #339 fusionnée ; test `tests/fish-tooxe-referent-validation.test.cjs`.
+
+## 5. Végétation, agriculture, faune, climat, hydrologie et ethnobotanique
+
+Ces grands dossiers sont déjà présents dans le dépôt et ont des tests dédiés. Ils doivent être traités comme des sources canoniques de recherche, sans recopier leurs lignes dans ce registre index.
+
+| Domaine | Fichier de référence | État |
 |---|---|---|
-| do no / doono | séquence libre vs forme attachée | variant_or_compound_to_review |
-| ga nta / ganta | séquence libre vs forme attachée | variant_or_compound_to_review |
-| ma nta / manta | séquence libre vs forme attachée | variant_or_compound_to_review |
-| yige raxe / yigeraxe | séquence libre vs forme attachée | variant_or_compound_to_review |
-| mini raxe / miniraxe | paire relevée dans l'inventaire précédent | variant_or_compound_to_review |
+| Champs, arbres et végétation | `docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md` | PR #328 fusionnée ; documentation de recherche, non promue automatiquement. |
+| Agriculture, végétation, fruits, faune, anatomie animale, oiseaux, reptiles, insectes, hydrologie, climat, poissons et pêche | `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv` | 434 lignes documentaires, consultables avec statut à vérifier. |
+| Attestations directes ethnobotanique/faune/pêche | `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv` | 41 attestations ; 39 validées, Fassobara à vérifier, gellé à clarifier selon l'audit. |
+| Dossier explicatif végétation/faune/pêche/encens | `docs/GROUPES-LEXICAUX-ETHNOBOTANIQUE-FAUNE-PECHE-ENCENS.md` | PR #324 puis #326 fusionnées ; statuts et provenances conservés. |
+| KANMU et JI | `data/grammaire/grammar-retrieval.json` et `data/source/lexique-soninke-fr-base.csv` | 37 identifiants KANMU-001–012 et JI-001–025 représentés au lexique central ; PR #330 fusionnée. |
+| Ciel, univers, temps, saisons, climat, eau et inondations | dossier de recherche KANMU/JI et sources Chastanet/ORSTOM-IRD | Formes et divergences préservées ; ne pas fusionner `xaso` / `qaso`, ni les formes de crue sans arbitrage. |
 
-## 4. Oppositions lexicales et morphologiques
+### Corrections botaniques et fruits retrouvées
 
-| Forme | Sens / relation rapportée | Statut |
-|---|---|---|
-| kara | mourir | source_attested_to_review |
-| kari | tuer | source_attested_to_review |
-| kare | se casser | source_attested_to_review |
-| wari | forme relevée ; sens et opposition incomplets dans l'extrait récupéré | needs_source_recovery |
+- `yaahé` — *Piliostigma reticulatum*.
+- `xande` — *Combretum micranthum*.
+- `turunba` / `Touroumba` — *Calotropis procera* ; graphies liées comme indiqué par le référent.
+- `waayé` / `Wayé` — *Mitragyna inermis* ; conserver la contradiction documentaire mauritanienne (*Anogeissus leiocarpus*) au lieu de l'effacer.
+- Fruits cultivés : `mango` — mangue ; `namasa` / `namaasa` — banane ; `buyagi` — goyave ; `lenburu` — agrumes/orange ; `lenburu malace` — citron ; `lenburu linwe` — orange/clémentine/mandarine ; `lenburu xaxace` — pamplemousse.
 
-Ne pas fusionner kara, kari et kare : les différences de forme et de sens sont pertinentes. La relation kare/kara a été signalée comme une relation de valence à examiner, non comme une équivalence.
+Ces éléments doivent conserver leurs sources, la variété géographique et le niveau de validation du dossier correspondant. Une identification botanique ne valide pas automatiquement une graphie ni un usage médicinal.
 
-## 5. Lot lexical 3 — entrées 51 à 75
+## 6. Phrases, proverbes, salutations et expressions
 
-Ces entrées ont été rapportées comme validées par l'utilisateur le 27 décembre 2026. Conserver les formes et gloses telles que récupérées.
+### Phrases directement rapportées dans les échanges
 
-| Forme | Glose française |
-|---|---|
-| barati | croiser ; poser de travers |
-| baratinte | croisé |
-| baratibare | novembre |
-| baraxate | gros ; corpulent ; trapu |
-| baraxato | grossir |
-| baraxatonde | grossissement |
-| bare | lit ; couchette |
-| barigon | barrique |
-| bariki | bénir |
-| basa | bassin |
-| basalle | oignon |
-| bataaxe | lettre ; message |
-| batalla | modalité optative |
-| bati | suivre ; louer |
-| batikanxoore | temple à Jérusalem |
-| batise | raser la tête d'un nouveau-né au huitième jour |
-| batiye | obligation religieuse |
-| battaana | adepte ; quelqu'un qui obéit |
-| battamaxe | successeur ; adjoint |
-| battara | inutile ; bon à rien |
-| battaranlenme | vaurien |
-| battaransere | vaurien |
-| allanbatte | adoration de Dieu |
-| batula | courtisan |
-| batundo | mouton gardé à la maison |
-
-**Statut :** validation lexicale rapportée par l'utilisateur. Les fichiers audio associés doivent conserver leur statut d'écoute/validation propre ; aucune validation audio ne doit être inférée de la validation lexicale.
-
-## 6. Autres formes lexicales récupérées
-
-### 6.1 Lots 21–24 et formes associées
-
-Formes récupérées sans glosses fiables dans le résumé disponible ; elles restent à rapprocher du lexique et des sources avant d'ajouter un sens :
-
-`Kotolle`, `Hariire`, `Geese`, `Meselle`, `Xemeccu`, `Fendeli`, `Kufune`, `Belifata`, `Wuno`, `ñuno`, `Doroke`, `Doroka-xoore`, `Kamisoolu`.
-
-Formes avec notation tonale rapportées dans le même lot comparatif Kingi :
-`gèesê`, `hàllê`, `kòtóllè`, `mèséllè`, `gàrâ`, `líhí`, `lúusá`.
-
-Autres formes notées dans ce dossier :
-`yirhame`, `tama`, `bakha khoulé`, `bakha biné`, `bula`, `yiraame`.
-
-**Statut :** formes récupérées ; sens, variantes et variété géographique à retrouver dans les fils sources. Ne pas normaliser les diacritiques ni fusionner les formes Kingi avec le Gajaaga sans preuve.
-
-### 6.2 Vocabulaire de parenté, personnes et parties du corps
-
-Formes récupérées dans un inventaire de recherche :
-`tóxò` (prénom), `jànmû` (nom), `yàxàrê` (femme), `yúgò` (homme), `sèrê` (homme), `lémínè` (enfant), `yàqqê` (épouse), `kìinê` (mari / bœuf porteur), `sàaxê` (mère), `hàabê` (père), `yáaxè` (œil).
-
-Forme supplémentaire : `Súgò` (chèvre).
-
-Ces gloses sont celles de l'inventaire de recherche et restent à contrôler pour variété, homonymie et graphie.
-
-### 6.3 Arbres, plantes et parties végétales
-
-Formes et identifications récupérées :
-- `gellé` — paniers/nattes ; attestation locale signalée.
-- `khamé` — *Guiera senegalensis* ; identification locale déjà validée.
-- `kide` — *Adansonia digitata*.
-- `nete` — *Parkia biglobosa*.
-- `sexenne` — *Balanites aegyptiaca*.
-- `gowé/gawé` — paire à préserver, sens et identification à retrouver.
-- `yíttè` — arbre ; `yíttírénmè` — fruit ; `dárè` — feuille ; `ñìimê` — racine ; `kórómè` — écorce ; `hùugê` — fleur ; `sókkè` — herbe.
-
-Les données ethnobotaniques issues d'enquêtes documentaires doivent garder la provenance et le statut « à comparer / non validé spécifiquement à Bakel » sauf attestation locale directe. Les usages médicinaux ne doivent pas être présentés comme des recommandations thérapeutiques.
-
-### 6.4 Ciel, temps, saisons, climat et eau
-
-Formes relevées dans le dossier :
-- `kiye` — soleil / jour.
-- `xaso` / `qaso` — lune ; ne pas fusionner automatiquement.
-- `ñugu ji` — eau des Pléiades.
-- `jin buru` — mauvaise pluie.
-- `baawo` / `getimaare`.
-- `ŋaame` / `ŋaami` / `ŋaamindi` — inondation / crue ; conserver les formes.
-- `alimansoco`, `xaare`, `kaawa` / `kaawandi` / `kaawaye`, `ji-n-batte`, `ji-n-kalle`, `gede`, `fara`, `xomi`.
-
-Les formes sans glose explicite dans les notes restent à documenter, sans déduction automatique.
-
-## 7. Phrases et expressions complètes récupérées
-
-### 7.1 Exemples fournis/validés par l'utilisateur
-- `Ni xutu jara` — « je me venge » (validation directe, voir section 1).
+- `Ni xutu jara` — « je me venge » (validée par le référent).
 - `N yi rini goli kumbene` — « je viendrais travailler demain ».
 - `Kumbene n goli` — « travail demain ! ».
 - `Suxuba fane debén yaxaru daga hanŋe`.
@@ -159,57 +147,55 @@ Les formes sans glose explicite dans les notes restent à documenter, sans dédu
 - `o fay Dakar`.
 - `n tewoyi ten ŋa ŋi`.
 - `O Moxo gomu` / `o duguta`.
+- `I da batu taaxundi misiiden xooren di` — attestation documentaire, traduction tronquée dans le résumé ; ne pas compléter.
 
-Conserver les graphies exactes. Les phrases dont le statut de validation n'est pas explicitement récupéré restent à rattacher à leur fil d'origine avant de les promouvoir.
+Les phrases sans statut de validation explicite doivent rester « à rattacher / à vérifier ». Ne pas les utiliser comme preuve de grammaire sans source et contrôle locuteur.
 
-### 7.2 Phrases extraites d'un document — attestations documentaires à comparer
-- `I da batu taaxundi misiiden xooren di` — « Ils ... » (traduction tronquée dans l'extrait récupéré ; ne pas compléter par conjecture).
+### Proverbes et devinettes
 
-### 7.3 Proverbes et devinettes documentaires
+Le lot de référence du 22 décembre `data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json` contient des proverbes, expressions et salutations explicitement validés par le référent ; son métadonnée précise qu'aucun audio n'est fourni dans ce lot.
 
 Trois proverbes retrouvés dans le dossier documentaire :
 - `Yaali wo sere be ga nti tappe mulla, manne xa na nwalla kaccingolli tiŋeye ya`.
 - `Soron ñan xawa tini an da nwujamu, xa nñinme ma xawa tini du da nwujamu`.
 - `Sere d'i faaba taaxu bere baane kanma, ken lanti an faaba ñaana njoota`.
 
-La troisième devinette/proverbe évoquant la sueur (`futten`) reste candidate à vérifier. Le dossier documentaire contient également 36 proverbes, 3 devinettes et 2 expressions dans un lot culturel audio ; l'audio validé ne dispense pas de valider le texte des devinettes.
+Le lot culturel de 36 proverbes, 3 devinettes et 2 expressions a des audios validés, mais les textes des devinettes doivent être validés séparément. La devinette/proverbe autour de `futten` reste à contrôler.
 
-## 8. Lots de phrases de collecte — ne pas inventer les traductions
+### Lot 01 — collecte de 100 phrases françaises
 
-Le lot 01 Gajaaga/Bakel contient 100 phrases françaises de collecte (salutations, famille, déplacements, marché, travail, météo, vie sociale), identifiants SNG-PH-001 à SNG-PH-100. Dans l'état récupéré : 0 formulation soninkée validée et 0 audio validé. Ce sont des invites de collecte, pas des phrases soninkées à intégrer.
+Le lot `SNG-PH-001` à `SNG-PH-100` contient 100 prompts français de collecte (salutations, famille, déplacements, marché, travail, météo, vie sociale). Dans l'état récupéré : **0 formulation soninkée validée, 0 audio validé**. Les lignes 51–75 sont donc des prompts français, pas un lot de mots soninkés.
 
-Les 15 salutations/nouvelles évoquées dans le même travail doivent être recherchées dans le lexique existant. Les exemples « Bonjour, comment vas-tu ? », « Comment va ta famille ? », « As-tu bien dormi ? », « Où étais-tu hier ? » sont des prompts français en attente, pas des traductions soninkées.
+## 7. Candidats documentaires et formes à vérifier
 
-## 9. Candidats documentaires A
-
-Ces formes ont été trouvées dans des ressources documentaires et conservées comme candidates ; leur usage précis au Gajaaga/Bakel n'est pas établi :
+Les formes suivantes restent candidates lorsque leur variété Gajaaga/Bakel n'est pas établie :
 - `Anmiina` — Amen.
 - `Annebi` — le prophète Mahomet.
-- `Anniye` — souhait ; `anniya` est une forme de renvoi documentaire, pas une normalisation automatique.
+- `Anniye` — souhait ; `anniya` est un renvoi documentaire, pas une normalisation automatique.
 - `Araba` — mercredi.
-- `Arijanna` — paradis ; conserver la casse/graphie de la source.
-
-Statut : à vérifier / ne pas promouvoir automatiquement dans le lexique actif.
-
-Autres formes rapportées :
+- `Arijanna` — paradis.
 - `Alikeebu` — étrier.
 - `Aliyatiime` — orphelin.
-- `Ala` / `Alla` — graphies à comparer selon le glossaire et la validation.
-- `Alimaami` — glossaire seul dans la note récupérée.
+- `Ala` / `Alla` — graphies à comparer ; ne pas les fusionner sans validation.
+- `Alimaami` — imam / nom propre selon les sources ; garder la distinction contextuelle.
 
-## 10. Règles d'intégration et points de contrôle
+Les sources comparatives Mali, Kingi, Mauritanie et autres régions ne constituent pas automatiquement une attestation Gajaaga/Bakel. Les sources sous CC BY 4.0 restent exclues des usages interdits par les contraintes du projet ; une validation linguistique ne lève jamais une restriction de droits.
 
-1. Comparer chaque forme au lexique central `data/source/lexique-soninke-fr-base.csv` avant création d'une nouvelle entrée.
-2. En cas de correspondance, enrichir l'entrée existante sans écraser ses sens, variantes, exemples ou provenance.
-3. En cas d'homonymie, conserver des entrées/sens distincts et documenter la collision.
-4. Ne jamais transformer une forme séparée en forme attachée, ou l'inverse, par simple normalisation.
-5. Conserver les diacritiques et notations tonales dans les formes sources.
-6. Les formes Gajaaga/Bakel, Kingi, Mali et autres variétés doivent garder leur étiquette de variété ; aucune fusion dialectale automatique.
-7. Les candidats documentaires restent recherchables mais non promus sans validation correspondante.
-8. Ne pas intégrer les audios générés tant que l'écoute et la validation utilisateur ne sont pas explicitement confirmées ; ne jamais remplacer un audio déjà validé.
-9. L'anglais doit être produit uniquement à partir des gloses françaises existantes et clairement signalé comme traduction de glose, jamais comme preuve lexicale indépendante.
-10. Cette récupération n'est pas exhaustive : les résumés disponibles ne contiennent pas le texte intégral de tous les fils ni toutes les listes des lots. Les lots incomplets doivent être complétés depuis les conversations sources avant toute fusion finale dans le CSV canonique.
+## 8. Intégration, anglais, audio et tests — critères bloquants
 
-## 11. État de cette livraison
+1. Avant de créer une ligne, comparer forme + sens au lexique central `data/source/lexique-soninke-fr-base.csv` et aux registres déjà chargés.
+2. Enrichir l'entrée existante si la forme et le sens correspondent ; conserver les homonymes et sens distincts.
+3. Préserver les formes séparées, attachées, avec tiret, diacritiques et tons ; aucune normalisation silencieuse.
+4. Préserver les variétés régionales et la provenance exacte.
+5. Les candidats documentaires restent recherchables mais ne sont pas promus sans validation adéquate.
+6. Les gloses anglaises sont produites uniquement à partir du français existant, sens par sens, et marquées comme traductions de gloses ; ne pas inventer une glose française absente.
+7. Aucun audio généré n'est validé sans écoute et accord explicites du référent ; ne jamais remplacer un audio validé.
+8. Tests anti-doublons, tests d'import des registres, tests de conservation des statuts et tests de non-régression requis.
+9. Vérifier les workflows GitHub Actions sur le dernier commit ; l'absence de check ne vaut pas réussite.
+10. Pas de fusion finale ni de déploiement tant que les tests pertinents ne sont pas verts.
 
-Ce fichier centralise les données récupérables dans les résumés et recherches de conversations du 27 décembre 2026. Il s'agit d'un registre de consolidation en branche de travail, pas d'une modification du lexique actif, de Supabase, de la branche `main` ni du déploiement. La prochaine étape est un rapprochement ligne par ligne avec le lexique canonique, les lots audio et les fichiers candidats, puis des tests anti-doublons et de non-régression avant import.
+## 9. État de récupération
+
+Ce registre est un index de récupération et non une preuve que chaque donnée est déjà dans Supabase, dans l'index RAG ou dans le lexique actif. Les dossiers #324/#326/#328/#330 et les lots #339/#358/#359 déjà fusionnés restent la source de vérité pour leurs périmètres. Les PR #355 et #360 sont encore à traiter ; les 757 gloses anglaises du lot 27 et la forme `Tinte` sans glose française sont des points bloquants identifiés.
+
+La récupération des conversations n'est pas encore exhaustive : les résumés ne restituent pas tous les messages sources mot à mot. Les formes dont le contexte manque restent explicitement marquées à récupérer plutôt que complétées par conjecture.
