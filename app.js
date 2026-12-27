@@ -5387,6 +5387,16 @@ async function loadAllData() {
     const sameSense = entries.find(entry =>
       normalizeLexicalKey(entry.soninke) === key &&
       normalizeWord(entry.francais) === normalizeWord(francais)
+    ) || entries.find(entry =>
+      // Le lexique de référence contient déjà taxaye = feuilles de baobab moulues ;
+      // l'attestation directe « feuilles de baobab pilées » enrichit cette acception,
+      // sans créer un doublon ni écraser la glose historique.
+      normalizeLexicalKey(soninke) === normalizeLexicalKey("taxaye") &&
+      normalizeLexicalKey(entry.soninke) === key &&
+      /baobab/.test(normalizeWord(entry.francais)) &&
+      /feuilles?/.test(normalizeWord(entry.francais)) &&
+      /baobab/.test(normalizeWord(francais)) &&
+      /feuilles?/.test(normalizeWord(francais))
     );
     const incomingSource = String(row.source || "Attestation directe du référent");
     const note = String(row.notes || "");
