@@ -3046,7 +3046,9 @@ function classifyTemporalQuestion(message) {
   // A bare lexical query such as "jour en soninké" is not a request for today's date.
   const interrogative = /\b(quel|quelle|quels|quelles|combien|quand|what|when|how|donne|indique|sommes nous|est il|is it)\b/u.test(text);
   const currentAnchor = /\b(aujourd hui|aujourdhui|maintenant|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|dernier|derniere|hier|demain)\b/u.test(text);
-  if (!interrogative && !currentAnchor) return null;
+  const temporalNoun = /\b(heure|jour|date|mois|annee|semaine|moment|saison|periode|calendrier|time|day|month|year|week|season)\b/u.test(text);
+  const bareRelative = /^(aujourd hui|aujourdhui|maintenant|hier|avant hier|demain|apres demain|yesterday|tomorrow)[?.! ]*$/u.test(text);
+  if (!interrogative && !(currentAnchor && temporalNoun) && !bareRelative) return null;
 
   return [...new Set(matched)];
 }
