@@ -97,6 +97,8 @@ on:
       - "tests/document-candidate-import.test.cjs"
       - "tests/l57-l70-import.test.cjs"
       - "tests/lot18-candidate-import.test.cjs"
+      - "tests/lexical-followup-audit.test.cjs"
+      - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "tests/reference-explanation-retrieval.test.cjs"
       - "data/reports/collisions-mots-document-2026-12-18.csv"
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
@@ -120,6 +122,8 @@ on:
       - "tests/document-candidate-import.test.cjs"
       - "tests/l57-l70-import.test.cjs"
       - "tests/lot18-candidate-import.test.cjs"
+      - "tests/lexical-followup-audit.test.cjs"
+      - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "tests/reference-explanation-retrieval.test.cjs"
       - "data/reports/collisions-mots-document-2026-12-18.csv"
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
@@ -158,6 +162,8 @@ on:
       - "data/reports/lot24-audio-integration-request.json"
   pull_request:
     paths:
+      - "tests/lexical-followup-audit.test.cjs"
+      - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
@@ -275,6 +281,7 @@ jobs:
           node --check tests/research-lexical-register-import.test.cjs
           node --check tests/central-lexicon-research-integration.test.cjs
           node --check tests/fish-tooxe-referent-validation.test.cjs
+          node --check tests/lexical-followup-audit.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
       - name: Run linguistic and audio regression tests
@@ -333,6 +340,8 @@ jobs:
         run: node tests/l57-l70-import.test.cjs
       - name: Validate December 18 review-only lexical candidates
         run: node tests/lot18-candidate-import.test.cjs
+      - name: Validate family, greetings and religion follow-up audit
+        run: node tests/lexical-followup-audit.test.cjs
       - name: Validate non-destructive lexical quarantine
         run: python3 scripts/validate_lexical_quarantine.py
       - name: Validate owner-approved T-W lexicon batch
