@@ -359,7 +359,7 @@ function isSamplePending(sample) {
 
 function isEntryPending(entry) {
   return !!entry?.isCandidate ||
-    /a_verifier|externe|candidate|à vérifier|unverified|non validé/i
+    /a_verifier|a_clarifier|externe|candidate|à vérifier|unverified|non validé/i
       .test(String(entry?.statut || entry?.status || ""));
 }
 
@@ -5132,7 +5132,7 @@ async function loadAllData() {
       definitionStatut: row.definition_statut || "",
       // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
       synonymes_fr: row.synonymes_fr || "",
-      isCandidate: /a_verifier/i.test(row.statut || ""),
+      isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.statut || ""),
     };
     const lexicalKey = normalizeLexicalKey(incoming.soninke);
     const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
