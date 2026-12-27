@@ -45,6 +45,7 @@ on:
       - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
+      - "tests/voice.test.cjs"
       - "tests/reference-explanation-retrieval.test.cjs"
       - "tests/retrieval-evaluation.test.cjs"
       - "tests/approved-lexicon-recall-audit.test.cjs"
@@ -68,6 +69,11 @@ on:
       - "scripts/validate_lexical_quarantine.py"
       - "data/candidates/document-2026-12-18.csv"
       - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv"
+      - "tests/ethnobotany-attestation-import.test.cjs"
+      - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
+      - "tests/research-lexical-register-import.test.cjs"
+      - "tests/voice.test.cjs"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
       - "tests/document-candidate-import.test.cjs"
@@ -84,6 +90,11 @@ on:
       - "scripts/validate_lexical_quarantine.py"
       - "data/candidates/document-2026-12-18.csv"
       - "data/candidates/lot-referent-2026-12-18.csv"
+      - "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv"
+      - "tests/ethnobotany-attestation-import.test.cjs"
+      - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
+      - "tests/research-lexical-register-import.test.cjs"
+      - "tests/voice.test.cjs"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
       - "tests/document-candidate-import.test.cjs"
@@ -105,6 +116,10 @@ on:
       - "tests/test_generate_voice_noop.py"
       - ".github/workflows/voice-memory.yml"
       - ".github/workflows/validate-app.yml"
+      - "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv"
+      - "tests/ethnobotany-attestation-import.test.cjs"
+      - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
+      - "tests/research-lexical-register-import.test.cjs"
       - ".github/workflows/generate-next-100-audios.yml"
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
@@ -228,6 +243,8 @@ jobs:
           node --check tests/grammar-query-guardrails.test.cjs
           node --check tests/referent-confirmed-temporal-pairs.test.cjs
           node --check tests/public-response-privacy.test.cjs
+          node --check tests/ethnobotany-attestation-import.test.cjs
+          node --check tests/research-lexical-register-import.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
       - name: Run linguistic and audio regression tests
@@ -260,6 +277,10 @@ jobs:
         run: python3 scripts/check_doublons_lexique.py --strict
       - name: Validate searchable documentary candidates
         run: node tests/document-candidate-import.test.cjs
+      - name: Validate searchable ethnobotany and fishing attestations
+        run: node tests/ethnobotany-attestation-import.test.cjs
+      - name: Validate searchable regional lexical research register
+        run: node tests/research-lexical-register-import.test.cjs
       - name: Validate L57-L70 validated and review-only vocabulary
         run: node tests/l57-l70-import.test.cjs
       - name: Validate December 18 review-only lexical candidates
