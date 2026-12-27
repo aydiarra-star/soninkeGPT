@@ -1,0 +1,14 @@
+{
+  "lot": "27",
+  "date": "2026-12-27",
+  "referent_validated_rows": 800,
+  "exact_form_gloss_matches": 800,
+  "status_rows_updated": 768,
+  "english_glosses_added_from_existing_review": 0,
+  "english_translation_pending": 757,
+  "french_gloss_missing": 1,
+  "unique_forms": 799,
+  "policy": "Aucune graphie ni aucun sens fusionné automatiquement. Les lignes restent distinctes par forme + glose. Les traductions anglaises manquantes restent dans une file de travail; aucune traduction inventée.",
+  "main_unchanged": true,
+  "audio_merge_not_authorized": true
+}
