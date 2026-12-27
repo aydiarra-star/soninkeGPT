@@ -2009,3 +2009,18 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - **Texture de la partie blanche :** l’utilisateur précise qu’elle est « tendre et mou » ; ne pas en déduire un stade de germination ou de maturité.
 - **Statut :** témoignage direct local, à distinguer des usages comparatifs rapportés dans les publications. Ne pas généraliser à toute la population du Gajaaga.
 
+
+
+### BE11 — Consistance du blanc intérieur : comparaison botanique et limite d’identification
+
+- **Témoignage direct Gajaaga/Bakel :** après avoir consommé la partie extérieure du fruit de gellé, on peut casser la coque et manger le blanc intérieur ; l’utilisateur précise que ce blanc est « tendre et mou ».
+- **Description botanique :** les descriptions de *Hyphaene thebaica* distinguent un albumen blanc à centre creux dans la graine. Une fiche de terrain du projet JIRCAS au Niger décrit l’endosperme du fruit comme cartilagineux et comestible.
+- **Comparaison avec les graines non mûres :** PROTA indique que l’endosperme des graines non mûres est mou, avec une cavité contenant un liquide, et qu’il peut être consommé cru ou bouilli dans le nord du Nigeria. Cette donnée rend plausible une variation de consistance liée au stade de développement, mais ne prouve pas que le blanc décrit à Bakel provient d’une graine non mûre.
+- **Comparaison avec la graine mûre :** les sources décrivent le noyau dur des graines mûres comme très dur, parfois utilisé comme ivoire végétal. Il ne faut donc pas confondre ce matériau dur avec le blanc tendre rapporté par l’utilisateur.
+- **Limite :** aucune détermination du stade de maturité, du degré de développement de la graine ou de la présence d’un germe n’est possible à partir de la seule consistance « tendre et mou ». Ne pas étiqueter cette partie comme graine germée ou immature sans confirmation.
+- **Statut :** le caractère tendre et mou est une observation directe locale ; les explications botaniques restent comparatives et prudentes. Aucun nouveau nom soninké ni usage régional supplémentaire n’est attribué au Gajaaga.
+
+**Références :**
+- JIRCAS, fiche de terrain *Hyphaene thebaica* (Niger) : https://www.jircas.go.jp/project/africa_dojo/FakaraPlants/Contents/Species_pages/Hyphathe.html
+- PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
+- World Agroforestry, *Useful Trees and Shrubs of Ethiopia*, description du fruit et de la graine : https://apps.worldagroforestry.org/usefultrees/pdflib/Hyphaene_thebaica_ETH.pdf
