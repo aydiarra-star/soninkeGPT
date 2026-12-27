@@ -1504,3 +1504,44 @@ Ne pas importer dans le dossier les noms vernaculaires haoussa, zarma, diola, wo
 - World Agroforestry, fiche *Borassus aethiopum* : synthèse multi-pays des usages du bois, des feuilles, des fibres et des fruits.
 - Étude sur les arbres à usages culturels en Basse-Casamance : comparaison régionale, non transposable automatiquement au Gajaaga.
 - Statut : identification `kayé yité` = *Borassus aethiopum* conservée comme attestation locale directe ; usages artisanaux ci-dessus classés comme documentation comparative tant qu'ils ne sont pas confirmés à Bakel. Aucun changement du lexique actif, du RAG ou des audios validés.
+
+
+## AR — Rônier (`kayé yité`) : fruits, graines, jeunes pousses et sève
+
+### AR1. Identification et prudence taxonomique
+- L'identification locale déjà confirmée pour le Gajaaga/Bakel reste `kayé yité` = *Borassus aethiopum*.
+- La littérature récente signale qu'une seconde espèce ouest-africaine, *Borassus akeassii*, peut être confondue dans des inventaires anciens avec *B. aethiopum*. Les usages nationaux rapportés pour « rônier » ne suffisent donc pas toujours à identifier l'espèce exploitée.
+- Ne pas modifier l'identification locale déjà fournie sans spécimen botanique ou validation experte liée au Gajaaga.
+
+### AR2. Produits alimentaires décrits pour le Sénégal et l'Afrique de l'Ouest
+Les synthèses consacrées au rônier recensent plusieurs parties consommées, mais elles ne donnent pas toutes une provenance Gajaaga :
+- **Mésocarpe / pulpe du fruit** : consommé dans plusieurs pays ouest-africains ; une étude comparative rapporte explicitement que les fruits sont consommés au Sénégal, en Guinée-Bissau, en Côte d'Ivoire, au Ghana, au Togo et au Bénin. La pulpe mûre peut être consommée directement ou utilisée dans des préparations ; les recettes précises varient selon les régions.
+- **Endosperme des graines immatures** : consommé à certains stades de développement ; ne pas confondre avec les tubercules ou les graines d'autres plantes du dossier.
+- **Graine germée / jeune plantule** : les pousses ou parties amylacées du jeune plant peuvent être consommées comme légume dans certaines régions.
+- **Cœur / bourgeon apical** : recensé comme comestible dans des sources générales. Sa récolte détruit le point de croissance et peut tuer le palmier ; ce n'est pas une pratique locale attestée à Bakel dans les sources examinées.
+- **Sève** : des sources signalent l'extraction d'une boisson à partir du bourgeon apical ou du stipe selon les techniques régionales, avec fermentation possible en vin de palme. Les techniques ne sont pas interchangeables et aucune technique précise n'est attribuée au Gajaaga sans témoignage.
+- **Racine de plantule** : certaines publications mentionnent une partie renflée/amylacée issue de la germination, consommée après préparation dans certaines régions. À distinguer strictement des racines du palmier adulte.
+
+### AR3. Données historiques sénégalaises et cercle de Kayes
+- La synthèse FAO sur les palmiers tropicaux reprend une étude de Sambou et al. (1992) sur le rônier au Sénégal : bois, planches, feuilles pour toitures et vannerie, pétioles pour clôtures/fibres ; usages alimentaires signalés pour endosperme, tubercule/haustorium cotylédonaire, cœur de palmier, mésocarpe et sève fermentée. Cette liste est nationale et ne prouve pas chaque usage au Gajaaga.
+- Une notice historique de 1930 rapporte des observations à Pout (Sénégal) et dans la forêt de Séro, cercle de Kayes. À Pout, des noms locaux de types de palmiers sont transcrits `Rouf/on gor`, `Rougou diguen`, `Seniol`, `Seniar`, `Kovnikol` et `Koitnilaye`. La langue n'est pas identifiée dans le passage ; ces formes ne doivent donc pas être présentées comme soninkées ni attribuées au Gajaaga.
+- La notice décrit à Dinguira, cercle de Kayes, des fruits de taille, couleur et pulpe variables. Cette observation historique signale une diversité locale, mais ne suffit pas à réviser la taxonomie actuelle ni à créer des noms soninkés.
+- Les études sur le Togo et le Bénin rapportent la consommation de fruits et l'exploitation de la sève ; elles sont comparatives, non des attestations de Bakel.
+
+### AR4. Noms vernaculaires : état de la recherche
+- Aucun nom soninké distinct et vérifié pour le fruit, la pulpe, la graine immature, le cœur, la sève ou le vin de palme n'est établi par les sources consultées dans cette section.
+- Ne pas réutiliser les noms wolof, mandingues, bambara, peuls, diola ou les noms régionaux non identifiés comme s'ils étaient soninkés.
+- Conserver `kayé yité` comme appellation locale confirmée de l'arbre ; ouvrir des champs de recherche séparés pour chaque partie et produit seulement lorsqu'un témoignage oral ou une source linguistique fiable fournit la forme exacte.
+
+### AR5. Enjeux écologiques et précautions d'interprétation
+- Une flore des palmiers d'Afrique occidentale signale que la surexploitation des feuilles et des fruits sur plusieurs années peut réduire la périodicité de floraison et la production foliaire et fruitière.
+- Les sources signalent également des risques associés à l'extraction de sève, particulièrement lorsque le bourgeon apical est exploité.
+- Ces remarques sont des alertes générales de gestion des peuplements, pas un diagnostic actuel des populations de rônier de Bakel.
+- Statut : documentation régionale et nationale comparative ; aucune nouvelle entrée lexicale locale validée, aucun changement du lexique actif, du RAG ou des audios validés.
+
+### AR6. Références
+- Sambou, B., Lawesson, J. E. & Barfod, A. (1992), étude sur les usages de *Borassus* au Sénégal, reprise dans FAO, *Tropical Palms* / *Non-Wood Forest Products*.
+- Michon et al. (2018), « Notes on *Borassus aethiopum* Mart., a Multi-Purpose Palm in Togo and Benin », *PALMS*, 62(2), pp. 57–69.
+- Stauffer et al. (2021), « The Palm flora of West Africa », *Archives des Sciences*, vol. 72.
+- Chevalier (1930), « Le *Borassus aethiopum* de l'Afrique Occidentale et son utilisation », *Journal d'agriculture traditionnelle et de botanique appliquée*, vol. 10.
+- Kew, Plants of the World Online, fiche *Borassus aethiopum* : synthèse des usages et noms communs, sans attestation d'un nom soninké à Bakel.
