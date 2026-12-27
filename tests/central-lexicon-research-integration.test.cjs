@@ -41,7 +41,20 @@ for (const id of expectedIds) {
 
 const researchRows = base.filter(row => /^SNK-(?:ETH|RES)-\d+$/.test(row.id));
 assert(researchRows.length >= 420, 'Les entrées documentaires et attestations doivent être intégrées au lexique central');
-assert(researchRows.every(row => row.source && row.statut && row.english), 'Chaque ligne intégrée conserve provenance, statut et anglais');
+const documentedNoGlossIds = new Set(['SNK-RES-0435', 'SNK-RES-0441']);
+const noGlossRows = researchRows.filter(row => !row.english);
+assert.deepEqual(
+  noGlossRows.map(row => row.id).sort(),
+  [...documentedNoGlossIds].sort(),
+  'Seules les formes dont le sens n’est pas établi peuvent rester sans glose anglaise'
+);
+assert(researchRows.every(row => row.source && row.statut &&
+  (row.english || (
+    documentedNoGlossIds.has(row.id) &&
+    !row.francais &&
+    /sens non établi|Synonymie non confirmée/i.test(row.definition)
+  ))),
+  'Chaque ligne intégrée conserve provenance, statut et anglais, sauf les deux formes explicitement sans sens établi');
 
 const gelle = base.filter(row => row.soninke === 'gelle');
 const gelleAccent = base.filter(row => row.soninke === 'gellé');
