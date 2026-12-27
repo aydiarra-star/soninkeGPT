@@ -45,8 +45,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
             "SNK-RES-0444": "a_clarifier",
             "SNK-RES-0445": "a_clarifier",
             "SNK-RES-0446": "a_verifier",
-            "SNK-RES-0447": "a_verifier",
-            "SNK-RES-0448": "a_clarifier",
+            "SNK-RES-0447": "a_clarifier",
         }
         for entry_id, status in expected.items():
             with self.subTest(entry_id=entry_id):
@@ -79,6 +78,11 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
 
         self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "lune" for row in self.rows))
         self.assertTrue(any(row["soninke"] == "qaso" and row["francais"] == "lune" for row in self.rows))
+        ji_batte = self.by_id["SNK-RES-0108"]
+        self.assertEqual(ji_batte["francais"], "cultures de décrue")
+        self.assertIn("JI-023", ji_batte["source"])
+        self.assertIn("trace d’eau", ji_batte["definition"])
+
         self.assertTrue(any(row["soninke"] == "ɲugu" for row in self.rows))
         self.assertFalse(any(row["soninke"] == "ñugu" and "KANMU-008" in row["source"] for row in self.rows))
 
