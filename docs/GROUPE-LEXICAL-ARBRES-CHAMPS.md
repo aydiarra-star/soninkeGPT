@@ -1684,3 +1684,24 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 ### AW4. Références
 - Kerharo, J. et Adam, J. G. (1964), « Plantes médicinales et toxiques des Peul et des Toucouleur du Sénégal », *Journal d'agriculture tropicale et de botanique appliquée*, 11(10–11), pp. 384–444, entrée *Adansonia digitata* ; notice bibliographique et texte consultés via Persée.
 - Ministère de l'Environnement et de la Protection de la Nature du Sénégal, inventaire écologique consulté : mention de l'écorce de *Adansonia digitata* comme fibre pour cordes d'attache des moutons ; localisation non établie dans l'extrait, donc donnée comparative seulement.
+
+
+## AX. Attestation directe Gajaaga/Bakel : écorce de `kide` pour fabriquer des cordes
+
+### AX1. Témoignage local validé par l'utilisateur
+- L'utilisateur confirme explicitement que, dans le Gajaaga autour de Bakel, l'écorce du baobab `kide` (*Adansonia digitata*) est utilisée pour fabriquer des cordes.
+- Il s'agit d'une attestation directe locale, à distinguer des sources ethnobotaniques générales qui signalent la qualité fibreuse de l'écorce du baobab.
+- L'information relie désormais explicitement le nom soninké déjà validé `kide`, l'espèce *Adansonia digitata*, la partie végétale « écorce » et l'usage « fabrication de cordes » dans le contexte du Gajaaga/Bakel.
+
+### AX2. Limites et informations à ne pas inventer
+- Le témoignage confirme la matière et l'usage général, mais ne précise pas encore les opérations de prélèvement et de transformation, les saisons, les personnes qui fabriquent les cordes, ni les usages particuliers des cordes.
+- Ne pas affirmer sans nouvelle attestation que ces cordes servent spécifiquement à la pêche, aux animaux, à l'agriculture, aux paniers ou à la construction.
+- Ne pas inventer de lexème soninké pour « fibre d'écorce », « corde de baobab », « écorcer », « battre », « tremper », « sécher », « filer » ou « torsader ».
+- Les sources comparatives (notamment Kerharo et Adam, 1964) corroborent la qualité fibreuse de l'écorce et la présence du baobab dans le secteur Bakel–Falémé, mais ne remplacent pas le témoignage local.
+
+### AX3. Statut de validation
+- Statut : témoignage direct utilisateur, confirmé explicitement pour le Gajaaga autour de Bakel.
+- Usage : écorce de `kide` utilisée pour fabriquer des cordes.
+- Espèce : *Adansonia digitata*, conformément à l'entrée locale déjà validée.
+- À conserver dans le dossier documentaire ethnobotanique ; aucune intégration automatique au lexique actif ou au RAG de production sans le processus de validation prévu.
+
