@@ -1141,3 +1141,56 @@ Chastanet rapporte, en s'appuyant notamment sur C. Monteil et J.-H. Saint-Père,
 - La source précise ne pas proposer un inventaire ethnobotanique exhaustif. Les formes déjà consignées dans le dossier ne sont pas de nouvelles découvertes ; cette section apporte des définitions fonctionnelles et des distinctions de statut.
 - Aucune identification botanique nouvelle n'est déduite des seules catégories de parties végétales ou des expressions de préparation.
 - Section documentaire de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
+
+
+## AJ — Herbacées et légumes-feuilles spontanés : pistes botaniques documentées à Bakel
+
+### AJ1. Source de terrain couvrant Bakel
+
+- Gueye Mathieu et Diouf Meissa, « Traditional Leafy Vegetables in Senegal: Diversity and Medicinal Uses », *African Journal of Traditional, Complementary and Alternative Medicines*, 4(4), 2007, pp. 469–475, DOI 10.4314/ajtcam.v4i4.31239.
+- Les auteurs ont enquêté dans neuf localités réparties dans plusieurs régions, dont Bakel. Ils ont inventorié quarante espèces de légumes-feuilles consommés au Sénégal.
+- L'étude distingue les espèces cultivées, les plantes annuelles récoltées spontanément et les espèces pérennes ligneuses. Elle ne donne pas systématiquement une liste de noms vernaculaires soninkés et ne permet pas d'attribuer toutes les quarante espèces à Bakel.
+- Pour les herbacées spontanées, les auteurs indiquent généralement une consommation des feuilles bouillies, mélangées à une sauce ou à d'autres légumes. `Sesuvium portulacastrum` constitue une exception : il est consommé en salade.
+
+### AJ2. Espèces pour lesquelles l'article signale une consommation importante dans le Nord-Est, dont Bakel
+
+- `Corchorus tridens` : plante annuelle récoltée ; les auteurs signalent une consommation particulièrement importante dans le Nord-Est, notamment Matam et Bakel. Les feuilles sont consommées comme légume.
+- `Vigna unguiculata` (niébé/haricot) : espèce cultivée ; la consommation des feuilles est signalée comme particulièrement préférée dans l'Est, dont Bakel et Tambacounda. Il ne s'agit pas d'une plante sauvage dans cette étude.
+- L'article ne fournit pas de forme soninkée locale pour ces deux espèces. Ne pas leur attribuer les noms déjà présents dans le dossier sans attestation indépendante.
+
+### AJ3. Autres herbacées spontanées de l'inventaire sénégalais — pistes, pas attestations Bakel
+
+L'article mentionne également les espèces suivantes parmi les légumes-feuilles spontanés recensés dans l'ensemble des zones étudiées. Leur présence ou leur consommation à Bakel n'est pas établie individuellement par le tableau national :
+
+- `Amaranthus graecizans`, `Amaranthus spinosus` et `Amaranthus viridis` : amarantes sauvages, feuilles consommées comme légumes.
+- `Boerhavia diffusa` et `Boerhavia erecta` : herbacées spontanées à feuilles consommées.
+- `Ceratotheca sesamoides` : herbacée annuelle spontanée, feuilles consommées.
+- `Corchorus olitorius` : espèce récoltée annuellement dans l'inventaire ; feuilles consommées.
+- `Jacquemontia tamnifolia` : herbacée annuelle spontanée, incluse dans l'inventaire.
+- `Senna obtusifolia` : herbacée annuelle spontanée ; feuilles consommées comme épinard/légume-feuille.
+- `Sesuvium portulacastrum` : herbacée spontanée ; consommée en salade selon l'article.
+- `Stylochiton warneckei` : herbacée annuelle spontanée, incluse dans l'inventaire.
+- `Trianthema portulacastrum` : herbacée spontanée, feuilles consommées.
+- `Zornia glochidiata` : herbacée annuelle spontanée, feuilles consommées.
+
+### AJ4. Raccords prudents avec le dossier lexical existant
+
+- Le dossier possède déjà `kese`, associé par Chastanet à `Cassia tora` ou `Cassia obtusifolia`. L'article de Gueye et Diouf emploie le nom scientifique `Senna obtusifolia`, combinaison taxonomique actuelle de l'espèce souvent publiée sous `Cassia obtusifolia`. Conserver les noms scientifiques cités par chaque source et noter la correspondance taxonomique, sans créer une nouvelle forme soninkée.
+- Le dossier possède déjà `sejefe` / `serefate`, identifiés dans Chastanet comme `Leptadenia hastata`. L'étude de Gueye et Diouf mentionne aussi cette espèce dans son inventaire national, mais précise que sa consommation la plus importante se situe dans les plaines arachidières et les Niayes, pas à Bakel. Ne pas en faire une preuve de consommation locale à Bakel.
+- `Corchorus aestuans` est signalé comme particulièrement consommé en Casamance, non à Bakel. Le distinguer de `Corchorus tridens`, dont l'importance est signalée dans le Nord-Est (Matam/Bakel).
+- Aucune identification de `xoliŋe`, `jaxatanŋe`, `basalle`, `jaba` ou d'autres formes lexicales déjà enregistrées ne doit être déduite de la simple ressemblance culinaire ou botanique.
+
+### AJ5. Questions prioritaires pour une enquête locale à Bakel
+
+- Quel est le nom soninké exact de `Corchorus tridens` à Bakel ? Existe-t-il plusieurs noms selon le village ou le stade de croissance ?
+- Les feuilles sont-elles cueillies spontanément, protégées dans les champs, cultivées ou achetées ?
+- Quelles autres herbacées spontanées sont consommées à Tuabou, Aroundou, Bakel-ville, Gabou et dans les villages riverains ?
+- Pour chaque plante : graphie exacte, prononciation, lieu, saison, partie consommée, préparation, éventuelles différences entre feuilles jeunes et adultes, et nom français/scientifique confirmé par spécimen.
+- Les noms et usages médicinaux rapportés dans l'article ne sont pas repris comme recommandations thérapeutiques. Cette section porte sur les usages alimentaires documentés.
+
+### AJ6. Statut documentaire
+
+- Source : Gueye et Diouf (2007), article cité en AJ1 ; résumé, tableau 1 et résultats par zone, notamment la consommation de `Corchorus tridens` au Nord-Est (Matam/Bakel) et de `Vigna unguiculata` dans l'Est.
+- Les noms scientifiques constituent des pistes d'identification botanique ; aucune nouvelle dénomination soninkée n'est établie par cette publication.
+- Les données nationales agrégées ne doivent pas être présentées comme des attestations villageoises de Bakel.
+- Section de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
