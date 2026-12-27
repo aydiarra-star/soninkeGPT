@@ -2062,3 +2062,22 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - Stauffer et al. (2021), révision du genre *Hyphaene*, *Archives des Sciences* 72, p. 52 : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
 - PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
 - FAO EcoCrop, *Hyphaene thebaica*, durée de maturation des fruits : https://ecocrop.apps.fao.org/ecocrop/srv/en/cropView?id=6837
+
+
+### BE15 — Calendrier de floraison, maturation et récolte : comparaison régionale
+
+- **Question documentaire :** rechercher les mois de récolte du fruit de gellé (*Hyphaene thebaica*) et distinguer les calendriers régionaux des pratiques de Gajaaga/Bakel.
+- **Cycle général (PROTA) :** la floraison a généralement lieu pendant la seconde moitié de la saison des pluies ; les fruits mûrissent sur environ 8 à 12 mois. Cette durée rend possible un décalage important entre floraison et récolte, mais ne fixe pas à elle seule les mois de consommation à Bakel.
+- **Calendrier du Niger (Goulbi N’Kaba) :** une étude sur la filière des feuilles et fruits rapporte une récolte annuelle, avec des fruits jeunes cueillis pour la consommation familiale en juillet-août et des fruits mûrs récoltés en novembre-décembre. Ce calendrier est propre au terrain étudié au Niger et ne doit pas être transféré au Gajaaga.
+- **Calendrier sahélien d’un manuel d’agroforesterie :** un tableau de ressources alimentaires indique pour *H. thebaica* une disponibilité en novembre-janvier, sous la mention « fruit sec, bourgeon terminal ». La formulation ne précise pas clairement si tous les fruits sont récoltés pendant toute cette période ; conserver cette indication comme repère général, non comme calendrier local.
+- **Données du Soudan (Orwa et al., 2009) :** floraison de février à avril et fructification à partir de novembre, avec fructification en fin de saison sèche. C’est une donnée soudanaise, non applicable automatiquement à Bakel.
+- **Données d’un répertoire forestier du Mali :** floraison au début de la saison des pluies et maturité des fruits de janvier à mars. Cette donnée malienne diverge des calendriers du Niger et du Soudan, ce qui confirme la variabilité régionale et la nécessité de ne pas fabriquer un calendrier unique pour toute l’aire de l’espèce.
+- **Conclusion pour Gajaaga/Bakel :** les sources consultées ne donnent pas de calendrier local suffisamment précis. La période de récolte et de consommation à Bakel reste à documenter par témoignage direct ; ne pas choisir juillet-août, novembre-décembre ou janvier-mars sans validation locale.
+- **Statut :** synthèse comparative régionale ; aucune saison de récolte n’est attribuée au Gajaaga/Bakel. Conserver séparément les mois et régions des sources.
+
+**Références :**
+- PROTA, *Hyphaene thebaica*, croissance et développement : https://plantuse.plantnet.org/fr/Hyphaene_thebaica_%28PROTA%29
+- Analyse de la chaîne de valeur des feuilles de *Hyphaene thebaica* du Goulbi N’Kaba (Niger) : https://issr-journals.org/links/papers.php?application=pdf&article=IJIAS-24-305-09&journal=ijias
+- Orwa et al. (2009), Agroforestree Database, *Hyphaene thebaica* : https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hyphaene_thebaica.PDF
+- *Agroforesterie pratique à l’usage des agents de terrain en Afrique tropicale sèche*, tableau des périodes de disponibilité : https://louisagbokou.com/wp-content/uploads/2017/08/agroforesterie-pratique.pdf
+- Répertoire des espèces forestières du Mali, fiche *Hyphaene thebaica* (calendrier janvier-mars) : https://www.scribd.com/document/849422543/Repertoire-Especes-Forestieres-Du-Mali-Version-202-250324-150352
