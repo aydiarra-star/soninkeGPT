@@ -5,8 +5,11 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/quarantaine-import-document-2026-12-18.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 EXPECTED = 485
-EXPECTED_COLLISIONS = 134
-EXPECTED_FREE = 351
+# Tinte's lot-27 row without a French gloss is kept outside the active lexicon.
+# The quarantine file itself remains unchanged and all 485 documentary candidates
+# stay review-only; only the active-ID collision count is recalculated.
+EXPECTED_COLLISIONS = 133
+EXPECTED_FREE = 352
 
 def read(path):
     with path.open(encoding="utf-8-sig", newline="") as f:

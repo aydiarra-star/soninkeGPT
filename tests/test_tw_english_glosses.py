@@ -18,8 +18,8 @@ class TWEnglishGlossTests(unittest.TestCase):
             ]
         cls.by_id = {row["id"]: row for row in cls.rows}
 
-    def test_all_124_t_w_entries_remain_present_and_referent_validated(self):
-        self.assertEqual(len(self.rows), 124)
+    def test_123_glossed_t_w_entries_remain_active_and_referent_validated(self):
+        self.assertEqual(len(self.rows), 123)
         self.assertTrue(all(
             row["statut"] == "valide_par_referent_linguistique"
             for row in self.rows
@@ -33,14 +33,17 @@ class TWEnglishGlossTests(unittest.TestCase):
         self.assertEqual(len(translated), 117)
         self.assertTrue(all(row["francais"].strip() and row["english"].strip() for row in translated))
 
-    def test_only_the_two_unresolved_entries_remain_without_english(self):
+    def test_only_waare_remains_without_english_in_active_lexicon(self):
         blank_english = sorted(row["id"] for row in self.rows if not row["english"].strip())
-        self.assertEqual(blank_english, ["SNK-LEX-5631", "SNK-LEX-5667"])
+        self.assertEqual(blank_english, ["SNK-LEX-5667"])
 
-        tinte = self.by_id["SNK-LEX-5631"]
-        self.assertEqual(tinte["soninke"], "Tinte")
-        self.assertEqual(tinte["francais"], "")
-        self.assertEqual(tinte["english"], "")
+        queue_path = ROOT / "data/review/lot27-english-translation-queue.csv"
+        with queue_path.open(encoding="utf-8", newline="") as stream:
+            tinte_rows = [row for row in csv.DictReader(stream, delimiter=";") if row["soninke"] == "Tinte"]
+        self.assertEqual(len(tinte_rows), 1)
+        self.assertEqual(tinte_rows[0]["francais"], "")
+        self.assertEqual(tinte_rows[0]["english_existing"], "")
+        self.assertEqual(tinte_rows[0]["translation_status"], "glose_francaise_manquante")
 
         waare = self.by_id["SNK-LEX-5667"]
         self.assertEqual(waare["soninke"], "Waare")

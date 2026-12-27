@@ -94,7 +94,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
         self.assertEqual(self.by_id["SNK-LEX-3022"]["statut"], "valide_par_referent_linguistique")
         self.assertEqual(self.by_id["SNK-LEX-4029"]["statut"], "source_externe_a_verifier")
         self.assertEqual(self.by_id["SNK-LEX-4029"]["soninke"], "ɲugu")
-        self.assertEqual(self.by_id["SNK-LEX-0766"]["statut"], "source_externe_a_verifier")
+        self.assertEqual(self.by_id["SNK-LEX-0766"]["statut"], "source_externe_a_verifier;valide_par_referent")
 
 
 if __name__ == "__main__":

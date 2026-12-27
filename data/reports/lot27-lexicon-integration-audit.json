@@ -1,0 +1,20 @@
+{
+  "lot": "27",
+  "date": "2026-12-27",
+  "referent_validated_rows": 800,
+  "unique_forms": 799,
+  "exact_form_gloss_matches": 800,
+  "lexical_rows_promoted": 799,
+  "source_provenance_added": 799,
+  "validation_status_updated": 742,
+  "english_glosses_generated_from_existing_french": 754,
+  "english_existing_preserved": 45,
+  "english_translation_pending": 0,
+  "french_gloss_missing": 1,
+  "untranslated_form": "Tinte",
+  "untranslated_action": "kept in review queue; excluded from active lexicon until a French gloss is supplied",
+  "homonym_policy": "Both ñambi entries (yam / cassava) remain distinct.",
+  "audio_merge_not_authorized": true,
+  "translation_policy": "English glosses are translations of the supplied French glosses only; no Soninke meaning was inferred. Ambiguity and source uncertainty are preserved. User review of English phrasing remains possible.",
+  "validation_status_preserved": 57
+}
