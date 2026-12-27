@@ -1577,3 +1577,42 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 - Michon et al. (2018), « Notes on *Borassus aethiopum* Mart., a Multi-Purpose Palm in Togo and Benin », *PALMS*, 62(2), pp. 57–69.
 - « A comprehensive checklist of the wild edible plants of Guinea-Bissau, West Africa » — inventaire comparatif multilingue, non transposable au soninké.
 - Seed Leaflet No. 120 (2007), *Borassus aethiopum Mart.* — noms communs attribués à plusieurs langues africaines, dont le bambara `sebe`.
+
+
+## AT. Objets tressés, cordages et ustensiles : lexique à relier aux plantes sans supposition
+
+### AT1. Formes lexicales attestées, sans attribution botanique automatique
+- `kacce` : « corde ». Forme relevée dans le lexique du CNRS et dans le glossaire Soninkara ; une autre ressource lexicale récente la donne également avec cette traduction. Ces attestations établissent le lexème, pas la matière première ni la technique de fabrication.
+- `texe` : « natte ». Forme relevée dans le glossaire Soninkara et dans une ressource lexicale récente. Ne pas en déduire que toute natte soninkée est fabriquée en feuilles de rônier ou de doum.
+- `kande` : « panier » dans le glossaire Soninkara. À conserver comme piste lexicale ; provenance dialectale et matériau à préciser.
+- `kuddu` / `kudu` : « cuillère » ; Girier donne `kuddu` dans son lexique des ustensiles, tandis qu'une ressource lexicale récente relève `kudu`. Conserver les deux graphies et leurs sources sans les fusionner automatiquement.
+- `waaxande` : « coffre » dans l'annexe lexicale de Girier reproduite dans une étude linguistique du soninké du Kingi. Cette forme est une piste pour les contenants, pas une preuve d'une fabrication en bois local.
+- `káccè` (notation tonale CNRS) et `kacce` (graphie sans tons dans les glossaires) sont des représentations graphiques de sources différentes ; conserver la notation originale dans les métadonnées.
+
+### AT2. Matières végétales : comparaison régionale, non preuve Gajaaga
+- Une notice botanique et artisanale consacrée au rônier (*Borassus aethiopum*) décrit l'emploi de ses feuilles pour la vannerie et la couverture, et mentionne des fibres/racines employées pour des filets. Cette donnée est comparative et ne prouve ni une technique ni un vocabulaire particulier à Bakel.
+- Une mission de terrain au Sénégal rapporte l'usage des feuilles de *Borassus aethiopum* dans l'artisanat observé notamment sur les marchés de Thiès. Cette observation est géographiquement distincte du Gajaaga.
+- Une synthèse ethnobotanique ouest-africaine signale, dans d'autres régions, des palmes de doum et de rônier pour nattes et paniers, ainsi que des tiges de *Calotropis procera* travaillées en lanières et torsadées en cordes. Ne pas transférer ces usages au Gajaaga ni identifier un nom soninké local à partir de cette seule comparaison.
+- Le nom local déjà validé par l'utilisateur, `kayé yité` = *Borassus aethiopum*, reste distinct des noms vernaculaires relevés dans d'autres langues. Aucun nouveau nom soninké de matière, de fibre ou d'objet n'est créé ici.
+
+### AT3. Questions de terrain à documenter
+- Quelle plante fournit localement les fibres des cordes `kacce` ? Existe-t-il plusieurs cordes selon l'usage (attacher, porter, pêcher, construire) ?
+- Avec quelles plantes fabrique-t-on les nattes `texe` et les paniers `kande` à Bakel/Gajaaga ? Distinguer feuilles, nervures, tiges, écorces et fibres.
+- Existe-t-il des noms distincts pour les étapes : récolter, sécher, fendre, assouplir, tresser, coudre, teindre et réparer ?
+- Quels objets sont faits en bois, en calebasse, en feuilles de palmier, en fibres ou en cuir ? Ne pas supposer que le nom de l'objet indique sa matière.
+- Pour chaque témoignage, relever le village, la langue/dialecte, le locuteur ou la source, la plante exacte si connue, la partie utilisée et la fonction de l'objet.
+
+### AT4. Règles de classement
+- Les lexèmes `kacce`, `texe`, `kande`, `kuddu`/`kudu` et `waaxande` appartiennent au dossier lexical des objets ; leur lien avec une espèce végétale reste non établi.
+- Les emplois artisanaux de *Borassus aethiopum*, *Hyphaene thebaica* et *Calotropis procera* issus de sources régionales comparatives restent des pistes documentaires, non des attestations d'usage soninké de Bakel.
+- Ne pas fusionner `kacce` avec des formes ressemblantes d'autres langues ; ne pas créer de dérivé ou de composé non attesté.
+- Aucun changement n'est apporté au lexique actif, au RAG, aux index, aux fichiers audio validés ou à la production.
+
+### AT5. Références
+- CNRS, « Soninké : lexique (noms) », entrée « corde » : notation tonale `káccè`.
+- Soninkara.com, glossaires soninké-français : entrées `Kacce` « corde », `Kande` « panier », `Texe` « natte ».
+- Girier, *Parlons soninké*, entrée « Cuiller — Kuddu » et lexique des ustensiles (p. 258 dans l'extrait consulté).
+- Étude linguistique du soninké du Kingi, annexe lexicale : `wàxándê` « coffre » ; forme à conserver selon la transcription de cette source.
+- Silva-RIAT, « Le Ronier », notice artisanale sur les feuilles, fibres et racines de *Borassus aethiopum* ; données comparatives, noms vernaculaires explicitement attribués à d'autres langues.
+- Hyphaene, « Field Mission Senegal 2018 » : observation d'objets artisanaux en feuilles de rônier dans la région de Thiès.
+- Synthèse régionale sur les produits ligneux et non ligneux en Afrique de l'Ouest : usages comparatifs de *Calotropis procera*, du doum et du rônier, non spécifiques au Gajaaga.
