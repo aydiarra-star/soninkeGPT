@@ -44,6 +44,13 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       'La forme attestée doit garder le statut référent : ' + form);
   }
 
+  for (const form of ['lenburu', 'mollé', 'xande']) {
+    const matches = evaluate('lookupTerm(' + JSON.stringify(form) + ').exact').filter(entry => entry.soninke === form);
+    assert.equal(matches.length, 1, form + ' doit enrichir son entrée existante sans créer de doublon');
+    assert(/Attestation|Validation/.test(matches[0].source),
+      form + ' doit conserver la provenance de l’attestation du référent');
+  }
+
   const gelle = evaluate('lookupTerm("gellé").exact').filter(entry => entry.soninke === 'gellé');
   assert(gelle.some(entry => /doum/i.test(entry.francais)),
     'Le sens déjà présent de gellé doit être conservé sans le remplacer par une identification inconnue');
