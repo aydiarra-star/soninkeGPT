@@ -1319,3 +1319,37 @@ Pour chaque plante observée, consigner séparément : forme soninkée exacte ; 
 - Taïbi, A.N., Kane, A., Bourlet, M., Lorin, M. & Ballouche, A. (2023), “The Senegal River, a Disturbed Lifeline in the Sahel”, dans *River Culture: Life as a Dance to the Rhythm of the Waters*, UNESCO Publishing, pp. 79–113, DOI 10.54677/YRPT3013. Source écologique de bassin ; utile pour les habitats et taxons, mais non spécifique au Gajaaga.
 - Gallagher, D., McIntosh, S. & Murray, S. (2015), “Agriculture & wild plant use in the Middle Senegal River Valley, ca. 800 BCE – 1000 CE”, *Atti della Società dei Naturalisti e Matematici di Modena*, 146, pp. 105–107. Source archéobotanique régionale ; aucune forme soninkée n’est fournie dans le passage consulté.
 - Statut de toutes les espèces de cette section : pistes botaniques comparatives à vérifier à Bakel ; aucune nouvelle entrée lexicale soninkée validée par cette section.
+
+
+## AN — Fonio sauvage : repérage des stations, chant du xina et savoirs de récolte du Gajaaga
+
+### AN1. Habitat des stations de fonio sauvage
+
+Monique Chastanet décrit le fonio sauvage sous la forme soninkée `jaaje` et refuse de fixer une espèce botanique unique : elle note seulement *Panicum* sp., en précisant que `jaaje` peut désigner plusieurs espèces ou même d'autres graminées sauvages. Les stations de reproduction annuelle sont nommées `jaaji n daare` au Gajaaga ; la forme `jaaji n dewure` est rapportée au Gidimaxa. Les habitats cités sont les cuvettes de waalo, les bas-fonds de jeeri, les sols argileux ou argilo-sableux et les zones laissées incultes parce qu'elles sont trop boueuses pendant l'hivernage. Ne pas confondre cette description du Gajaaga avec le terme propre au Gidimaxa.
+
+### AN2. Repérage par le ver : `xina` et `Xina n Sanba`
+
+Lorsque les stations connues sont épuisées, Chastanet rapporte une méthode chantée : les femmes tiennent un ver appelé `xina` par le milieu du corps et lui chantent « Xina n Sanba, montre-moi le chemin du jaaje ». `Xina n Sanba` est présenté comme le surnom ou nom d'honneur du ver, non comme le nom d'une plante. Selon le récit, la direction vers laquelle le ver tourne la tête indique où trouver le fonio. L'autrice laisse ouvertes les interprétations de cette pratique (dimension magique, ludique ou les deux). Conserver le chant comme témoignage ethnographique et ne pas le transformer en méthode botanique vérifiée.
+
+### AN3. Protection et gestion des stations
+
+Les lieux où pousse le fonio sont connus et protégés du bétail : ils ne sont pas clôturés, mais on évite d'y conduire les animaux. Chastanet décrit ainsi une gestion locale des stations spontanées, à la frontière entre cueillette et pratiques de protection du milieu. Elle rapporte également que le `Cassia tora` pousse abondamment dans les lieux fréquentés par les troupeaux, dont ceux-ci favorisent la diffusion. Ce contraste est une observation écologique historique de l'autrice, pas une règle universelle applicable à chaque village.
+
+### AN4. Récolte et outillage du fonio
+
+Le geste de récolte est nommé `jaaji kateye`, littéralement « battre les épis de fonio ». Chastanet décrit un panier à fond plat, rectangulaire, en rônier, muni de deux longues anses croisées et balancé dans les épis pour faire tomber les graines. Le panier plein est ensuite vidé dans un pagne noué à la taille. La source compare cette technique à la récolte du riz sauvage au Tchad, sans établir de parenté linguistique ou botanique entre les pratiques.
+
+### AN5. Précaution lexicale et botanique
+
+- `jaaje` : fonio sauvage / graminées sauvages selon le contexte de la source ; identification scientifique limitée à *Panicum* sp. par Chastanet.
+- `jaaji n daare` : station de fonio sauvage au Gajaaga.
+- `jaaji n dewure` : forme attribuée au Gidimaxa, à garder séparée.
+- `xina` : ver utilisé dans le récit de repérage ; espèce zoologique non identifiée.
+- `Xina n Sanba` : surnom / nom d'honneur du ver dans le chant, non un phytonyme.
+- Ne pas attribuer automatiquement à `jaaje` le nom scientifique d'une espèce cultivée de fonio ni fusionner les trois sortes régionales `binne`, `dara` et `gajane` avec des taxons botaniques sans enquête complémentaire.
+
+### AN6. Source et statut
+
+- Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, pp. 254–271, particulièrement pp. 267–271.
+- Les données sont principalement issues d'enquêtes orales au Gajaaga entre 1980 et 1986, avec comparaisons explicites au Gidimaxa, au Xanyaga et à des régions voisines ; les formes régionales restent attribuées à leur aire respective.
+- Section documentaire de recherche : elle enrichit la description des savoirs de cueillette, sans créer de nouvelle identification botanique certaine ni d'entrée lexicale de production.
