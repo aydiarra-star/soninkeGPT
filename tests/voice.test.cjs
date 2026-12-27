@@ -2,6 +2,7 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
+const storage = new Map();
 // Le banc de couverture bilingue est exécuté avec la suite linguistique principale.
 require('./reference-explanation-retrieval.test.cjs');
 require('./retrieval-evaluation.test.cjs');
@@ -10,7 +11,7 @@ const sandbox = {
   console,
   document: { querySelector: () => null, querySelectorAll: () => [] },
   window: {},
-  localStorage: { getItem: () => null, setItem: () => {} },
+  localStorage: { getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, String(value)) },
   fetch: async (url) => {
     try {
       const txt = fs.readFileSync(url, 'utf8');
@@ -586,6 +587,17 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("isExcludedForm('i ni ce')"), true);
   assert.equal(evaluate("isExcludedForm('ni barka')"), true);
   assert.equal(evaluate("isExcludedForm('Xa wouy Diom')"), false);
+  assert.equal(evaluate("isExcludedForm('i kera di')"), true,
+    'La forme explicitement exclue par le référent doit être bloquée');
+  const excludedIkerasReply = evaluate("generateResponse('i kera di')");
+  assert(!/\\{\\{pair:i kera di/.test(excludedIkerasReply),
+    'La forme exclue ne doit jamais apparaître comme réponse soninké');
+  const firstLesson = evaluate("generateResponse('On commence vas-y')");
+  assert(firstLesson.includes("Étape 1/3") && firstLesson.includes("Saluer et demander des nouvelles"),
+    'Une demande de démarrage doit lancer une seule première leçon structurée');
+  const secondLesson = evaluate("generateResponse('leçon suivante')");
+  assert(secondLesson.includes("Étape 2/3") && secondLesson.includes("Répondre et remercier"),
+    'La progression doit avancer vers une nouvelle leçon sur demande explicite');
   const excludedReply = evaluate("generateResponse('i ni ce')");
   assert(!/\{\{pair:i ni ce/.test(excludedReply), 'Une forme écartée ne doit jamais être présentée en soninké');
   assert(/Nawari/.test(excludedReply), 'La forme soninké attestée doit être proposée');
