@@ -78,6 +78,13 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("ne présente pas deux graphies comme équivalentes sans validation explicite", prompt)
         self.assertIn("Un mot isolé ne traduit pas une phrase entière", prompt)
         self.assertIn("Ne propose une traduction de phrase que si cette phrase complète figure elle-même", prompt)
+        self.assertIn("CONTINUITÉ DES COURS ET ANTI-RÉPÉTITION", prompt)
+        self.assertIn("relis l'historique de la conversation", prompt)
+        self.assertIn("Ne les repropose pas comme une nouvelle leçon", prompt)
+        self.assertIn("change réellement de contenu", prompt)
+        self.assertIn("PROGRESSION : construis un parcours cumulatif", prompt)
+        self.assertIn("Une leçon doit apporter une connaissance nouvelle et exploitable", prompt)
+        self.assertIn("sans recommencer automatiquement le cours", prompt)
 
     def test_chat_uses_openai_when_groq_key_is_missing(self):
         with patch.dict(os.environ, {"OPENAI_API_KEY": "test-openai-key"}, clear=True), patch(
