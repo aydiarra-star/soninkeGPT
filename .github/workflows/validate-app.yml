@@ -163,6 +163,7 @@ on:
   pull_request:
     paths:
       - "tests/lexical-followup-audit.test.cjs"
+      - "tests/lot18-candidate-import.test.cjs"
       - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
