@@ -1,0 +1,31 @@
+name: Validate ethnobotanical research documentation
+
+on:
+  pull_request:
+    paths:
+      - "docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md"
+      - "tests/test_arbres_champs_research.py"
+      - ".github/workflows/research-documentation.yml"
+  push:
+    branches:
+      - "research/arbres-champs-2026-12-26"
+    paths:
+      - "docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md"
+      - "tests/test_arbres_champs_research.py"
+      - ".github/workflows/research-documentation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-research-document:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run research-document integrity tests
+        run: python -m unittest discover -s tests -p "test_arbres_champs_research.py" -v
