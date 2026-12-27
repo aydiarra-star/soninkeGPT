@@ -886,7 +886,7 @@ Les expressions ci-dessous sont reproduites comme unités documentaires. Les lie
 
 **AE2. Formes générales pour parler des années de crise**
 
-- `dulle n siine` = « année de la faim », expression citée dans l'étude historique de 1983.
+- `dullen siine` = « année de la faim », expression citée dans l'étude historique de 1983.
 - `dullu xoore n siine` = « année de la grande faim », forme également citée dans cette étude.
 - `dullu n siinu` = pluriel rapporté pour « années de la faim ».
 - `sanjan line n siine` = « année de la bonne récolte ».
@@ -917,3 +917,101 @@ Les expressions ci-dessous sont reproduites comme unités documentaires. Les lie
 - Monique Chastanet, « Le temps, la mémoire et la vie : noms de famine et “noms de fatiguée” en pays soninké (Sénégal) », dans *Les ruses de l'historien*, Karthala, 2013, pp. 275–306 ; tableau des noms de famine dans la région de Bakel, notamment pp. 281–282.
 - Monique Chastanet, « Les crises de subsistances dans les villages soninké du cercle de Bakel, de 1858 à 1945. Problèmes méthodologiques et perspectives de recherches », *Cahiers d'Études africaines*, 23(89), 1983, pp. 5–36 ; passage sur `dulle n siine`, `dullu xoore n siine`, `Baani dulle`, `boorsuttu siine`, `buure` et `jongoone`.
 - Les données restent des attestations historiques et documentaires ; elles ne constituent pas une validation orale contemporaine et ne sont pas intégrées au lexique actif, au RAG ou à l'application.
+
+
+### AF. Noms individuels de naissance, « noms de fatiguée » et mémoire des crises
+
+**AF1. Expression générale et portée**
+
+- `tanpintan toxoni` = expression soninkée que Monique Chastanet traduit littéralement par « noms de fatiguée », plus explicitement « noms donnés à des enfants dont la mère est fatiguée », au sens de découragée ou désespérée.
+- Cette catégorie regroupe des noms individuels attribués dans des circonstances de naissance difficiles ou particulières. Elle ne se limite pas aux enfants nés pendant une famine.
+- Chastanet distingue les noms protecteurs liés à la difficulté d'avoir des enfants, les noms qui rappellent des circonstances exceptionnelles de naissance et les noms qui conservent le souvenir d'une crise collective.
+- Les formes sont reproduites selon les transcriptions de l'article et des sources qu'il cite. Elles ne constituent pas une validation contemporaine du parler de Bakel ou de Moudéry.
+
+**AF2. Attente longue avant d'avoir un enfant**
+
+| Forme exacte publiée | Sens rapporté par Chastanet | Contexte |
+|---|---|---|
+| `Maajigi` | « Je ne l'espérais pas » ; l'autrice rattache l'explication à `n ma a jigi`. | Enfant né après plusieurs années d'attente. |
+| `Dalla` | « Il a duré », c'est-à-dire qu'il a mis longtemps à venir au monde. | Même contexte d'attente prolongée. |
+
+**AF3. Après la perte de plusieurs enfants en bas âge**
+
+| Forme exacte publiée | Sens rapporté | Précaution |
+|---|---|---|
+| `Birante` | « Vivant ». | Nom attribué à un enfant né après plusieurs décès d'enfants en bas âge. |
+| `Manmulla` | « Je ne te veux pas », expliqué par `n ma an mulla`. | Nom de dénégation à fonction protectrice rapportée. |
+| `Sindike` | « Endroit où l'on jette les ordures ». | Garder distinct de `Sedifo`. |
+| `Sedifo` | « Choses à jeter ». | Garder distinct de `Sindike`. |
+| `Turu!e` | « Hyène ». | Graphie telle que restituée par l'extraction consultée ; caractère `!` à contrôler sur le fac-similé avant toute correction. |
+| `Manjaare` | « Cauris ». | Sens donné par Chastanet. |
+| `Singalle` | « Enclos du cheval ». | Sens donné par Chastanet. |
+
+- Ces noms sont généralement attribués par la mère et peuvent coexister avec un autre prénom local ou musulman.
+- L'article explique leur fonction symbolique comme une forme de dénégation destinée à détourner l'attention des mauvais esprits : l'apparente indifférence masque le souhait que l'enfant survive.
+- `karankaran jaaxan toxo` = expression plus spécifique, traduite par « nom donné à un enfant dont la mère a perdu plusieurs enfants en bas âge ». Chastanet indique que la transcription vient du dictionnaire de O. M. D'Antioko (2003) et signale une autre transcription chez Bathily et Meillassoux (1976) : `karan-karaa yaqe`. Conserver les deux formes comme attestations bibliographiques distinctes ; ne pas les normaliser.
+
+**AF4. Naissance après la mort du père et autres circonstances**
+
+- `Soxaane` = prénom particulier donné à une fille née après le décès de son père.
+- `Waagi` = prénom particulier donné à un garçon né après le décès de son père.
+- `Saajo` = prénom donné à une fille ou à un garçon né après des jumeaux.
+- Ces trois formes sont citées dans le passage sur les circonstances particulières de naissance ; ne pas les classer automatiquement parmi les seuls noms liés à la perte répétée d'enfants en bas âge.
+- `Kille` = « chemin », nom qu'une femme peut donner à un enfant lorsqu'elle accouche en brousse.
+- `Fati!e` = « jujubier », autre nom cité pour une naissance en brousse ; graphie avec `!` à vérifier sur la page originale.
+- `Killédu` = nom signalé par C. Monteil pour un enfant dont la mère a accouché dans la rue ou en plein air.
+- `Dyaadé` = prénom également signalé par C. Monteil dans la note 67 ; l'erratum de l'article corrige la forme en `Dyaadé`. Le contexte exact et l'explication de ce nom ne sont pas explicités dans le passage consulté.
+- Chastanet précise que des exemples de noms liés à l'accouchement en brousse sont également rapportés pour le Jaahunu par Pollet et Winter ; ces données comparatives ne doivent pas être attribuées automatiquement au Gajaaga.
+
+**AF5. Noms liés à la naissance pendant une famine et aux plantes de cueillette**
+
+| Forme exacte publiée | Sens / référent rapporté | Lien avec le dossier lexical |
+|---|---|---|
+| `Buure` | « Sauterelle ». | Nom attribué à un enfant né pendant une famine ; garder distinct de `burun siino`, nom d'années de sauterelles. |
+| `Jaaje` | Fonio sauvage. | Nom personnel lié à une ressource de cueillette de famine ; renvoi à l'entrée `jaaje` déjà documentée, sans créer de doublon botanique. |
+| `Kese` | `Cassia tora`. | Nom personnel lié à une plante dont les feuilles peuvent remplacer les céréales en période de famine ; renvoi à `kese` déjà documenté. |
+| `Bude` | Nénuphar (`Nymphaea` sp.). | Nom personnel lié à une plante de cueillette ; renvoi à `bude` déjà documenté. |
+
+- Chastanet explique que ces prénoms rappellent les menaces qui ont pesé sur la survie des enfants et les stratégies des parents, particulièrement des mères.
+- Ces noms peuvent devenir des repères chronologiques pour situer l'âge d'une personne ou l'époque d'une famine.
+- Ne pas transformer les noms personnels `Jaaje`, `Kese` et `Bude` en nouvelles entrées de plantes : ils renvoient à des entrées déjà conservées dans le dossier ethnobotanique.
+
+**AF6. Noms associés à des gestes de protection et à des lieux**
+
+Chastanet rapporte, en s'appuyant notamment sur C. Monteil et J.-H. Saint-Père, des noms liés à des pratiques anciennes de protection du nouveau-né. Les formes suivantes sont conservées comme attestations historiques, avec leur explication dans le texte :
+
+| Forme exacte publiée | Explication rapportée | Limite |
+|---|---|---|
+| `Sédinté` | `sedinte`, « ce qui a été jeté ». | L'erratum de l'article corrige la graphie en `Sédinté`. |
+| `Kandé` | `kande`, « panier ». | Nom associé au simulacre de dépôt de l'enfant dans un panier. |
+| `Kandakhase` | `kanda xase`, « vieux panier ». | Garder la forme composée publiée et son explication séparée. |
+| `Sorokompe` | `soro konpe`, « cuisine ». | L'erratum corrige la forme OCR `Sorokomp` en `Sorokompe`. |
+| `Dyon Kunda` | Explication donnée à partir de `jon`, « esclave » en bambara, et `kunda`, « quartier » en soninké. | Forme composite rapportée ; ne pas la présenter comme un mot simple ni comme une expression uniformément soninkée. |
+
+- Le texte décrit des récits de dépôt symbolique de l'enfant devant une porte, sur un tas d'ordures ou dans un panier, puis de récupération par une autre femme ; il rapporte aussi des pratiques d'accouchement dans la cuisine ou de remise symbolique de l'enfant à une autre personne.
+- Chastanet précise ne pas avoir elle-même entendu parler de certains de ces rituels dans les régions soninkées où elle a travaillé ; ils sont rapportés par des sources antérieures et ne doivent pas être présentés comme pratiques actuelles ou généralisées.
+- La note 62 avertit qu'une personne appelée `Sédinté` peut aussi porter ce nom en hommage à un ascendant ou à une autre personne : dans ce cas, le sens premier est perdu. Le prénom seul ne permet donc pas de déduire l'histoire de naissance d'une personne.
+
+**AF7. Noms de groupes d'âge liés à des événements**
+
+- `feddu` = groupes d'âge rassemblant des filles et des garçons d'âge voisin, chacun de leur côté ; l'étude décrit leur rôle dans les travaux collectifs et les cérémonies.
+- `sanjan li!en renmu` = « enfants de l'abondance », expression rapportée pour une classe d'âge constituée lors d'une bonne année agricole, notamment 1922 ; graphie avec `!` à vérifier sur la page imprimée.
+- `Baani renmu` = « enfants du Baani », nom de groupe d'âge rappelant la crise et la distribution de vivres de 1914.
+- `Sire Njaay siinen renmu` = « enfants de l'année de Sire Njaay », nom de groupe d'âge rappelant l'année de famine correspondante.
+- Ces expressions désignent des cohortes / groupes d'âge et non des prénoms individuels. Les garder séparées des noms de famine et des noms personnels.
+
+**AF8. Contexte onomastique et provenance**
+
+- `toxoni` est le terme cité pour le nom individuel ; l'article distingue ce nom du `janmu`, nom patronymique ou de clan.
+- `siyinde` est le terme donné pour la cérémonie d'attribution du nom, huit jours après la naissance ; l'autrice le rattache au verbe `si`, « raser, baptiser ».
+- `toxorande` est également cité pour la cérémonie, avec le sens « donner un nom ».
+- Chastanet souligne que les usages varient selon les régions et les périodes. Son étude porte principalement sur le Gajaaga / Gooy et utilise aussi, à titre comparatif, des données du Gidimaxa mauritanien et du Xañaaga malien. Les exemples explicitement attribués à Médine, au Gidimaxa ou au Jaahunu doivent rester dans leur provenance.
+- Les graphies comportant `!` (`Turu!e`, `Fati!e`, `sanjan li!en renmu`) sont reproduites telles qu'elles apparaissent dans l'extraction textuelle consultée. Elles nécessitent une vérification sur fac-similé avant toute normalisation.
+- Les noms et les explications sont des données d'histoire et d'onomastique, pas une liste de prénoms à recommander ni une preuve que les pratiques décrites sont encore en usage.
+
+**AF9. Sources et contrôle**
+
+- Monique Chastanet, « Le temps, la mémoire et la vie : noms de famine et “noms de fatiguée” en pays soninké (Sénégal) », dans *Les ruses de l'historien*, Karthala, 2013, pp. 275–306 ; sections « Noms de groupe d'âge et “noms de fatiguée” », pp. 286–293, particulièrement pp. 290–293.
+- Errata de l'article : p. 291, `Sorokompe` ; p. 292, `Sédinté` et note 67 `Dyaadé` ; p. 293, `Sunkun’`. Les corrections sont à appliquer uniquement aux formes qu'elles visent.
+- Sources citées par Chastanet : O. M. Diagana, *Le parler soninké de Kaédi*, p. 238 ; O. M. D'Antioko, *Dictionnaire soninke-français*, Bamako, Jamana, 2003 ; A. Bathily et C. Meillassoux, *Lexique soninké (sarakolé) – français*, 1976 ; C. Monteil, « Fin de siècle à Médine (1898-1899) » ; E. Pollet et G. Winter, *La Société soninké (Dyahunu, Mali)* ; E. Razy, *Devenir soninké*.
+- Aucune de ces données n'est intégrée au lexique actif, au RAG ou à l'application. Aucun audio n'est créé ou modifié. Les formes restent dans le dossier de recherche jusqu'à validation linguistique locale.
