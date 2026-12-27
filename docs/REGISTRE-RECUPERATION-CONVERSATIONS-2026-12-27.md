@@ -24,7 +24,7 @@
 
 - `binbaga` — « se venger » et `binbagande` — « vengeance » sont des formes documentaires distinctes de la phrase directement validée `Ni xutu jara`. Garder la phrase utilisateur et les entrées documentaires séparées jusqu'à arbitrage linguistique.
 - `bante` a des formes dérivées documentaires `bantene` et `bante-ye` dans le document de référence ; ne pas déduire d'autres dérivés.
-- Les formes `xoso`, `bentu` et `tooxe` ne doivent pas être fusionnées par ressemblance de sens. Pour `xoso`, préserver explicitement les deux fiches homonymes `xoso1` et `xoso2` du rapport d'arbitrage ; la validation récente confirme le sens « casser / briser » mais ne tranche pas l'autre fiche.
+- Les formes `xoso`, `bentu` et `tooxe` ne doivent pas être fusionnées par ressemblance de sens. Pour `xoso`, préserver explicitement les deux fiches homonymes `xoso1` et `xoso2` du rapport d'arbitrage ; la validation récente confirme le sens « casser / briser » de la fiche correspondante. Une autre attestation déjà validée dans la file audio du lot 22 donne `Xoso` = « mois, lune » : la conserver comme attestation distincte, sans la fusionner avec « casser » ni avec `xaso` / `qaso`.
 
 ## 2. Groupes de mots graphiques, répétitions et constructions
 
