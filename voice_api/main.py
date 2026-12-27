@@ -335,7 +335,7 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
             "\n\nQUESTIONS TEMPORELLES — RÈGLE PRIORITAIRE POUR L’HEURE, LES DATES ET LES PÉRIODES : "
             "Les données temporelles structurées ci-dessous proviennent de l’horloge locale de l’appareil "
             "de l’utilisateur. Utilise-les pour répondre exactement aux questions sur l’heure, le moment de la "
-            "journée, le jour, la date, le mois et l’année. Respecte le fuseau horaire indiqué; ne déduis pas "
+            "journée, le jour de la semaine, la date, le mois, l’année et les repères calendaires associés. Respecte le fuseau horaire indiqué; ne déduis pas "
             "un autre fuseau et ne calcule pas la date à partir de tes connaissances. "
             "Pour la partie soninkée, cherche d’abord une phrase complète attestée dans le contexte lexical. "
             "Tu peux donner séparément les mots temporels dont le sens et le statut sont explicitement fournis. "
