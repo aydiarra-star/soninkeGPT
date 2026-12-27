@@ -2006,5 +2006,6 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - **Correction de la description antérieure :** le témoignage précise désormais que l’ébullition sert à ramollir la partie du fruit consommée, et non simplement à faciliter l’extraction de celle-ci de la coque.
 - **Modes déjà rapportés :** le fruit peut aussi être consommé cru, avec prudence pour les dents.
 - **Limites :** aucune durée de cuisson, aucun degré de maturité, aucune variété, ni fréquence de consommation de la partie blanche n’ont été indiqués. Ne pas les inventer. La consommation de la partie blanche est facultative (« si on veut »), pas systématique.
+- **Texture de la partie blanche :** l’utilisateur précise qu’elle est « tendre et mou » ; ne pas en déduire un stade de germination ou de maturité.
 - **Statut :** témoignage direct local, à distinguer des usages comparatifs rapportés dans les publications. Ne pas généraliser à toute la population du Gajaaga.
 
