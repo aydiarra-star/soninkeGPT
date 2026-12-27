@@ -31,7 +31,7 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
                      "wuruwuruye", "wuru-wuru", "sanqi-sanqi",
                      "koota wo koota", "sere wo sere", "debe wo debe",
                      "do no", "doono", "ga nta", "ganta",
-                     "ma nta", "manta", "yige raxe", "yigeraxe"):
+                     "ma nta", "manta", "yige raxe", "yigeraxe", "mini raxe", "miniraxe"):
             self.assertIn(form, self.text)
         self.assertNotIn("| morceler |", self.text)
         self.assertNotIn("| courir très vite", self.text)
