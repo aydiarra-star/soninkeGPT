@@ -24,6 +24,7 @@ const DOCUMENT_COLLISIONS_URL = "data/reports/triage-collisions-mots-document-20
 const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12-19.csv";
 const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
 const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
+const ETHNO_ATTESTATIONS_URL = "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -66,6 +67,7 @@ const state = {
   referenceCorpus: null,
   referenceCorpusRecords: [],
   documentCollisionRecords: [],
+  ethnoAttestationRecords: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -5024,6 +5026,7 @@ async function loadAllData() {
     regionalVariantsCsv,
     l57l70Csv,
     lot18CandidatesCsv,
+    ethnoAttestationsCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -5050,6 +5053,7 @@ async function loadAllData() {
     fetchTextSafe(REGIONAL_VARIANTS_URL),
     fetchTextSafe(L57_L70_URL),
     fetchTextSafe(LOT18_CANDIDATES_URL),
+    fetchTextSafe(ETHNO_ATTESTATIONS_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -5076,6 +5080,7 @@ async function loadAllData() {
     ? referenceCorpusPayload : null;
   state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
   state.documentCollisionRecords = parseCSV(documentCollisionsCsv, ";");
+  state.ethnoAttestationRecords = parseCSV(ethnoAttestationsCsv, ";");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
@@ -5368,6 +5373,44 @@ async function loadAllData() {
       variantes: "",
       exemple_original: row.notes || "",
       isCandidate: true,
+    }, { checkVariants: false, allowHomonyms: true });
+  }
+
+  // 1 quater bis. Attestations directes du référent — ethnobotanique, pêche et savoir-faire.
+  // Les formes sont recherchables ; les homonymes et sens multiples restent séparés.
+  // Aucun audio ni exemple de phrase n'est créé par cet import.
+  for (const row of state.ethnoAttestationRecords) {
+    const soninke = String(row.soninke || "").trim();
+    const francais = String(row.francais || "").trim();
+    if (!soninke || !francais) continue;
+    const key = normalizeLexicalKey(soninke);
+    const sameSense = entries.find(entry =>
+      normalizeLexicalKey(entry.soninke) === key &&
+      normalizeWord(entry.francais) === normalizeWord(francais)
+    );
+    const incomingSource = String(row.source || "Attestation directe du référent");
+    const note = String(row.notes || "");
+    if (sameSense) {
+      sameSense.source = [...new Set([sameSense.source, incomingSource].filter(Boolean))].join(" | ");
+      sameSense.exemple_original = [...new Set([sameSense.exemple_original, note].filter(Boolean))].join("\\n");
+      if (/^valide_par_referent$/i.test(String(row.statut || ""))) {
+        sameSense.statut = "valide_par_referent";
+        sameSense.isCandidate = false;
+      }
+      if (!sameSense.english && row.english) sameSense.english = row.english;
+      continue;
+    }
+    pushEntry({
+      id: row.candidate_id || uid(),
+      soninke,
+      francais,
+      english: row.english || "",
+      categorie: row.categorie || "",
+      source: incomingSource,
+      statut: row.statut || "a_verifier",
+      variantes: row.variantes || "",
+      exemple_original: note,
+      isCandidate: !/^valide_par_referent$/i.test(String(row.statut || "")),
     }, { checkVariants: false, allowHomonyms: true });
   }
 
