@@ -3020,7 +3020,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
 
 function isTemporalQuestion(message) {
   const text = normalizeWord(String(message || "")).trim();
-  if (!text || /\\b(traduis|traduire|translate|traduction|comment dire|comment traduire|explique|definition|definis)\\b/u.test(text)) return false;
+  if (!text || /\\b(traduis|traduire|translate|traduction|comment dire|comment traduire|explique|definition|definis|meteo|weather|il fait quel temps|quel temps fait)\\b/u.test(text)) return false;
   // Do not steal ordinary lexical/grammar queries merely because they contain "jour", "temps", etc.
   // Match requests for current clock/calendar facts, including short mobile-style fragments.
   const patterns = [
