@@ -590,7 +590,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert.equal(evaluate("isExcludedForm('i kera di')"), true,
     'La forme explicitement exclue par le référent doit être bloquée');
   const excludedIkerasReply = evaluate("generateResponse('i kera di')");
-  assert(!/\\{\\{pair:i kera di/.test(excludedIkerasReply),
+  assert(!/\{\{pair:i kera di/.test(excludedIkerasReply),
     'La forme exclue ne doit jamais apparaître comme réponse soninké');
   const firstLesson = evaluate("generateResponse('On commence vas-y')");
   assert(firstLesson.includes("Étape 1/3") && firstLesson.includes("Saluer et demander des nouvelles"),
