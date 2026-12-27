@@ -24,7 +24,7 @@ Ne pas confondre l'oncle paternel cadet et l'oncle paternel aîné. Ne pas crée
 
 ### Formes familiales validées séparément dans L57-L70
 
-Les formes suivantes ont été explicitement validées par le référent dans le registre L57-L70 : `baaye` (tante, sœur du père), `taata` (appellation d'un aîné), `tugume` (cadet), `aliyatiime` (orphelin), `aaxi` (frères et sœurs), `yaxi` (marié(e)), `bucce` (jeune), `buccene` (les plus jeunes). `baasu` (« souhaiter la bienvenue de façon officielle ») est également validé, mais relève d'une fonction d'accueil et non d'un terme de parenté.
+Le registre L57-L70 classe également `xarallenme` (« apprenti, élève ») dans la catégorie `famille`, mais sa glose relève de l'apprentissage/de l'éducation ; je conserve la catégorie source comme métadonnée sans le présenter comme un terme de parenté. Les formes suivantes ont été explicitement validées par le référent dans le registre L57-L70 : `baaye` (tante, sœur du père), `taata` (appellation d'un aîné), `tugume` (cadet), `aliyatiime` (orphelin), `aaxi` (frères et sœurs), `yaxi` (marié(e)), `bucce` (jeune), `buccene` (les plus jeunes). `baasu` (« souhaiter la bienvenue de façon officielle ») est également validé, mais relève d'une fonction d'accueil et non d'un terme de parenté.
 
 Ces validations ne valident pas automatiquement `faaba-tugunne` ou `faaba-xoore`. Elles doivent rester des fiches et attestations distinctes jusqu'à l'arbitrage de segmentation.
 
