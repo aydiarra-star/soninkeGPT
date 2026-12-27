@@ -114,7 +114,7 @@ Les 138 fiches sources sont conservées dans `data/candidates/lot-l57-l70-2026-1
 
 - PR #356 fusionnée : 212 fiches de recherche linguistiquement confirmées par le référent, mais maintenues dans `data/candidates/` et non automatiquement promues au lexique actif ; droits de réutilisation encore à vérifier.
 - PR #357 fusionnée : 107 candidats historiques avec statut de validation linguistique mis à jour ; les fiches restent candidates et les licences CC BY 4.0 / droits non clarifiés restent exclues.
-- PR #353 fusionnée : `Alikeebu`, `Alimaami`, `Aliyatiime`, `Ala` conservés comme candidats à vérifier ; validation audio ne vaut pas validation lexicale.
+- PR #353 fusionnée : neuf formes documentaires conservées comme candidates à vérifier — `Alikeebu`, `Alimaami`, `Aliyatiime`, `Ala`, `Anmiina`, `Annebi`, `Anniye`, `Araba`, `Arijanna`. Validation audio ne vaut pas validation lexicale.
 
 ### 3.4 Lot lexical T–W et nombres
 
@@ -266,6 +266,6 @@ Les sources comparatives Mali, Kingi, Mauritanie et autres régions ne constitue
 
 ## 9. État de récupération
 
-Ce registre est un index de récupération et non une preuve que chaque donnée est déjà dans Supabase, dans l'index RAG ou dans le lexique actif. Les dossiers #324/#326/#328/#330 et les lots #339/#358/#359 déjà fusionnés restent la source de vérité pour leurs périmètres. Les PR #355 et #360 sont encore à traiter ; les 757 gloses anglaises du lot 27 et la forme `Tinte` sans glose française sont des points bloquants identifiés.
+Le premier index de récupération a été fusionné via PR #361 ; ce suivi ajoute les formes récupérées après recoupement et leurs tests. Ce registre reste un index de récupération et non une preuve que chaque donnée est déjà dans Supabase, dans l'index RAG ou dans le lexique actif. Les dossiers #324/#326/#328/#330 et les lots #339/#358/#359 déjà fusionnés restent la source de vérité pour leurs périmètres. Les PR #355 et #360 sont encore à traiter ; les 757 gloses anglaises du lot 27 et la forme `Tinte` sans glose française sont des points bloquants identifiés.
 
 La récupération des conversations n'est pas encore exhaustive : les résumés ne restituent pas tous les messages sources mot à mot. Les formes dont le contexte manque restent explicitement marquées à récupérer plutôt que complétées par conjecture.
