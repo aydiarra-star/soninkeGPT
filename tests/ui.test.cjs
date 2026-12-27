@@ -254,7 +254,7 @@ assert.match(localTemporalAnswer, /koota/);
 assert.match(localTemporalAnswer, /ne fabrique pas une phrase soninkée/);
 const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure est-il ?')", sandbox);
 assert.match(localClockAnswer, /Heure locale/);
-assert.doesNotMatch(localClockAnswer, /Soninké[^\\n]*lenki/);
+assert.doesNotMatch(localClockAnswer, /Soninké[^\n]*lenki/);
 
 
 vm.runInContext(`
