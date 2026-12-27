@@ -5665,8 +5665,8 @@ async function loadAllData() {
     }, { checkVariants: false, allowHomonyms: true });
   }
   
-  // 1 quater. Lot lexical fourni le 18 décembre : les 69 formes restent
-  // consultables comme candidates, sans rattachement phonétique automatique.
+  // 1 quater. Lot lexical fourni le 18 décembre : les 69 formes sont confirmées par le référent.
+  // Les formes et sens sont conservés sans rattachement phonétique automatique.
   const exactSourceForm = value => String(value || "").normalize("NFC").trim().toLocaleLowerCase("fr");
   for (const row of parseCSV(lot18CandidatesCsv, ",")) {
     const soninke = String(row.soninke || "").trim();
@@ -5682,11 +5682,11 @@ async function loadAllData() {
       soninke,
       francais,
       categorie: row.categorie_proposee || "",
-      source: "Lot lexical fourni par le référent — 2026-12-18",
+      source: "Lot lexical fourni par le référent — 2026-12-18; validation explicite du référent — 2026-12-27",
       statut: row.validation_status || "a_verifier",
       variantes: "",
       exemple_original: row.notes || "",
-      isCandidate: true,
+      isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.validation_status || ""),
     }, { checkVariants: false, allowHomonyms: true });
   }
 
