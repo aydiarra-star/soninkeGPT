@@ -4243,7 +4243,7 @@ function buildTeachingCorpusQuery(conversation, fallbackQuery) {
   const priorMessages = (conversation?.messages || [])
     .slice(0, -1)
     .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
-    .slice(-20)
+    .slice(-10)
     .map((item) => String(item.content));
   const historyText = " " + normalizeWord(priorMessages.join(" "))
     .replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim() + " ";
@@ -4272,7 +4272,13 @@ function buildTeachingCorpusQuery(conversation, fallbackQuery) {
   // égale, l'ordre du lexique est conservé pour rester déterministe.
   const levelRank = (entry) => {
     const level = normalizeWord(entry?.niveauAcademie || entry?.niveau_academie || entry?.niveau || entry?.level || "");
-    return level === "debutant" ? 0 : level === "elementaire" ? 1 : level === "intermediaire" ? 2 : 3;
+    if (level === "debutant") return 0;
+    if (level === "elementaire") return 1;
+    if (level === "intermediaire") return 2;
+    const category = normalizeWord(entry?.categorie || entry?.category || "").replace(/[\\s-]+/g, "_");
+    if (/pronom|numeral|nombre|interjection|partie_du_corps|membre_|organe|salutation/.test(category)) return 0;
+    if (/^nom$|^verbe$|^adjectif$|nom_propre|lexeme/.test(category)) return 1;
+    return 2;
   };
   candidates.sort((a, b) => levelRank(a) - levelRank(b));
   return candidates.length ? String(candidates[0].soninke || candidates[0].snk).trim() : String(fallbackQuery || "");
