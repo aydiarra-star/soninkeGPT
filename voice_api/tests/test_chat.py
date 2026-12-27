@@ -65,6 +65,29 @@ class ChatEndpointTests(unittest.TestCase):
             for rule in expected:
                 self.assertIn(rule, prompt)
 
+    def test_temporal_context_is_used_for_clock_and_calendar_questions_without_inventing_grammar(self):
+        temporal = '{"iso":"2026-12-27T15:30:00+01:00","timezone":"Europe/Paris","date_fr":"dimanche 27 décembre 2026","time_fr":"15:30","year":"2026"}'
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Quel jour sommes-nous aujourd'hui et quelle heure est-il ?",
+                    "mode": "general",
+                    "temporal_context": temporal,
+                    "corpus_context": "Soninké: lenki | Français: aujourd'hui | Statut: validé\\nSoninké: koota | Français: jour | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        prompt = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))["messages"][0]["content"]
+        self.assertIn("QUESTIONS SUR L’HEURE ET LE CALENDRIER", prompt)
+        self.assertIn("Europe/Paris", prompt)
+        self.assertIn("dimanche 27 décembre 2026", prompt)
+        self.assertIn("15:30", prompt)
+        self.assertIn("N’assemble jamais ces mots en phrase", prompt)
+        self.assertIn("phrase complète attestée", prompt)
+
     def test_teaching_requests_receive_a_concrete_corpus_first_lesson_instruction(self):
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()
