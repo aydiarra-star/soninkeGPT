@@ -52,4 +52,25 @@ assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe').length, 1
 assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe' && /poisson|poison|venin/i.test(row.francais)).length, 0,
   'No case variant of Tooxe may retain the incorrect fish/poison meanings');
 
-console.log('Fish/Tooxe referent validation passed: 6 distinct fish forms; Tooxe corrected with attested example.');
+const validatedFishVarieties = [
+  ['bakkata', /variété de poisson/i],
+  ['boona', /variété de poisson/i],
+  ['bapore', /variété de poisson.*capitaine|capitaine/i],
+  ['bapoore', /capitaine/i]
+];
+for (const [form, meaning] of validatedFishVarieties) {
+  const matches = byForm(form);
+  assert(matches.length >= 1, form + ' must remain searchable in the central lexicon');
+  assert(matches.some(row => meaning.test(row.francais)), form + ' must retain its attested fish meaning');
+  assert(matches.some(row => ['valide_par_referent', 'valide_par_referent_linguistique'].includes(row.statut)),
+    form + ' must retain referent validation');
+}
+const bisi = byForm('bisi');
+assert.equal(bisi.length, 1, 'bisi must remain one fishing-related entry');
+assert.match(bisi[0].francais, /filet à fretin|pêcher le fretin/i, 'bisi is fishing gear/action, not a fish species');
+const dolla = byForm('dolla');
+assert.equal(dolla.length, 1, 'dolla must remain one dictionary candidate');
+assert.equal(dolla[0].statut, 'candidat_dictionnaire_a_verifier', 'dolla must not be promoted without referent validation');
+assert.match(dolla[0].francais, /20 cm/i, 'dolla must retain its supplied descriptive candidate gloss');
+
+console.log('Fish/Tooxe referent validation passed: 6 generic fish forms plus 4 validated varieties; Tooxe corrected with attested example.');
