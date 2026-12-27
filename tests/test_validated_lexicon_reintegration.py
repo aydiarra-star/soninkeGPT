@@ -74,6 +74,22 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertNotIn("| morceler |", text)
         self.assertNotIn("| courir très vite", text)
 
+    def test_botanical_body_and_hydrology_lists_are_recovered(self):
+        text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
+        for form in ("gellé", "khamé", "kide", "nete", "sexenne",
+                     "gowé", "gawé", "yíttè", "yíttírénmè", "dárè",
+                     "ñìimê", "kórómè", "hùugê", "sókkè",
+                     "tóxò", "jànmû", "yàxàrê", "yúgò",
+                     "sèrê", "lémínè", "yàqqê", "kìinê",
+                     "sàaxê", "hàabê", "yáaxè", "Súgò",
+                     "kiye", "xaso", "qaso", "ñugu ji", "jin buru",
+                     "ŋaame", "ŋaami", "ŋaamindi", "alimansoco",
+                     "kaawa", "kaawandi", "kaawaye", "ji-n-batte",
+                     "ji-n-kalle", "gede", "fara", "xomi"):
+            self.assertIn(form, text)
+        self.assertIn("Monique Chastanet", text)
+        self.assertIn("ORSTOM/IRD (1984)", text)
+
     def test_tonal_pairs_and_textile_comparatives_keep_their_unvalidated_status(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         for form in ("qáwá", "qáwà", "kárá", "kàrá",
