@@ -253,6 +253,10 @@ assert.equal(vm.runInContext("isTemporalQuestion('Travail demain')", sandbox), f
 assert.equal(vm.runInContext("isTemporalQuestion('Je viendrai demain')", sandbox), false);
 assert.equal(vm.runInContext("isTemporalQuestion('Jour aujourd’hui')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('demain')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What time is it now?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What day is it today?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What month is it?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('tomorrow')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('Traduis « je mange le riz chaque jour » en soninké')", sandbox), false);
 assert.equal(vm.runInContext("isTemporalQuestion('Il fait quel temps aujourd’hui ?')", sandbox), false);
 const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-27T15:30:00Z'))", sandbox);
