@@ -23,7 +23,7 @@ class ExternalLexicon212ReconciliationTests(unittest.TestCase):
     def test_62_new_headwords_and_91_research_attestations(self):
         with LEXICON.open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f, delimiter=";"))
-        new_lex = [r for r in rows if 9032 <= int(r["id"].removeprefix("SNK-LEX-")) <= 9093]
+        new_lex = [r for r in rows if r["id"].startswith("SNK-LEX-") and 9032 <= int(r["id"].removeprefix("SNK-LEX-")) <= 9093]
         new_res = [r for r in rows if r["id"].startswith("SNK-RES-") and 448 <= int(r["id"].removeprefix("SNK-RES-")) <= 538]
         self.assertEqual(len(new_lex), 62)
         self.assertEqual(len(new_res), 91)
