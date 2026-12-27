@@ -1803,3 +1803,40 @@ La corde et le fil sont les deux productions locales confirmées à ce stade. Le
 - « Connaissances ethnobotaniques du baobab (*Adansonia digitata* L.) au Togo » : https://popups.uliege.be/1780-4507/index.php?id=12272
 - Malzy, P. (1954), « Quelques plantes du Nord Cameroun et leurs utilisations », notice ethnobotanique PRELUDE : https://www.ethnopharmacologia.org/recherche-dans-prelude/?plant_id=383
 
+
+
+## BC — gellé (*Hyphaene thebaica*) : organes utiles et usages comparatifs
+
+### BC1. Identification lexicale locale
+
+L'utilisateur a validé `gellé` comme nom du palmier doum, identifié comme *Hyphaene thebaica*. Conserver exactement cette graphie. Le présent ajout décrit des usages botaniques comparatifs ; il ne constitue pas un témoignage nouveau sur les objets fabriqués à Bakel.
+
+### BC2. Organes et matières documentés
+
+La fiche PROTA sur *Hyphaene thebaica* distingue plusieurs matières :
+- Jeunes feuilles encore non déployées : elles peuvent être séparées en bandes et tressées.
+- Feuilles plus âgées : également utilisées pour le tressage.
+- Nervures médianes des segments foliaires : elles peuvent servir d'armature aux objets tressés ; attachées ensemble, elles servent aussi de balais.
+- Feuilles entières : utilisées en couverture de toiture.
+- Pétiole : matière distincte du limbe ; des usages en nattes de couchage et construction sont rapportés notamment en Érythrée.
+- Fibres du limbe et fibres du pétiole : usages artisanaux décrits, mais les procédés et qualités diffèrent.
+- Racines : des fibres obtenues après trempage et battage sont rapportées pour la fabrication de filets, pièges et collets dans certaines régions.
+
+### BC3. Objets recensés dans les sources comparatives
+
+Les jeunes feuilles sont documentées pour fabriquer des nattes, sacs, paniers, chapeaux, éventails, passoires, bols, cordes, ficelles, filets et textiles grossiers. Les feuilles plus âgées sont également utilisées pour des nattes, paniers, chapeaux, cordes et récipients. Dans le Sahel, PROTA rapporte la fabrication fréquente de cordes de puits à partir de *H. thebaica*. Ces exemples sont des usages régionaux publiés ; ne pas les présenter comme des pratiques confirmées à Bakel sans témoignage supplémentaire.
+
+### BC4. Précaution de comparaison avec kide
+
+Ne pas confondre les fibres de l'écorce de `kide` (*Adansonia digitata*) — dont les cordes et fils fabriqués à partir des branches sont confirmés par témoignage local — avec les bandes de feuilles, nervures, pétioles ou fibres de racines de `gellé` (*Hyphaene thebaica*). Les matières premières, organes et techniques sont distincts.
+
+### BC5. État de validation locale
+
+Le nom `gellé` et son identification botanique ont été validés précédemment par l'utilisateur. Les objets précis fabriqués localement avec les feuilles, pétioles, nervures ou racines de ce palmier dans le Gajaaga restent à documenter. Aucun nom soninké supplémentaire d'objet ou de technique n'est créé ici.
+
+### BC6. Références
+
+- PROTA, *Hyphaene thebaica* (L.) Mart., fiche des usages, version française : https://plantuse.plantnet.org/fr/Hyphaene_thebaica_%28PROTA%29
+- World Agroforestry, Agroforestree Database, *Hyphaene thebaica*, usages des feuilles, racines et fibres : https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hyphaene_thebaica.PDF
+- Stauffer et al. (2021), *The Palm flora of West Africa*, Archives des Sciences 72, synthèse comparative sur les usages artisanaux des palmiers : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
+
