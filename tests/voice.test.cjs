@@ -827,7 +827,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
         else value += ch;
       } else if (ch === '"') quoted = true;
       else if (ch === delimiter) { row.push(value); value = ""; }
-      else if (ch === "\\n") { row.push(value.replace(/\\r$/, "")); rows.push(row); row = []; value = ""; }
+      else if (ch === "\n") { row.push(value.replace(/\r$/, "")); rows.push(row); row = []; value = ""; }
       else value += ch;
     }
     if (value.length || row.length) { row.push(value); rows.push(row); }
