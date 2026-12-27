@@ -3031,7 +3031,7 @@ function classifyTemporalQuestion(message) {
 
   const intents = [
     { type: "clock", pattern: /\b(quelle?s? heure|heure actuelle|heure locale|heure exacte|il est quelle heure|donne moi l heure|what time is it|current time|local time|clock)\b/u },
-    { type: "date", pattern: /\b(quelle date|date du jour|date actuelle|date exacte|on est le combien|what is the date|current date|today s date)\b/u },
+    { type: "date", pattern: /\b(quelle date|quelle est la date|date du jour|date actuelle|date exacte|on est le combien|what is the date|current date|today s date)\b/u },
     { type: "weekday", pattern: /\b(quel jour|jour de la semaine|on est quel jour|quel jour sommes nous|what day is it|day of the week)\b/u },
     { type: "month", pattern: /\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\b/u },
     { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
