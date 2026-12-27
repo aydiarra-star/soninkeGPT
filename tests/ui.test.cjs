@@ -239,28 +239,30 @@ const sandbox = {
 vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
 
-// Temporal questions must use the device's actual local clock and never fabricate a Soninke sentence.
+// Temporal questions cover broad clock/calendar intents without hijacking lexical or weather queries.
 assert.equal(vm.runInContext("isTemporalQuestion('Quel jour sommes-nous aujourd’hui ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('En quelle année sommes-nous ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('Quelle est la date aujourd’hui ?')", sandbox), true);
-assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
-assert.equal(vm.runInContext("isTemporalQuestion('Quelle année sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle saison sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel est le jour de la semaine ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il maintenant ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Comment dire jour en soninké ?')", sandbox), false);
 assert.equal(vm.runInContext("isTemporalQuestion('Traduis « je mange le riz chaque jour » en soninké')", sandbox), false);
 assert.equal(vm.runInContext("isTemporalQuestion('Il fait quel temps aujourd’hui ?')", sandbox), false);
-assert.equal(vm.runInContext("isTemporalQuestion('Comment dire jour en soninké ?')", sandbox), false);
 const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-27T15:30:00Z'))", sandbox);
 assert.equal(fixedTemporalFacts.year, '2026');
 assert.ok(fixedTemporalFacts.timezone, 'Le contexte temporel doit déclarer le fuseau local.');
+assert.ok(fixedTemporalFacts.weekday_fr && fixedTemporalFacts.month_fr && fixedTemporalFacts.day);
 const localTemporalAnswer = vm.runInContext("temporalLocalFallback('Quel jour sommes-nous aujourd’hui ?')", sandbox);
 assert.match(localTemporalAnswer, /Date locale/);
 assert.match(localTemporalAnswer, /lenki/);
 assert.match(localTemporalAnswer, /koota/);
-assert.match(localTemporalAnswer, /ne fabrique pas une phrase soninkée/);
+assert.match(localTemporalAnswer, /règle grammaticale déjà validée/);
 const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure est-il ?')", sandbox);
 assert.match(localClockAnswer, /Heure locale/);
-assert.doesNotMatch(localClockAnswer, /Soninké[^\n]*lenki/);
+assert.doesNotMatch(localClockAnswer, /Mots soninkés attestés disponibles/);
 
 
 vm.runInContext(`
