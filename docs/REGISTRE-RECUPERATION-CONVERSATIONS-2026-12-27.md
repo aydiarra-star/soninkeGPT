@@ -8,7 +8,7 @@
 
 | Forme exacte | Sens confirmé | Statut | Règle |
 |---|---|---|---|
-| `xoso` | casser, briser ; se casser, se briser | user_validated | Correction de graphie et de sens ; conserver exactement `xoso`. |
+| `xoso` | casser, briser ; se casser, se briser | user_validated | Sens confirmé par le référent ; le dictionnaire possède aussi une collision `xoso1` / `xoso2` (dont « vaincre »). Rattacher la validation au sens « casser » sans fusionner les deux homonymes ni effacer « vaincre ». |
 | `xude` | ver (sens général) | user_validated | Sens général. |
 | `dugunoxo` | ver de terre utilisé comme appât pour pêcher les poissons | user_validated | Sens spécialisé ; entrée distincte de `xude`. |
 | `bante` | absent | user_validated | Forme voulue ; ne pas écrire `benti` pour ce sens. |
@@ -24,7 +24,7 @@
 
 - `binbaga` — « se venger » et `binbagande` — « vengeance » sont des formes documentaires distinctes de la phrase directement validée `Ni xutu jara`. Garder la phrase utilisateur et les entrées documentaires séparées jusqu'à arbitrage linguistique.
 - `bante` a des formes dérivées documentaires `bantene` et `bante-ye` dans le document de référence ; ne pas déduire d'autres dérivés.
-- Les formes `xoso`, `bentu` et `tooxe` ne doivent pas être fusionnées par ressemblance de sens.
+- Les formes `xoso`, `bentu` et `tooxe` ne doivent pas être fusionnées par ressemblance de sens. Pour `xoso`, préserver explicitement les deux fiches homonymes `xoso1` et `xoso2` du rapport d'arbitrage ; la validation récente confirme le sens « casser / briser » mais ne tranche pas l'autre fiche.
 
 ## 2. Groupes de mots graphiques, répétitions et constructions
 
