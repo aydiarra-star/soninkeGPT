@@ -1020,5 +1020,17 @@
       "validation_date": "2026-12-25",
       "validation_source": "Confirmation explicite de l’utilisateur après écoute"
     }
-  ]
+  ],
+  "lot22_generated_count": 199,
+  "supplemental_validated_entries": [
+    {
+      "text": "ra",
+      "source": "data/source/lexique-l-y-valide-par-referent-2026-10-25.csv",
+      "queue": "data/source/audio-lot-23-single-audio-queue.csv",
+      "url": "audio/generated/37e7702e5ce449c1225fa1b3.wav",
+      "status": "voice_clone_validated",
+      "sha256": "989076537b0be0c1c945fa70d4019b79f65a294f0d77dee9794cfc95eadffff7"
+    }
+  ],
+  "audit_note": "Les 199 WAV du lot 22 ont été validés. « ra » est également validé, mais provient d’une intégration séparée du lot 23 ; il est inclus dans le total de 200 entrées présentes et dans les 200 empreintes uniques. Aucun nouveau WAV n’a été ajouté par cette vérification documentaire."
 }
