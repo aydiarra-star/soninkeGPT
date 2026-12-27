@@ -1,4 +1,5 @@
 import csv
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -128,7 +129,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         with path.open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle, delimiter=";"))
         self.assertEqual(len(rows), 800)
-        normalize = lambda value: str(value or "").normalize("NFC").strip().casefold()
+        normalize = lambda value: unicodedata.normalize("NFC", str(value or "")).strip().casefold()
         self.assertEqual(len({normalize(row["soninke"]) for row in rows}), 799)
         self.assertTrue(all(row["review_status"] == "validated_by_referent" for row in rows))
 
