@@ -3020,7 +3020,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
 
 function isTemporalQuestion(message) {
   const text = normalizeWord(String(message || ""));
-  return /\b(heure|heures|quelle heure|horaire|horloge|temps|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\b/u.test(text);
+  return /\b(heure|heures|quelle heure|horaire|horloge|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\b/u.test(text);
 }
 
 function getTemporalFacts(now = new Date()) {
