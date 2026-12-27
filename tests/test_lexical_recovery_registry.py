@@ -41,6 +41,8 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
         self.assertIn("799 formes distinctes", self.text)
         self.assertIn("757 gloses anglaises", self.text)
         self.assertIn("Tinte", self.text)
+        self.assertIn("PR #355 est fusionnée", self.text)
+        self.assertIn("PR #360 signale 757 gloses anglaises", self.text)
         self.assertIn("aucune traduction ne doit être inventée", self.text)
 
     def test_fish_forms_and_tooxe_are_distinguished(self):
