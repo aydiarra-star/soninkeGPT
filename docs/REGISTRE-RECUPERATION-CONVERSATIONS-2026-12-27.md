@@ -79,13 +79,13 @@ Les 138 fiches sources sont conservées dans `data/candidates/lot-l57-l70-2026-1
 - Le lot T–W du 22 décembre : 124 lignes intégrées ; `Tinne` déjà présent dans la liste validée, sans doublon. Le test du lot vérifie les identifiants attendus et les statuts.
 - PR #359 fusionnée : nombres cardinaux confirmés et variantes `Filli`, `Sikki`, `Naxati`, `Karagi`, `tanmi`, `tanfille`, `keme`, `kamo filli` (« deux cents ») et `wujune` (« mille »). Les gloses anglaises sont dérivées du français.
 
-### 3.5 Liste de 25 formes rapportée dans le résumé d'un échange
+### 3.5 Lot 3 — 25 formes, numéros 51 à 75
 
-Le résumé d'un échange « Diversifier les enregistrements » restitue les formes ci-dessous avec des gloses de travail. Le message source complet n'a pas été récupéré ici : **ne pas marquer cette liste comme une validation indépendante tant que le fil exact n'a pas été relu.**
+Le référent a explicitement confirmé « Je valide les 25 » le 27 décembre 2026 à 11:57, pour les 25 formes et gloses ci-dessous. **Statut : validation lexicale utilisateur.** Cette validation des formes/gloses ne signifie pas que les 25 audios ont été écoutés ou validés ; l'état audio doit rester celui de chaque ligne de `data/candidates/audio-review-lot-03-25.csv`.
 
 `barati`, `baratinte`, `baratibare`, `baraxate`, `baraxato`, `baraxatonde`, `bare`, `barigon`, `bariki`, `basa`, `basalle`, `bataaxe`, `batalla`, `bati`, `batikanxoore`, `batise`, `batiye`, `battaana`, `battamaxe`, `battara`, `battaranlenme`, `battaransere`, `allanbatte`, `batula`, `batundo`.
 
-Les gloses associées dans un ancien résumé sont à revoir avec le fil d'origine avant de les reporter au lexique actif. Ne pas confondre cette liste de 25 formes avec le lot 01 de collecte de phrases : ses éléments 51–75 sont des prompts français et ne contiennent aucune formulation soninkée validée.
+Les gloses validées sont : `barati` — croiser / poser de travers ; `baratinte` — croisé ; `baratibare` — novembre ; `baraxate` — gros / corpulent / trapu ; `baraxato` — grossir ; `baraxatonde` — grossissement ; `bare` — lit / couchette ; `barigon` — barrique ; `bariki` — bénir ; `basa` — bassin ; `basalle` — oignon ; `bataaxe` — lettre / message ; `batalla` — modalité optative ; `bati` — suivre / louer ; `batikanxoore` — temple à Jérusalem ; `batise` — raser la tête d'un nouveau-né au huitième jour ; `batiye` — obligation religieuse ; `battaana` — adepte / quelqu'un qui obéit ; `battamaxe` — successeur / adjoint ; `battara` — inutile / bon à rien ; `battaranlenme` — vaurien ; `battaransere` — vaurien ; `allanbatte` — adoration de Dieu ; `batula` — courtisan ; `batundo` — mouton gardé à la maison. Ne pas confondre ce lot audio 3 (numéros 51–75) avec le lot 01 de collecte : les numéros 51–75 du lot 01 sont des prompts français, pas des mots soninkés.
 
 ## 4. Poissons, pêche et douleur — distinctions validées
 
