@@ -1956,3 +1956,17 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - **Limites :** aucune durée de cuisson, recette, fréquence, maturité du fruit ni partie botanique précise consommée n’a été indiquée. Ne pas les déduire. Le témoignage confirme les deux modes rapportés sans établir qu’ils sont pratiqués par tous les habitants de la région.
 - **Règle documentaire :** conserver cette attestation locale distincte des descriptions générales de PROTA et des usages alimentaires rapportés dans d’autres régions.
 
+
+
+### BE8 — Comparaison documentaire : chair du fruit, farine et graines immatures
+
+- **Espèce :** *Hyphaene thebaica* (palmier doum), correspondant à la forme locale `gellé` validée séparément.
+- **PROTA :** la fiche indique que le mésocarpe (chair fibreuse du fruit) est comestible chez certains individus, mais pas chez tous ; lorsqu’il est apprécié, son goût est décrit comme doux, proche du pain d’épices. Il peut être transformé en sirop ou en farine utilisée pour des gâteaux et des confiseries.
+- **Graines immatures :** la même fiche distingue l’endosperme des graines non mûres, consommé cru ou bouilli dans le nord du Nigeria. Cette mention ne décrit pas la cuisson du fruit entier et ne doit pas être confondue avec le témoignage local de Gajaaga/Bakel.
+- **Source sénégalaise comparative :** un document consacré aux aliments locaux négligés au Sénégal décrit le mésocarpe brun et fibreux comme comestible et rapporte, dans son exposé général sur les populations sahéliennes, l’usage de farine tirée de l’enveloppe du fruit mûr en bouillie ou en boisson après macération. Le document mentionne aussi le liquide sucré de fruits en formation et les graines germées ; ces préparations restent des informations comparatives et ne sont pas attribuées au Gajaaga.
+- **Distinction à maintenir :** le témoignage de l’utilisateur établit localement deux façons de consommer le fruit — bouilli pour le rendre plus facile à manger, ou cru avec prudence pour les dents. Les sources comparatives décrivent d’autres organes et transformations ; elles ne permettent pas de préciser la partie exacte du fruit consommée dans le témoignage local.
+- **Statut :** informations bibliographiques comparatives ; aucune nouvelle forme soninké ni recette locale supplémentaire n’est déduite.
+
+**Références :**
+- PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
+- *Contribution à une meilleure connaissance des aliments locaux négligés au Sénégal*, passage consacré à *Hyphaene thebaïca* (p. 57 du document) : https://www.mcours.net/fra19/fra19rapham1669.pdf
