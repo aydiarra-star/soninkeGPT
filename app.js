@@ -25,6 +25,7 @@ const REGIONAL_VARIANTS_URL = "data/source/variantes-regionales-validees-2026-12
 const L57_L70_URL = "data/candidates/lot-l57-l70-2026-12-19.csv";
 const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
 const ETHNO_ATTESTATIONS_URL = "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv";
+const RESEARCH_LEXICAL_URL = "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -68,6 +69,7 @@ const state = {
   referenceCorpusRecords: [],
   documentCollisionRecords: [],
   ethnoAttestationRecords: [],
+  researchLexicalRecords: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -5027,6 +5029,7 @@ async function loadAllData() {
     l57l70Csv,
     lot18CandidatesCsv,
     ethnoAttestationsCsv,
+    researchLexicalCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -5054,6 +5057,7 @@ async function loadAllData() {
     fetchTextSafe(L57_L70_URL),
     fetchTextSafe(LOT18_CANDIDATES_URL),
     fetchTextSafe(ETHNO_ATTESTATIONS_URL),
+    fetchTextSafe(RESEARCH_LEXICAL_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -5081,6 +5085,7 @@ async function loadAllData() {
   state.referenceCorpusRecords = flattenValidatedReferenceCorpus(state.referenceCorpus);
   state.documentCollisionRecords = parseCSV(documentCollisionsCsv, ";");
   state.ethnoAttestationRecords = parseCSV(ethnoAttestationsCsv, ";");
+  state.researchLexicalRecords = parseCSV(researchLexicalCsv, ";");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
@@ -5379,7 +5384,7 @@ async function loadAllData() {
   // 1 quater bis. Attestations directes du référent — ethnobotanique, pêche et savoir-faire.
   // Les formes sont recherchables ; les homonymes et sens multiples restent séparés.
   // Aucun audio ni exemple de phrase n'est créé par cet import.
-  for (const row of state.ethnoAttestationRecords) {
+  for (const row of [...state.ethnoAttestationRecords, ...state.researchLexicalRecords]) {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
