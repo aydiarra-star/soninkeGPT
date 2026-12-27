@@ -430,7 +430,7 @@ function isSamplePending(sample) {
 
 function isEntryPending(entry) {
   return !!entry?.isCandidate ||
-    /a_verifier|externe|candidate|à vérifier|unverified|non validé/i
+    /a_verifier|a_clarifier|externe|candidate|à vérifier|unverified|non validé/i
       .test(String(entry?.statut || entry?.status || ""));
 }
 
@@ -5206,7 +5206,7 @@ async function loadAllData() {
       definitionStatut: row.definition_statut || "",
       // Synonymes français uniquement s'ils sont explicitement fournis dans le lexique.
       synonymes_fr: row.synonymes_fr || "",
-      isCandidate: /a_verifier/i.test(row.statut || ""),
+      isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.statut || ""),
     };
     const lexicalKey = normalizeLexicalKey(incoming.soninke);
     const sameHeadword = entriesByHeadword.get(lexicalKey) || [];
@@ -5231,7 +5231,10 @@ async function loadAllData() {
         pushEntry(incoming, { checkVariants: false, allowHomonyms: true });
       }
     } else {
-      pushEntry(incoming, { checkVariants: false });
+      // Les lignes intégrées depuis les registres ETHNO/RES restent distinctes lorsqu’elles portent des sens différents.
+      // Les doublons exacts ont déjà été rapprochés dans le fichier central, sans effacer leurs provenances.
+      const isCentralResearchRecord = /^SNK-(?:ETH|RES)-\d+$/.test(String(incoming.id || ""));
+      pushEntry(incoming, { checkVariants: false, allowHomonyms: isCentralResearchRecord });
     }
   }
   for (const e of entries) {
