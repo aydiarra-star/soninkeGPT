@@ -1015,3 +1015,35 @@ Chastanet rapporte, en s'appuyant notamment sur C. Monteil et J.-H. Saint-Père,
 - Errata de l'article : p. 291, `Sorokompe` ; p. 292, `Sédinté` et note 67 `Dyaadé` ; p. 293, `Sunkun’`. Les corrections sont à appliquer uniquement aux formes qu'elles visent.
 - Sources citées par Chastanet : O. M. Diagana, *Le parler soninké de Kaédi*, p. 238 ; O. M. D'Antioko, *Dictionnaire soninke-français*, Bamako, Jamana, 2003 ; A. Bathily et C. Meillassoux, *Lexique soninké (sarakolé) – français*, 1976 ; C. Monteil, « Fin de siècle à Médine (1898-1899) » ; E. Pollet et G. Winter, *La Société soninké (Dyahunu, Mali)* ; E. Razy, *Devenir soninké*.
 - Aucune de ces données n'est intégrée au lexique actif, au RAG ou à l'application. Aucun audio n'est créé ou modifié. Les formes restent dans le dossier de recherche jusqu'à validation linguistique locale.
+
+
+## AG — Ressources ligneuses, arbres fruitiers et bois-énergie autour de Bakel : contexte écologique récent
+
+### AG1. Arbres conservés pour leurs fruits et prélèvements ligneux
+
+- Une étude géographique récente sur le bassin d'approvisionnement en bois-énergie de Bakel indique que certains arbres des parcs arborés proches de la ville sont conservés en partie pour leurs fruits comestibles : *Ziziphus mauritiana* et *Vitex doniana*.
+- Pour *Ziziphus mauritiana*, le dossier lexical possède déjà la forme documentaire `fa` = jujubier, notamment chez Chastanet. Le rapprochement taxonomique est cohérent, mais l'étude géographique ne fournit pas elle-même de nom soninké : elle ne constitue donc pas une nouvelle attestation linguistique.
+- Pour *Vitex doniana*, aucun nom soninké local de Bakel n'est fourni par cette étude. Ne pas en inventer et ne pas créer de correspondance avec une forme déjà présente sans source linguistique indépendante.
+- L'article décrit l'approvisionnement en bois-énergie par ramassage de bois mort, coupe de branches et, dans certains cas, abattage d'arbres vivants. Le bois de feu et le charbon constituent des usages économiques importants dans le bassin de Bakel.
+- Le texte distingue les abords de Bakel, le domaine forestier du Hora dans la commune de Gabou et des zones d'approvisionnement plus éloignées. Ces espaces et leurs règles d'accès ne doivent pas être confondus.
+
+### AG2. Espèces et milieux mentionnés
+
+- Aux abords immédiats de Bakel, l'article signale une végétation clairsemée dominée notamment par *Acacia seyal*, *Balanites aegyptiaca* et *Ziziphus mauritiana*.
+- Les zones plus éloignées présentent une végétation un peu plus dense, mais restent dominées par les mêmes espèces ; des Combretaceae y sont également exploitées.
+- Le « Hora », forêt de la commune de Gabou, est décrit comme un espace officiellement délimité pour des prélèvements ligneux destinés au bois-énergie.
+- L'article signale des pressions sur les ressources ligneuses, des dégradations paysagères et une saisonnalité de l'approvisionnement, notamment liée au séchage naturel du bois pendant la saison des pluies.
+- Ces observations sont des données écologiques et socio-économiques concernant le bassin d'approvisionnement de Bakel. Elles ne prouvent ni un usage traditionnel précis d'une espèce par les Soninkés, ni un nom vernaculaire soninké, ni une identification d'un terme lexical.
+
+### AG3. Précautions d'intégration lexicale
+
+- Ne pas créer de nouvelle entrée soninkée à partir des seuls noms scientifiques *Acacia seyal*, *Vitex doniana* ou des Combretaceae.
+- Ne pas attribuer automatiquement à Bakel les noms vernaculaires relevés dans d'autres régions ou langues.
+- Garder séparés les usages attestés directement par le référent (`khamé` pour *Guiera senegalensis*, bois de chauffe ; `Bambaghé` pour *Pterocarpus lucens*, charbon) et les constats généraux de la filière bois-énergie.
+- Les données de cette section servent à orienter les prochaines enquêtes locales : nom soninké de *Vitex doniana*, essences effectivement choisies pour le feu et le charbon, distinction entre bois mort, branches et arbre abattu, et termes locaux des lieux de prélèvement.
+
+### AG4. Source et statut
+
+- Idrissa Cisse et Véronique Fourault Cauet, « Le bassin d’approvisionnement en bois-énergie de Bakel (Sénégal) : dépasser la seule distance pour penser la complexité géographique », *Suds*, no 289, 2024, pp. 219–246, DOI : 10.4000/12qn7. L'article décrit le bassin transfrontalier d'approvisionnement et les pratiques de prélèvement autour de Bakel.
+- Source de contexte géographique, écologique et économique uniquement ; aucune forme lexicale soninkée nouvelle n'en est extraite.
+- Cette section reste documentaire : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
