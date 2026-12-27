@@ -61,6 +61,9 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "scripts/prepare_english_gloss_queue.py"
+      - "tests/test_english_gloss_queue.py"
+      - "docs/PIPELINE-TRADUCTIONS-ANGLAISES.md"
       - "tests/test_english_gloss_batch_0101_0198.py"
       - "tests/test_english_gloss_batch_0001_0100.py"
       - "tests/test_tw_english_glosses.py"
@@ -307,6 +310,10 @@ jobs:
         run: python -m unittest tests/test_english_gloss_batch_0001_0100.py
       - name: Validate next 98 English glosses
         run: python -m unittest tests/test_english_gloss_batch_0101_0198.py
+      - name: Validate deterministic English translation queue
+        run: |
+          python -m py_compile scripts/prepare_english_gloss_queue.py
+          python -m unittest tests/test_english_gloss_queue.py
       - name: Validate L57-L70 validated and review-only vocabulary
         run: node tests/l57-l70-import.test.cjs
       - name: Validate December 18 review-only lexical candidates
