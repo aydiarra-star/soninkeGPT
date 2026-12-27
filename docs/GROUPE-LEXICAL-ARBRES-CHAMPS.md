@@ -2024,3 +2024,13 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - JIRCAS, fiche de terrain *Hyphaene thebaica* (Niger) : https://www.jircas.go.jp/project/africa_dojo/FakaraPlants/Contents/Species_pages/Hyphathe.html
 - PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
 - World Agroforestry, *Useful Trees and Shrubs of Ethiopia*, description du fruit et de la graine : https://apps.worldagroforestry.org/usefultrees/pdflib/Hyphaene_thebaica_ETH.pdf
+
+
+### BE12 — Précision sensorielle sur le blanc intérieur du fruit de gellé
+
+- **Témoignage direct Gajaaga/Bakel :** l’utilisateur précise que le blanc intérieur consommé après avoir cassé la coque est une chair blanche qui ressemble à la chair blanche de la noix de coco.
+- **Consistance déjà précisée :** cette chair est tendre et molle ; l’utilisateur ne la décrit pas comme une matière gélatineuse.
+- **Description à conserver :** « chair blanche comme la chair blanche du coco » (comparaison sensorielle de l’utilisateur).
+- **Portée :** cette comparaison décrit l’aspect et la consistance perçus ; elle ne signifie pas que la partie est botaniquement identique à la chair de noix de coco. Elle ne permet pas, à elle seule, de déterminer le stade de maturité ou de germination de la graine.
+- **Statut :** témoignage direct local, complémentaire aux attestations précédentes sur le fruit bouilli ou cru et sur la consommation facultative du blanc intérieur. Ne pas remplacer cette description par « gel », « liquide » ou « graine germée ».
+
