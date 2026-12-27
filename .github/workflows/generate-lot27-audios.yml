@@ -1,0 +1,142 @@
+name: Générer le lot audio Soninké 27 — 800 entrées
+on:
+  push:
+    branches:
+      - review/lot27-candidates-800-2026-12-27
+    paths:
+      - "data/reports/lot27-audio-batch-request.json"
+  workflow_dispatch:
+
+concurrency:
+  group: soninkegpt-lot27-audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer la branche de revue du lot 27
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Refuser toute génération sur main ou une autre branche
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED_REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$SELECTED_REF" != "refs/heads/review/lot27-candidates-800-2026-12-27" ]; then
+            echo "::error::Lancer la génération depuis la branche de revue du lot 27, jamais depuis main."
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/review/lot27-candidates-800-2026-12-27" ]; then
+            echo "::error::Branche de génération inattendue."
+            exit 1
+          fi
+      - name: Mémoriser l'état initial et protéger les audios validés
+        run: |
+          echo "LOT27_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          cp data/voice-memory.json /tmp/voice-memory-before.json
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier les références vocales authentiques
+        run: |
+          test -s audio/snk-00054.wav
+          test -s audio/snk-00258.wav
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav", "audio/snk-00258.wav"):
+              with wave.open(p, "rb") as w:
+                  assert w.getnframes() > 0 and w.getframerate() > 0
+          PY
+      - name: Contrôler les 800 validations et les audios déjà présents
+        run: python scripts/validate_lot27_audio_queue.py
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+      - name: Générer uniquement les formes validées du lot 27
+        run: python scripts/generate_voice.py --generate --device cpu --limit 800 --validated-queue data/source/audio-lot-27-validated-queue.csv
+      - name: Vérifier les WAV, la provenance et la conservation des validations antérieures
+        run: |
+          python scripts/validate_lot27_audio_queue.py --post-generation
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          before=json.loads(Path("/tmp/voice-memory-before.json").read_text(encoding="utf-8"))
+          after=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          current={(x.get("text"),x.get("url")):x for x in after.get("audio",[])}
+          fields=("kind","linguistic_validation","pronunciation_validation","validation_prononciation","translation_validation","validation_batch","validation_date","validated_by")
+          checked=0
+          for old in before.get("audio",[]):
+              if old.get("kind") != "voice_clone_validated":
+                  continue
+              new=current.get((old.get("text"),old.get("url")))
+              assert new is not None, f"Audio validé disparu: {old.get('text')}"
+              for field in fields:
+                  if field in old:
+                      assert new.get(field)==old[field], f"Validation modifiée: {old.get('text')} / {field}"
+              checked+=1
+          print(f"{checked} validations antérieures conservées à l'identique.")
+          PY
+          if git diff --name-status "$LOT27_BASE_SHA" -- audio/ | grep -Ev '^A[[:space:]]'; then
+            echo "::error::Un audio existant a été modifié ou supprimé."
+            exit 1
+          fi
+          git diff --exit-code "$LOT27_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
+      - name: Préparer le paquet d'écoute
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, json, shutil
+          from pathlib import Path
+          root=Path(".")
+          queue=list(csv.DictReader(Path("data/source/audio-lot-27-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          out=Path("review-bundle")
+          (out/"audio/generated").mkdir(parents=True,exist_ok=True)
+          shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
+          shutil.copy2("data/source/audio-lot-27-validated-queue.csv",out/"audio-lot-27-validated-queue.csv")
+          copied=set()
+          for item in memory.get("audio",[]):
+              if item.get("kind") != "voice_clone_unreviewed" or item.get("generation_queue") != "data/source/audio-lot-27-validated-queue.csv":
+                  continue
+              src=root/item["url"]
+              if src.is_file():
+                  dest=out/item["url"]
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(src,dest)
+                  copied.add(item["url"])
+          (out/"README.txt").write_text(
+              f"Lot 27 — paquet de revue humaine\n"
+              f"Fichiers audio générés copiés: {len(copied)}\n"
+              "Ces clones restent non validés. Écouter chaque fichier et confirmer explicitement avant toute fusion.\n"
+              "Maro conserve son audio enregistré préexistant; les deux sens de ñambi restent deux lignes lexicales.\n",
+              encoding="utf-8")
+          print(f"Audios prêts pour écoute: {len(copied)}")
+          PY
+      - name: Publier le paquet d'écoute même en cas d'échec partiel
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot27-800-audios-a-ecouter
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Enregistrer les 798 audios non validés dans la branche de revue
+        if: success()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/generated/*.wav data/voice-memory.json
+          git diff --cached --quiet && { echo "Aucun nouveau fichier à enregistrer."; exit 1; }
+          git commit -m "Préparer les audios non validés du lot 27"
+          git push origin "HEAD:$GITHUB_REF_NAME"
