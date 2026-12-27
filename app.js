@@ -3097,8 +3097,40 @@ function temporalLocalFallback(message) {
   if (wantsSeason) out += "Saison : je ne déduis pas une saison locale sans calendrier régional fiable.\n";
   if (wantsPeriod) out += "Moment de la journée : " + (Number(facts.time_fr.slice(0, 2)) < 12 ? "matin" : Number(facts.time_fr.slice(0, 2)) < 18 ? "après-midi" : "soir") + ".\n";
 
+  const relativeDate = (() => {
+    const shifted = new Date();
+    const relativeRules = [
+      { pattern: /\b(avant hier|day before yesterday)\b/u, days: -2, label: "avant-hier" },
+      { pattern: /\b(hier|veille|yesterday)\b/u, days: -1, label: "hier" },
+      { pattern: /\b(apres demain|day after tomorrow)\b/u, days: 2, label: "après-demain" },
+      { pattern: /\b(demain|lendemain|tomorrow)\b/u, days: 1, label: "demain" },
+      { pattern: /\b(semaine prochaine|next week)\b/u, days: 7, label: "la semaine prochaine" },
+      { pattern: /\b(semaine derniere|last week)\b/u, days: -7, label: "la semaine dernière" }
+    ];
+    for (const rule of relativeRules) {
+      if (rule.pattern.test(text)) {
+        shifted.setDate(shifted.getDate() + rule.days);
+        return { label: rule.label, facts: getTemporalFacts(shifted) };
+      }
+    }
+    const monthRule = /\b(mois prochain|next month|mois dernier|last month)\b/u.exec(text);
+    if (monthRule) {
+      const next = /prochain|next/u.test(monthRule[0]);
+      shifted.setMonth(shifted.getMonth() + (next ? 1 : -1));
+      return { label: next ? "le mois prochain" : "le mois dernier", facts: getTemporalFacts(shifted) };
+    }
+    const yearRule = /\b(annee prochaine|next year|annee derniere|last year)\b/u.exec(text);
+    if (yearRule) {
+      const next = /prochaine|next/u.test(yearRule[0]);
+      shifted.setFullYear(shifted.getFullYear() + (next ? 1 : -1));
+      return { label: next ? "l’année prochaine" : "l’année dernière", facts: getTemporalFacts(shifted) };
+    }
+    return null;
+  })();
+  if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\\n";
+
   const lexical = [];
-  if (/\b(aujourd hui|aujourdhui)\b/u.test(text) || wantsDate) lexical.push(["lenki", "aujourd’hui"]);
+  if (/\b(aujourd hui|aujourdhui)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
   if (/\b(jour|date|semaine|weekday)\b/u.test(text)) lexical.push(["koota", "jour"]);
   if (/\b(hier|veille)\b/u.test(text)) lexical.push(["daru", "hier"]);
   if (/\b(demain|lendemain)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
