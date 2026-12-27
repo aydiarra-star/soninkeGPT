@@ -67,6 +67,18 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
         self.assertIn("tooxe", self.text)
         self.assertIn("n'appartient pas au champ « poisson »", self.text)
 
+    def test_fishing_terms_and_documentary_fish_names_are_preserved(self):
+        for form in ("Crène", "gorin puncce", "dibininoxo", "sawta",
+                     "botoxa", "fanŋe", "xaaru", "bologan xoore",
+                     "balde", "wandoone", "xuude", "bandanŋe"):
+            self.assertIn(form, self.text)
+        self.assertIn("Heterotis niloticus", self.text)
+        self.assertIn("Brycinus leuciscus", self.text)
+        self.assertIn("toponyme rapporté", self.text)
+        self.assertIn("bakkata", self.text)
+        self.assertIn("boona", self.text)
+        self.assertIn("dolla", self.text)
+
     def test_existing_research_sources_are_indexed(self):
         for path in (
             "docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md",
