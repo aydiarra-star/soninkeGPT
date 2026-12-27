@@ -72,6 +72,20 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertNotIn("| morceler |", text)
         self.assertNotIn("| courir très vite", text)
 
+    def test_lot3_25_forms_are_user_validated_separately_from_audio(self):
+        text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
+        self.assertIn("Je valide les 25", text)
+        self.assertIn("validation lexicale utilisateur", text)
+        self.assertIn("audio-review-lot-03-25.csv", text)
+        for form in ("barati", "baratinte", "baratibare", "baraxate",
+                     "baraxato", "baraxatonde", "bare", "barigon",
+                     "bariki", "basa", "basalle", "bataaxe", "batalla",
+                     "bati", "batikanxoore", "batise", "batiye",
+                     "battaana", "battamaxe", "battara",
+                     "battaranlenme", "battaransere", "allanbatte",
+                     "batula", "batundo"):
+            self.assertIn(form, text)
+
     def test_800_validation_and_translation_gaps_remain_visible(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         self.assertIn("800/800 lignes", text)
