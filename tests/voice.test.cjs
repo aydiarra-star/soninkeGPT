@@ -472,7 +472,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   // Xoso = « mois, lune » is a separately validated Lot 22 lexical entry;
   // keep it distinct from the two SIL/IPS verbal homonyms without counting
   // the source-queue copy as another arbitrated homonym record.
-  const isLot22XosoQueueEntry = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("Xoso")') && /liste-lexicale-validee-2026-10-25\.csv/.test(e.source || "") && /valide_par_referent_linguistique/.test(e.statut || "");
+  const isLot22XosoQueueEntry = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("Xoso")') && /Liste lexicale fournie et explicitement validée par le référent linguistique, 2026-10-25/.test(e.source || "") && /valide_par_referent_linguistique/.test(e.statut || "");
   const isApprovedHomonymOccurrence = e => isValidatedHomonym(e) || isLot22XosoQueueEntry(e);
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
