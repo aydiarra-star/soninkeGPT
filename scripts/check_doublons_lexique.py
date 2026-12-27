@@ -58,6 +58,7 @@ def main(argv: list[str]) -> int:
                     "francais": ligne.get("francais", "").strip(),
                     "source": ligne.get("source", ""),
                     "statut": ligne.get("statut", ""),
+                    "variantes": ligne.get("variantes", ""),
                 })
 
     doublons, renvois = [], []
