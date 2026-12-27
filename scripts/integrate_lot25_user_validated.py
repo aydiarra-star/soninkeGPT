@@ -85,11 +85,11 @@ def integrate(artifact_zip: Path, root: Path):
         for item in audio:
             k = norm(item.get("text"))
             if k: by_key.setdefault(k, []).append(item)
-        added, upgraded, already, file_records = [], [], [], []
+        added, upgraded, already, file_records, gloss_mismatches = [], [], [], [], []
         for source_item in candidates:
             word = source_item["text"]; k = norm(word); row = qmap[k]
             if norm(source_item.get("francais")) != norm(row.get("francais")):
-                raise ValueError(f"Glose française différente pour {word}; aucune correction lexicale automatique.")
+                gloss_mismatches.append({"text": word, "approved_queue_gloss": row.get("francais", ""), "artifact_audio_gloss": source_item.get("francais", "")})
             rel = source_item.get("url", "")
             p = Path(rel)
             if p.is_absolute() or ".." in p.parts or p.parts[:2] != ("audio", "generated") or p.suffix != ".wav":
@@ -154,6 +154,7 @@ def integrate(artifact_zip: Path, root: Path):
             "integrated_or_already_integrated": len(added)+len(upgraded)+len(already),
             "newly_added": len(added), "upgraded_from_unreviewed": len(upgraded),
             "already_present_identically": len(already), "pending_removed": removed,
+            "gloss_mismatches_for_separate_review": gloss_mismatches,
             "files": file_records, "lexicon_modified": False, "english_glosses_modified": False,
         }
         report_path = root / "data/reports/lot25-integration-report.json"
