@@ -41,7 +41,7 @@ class Faidherbe107ReconciliationTests(unittest.TestCase):
         self.assertIn("43 sont exclus", report)
         self.assertIn("CC BY 4.0", report)
         self.assertIn("CC BY-SA 4.0", report)
-        self.assertIn("aucun exemple ni audio", report)
+        self.assertIn("Aucun exemple ni audio", report)
 
 if __name__ == "__main__":
     unittest.main()
