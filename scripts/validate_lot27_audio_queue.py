@@ -108,8 +108,9 @@ def validate(post_generation: bool = False):
             raise ValueError(f"Nombre de nouveaux audios inattendu: {generated}/798.")
         if (ROOT / "data/voice-generation-errors.csv").exists():
             errors = read_csv(ROOT / "data/voice-generation-errors.csv")
-            if errors:
-                raise ValueError(f"{len(errors)} échec(s) de génération consignés.")
+            relevant = [row for row in errors if key(row.get("soninke", "")) in unique]
+            if relevant:
+                raise ValueError(f"{len(relevant)} échec(s) de génération consignés pour le lot 27.")
         print("Contrôle post-génération réussi: 798 nouveaux WAV valides et non validés; Maro conservé; les deux sens de ñambi préservés.")
     else:
         for word in unique - {"maro"}:
