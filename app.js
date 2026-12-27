@@ -3085,7 +3085,7 @@ function temporalLocalFallback(message) {
   const wantsYear = intents.includes("year");
   const wantsMonth = intents.includes("month");
   const wantsWeekday = intents.includes("weekday");
-  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui|hier|demain)\b/u.test(text);
+  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui)\b/u.test(text);
   const wantsSeason = intents.includes("season");
   const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
   let out = "**Repères temporels exacts**\n";
@@ -3116,13 +3116,23 @@ function temporalLocalFallback(message) {
     const monthRule = /\b(mois prochain|next month|mois dernier|last month)\b/u.exec(text);
     if (monthRule) {
       const next = /prochain|next/u.test(monthRule[0]);
+      const originalDay = shifted.getDate();
+      shifted.setDate(1);
       shifted.setMonth(shifted.getMonth() + (next ? 1 : -1));
+      const lastDay = new Date(shifted.getFullYear(), shifted.getMonth() + 1, 0).getDate();
+      shifted.setDate(Math.min(originalDay, lastDay));
       return { label: next ? "le mois prochain" : "le mois dernier", facts: getTemporalFacts(shifted) };
     }
     const yearRule = /\b(annee prochaine|next year|annee derniere|last year)\b/u.exec(text);
     if (yearRule) {
       const next = /prochaine|next/u.test(yearRule[0]);
+      const originalMonth = shifted.getMonth();
+      const originalDay = shifted.getDate();
+      shifted.setDate(1);
       shifted.setFullYear(shifted.getFullYear() + (next ? 1 : -1));
+      shifted.setMonth(originalMonth);
+      const lastDay = new Date(shifted.getFullYear(), shifted.getMonth() + 1, 0).getDate();
+      shifted.setDate(Math.min(originalDay, lastDay));
       return { label: next ? "l’année prochaine" : "l’année dernière", facts: getTemporalFacts(shifted) };
     }
     return null;
