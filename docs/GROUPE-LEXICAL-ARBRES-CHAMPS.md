@@ -1634,3 +1634,27 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 
 ### AU3. Référence
 - Gokee, Cameron D. (2012), *Daily Life in the Land of Bambuk: An Archaeological Study of Political Economy at Diouboye*, PhD dissertation, University of Michigan, chapitre 4, discussion des traditions céramiques du Gajaaga et du Bundu, autour de la p. 146 de la pagination imprimée du PDF (section « Atlantic Era Components in the Madina-Sadatou Study Area »). L'auteur s'appuie notamment sur Gelbert (1999, 2001, 2003).
+
+
+## AV. Traces de fibres et de végétaux dans les poteries archéologiques de Tuabou
+
+### AV1. Site et portée de l'étude
+- Diakho, Fodé, Ibrahima Oumar Sy et Amadou Thiam, « Résultats préliminaires de l’étude archéologique du paysage de l’une des capitales du Gajaaga (Tuabou) », *Nyame Akuma*, no 97, article publié en janvier 2022 (fichier auteur déposé en 2024).
+- Tuabou est situé dans la commune de Moudery, à environ 7 km au nord de Bakel. L'étude combine prospection archéologique et enquêtes ethnographiques dans l'axe Tuabou–Manael, Tuabou–Saed et Tuabou–Tourimé.
+- Les auteurs décrivent des assemblages céramiques appartenant à plusieurs phases chronologiques du deuxième millénaire AD. Les résultats restent préliminaires et fondés sur la prospection ; ils ne permettent pas toujours de dater finement ni d'attribuer chaque tesson à un groupe social particulier.
+
+### AV2. Matières végétales visibles dans la céramique
+- Pour certains tessons des sites anciens, l'étude signale un décor comprenant notamment des fibres plates pliées et des fibres plates tressées.
+- Pour des céramiques subactuelles, les auteurs décrivent un dégraissant végétal ; une cuisson imparfaite a laissé apparaître sur les parois des traces de fibres végétales consumées.
+- Le tableau des décors recense également des cordelettes torsadées, des fibres plates tressées, des fibres plates pliées, des bâtons enroulés sur une âme et des empreintes associées à des plantes de Blépha(r)is (graphie de l'article à contrôler sur l'original imprimé).
+- Ces observations attestent l'emploi de matières végétales dans la préparation de la pâte et/ou dans le décor des poteries de Tuabou. Elles ne permettent pas d'identifier l'espèce végétale des fibres, ni d'affirmer que ces fibres provenaient du rônier, du doum, du baobab ou d'une autre plante.
+- Distinguer strictement le dégraissant végétal incorporé à l'argile, les fibres imprimées comme décor, les cordelettes utilisées comme outils décoratifs et les matières appliquées en surface avant cuisson : ce sont des fonctions techniques différentes.
+
+### AV3. Valeur pour le dossier ethnobotanique
+- Cette source fournit une attestation archéologique localisée à Tuabou, près de Bakel, de l'emploi de matières végétales dans les chaînes opératoires de la poterie.
+- Elle ouvre une piste d'enquête sur les fibres plates, leur préparation (séchage, torsion, tressage ou pliage) et les plantes qui les fournissaient.
+- Ne créer aucun nom soninké de fibre, de plante ou de technique à partir des seuls motifs archéologiques.
+- Ne pas assimiler automatiquement les fibres anciennes aux matériaux utilisés aujourd'hui ; une continuité technique doit être établie par enquête ou comparaison matérielle.
+
+### AV4. Référence
+- Diakho, Fodé, Ibrahima Oumar Sy et Amadou Thiam (2022), « Résultats préliminaires de l’étude archéologique du paysage de l’une des capitales du Gajaaga (Tuabou) », *Nyame Akuma*, no 97, pp. 49–55, en particulier pp. 53–55. Étude de prospection archéologique du Gajaaga occidental ; résultats préliminaires.
