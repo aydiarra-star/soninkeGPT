@@ -154,7 +154,32 @@ def main(argv: list[str]) -> int:
                 and len(gloses_centrales) == len(set(gloses_centrales))
                 and not any(glose_cle(o["francais"]) in gloses_l57 for o in recherches)
             )
-            if not lot_t_w_valide and not integration_documentaire_valide and not l57_l70_homonymes_valides:
+            # Le lot externe Soninkara/CNRS a été confirmé par le référent.
+            # Les 73 sens complémentaires restent des attestations SNK-RES,
+            # avec provenance/ID source, droits documentaires à vérifier et
+            # gloses distinctes. Ils ne créent pas de nouvelles têtes lexicales.
+            external_confirmed = [
+                o for o in recherches
+                if "candidate_id=EXT-" in o["source"]
+                and "source_license=rights_to_verify" in o["source"]
+            ]
+            gloses_external = [glose_cle(o["francais"]) for o in external_confirmed]
+            external_referent_attestations = (
+                bool(external_confirmed)
+                and all("valide_par_referent" in o["statut"] for o in external_confirmed)
+                and all(gloses_external)
+                and len(gloses_external) == len(set(gloses_external))
+                and not any(
+                    glose_cle(o["francais"]) in gloses_external
+                    for o in centrales
+                )
+            )
+            if (
+                not lot_t_w_valide
+                and not integration_documentaire_valide
+                and not l57_l70_homonymes_valides
+                and not external_referent_attestations
+            ):
                 doublons.append((k, occurrences))          # vraie duplication
         elif len({o["id"] for o in occurrences}) > 1:
             renvois.append((k, occurrences))               # mot en variante ailleurs
