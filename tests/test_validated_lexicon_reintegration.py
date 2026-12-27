@@ -182,6 +182,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertIn("xoso1 [verbe]: vaincre", homonyms)
         self.assertIn("xoso2 [verbe]: casser, briser, vaincre", homonyms)
         self.assertIn("xoso3 [nom]: mois, lune", homonyms)
+        self.assertIn("SNK-HOM-LY-2026-0381", homonyms)
         self.assertIn("sens casser/briser confirmé par référent", homonyms)
         self.assertIn("Xoso = « mois, lune » (lot 22)", homonyms)
 
