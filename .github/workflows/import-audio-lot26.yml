@@ -1,0 +1,291 @@
+name: Intégrer le lot audio 26 après validation utilisateur
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-audio-lot26.yml"
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Confirmer l'intégration des 200 audios déjà validés"
+        required: true
+        type: choice
+        options: ["CONFIRMER"]
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+jobs:
+  import-lot26:
+    if: github.event_name == 'push' || inputs.confirm == 'CONFIRMER'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Récupérer la version actuelle de main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Télécharger l'artefact original du lot 26
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          gh run download 52085644920 --repo "\${GITHUB_REPOSITORY}" --name "soninkegpt-lot26-200-audios-review" --dir /tmp/lot26
+
+      - name: Vérifier et intégrer les 200 WAV validés sans écraser main
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, shutil, wave
+          from pathlib import Path
+
+          root = Path.cwd()
+          bundle = Path('/tmp/lot26')
+          source_manifest_path = bundle / 'voice-memory.json'
+          queue_path = bundle / 'audio-lot-26-validated-queue.csv'
+          if not source_manifest_path.is_file() or not queue_path.is_file():
+              raise SystemExit("Arrêt de sécurité : manifeste ou file d'attente absent de l'artefact.")
+
+          source_manifest = json.loads(source_manifest_path.read_text(encoding='utf-8'))
+          source_items = [
+              x for x in source_manifest.get('audio', [])
+              if isinstance(x, dict) and x.get('generation_queue') == 'data/source/audio-lot-26-validated-queue.csv'
+          ]
+          if len(source_items) != 200:
+              raise SystemExit(f"Arrêt de sécurité : 200 entrées du lot attendues, trouvé {len(source_items)}.")
+
+          with queue_path.open(encoding='utf-8-sig', newline='') as f:
+              queue = list(csv.DictReader(f, delimiter=';'))
+          if len(queue) != 200:
+              raise SystemExit(f"Arrêt de sécurité : 200 lignes de file attendues, trouvé {len(queue)}.")
+
+          def norm(s):
+              return str(s or '').strip().casefold()
+
+          queue_by_text = {}
+          for row in queue:
+              key = norm(row.get('soninke'))
+              if not key or key in queue_by_text:
+                  raise SystemExit(f"Arrêt de sécurité : forme vide ou dupliquée dans la file : {key!r}")
+              queue_by_text[key] = row
+
+          source_by_text = {}
+          for item in source_items:
+              key = norm(item.get('text'))
+              if not key or key in source_by_text:
+                  raise SystemExit(f"Arrêt de sécurité : forme audio vide ou dupliquée : {key!r}")
+              source_by_text[key] = item
+              if item.get('kind') != 'voice_clone_unreviewed':
+                  raise SystemExit(f"Statut inattendu pour {item.get('text')!r}: {item.get('kind')!r}")
+
+          if set(queue_by_text) != set(source_by_text):
+              raise SystemExit("Arrêt de sécurité : les formes de la file et du manifeste ne correspondent pas exactement.")
+
+          expected = {}
+          for key, row in queue_by_text.items():
+              item = source_by_text[key]
+              if norm(row.get('francais')) != norm(item.get('francais')):
+                  raise SystemExit(f"Glose différente entre file et manifeste pour {item.get('text')!r}.")
+              url = str(item.get('url', '')).replace('\\\\', '/')
+              if not url.startswith('audio/generated/') or '..' in Path(url).parts:
+                  raise SystemExit(f"Chemin audio inattendu : {url!r}")
+              expected[url] = item
+          if len(expected) != 200:
+              raise SystemExit("Arrêt de sécurité : les 200 chemins audio ne sont pas uniques.")
+
+          wavs = list(bundle.rglob('*.wav'))
+          by_rel = {}
+          for wav_path in wavs:
+              rel = wav_path.relative_to(bundle).as_posix()
+              if rel in by_rel:
+                  raise SystemExit(f"Fichier WAV dupliqué dans l'artefact : {rel}")
+              by_rel[rel] = wav_path
+          if set(by_rel) != set(expected):
+              missing = sorted(set(expected) - set(by_rel))
+              extra = sorted(set(by_rel) - set(expected))
+              raise SystemExit(f"Arrêt de sécurité : fichiers WAV inattendus/manquants. Manquants={missing[:5]}, extras={extra[:5]}")
+
+          hashes = {}
+          for url, item in expected.items():
+              src = by_rel[url]
+              with wave.open(str(src), 'rb') as wav:
+                  if wav.getnframes() < 1 or wav.getframerate() < 1 or wav.getnchannels() < 1:
+                      raise SystemExit(f"WAV techniquement invalide : {url}")
+              hashes[url] = hashlib.sha256(src.read_bytes()).hexdigest()
+
+          manifest_path = root / 'data/voice-memory.json'
+          manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+          audio = manifest.setdefault('audio', [])
+          pending = manifest.setdefault('pending', [])
+          current_by_url = {}
+          for item in audio:
+              if not isinstance(item, dict) or not item.get('url'):
+                  continue
+              url = str(item['url']).replace('\\\\', '/')
+              if url in current_by_url:
+                  raise SystemExit(f"URL déjà dupliquée dans le manifeste actuel : {url}")
+              current_by_url[url] = item
+
+          generated_dir = root / 'audio/generated'
+          generated_dir.mkdir(parents=True, exist_ok=True)
+          copied = 0
+          updated = 0
+          for url, source_item in expected.items():
+              src = by_rel[url]
+              target = root / url
+              digest = hashes[url]
+              if target.exists():
+                  existing_digest = hashlib.sha256(target.read_bytes()).hexdigest()
+                  if existing_digest != digest:
+                      raise SystemExit(f"Refus d'écraser un WAV préexistant différent : {url}")
+              else:
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(src, target)
+                  copied += 1
+
+              current = current_by_url.get(url)
+              if current is None:
+                  current = dict(source_item)
+                  audio.append(current)
+                  current_by_url[url] = current
+              elif norm(current.get('text')) != norm(source_item.get('text')):
+                  raise SystemExit(f"Collision texte/URL dans le manifeste actuel : {url}")
+              else:
+                  updated += 1
+
+              current['kind'] = 'voice_clone_validated'
+              current['validation_prononciation'] = 'validee_par_referent_linguistique'
+              current['date_validation_prononciation'] = '2026-12-27'
+              current['validation_prononciation_source'] = 'Confirmation explicite de l’utilisateur après écoute : les 200 prononciations sont sa voix authentique et sont validées.'
+              current['pronunciation_validation'] = 'validated_by_linguistic_referent'
+              current['validation_date'] = '2026-12-27'
+              current['validated_by'] = 'référent du projet (confirmation explicite de l’utilisateur)'
+              current['validation_batch'] = 'audio-lot-26-2026-12-27'
+              current['sha256'] = digest
+              current['publication_status'] = 'imported_to_main'
+
+          lot_urls = set(expected)
+          before_pending = len(pending)
+          manifest['pending'] = [
+              item for item in pending
+              if not (isinstance(item, dict) and str(item.get('url', '')).replace('\\\\', '/') in lot_urls)
+          ]
+          removed_pending = before_pending - len(manifest['pending'])
+
+          seen = set()
+          for item in manifest['audio']:
+              url = str(item.get('url', '')).replace('\\\\', '/') if isinstance(item, dict) else ''
+              if url in lot_urls:
+                  if url in seen:
+                      raise SystemExit(f"URL du lot dupliquée après fusion : {url}")
+                  seen.add(url)
+          if seen != lot_urls:
+              raise SystemExit(f"Manifeste incomplet après fusion : {len(seen)}/200.")
+          if any(isinstance(x, dict) and str(x.get('url', '')).replace('\\\\', '/') in lot_urls for x in manifest['pending']):
+              raise SystemExit("Des entrées du lot restent dans pending après intégration.")
+
+          manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          record_path = root / 'data/voice-validation-lots.json'
+          records = json.loads(record_path.read_text(encoding='utf-8')) if record_path.exists() else []
+          records = [r for r in records if r.get('source_workflow_run') != 52085644920]
+          words = sorted((x.get('text', '') for x in expected.values()), key=str.casefold)
+          records.append({
+              'batch': 'Lot audio #26 — 200 prononciations validées explicitement par l’utilisateur',
+              'source_workflow_run': 52085644920,
+              'artifact_id': 17971130370,
+              'queue': 'data/source/audio-lot-26-validated-queue.csv',
+              'pronunciation_status': 'validated_by_linguistic_referent',
+              'validation_basis': 'Confirmation explicite de l’utilisateur après écoute le 27 décembre 2026 : « Je valide les audios, c’est bien ma voix authentique. Tu peux les fusionner »',
+              'validation_date': '2026-12-27',
+              'technical_status': '200 WAV vérifiés : présents, lisibles et non vides; SHA-256 calculés à l’intégration',
+              'publication_status': 'imported_to_main',
+              'file_count': 200,
+              'mapped_word_count': len(set(words)),
+              'words': words,
+              'sha256': {url: hashes[url] for url in sorted(hashes)},
+              'removed_pending_entries': removed_pending,
+              'note': 'La validation porte sur l’authenticité de la voix et la prononciation des audios. Elle ne valide pas automatiquement les traductions ni les entrées lexicales. Les entrées lexicales existantes sont conservées; les références audio validées sont ajoutées au manifeste central.'
+          })
+          record_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          report = {
+              'lot': 26,
+              'source_workflow_run': 52085644920,
+              'artifact_id': 17971130370,
+              'artifact_sha256': 'b8e356c1d4272f8b8ba30aa52f1f3d690e90018252646a63dbd47c24ab839c86',
+              'date': '2026-12-27',
+              'generated_count': 200,
+              'user_validated_count': 200,
+              'technically_valid_count': 200,
+              'integrated_count': 200,
+              'copied_wav_count': copied,
+              'existing_identical_wav_count': 200 - copied,
+              'manifest_entries_updated': updated,
+              'pending_entries_removed': removed_pending,
+              'sha256_recorded': 200,
+              'publication_status': 'prepared_for_pull_request',
+              'validation_scope': 'Authenticité de la voix et prononciation uniquement; traductions et entrées lexicales non revalidées.'
+          }
+          report_path = root / 'data/reports/lot26-audio-integration-2026-12-27.json'
+          report_path.parent.mkdir(parents=True, exist_ok=True)
+          report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f"Contrôle OK : 200/200 WAV ; copiés={copied} ; entrées manifeste mises à jour={updated} ; pending retirés={removed_pending}.")
+          PY
+
+      - name: Vérifier les changements avant PR
+        run: |
+          python - <<'PY'
+          import hashlib, json, wave
+          from pathlib import Path
+          root = Path.cwd()
+          mem = json.loads((root / 'data/voice-memory.json').read_text(encoding='utf-8'))
+          records = json.loads((root / 'data/voice-validation-lots.json').read_text(encoding='utf-8'))
+          lot = next(x for x in records if x.get('source_workflow_run') == 52085644920)
+          urls = [x['url'] for x in mem['audio'] if isinstance(x, dict) and x.get('validation_batch') == 'audio-lot-26-2026-12-27']
+          if len(urls) != 200 or len(set(urls)) != 200:
+              raise SystemExit(f"Manifeste lot26 invalide : {len(urls)} entrées / {len(set(urls))} URLs uniques.")
+          if lot.get('file_count') != 200 or lot.get('mapped_word_count') != 200 or lot.get('publication_status') != 'imported_to_main':
+              raise SystemExit("Registre de validation lot26 incohérent.")
+          for url in urls:
+              path = root / url
+              if not path.is_file():
+                  raise SystemExit(f"Audio manquant : {url}")
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              item = next(x for x in mem['audio'] if x.get('url') == url)
+              if item.get('sha256') != digest or item.get('kind') != 'voice_clone_validated':
+                  raise SystemExit(f"Hash ou statut invalide : {url}")
+              with wave.open(str(path), 'rb') as wav:
+                  if wav.getnframes() < 1 or wav.getframerate() < 1:
+                      raise SystemExit(f"WAV illisible : {url}")
+          print('Validation finale OK : 200 fichiers, 200 hashes, 200 associations et statuts validés.')
+          PY
+
+      - name: Ouvrir une PR pour revue des contrôles
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: \${{ secrets.GITHUB_TOKEN }}
+          branch: audio-validation/lot26-200-2026-12-27
+          base: main
+          delete-branch: false
+          title: "Intégrer les 200 audios validés — lot 26"
+          body: |
+            Les 200 WAV du lot 26 ont été explicitement écoutés et validés par l’utilisateur comme sa voix authentique.
+
+            Contrôles effectués par le workflow :
+            - 200/200 fichiers présents, lisibles et non vides ;
+            - SHA-256 enregistré pour chaque WAV ;
+            - 200 associations ajoutées au manifeste central ;
+            - aucune entrée audio préexistante écrasée ;
+            - les entrées correspondantes sont retirées de pending ;
+            - la validation porte sur la voix/prononciation, pas sur les traductions.
+
+            Les fichiers audio proviennent de l’artefact original du run 52085644920. Aucune régénération n’a été effectuée.
+          commit-message: "Intégrer les 200 audios validés du lot 26"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+            data/voice-validation-lots.json
+            data/reports/lot26-audio-integration-2026-12-27.json
