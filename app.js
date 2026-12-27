@@ -3019,8 +3019,18 @@ function formatRichTermResponse(term, lk, pb, direction) {
 }
 
 function isTemporalQuestion(message) {
-  const text = normalizeWord(String(message || ""));
-  return /\b(heure|heures|quelle heure|horaire|horloge|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\b/u.test(text);
+  const text = normalizeWord(String(message || "")).trim();
+  if (!text || /\\b(traduis|traduire|translate|traduction|comment dire|comment traduire|explique|definition|definis)\\b/u.test(text)) return false;
+  // Do not steal ordinary lexical/grammar queries merely because they contain "jour", "temps", etc.
+  // Match requests for current clock/calendar facts, including short mobile-style fragments.
+  const patterns = [
+    /\\b(quelle?s? heure|il est quelle heure|donne moi l heure|heure actuelle|heure locale|what time is it|current time|local time)\\b/u,
+    /\\b(quel jour|quelle date|date du jour|date actuelle|aujourd hui on est|on est quel jour|what day is it|what is the date|today s date|current date)\\b/u,
+    /\\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\\b/u,
+    /\\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\\b/u,
+    /\\b(aujourd hui|aujourdhui|maintenant|en ce moment)\\b/u
+  ];
+  return patterns.some(pattern => pattern.test(text));
 }
 
 function getTemporalFacts(now = new Date()) {
