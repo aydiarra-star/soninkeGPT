@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Validate the isolated, referent-approved 200-word audio queue for lot 25."""
+"""Validate the isolated, referent-approved 200-word audio queue for lot 26."""
 from __future__ import annotations
 import argparse, csv, hashlib, json, unicodedata, wave
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-QUEUE = ROOT / "data/source/audio-lot-25-validated-queue.csv"
+QUEUE = ROOT / "data/source/audio-lot-26-validated-queue.csv"
 LEXICON = ROOT / "data/source/lexique-soninke-fr-base.csv"
 MEMORY = ROOT / "data/voice-memory.json"
-QUEUE_REL = "data/source/audio-lot-25-validated-queue.csv"
+QUEUE_REL = "data/source/audio-lot-26-validated-queue.csv"
 VALID = {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent"}
 
 def key(value: str) -> str:
@@ -85,7 +85,7 @@ def validate_queue(post_generation: bool = False):
                 raise ValueError(f"WAV absent, vide, silencieux ou invalide: {word}")
     print(f"Lot 26: {len(queue)}/200 identités uniques; validations lexicales et gloses françaises concordantes.")
     if post_generation:
-        print("Contrôle post-génération réussi: 200 WAV lisibles, non silencieux, non validés et associés à la file lot 25.")
+        print("Contrôle post-génération réussi: 200 WAV lisibles, non silencieux, non validés et associés à la file lot 26.")
     else:
         print("Contrôle pré-génération réussi: aucun audio exact indexé ou fichier WAV préexistant; aucun fichier validé ne sera remplacé.")
     return queue
