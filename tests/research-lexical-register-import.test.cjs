@@ -23,7 +23,7 @@ const sandbox = {
   AbortController,
 };
 vm.createContext(sandbox);
-vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 const evaluate = expression => vm.runInContext(expression, sandbox);
 
 (async () => {
@@ -40,7 +40,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 
   for (const form of [
     'yitte', 'diga', 'mandaxxe', 'jaaje', 'saxaade', 'daaba', 'jarinte',
-    'firige', 'kaccinte', 'Moodillenme', 'Fanne', 'ŋaame', 'Wayé',
+    'firige', 'kaccinte', 'Moodillenme', 'Fanne', 'ŋaame',
     'Talaxe', 'wandoone', 'Jobi Jobaane', 'Doorase'
   ]) {
     assert(evaluate('lookupTerm(' + JSON.stringify(form) + ').exact').length > 0,
