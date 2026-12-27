@@ -80,7 +80,7 @@ class ChatRequest(BaseModel):
     response_language: Literal["fr", "en"] = "fr"
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
-    corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
+    corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)\n    temporal_context: str = Field(default="", max_length=1200)
     web_search: bool = False
 
 
@@ -300,6 +300,24 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
             "maîtrisée, passe à la suivante ; si elle a été mal comprise, propose une révision ciblée, pas une répétition "
             "identique. Ne prétends jamais connaître des leçons antérieures qui ne figurent pas dans l'historique fourni."
         )
+
+    temporal_context = request.temporal_context.strip()
+    if temporal_context:
+        system_prompt_temporal = (
+            "\\n\\nQUESTIONS SUR L’HEURE ET LE CALENDRIER — RÈGLE PRIORITAIRE : "
+            "Les données temporelles structurées ci-dessous proviennent de l’horloge locale de l’appareil "
+            "de l’utilisateur. Utilise-les pour répondre exactement aux questions sur l’heure, le moment de la "
+            "journée, le jour, la date, le mois et l’année. Respecte le fuseau horaire indiqué; ne déduis pas "
+            "un autre fuseau et ne calcule pas la date à partir de tes connaissances. "
+            "Pour la partie soninkée, cherche d’abord une phrase complète attestée dans le contexte lexical. "
+            "Tu peux donner séparément les mots temporels dont le sens et le statut sont explicitement fournis. "
+            "N’assemble jamais ces mots en phrase et n’invente aucun nom de jour, mois, nombre, particule ou "
+            "construction. Si aucune phrase complète ou règle grammaticale validée ne permet de répondre, "
+            "donne quand même l’information calendaire exacte en français et indique sobrement que la phrase "
+            "soninkée complète doit encore être validée. Ne réponds pas seulement par une liste de mots."
+            "\\nDonnées temporelles locales : " + temporal_context
+        )
+        system_prompt += system_prompt_temporal
 
     context_block = request.corpus_context.strip()
     # Stable product identity: applies to every chat mode and outranks mode-specific wording.
