@@ -1,0 +1,1025 @@
+{
+  "batch": "audio-lot-25-2026-12-27",
+  "source_workflow_run_id": 51935786991,
+  "source_artifact_id": 17913259941,
+  "validated_by_user": true,
+  "validation_date": "2026-12-27",
+  "validation_source": "Confirmation explicite de l’utilisateur après écoute : les 200 prononciations sont sa voix authentique et sont validées.",
+  "generated": 200,
+  "integrated_or_already_integrated": 200,
+  "newly_added": 200,
+  "upgraded_from_unreviewed": 0,
+  "already_present_identically": 0,
+  "pending_removed": 200,
+  "gloss_mismatches_for_separate_review": [
+    {
+      "text": "makkajinma",
+      "approved_queue_gloss": "jaune",
+      "artifact_audio_gloss": "couleur jaune"
+    }
+  ],
+  "files": [
+    {
+      "text": "kàmé",
+      "url": "audio/generated/976490c30be238d984e26f3a.wav",
+      "sha256": "e93d8f79d234ff5aa144ba73aa97f46ae646b5ccd75eab1490015e855f637dc5"
+    },
+    {
+      "text": "wújìné",
+      "url": "audio/generated/9d6a3243cb2fae9520701276.wav",
+      "sha256": "49f8affc655c8435d2f6263c846ec059e9acca5654b2d124c9884c01ce3e3866"
+    },
+    {
+      "text": "ńké",
+      "url": "audio/generated/f044f5df0a7e5c5813c7636e.wav",
+      "sha256": "0c833a1a0681210f9c660ae8896859b1959e88b58a0ea6c1761e9379e934c206"
+    },
+    {
+      "text": "ánkè",
+      "url": "audio/generated/44c09b2c2e901f5f8ded8771.wav",
+      "sha256": "d28f054085ff9c87a86933632ead9a58e896011816ac3460049c09586d9b6e04"
+    },
+    {
+      "text": "àkê",
+      "url": "audio/generated/cc555a18c8ddfed7ed8e1bd9.wav",
+      "sha256": "e70f046bdd329dafd666e9929bfc1447c1354f53bbace7fa66cb80f03115308a"
+    },
+    {
+      "text": "ókú",
+      "url": "audio/generated/4637c741d055b5f42c9ecec6.wav",
+      "sha256": "72eae9b32c7f8985ccdf590946108ca63f0457827e6a5a35d826de7235ea3bb2"
+    },
+    {
+      "text": "áxákù",
+      "url": "audio/generated/7705713518482afebedc59ba.wav",
+      "sha256": "b9693625926c91f293922ad2dad2495ad9a5e27247f7775afc5f760367237450"
+    },
+    {
+      "text": "ìkû",
+      "url": "audio/generated/b91463df35d8ece8232f00e9.wav",
+      "sha256": "93c63baebbae81a7fa9699b19eec99058aecdf7fe122f39c1b57f81a180f3803"
+    },
+    {
+      "text": "ké",
+      "url": "audio/generated/5f7e2b86cefd1e11d2f7485a.wav",
+      "sha256": "1264c1e987f96fcbc025e718a170d0afed7211d495d92695e1c34d4dc887aafa"
+    },
+    {
+      "text": "kên",
+      "url": "audio/generated/5fc31921d6526c500aceda8c.wav",
+      "sha256": "2da886dfe82d556a84576c1bbc55809d91d7b3f1eab070094af9fa0d1e0ea6da"
+    },
+    {
+      "text": "yèré",
+      "url": "audio/generated/232a0916d562946da17a3925.wav",
+      "sha256": "41c655eaf2951636ec6ab5ff8294959369956ffb3509cb8ea6d8f4facd1e255a"
+    },
+    {
+      "text": "nó",
+      "url": "audio/generated/40bcf627f3270ec060a44d3d.wav",
+      "sha256": "821be8e4c84ed8e02800bbc8c161e6a788d444510d074f9953dc33351a49a9f9"
+    },
+    {
+      "text": "yaxare",
+      "url": "audio/generated/6ca7334af7c319ef1623b280.wav",
+      "sha256": "b9db3051fdc796a128b9c7e565935efde2a4a93fd885a1c719191aeea73979ee"
+    },
+    {
+      "text": "yaxaru",
+      "url": "audio/generated/ced11f469f57fb3396e4396a.wav",
+      "sha256": "4fa0053ed4c5e012602c1a5b64ee221945fef79cd1345133ee30106c0fa0a6fa"
+    },
+    {
+      "text": "kaari",
+      "url": "audio/generated/c29cb79bf9fdbd752448ad68.wav",
+      "sha256": "5fb21d526e9fcfead2121dcda24d7188cf0064f38fdc7c5f1021cefde1a92e1f"
+    },
+    {
+      "text": "kaaro",
+      "url": "audio/generated/c694ce1884641defb97ebf03.wav",
+      "sha256": "ff7fd383f2ec2bc54de079e64f423a5001369ab5a6e60c91c92646dc8fe85af7"
+    },
+    {
+      "text": "Kaarta",
+      "url": "audio/generated/8ffcf56015dfd1a928307239.wav",
+      "sha256": "85c75771dac3a4089c25b123de9b409ef3fcb75ecd3b4604e132fd039ed5fc36"
+    },
+    {
+      "text": "kaasi",
+      "url": "audio/generated/623c66967ea71e5864fd98e8.wav",
+      "sha256": "e8dbf04b0404a849f86df6ab6909558118f50f1fd53c8f508fdbd18b3759ef1b"
+    },
+    {
+      "text": "kaati",
+      "url": "audio/generated/da078eb3ac048d7a1acf8595.wav",
+      "sha256": "4cdf0e01629e106fa861e537045d7c2e0bd4c7496c4c410c8a9cee7d9a779d89"
+    },
+    {
+      "text": "kaawa",
+      "url": "audio/generated/4b9790e53f9b0adca3493e7d.wav",
+      "sha256": "e2f03e58ab4a21c84e8ed0f2971cc278bc7573fb08fe847b6e335c3a4622aea5"
+    },
+    {
+      "text": "kaawafi",
+      "url": "audio/generated/ec803a0f50d46e79fd579095.wav",
+      "sha256": "ae17e2376e426646bb1e96aa32c7237751d7351d9bfc7024e8e48c2e80b604a0"
+    },
+    {
+      "text": "kaawande",
+      "url": "audio/generated/7479b49baf5fb376f11da320.wav",
+      "sha256": "6f6d11a226734c936fbca68b738c381336dd0e44651d45ed3b443fcab82a8b6a"
+    },
+    {
+      "text": "Kaawatonbe",
+      "url": "audio/generated/604c5123bae9f9dca26389ba.wav",
+      "sha256": "4d059862391f67daabeae16999d15b8ac55c773701bcc5cf548c3a4f3ad81799"
+    },
+    {
+      "text": "kaawaye",
+      "url": "audio/generated/d60af6246353bd5bf4cfc58c.wav",
+      "sha256": "1e84f4f8d04f48aa3db8328f6a3c35c340578fea7cfca3badfa78f0453c2f39b"
+    },
+    {
+      "text": "kaawu",
+      "url": "audio/generated/4322d4e70c188408ec9fd94c.wav",
+      "sha256": "21ebb3d244926987e2da81279da2a93e0168b9a10bc9288ca697743675a9c61e"
+    },
+    {
+      "text": "kaawule",
+      "url": "audio/generated/f363f6add88c162254444ce9.wav",
+      "sha256": "ee35a515170e14ae806fa623fa44f5a7ec52255cfd4c63675b08e515f86f953f"
+    },
+    {
+      "text": "kaayiti",
+      "url": "audio/generated/1bf4592b4f094ff49894d4a2.wav",
+      "sha256": "5996dc2449a13d2ebc5b82e12e667b7f5343178e47f667ab6200f32ddb08d42a"
+    },
+    {
+      "text": "kaaɲa",
+      "url": "audio/generated/81095dd5fd8a3c273159e12e.wav",
+      "sha256": "4dde95bf72fbb52b99c9ccbe6475783276c12e5f5f55568240f7868c3618f648"
+    },
+    {
+      "text": "kabante",
+      "url": "audio/generated/4e27083cfecf084c5c682700.wav",
+      "sha256": "206d3ce1cb51d692f41194e90274b85b630d78d3c6c814884c14e55cfcb916d8"
+    },
+    {
+      "text": "kabe",
+      "url": "audio/generated/01d199f0b6c3330b9f95ebfd.wav",
+      "sha256": "89d44cd08c7d1783c49fb51c4d708a207857e247efd043a715d8bd0f5d003084"
+    },
+    {
+      "text": "kaburansigi",
+      "url": "audio/generated/8571fe65d439701bf6b58dba.wav",
+      "sha256": "2cfaede987a5ff0cad5d81951a95c4bcf76fcd3f2a0415058c0ef5f49d182bd6"
+    },
+    {
+      "text": "kace",
+      "url": "audio/generated/8541a8492de8ff62679b29ba.wav",
+      "sha256": "5b75dbd3c2c6374c091109f6eae9da554b7bcb0fc11d01eec2536e777f63bf5d"
+    },
+    {
+      "text": "kacingolle",
+      "url": "audio/generated/cf99509b8d7046d6842313e2.wav",
+      "sha256": "d72c844294e7c8ce0a6a8b2b4c5340911acdaab554cce92c9793c0758897cbfe"
+    },
+    {
+      "text": "kacinlenma",
+      "url": "audio/generated/34eb3aa5ce4854bdfd04673c.wav",
+      "sha256": "dcadd2a088400cee7d253cf45c419affd96987ec360ef60de99ebb848d18876e"
+    },
+    {
+      "text": "kacinte",
+      "url": "audio/generated/dd588d826c7743886a354f2e.wav",
+      "sha256": "51e8db2819e2b20f0fd1083220ebac528a9535cabce09e158dddebedb6ede82c"
+    },
+    {
+      "text": "kadikadaane",
+      "url": "audio/generated/30c5ba7be1a072b9507fc3f8.wav",
+      "sha256": "2e2e724b9f251078b323de06129c243267c1720807aa4d0e80a2757552de7d82"
+    },
+    {
+      "text": "kadunko",
+      "url": "audio/generated/144ecac79ef47228e295803f.wav",
+      "sha256": "c4ce28130b3286ae34fcab214c1cdbdfa5f4205040a4f774ba453b9cf5f76d68"
+    },
+    {
+      "text": "kafaara",
+      "url": "audio/generated/1a560afe881321dfcfc486a9.wav",
+      "sha256": "5709ffe39b0c570ec0a69e62624238971ac1bff9bd1955c8f9934b1579677bc8"
+    },
+    {
+      "text": "kafe",
+      "url": "audio/generated/09d1c7b3e611caf9fd839b3c.wav",
+      "sha256": "7e19d83bd818cf9e213c5033767a8f7af95578080bba0fd881431947308a8320"
+    },
+    {
+      "text": "kafi",
+      "url": "audio/generated/1108e25b30a0b7a908debd4e.wav",
+      "sha256": "2e3acfadc4cdb27fa3765b74a9c38ca26133909207357b3bea76956f0bc1eab0"
+    },
+    {
+      "text": "kafini",
+      "url": "audio/generated/ca1a769095dfe1be9b37c49d.wav",
+      "sha256": "4e57f02b8d306aeb609948971a93c3bc01d0359d30e35feb84d58f741065948a"
+    },
+    {
+      "text": "kafiri",
+      "url": "audio/generated/5d7003cfd75cc9b7a947270f.wav",
+      "sha256": "4616ba0fff36088c4cdb4796166a1188e6750a0aab451b8cbe61828ea19be220"
+    },
+    {
+      "text": "kafo",
+      "url": "audio/generated/bd035fe9251be48145bd3dcf.wav",
+      "sha256": "ab8b3648289d022f66cb5a09765d93f55064f7317d6fe0d2aa5ed6c414524713"
+    },
+    {
+      "text": "kafu",
+      "url": "audio/generated/6ae673f23d6e6529b29b702b.wav",
+      "sha256": "6b511bbcabc1d0328438389b80881a46af34461f811f9a81aa705b51e6db4148"
+    },
+    {
+      "text": "kafumande",
+      "url": "audio/generated/b8139468d7c8b1654163e0ad.wav",
+      "sha256": "c3c8d62a6fd28c0aaaea3edada0da0125612291bf7544192015d7574d8d4b19f"
+    },
+    {
+      "text": "kafumante",
+      "url": "audio/generated/136376215a8c9defbbd55368.wav",
+      "sha256": "b22c4c3acedfda8a732490e774d8bad2aa5d2d0476326590e64863f3d56977a9"
+    },
+    {
+      "text": "kafunde",
+      "url": "audio/generated/f6af8f15fcca0dcecd0f4bcb.wav",
+      "sha256": "494531ef46fd62a505c856aa8e7b485304e488ea73c780bc7da6b66601dfc53b"
+    },
+    {
+      "text": "kafundo",
+      "url": "audio/generated/aa20f310a8f9437841ae93d4.wav",
+      "sha256": "93525c5b994769b112b206eca343c236ceed24476f32de72142fb1a41a939ffd"
+    },
+    {
+      "text": "kaga",
+      "url": "audio/generated/c7940b6ba1e938c010238271.wav",
+      "sha256": "97569285496b49d224268c15f7485bfe5d7822c6461b9e8231c68e5c4dd386d9"
+    },
+    {
+      "text": "kagandaare",
+      "url": "audio/generated/210c3ad4cdd80d8ab3a10b21.wav",
+      "sha256": "2b4dde6314888b14f573a40fb4148595a5109e547e847380abf208dd0b027a37"
+    },
+    {
+      "text": "kage",
+      "url": "audio/generated/b0cc9754bbe7c59750625767.wav",
+      "sha256": "305050c69aeb67ced1d6ddd82c1134a12c36156e488751b4cfc4415d016aa6b3"
+    },
+    {
+      "text": "kagume",
+      "url": "audio/generated/77933593fb5ae8dfacabaed6.wav",
+      "sha256": "987bde937c1084b89bc00b13112bd72726a9ee549a5c78db56ebb8488d03228e"
+    },
+    {
+      "text": "kakala",
+      "url": "audio/generated/d5f772c3aeb4682c8c89b4d2.wav",
+      "sha256": "e873e48241e9a02e51fc0d148f3ae216910d45479f9c7accc7735fe2ed5f03ac"
+    },
+    {
+      "text": "kalanŋe",
+      "url": "audio/generated/00cdcc116894700e307ee30e.wav",
+      "sha256": "d0dba10a525e222173724381d4c79a08909cfe836605e9ff491d175dae9faf18"
+    },
+    {
+      "text": "kali",
+      "url": "audio/generated/fc5669b52ce4e283ad1d5d18.wav",
+      "sha256": "79eba76be591e32d89fc6e776278f8600d940ad63eba0ecc426eb3a8dea62d12"
+    },
+    {
+      "text": "kalla",
+      "url": "audio/generated/2e3b8cee9ed998054f1cb56c.wav",
+      "sha256": "87e2ab1ced53eaabc8e794cae00fa35fcc6a38228def623da7647204ef4c9ad4"
+    },
+    {
+      "text": "kallaana",
+      "url": "audio/generated/6c3c22588a0e2ba7e7e25b0f.wav",
+      "sha256": "341cac496089440324637b00c0c5161a1874cadf02ba35ad5fa11e3fbdde82b8"
+    },
+    {
+      "text": "kallaaxu",
+      "url": "audio/generated/ec9f7f5d0cb8410862dd395d.wav",
+      "sha256": "29c26c62d99d77c9d149574a5c9e5792e8f8ec5896e39020500137d9afc9bbf1"
+    },
+    {
+      "text": "kallanke",
+      "url": "audio/generated/c17a5c38215fa679ae681c83.wav",
+      "sha256": "82a5cea847e770c40f8d3d4037b2aad9cba5c6eb81001a12a6ac5564735cd475"
+    },
+    {
+      "text": "kallaŋunte",
+      "url": "audio/generated/98d2c2939641c03c67b6fe07.wav",
+      "sha256": "abe040cdc81b27a3525a3bac7646f19f5c5b3085cc983291b55928fa0410624a"
+    },
+    {
+      "text": "kalle",
+      "url": "audio/generated/7abcb0652773587d24adecc7.wav",
+      "sha256": "99a48e378c87b6ad0194814d844061f25b021cbcef8761f2ff43abca87110caf"
+    },
+    {
+      "text": "kalli",
+      "url": "audio/generated/2f32b6d8449e0f03dbeb03f6.wav",
+      "sha256": "a24bbe823c62d22fa51764a80a4f5a2104306b068ee10894998e392e880aff3e"
+    },
+    {
+      "text": "kallo",
+      "url": "audio/generated/e2298d9e9f35bf81d8926e6f.wav",
+      "sha256": "e0bd7bb2110b8865ee3ef2a1598f69f0c6e3f098b9600e9c40568d4f6b19ea5b"
+    },
+    {
+      "text": "kallungolle",
+      "url": "audio/generated/34cf2cb6bc71effbab84542a.wav",
+      "sha256": "a0d1c8376ba7d1406efba0c2babca2999978cc205c6f2980d38e48ff1022ae3c"
+    },
+    {
+      "text": "kallungoora",
+      "url": "audio/generated/0f7d1bf979baa411aedb0349.wav",
+      "sha256": "506ed2140891fef2d9f57ef855ee81147acaab58d9ee5ce45c2abc64b477f00a"
+    },
+    {
+      "text": "kalluyaxare",
+      "url": "audio/generated/80ed5ba96b41fe511df9fa4c.wav",
+      "sha256": "8e4c07d0fae92ff835e75df4294e33ffaf274f3e2b73d486db6ad5e1221db006"
+    },
+    {
+      "text": "kamaane",
+      "url": "audio/generated/1815dbf79ae4f8fef0433238.wav",
+      "sha256": "2b5418c0ff092a6998bbd4640259e137d7679b2c845bf5c6682dea47f9c78e02"
+    },
+    {
+      "text": "kamane",
+      "url": "audio/generated/7b06cbe3ab6aa8a617f45e2e.wav",
+      "sha256": "77f85c10f1616f2a3a5f1d9024d65f6dab443662777cc0ee9c661368a796b106"
+    },
+    {
+      "text": "kamisole",
+      "url": "audio/generated/189542fb7795f2238c2badee.wav",
+      "sha256": "0443c892eb525aaa93066ce5498f2255bfd686e064dff83ba2eb7188c8f9dc6e"
+    },
+    {
+      "text": "kan",
+      "url": "audio/generated/a2f45baa601696ccfe19d187.wav",
+      "sha256": "17c3f3b6fecea867b3e7eea6a12ced00e7b60779b097e90ec5da5cc75073760b"
+    },
+    {
+      "text": "Kanaana",
+      "url": "audio/generated/c37b78d97cf71ae1c751f9a6.wav",
+      "sha256": "80a1ec9f81260971d7bc7a901dcce9a5f2233862a1c515709517ded6d90df428"
+    },
+    {
+      "text": "kanbaana",
+      "url": "audio/generated/36f2eb918641a795f5888c03.wav",
+      "sha256": "2cdd6a83e1ee72059e70b5378948ddbec5a600e45558b9e25c62835522932d70"
+    },
+    {
+      "text": "kanbangolle",
+      "url": "audio/generated/8ca87abb1f791e794428ee43.wav",
+      "sha256": "33bc5def819c068f74310024f89b4672d6ea30ffaa31b8d005bd5a6747bb6e1a"
+    },
+    {
+      "text": "kanbante",
+      "url": "audio/generated/9127346e17dc29a4bda63907.wav",
+      "sha256": "570c1d76053ea4dad37af112b57515cf0444c79d32c7db982fb3672894403c05"
+    },
+    {
+      "text": "kanbare",
+      "url": "audio/generated/1cfcf0b8ca9b6511a22e4221.wav",
+      "sha256": "910497b268e891770bdcb0e36287973180c607ee902313139eecb51a90a4930b"
+    },
+    {
+      "text": "kanbedoosaade",
+      "url": "audio/generated/0c139ec07a3d73ec47adde6a.wav",
+      "sha256": "d92c85ba25bdfc7c6da385527b3efed6f7472797ff8c1daa7f1fcce0fae54c57"
+    },
+    {
+      "text": "kanbera",
+      "url": "audio/generated/227bdddc1316bb8cacecfede.wav",
+      "sha256": "2248e49c647d4a9acf3eca80fff02f960bd32563b918c50794ca5b21596636fa"
+    },
+    {
+      "text": "kanbi",
+      "url": "audio/generated/22938d9acc558f16231ad81a.wav",
+      "sha256": "3d7da110d546f1cd245d1add8479ab92140a4be03e65b56bd24e377db239ace6"
+    },
+    {
+      "text": "Kanbiya",
+      "url": "audio/generated/52778f5f8bd68dca52d44170.wav",
+      "sha256": "2721583a831bda5ffc50b268969b13b52b0972646f742ee440b3ac7580aab87c"
+    },
+    {
+      "text": "kanbundaana",
+      "url": "audio/generated/983838b278e31c52929ed634.wav",
+      "sha256": "6ceb00f2a0df3a2d3166ec2a31806710cf7a61a6fa21e76d6a5d9e22db70ac95"
+    },
+    {
+      "text": "kanbunde",
+      "url": "audio/generated/acdba02e6e60bd025e30c98c.wav",
+      "sha256": "8a41652cdf39c750d05c5f9ae62bda67376303c668af764a0ace656e75f8ac02"
+    },
+    {
+      "text": "kanbundi",
+      "url": "audio/generated/b74d68cc49a4dd6a69da67c8.wav",
+      "sha256": "c331e4208258ad14ba8132859f103b23bcdac2fa9e807e9d513e08ac96669466"
+    },
+    {
+      "text": "kanda",
+      "url": "audio/generated/ec51c88873f0e902c63b4249.wav",
+      "sha256": "6ff2bb719e0445787e36e2684917dd46026698bbb1857d8dcd85ce41a8671767"
+    },
+    {
+      "text": "kandaara",
+      "url": "audio/generated/626acccbb025dd95420e8824.wav",
+      "sha256": "1887ef50eff37271059fa2a90ee893c8affb31a90781bb8a6f820c467a19996d"
+    },
+    {
+      "text": "kandara",
+      "url": "audio/generated/88ed26e65dbdf14c5e9e8953.wav",
+      "sha256": "50d00757a184ae64eb3afbc755e65ec57cdcecb98243e30ede2cccc4c5ed7d0d"
+    },
+    {
+      "text": "kande",
+      "url": "audio/generated/d8cf965b201cc45785df501a.wav",
+      "sha256": "d1efb5b4bfc8acceff15d7ed02d712c00a2d8ad496705d0d57f2d8347e5be17c"
+    },
+    {
+      "text": "kandeye",
+      "url": "audio/generated/9d01c377c6e2bbbc71ecd114.wav",
+      "sha256": "9d77b2a58a456fb3967630bbbbdb69a0df181a4f62c9d171bc14fa46ebd8d995"
+    },
+    {
+      "text": "kanfalle",
+      "url": "audio/generated/a1264440b9622e3b2b3b9ddd.wav",
+      "sha256": "1bceded3a617192278e03eb4b47b89a5bc62046462ce9c4722fc9e68674e89d4"
+    },
+    {
+      "text": "kanjaane",
+      "url": "audio/generated/09b4c06ac01e7b1bcbb08d9b.wav",
+      "sha256": "daafc35fcd268d7e55c0b5fcb438f06d19c2dc36e9e166d78f05be93f1abc89c"
+    },
+    {
+      "text": "kanjanbare",
+      "url": "audio/generated/1d1ab64aa62469b78242a94c.wav",
+      "sha256": "e52089bb5eebc2c2f1d36d1aad52488028defdb2fe0a5012ceea31fc4211b3a2"
+    },
+    {
+      "text": "kanji",
+      "url": "audio/generated/7faabe854be71defacd1fd3b.wav",
+      "sha256": "d7e20bb940be2397e122cbdcc5d80895976fc60ab968e093ffafdcc2093705e1"
+    },
+    {
+      "text": "kanka",
+      "url": "audio/generated/a1e50c471acead61fc84e43b.wav",
+      "sha256": "2f1e37f535bf60b6752759a988df950366cf918f67cb5b82f68d48e2d0ed94a2"
+    },
+    {
+      "text": "kankanbara",
+      "url": "audio/generated/e3f85841e7cc39fd2091d0ba.wav",
+      "sha256": "5d22ef7deaf2b820dc19a2b6350ebce64b4d40607b9c7cd3af1ca3486460c892"
+    },
+    {
+      "text": "kanma",
+      "url": "audio/generated/1f2185d9fc95142d8bffbe3f.wav",
+      "sha256": "fb41acea051a9bfe351fb47ce1abfb42f739783b19c181ba069270bc42df7d77"
+    },
+    {
+      "text": "kanmenlenme",
+      "url": "audio/generated/b8b1875f355b601ad74308e4.wav",
+      "sha256": "15e434364d03073e1d45a27fb97c2b2664435a138f2976e95aef2006dcc8920d"
+    },
+    {
+      "text": "kanmenyide",
+      "url": "audio/generated/ed9bdddba137114a8aefe2c4.wav",
+      "sha256": "562c6cfaec6e92a2d9f78cc75e64045704c01ac98ae55fbf11ec9fad6d2799aa"
+    },
+    {
+      "text": "kanmu",
+      "url": "audio/generated/c3b5522e9c9ec9c8dbe21997.wav",
+      "sha256": "6bb26d80de5107a7ffa83600708cd8afbd5ce063f0c9c419f753e6603e5733e3"
+    },
+    {
+      "text": "Kanmunin do ɲiiɲen kama",
+      "url": "audio/generated/c91d334631fb82b514e5c3f3.wav",
+      "sha256": "f3097c6a7d3d4ac98bbfd106379ab47fe2d554f68494f2c5db4bc91e522c1170"
+    },
+    {
+      "text": "kannaara",
+      "url": "audio/generated/c1a53b8d4c436f99c8ed3120.wav",
+      "sha256": "0c87aa163097c811aed8ac9774272f09baa10cae764f2b875ec951fd0d92f969"
+    },
+    {
+      "text": "kanne",
+      "url": "audio/generated/4de44be4f7af584aa9537ce9.wav",
+      "sha256": "649cccacb34658ef27e2d21da474e14810f35717ccdb4087c43cd53ed4550ce6"
+    },
+    {
+      "text": "kanpina",
+      "url": "audio/generated/aa62bd69ceec24b95d52c794.wav",
+      "sha256": "2f779d3af2479651eccb3fdfe9b9a54db688f974016693aea7c5acc40ef70b89"
+    },
+    {
+      "text": "kanpindi",
+      "url": "audio/generated/8e6c78de8bf8196a32a436a9.wav",
+      "sha256": "890ebd90c68eb381b41a55afb8e4ffc0cbe07ea598827712bb3c776c23787e9a"
+    },
+    {
+      "text": "kanpinte",
+      "url": "audio/generated/86afec4ca659fc42081f37ea.wav",
+      "sha256": "2d28e1e0ec5c5381e57a1824696dd084b176db284efc10af60cd59dc13d8fbc7"
+    },
+    {
+      "text": "kanpiye",
+      "url": "audio/generated/45ef0e6bff21f99199f02d35.wav",
+      "sha256": "c93d1b7d905ea6688043796b0f6c43dda0962c92d07b243c8b4648c1f30e9c4f"
+    },
+    {
+      "text": "kanundi",
+      "url": "audio/generated/6ee6ff2e6c1dc497b1b8571b.wav",
+      "sha256": "d44d816f5b4a89d47ef3356d4e1c4dd940e03bd82013f2e3b4c61bcdc0e54fb3"
+    },
+    {
+      "text": "kanuntanho",
+      "url": "audio/generated/a5992faba622be4952837865.wav",
+      "sha256": "f38d649a22fab5ec4138c3527f5f8a2f69e33182f37ccc1d566ebeb4b3777203"
+    },
+    {
+      "text": "kanuye",
+      "url": "audio/generated/502dc68ddbb0c1cd898907a4.wav",
+      "sha256": "01fb8f1ceee1b9c1e29cc9694f34466169956a849437ebeeed21020c0a9aac33"
+    },
+    {
+      "text": "kanxotte",
+      "url": "audio/generated/3a581f1eaf3c0cb6e58c3a2a.wav",
+      "sha256": "172c221f10e4cba8e7e8cdbaae25f1213677b378a0d21787d585b6115302804b"
+    },
+    {
+      "text": "kanŋe",
+      "url": "audio/generated/815dccda6dfc3dd21340e31f.wav",
+      "sha256": "38dfb3c1b01ba1c5914511da73d502ac03ecf25e87c22f8f639687a0c48ccbe1"
+    },
+    {
+      "text": "kapanlenma",
+      "url": "audio/generated/3da155d73415417c8f20a9ec.wav",
+      "sha256": "515125d16530c78bf5b3d8380d4afccf5f9ebed1645372a23c9e467d7aabeb39"
+    },
+    {
+      "text": "kapanlenmaaxu",
+      "url": "audio/generated/748bcd45dc7b6947998ed7ad.wav",
+      "sha256": "bfce9ae471a49bdc96c39d34793d535982e960644a24ddbdd14b527b14f935a8"
+    },
+    {
+      "text": "kape",
+      "url": "audio/generated/7beb9c73fa9b2e4334c09e19.wav",
+      "sha256": "bc6e72bcc4f752414c291994ba9c95430cc36b854aefb1a8160b093bc279f12d"
+    },
+    {
+      "text": "karaba",
+      "url": "audio/generated/a01b8e1b70c627a36ac670be.wav",
+      "sha256": "0396001874c80e23f3ea35b2cffcbdff4a578da8f9300bef66500bb2d5b1491e"
+    },
+    {
+      "text": "karabande",
+      "url": "audio/generated/e2a9d77fcf7b885dc7ef8d26.wav",
+      "sha256": "5ea2056938958bbef916cfa81a987de7c4c9dc839f1139ae2a6a9cf1a04a3b38"
+    },
+    {
+      "text": "karabantaaxu",
+      "url": "audio/generated/ec4128892cca3bab6f96779b.wav",
+      "sha256": "48948b0713123e6656d194c861b470452df05c51dbaf7b1b1caf711a8fdd89ba"
+    },
+    {
+      "text": "karabante",
+      "url": "audio/generated/fb71e59c15e9467fce970dee.wav",
+      "sha256": "c0a0b33a1dbbc592e792b5398a2f60343317be907b72de1711ae4cf2f9b4ac61"
+    },
+    {
+      "text": "karabaye",
+      "url": "audio/generated/28411e7c5d35a17464f7a140.wav",
+      "sha256": "d6d2dec31037d9370bb13eda54a590292db423c213e627bed331ca5f9c9aa7a8"
+    },
+    {
+      "text": "karabe",
+      "url": "audio/generated/365aacc19910f87b3d4853bb.wav",
+      "sha256": "d7e22bc34476bc5cf4d45646bb86bc46c2f37813e00f0a1d20e6343932ad2654"
+    },
+    {
+      "text": "karadige",
+      "url": "audio/generated/edd1b52296005fc0d4125ba5.wav",
+      "sha256": "fc6bffd652e90059ab60017fefed8add71aacd29db6815e92342b3e8ab1894b7"
+    },
+    {
+      "text": "karado",
+      "url": "audio/generated/2dfe396ea0ba7e809bdc9938.wav",
+      "sha256": "3bfd55bc1638693587ffe14322e9ed9856698b9b750a9320797dfdd69a26beec"
+    },
+    {
+      "text": "karakalle",
+      "url": "audio/generated/3661172a3d5974dcdcc3ad35.wav",
+      "sha256": "d07473d6c4c1a2145e41585f40a1bf126a8ce3119e1ff227497f7c0e81b3c2c3"
+    },
+    {
+      "text": "karama",
+      "url": "audio/generated/846ac8f132277d6a55d7dc93.wav",
+      "sha256": "7e1ed84f1617e190efb7f6bf408faf52fc361ec5d1cc26e92b8232c4b3b8394c"
+    },
+    {
+      "text": "karande",
+      "url": "audio/generated/f4ad22bc71769984b5d1d9ca.wav",
+      "sha256": "82134e739748b8610d0863317e1c57e22d9fb7d9351fdffc9bf33dab8d0d0bec"
+    },
+    {
+      "text": "karandi",
+      "url": "audio/generated/4e21397bc157b26ff8144d2c.wav",
+      "sha256": "355360917216e534dda501238e44dbc1f53f499071ee1833ecf97e9690f1ec03"
+    },
+    {
+      "text": "karandinde",
+      "url": "audio/generated/0f30db0f73826d8bdce83fb1.wav",
+      "sha256": "b10527fb5cd018eabac47b60b317d3cdd622809c8738f28dc53252fcf3c8eed5"
+    },
+    {
+      "text": "karankaranjaaxe",
+      "url": "audio/generated/810d648553adc27488a1cf95.wav",
+      "sha256": "342dfe1b1ae2bba9c66899c499423a40b2ecb7ffa7d414bb05356e3c6dbe2515"
+    },
+    {
+      "text": "karankare",
+      "url": "audio/generated/1ad713cb5835b486effbdaa4.wav",
+      "sha256": "cb439287fcac6b03d049c1a13024aa4ef3d6f01252b6cd07d3532b5fe954637c"
+    },
+    {
+      "text": "karante",
+      "url": "audio/generated/1b7ab120b1a9e1a2d7c04ccb.wav",
+      "sha256": "5a9e9de46d85a5bbd6f2d435206ad03c937add64f37c35e9be2c969a7c39550f"
+    },
+    {
+      "text": "karasa",
+      "url": "audio/generated/9644e7f1088e7eeb6c79fc66.wav",
+      "sha256": "1280a9754474bc25ea2119172a178acb513f5076234e597f9d1acb0761b9c98d"
+    },
+    {
+      "text": "Karata",
+      "url": "audio/generated/cc9a881359d72b46c1e4e794.wav",
+      "sha256": "f204315076d9c0a9f9d8d3962f6f4a230bb0b2817490c5605b0cdb87154bc860"
+    },
+    {
+      "text": "kare",
+      "url": "audio/generated/626b90273d082828fa775d90.wav",
+      "sha256": "604c74514a6fe1c7b41c524e98132cc47be95bff563d0b846f4dfc6a7dc9a23b"
+    },
+    {
+      "text": "karindaana",
+      "url": "audio/generated/47118f8b190aa8ccf9b107f2.wav",
+      "sha256": "8ffb95e162aa78758542b8e1578c3274b323c1a1fc8efa967442b44ab719b1ee"
+    },
+    {
+      "text": "karindi",
+      "url": "audio/generated/9a64e3289974a6f7270598bd.wav",
+      "sha256": "398a5edcd8b4e3a8f346cf6ca8b9924935563300e84d4b931bd63ffce595f986"
+    },
+    {
+      "text": "kasa",
+      "url": "audio/generated/92776d532b0b89c41dbdb5bc.wav",
+      "sha256": "4d4f265d7a24a020181851af9316ec24e80f68e0a8ae81e9084c55b1c040f46c"
+    },
+    {
+      "text": "kasaara",
+      "url": "audio/generated/c6d27599f3fa52c90b42ebaa.wav",
+      "sha256": "358c30de82be04ab13979095d569a62fa19528c5c343a08566e4b52489f3d05e"
+    },
+    {
+      "text": "kasafo",
+      "url": "audio/generated/0cfa07ea43f50c6812ceac9a.wav",
+      "sha256": "9064974fa8b15f23ebcf6e9febb16943da4a7f0816dac0b345c7c9c0729d2fa4"
+    },
+    {
+      "text": "kasafondi",
+      "url": "audio/generated/ca53127731d38a4a979ee1e9.wav",
+      "sha256": "a352d79d718b670cd8543c5a831f999a8233947a51b588bc456865f4f25bc81a"
+    },
+    {
+      "text": "kasanka",
+      "url": "audio/generated/d98f986794429d5557b33e64.wav",
+      "sha256": "f2d0b5cd8e157ce11f11ccc7ea5bd75c9b9dfdcd7d26f28adf7006e6352a5605"
+    },
+    {
+      "text": "kasankande",
+      "url": "audio/generated/a4d1c4ccd047ca0653d82309.wav",
+      "sha256": "7d2b557c9397ed652a149d0bd259cf7e900440bc5e5339684199d9ff5adbe3bb"
+    },
+    {
+      "text": "kasanke",
+      "url": "audio/generated/38e6d4a796c1376840d762f4.wav",
+      "sha256": "721258e009d7e93544b334b734ed96b5c5c2e8b93f4f5ed14c91291acc33d4a8"
+    },
+    {
+      "text": "kasape",
+      "url": "audio/generated/ca00724306c8452519e5a88d.wav",
+      "sha256": "5362bdcc0f78d93d13495b4b670d358e6d73175dc7a3c9551a185769d7329109"
+    },
+    {
+      "text": "kase",
+      "url": "audio/generated/a484f39967000983e453038d.wav",
+      "sha256": "653919288bd8db3e0ef957d033b42cc79d0c061c9b3738cfe6273e67fea338e0"
+    },
+    {
+      "text": "kaso",
+      "url": "audio/generated/f347ba841493a706885f14ce.wav",
+      "sha256": "bf40d07b89fbe8acc21e2a63d3fe9a9f683e313733b78d8cf585f37ea2901c31"
+    },
+    {
+      "text": "kasolanke",
+      "url": "audio/generated/6b0d9db8ceb6df94f28469be.wav",
+      "sha256": "1fcc991e80c4ea986342057146d933647a645e8a8d307b32a10a2f3f7526ef5b"
+    },
+    {
+      "text": "kasorankaaxu",
+      "url": "audio/generated/374b652949067aa5a8fab855.wav",
+      "sha256": "e093fb8c962c18e0f448ff72fc5168812b31c1da5d89592a4efff1f39de470a3"
+    },
+    {
+      "text": "katabaane",
+      "url": "audio/generated/d78c2634fdbc83d2526e7143.wav",
+      "sha256": "f9279114c7ea1a752d8a7b7dc1ca4eeb46d223842911ec2f180db4ea22682621"
+    },
+    {
+      "text": "katanlenma",
+      "url": "audio/generated/4d2400064e894c8fadc5be26.wav",
+      "sha256": "d2071ceb0b4fac6bba507f04333f66153f7af5b35912f5a027bbd50e76aae759"
+    },
+    {
+      "text": "kate",
+      "url": "audio/generated/2c249473aa501c43f154cc5b.wav",
+      "sha256": "549d19fe0b10b081e0638a5f933268a8a1ad2ed8c3622a729dd32155b9395a98"
+    },
+    {
+      "text": "kati",
+      "url": "audio/generated/4c8b4124c42e764bfa0ecef9.wav",
+      "sha256": "d6914dc5540a36a54bd62aafb39f436cb5312e0808101540a24bf11e54e89313"
+    },
+    {
+      "text": "katile",
+      "url": "audio/generated/46fbd0a3ef5184419b2758be.wav",
+      "sha256": "d41f5c39d99c8dfb933880b47bc0d434e85181047594f734a26b509f63f8d734"
+    },
+    {
+      "text": "kato",
+      "url": "audio/generated/c2d59dab4f088d9bd3ce5c6d.wav",
+      "sha256": "b01840f81950b4b15071a4341f43cbc742b7711e63fd22af9d95ec46f634e7ec"
+    },
+    {
+      "text": "katta",
+      "url": "audio/generated/28482a18d45a2ecc82dec2c6.wav",
+      "sha256": "f20123f6ad3b04c1fd730c77959021e0ef3786e26d7b82ddbb09469ff06079a0"
+    },
+    {
+      "text": "katurangolle",
+      "url": "audio/generated/721048c4c0816b79e0ce6439.wav",
+      "sha256": "e66738b3cb949b250bd3b93da25f4c9bb65ee06cfe3a3f0c6286a73f25a89d6d"
+    },
+    {
+      "text": "kawandi",
+      "url": "audio/generated/d129aeb62208073c63abf940.wav",
+      "sha256": "3426ae6c2818dfa68e6cede11ac2b1dcd7840f32b52a853a7290f498c42e71ed"
+    },
+    {
+      "text": "kayi",
+      "url": "audio/generated/188d4d6beb2cef90a82af976.wav",
+      "sha256": "191152a2490d5fe2f4b9461958b69e0406d5cd92d09835a6277126b42be98da5"
+    },
+    {
+      "text": "kayinde",
+      "url": "audio/generated/c6f1247515aa0310caf3bf9c.wav",
+      "sha256": "8f1cce706373d5773dfdf9295f0e4295ef9924d9de8df5a963c5b006a21d1306"
+    },
+    {
+      "text": "kayindi",
+      "url": "audio/generated/5327e72a98985a271c0bb9f7.wav",
+      "sha256": "00b724adf8df0df1669e496c9b35ac153ad3cf61ccbb364896fe9e664db751cb"
+    },
+    {
+      "text": "kaɲa",
+      "url": "audio/generated/a7d64f8ba53ba3b83af1cf8e.wav",
+      "sha256": "a8efd75a7262120aa779c37ca151a0d8d56402a53338717b6e3d75e0e3ecdf5f"
+    },
+    {
+      "text": "Kebe",
+      "url": "audio/generated/b4b6c3178e40c311474441bb.wav",
+      "sha256": "7ec7c877fbe13bff11a4e0db0ce21a74be8375eb03bafb7c5cede682a96b0107"
+    },
+    {
+      "text": "keeta",
+      "url": "audio/generated/d97c7f6728b374bec2cd2f3f.wav",
+      "sha256": "b08ff0e9636a7c4f4ff431f65d7cd8c6b3c3b4e373ea774a388b69e0ec2b3801"
+    },
+    {
+      "text": "kende",
+      "url": "audio/generated/bc3dcc978140647e13df95d9.wav",
+      "sha256": "9e84a10d7a02fd47e37e5a8cb2812822e75f8244ea7f53835bb6d6aed2d27171"
+    },
+    {
+      "text": "kendendi",
+      "url": "audio/generated/01a5eec20976c2f683c75644.wav",
+      "sha256": "5459592988ee71450b8aa1991034ab0c700b3d9b7613de754b39d7308dcf665f"
+    },
+    {
+      "text": "kendente",
+      "url": "audio/generated/440674a44d79951a97dd68d0.wav",
+      "sha256": "18941aad6c67ac2b71855867ec17558ede731459a034debff24042062195dd0b"
+    },
+    {
+      "text": "kendeye",
+      "url": "audio/generated/c2f0132e49477d63251705b6.wav",
+      "sha256": "bed513eeb86c29412fdd2e5dd88a4c4c2a871f1f77dae04abe76961e384cf8ee"
+    },
+    {
+      "text": "kene",
+      "url": "audio/generated/b91b954f5240df67ed7dc31c.wav",
+      "sha256": "aa6bb3b113fc2e89325f83bb6073f958af88274969121968807131781718757a"
+    },
+    {
+      "text": "kengele",
+      "url": "audio/generated/152b862d387399096a157c80.wav",
+      "sha256": "dec7e56ea141c9369eb38e2fc31d7fbf1a02428e3f616dc87849e29bfe792a4a"
+    },
+    {
+      "text": "kenne",
+      "url": "audio/generated/6ea9e0245c0a12ebb8caaccf.wav",
+      "sha256": "def97c9f6d82fba84cd5839b14f266352f02d7667c071cc5959f21e45650bef2"
+    },
+    {
+      "text": "kerefuune",
+      "url": "audio/generated/9e91650055c6ae36b9ead5de.wav",
+      "sha256": "474abaaf0f64c5d7a00cf542c0cc61d9db0222d46d0ecdf1a3fcc08a93dd117d"
+    },
+    {
+      "text": "kerekiba",
+      "url": "audio/generated/242953af5df1cbb603a98b41.wav",
+      "sha256": "a77dcd762c7b0e0e7d07ba952daac5298ede387bb8bb136dcd3aab8f7c0826f6"
+    },
+    {
+      "text": "kerelenŋe",
+      "url": "audio/generated/88065e43a41b1b1a8fa1c4b6.wav",
+      "sha256": "e195efc4db18076a6bd1bf1026a1909fac1252f956e3783f34825c415e2d7618"
+    },
+    {
+      "text": "keri",
+      "url": "audio/generated/9ad1f273951dcfe52210ea41.wav",
+      "sha256": "07d87be7b4da25d7f4308243e7e001c67d2fc18c395d7f31f1d51c78b962b219"
+    },
+    {
+      "text": "kese",
+      "url": "audio/generated/87c78ca67e48b2e9857f8a89.wav",
+      "sha256": "d8e01e33a43ce2d6ad99579cd6090a0f7bd2e9fdc4a4840f80a62540e9edddbf"
+    },
+    {
+      "text": "kesefo",
+      "url": "audio/generated/1260261ab137a913f3e3ff45.wav",
+      "sha256": "c0cc6702df90bbfcba01eeb1d984ed29999868f65580f68fa8c660c4ef8a699b"
+    },
+    {
+      "text": "kesente",
+      "url": "audio/generated/366df9e6d3858e1b10bd309d.wav",
+      "sha256": "1d80d85c5d9059234e8f85f48adbc15fde33bb43f9ba5b032462349afedb63ed"
+    },
+    {
+      "text": "ketenbe",
+      "url": "audio/generated/440d5888d60d953c49ff9301.wav",
+      "sha256": "df8b1e632da915b3fd7cc6291108df5ca9e6cadad0b48889d8891beadb8cb61f"
+    },
+    {
+      "text": "kette",
+      "url": "audio/generated/f83d0ef1fe36217f1a1692d2.wav",
+      "sha256": "29ad9e194038d447669c56d96f55fc6e5bc3da69cff059287b49dd95a7b3d251"
+    },
+    {
+      "text": "keɲe",
+      "url": "audio/generated/cadfb65bbd05d897bb5e88ba.wav",
+      "sha256": "385d2773aa3715590110a1108deb73d8ef30f3eb590989048f395d34a9a4936e"
+    },
+    {
+      "text": "kigise",
+      "url": "audio/generated/e29c85f714d58f35cebd484d.wav",
+      "sha256": "82425e2ef7d6aa8419de95646685064ec0af6a4398c83fefaa1818fdf67f9cb7"
+    },
+    {
+      "text": "kiide",
+      "url": "audio/generated/4f1a0ed74480581c5d9d4260.wav",
+      "sha256": "ff5f896859a30b414fb7041bb55fe312de4ed0d17e15c15be0b6f73d634cc627"
+    },
+    {
+      "text": "kiidelasili",
+      "url": "audio/generated/56f1f1865be8a9bbe36d7702.wav",
+      "sha256": "e0716b36eb6e42b6275016377608494b19340c3b2f84a6cd17c956667d4bcbc6"
+    },
+    {
+      "text": "kiidesaraane",
+      "url": "audio/generated/b7d691e750436e1299a22109.wav",
+      "sha256": "ff0f920ac5ea55aac2d767b4895aedbd8f88b2c7fe5e511dd688fe55d77b8f08"
+    },
+    {
+      "text": "kiile",
+      "url": "audio/generated/f38f399087972fbfdeebea6a.wav",
+      "sha256": "24682923d5c90632f68a526f13d801a89b5edc23f680e829089b4f46f5d37bd1"
+    },
+    {
+      "text": "kiiluliŋoye",
+      "url": "audio/generated/2003288c6fcbb1f823fd6f20.wav",
+      "sha256": "048b3e98e4c7dc21bd593f5f6d029e41aee36cee1a8051cc4292ff10a86d653a"
+    },
+    {
+      "text": "kiina",
+      "url": "audio/generated/815aa8fe03f653e9409c470a.wav",
+      "sha256": "a0205e5b2e5731ca7cb8c96ecdfb48d1578e80270e0a922bc79ef836c86adff8"
+    },
+    {
+      "text": "kiinaye",
+      "url": "audio/generated/97b72904150e7de9568c703a.wav",
+      "sha256": "f3d65eb20e5b057c155ddd2210181461dde6b7423f56d6024eee49cf96216ac9"
+    },
+    {
+      "text": "kiiso",
+      "url": "audio/generated/d30c47ca0a755f2d06f13d86.wav",
+      "sha256": "72ed282001c748c7a82990ec98e2d9a78de74ae7979dac874f0abc4e24e6163e"
+    },
+    {
+      "text": "kiitaana",
+      "url": "audio/generated/ed9049a34e9d965aed96a3eb.wav",
+      "sha256": "df5bd9c870bcecb3930419d5dcc30fd5d1541fa5988a34b06d3f19e557327733"
+    },
+    {
+      "text": "kere",
+      "url": "audio/generated/9835eb8c0b7283fa082dc3d7.wav",
+      "sha256": "99db4a178086476237fd1755e5897e2d7400918beb8c407c57c8f88bd9af2458"
+    },
+    {
+      "text": "makkajinma",
+      "url": "audio/generated/1497504ee47bfbdde5de462a.wav",
+      "sha256": "958c330cf17d120eca9e31e81a6b5beef0aa26680e4a01b968e4f12cb0271aa4"
+    },
+    {
+      "text": "yesso",
+      "url": "audio/generated/e5650e1813951b6423b517b1.wav",
+      "sha256": "95ce617ea657b81648d7b6b8fb0a1a4b2f61431b7dc650d68a62715412e5e58c"
+    },
+    {
+      "text": "xorré",
+      "url": "audio/generated/f7fd0a91bd8a40f4771d88cd.wav",
+      "sha256": "6b791640af954afeefc78e1c2bbd28619a90913d17bbef0ca7e25eac881013c6"
+    },
+    {
+      "text": "seyenge",
+      "url": "audio/generated/6f89b389343c72479b715994.wav",
+      "sha256": "6c3d0ace6003f6c4e37c832f533b006cc15ed75edcb45dabd8b729b5bb77d9d5"
+    },
+    {
+      "text": "mekhente",
+      "url": "audio/generated/8864de1bec5c0273240cccf6.wav",
+      "sha256": "c8f3f62328403c84e518e7e61c24034d8c0e68f3954e7b14a8b6533740b8216b"
+    },
+    {
+      "text": "toora nta",
+      "url": "audio/generated/d669045b181ae8f7a416c741.wav",
+      "sha256": "8098c1f79c939cbd9bd0d8658e9ee03655acd820ebf86a854e0665d9fb97707f"
+    },
+    {
+      "text": "saaxu",
+      "url": "audio/generated/cc6043601a9f35d28c40e803.wav",
+      "sha256": "e71b439328b9a5178a98efee538dca0ebf8c1c146c9746d4af328416e56762bb"
+    },
+    {
+      "text": "kaba",
+      "url": "audio/generated/843441797224416866546e27.wav",
+      "sha256": "e225e7da80db576d183e97cb2ceeaa66a236ef10474f980fdf8ff70132310aa6"
+    },
+    {
+      "text": "tahi",
+      "url": "audio/generated/4eebb8d524c314490850eb52.wav",
+      "sha256": "096e28ca0029337688e029c0c07e938d6a76a2c05a30334090e5c0b0817448f9"
+    },
+    {
+      "text": "fengeñe",
+      "url": "audio/generated/96af02c82d7c24e96e05e2e6.wav",
+      "sha256": "ff31f4cf1685d9261c3793501d6e344abdfd714ce670694bfaed78a2c973a53e"
+    },
+    {
+      "text": "ɲollenme",
+      "url": "audio/generated/dc15369fe21009aa696051c7.wav",
+      "sha256": "97fdfbdbb42a10bacba76a19240ea9ffaf41f77795494c71bea061c14cd207d8"
+    },
+    {
+      "text": "taxaane",
+      "url": "audio/generated/d5306f5abf867ce1c9269358.wav",
+      "sha256": "b30843b12fec7532e46f6fbfac60f0542ddd4403437b409b8b7359b8c10c2fa9"
+    }
+  ],
+  "lexicon_modified": false,
+  "english_glosses_modified": false
+}
