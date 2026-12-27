@@ -3125,7 +3125,7 @@ function temporalLocalFallback(message) {
   const wantsYear = intents.includes("year");
   const wantsMonth = intents.includes("month");
   const wantsWeekday = intents.includes("weekday");
-  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui)\b/u.test(text);
+  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui|today)\b/u.test(text);
   const wantsSeason = intents.includes("season");
   const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
   let out = "**Repères temporels exacts**\n";
@@ -3180,10 +3180,10 @@ function temporalLocalFallback(message) {
   if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\n";
 
   const lexical = [];
-  if (/\b(aujourd hui|aujourdhui)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
+  if (/\b(aujourd hui|aujourdhui|today)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
   if (/\b(jour|date|semaine|weekday)\b/u.test(text)) lexical.push(["koota", "jour"]);
-  if (/\b(hier|veille)\b/u.test(text)) lexical.push(["daru", "hier"]);
-  if (/\b(demain|lendemain)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
+  if (/\b(hier|veille|yesterday)\b/u.test(text)) lexical.push(["daru", "hier"]);
+  if (/\b(demain|lendemain|tomorrow)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
   if (/\b(matin|matinee)\b/u.test(text)) lexical.push(["suxuba", "matin"]);
   if (/\b(semaine)\b/u.test(text)) lexical.push(["koye", "semaine"]);
   if (lexical.length) {
