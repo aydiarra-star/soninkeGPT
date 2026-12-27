@@ -5682,6 +5682,7 @@ async function loadAllData() {
       soninke,
       francais,
       categorie: row.categorie_proposee || "",
+      english: row.english || "",
       source: "Lot lexical fourni par le référent — 2026-12-18; validation explicite du référent — 2026-12-27",
       statut: row.validation_status || "a_verifier",
       variantes: "",
