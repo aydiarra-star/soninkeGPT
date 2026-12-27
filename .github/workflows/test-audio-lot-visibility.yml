@@ -22,4 +22,4 @@ jobs:
         with:
           python-version: "3.12"
       - name: Vérifier les 200 WAV validés et leur indexation
-        run: python -m pytest -q tests/test_audio_lot25_visibility.py
+        run: python tests/test_audio_lot25_visibility.py
