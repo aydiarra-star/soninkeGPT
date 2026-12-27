@@ -45,6 +45,21 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
         self.assertIn("PR #360 signale 757 gloses anglaises", self.text)
         self.assertIn("aucune traduction ne doit être inventée", self.text)
 
+    def test_botanical_body_and_hydrology_lists_are_recovered(self):
+        for form in ("gellé", "khamé", "kide", "nete", "sexenne",
+                     "gowé", "gawé", "yíttè", "yíttírénmè", "dárè",
+                     "ñìimê", "kórómè", "hùugê", "sókkè",
+                     "tóxò", "jànmû", "yàxàrê", "yúgò",
+                     "sèrê", "lémínè", "yàqqê", "kìinê",
+                     "sàaxê", "hàabê", "yáaxè", "Súgò",
+                     "kiye", "xaso", "qaso", "ñugu ji", "jin buru",
+                     "ŋaame", "ŋaami", "ŋaamindi", "alimansoco",
+                     "kaawa", "kaawandi", "kaawaye", "ji-n-batte",
+                     "ji-n-kalle", "gede", "fara", "xomi"):
+            self.assertIn(form, self.text)
+        self.assertIn("Monique Chastanet", self.text)
+        self.assertIn("ORSTOM/IRD (1984)", self.text)
+
     def test_fish_forms_and_tooxe_are_distinguished(self):
         for form in ("Ñaxe", "ɲexen", "nexe", "fenin", "ñeexe", "ɲexe",
                      "bakkata", "boona", "bapore", "bapoore", "bisi", "dolla"):
