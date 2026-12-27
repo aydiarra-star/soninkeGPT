@@ -1416,3 +1416,49 @@ Les feuilles cueillies comme condiments peuvent être consommées crues ou bouil
 - Les enquêtes orales ont été recueillies de 1980 à 1986, principalement au Gajaaga, avec des comparaisons explicitement signalées au Gidimaxa, au Xanyaaga, au Bundu et au Fuuta Tooro. Chaque provenance doit rester attachée à son témoignage.
 - Les procédés sont des descriptions ethnographiques historiques, non des recommandations sanitaires actuelles. Ne pas extrapoler les temps de conservation, la sécurité alimentaire ou des recettes non détaillées par la source.
 - Section de recherche documentaire uniquement : aucune nouvelle entrée lexicale de production, aucun changement du RAG ou des audios validés.
+
+
+## AP — Outils, paniers et gestes traditionnels de cueillette au Gajaaga
+
+### AP1. Outils de récolte explicitement nommés
+
+L'enquête de Monique Chastanet décrit plusieurs outils employés dans la cueillette en pays soninké. Les formes sont conservées comme attestations de la source, sans les transformer en entrées validées pour tous les parlers contemporains.
+
+- `sewuta` : houe utilisée par les femmes pour ouvrir les fourmilières et récupérer les graines de `jongoone`. La lame sert ensuite à recueillir le mélange de graines, d'argile et de petits cailloux.
+- `solle` : bâton recourbé, fabriqué pour l'occasion, utilisé par les hommes et les femmes pour faire tomber les fruits du baobab. Le texte mentionne aussi « l'année du solle » pour une famine du milieu du XIXe siècle au Gidimaxa : ce repère historique est régionalement distinct et ne doit pas être attribué au Gajaaga.
+- Panier de récolte du `jaaje` : panier en feuilles de rônier, à fond plat, de forme rectangulaire, muni de deux longues anses croisées et attachées en leur milieu. La cueilleuse le tient à bout de bras et le balance dans les épis pour y faire tomber les graines. Une fois plein, le contenu est versé dans un pagne noué à la taille.
+- `pagne` : récipient textile de portage dans lequel on vide le panier de fonio ; aucun nom soninké spécifique du pagne n'est donné dans ce passage.
+- `calebasse` : au moment de l'enquête, Chastanet indique qu'au Gidimaxa quelques anciens paniers subsistent mais ne sont plus fabriqués, et que les femmes qui continuent la récolte utilisent une calebasse. Ne pas transférer cette observation au Gajaaga : l'autrice précise qu'il n'y existe alors plus de panier de cueillette du fonio.
+
+### AP2. Limites de dénomination et faux amis à éviter
+
+- Le texte décrit précisément le panier spécial du fonio mais ne fournit pas son nom soninké. Ne pas inventer de lexème pour cet objet.
+- `cabbala` est le nom donné à un panier comparable chez les Peuls, selon la source citée par Chastanet ; ce n'est pas présenté comme un nom soninké du panier.
+- `muude` apparaît comme unité de capacité : un panier plein pouvait contenir un muude à un muude et demi de fonio. Conserver cette donnée comme mesure rapportée, sans en déduire une conversion en litres ou kilogrammes.
+- Les termes d'outils ne doivent pas être confondus avec les noms des plantes, des gestes ou des récipients.
+
+### AP3. Vocabulaire des gestes de récolte relevé dans la même enquête
+
+Chastanet souligne qu'il n'existe pas de terme générique unique couvrant toutes les opérations de cueillette. Elle relève des verbes et expressions particuliers selon le geste :
+
+- `yaare` : glaner.
+- `segere` : ramasser.
+- `budu bagande` : faire sortir le nénuphar de la mare.
+- `jongon kareye` : casser/détruire la fourmilière pour récupérer le `jongoone`.
+- `jaaji kateye` : battre les épis de fonio sauvage.
+- `kese fateye` : couper les feuilles de `kese` (Cassia tora dans le passage).
+- `dere fateye` : couper des feuilles, expression plus générale.
+- `fa yangandi` : faire tomber les fruits du jujubier.
+
+Ces formes sont reproduites dans la transcription de l'étude. Elles ne doivent pas être normalisées automatiquement ni converties en formes standard actuelles sans validation orale.
+
+### AP4. Récolte en milieu aquatique : chant de protection, pas outil
+
+Pendant la récolte du nénuphar, un chant comprend la formule rythmique `donpo`, décrite comme destinée à éloigner les dangers de la mare (caïmans, poissons électriques, sangsues et serpents). `donpo` est ici une formule chantée/rythmique, pas le nom d'un outil, d'un panier ou d'une plante. La dimension rituelle et la technique matérielle sont conservées séparément.
+
+### AP5. Portée historique et provenance
+
+- Source principale : Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, 1991, pp. 253–287, particulièrement pp. 270–274.
+- Les enquêtes orales ont été recueillies de 1980 à 1986, principalement au Gajaaga, avec comparaisons régionales explicitement signalées. Les observations relatives au Gidimaxa restent étiquetées Gidimaxa.
+- La source indique qu'au Gajaaga le panier spécifique du fonio avait déjà disparu au moment de l'enquête. Il s'agit donc d'une description historique d'un savoir-faire, non d'une affirmation sur les équipements encore utilisés aujourd'hui.
+- Dossier de recherche documentaire uniquement : aucune intégration automatique au lexique actif, au RAG ou aux audios validés.
