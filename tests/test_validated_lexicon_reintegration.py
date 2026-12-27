@@ -59,8 +59,9 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
             self.assertIn(form, text)
         self.assertIn("sans fusionner les deux homonymes", text)
         self.assertIn("Xoso`", text)
-        self.assertIn("statut audio validé", text)
-        self.assertIn("pas indépendamment la glose lexicale", text)
+        self.assertIn("valide_par_referent_linguistique", text)
+        self.assertIn("199 WAVs validés", text)
+        self.assertIn("200 audios confirmés au total", text)
         self.assertIn("appât pour pêcher les poissons", text)
 
     def test_repetitive_and_compound_forms_are_kept_without_guessed_meanings(self):
