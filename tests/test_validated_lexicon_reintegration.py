@@ -167,7 +167,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertEqual(xoso_month[0]["validation_status"], "valide_par_referent_linguistique")
 
         manifest = json.loads(Path("data/voice-validation-lots.json").read_text(encoding="utf-8"))
-        lot22 = next(row for row in manifest if row["queue"] == "data/source/audio-lot-22-validated-queue.csv")
+        lot22 = next(row for row in manifest if row.get("queue") == "data/source/audio-lot-22-validated-queue.csv")
         self.assertIn("Xoso", lot22["words"])
         self.assertEqual(lot22["file_count"], 199)
         self.assertEqual(lot22["excluded_queue_entries"], ["ra"])
