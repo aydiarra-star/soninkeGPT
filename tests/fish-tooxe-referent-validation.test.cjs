@@ -1,0 +1,54 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+
+function parseCSV(text, delimiter = ';') {
+  const clean = String(text || '').replace(/^\\uFEFF/, '');
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < clean.length; i++) {
+    const ch = clean[i];
+    if (ch === '"') {
+      if (quoted && clean[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = !quoted;
+    } else if (ch === delimiter && !quoted) {
+      row.push(cell); cell = '';
+    } else if ((ch === '\\n' || ch === '\\r') && !quoted) {
+      if (ch === '\\r' && clean[i + 1] === '\\n') i++;
+      row.push(cell);
+      if (row.some(value => value.trim())) rows.push(row);
+      row = []; cell = '';
+    } else cell += ch;
+  }
+  if (cell.length || row.length) {
+    row.push(cell);
+    if (row.some(value => value.trim())) rows.push(row);
+  }
+  const headers = rows.shift().map(value => value.trim());
+  return rows.map(values => Object.fromEntries(headers.map((header, i) => [header, (values[i] || '').trim()])));
+}
+
+const rows = parseCSV(fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8'));
+const byForm = form => rows.filter(row => row.soninke === form);
+const fishForms = ['Ñaxe', 'ɲexen', 'nexe', 'fenin', 'ñeexe', 'ɲexe'];
+
+for (const form of fishForms) {
+  const matches = byForm(form);
+  assert.equal(matches.length, 1, form + ' must have exactly one central entry');
+  assert.equal(matches[0].francais.toLowerCase(), 'poisson', form + ' must retain the validated French meaning');
+  assert.equal(matches[0].statut, 'valide_par_referent_linguistique', form + ' must retain referent validation');
+  assert.equal(matches[0].categorie, 'nom', form + ' must be categorized as a noun');
+}
+
+const tooxe = byForm('Tooxe');
+assert.equal(tooxe.length, 1, 'Tooxe must have exactly one central entry');
+assert.match(tooxe[0].francais.toLowerCase(), /mal|douleur/, 'Tooxe must mean pain / hurt');
+assert.doesNotMatch(tooxe[0].francais.toLowerCase(), /poisson|poison|venin/, 'Tooxe must not retain the erroneous fish/poison senses');
+assert.equal(tooxe[0].statut, 'valide_par_referent_linguistique');
+assert.match(tooxe[0].exemple_original, /tooxinte nia ni/);
+assert.match(tooxe[0].exemple_original, /ça fait mal/);
+assert.match(tooxe[0].definition, /piqûre de l’abeille fait mal/);
+assert.equal(tooxe[0].english, '', 'English gloss must remain pending separate verification');
+assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe' && /poisson|poison|venin/i.test(row.francais)).length, 0,
+  'No case variant of Tooxe may retain the incorrect fish/poison meanings');
+
+console.log('Fish/Tooxe referent validation passed: 6 distinct fish forms; Tooxe corrected with attested example.');
