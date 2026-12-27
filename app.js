@@ -133,6 +133,78 @@ function currentLevel() {
   return LEVELS[state.level] || LEVELS.debutant;
 }
 
+// Parcours pédagogique progressif : une seule petite leçon à la fois.
+// La progression est conservée localement et n'avance que sur demande explicite.
+const COURSE_PROGRESS_KEY = "soninkegpt_course_lesson_index";
+const COURSE_LESSONS = [
+  {
+    title: "Saluer et demander des nouvelles",
+    objective: "Savoir saluer une personne ou un groupe, puis demander comment cela va.",
+    items: [
+      ["Xa wouy Diom", "Salutation respectueuse."],
+      ["an wouydiom", "Salutation adressée à une personne."],
+      ["an moxo", "Comment ça va ? (à une personne)."],
+      ["qa moxo", "Comment allez-vous ? (pluriel)."]
+    ],
+    exercise: "Choisissez une salutation adaptée, puis dites an moxo à une personne."
+  },
+  {
+    title: "Répondre et remercier",
+    objective: "Répondre simplement et remercier sans ajouter de formule non vérifiée.",
+    items: [
+      ["Toora nta", "Tout va bien."],
+      ["toora su nta", "Tu vas bien."],
+      ["Nawari", "Merci."]
+    ],
+    exercise: "Dites Toora nta, puis utilisez Nawari après avoir reçu de l'aide."
+  },
+  {
+    title: "Demander et donner son nom",
+    objective: "Utiliser les deux formules de présentation fournies par le référent.",
+    items: [
+      ["An toxo", "Tu t'appelles comment ?"],
+      ["N toxo ...", "Je m'appelle … (formule à compléter)."]
+    ],
+    exercise: "Posez la question An toxo, puis répondez avec N toxo suivi de votre prénom."
+  }
+];
+
+function getCourseLessonIndex() {
+  try {
+    const value = Number(localStorage.getItem(COURSE_PROGRESS_KEY));
+    return Number.isInteger(value) && value >= 0 ? Math.min(value, COURSE_LESSONS.length) : 0;
+  } catch { return 0; }
+}
+
+function setCourseLessonIndex(index) {
+  try { localStorage.setItem(COURSE_PROGRESS_KEY, String(index)); } catch {}
+}
+
+function renderCourseLesson(index) {
+  if (index >= COURSE_LESSONS.length) {
+    return "**Parcours de base terminé**\nVous avez parcouru les trois premières étapes. Le cours ne recommence pas automatiquement : demandez une révision ciblée ou un nouveau module.\n\n";
+  }
+  const lesson = COURSE_LESSONS[index];
+  let out = "**Cours de soninké · Étape " + (index + 1) + "/" + COURSE_LESSONS.length + "**\n";
+  out += "**" + lesson.title + "**\n";
+  out += "Objectif : " + lesson.objective + "\n\n";
+  for (const [form, meaning] of lesson.items) out += soninkeBlock(form, meaning, "expression");
+  out += "**Petit exercice**\n" + lesson.exercise + "\n\n";
+  out += "Prenez le temps de maîtriser cette étape. Pour avancer, demandez explicitement « leçon suivante ».\n\n";
+  return out;
+}
+
+function handleCourseRequest(lower) {
+  const start = /^(on commence|commençons|commencons|commence|cours|leçon|lecon|apprendre le soninké|apprendre le soninke)(?:\s|$)/i.test(lower);
+  const next = /^(leçon suivante|lecon suivante|étape suivante|etape suivante|suite|continuer le cours|prochaine leçon|prochaine lecon)(?:\s|$)/i.test(lower);
+  if (!start && !next) return null;
+  let index = getCourseLessonIndex();
+  if (start && index >= COURSE_LESSONS.length) index = 0;
+  if (next) index = Math.min(index + 1, COURSE_LESSONS.length);
+  setCourseLessonIndex(index);
+  return renderCourseLesson(index);
+}
+
 // Nombre d'enregistrements disponibles avec la voix de référence.
 state.audioReferenceCount = function () {
   return state.audioByWord.size;
@@ -153,7 +225,6 @@ const PHRASEBOOK = [
   { fr: "bienvenue", snk: "bisimilla", alt: ["Xa wouy Diom"], note: "bonne arrivée, accueillir" },
   { fr: "merci", snk: "nawari", alt: [], note: "forme de remerciement confirmée ; nawaari reste une entrée distincte à vérifier, sans équivalence enseignée" },
   { fr: "au revoir", snk: "oyi waxati", alt: ["hali telle"], note: "salutation de départ" },
-  { fr: "comment vas-tu", snk: "i kera di", alt: ["an moxo", "qa moxo"], note: "demander des nouvelles" },
   { fr: "comment allez-vous", snk: "qa moxo", alt: ["Xa wouy Diom"], note: "pluriel / politesse · forme de source externe à confirmer" },
   { fr: "ça va", snk: "toora nta", alt: ["toora su nta"], note: "tout va bien (aucun mal) · traduction complémentaire du référent : toora su nta = tu vas bien" },
   { fr: "tu vas bien", snk: "toora su nta", alt: ["toora nta"], note: "traduction fournie par le référent linguistique ; audio à rechercher/produire et valider" },
@@ -2962,6 +3033,10 @@ function generateResponse(message) {
       `Consultez le lexique pour la forme réellement attestée. Si vous êtes locuteur référent, signalez la forme à valider : elle sera ajoutée après vérification.\n\n`;
   }
 
+  // Parcours pédagogique : progression explicite, sans répétition automatique.
+  const courseReply = handleCourseRequest(lower);
+  if (courseReply) return courseReply;
+
   // 0 bis. Recherche exacte d'expressions françaises déjà présentes dans le corpus.
   // Priorité aux phrases attestées, aux exemples et aux enregistrements complets :
   // ne pas remplacer une expression précise par une liste générale de salutations.
@@ -3054,13 +3129,13 @@ function generateResponse(message) {
   }
 
   // 2. Comment ça va ?
-  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|i kera di|an moxo|qa moxo|toora)\b/i.test(lower) && trimmed.length < 56) {
+  if (!/tradui|comment\s+dit/i.test(lower) && /^(comment (vas|allez)|ça va|ca va|an moxo|qa moxo|toora)\b/i.test(lower) && trimmed.length < 56) {
     return `**La conversation de tous les jours**\n` +
+      soninkeBlock("an moxo", "Comment ça va ? (à une personne).", "expression") +
+      soninkeBlock("qa moxo", "Comment allez-vous ? (pluriel).", "expression") +
       soninkeBlock("Toora nta", "Tout va bien.", "expression") +
-      soninkeBlock("i kera di ?", "Comment vas-tu ?", "expression") +
-      soninkeBlock("qa moxo ?", "Comment allez-vous ? (pluriel)", "expression") +
-      soninkeBlock("toora su nta", "Tout va bien (variante).", "expression") +
-      `Réponse possible : **Toora nta** (tout va bien).\n\n` +
+      soninkeBlock("toora su nta", "Tu vas bien.", "expression") +
+      `Choisissez la formule adaptée à votre interlocuteur ; cette réponse ne remplace pas une leçon complète.\n\n` +
       levelNote();
   }
 
