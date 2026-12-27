@@ -123,6 +123,36 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         ):
             self.assertTrue((Path(".") / path).is_file(), path)
 
+    def test_lot27_800_validated_rows_preserve_799_forms_and_special_cases(self):
+        path = Path("data/review/lot27-candidates-800-validation-queue.csv")
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter=";"))
+        self.assertEqual(len(rows), 800)
+        normalize = lambda value: str(value or "").normalize("NFC").strip().casefold()
+        self.assertEqual(len({normalize(row["soninke"]) for row in rows}), 799)
+        self.assertTrue(all(row["review_status"] == "validated_by_referent" for row in rows))
+
+        maro = [row for row in rows if normalize(row["soninke"]) == "maro"]
+        self.assertEqual(len(maro), 1)
+        self.assertEqual(maro[0]["francais"], "riz")
+        self.assertIn("pas mano", maro[0]["decision_referent"])
+
+        nambi = [row for row in rows if normalize(row["soninke"]) == "ñambi"]
+        self.assertEqual({row["francais"] for row in nambi}, {"igname", "manioc"})
+
+        tinte = [row for row in rows if normalize(row["soninke"]) == "tinte"]
+        self.assertEqual(len(tinte), 1)
+        self.assertEqual(tinte[0]["francais"], "")
+        self.assertEqual(tinte[0]["review_status"], "validated_by_referent")
+        self.assertIn("glose française manquante", tinte[0]["notes_referent"].lower())
+
+        audio_queue = Path("data/source/audio-lot-27-validated-queue.csv")
+        with audio_queue.open(encoding="utf-8-sig", newline="") as handle:
+            audio_rows = list(csv.DictReader(handle, delimiter=";"))
+        self.assertEqual(len(audio_rows), 800)
+        self.assertEqual(len({normalize(row["soninke"]) for row in audio_rows}), 799)
+        self.assertNotIn("audio_path", audio_rows[0], "A lexical queue is not proof that audio files have been generated or validated")
+
     def test_collection_prompts_are_not_mislabeled_as_soninke_words(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         self.assertIn("0 formulation soninkée validée", text)
