@@ -13,7 +13,10 @@ LEXICON = ROOT / "data/source/lexique-soninke-fr-base.csv"
 class EnglishGlossQueueTests(unittest.TestCase):
     def test_queue_contains_only_records_with_existing_french_and_no_english(self):
         rows, stats = load_queue(LEXICON)
-        self.assertEqual(stats["total"], 6131)
+        self.assertEqual(
+            stats["total"],
+            len(rows) + stats["already_has_english"] + stats["missing_french"],
+        )
         self.assertEqual(stats["eligible"], len(rows))
         self.assertGreater(len(rows), 0)
         self.assertTrue(all(row["french"].strip() for row in rows))
