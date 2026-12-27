@@ -1,0 +1,42 @@
+candidate_id;soninke;francais;english;categorie;source;statut;variantes;notes
+ETHNO-001;Fassobara;neem (arbre) / *Azadirachta indica*;neem tree;arbre;Attestation communautaire rapportée par le référent — Bakel/Gajaaga;valide_par_referent;;;;Nom local rapporté par le référent ; identification neem à conserver comme association attestée, sans la transformer en entrée botanique indépendante.
+ETHNO-002;kide;baobab / *Adansonia digitata*;baobab;arbre;Attestation directe du référent;valide_par_referent;;;Forme également documentée dans les sources Gajaaga.
+ETHNO-003;taraye;feuilles de baobab pilées / préparation de feuilles;ground baobab leaves;préparation_végétale;Attestation directe du référent;valide_par_referent;;;Ne pas fusionner automatiquement avec taxaye ; une source communautaire rapporte aussi taraye comme nom d'arbre.
+ETHNO-004;taxaye;feuilles de baobab pilées / préparation de feuilles;ground baobab leaves;préparation_végétale;Attestation directe du référent;valide_par_referent;;;Ne pas fusionner automatiquement avec taraye ; conserver les attestations et sens distincts.
+ETHNO-005;lenburu;orange;orange;fruit;Attestation directe du référent;valide_par_referent;;;Forme fournie directement ; conserver distincte de orang.
+ETHNO-006;orang;orange;orange;fruit;Attestation directe du référent;valide_par_referent;;;Forme fournie directement ; conserver distincte de lenburu.
+ETHNO-007;limon;citron;lemon;fruit;Attestation directe du référent;valide_par_referent;;;
+ETHNO-008;farata;patate douce;sweet potato;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Conserver distinct de farta tant que leur relation n'est pas arbitrée.
+ETHNO-009;farta;patate douce;sweet potato;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Conserver distinct de farata tant que leur relation n'est pas arbitrée.
+ETHNO-010;Nabidayé;moringa;moringa;arbre;Attestation directe du référent;valide_par_referent;;;
+ETHNO-011;Sassé yite;arbre épineux;thorny tree;expression_végétale;Attestation directe du référent;valide_par_referent;;;Expression composée ; ne pas la réduire à un lemme unique.
+ETHNO-012;melon;melon;melon;fruit;Attestation directe du référent;valide_par_referent;;;Le référent précise qu'il s'agit de l'appellation française employée par des locuteurs soninkés.
+ETHNO-013;jieye;citrouille;pumpkin;plante_cultivée;Attestation directe du référent;valide_par_referent;;;
+ETHNO-014;concombre;concombre;cucumber;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Appellation française rapportée comme utilisée par des locuteurs soninkés ; ne pas présenter comme forme patrimoniale.
+ETHNO-015;manioc;manioc;cassava;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Appellation française rapportée ; nom soninké patrimonial exact non établi.
+ETHNO-016;foronto;piment;chili pepper;plante_cultivée;Attestation directe du référent;valide_par_referent;;;
+ETHNO-017;xoronto;piment;chili pepper;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Conserver distinct de foronto tant que leur relation n'est pas confirmée.
+ETHNO-018;mollé;niébé / haricot cornille;cowpea;plante_cultivée;Attestation directe du référent;valide_par_referent;;;
+ETHNO-019;farta deré;feuilles de patate douce;sweet potato leaves;préparation_végétale;Attestation directe du référent;valide_par_referent;;;
+ETHNO-020;jieyé deré;feuilles de citrouille;pumpkin leaves;préparation_végétale;Attestation directe du référent;valide_par_referent;;;
+ETHNO-021;mollé deré;feuilles de niébé;cowpea leaves;préparation_végétale;Attestation directe du référent;valide_par_referent;;;
+ETHNO-022;patassé;aubergine africaine;African eggplant;plante_cultivée;Attestation directe du référent;valide_par_referent;;;
+ETHNO-023;diaxatañe;gombo;okra;plante_cultivée;Attestation directe du référent;valide_par_referent;;;
+ETHNO-024;ñambi;igname;yam;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Première acception explicitement confirmée par le référent.
+ETHNO-025;ñambi;manioc;cassava;plante_cultivée;Attestation directe du référent;valide_par_referent;;;Deuxième acception explicitement confirmée par le référent ; conserver comme sens distinct sous la même forme.
+ETHNO-026;mada;nom de plante non identifié;unidentified plant name;plante;Attestation directe du référent;valide_par_referent;;;Graphie conservée ; sens français et identification botanique encore inconnus.
+ETHNO-027;gellé;nom de plante non identifié;unidentified plant name;plante;Attestation directe du référent;valide_par_referent;;;Graphie conservée ; sens français et identification botanique encore inconnus.
+ETHNO-028;kayé yité;palmier;palm tree;arbre;Attestation directe du référent;valide_par_referent;;;Expression conservée avec son espacement.
+ETHNO-029;khamé;*Guiera senegalensis* (bois de chauffe);*Guiera senegalensis*;arbre;Validation explicite du référent — Bakel/Gajaaga;valide_par_referent;;;Identification et usage comme bois de chauffe validés par le référent.
+ETHNO-030;Bambaghé;*Pterocarpus lucens* (bois pour charbon);*Pterocarpus lucens*;arbre;Validation explicite du référent — Bakel/Gajaaga;valide_par_referent;;;Identification et usage pour la production de charbon validés par le référent.
+ETHNO-031;yaahé;*Piliostigma reticulatum*;*Piliostigma reticulatum*;arbre;Validation du référent sur la source d'Orkadiéré;valide_par_referent;;;Association botanique validée dans le contexte de la source régionale d'Orkadiéré ; ne pas attribuer automatiquement au Gajaaga.
+ETHNO-032;xande;*Combretum micranthum*;*Combretum micranthum*;arbre;Validation du référent sur la source d'Orkadiéré;valide_par_referent;;;Association botanique validée dans le contexte de la source régionale d'Orkadiéré.
+ETHNO-033;turunba;*Calotropis procera*;*Calotropis procera*;arbre;Validation du référent sur la source d'Orkadiéré;valide_par_referent;Touroumba;Le référent a confirmé Touroumba et turunba comme formes/variantes d'un même nom ; conserver les graphies sources.
+ETHNO-034;waayé;*Mitragyna inermis*;*Mitragyna inermis*;arbre;Validation du référent sur la source d'Orkadiéré;valide_par_referent;Wayé;Le référent a confirmé Wayé et waayé comme formes/variantes ; une source mauritanienne attribue Wayé à une autre espèce, divergence à conserver.
+ETHNO-035;Diguithié;herbe aromatique dont les tubercules (« graines » localement) sont utilisés comme encens;aromatic sedge;plante_aromatique;Attestation directe du référent — Bakel/Gajaaga;valide_par_referent;;;Les femmes arrachent l'herbe entière, la sèchent puis la brûlent pour récupérer les tubercules ; ceux-ci peuvent être moulus et mélangés à d'autres aromates avant combustion pour parfumer la maison. Identification probable *Cyperus rotundus*, à confirmer sur spécimen.
+ETHNO-036;Talake;poisson;fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;Ne pas fusionner avec Talaxe sans confirmation.
+ETHNO-037;Dudukoro;poisson épineux;spiny fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;« Épineux » décrit le poisson ; ne pas fusionner avec duddu koro sans confirmation.
+ETHNO-038;Andiobe;poisson;fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;Ne pas fusionner avec anjoobe.
+ETHNO-039;Bona;poisson glissant / visqueux des mares;slimy pond fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;
+ETHNO-040;Xoxa;poisson;fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;Ne pas fusionner avec xooxa sans confirmation.
+ETHNO-041;Dola;poisson;fish;poisson;Attestation directe du référent — pêche Gajaaga/Bakel;valide_par_referent;;;Ne pas fusionner avec dolla sans confirmation.
