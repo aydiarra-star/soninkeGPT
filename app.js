@@ -2847,7 +2847,7 @@ function detectDirection(message) {
 
 // ── Générateur complet de réponses (100% garanti sur toute question) ──
 function buildSingleOrPhraseAnswer(targetPhrase, words, direction) {
-  const level = currentLevel();
+  const level = currentLevel();\n\n  // Les questions calendaires utilisent l'horloge locale réelle, jamais une date devinée.\n  if (isTemporalQuestion(trimmed)) return temporalLocalFallback(trimmed);
 
   // 1. D'abord tester l'expression complète (ex. « bonjour », « lemine ke », « Daga goli »)
   if (targetPhrase) {
@@ -3016,6 +3016,54 @@ function formatRichTermResponse(term, lk, pb, direction) {
   }
 
   return unknownAnswer(term);
+}
+
+function isTemporalQuestion(message) {
+  const text = normalizeWord(String(message || ""));
+  return /\\b(heure|heures|quelle heure|horaire|horloge|temps|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\\b/u.test(text);
+}
+
+function getTemporalFacts(now = new Date()) {
+  const timezone = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "local"; }
+    catch { return "local"; }
+  })();
+  return {
+    iso: now.toISOString(),
+    timezone,
+    date_fr: new Intl.DateTimeFormat("fr-FR", {
+      weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: timezone
+    }).format(now),
+    time_fr: new Intl.DateTimeFormat("fr-FR", {
+      hour: "2-digit", minute: "2-digit", timeZone: timezone
+    }).format(now),
+    year: new Intl.DateTimeFormat("fr-FR", { year: "numeric", timeZone: timezone }).format(now)
+  };
+}
+
+function temporalLocalFallback(message) {
+  const text = normalizeWord(String(message || ""));
+  const facts = getTemporalFacts();
+  const wantsTime = /\\b(heure|heures|horaire|horloge)\\b/u.test(text);
+  const wantsYear = /\\b(annee|an|annees)\\b/u.test(text);
+  const wantsMonth = /\\b(mois)\\b/u.test(text);
+  const wantsDay = /\\b(jour|date|aujourd hui|aujourdhui|hier|demain|semaine)\\b/u.test(text);
+  let out = "**Repères temporels actuels**\\n";
+  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) out += "Date locale : " + facts.date_fr + ".\\n";
+  if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\\n";
+  if (wantsMonth) out += "Mois actuel : " + new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: facts.timezone }).format(new Date(facts.iso)) + ".\\n";
+  if (wantsYear) out += "Année : " + facts.year + ".\\n";
+  out += "\\n**Repères soninkés disponibles dans le lexique**\\n";
+  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) {
+    out += soninkeBlock("lenki", "aujourd’hui", "mot");
+    out += soninkeBlock("koota", "jour", "mot");
+  }
+  if (/\\b(hier)\\b/u.test(text)) out += soninkeBlock("daru", "hier", "mot");
+  if (/\\b(demain)\\b/u.test(text)) out += soninkeBlock("xunbane", "demain", "mot");
+  if (/\\b(matin)\\b/u.test(text)) out += soninkeBlock("suxuba", "matin", "mot");
+  if (wantsTime) out += soninkeBlock("waxati su", "à tout moment", "expression");
+  out += "\\nJe peux donner la date et l’heure exactes, mais je ne fabrique pas une phrase soninkée : une formulation complète doit être attestée ou validée grammaticalement. Les formes isolées ci-dessus ne sont pas une phrase.";
+  return out;
 }
 
 function generateResponse(message) {
@@ -4311,7 +4359,7 @@ async function generateConversationResponse(message, conversation) {
         mode,
         response_language: responseLanguage,
         history,
-        corpus_context: retrieved.context,
+        corpus_context: retrieved.context,\n        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
         web_search: mode === "culture_history"
       })
     });
