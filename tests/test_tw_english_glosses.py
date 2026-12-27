@@ -18,8 +18,8 @@ class TWEnglishGlossTests(unittest.TestCase):
             ]
         cls.by_id = {row["id"]: row for row in cls.rows}
 
-    def test_122_glossed_t_w_entries_remain_active_and_referent_validated(self):
-        self.assertEqual(len(self.rows), 122)
+    def test_123_glossed_t_w_entries_remain_active_and_referent_validated(self):
+        self.assertEqual(len(self.rows), 123)
         self.assertTrue(all(
             row["statut"] == "valide_par_referent_linguistique"
             for row in self.rows
