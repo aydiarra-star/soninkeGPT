@@ -24,6 +24,19 @@ jobs:
         with:
           ref: ${{ github.ref }}
           fetch-depth: 0
+      - name: Refuser toute génération sur main ou une autre branche
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SELECTED_REF: ${{ github.ref }}
+        run: |
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$SELECTED_REF" != "refs/heads/review/lot27-candidates-800-2026-12-27" ]; then
+            echo "::error::Lancer la génération depuis la branche de revue du lot 27, jamais depuis main."
+            exit 1
+          fi
+          if [ "$GITHUB_REF" != "refs/heads/review/lot27-candidates-800-2026-12-27" ]; then
+            echo "::error::Branche de génération inattendue."
+            exit 1
+          fi
       - name: Mémoriser l'état initial et protéger les audios validés
         run: |
           echo "LOT27_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
