@@ -126,6 +126,7 @@ jobs:
           fi
       - name: Proposer les audios en PR sans fusion automatique
         if: success()
+        continue-on-error: true
         uses: peter-evans/create-pull-request@v7
         with:
           token: \${{ secrets.GITHUB_TOKEN }}
