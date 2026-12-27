@@ -332,7 +332,7 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
     temporal_context = request.temporal_context.strip()
     if temporal_context:
         system_prompt_temporal = (
-            "\n\nQUESTIONS SUR L’HEURE ET LE CALENDRIER — RÈGLE PRIORITAIRE : "
+            "\n\nQUESTIONS TEMPORELLES — RÈGLE PRIORITAIRE POUR L’HEURE, LES DATES ET LES PÉRIODES : "
             "Les données temporelles structurées ci-dessous proviennent de l’horloge locale de l’appareil "
             "de l’utilisateur. Utilise-les pour répondre exactement aux questions sur l’heure, le moment de la "
             "journée, le jour, la date, le mois et l’année. Respecte le fuseau horaire indiqué; ne déduis pas "
@@ -342,7 +342,7 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
             "N’assemble jamais ces mots en phrase et n’invente aucun nom de jour, mois, nombre, particule ou "
             "construction. Si aucune phrase complète ou règle grammaticale validée ne permet de répondre, "
             "donne quand même l’information calendaire exacte en français et indique sobrement que la phrase "
-            "soninkée complète doit encore être validée. Ne réponds pas seulement par une liste de mots."
+            "soninkée complète doit encore être validée. Ne réponds pas seulement par une liste de mots. Si la question porte sur une saison, une durée, une période historique ou un calendrier régional qui n’est pas contenu dans les faits transmis, signale précisément cette limite au lieu de déduire une réponse."
             "\nDonnées temporelles locales : " + temporal_context
         )
         system_prompt += system_prompt_temporal
