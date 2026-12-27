@@ -122,6 +122,8 @@ on:
       - "tests/document-candidate-import.test.cjs"
       - "tests/l57-l70-import.test.cjs"
       - "tests/lot18-candidate-import.test.cjs"
+      - "tests/lexical-followup-audit.test.cjs"
+      - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "tests/reference-explanation-retrieval.test.cjs"
       - "data/reports/collisions-mots-document-2026-12-18.csv"
       - "data/reports/triage-collisions-mots-document-2026-12-18.csv"
