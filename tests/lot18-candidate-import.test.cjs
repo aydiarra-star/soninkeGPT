@@ -41,7 +41,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     const entry = imported || exactExisting;
     assert(entry, 'La forme doit être indexée, sans dupliquer un sens déjà présent : ' + row.soninke);
     if (imported) {
-      assert(!imported.isCandidate && imported.statut === 'valide_par_referent',
+      assert(!imported.isCandidate && imported.statut === 'valide_par_referent' && imported.english,
         'Une forme explicitement validée doit être traitée comme validée : ' + row.soninke);
     }
     const result = evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact');
