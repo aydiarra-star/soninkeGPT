@@ -4239,6 +4239,45 @@ function buildEnglishLocalFallback(query) {
   return "**Validated English–Soninke matches from the local dictionary**\n" + lines.join("\n") +
     "\n\nOnly confirmed English fields are shown; example sentences are not used as translations.";
 }
+function buildTeachingCorpusQuery(conversation, fallbackQuery) {
+  const priorMessages = (conversation?.messages || [])
+    .slice(0, -1)
+    .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
+    .slice(-20)
+    .map((item) => String(item.content));
+  const historyText = " " + normalizeWord(priorMessages.join(" "))
+    .replace(/[^\\p{L}\\p{N}]+/gu, " ").replace(/\\s+/g, " ").trim() + " ";
+  const approvedStatuses = new Set([
+    "valide_par_referent",
+    "valide_par_referent_linguistique",
+    "fourni_par_referent",
+    "validation_referent_utilisateur"
+  ]);
+  const hasAlreadyAppeared = (value) => {
+    const normalized = normalizeWord(value).replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+    if (!normalized || normalized.length < 3) return true;
+    return historyText.includes(" " + normalized + " ");
+  };
+  const candidates = (Array.isArray(state.entries) ? state.entries : [])
+    .filter((entry) => {
+      const form = String(entry?.soninke || entry?.snk || "").trim();
+      const french = String(entry?.francais || entry?.fr || "").trim();
+      const statuses = String(entry?.statut || entry?.status || "")
+        .toLocaleLowerCase("fr").split(/[;,|]/).map((value) => value.trim()).filter(Boolean);
+      return form && french && statuses.length > 0 &&
+        statuses.every((status) => approvedStatuses.has(status)) &&
+        !hasAlreadyAppeared(form) && !hasAlreadyAppeared(french);
+    });
+  // Priorité aux notions élémentaires explicitement classées ; à difficulté
+  // égale, l'ordre du lexique est conservé pour rester déterministe.
+  const levelRank = (entry) => {
+    const level = normalizeWord(entry?.niveauAcademie || entry?.niveau_academie || entry?.niveau || entry?.level || "");
+    return level === "debutant" ? 0 : level === "elementaire" ? 1 : level === "intermediaire" ? 2 : 3;
+  };
+  candidates.sort((a, b) => levelRank(a) - levelRank(b));
+  return candidates.length ? String(candidates[0].soninke || candidates[0].snk).trim() : String(fallbackQuery || "");
+}
+
 async function generateConversationResponse(message, conversation) {
   const localResponse = generateResponse(message);
   const responseLanguage = window.SONINKEGPT_RESPONSE_LANGUAGE === "en" ? "en" : "fr";
@@ -4247,9 +4286,9 @@ async function generateConversationResponse(message, conversation) {
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
   const teachingRequest = /\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\b/.test(normalizeWord(message));
-  // Pour une demande d'enseignement ouverte, récupérer une première leçon
-  // à partir de salutations attestées au lieu d'envoyer un contexte vide.
-  const retrievalQuery = teachingRequest ? "Nawari" : message;
+  // Une nouvelle leçon est recherchée dans le lexique validé, en excluant les
+  // formes et sens déjà vus dans l'historique ; aucun mot fixe n'est réinjecté.
+  const retrievalQuery = teachingRequest ? buildTeachingCorpusQuery(conversation, message) : message;
   const retrieved = buildLocalCorpusContext(retrievalQuery);
   const history = (conversation?.messages || [])
     .slice(0, -1)
