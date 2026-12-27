@@ -3129,7 +3129,8 @@ function temporalLocalFallback(message) {
   const wantsSeason = intents.includes("season");
   const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
   let out = "**Repères temporels exacts**\n";
-  if (wantsDate) out += "Date locale : " + facts.date_fr + ".\n";
+  // La date du jour ne doit pas être ajoutée si la question vise une date relative.
+
   if (wantsWeekday) out += "Jour de la semaine : " + facts.weekday_fr + ".\n";
   if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\n";
   if (wantsMonth) out += "Mois actuel : " + facts.month_fr + ".\n";
@@ -3178,6 +3179,7 @@ function temporalLocalFallback(message) {
     return null;
   })();
   if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\n";
+  if (wantsDate && !relativeDate) out += "Date locale : " + facts.date_fr + ".\n";
 
   const lexical = [];
   if (/\b(aujourd(?:'| )hui|aujourdhui|today)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
