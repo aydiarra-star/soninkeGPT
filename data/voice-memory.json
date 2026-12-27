@@ -975,7 +975,7 @@
       "text": "gara",
       "url": "audio/snk-00162.wav",
       "kind": "recorded",
-      "francais": "mentir"
+      "francais": "indigo"
     },
     {
       "text": "gara-nde",
@@ -3129,7 +3129,7 @@
       "text": "xaso",
       "url": "audio/snk-00522.wav",
       "kind": "recorded",
-      "francais": "vieillir, être vieux / faire habituellement"
+      "francais": "lune"
     },
     {
       "text": "xaso-ye",
@@ -22643,7 +22643,7 @@
     {
       "text": "felu",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
-      "francais": "",
+      "francais": "puce",
       "url": "audio/generated/03219557cc982f7b2bba775a.wav",
       "kind": "voice_clone_validated",
       "validation_prononciation": "validee_par_referent_linguistique",
@@ -45300,10 +45300,166 @@
       "url": "audio/generated/936d0d9eda3daa2a95dee940.wav"
     },
     {
+      "text": "alimansoco",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "terme hydrologique, définition à retrouver",
+      "url": "audio/generated/21179883a69e5678919b4045.wav"
+    },
+    {
+      "text": "alluuxuune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Gymnarchus niloticus*",
+      "url": "audio/generated/b04afaa5370b70ca9452c1af.wav"
+    },
+    {
+      "text": "alluxuune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Gymnarchus niloticus*",
+      "url": "audio/generated/8b02de5b34167104d4c60cb0.wav"
+    },
+    {
+      "text": "Andiobe",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/b61aac208c7ecce67e5e1a71.wav"
+    },
+    {
+      "text": "anjoobe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Hydrocynus forskahlii*",
+      "url": "audio/generated/469a531e55636001cb52600a.wav"
+    },
+    {
       "text": "anké",
       "source": "app.js:PHRASEBOOK",
       "francais": "",
       "url": "audio/generated/7d84ed145e8e30dc4f9fba57.wav"
+    },
+    {
+      "text": "balantan",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Alestes baremoze*",
+      "url": "audio/generated/6b56d6d24eb4877059ad6ec6.wav"
+    },
+    {
+      "text": "balde",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Heterotis niloticus* selon témoignage local",
+      "url": "audio/generated/5b4bbefd5f1fd2d4e365c89f.wav"
+    },
+    {
+      "text": "Bambaghé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "*Pterocarpus lucens* (bois pour charbon)",
+      "url": "audio/generated/e4a18a851a6e255464c69f0f.wav"
+    },
+    {
+      "text": "banbanne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Pterocarpus lucens*",
+      "url": "audio/generated/12eb5d6e28fccdb9e82a0244.wav"
+    },
+    {
+      "text": "baqqe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "catégorie de fonio sauvage",
+      "url": "audio/generated/91c6711eb96caf3288ff34f6.wav"
+    },
+    {
+      "text": "Barkéwi",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Piliostigma reticulatum*",
+      "url": "audio/generated/2f7babf3d5e78641042003fa.wav"
+    },
+    {
+      "text": "Bawa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Celtis integrifolia*",
+      "url": "audio/generated/c6d5bd2a9c70ed27f55621de.wav"
+    },
+    {
+      "text": "bifi-gonne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "houe utilisée pour sarcler",
+      "url": "audio/generated/1c7c6ed9a6613f740890a337.wav"
+    },
+    {
+      "text": "Bintékol",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Distichodus brevipinnus*",
+      "url": "audio/generated/ed764742cc2a71a06e1087a5.wav"
+    },
+    {
+      "text": "Bona",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson glissant / visqueux des mares",
+      "url": "audio/generated/1bae9f6a203097af66f6366b.wav"
+    },
+    {
+      "text": "Boorinxulle",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tourterelle",
+      "url": "audio/generated/cc4bcf8befbf2b60dbb5e86d.wav"
+    },
+    {
+      "text": "boorogo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fertiliser un champ",
+      "url": "audio/generated/974be79e432f47db39a3b062.wav"
+    },
+    {
+      "text": "Boroxonille",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fourmi",
+      "url": "audio/generated/599cd6a9b9297b8dda4e26a1.wav"
+    },
+    {
+      "text": "boyinaajo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "renard",
+      "url": "audio/generated/378628dccb160b8fa55aa71a.wav"
+    },
+    {
+      "text": "buge",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia* sp., espèce indéterminée",
+      "url": "audio/generated/d3283ec05392cea84d04d7f2.wav"
+    },
+    {
+      "text": "Bununbunna",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "guêpe maçonne",
+      "url": "audio/generated/137ad7bf0ecad64d70330a24.wav"
+    },
+    {
+      "text": "bénnè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "corne",
+      "url": "audio/generated/9862df95631d4c3e42f070be.wav"
+    },
+    {
+      "text": "búttè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "foie",
+      "url": "audio/generated/dae2fa617c49931bd05735e8.wav"
+    },
+    {
+      "text": "Caakuuto",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oiseau, identification incertaine",
+      "url": "audio/generated/7fa18fdba47b98992052bbaa.wav"
+    },
+    {
+      "text": "concombre",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "concombre",
+      "url": "audio/generated/ef9d60b04ac0cf08ae73b683.wav"
+    },
+    {
+      "text": "Daminane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "python",
+      "url": "audio/generated/87aa93d7e0b640bdf18780cb.wav"
     },
     {
       "text": "debé",
@@ -45312,16 +45468,442 @@
       "url": "audio/generated/82ae022a347cb3b1fd2370d7.wav"
     },
     {
+      "text": "deemo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "gorille",
+      "url": "audio/generated/5653e1a36d11e4b0f8698cb8.wav"
+    },
+    {
+      "text": "Deemuune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "éphémère, identification incertaine",
+      "url": "audio/generated/f8f9b308791a420d08706123.wav"
+    },
+    {
+      "text": "diabé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia nilotica* (Orkadiéré) ; autre attribution en Mauritanie",
+      "url": "audio/generated/e858702086ea1265dd4c46cc.wav"
+    },
+    {
+      "text": "diaxatañe",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "gombo",
+      "url": "audio/generated/a005ef0e6e14630b6020650b.wav"
+    },
+    {
+      "text": "dibonge",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "outil pour arracher les arachides",
+      "url": "audio/generated/7b7813f463f39e808538cf9c.wav"
+    },
+    {
+      "text": "dibé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia senegal*",
+      "url": "audio/generated/bc4f0459bd2b65881f75759d.wav"
+    },
+    {
+      "text": "Diguithié",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "herbe aromatique dont les tubercules (« graines » localement) sont utilisés comme encens",
+      "url": "audio/generated/7997f52f84fc17a3a1201336.wav"
+    },
+    {
+      "text": "Ditiine",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson associé aux bancs de Wandoone",
+      "url": "audio/generated/b36a688203aa13787d964e6d.wav"
+    },
+    {
+      "text": "Diébé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia nilotica*",
+      "url": "audio/generated/c7dd42f7970df70600b43401.wav"
+    },
+    {
+      "text": "Dola",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/8d2def40ab44d7212e5a4d52.wav"
+    },
+    {
+      "text": "Doorase",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Commiphora africana*",
+      "url": "audio/generated/64e72891e4b9e0dc767e90be.wav"
+    },
+    {
+      "text": "Dudukoro",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson épineux",
+      "url": "audio/generated/e4673df367ea09351af7fc08.wav"
+    },
+    {
+      "text": "dugande",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson caché dans la végétation des plaines inondables, espèce inconnue",
+      "url": "audio/generated/b0c8a7a54009c3f33d7810ff.wav"
+    },
+    {
+      "text": "Déhé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Bergia suffructicosa*",
+      "url": "audio/generated/cf97fc9444fb96af07d5cf41.wav"
+    },
+    {
+      "text": "dúuñè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pou",
+      "url": "audio/generated/4f723b4d5ce92470a51efe68.wav"
+    },
+    {
+      "text": "fan-tinne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "jujubier",
+      "url": "audio/generated/2a14dd6a66f3d8193d06a302.wav"
+    },
+    {
+      "text": "Fanne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fleuve permanent",
+      "url": "audio/generated/f0d12f0d061eb5bf8080bf19.wav"
+    },
+    {
+      "text": "Fantan",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Heterotis niloticus*",
+      "url": "audio/generated/f85aae67a4a3be652951764a.wav"
+    },
+    {
+      "text": "fantan-kurufe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "champignon",
+      "url": "audio/generated/289e6fe87c0a0ab733cfdb04.wav"
+    },
+    {
+      "text": "Fantanme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "crapaud",
+      "url": "audio/generated/8b7dc8a5e2ce264657137bb5.wav"
+    },
+    {
+      "text": "fanti-n-renne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "petite houe pour semer et sarcler l’arachide",
+      "url": "audio/generated/dc33b52bf222406f79df66f6.wav"
+    },
+    {
+      "text": "farata",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "patate douce",
+      "url": "audio/generated/923ada9dcd4360cbadd3738c.wav"
+    },
+    {
+      "text": "farin-gijje",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "phacochère / porc",
+      "url": "audio/generated/c75031d38c46bf4bbdb665c5.wav"
+    },
+    {
+      "text": "farta",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "patate douce",
+      "url": "audio/generated/67a7f274a51585555c4b3efe.wav"
+    },
+    {
+      "text": "farta deré",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "feuilles de patate douce",
+      "url": "audio/generated/f15fe1244ef08344a46a7ffe.wav"
+    },
+    {
+      "text": "Fassobara",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "nom local d’un arbre, identification neem proposée par une attestation communautaire",
+      "url": "audio/generated/587db4308b123952e4690fe2.wav"
+    },
+    {
+      "text": "fatata",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "patate douce, forme à vérifier",
+      "url": "audio/generated/169b09771ef2a38e2bbbfdf3.wav"
+    },
+    {
+      "text": "Firin-firaane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "hirondelle",
+      "url": "audio/generated/9599242a5b3ba03f76be84f8.wav"
+    },
+    {
+      "text": "fomume",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "animal",
+      "url": "audio/generated/3516bae34bebc5ff4d8839a1.wav"
+    },
+    {
+      "text": "Fro",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Hemichromis fasciatus*",
+      "url": "audio/generated/1f830068e7f70b52364658f1.wav"
+    },
+    {
+      "text": "fro ngugna",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "expression piscicole, sens à préciser",
+      "url": "audio/generated/d3341d59291f4e76bcdd5c24.wav"
+    },
+    {
+      "text": "fuura kulé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tilapia, *Oreochromis niloticus*",
+      "url": "audio/generated/1776255903a1ada1637f49a8.wav"
+    },
+    {
       "text": "fuuñe",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/37b015a5a738ebb3de653d3b.wav"
     },
     {
+      "text": "Féta",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Citharinus citharus*",
+      "url": "audio/generated/1505597c90a1e43356f3ffc5.wav"
+    },
+    {
+      "text": "gajane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "catégorie de fonio sauvage",
+      "url": "audio/generated/6cbd74f738a3b51116792e01.wav"
+    },
+    {
+      "text": "Garankomé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Indigofera* sp.",
+      "url": "audio/generated/695c6447ac2f034f9d451c5a.wav"
+    },
+    {
+      "text": "gawa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Celtis integrifolia*",
+      "url": "audio/generated/0a6b4a119c87887339416eae.wav"
+    },
+    {
+      "text": "Geejillaqqe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "côte / plage",
+      "url": "audio/generated/f715dda892859bbd26f9493f.wav"
+    },
+    {
+      "text": "gellé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "nom de plante non identifié",
+      "url": "audio/generated/01f4fed7cb28a56eb7d77c2c.wav"
+    },
+    {
+      "text": "ges i-xulle",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia seyal* (graphie OCR incertaine)",
+      "url": "audio/generated/2c27d51dd43050aad0c82b3a.wav"
+    },
+    {
+      "text": "gese",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia seyal*",
+      "url": "audio/generated/cdd31ba0e6e78c2638d01abe.wav"
+    },
+    {
+      "text": "gesi-binne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia* sp., espèce indéterminée",
+      "url": "audio/generated/749d071e956e426c09712e5f.wav"
+    },
+    {
+      "text": "Ghilé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Mitragyna inermis*",
+      "url": "audio/generated/28a22215f93ec56c348235d4.wav"
+    },
+    {
+      "text": "Gicce",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson apprécié",
+      "url": "audio/generated/b5ed91c3ad247394240a5bdc.wav"
+    },
+    {
+      "text": "ginbe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oryctérope / fourmilier",
+      "url": "audio/generated/291995328a5afec92e8bfc7c.wav"
+    },
+    {
+      "text": "gind baane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "marmite commune",
+      "url": "audio/generated/de2f0a8bcb33a4ea444654b1.wav"
+    },
+    {
+      "text": "girijonme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Bombax costatum*",
+      "url": "audio/generated/ee36782a0ac3b7211b4afded.wav"
+    },
+    {
+      "text": "gocce",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Mimosa nigra*",
+      "url": "audio/generated/07f3cbe28b5761c9c5efe5ca.wav"
+    },
+    {
+      "text": "Goppi-xoore",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "grand aigle",
+      "url": "audio/generated/d6abe5f20ab6885b7fe9277e.wav"
+    },
+    {
+      "text": "Guelé lémé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "palmier doum, *Hyphaene thebaica*",
+      "url": "audio/generated/d3cdd57a9e47e67e2cc7bfa7.wav"
+    },
+    {
+      "text": "Guijilé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Boscia senegalensis*",
+      "url": "audio/generated/e628a6004cd68c9f0624cbe8.wav"
+    },
+    {
+      "text": "gundun-fare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "zèbre",
+      "url": "audio/generated/495d1e01866357c22265977f.wav"
+    },
+    {
+      "text": "gundun-ñogome",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "girafe",
+      "url": "audio/generated/b6e89c8e65af516f0e819ce0.wav"
+    },
+    {
+      "text": "Gurmé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Capparis decidua*",
+      "url": "audio/generated/282bd35a7a2b1f31a3d3d817.wav"
+    },
+    {
+      "text": "gurosu",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "égrener le coton",
+      "url": "audio/generated/b1b5606899bd5e88aa34928d.wav"
+    },
+    {
+      "text": "guunda",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "céréale qui monte en épis",
+      "url": "audio/generated/74984023a16db3b891d78cfb.wav"
+    },
+    {
       "text": "gàccê",
       "source": "data/candidates/attestations-referent-2026-12-24.csv",
       "francais": "honte",
       "url": "audio/generated/2ded956c1fbe597c11f53253.wav"
+    },
+    {
+      "text": "Gésé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia seyal*",
+      "url": "audio/generated/2dca511cc3b58a4cf4326674.wav"
+    },
+    {
+      "text": "gíjínmè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poitrine",
+      "url": "audio/generated/7248c36f0166be4bc07b1670.wav"
+    },
+    {
+      "text": "gùndùhô",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "animal sauvage",
+      "url": "audio/generated/8056413c3d042049274dd45b.wav"
+    },
+    {
+      "text": "hanti",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "petite houe des femmes",
+      "url": "audio/generated/a107a4b91f05964fcb228ee1.wav"
+    },
+    {
+      "text": "hàtê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "peau",
+      "url": "audio/generated/572da640daf4a340bb351744.wav"
+    },
+    {
+      "text": "hòrê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "sang",
+      "url": "audio/generated/f8e920a3c989859539c34646.wav"
+    },
+    {
+      "text": "jaaji",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fonio sauvage, *Panicum* sp.",
+      "url": "audio/generated/258de724fb088eabc0172b14.wav"
+    },
+    {
+      "text": "jaaji n daare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "lieux où pousse le fonio sauvage",
+      "url": "audio/generated/176483b84da6c0e618050bc7.wav"
+    },
+    {
+      "text": "jaaxandige",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "bélier",
+      "url": "audio/generated/c158d4c249ba108b9bc03624.wav"
+    },
+    {
+      "text": "jaaxe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mouton",
+      "url": "audio/generated/a40ce3898b845a88e14a65ce.wav"
+    },
+    {
+      "text": "jabiibe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ananas, piste à confirmer",
+      "url": "audio/generated/1d607cb9dda113ebc806a4b4.wav"
+    },
+    {
+      "text": "janna",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Raphionacme brownii*",
+      "url": "audio/generated/8b0870906299229ccc17e9c0.wav"
+    },
+    {
+      "text": "jannwa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Raphionacme brownii*",
+      "url": "audio/generated/b3ab3f5ba092280062d139c1.wav"
+    },
+    {
+      "text": "jaxa-yaxare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "brebis",
+      "url": "audio/generated/3bd243d16a55cd81e32ff70e.wav"
+    },
+    {
+      "text": "jaxallenme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "agneau",
+      "url": "audio/generated/8d9579359f07851d42ace4a0.wav"
+    },
+    {
+      "text": "jenjerin-xulle",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pique-bœuf",
+      "url": "audio/generated/d91ffee4764b84893270faab.wav"
     },
     {
       "text": "ji",
@@ -45336,16 +45918,34 @@
       "url": "audio/generated/523a86add652fb35276eac8a.wav"
     },
     {
+      "text": "ji n batte",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cultures de décrue",
+      "url": "audio/generated/6c5f1da509004f3f6d2e5c3a.wav"
+    },
+    {
       "text": "ji-n-baffe",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Terre de décrue (cultures de contre-saison)",
       "url": "audio/generated/c390db4aceaef0ce8cf0bf55.wav"
     },
     {
+      "text": "ji-n-batte",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cultures de décrue",
+      "url": "audio/generated/de57becab9419a861b876727.wav"
+    },
+    {
       "text": "ji-n-kalle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Terre inondée où l'eau détruit les adventices",
       "url": "audio/generated/3059cd7496039e7bd467e29e.wav"
+    },
+    {
+      "text": "ji-n-killu",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "chemins de l’eau; ensemble de terres basses",
+      "url": "audio/generated/0ca7fd4f7a0533b0134ed7f7.wav"
     },
     {
       "text": "ji-n-xille",
@@ -45360,6 +45960,18 @@
       "url": "audio/generated/99e8f8a1a63370dd6d454975.wav"
     },
     {
+      "text": "jieye",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "citrouille",
+      "url": "audio/generated/22c91189914d34763a7c475a.wav"
+    },
+    {
+      "text": "jieyé deré",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "feuilles de citrouille",
+      "url": "audio/generated/1ef9a109dcace23e092f3d3b.wav"
+    },
+    {
       "text": "jiidunfuure",
       "source": "data/candidates/dictionnaire-d-f-extraction-2026-10-25.csv",
       "francais": "bateau",
@@ -45372,6 +45984,12 @@
       "url": "audio/generated/b6d81ecf445ff534305d8cb5.wav"
     },
     {
+      "text": "Jillaqqe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "rive / berge",
+      "url": "audio/generated/b99828f4a377591207c065f4.wav"
+    },
+    {
       "text": "jimini fana",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "5e mois lunaire (jumada al-oula)",
@@ -45382,6 +46000,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "6e mois lunaire (jumada al-akhira)",
       "url": "audio/generated/7542aa75f67a6f7e242fda53.wav"
+    },
+    {
+      "text": "jin buru",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mauvaise pluie",
+      "url": "audio/generated/13147ad065a4fbdb73fe0fda.wav"
     },
     {
       "text": "Jin da yittun su tunmindi",
@@ -45400,6 +46024,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "L'esclave du diable puise de l'eau là-bas",
       "url": "audio/generated/d5d3ea3350598722e2fcf1ee.wav"
+    },
+    {
+      "text": "Jobi Jobaane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson qui goûte l’appât sans le prendre",
+      "url": "audio/generated/cfbc611b6037ccd47e07f6a4.wav"
     },
     {
       "text": "John ni wolonteeri n ya",
@@ -45424,6 +46054,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Enseigner la parole de Dieu",
       "url": "audio/generated/70b071103dc3f518be157e6f.wav"
+    },
+    {
+      "text": "jongoone",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "graines récoltées dans des nids de fourmis",
+      "url": "audio/generated/409aaf1ae51982ba82632f8e.wav"
     },
     {
       "text": "jonyu",
@@ -45492,10 +46128,34 @@
       "url": "audio/generated/c967e65f6bcfe852693663f6.wav"
     },
     {
+      "text": "juuba",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "forme associée à deebi, relation à confirmer",
+      "url": "audio/generated/290546bf111d80a7ed6f9496.wav"
+    },
+    {
+      "text": "juujo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Boscia senegalensis*",
+      "url": "audio/generated/42ede285c76fb1035c93aba4.wav"
+    },
+    {
+      "text": "juujo n renme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fruit de juujo",
+      "url": "audio/generated/4f247557f352012149ef126d.wav"
+    },
+    {
       "text": "ka",
-      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
-      "francais": "maison",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "famille élargie",
       "url": "audio/generated/3ebb1c99b12b77463e97c3a0.wav"
+    },
+    {
+      "text": "ka gume",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "chef de famille aîné",
+      "url": "audio/generated/aad11e7b7d62bda7ac56c7bf.wav"
     },
     {
       "text": "kaadunkanjaane",
@@ -45556,6 +46216,18 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "corde",
       "url": "audio/generated/bea5b6c738529a7eb2c968f8.wav"
+    },
+    {
+      "text": "kaccinte",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "serpent",
+      "url": "audio/generated/ac6bff0e8d87b27139db797e.wav"
+    },
+    {
+      "text": "kaga n daare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "aire de battage / vannage",
+      "url": "audio/generated/cf1d333e00a00c3600244175.wav"
     },
     {
       "text": "kagume / kagumme",
@@ -45750,6 +46422,12 @@
       "url": "audio/generated/360321a8fb9ca8ddd89cb21c.wav"
     },
     {
+      "text": "karaado",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "condiments",
+      "url": "audio/generated/f233e410a674c00eb878fcf5.wav"
+    },
+    {
       "text": "Karagi",
       "source": "data/source/numeration-audio-queue.csv",
       "francais": "cinq",
@@ -45786,6 +46464,12 @@
       "url": "audio/generated/f5d0b1937e616ef3164cdf4d.wav"
     },
     {
+      "text": "kawale",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "stade de croissance de *Gymnarchus niloticus*",
+      "url": "audio/generated/9d6023c41df024468521a689.wav"
+    },
+    {
       "text": "kawle",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Après-saison des pluies (fin de l'hivernage)",
@@ -45799,9 +46483,15 @@
     },
     {
       "text": "kaye",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "cahier",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "palmier doum",
       "url": "audio/generated/3acb726112af4d4bb1c071ff.wav"
+    },
+    {
+      "text": "kayé yité",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "palmier",
+      "url": "audio/generated/9e9bcccb79433ebf8e5cde70.wav"
     },
     {
       "text": "ke",
@@ -45948,10 +46638,40 @@
       "url": "audio/generated/9dad754a86723b82c9f43650.wav"
     },
     {
+      "text": "Kerlegne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson, espèce inconnue",
+      "url": "audio/generated/e7923944e9042c55d5ad39ee.wav"
+    },
+    {
+      "text": "Kerlenŋe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson facile à capturer et peu apprécié",
+      "url": "audio/generated/e97a6eddef0ff1cd7f319b97.wav"
+    },
+    {
+      "text": "khamé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "*Guiera senegalensis* (bois de chauffe)",
+      "url": "audio/generated/06457064c1f9eb898acb6a99.wav"
+    },
+    {
+      "text": "khare",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "grande dépression",
+      "url": "audio/generated/a4417029cf2e0e09ad8d0f4a.wav"
+    },
+    {
       "text": "Kibili ni xaranmoxo ña",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Kibili est un enseignant",
       "url": "audio/generated/0513d717586ee1ada03b8071.wav"
+    },
+    {
+      "text": "kide",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "baobab / *Adansonia digitata*",
+      "url": "audio/generated/7005037d45ee7ce9942251f6.wav"
     },
     {
       "text": "kiguise",
@@ -46156,6 +46876,12 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "frapper avec le revers de la main",
       "url": "audio/generated/9daa7b7dabb8f9f9cd4a9fdb.wav"
+    },
+    {
+      "text": "Kippu",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "chauve-souris",
+      "url": "audio/generated/26c9734ffc20757e6a9e1d92.wav"
     },
     {
       "text": "kira",
@@ -46381,8 +47107,8 @@
     },
     {
       "text": "kiye",
-      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
-      "francais": "soleil",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pastèque dans une source lexicale",
       "url": "audio/generated/d08729d88cfe7f53ba944bc8.wav"
     },
     {
@@ -46506,10 +47232,22 @@
       "url": "audio/generated/666b656787aa2f2080ff40f7.wav"
     },
     {
+      "text": "Kolicce",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "aigle à tête blanche",
+      "url": "audio/generated/4e1aff1961fa1b6e9cc241c8.wav"
+    },
+    {
       "text": "kolice",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "aigle à tête blanche",
       "url": "audio/generated/cfcd52b1228bbbb6a03e09ce.wav"
+    },
+    {
+      "text": "kollaji",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "noix de coco, piste à confirmer",
+      "url": "audio/generated/135d96b72c2ba45bc498c87f.wav"
     },
     {
       "text": "kollanga",
@@ -46690,6 +47428,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Couvre-chef des anciens rois",
       "url": "audio/generated/4bf581224d70bbf030763c18.wav"
+    },
+    {
+      "text": "Kono kono",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Clarias gariepinus*",
+      "url": "audio/generated/e9e8e5b570915953e5b45704.wav"
     },
     {
       "text": "konpe",
@@ -46903,7 +47647,7 @@
     },
     {
       "text": "korome",
-      "source": "data/source/definitions-redigees.csv",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "écorce",
       "url": "audio/generated/bab005c59af7a9f39c220168.wav"
     },
@@ -46974,6 +47718,18 @@
       "url": "audio/generated/d16ae06dceff6799e53103fb.wav"
     },
     {
+      "text": "Kosso koyima",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Synodontis schall*",
+      "url": "audio/generated/97588e86e825b27060e7a414.wav"
+    },
+    {
+      "text": "Kosso woulin",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Auchenoglanis biscutatus*",
+      "url": "audio/generated/bfe9774855e9f02481a7afa7.wav"
+    },
+    {
       "text": "kote",
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "gale, teigne",
@@ -46996,6 +47752,18 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "herbe utilisée en pharmacopée",
       "url": "audio/generated/3e5d141fddc1cabb7c42a79f.wav"
+    },
+    {
+      "text": "Koudialo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Polydactylus quadrifillis*",
+      "url": "audio/generated/132cbc45074f85c60c429855.wav"
+    },
+    {
+      "text": "Koulou ndomo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Labeo senegalensis*",
+      "url": "audio/generated/994e769a97b8d48d84616aad.wav"
     },
     {
       "text": "koye",
@@ -47182,6 +47950,12 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "ainsi, comme ça",
       "url": "audio/generated/a210c86797bdd5739ba02943.wav"
+    },
+    {
+      "text": "kune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Acacia albida*",
+      "url": "audio/generated/5aaf2710914a496a7aa2531d.wav"
     },
     {
       "text": "kunji",
@@ -47520,6 +48294,12 @@
       "url": "audio/generated/ee8a82fc020894ee8cdf2b28.wav"
     },
     {
+      "text": "Kuuña",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tortue",
+      "url": "audio/generated/2cdbeaf32c6ac6d7efe3830d.wav"
+    },
+    {
       "text": "kuuñi",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Saluer (en construction causative avec da)",
@@ -47584,6 +48364,36 @@
       "source": "data/candidates/dictionnaire-g-k-importable-verifie-2026-10-25.csv",
       "francais": "variété d'arbre",
       "url": "audio/generated/f670f60265201c9f4cf95842.wav"
+    },
+    {
+      "text": "kànbê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "dent",
+      "url": "audio/generated/139a009cea8f61f1eba16fe1.wav"
+    },
+    {
+      "text": "kàñàŋàané",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "lièvre",
+      "url": "audio/generated/8f518db3a53677cdc7b8d277.wav"
+    },
+    {
+      "text": "kánpè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "aile",
+      "url": "audio/generated/1f0cf6c1006a907e1ad0ae45.wav"
+    },
+    {
+      "text": "kátóyè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "graisse",
+      "url": "audio/generated/c14e1ab1f416957be4e61170.wav"
+    },
+    {
+      "text": "kíttè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "main / patte",
+      "url": "audio/generated/3059627cd06e5e218b98d7de.wav"
     },
     {
       "text": "l'",
@@ -47754,6 +48564,12 @@
       "url": "audio/generated/ee84413dbc3758cec7e7ef66.wav"
     },
     {
+      "text": "laaxare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "variété de sorgho",
+      "url": "audio/generated/35faf3d29de3a0d0d04a37b9.wav"
+    },
+    {
       "text": "laaxiri",
       "source": "data/source/definitions-redigees.csv",
       "francais": "couscous de mil",
@@ -47887,8 +48703,8 @@
     },
     {
       "text": "lanbe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "cours d'eau",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cours / chemin de l’eau",
       "url": "audio/generated/a8fa21b5fe5999774b78a262.wav"
     },
     {
@@ -48241,8 +49057,8 @@
     },
     {
       "text": "leelaane",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oiseau noir à reflets bleus",
       "url": "audio/generated/bfeab5dbc2c0a41ee16212c6.wav"
     },
     {
@@ -48547,9 +49363,21 @@
     },
     {
       "text": "lenburu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "orange, agrume",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "orange",
       "url": "audio/generated/9d57516c768c3d12944e95bd.wav"
+    },
+    {
+      "text": "lenburu-malacce",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "citron",
+      "url": "audio/generated/be042dd0499bf54d1d2028af.wav"
+    },
+    {
+      "text": "lenburu-xaye",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "orange",
+      "url": "audio/generated/9901b41b694259dadcb9092d.wav"
     },
     {
       "text": "lendujaxasire",
@@ -48858,10 +49686,22 @@
       "url": "audio/generated/ca394931c43a4961f4472832.wav"
     },
     {
+      "text": "Limbao",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Schilbe uranoscopus*",
+      "url": "audio/generated/5a6b134dddc34be863bffdfa.wav"
+    },
+    {
       "text": "limo",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "citron",
       "url": "audio/generated/7215d1384efb84579b4490f1.wav"
+    },
+    {
+      "text": "limon",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "citron",
+      "url": "audio/generated/3e32349ca27d5e76cc5b980d.wav"
     },
     {
       "text": "lingiri-langara",
@@ -49296,6 +50136,12 @@
       "url": "audio/generated/5a303be85324e51debbe2ce3.wav"
     },
     {
+      "text": "láqqè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "bouche",
+      "url": "audio/generated/e33765794576b916d26e8065.wav"
+    },
+    {
       "text": "m'",
       "source": "data/source/definitions-redigees.csv",
       "francais": "particule devant b, f, m",
@@ -49476,6 +50322,12 @@
       "url": "audio/generated/911c2ca16b518a3a2bf3efd5.wav"
     },
     {
+      "text": "mada",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "nom de plante non identifié",
+      "url": "audio/generated/0b45b00a5f728825f6f74a43.wav"
+    },
+    {
       "text": "Madaali wa Fanta kanŋen xensene nelle ke",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Madaali va peser l'or deFanta cet après-midi",
@@ -49510,6 +50362,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "louange",
       "url": "audio/generated/1e42854726ad1b3df146e45c.wav"
+    },
+    {
+      "text": "maka",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "maïs",
+      "url": "audio/generated/6272da2c8504e1b23b6504d1.wav"
     },
     {
       "text": "makka",
@@ -49698,6 +50556,18 @@
       "url": "audio/generated/6a7222221057fba1d59e8481.wav"
     },
     {
+      "text": "mandaaxe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Boscia senegalensis*",
+      "url": "audio/generated/cea47afef869b6d20f6915d5.wav"
+    },
+    {
+      "text": "mandaxxe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Boscia senegalensis*",
+      "url": "audio/generated/c52e7c333100cdafeb55e746.wav"
+    },
+    {
       "text": "mande",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "s'enivrer, se saouler",
@@ -49740,6 +50610,12 @@
       "url": "audio/generated/6815f3c300383519de8e4374.wav"
     },
     {
+      "text": "mangoro",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mangue",
+      "url": "audio/generated/7ad513ccee3c2c0b741f56b1.wav"
+    },
+    {
       "text": "Mangoron xenu ɲiiɲen di",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "La mangue est tombée par terre",
@@ -49774,6 +50650,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "semence",
       "url": "audio/generated/85f2abdb480ba92020e65939.wav"
+    },
+    {
+      "text": "manioc",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "manioc",
+      "url": "audio/generated/7d8d0cc416b1e502b90ea440.wav"
     },
     {
       "text": "manjaare",
@@ -50364,6 +51246,12 @@
       "url": "audio/generated/3d83c5af84247ac1fab29c7f.wav"
     },
     {
+      "text": "melon",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "melon",
+      "url": "audio/generated/a73860a05ec07cb9ce86d802.wav"
+    },
+    {
       "text": "memaade",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cendre ou calcaire dont les fileuses s'enduisent les doigts",
@@ -50392,6 +51280,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "certainement",
       "url": "audio/generated/4bb14cf9ba80173c43a3ed21.wav"
+    },
+    {
+      "text": "menennwe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nom de plante, identification incertaine",
+      "url": "audio/generated/d128594e579550b632aa70ba.wav"
+    },
+    {
+      "text": "menenŋe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "sésame, *Sesamum indicum*",
+      "url": "audio/generated/ef43a7621d1ee006914c8f31.wav"
     },
     {
       "text": "meni",
@@ -50440,6 +51340,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tomate",
       "url": "audio/generated/262fedbae625c14a557414e1.wav"
+    },
+    {
+      "text": "menteñe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nom de fruit/plante, sens à vérifier",
+      "url": "audio/generated/6e7cf3628ea6b7a7f4565b97.wav"
+    },
+    {
+      "text": "menteŋe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nom de fruit/plante, sens à vérifier",
+      "url": "audio/generated/8d8fa423316a7d73520143c6.wav"
     },
     {
       "text": "menwalle",
@@ -50935,8 +51847,8 @@
     },
     {
       "text": "mollo",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "haricot / niébé selon source",
       "url": "audio/generated/01e2170f8f77b09a480a851b.wav"
     },
     {
@@ -50956,6 +51868,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "vert",
       "url": "audio/generated/daf053f379edd438af97df7a.wav"
+    },
+    {
+      "text": "mollé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "niébé / haricot cornille",
+      "url": "audio/generated/b78ea3f2b8e7fa0b48ac0d0c.wav"
+    },
+    {
+      "text": "mollé deré",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "feuilles de niébé",
+      "url": "audio/generated/3de6123da75467e548c4647b.wav"
     },
     {
       "text": "molo",
@@ -52350,6 +53274,12 @@
       "url": "audio/generated/16a5399af55e1c168f8022d2.wav"
     },
     {
+      "text": "na-yaxare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "vache",
+      "url": "audio/generated/a08dcca43cd758977a7d9050.wav"
+    },
+    {
       "text": "naabure",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "richesse, fortune, biens, bétail",
@@ -52438,6 +53368,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "variété de mil",
       "url": "audio/generated/13881f103e306cc1e37557fc.wav"
+    },
+    {
+      "text": "Nabidayé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "moringa",
+      "url": "audio/generated/240e79acd32329e907c2eff7.wav"
     },
     {
       "text": "nafa",
@@ -52534,6 +53470,18 @@
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "veau",
       "url": "audio/generated/73452d376d9f92ca6f3124b1.wav"
+    },
+    {
+      "text": "Nalo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Marcusenius senegalensis*",
+      "url": "audio/generated/f2cb17e32a04ec93f543190d.wav"
+    },
+    {
+      "text": "namaasa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "banane",
+      "url": "audio/generated/0adba3fcf62bf937c2f34b35.wav"
     },
     {
       "text": "namani",
@@ -52849,8 +53797,8 @@
     },
     {
       "text": "neene",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "persuader par la parole, consoler / tromper / langue",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "abeille",
       "url": "audio/generated/8f2fd77a7072a6acd6adc534.wav"
     },
     {
@@ -52950,6 +53898,12 @@
       "url": "audio/generated/52ffca546c656d5748d44658.wav"
     },
     {
+      "text": "nexenbinne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Heterobranchus bidorsalis*",
+      "url": "audio/generated/d32dff275a0954e4f842eb6f.wav"
+    },
+    {
       "text": "nexi-nexi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tirer par la main (un enfant)",
@@ -53014,6 +53968,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "evangile, Nouveau Testament",
       "url": "audio/generated/78bfd9099cb372ca0e6702e6.wav"
+    },
+    {
+      "text": "niongumugu",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "étoile",
+      "url": "audio/generated/cb0cbd1916fcbe7517ee6b94.wav"
     },
     {
       "text": "niri",
@@ -53364,6 +54324,42 @@
       "url": "audio/generated/eb518cc6f1680a1d7bd1e0fa.wav"
     },
     {
+      "text": "nyeniko",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "sorgho",
+      "url": "audio/generated/086be5adea42daa6425546d2.wav"
+    },
+    {
+      "text": "nyexen",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/560c3f51a33280928c5d9249.wav"
+    },
+    {
+      "text": "néenè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "langue",
+      "url": "audio/generated/5c08509b0a1d2954dacf91f0.wav"
+    },
+    {
+      "text": "nòxô",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ventre",
+      "url": "audio/generated/cbce4db9bf76495f088515e0.wav"
+    },
+    {
+      "text": "nùxùllénmè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "intestins",
+      "url": "audio/generated/0ab9b76903811f48d93eda08.wav"
+    },
+    {
+      "text": "núxúnnè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nez",
+      "url": "audio/generated/ed7b2199dd04167239165ed8.wav"
+    },
+    {
       "text": "O d'o xirisen maxansefe ti a buren ni",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Nous avons mal parler de notre chef en disant qu'il est méchant",
@@ -53664,6 +54660,12 @@
       "url": "audio/generated/d74ff4664d5ed01e426fd5ef.wav"
     },
     {
+      "text": "orang",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "orange",
+      "url": "audio/generated/1befec7cc6dbae92ebc33d97.wav"
+    },
+    {
       "text": "oyi waxati",
       "source": "data/source/definitions-redigees.csv",
       "francais": "au revoir",
@@ -53788,6 +54790,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "variété d'oiseau",
       "url": "audio/generated/e1c773c59a3cfbc1be4b3199.wav"
+    },
+    {
+      "text": "patassé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "aubergine africaine",
+      "url": "audio/generated/98f94744f3b2adc2e7ac3c65.wav"
     },
     {
       "text": "Pawulu",
@@ -54054,6 +55062,18 @@
       "url": "audio/generated/88822848e4ebb4aff810aba1.wav"
     },
     {
+      "text": "pàppákàyê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "papaye, piste à confirmer",
+      "url": "audio/generated/fd44a1c535706960fb9d863a.wav"
+    },
+    {
+      "text": "pàppákèyê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "papaye, piste à confirmer",
+      "url": "audio/generated/98a16bdeb2444510dec24efc.wav"
+    },
+    {
       "text": "qa moxo",
       "source": "data/source/definitions-redigees.csv",
       "francais": "bonjour, comment ça va ? (pluriel)",
@@ -54085,7 +55105,7 @@
     },
     {
       "text": "qaso",
-      "source": "data/source/definitions-redigees.csv",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "lune",
       "url": "audio/generated/74c78d7073bfc140823699d1.wav"
     },
@@ -54205,8 +55225,8 @@
     },
     {
       "text": "quudo",
-      "source": "data/source/definitions-redigees.csv",
-      "francais": "ver, larve",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ver",
       "url": "audio/generated/17bbc96930996c465a9b4dcf.wav"
     },
     {
@@ -54214,6 +55234,36 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "tourner",
       "url": "audio/generated/daaab715d02bf9c767341756.wav"
+    },
+    {
+      "text": "qánnè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cou",
+      "url": "audio/generated/857be43381990e6b5f79a738.wav"
+    },
+    {
+      "text": "qóodò",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "dos",
+      "url": "audio/generated/96faca7d753a251db88b9f30.wav"
+    },
+    {
+      "text": "qóqqè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "queue",
+      "url": "audio/generated/bc20dfdda5b1a933af4156a9.wav"
+    },
+    {
+      "text": "qóttè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "os",
+      "url": "audio/generated/709c5660f0ea40808c63407c.wav"
+    },
+    {
+      "text": "qúrúngò",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "genou",
+      "url": "audio/generated/1ee317a1698cb844d4160770.wav"
     },
     {
       "text": "ra nta a yi",
@@ -55332,6 +56382,18 @@
       "url": "audio/generated/6f98f1a9778618d9c2295a70.wav"
     },
     {
+      "text": "Samaxe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "serpent",
+      "url": "audio/generated/1049e09df2c9c8cd745aaf19.wav"
+    },
+    {
+      "text": "sambe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "palmier doum, *Hyphaene thebaica*",
+      "url": "audio/generated/8e096a327559244b0ad7df8e.wav"
+    },
+    {
       "text": "same",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "lit, couchette",
@@ -55384,6 +56446,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "toile d'araignée",
       "url": "audio/generated/e01b386d7a4b609ff683f1e7.wav"
+    },
+    {
+      "text": "Sanbamiraana",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "araignée",
+      "url": "audio/generated/7a4c5c137bb8ade740049fa9.wav"
     },
     {
       "text": "sanbamiranjaala",
@@ -55452,10 +56520,52 @@
       "url": "audio/generated/25218bee6f2ef357d4baf97b.wav"
     },
     {
+      "text": "sangannwe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mil sauvage, espèce non déterminée",
+      "url": "audio/generated/8b88d2ed60a1e22895bf1d5d.wav"
+    },
+    {
+      "text": "sangume",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oseille / plante appelée sorrel dans la source",
+      "url": "audio/generated/2de4248bace86ed7b53c485e.wav"
+    },
+    {
+      "text": "sangunme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oseille",
+      "url": "audio/generated/cd6281aa2b7851a1a72f4439.wav"
+    },
+    {
+      "text": "sanjaane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "saison des récoltes",
+      "url": "audio/generated/27a962b4d4b84f15869f1858.wav"
+    },
+    {
+      "text": "Sanka",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Hepsetus odoe*",
+      "url": "audio/generated/f07ed8c6761d8a712301a8d7.wav"
+    },
+    {
+      "text": "Sanko",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nom de poisson, taxonomie possiblement OCR",
+      "url": "audio/generated/2d11812ceee2b7f90f287e61.wav"
+    },
+    {
       "text": "Sanpa ke ŋooɲi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le mil est mûr (sous le soleil)",
       "url": "audio/generated/dfc84c7ef1448e6167963343.wav"
+    },
+    {
+      "text": "sanu",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "",
+      "url": "audio/generated/c20d26b77c1c7fb3461d23af.wav"
     },
     {
       "text": "sanwiyenxaso / janwuyenxaso / sooma",
@@ -55602,6 +56712,12 @@
       "url": "audio/generated/c417c39f1f1c196fde35dc05.wav"
     },
     {
+      "text": "Sassé yite",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "arbre épineux",
+      "url": "audio/generated/1602513ad36418ffd0824550.wav"
+    },
+    {
       "text": "satasatta",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être très agité",
@@ -55716,6 +56832,12 @@
       "url": "audio/generated/e122f3f90eaec373f9e29856.wav"
     },
     {
+      "text": "saxaye",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "opération de binage / sarclage",
+      "url": "audio/generated/05500f1edeb7d559f87d754d.wav"
+    },
+    {
       "text": "saxiraaxu",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "foi",
@@ -55800,6 +56922,12 @@
       "url": "audio/generated/059a2a50d66c5845e851738e.wav"
     },
     {
+      "text": "Saégo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Polypterus endlicheri*",
+      "url": "audio/generated/0ac18c3651b27450e011a41d.wav"
+    },
+    {
       "text": "saŋakareye",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -55810,6 +56938,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/b5d14beefc58fe6e898a5eba.wav"
+    },
+    {
+      "text": "Seba",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson, espèce inconnue",
+      "url": "audio/generated/80f7926f4d365851def08c6f.wav"
     },
     {
       "text": "seberi",
@@ -56136,6 +57270,18 @@
       "url": "audio/generated/4fa1355cd4bae03060be7edd.wav"
     },
     {
+      "text": "sejefe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Leptadenia hastata*",
+      "url": "audio/generated/1b6c5ac7bfe7a9c78fb281dc.wav"
+    },
+    {
+      "text": "Sekhéné",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Balanites aegyptiaca*",
+      "url": "audio/generated/29345a51240824af8b77513e.wav"
+    },
+    {
       "text": "sele",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "contourner, devier, prendre une autre direction",
@@ -56311,8 +57457,8 @@
     },
     {
       "text": "sene",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "bœuf",
       "url": "audio/generated/9548a069f7bce0ced4b33483.wav"
     },
     {
@@ -56490,6 +57636,12 @@
       "url": "audio/generated/254dbfe15410a034581e2a1a.wav"
     },
     {
+      "text": "serefate",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Leptadenia hastata*",
+      "url": "audio/generated/3032622ec15683d11b18f6b4.wav"
+    },
+    {
       "text": "seregenme",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -56580,6 +57732,12 @@
       "url": "audio/generated/ebd5ea580d240c45a39d22fd.wav"
     },
     {
+      "text": "sewuta-n-renne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "houe de semis / repiquage",
+      "url": "audio/generated/4f0a3f8c59327b926fd950b6.wav"
+    },
+    {
       "text": "sexenne",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "datte sauvage",
@@ -56590,6 +57748,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pointu",
       "url": "audio/generated/43640fc0638c0df45e515cab.wav"
+    },
+    {
+      "text": "Sexéne",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Balanites aegyptiaca*",
+      "url": "audio/generated/3734eca16488d662792b121a.wav"
     },
     {
       "text": "seyinŋe",
@@ -56608,6 +57772,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "diable, démon, esprit mauvais",
       "url": "audio/generated/b88ce33959b71bb1c2d74e0e.wav"
+    },
+    {
+      "text": "si-yaxare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "jument",
+      "url": "audio/generated/f64cc8fd028a38d3bf05ff43.wav"
+    },
+    {
+      "text": "si-yugo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "étalon",
+      "url": "audio/generated/c8f5c60c4a626e484cbebd6a.wav"
     },
     {
       "text": "sibiri",
@@ -56916,6 +58092,12 @@
       "url": "audio/generated/07bab4c27f69e9e69a1121a9.wav"
     },
     {
+      "text": "sillenme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poulain",
+      "url": "audio/generated/5592b544789f095de8229d85.wav"
+    },
+    {
       "text": "Silli yaqen saare daaru, xa renmen saage soxuba ke",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "La femme de Silli accoucha hier soir, mais l'enfant est décédé ce matin",
@@ -56980,6 +58162,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "rendre pâteux",
       "url": "audio/generated/d742aff65dfcc2d976284112.wav"
+    },
+    {
+      "text": "sinjaane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "stade jeune de *Gymnarchus niloticus*",
+      "url": "audio/generated/5ddc597849e7cd8112fb4974.wav"
     },
     {
       "text": "sinke",
@@ -57180,6 +58368,12 @@
       "url": "audio/generated/c37450ebf8d318f4db93bbb2.wav"
     },
     {
+      "text": "Siyane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mouche",
+      "url": "audio/generated/d1415550ffaf3fc2600d8bdf.wav"
+    },
+    {
       "text": "siyanŋe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "mouche",
@@ -57192,9 +58386,21 @@
       "url": "audio/generated/a69dc688c3fb5c28ff88b9b6.wav"
     },
     {
+      "text": "siyánŋè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mouche",
+      "url": "audio/generated/42829ecac2d4ca5ec5caf481.wav"
+    },
+    {
+      "text": "Siñan",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "",
+      "url": "audio/generated/d971493870bb3ca123ae878d.wav"
+    },
+    {
       "text": "siŋa",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "francais": "rive; berge",
       "url": "audio/generated/e29dc1656f2a78742b5d30a9.wav"
     },
     {
@@ -57271,8 +58477,8 @@
     },
     {
       "text": "sokke",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "paille, herbe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "herbe / plante herbacée",
       "url": "audio/generated/4594c817592f9853e7aeee1d.wav"
     },
     {
@@ -57304,6 +58510,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "les premières dents",
       "url": "audio/generated/9c86ae0e49591c9f5ffb4a03.wav"
+    },
+    {
+      "text": "Sokorono",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson non identifié",
+      "url": "audio/generated/6c7b21cb0b7332c0f450e034.wav"
     },
     {
       "text": "soli",
@@ -57774,6 +58986,12 @@
       "url": "audio/generated/4007de439555aebc7a83bcd3.wav"
     },
     {
+      "text": "Souégo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Gymnarchus niloticus*",
+      "url": "audio/generated/f556faf46824180368421a19.wav"
+    },
+    {
       "text": "soxaana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "cultivateur",
@@ -58044,6 +59262,18 @@
       "url": "audio/generated/775f011246378b7815b555b0.wav"
     },
     {
+      "text": "sugu-yaxare",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "chèvre femelle",
+      "url": "audio/generated/afab60278ada363af3abb682.wav"
+    },
+    {
+      "text": "sugullenme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "chevreau",
+      "url": "audio/generated/0f6d5b5e33de0c745689f8fb.wav"
+    },
+    {
       "text": "sugundige",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "bouc",
@@ -58204,6 +59434,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "embrasser",
       "url": "audio/generated/ac4d556e67b93d1337988c7f.wav"
+    },
+    {
+      "text": "sundaame",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Crateva religiosa*",
+      "url": "audio/generated/37ca11670f88f58e5fad3252.wav"
     },
     {
       "text": "sunka",
@@ -58368,6 +59604,12 @@
       "url": "audio/generated/17eb979e7031e4a3d35bfd9d.wav"
     },
     {
+      "text": "Suturan-fuune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cafard",
+      "url": "audio/generated/34e04863d57eb7cd0627fe63.wav"
+    },
+    {
       "text": "suturanka",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "lieu d'aisance / tombeau",
@@ -58476,6 +59718,12 @@
       "url": "audio/generated/ce41b0c026f6239e79eaa05e.wav"
     },
     {
+      "text": "suuxa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "piège pour certains silures",
+      "url": "audio/generated/321e0897eec94838af0e056a.wav"
+    },
+    {
       "text": "suuxe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être jaloux, jalouser / jalousie, envie",
@@ -58498,6 +59746,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "bois à brûler / chercher du bois de chauffage / chercher du bois (particulier) de chauffage",
       "url": "audio/generated/451a92a316ebaf306a814399.wav"
+    },
+    {
+      "text": "Suwaane",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mouche",
+      "url": "audio/generated/6222b3dc66a1e40870c562de.wav"
     },
     {
       "text": "suwanbanba",
@@ -58620,10 +59874,40 @@
       "url": "audio/generated/f2a6cecab224c8ac78a33f36.wav"
     },
     {
+      "text": "sámáqqè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "serpent",
+      "url": "audio/generated/3e66d3ad9b382851b76b092d.wav"
+    },
+    {
+      "text": "sánpa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "grain immature de mil ou variété de mil",
+      "url": "audio/generated/0b6f4437758077b12cebd83e.wav"
+    },
+    {
+      "text": "ségéñè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ongle",
+      "url": "audio/generated/18ccde68ec001b980f2226c0.wav"
+    },
+    {
+      "text": "sòndònmê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cœur",
+      "url": "audio/generated/45f80edb526f00a8c5b445c7.wav"
+    },
+    {
       "text": "ta / taanu",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
       "url": "audio/generated/320674a8e71e0408d3fb5a44.wav"
+    },
+    {
+      "text": "taabe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "trou de plantation pour groupes de graines",
+      "url": "audio/generated/7d87fa519ebfffd59885805c.wav"
     },
     {
       "text": "taafiya",
@@ -58794,6 +60078,12 @@
       "url": "audio/generated/add0b8a89864992ed9ef82f3.wav"
     },
     {
+      "text": "taffé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Combretum glutinosum*",
+      "url": "audio/generated/14943bc906e9c899089a4760.wav"
+    },
+    {
       "text": "tafi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "attaché (être)",
@@ -58950,10 +60240,22 @@
       "url": "audio/generated/c89ac99891d93c57f75ae033.wav"
     },
     {
+      "text": "Talake",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/0d5863db6a8d19650ec01269.wav"
+    },
+    {
       "text": "talaqe",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "silure",
       "url": "audio/generated/8ead9ae3b5eb8e92053a453d.wav"
+    },
+    {
+      "text": "Talaxe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "silure",
+      "url": "audio/generated/c0e832a3338b2299353c353e.wav"
     },
     {
       "text": "talibe",
@@ -58978,6 +60280,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "transplanter pour combler les espaces vides du champ",
       "url": "audio/generated/ed0ac5b40fb055908f845734.wav"
+    },
+    {
+      "text": "Tamaré",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "palmier dattier, *Phoenix dactylifera*",
+      "url": "audio/generated/210640e9218472b65de6d289.wav"
     },
     {
       "text": "tamu",
@@ -59110,6 +60418,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Samedi (nom traditionnel)",
       "url": "audio/generated/c638ecc82c4a7eb4ee271f93.wav"
+    },
+    {
+      "text": "Tangiye",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pêcher dans les lacs et marigots",
+      "url": "audio/generated/ed4859c74a9741a403ceb627.wav"
     },
     {
       "text": "Tanja",
@@ -59466,6 +60780,12 @@
       "url": "audio/generated/0d714fe153d66da1667aade1.wav"
     },
     {
+      "text": "taraye",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "feuilles de baobab pilées / préparation de feuilles",
+      "url": "audio/generated/f7e94c63e4e296da97ce413d.wav"
+    },
+    {
       "text": "tare",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -59563,8 +60883,8 @@
     },
     {
       "text": "taxaye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "feuilles de baobab moulues, sauce baobab",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "feuilles de baobab pilées / préparation de feuilles",
       "url": "audio/generated/15a39017e010d0b6e63c8e2c.wav"
     },
     {
@@ -59610,6 +60930,12 @@
       "url": "audio/generated/620f50d46c8fccb0e45827dd.wav"
     },
     {
+      "text": "te xoore",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "grand champ",
+      "url": "audio/generated/6c23236e81e03dff536fb5f1.wav"
+    },
+    {
       "text": "te-xoore",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Grand champ collectif de la famille étendue",
@@ -59638,6 +60964,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/70ff753a361c59893c147a61.wav"
+    },
+    {
+      "text": "teeni",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "champ",
+      "url": "audio/generated/c9e6ad1dbadbd407bdf0324a.wav"
     },
     {
       "text": "Teenun ŋaami",
@@ -59803,8 +61135,8 @@
     },
     {
       "text": "temere",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "datte",
       "url": "audio/generated/3d1b8b195d5ad67751a1966c.wav"
     },
     {
@@ -60048,6 +61380,12 @@
       "url": "audio/generated/fcb72fb5dea14d580a032194.wav"
     },
     {
+      "text": "tiamelegore",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Gardenia ternifolia*",
+      "url": "audio/generated/0770939c4c97cd62f8a2d03e.wav"
+    },
+    {
       "text": "tiba",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "faire un toit en paille / toit",
@@ -60072,6 +61410,12 @@
       "url": "audio/generated/007bbdc7ba3cf43f800a3939.wav"
     },
     {
+      "text": "tifi-sewuta",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "houe de rizière",
+      "url": "audio/generated/5bccca057c902185d410521f.wav"
+    },
+    {
       "text": "tifinde",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Semailles",
@@ -60085,8 +61429,8 @@
     },
     {
       "text": "tiga",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "arachide, cacahuète",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "arachide",
       "url": "audio/generated/362f872e5bd9d979874c8fe8.wav"
     },
     {
@@ -60148,6 +61492,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "bien traité",
       "url": "audio/generated/99904067c7dd498e09c4c24c.wav"
+    },
+    {
+      "text": "Tiguingo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Malapterurus electricus*",
+      "url": "audio/generated/ec0cbec2dd5ecd4c35ca770f.wav"
     },
     {
       "text": "tiiba",
@@ -60546,6 +61896,12 @@
       "url": "audio/generated/32ad1aca2ef116a4cd17fa04.wav"
     },
     {
+      "text": "tonge-kuma",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "houe de sarclage",
+      "url": "audio/generated/7fd23e0ac25e357c74661ea4.wav"
+    },
+    {
       "text": "tonge-kuwa",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Houe à sarcler à emmanchement à douille",
@@ -60816,6 +62172,18 @@
       "url": "audio/generated/d69d25b6f05c200b4bd378e3.wav"
     },
     {
+      "text": "toudo",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "caïlcédrat, *Khaya* sp.",
+      "url": "audio/generated/9bedca64667c0545f8c45805.wav"
+    },
+    {
+      "text": "touro",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Guiera senegalensis*",
+      "url": "audio/generated/cd8aa684456181814cca64b6.wav"
+    },
+    {
       "text": "towi",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "se couvrir de graisse ou de l'huile",
@@ -60990,6 +62358,12 @@
       "url": "audio/generated/aa8c6815b5e844da2be599cf.wav"
     },
     {
+      "text": "Tugunuuñe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mille-pattes",
+      "url": "audio/generated/0d64ed76c4872bc93653d816.wav"
+    },
+    {
       "text": "tugura",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "science occulte / fétichiste",
@@ -61068,6 +62442,12 @@
       "url": "audio/generated/f3dabc6e274238f1ea45aa59.wav"
     },
     {
+      "text": "Tumbé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Sclerocarya birrea*",
+      "url": "audio/generated/7ac05742fd1a4d5f3727c87f.wav"
+    },
+    {
       "text": "tumu / tunmu",
       "source": "data/reports/collisions-mots-document-2026-12-18.csv",
       "francais": "",
@@ -61096,6 +62476,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "partie de l'estomac des ruminants",
       "url": "audio/generated/6fdc69df9939734a2a0bf9ee.wav"
+    },
+    {
+      "text": "Tungura",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "termitière",
+      "url": "audio/generated/8dd352052cb2e37bf1af45e0.wav"
     },
     {
       "text": "tunguro",
@@ -61212,9 +62598,15 @@
       "url": "audio/generated/35288f212b5346ab246d88e7.wav"
     },
     {
+      "text": "turun-fa",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "jujube amer",
+      "url": "audio/generated/bdc89d64ce9afacdebace8ce.wav"
+    },
+    {
       "text": "turunba",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "*Calotropis procera*",
       "url": "audio/generated/4b3df6096cfd68d2d5be6960.wav"
     },
     {
@@ -61222,6 +62614,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "pigeon vert",
       "url": "audio/generated/d64eb1d56ee582829407cbf8.wav"
+    },
+    {
+      "text": "turune",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "hyène",
+      "url": "audio/generated/a67cc97ad763b6c677875fb4.wav"
     },
     {
       "text": "turunfa",
@@ -61314,6 +62712,12 @@
       "url": "audio/generated/888d20e70287fae2af3cfe65.wav"
     },
     {
+      "text": "tuuro",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Guiera senegalensis*",
+      "url": "audio/generated/8b7f946138fb111f58b304fa.wav"
+    },
+    {
       "text": "tuwaana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "savant",
@@ -61396,6 +62800,36 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/f124d7f5807d84d314e08b82.wav"
+    },
+    {
+      "text": "támàré",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "datte",
+      "url": "audio/generated/e8f617e1b28eb194f13f515d.wav"
+    },
+    {
+      "text": "tárò",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oreille",
+      "url": "audio/generated/885d47dba78249969206a636.wav"
+    },
+    {
+      "text": "tâ",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pied / patte",
+      "url": "audio/generated/042c9b026eaf0ee7ce2bb60c.wav"
+    },
+    {
+      "text": "Téfé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Combretum glutinosum*",
+      "url": "audio/generated/bb036e0b435a90c49377806e.wav"
+    },
+    {
+      "text": "tíyè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "viande",
+      "url": "audio/generated/f0fa44f2f2db7905e0abb338.wav"
     },
     {
       "text": "Usi da xalisin kita Faransi, xa a ma kati na a mara",
@@ -61540,6 +62974,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "boucher",
       "url": "audio/generated/41890d74af0491d3d1542a9b.wav"
+    },
+    {
+      "text": "waayé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "*Mitragyna inermis*",
+      "url": "audio/generated/823d86cc7437497a4dae1ad3.wav"
     },
     {
       "text": "waaño",
@@ -61944,6 +63384,12 @@
       "url": "audio/generated/4cec5f7a853621cd1f36d633.wav"
     },
     {
+      "text": "Wayé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Anogeissus leiocarpus*",
+      "url": "audio/generated/793930fd58e9fa5557edc981.wav"
+    },
+    {
       "text": "wece",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -62310,6 +63756,12 @@
       "url": "audio/generated/6758d3a8e01f6bdca913af75.wav"
     },
     {
+      "text": "wurun goriye",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "pêche à la ligne de nuit",
+      "url": "audio/generated/0b5a33f09443b10e1bfe6880.wav"
+    },
+    {
       "text": "wurundaana",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "conducteur, chauffeur / fileuse",
@@ -62398,6 +63850,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "ouvrir / s'ouvrir",
       "url": "audio/generated/64d612917d98da8ecd34d00c.wav"
+    },
+    {
+      "text": "wùllê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "chien",
+      "url": "audio/generated/025dfb279b2b5e6178bf8edd.wav"
     },
     {
       "text": "Xa bisimilah!",
@@ -62538,6 +63996,12 @@
       "url": "audio/generated/bb8e23673b2dd8ceb1c5e1ec.wav"
     },
     {
+      "text": "xaarite",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "karité, *Vitellaria paradoxa*",
+      "url": "audio/generated/d23c942100e747637b587363.wav"
+    },
+    {
       "text": "xaaru",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "hurler, rugir, crier, pleurer",
@@ -62596,6 +64060,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le dernier temps de l'hivernage est kaawule",
       "url": "audio/generated/720c3d43f24d5c04cc669ea7.wav"
+    },
+    {
+      "text": "xaaxu du n yiinye",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "cultures pluviales",
+      "url": "audio/generated/b1fbb1b408c92766cf876d5d.wav"
     },
     {
       "text": "xaaxu-du-n-ñiiñe",
@@ -62845,8 +64315,8 @@
     },
     {
       "text": "xamaare",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "herbe aromatique",
       "url": "audio/generated/10c4dce67c7715478114e0cc.wav"
     },
     {
@@ -62878,6 +64348,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "traire",
       "url": "audio/generated/d63d2e1aadda5bcde7f43a30.wav"
+    },
+    {
+      "text": "xamé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "nom végétal, identification à vérifier",
+      "url": "audio/generated/da3c048f4433594b4e7e0ea9.wav"
     },
     {
       "text": "xana",
@@ -63058,6 +64534,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les élèves cherchent du bois de chauffage pour leur maître",
       "url": "audio/generated/ced7780aba331f3724aa3471.wav"
+    },
+    {
+      "text": "Xarallé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tamarinier, *Tamarindus indica*",
+      "url": "audio/generated/9645b4ac3de20bf48916320c.wav"
     },
     {
       "text": "xarama",
@@ -63262,6 +64744,18 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "le manche des outils à creuser",
       "url": "audio/generated/4eaea54d9ad53cf2c0f56bdc.wav"
+    },
+    {
+      "text": "xare te",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "expression associée au karité",
+      "url": "audio/generated/21e3faf9d6b290377323f026.wav"
+    },
+    {
+      "text": "xari te",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "expression associée au karité",
+      "url": "audio/generated/3c0043ce2d1dedf055468109.wav"
     },
     {
       "text": "xarifi",
@@ -63913,8 +65407,8 @@
     },
     {
       "text": "xiile",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "barrir, appeler en sifflant",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "plante ligneuse, identification botanique OCR corrompue",
       "url": "audio/generated/cb582848a76856895d13bec3.wav"
     },
     {
@@ -64024,6 +65518,18 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7a686a133dde70249a8aa0c6.wav"
+    },
+    {
+      "text": "xina",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ver associé aux lieux de pousse du fonio sauvage",
+      "url": "audio/generated/25af497f6cdb06ecbc10222e.wav"
+    },
+    {
+      "text": "Xingine",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fourmi rouge",
+      "url": "audio/generated/737e83407887dfae4b0d13c7.wav"
     },
     {
       "text": "xingiñe",
@@ -64138,6 +65644,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/fc35fe216ffc35de151817c5.wav"
+    },
+    {
+      "text": "Xiñinxiña",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "punaise de lit",
+      "url": "audio/generated/46973587d74e5fc57b3716d6.wav"
     },
     {
       "text": "xiɲi",
@@ -64494,6 +66006,12 @@
       "url": "audio/generated/80b68400f02eaa0df83ebd65.wav"
     },
     {
+      "text": "xoronto",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "piment",
+      "url": "audio/generated/4b7c9aebad509d7fb8b9ae71.wav"
+    },
+    {
       "text": "xoroti",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "être pressé",
@@ -64600,6 +66118,12 @@
       "source": "data/source/definitions-redigees.csv",
       "francais": "joues",
       "url": "audio/generated/923519f95f4e7a520cdded92.wav"
+    },
+    {
+      "text": "Xoxa",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/3fe80ce91bdc56be027016dd.wav"
     },
     {
       "text": "xoxoma",
@@ -64916,7 +66440,7 @@
     {
       "text": "xuraye",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "",
+      "francais": "lumière; clarté",
       "url": "audio/generated/91d7019a79754973bee00bfb.wav"
     },
     {
@@ -65161,8 +66685,8 @@
     },
     {
       "text": "xuuse",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "une source, un puits creusé dans le lit d'une rivière",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "source naturelle / puits dans le lit du fleuve",
       "url": "audio/generated/53a577e1dc96203414990f4f.wav"
     },
     {
@@ -65176,6 +66700,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "arracher, récolter l'arachide",
       "url": "audio/generated/5b8fecf9bf884a59940b2a3e.wav"
+    },
+    {
+      "text": "xuusunkacce",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "composé lié à xuuse, sens exact inconnu",
+      "url": "audio/generated/daac0d662ce60d6790973778.wav"
     },
     {
       "text": "xuusunkace",
@@ -65290,6 +66820,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/c30b6b148129464918ae8e02.wav"
+    },
+    {
+      "text": "yaahé",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "*Piliostigma reticulatum*",
+      "url": "audio/generated/ec2432890a2a2c41278e0dc9.wav"
     },
     {
       "text": "yaala",
@@ -65524,6 +67060,12 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/5b6024e09a3c3f4bb33afb7b.wav"
+    },
+    {
+      "text": "Yafé",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Bauhinia rufescens* dans une table ; *Piliostigma reticulatum* dans une autre",
+      "url": "audio/generated/83c130391b4b6b5f5e3d2e0f.wav"
     },
     {
       "text": "Yahaya",
@@ -65995,8 +67537,8 @@
     },
     {
       "text": "yeere",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "variété d'arbre",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "génisse",
       "url": "audio/generated/b60bb1593486b7e77e89bf8e.wav"
     },
     {
@@ -66048,6 +67590,12 @@
       "url": "audio/generated/090885f35f09325f7fa6aed7.wav"
     },
     {
+      "text": "yelinwe",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oiseau",
+      "url": "audio/generated/97f48cb949d69d9b4443e2b2.wav"
+    },
+    {
       "text": "yelinŋe",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "oiseau",
@@ -66067,8 +67615,8 @@
     },
     {
       "text": "yelle",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "oeuf / testicule",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tubercule",
       "url": "audio/generated/200cfd37aeb78c73d70b25af.wav"
     },
     {
@@ -66403,8 +67951,8 @@
     },
     {
       "text": "yille",
-      "source": "data/reports/collisions-mots-document-2026-12-18.csv",
-      "francais": "se retourner, revenir / changer, se transformer, se traduire / déménager / fonctionne comme marque de la modalité répétitive",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "mil",
       "url": "audio/generated/38a2be40cec7164104344528.wav"
     },
     {
@@ -66624,6 +68172,12 @@
       "url": "audio/generated/9e4eae2db79c0ede377612c9.wav"
     },
     {
+      "text": "Yirk",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "*Pterocarpus erinaceus*",
+      "url": "audio/generated/355dca921f2ca7511b7aff27.wav"
+    },
+    {
       "text": "Yisakaari",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -66646,6 +68200,12 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "L'arbre a bourgeonné",
       "url": "audio/generated/1632597ff5a7af299cd4c4dd.wav"
+    },
+    {
+      "text": "yitti renme",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "fruit",
+      "url": "audio/generated/b080c3ba90ff96b36c49324b.wav"
     },
     {
       "text": "Yitti sapiyen ya ni saganden ŋa",
@@ -66685,7 +68245,7 @@
     },
     {
       "text": "yittirenme",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "fruit",
       "url": "audio/generated/19e42ee90fce55a4e0e5bd65.wav"
     },
@@ -66706,6 +68266,12 @@
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Plante",
       "url": "audio/generated/7157d5b9c0a1886d73c17461.wav"
+    },
+    {
+      "text": "yittu",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "préparation végétale associée à une bonne récolte",
+      "url": "audio/generated/f8fc1e7683e14fb1214ffdd8.wav"
     },
     {
       "text": "Yittu yogonu wa a di, i nta renmunu",
@@ -66756,6 +68322,12 @@
       "url": "audio/generated/38b4a38964769ce805417418.wav"
     },
     {
+      "text": "Yole",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "se noyer",
+      "url": "audio/generated/59fdbc63d7999f12b7687d47.wav"
+    },
+    {
       "text": "yonke",
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "remuer",
@@ -66802,6 +68374,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "tour de rôle, rotation / prendre à tour de rôle / prendre son tour dans la cuisine, faire à tour de rôle",
       "url": "audio/generated/541ceb39cfd294f7df185e82.wav"
+    },
+    {
+      "text": "yoola",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "noyer quelqu’un",
+      "url": "audio/generated/50ce405c8b116aec5284ceb6.wav"
     },
     {
       "text": "yoole",
@@ -66942,6 +68520,12 @@
       "url": "audio/generated/f6ae3ea985e27e479bbce10f.wav"
     },
     {
+      "text": "yungaame",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "hippopotame",
+      "url": "audio/generated/3bdff9b03dd73366ebe19f69.wav"
+    },
+    {
       "text": "yungume",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
@@ -66984,6 +68568,36 @@
       "url": "audio/generated/9993db2902f029b1bef5887a.wav"
     },
     {
+      "text": "yáaxè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "œil",
+      "url": "audio/generated/c93640ac670ad78cc70d055b.wav"
+    },
+    {
+      "text": "yèllê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "œuf",
+      "url": "audio/generated/425c596f8315bbddb13b94f4.wav"
+    },
+    {
+      "text": "yèlínŋè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "oiseau",
+      "url": "audio/generated/d87dcf44badefb56071b21e5.wav"
+    },
+    {
+      "text": "yìntê",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "plume / poil",
+      "url": "audio/generated/cccd1c4a75c9780f1beb3563.wav"
+    },
+    {
+      "text": "yínmè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "tête",
+      "url": "audio/generated/ee6d9b1ca9313dfa6a6f5e28.wav"
+    },
+    {
       "text": "ña",
       "source": "data/reports/arbitrage-manuel-collisions-mots-document-2026-12-18.csv",
       "francais": "",
@@ -67002,6 +68616,12 @@
       "url": "audio/generated/9ce9a4955b1509981e48fe55.wav"
     },
     {
+      "text": "ñaame",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "inondation (variante rapportée)",
+      "url": "audio/generated/307f03a7ea46185db7625414.wav"
+    },
+    {
       "text": "ñaara",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Orateurs",
@@ -67012,6 +68632,24 @@
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "frire ; griller",
       "url": "audio/generated/8b13e218c26d153ebefc5043.wav"
+    },
+    {
+      "text": "ñambi",
+      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
+      "francais": "igname",
+      "url": "audio/generated/433235ceb56cbc49871f2718.wav"
+    },
+    {
+      "text": "Ñange",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "caméléon",
+      "url": "audio/generated/c10f108f94673a9ecb822769.wav"
+    },
+    {
+      "text": "Ñanto",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "scorpion",
+      "url": "audio/generated/8d597f9b1ba4a2cbfb898f64.wav"
     },
     {
       "text": "ñaxamala",
@@ -67038,10 +68676,22 @@
       "url": "audio/generated/fa45920b4bb1af8fa014a12e.wav"
     },
     {
+      "text": "ñeelikó",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "variété de mil",
+      "url": "audio/generated/eff3127ebfff18619d56ec92.wav"
+    },
+    {
       "text": "ñeexe",
       "source": "data/source/definitions-redigees.csv",
       "francais": "poisson",
       "url": "audio/generated/e5fed3e33edc94b6b1f54331.wav"
+    },
+    {
+      "text": "ñelunbe",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "éclair",
+      "url": "audio/generated/2458b9594ad6735402476fd9.wav"
     },
     {
       "text": "ñelunbeye",
@@ -67075,9 +68725,15 @@
     },
     {
       "text": "ñiime",
-      "source": "data/source/definitions-redigees.csv",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "racine",
       "url": "audio/generated/d45afff497127631f6da6eaf.wav"
+    },
+    {
+      "text": "Ñiini-miselle",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "ver de terre",
+      "url": "audio/generated/ff77f445ce2523f6cdb48484.wav"
     },
     {
       "text": "ñiiñanxulle",
@@ -67116,6 +68772,12 @@
       "url": "audio/generated/10e0312891ed60a0b7fcaf10.wav"
     },
     {
+      "text": "ñugu ji",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "eau des Pléiades",
+      "url": "audio/generated/689be6beae0e5b6ae1fe3cae.wav"
+    },
+    {
       "text": "ñunqume",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Chat (variante de muusine)",
@@ -67126,6 +68788,12 @@
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "ride",
       "url": "audio/generated/29664d029ac3e8788c914ab9.wav"
+    },
+    {
+      "text": "ñéxè",
+      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
+      "francais": "poisson",
+      "url": "audio/generated/51270441cd025dc570e0d8b1.wav"
     },
     {
       "text": "ŋ'",
@@ -67444,6 +69112,12 @@
       "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
       "francais": "ouvrir",
       "url": "audio/generated/13216ff9d9e0f1b05904a2a5.wav"
+    },
+    {
+      "text": "ŋàme",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "inondation; crue",
+      "url": "audio/generated/6eb4f63c8ef4dc13d0f5fccc.wav"
     },
     {
       "text": "ɲa",
