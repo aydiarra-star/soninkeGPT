@@ -43,6 +43,11 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       'La forme attestée doit garder le statut référent : ' + form);
   }
 
+  const taxaye = evaluate('lookupTerm("taxaye").exact').filter(entry => entry.soninke === 'taxaye');
+  assert.equal(taxaye.length, 1, 'taxaye doit enrichir son entrée existante sans créer de doublon');
+  assert(/Attestation directe du référent/.test(taxaye[0].source),
+    'La validation directe de taxaye doit être rattachée à l’entrée existante');
+
   const ñambi = evaluate('lookupTerm("ñambi").exact').filter(entry => entry.soninke === 'ñambi');
   assert(ñambi.some(entry => /igname/i.test(entry.francais)), 'ñambi doit garder le sens « igname »');
   assert(ñambi.some(entry => /manioc/i.test(entry.francais)), 'ñambi doit garder séparément le sens « manioc »');
