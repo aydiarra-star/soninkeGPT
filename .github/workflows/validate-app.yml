@@ -73,6 +73,7 @@ on:
       - "tests/ethnobotany-attestation-import.test.cjs"
       - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
       - "tests/research-lexical-register-import.test.cjs"
+      - "tests/central-lexicon-research-integration.test.cjs"
       - "tests/voice.test.cjs"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
@@ -94,6 +95,7 @@ on:
       - "tests/ethnobotany-attestation-import.test.cjs"
       - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
       - "tests/research-lexical-register-import.test.cjs"
+      - "tests/central-lexicon-research-integration.test.cjs"
       - "tests/voice.test.cjs"
       - "data/candidates/lot-l57-l70-2026-12-19.csv"
       - "data/source/variantes-regionales-validees-2026-12-19.csv"
@@ -120,6 +122,7 @@ on:
       - "tests/ethnobotany-attestation-import.test.cjs"
       - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
       - "tests/research-lexical-register-import.test.cjs"
+      - "tests/central-lexicon-research-integration.test.cjs"
       - ".github/workflows/generate-next-100-audios.yml"
       - ".github/workflows/generate-ra-audio-review.yml"
       - "data/source/audio-lot-23-single-audio-queue.csv"
@@ -245,6 +248,7 @@ jobs:
           node --check tests/public-response-privacy.test.cjs
           node --check tests/ethnobotany-attestation-import.test.cjs
           node --check tests/research-lexical-register-import.test.cjs
+          node --check tests/central-lexicon-research-integration.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
       - name: Run linguistic and audio regression tests
@@ -281,6 +285,8 @@ jobs:
         run: node tests/ethnobotany-attestation-import.test.cjs
       - name: Validate searchable regional lexical research register
         run: node tests/research-lexical-register-import.test.cjs
+      - name: Validate full integration into the central lexical register
+        run: node tests/central-lexicon-research-integration.test.cjs
       - name: Validate L57-L70 validated and review-only vocabulary
         run: node tests/l57-l70-import.test.cjs
       - name: Validate December 18 review-only lexical candidates
