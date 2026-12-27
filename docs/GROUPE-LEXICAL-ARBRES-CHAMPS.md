@@ -1233,3 +1233,43 @@ L'article mentionne également les espèces suivantes parmi les légumes-feuille
 - PROTA / Pl@ntUse, notice `Raphionacme brownii` : données comparatives sur l'aire et la consommation du tubercule, sans attribution spécifique au Gajaaga.
 - APS, « Les mares de Bakel, “oasis dormants” en quête de réhabilitation » : contexte écologique local, sans inventaire lexical botanique.
 - Cette section reste documentaire : aucune nouvelle forme n'est ajoutée au lexique actif, au RAG, aux index de production ou aux audios. Les attestations historiques et les données botaniques comparatives ne remplacent pas une validation par des locuteurs de Bakel.
+
+
+## AL — Nénuphars de la vallée du Sénégal et mares de Bakel : comparaison botanique et limites dialectales
+
+### AL1. Deux espèces de nénuphars documentées dans la basse vallée et le delta
+
+- Gueye Fatou Kine, Mbaye Mame Samba, Dieng Birane, Ndour Sanou, Gueye Modou Fall, Gaye Alioune et Noba Kandioura, « Connaissances endogènes sur les espèces du genre Nymphaea dans le delta et la basse vallée du fleuve Sénégal », *International Journal of Current Research*, DOI 10.24941/ijcr.37494.12.2019.
+- L'enquête porte sur 340 personnes dans 17 villages du delta et de la basse vallée du fleuve Sénégal. Les auteurs rapportent deux espèces utilisées : `Nymphaea lotus` et `Nymphaea micrantha`.
+- Les organes cités dans le résumé sont les graines et les bulbes. Les usages sont alimentaires et pharmacopéiques dans les villages enquêtés ; le facteur de consensus des informateurs annoncé est supérieur à 0,90.
+- Les auteurs signalent un recul de ces pratiques, associé notamment à l'insalubrité des lieux de récolte et aux difficultés de récolte et de transformation.
+- **Limite géographique majeure :** l'étude concerne le delta et la basse vallée, et ne documente pas directement les villages du Gajaaga/Bakel. Elle ne permet donc pas de remplacer l'identification prudente `Nymphaea` sp. attachée à `bude` dans Chastanet par `N. lotus` ou `N. micrantha`.
+
+### AL2. Mares de Bakel : lieux et fonctions écologiques attestés
+
+- L'Agence de presse sénégalaise (20 juillet 2026) décrit une quinzaine de mares réparties entre le Goye supérieur et le Goye inférieur, notamment dans les communes de Bakel, Ballou, Gabou, Diawara, Kidira et Moudéry. Elle rapporte leurs fonctions historiques pour la pêche, l'élevage, le maraîchage et l'agriculture de décrue.
+- Le reportage cite notamment les mares de Dar Salam, Lothiandé, Bassam, Mani Diéri, Mani Walo et Bouba. Il décrit leur alimentation par les pluies, les ruissellements et, lors des crues, par le fleuve Sénégal.
+- L'Office des lacs et cours d'eau (OLAC), dans sa fiche de projet de restauration des lacs de Bakel (décembre 2026), décrit le système de Mani, Bassom et Lothiandé, alimenté par le fleuve via le marigot de Wolongui. Les berges étaient utilisées pour l'horticulture de décrue ; les villages de Manael et Tiabou sont mentionnés dans la gestion traditionnelle du système.
+- Ces sources locales établissent les habitats et les activités humaines, mais elles ne donnent pas d'inventaire botanique des plantes aquatiques ni de noms soninkés. Ne pas inventer une correspondance lexicale à partir des seuls noms de mares.
+
+### AL3. Espèces aquatiques à ne pas attribuer automatiquement à Bakel
+
+- Des synthèses générales sur le bassin inférieur du fleuve Sénégal mentionnent des plantes aquatiques ou de zones inondables telles que `Typha domingensis`, `Typha australis`, `Pistia stratiotes` et `Salvinia molesta`. Les sources disponibles ici concernent le bassin inférieur, les distributaires ou les canaux, pas une identification vérifiée dans les mares de Bakel.
+- Ces taxons constituent tout au plus une liste de contrôle pour une future prospection botanique. Aucun nom vernaculaire soninké ne leur est associé dans cette section ; aucune présence à Bakel, comestibilité locale ou utilisation traditionnelle n'est affirmée.
+- Les formations de walo et les cuvettes temporairement inondées sont aussi décrites dans la littérature écologique de la vallée, notamment avec des prairies de `Vetiveria nigritana` et des peuplements de gonakiers. Ces données écologiques ne sont pas des attestations de cueillette alimentaire ni des noms soninkés.
+
+### AL4. Protocole de vérification à Bakel
+
+- Distinguer les plantes réellement aquatiques, les plantes de berge, les herbacées des sols humides et les plantes de la plaine inondable qui ne poussent que pendant la décrue.
+- Pour chaque spécimen, photographier la plante entière, les feuilles, les fleurs/fruits et, si possible, les organes souterrains ; noter le point d'eau, le niveau d'eau, le type de sol et la saison. Faire confirmer l'identification botanique par un botaniste ou un herbier.
+- Recueillir séparément le nom soninké exact, la prononciation, le village et le témoin ; demander si le nom désigne la plante entière, le tubercule, les graines ou une catégorie populaire de plantes.
+- Vérifier spécifiquement si les deux espèces `Nymphaea lotus` et `Nymphaea micrantha` sont présentes dans les mares de Bakel et si les locuteurs les regroupent sous `bude` ou distinguent plusieurs noms.
+- Ne pas confondre les bulbes botaniques du nénuphar, les tubercules de `jannwa` et les tubercules appelés localement « graines » dans le témoignage Diguithié : ce sont trois dossiers descriptifs séparés jusqu'à preuve d'une identité botanique ou lexicale.
+
+### AL5. Références et statut
+
+- Gueye Fatou Kine et al., « Connaissances endogènes sur les espèces du genre Nymphaea dans le delta et la basse vallée du fleuve Sénégal », *International Journal of Current Research*, DOI : https://doi.org/10.24941/ijcr.37494.12.2019 ; page de l'article : https://www.journalcra.com/article/connaissances-endog%C3%A8nes-sur-les-esp%C3%A8ces-du-genre-nymphaeadans-le-delta-et-la-basse-vall%C3%A9e-du?page=1.
+- Agence de presse sénégalaise, « Les mares de Bakel, “oasis dormants” en quête de réhabilitation », 20 juillet 2026 : https://aps.sn/les-mares-de-bakel-oasis-dormants-en-quete-de-rehabilitation/.
+- Office des lacs et cours d'eau, « Projet de restauration des lacs de Bakel », décembre 2026 : https://www.olac.sn/nos-projets/projet-de-restauration-des-lacs-de-bakel.
+- Les sources écologiques générales citées pour les plantes aquatiques du bassin inférieur ne prouvent pas leur présence dans les mares de Bakel.
+- Section documentaire de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios. Les formes lexicales historiques restent inchangées ; aucune nouvelle appellation soninkée n'est créée.
