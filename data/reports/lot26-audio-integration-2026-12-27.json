@@ -13,6 +13,8 @@
   "manifest_entries_updated": 0,
   "pending_entries_removed": 200,
   "sha256_recorded": 200,
-  "publication_status": "prepared_for_pull_request",
-  "validation_scope": "Authenticité de la voix et prononciation uniquement; traductions et entrées lexicales non revalidées."
+  "publication_status": "imported_to_main",
+  "validation_scope": "Authenticité de la voix et prononciation uniquement; traductions et entrées lexicales non revalidées.",
+  "merged_pull_request": 354,
+  "merge_commit_sha": "c436ff4a8fb8cceb761543639ef10199b8950db6"
 }
