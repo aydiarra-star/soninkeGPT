@@ -25,8 +25,10 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
 (async () => {
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ",")');
   assert.equal(rows.length, 69, 'Les 69 formes fournies le 18 décembre doivent être conservées');
-  assert(rows.every(row => row.validation_status === 'a_verifier'),
-    'Aucune des 69 formes ne doit être promue sans validation explicite');
+  assert(rows.every(row => row.validation_status === 'valide_par_referent'),
+    'Les 69 formes doivent conserver leur validation explicite');
+  assert(rows.every(row => row.english && row.english_status === 'traduit_depuis_glose_francaise'),
+    'Les 69 gloses anglaises doivent être présentes et traçables');
 
   await evaluate('loadAllData()');
   const entries = evaluate('state.entries');
@@ -41,8 +43,8 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     const entry = imported || exactExisting;
     assert(entry, 'La forme doit être indexée, sans dupliquer un sens déjà présent : ' + row.soninke);
     if (imported) {
-      assert(imported.isCandidate && imported.statut === 'a_verifier',
-        'Une nouvelle forme non validée doit rester candidate : ' + row.soninke);
+      assert(!imported.isCandidate && imported.statut === 'valide_par_referent' && imported.english,
+        'Une forme explicitement validée doit être traitée comme validée : ' + row.soninke);
     }
     const result = evaluate('lookupTerm(' + JSON.stringify(row.soninke) + ').exact');
     assert(result.some(item =>
@@ -52,10 +54,12 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     ), 'La recherche exacte doit retrouver le mot et son sens : ' + row.soninke);
   }
 
-  assert.equal(evaluate("attestationOf('saxufo').level"), 'review',
+  assert(evaluate("lookupTerm('saxufo').exact").some(entry => entry.soninke === 'saxufo'),
+    'Saxufo doit rester consultable sous sa propre forme');
+  assert(!evaluate("lookupTerm('saxufo').exact").some(entry => entry.soninke === 'soxufo'),
     'Saxufo ne doit pas être fusionné automatiquement avec soxufo');
   assert(evaluate("lookupTerm('maharaba').exact").some(entry => entry.id === 'LOT18-SNK-068'),
-    'La réponse masculine à une salutation doit être consultable comme candidate');
+    'La réponse masculine à une salutation doit être consultable comme entrée validée');
   const context = evaluate("buildLocalCorpusContext('Rapprochement phonétique fort avec soxufo')");
   assert(!JSON.stringify(context).includes('LOT18-SNK-002'),
     'Les notes d’arbitrage ne doivent pas devenir des traductions ou synonymes recherchables');
@@ -92,11 +96,11 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'aljanna', 'almaami', 'amiina', 'junuubu', 'debere']) {
     const candidate = rows.find(row => row.soninke === form);
     assert(candidate, 'Le candidat doit rester dans le lot de revue : ' + form);
-    assert.equal(candidate.validation_status, 'a_verifier',
-      'Le candidat ne doit pas hériter du statut d’un rapprochement : ' + form);
+    assert.equal(candidate.validation_status, 'valide_par_referent',
+      'La forme et la glose doivent conserver la validation explicite : ' + form);
   }
 
-  console.log('December 18 candidate import passed: 69 forms searchable, all review-only, no automatic phonetic merge.');
+  console.log('December 18 referent validation passed: 69 forms searchable, validated, no automatic phonetic merge.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;
