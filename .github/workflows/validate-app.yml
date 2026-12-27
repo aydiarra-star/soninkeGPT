@@ -160,6 +160,7 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "tests/fish-tooxe-referent-validation.test.cjs"
       - "scripts/prepare_english_gloss_queue.py"
       - "tests/test_english_gloss_queue.py"
       - "docs/PIPELINE-TRADUCTIONS-ANGLAISES.md"
@@ -271,6 +272,7 @@ jobs:
           node --check tests/ethnobotany-attestation-import.test.cjs
           node --check tests/research-lexical-register-import.test.cjs
           node --check tests/central-lexicon-research-integration.test.cjs
+          node --check tests/fish-tooxe-referent-validation.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
         run: npm ci
       - name: Run linguistic and audio regression tests
@@ -311,6 +313,8 @@ jobs:
         run: node tests/research-lexical-register-import.test.cjs
       - name: Validate full integration into the central lexical register
         run: node tests/central-lexicon-research-integration.test.cjs
+      - name: Validate fish and Tooxe referent corrections
+        run: node tests/fish-tooxe-referent-validation.test.cjs
       - name: Validate central KANMU-JI integration
         run: python -m unittest tests/test_kanmu_ji_central_integration.py
       - name: Validate T-W English gloss coverage
