@@ -813,5 +813,88 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(!source.includes("if (payload.warning)"),
     "Les avertissements techniques ne doivent plus être ajoutés au texte visible");
 
+
+  // Audit des 250 audios écoutés et explicitement validés le 2026-12-27.
+  // La validation audio ne doit jamais promouvoir les quatre candidats lexicaux externes.
+  function parseDelimitedCsv(input, delimiter) {
+    const rows = [];
+    let row = [], value = "", quoted = false;
+    for (let i = 0; i < input.length; i++) {
+      const ch = input[i];
+      if (quoted) {
+        if (ch === '"' && input[i + 1] === '"') { value += '"'; i++; }
+        else if (ch === '"') quoted = false;
+        else value += ch;
+      } else if (ch === '"') quoted = true;
+      else if (ch === delimiter) { row.push(value); value = ""; }
+      else if (ch === "\\n") { row.push(value.replace(/\\r$/, "")); rows.push(row); row = []; value = ""; }
+      else value += ch;
+    }
+    if (value.length || row.length) { row.push(value); rows.push(row); }
+    return rows;
+  }
+  const reviewedRows = [];
+  for (let lot = 1; lot <= 10; lot++) {
+    const path = `data/candidates/audio-review-lot-${String(lot).padStart(2, "0")}-25.csv`;
+    const parsed = parseDelimitedCsv(fs.readFileSync(path, "utf8"), ";");
+    assert.equal(parsed.length, 26, `${path}: 25 enregistrements attendus`);
+    const header = parsed[0];
+    for (const cells of parsed.slice(1)) {
+      const row = Object.fromEntries(header.map((key, index) => [key, cells[index] || ""]));
+      assert.equal(row.statut_ecoute, "ecoute_confirmee_par_utilisateur", `${row.soninke}: écoute utilisateur manquante`);
+      assert.equal(row.validation_utilisateur, "valide_par_utilisateur", `${row.soninke}: validation utilisateur manquante`);
+      assert(fs.existsSync(row.audio_path), `${row.soninke}: WAV absent (${row.audio_path})`);
+      reviewedRows.push(row);
+    }
+  }
+  assert.equal(reviewedRows.length, 250, "Les dix lots doivent contenir exactement 250 enregistrements");
+  assert.equal(new Set(reviewedRows.map(row => row.soninke.normalize("NFC").toLowerCase())).size, 250,
+    "Les 250 formes doivent être distinctes");
+  assert.equal(new Set(reviewedRows.map(row => row.audio_id)).size, 250,
+    "Les 250 identifiants audio doivent être distincts");
+  assert.equal(new Set(reviewedRows.map(row => row.audio_path)).size, 250,
+    "Les 250 chemins WAV doivent être distincts");
+
+  const voiceMemory = JSON.parse(fs.readFileSync("data/voice-memory.json", "utf8"));
+  const memoryByWord = new Map(voiceMemory.audio.map(item => [item.text.normalize("NFC").toLowerCase(), item]));
+  for (const row of reviewedRows) {
+    const key = row.soninke.normalize("NFC").toLowerCase();
+    const memoryEntry = memoryByWord.get(key);
+    assert(memoryEntry, `${row.soninke}: absent de voice-memory.json`);
+    assert.equal(memoryEntry.kind, "voice_clone_validated", `${row.soninke}: type audio non validé`);
+    assert.equal(memoryEntry.publication_status, "imported_to_main", `${row.soninke}: statut de publication incorrect`);
+    assert.equal(memoryEntry.url, row.audio_path, `${row.soninke}: chemin manifeste/lot différent`);
+    assert.equal(evaluate("findAudioInfo(" + JSON.stringify(row.soninke) + ")?.url || null"), row.audio_path,
+      `${row.soninke}: l'index audio de l'application ne retrouve pas le bon WAV`);
+    const responseForm = "{{pair:" + row.soninke + "|glose de contrôle|mot}}";
+    assert(evaluate("soninkeForms(" + JSON.stringify(responseForm) + ").includes(" + JSON.stringify(row.soninke) + ")"),
+      `${row.soninke}: forme non détectée par la lecture groupée des réponses`);
+  }
+
+  const centralRows = parseDelimitedCsv(fs.readFileSync("data/source/lexique-soninke-fr-base.csv", "utf8"), ";");
+  const centralHeader = centralRows[0];
+  const central = centralRows.slice(1).map(cells => Object.fromEntries(centralHeader.map((key, index) => [key, cells[index] || ""])));
+  const normalize = value => String(value || "").normalize("NFC").trim().toLowerCase();
+  const exactWords = new Set(central.map(entry => normalize(entry.soninke)));
+  const variantWords = new Set(central.flatMap(entry => String(entry.variantes || "").split(/[;,|]/).map(normalize).filter(Boolean)));
+  const exactCount = reviewedRows.filter(row => exactWords.has(normalize(row.soninke))).length;
+  const variantOnly = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && variantWords.has(normalize(row.soninke)));
+  const absentWords = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && !variantWords.has(normalize(row.soninke)));
+  assert.equal(exactCount, 242, "242 formes doivent être des entrées exactes du lexique central");
+  assert.deepEqual(variantOnly.map(row => row.soninke).sort(), ["baaga", "baananbe", "bataaxe", "battamaxe"].sort(),
+    "Les quatre variantes doivent rester reliées à leurs entrées, sans fusion destructive");
+  assert.deepEqual(absentWords.map(row => row.soninke).sort(), ["Ala", "Alikeebu", "Alimaami", "Aliyatiime"].sort(),
+    "Seuls les quatre candidats externes connus doivent rester absents du lexique central");
+
+  const candidateRows = parseDelimitedCsv(fs.readFileSync("data/candidates/external-lexicon-candidates.csv", "utf8"), ",");
+  const candidateHeader = candidateRows[0];
+  const externalCandidates = candidateRows.slice(1).map(cells => Object.fromEntries(candidateHeader.map((key, index) => [key, cells[index] || ""])));
+  for (const word of absentWords) {
+    const candidate = externalCandidates.find(item => normalize(item.soninke) === normalize(word.soninke));
+    assert(candidate, `${word.soninke}: candidat externe non conservé`);
+    assert.equal(candidate.validation_status, "a_verifier", `${word.soninke}: ne pas promouvoir automatiquement un candidat`);
+    assert.equal(candidate.license_status, "rights_to_verify", `${word.soninke}: droits de source à vérifier`);
+  }
+
   console.log(`Authentic voice, linguistic guard & lexicon tests passed (${entries.length} unique entries)`);
 })();
