@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 
 function parseCSV(text, delimiter = ';') {
-  const clean = String(text || '').replace(/^\\uFEFF/, '');
+  const clean = String(text || '').replace(/^\uFEFF/, '');
   const rows = [];
   let row = [], cell = '', quoted = false;
   for (let i = 0; i < clean.length; i++) {
@@ -12,8 +12,8 @@ function parseCSV(text, delimiter = ';') {
       else quoted = !quoted;
     } else if (ch === delimiter && !quoted) {
       row.push(cell); cell = '';
-    } else if ((ch === '\\n' || ch === '\\r') && !quoted) {
-      if (ch === '\\r' && clean[i + 1] === '\\n') i++;
+    } else if ((ch === '\n' || ch === '\r') && !quoted) {
+      if (ch === '\r' && clean[i + 1] === '\n') i++;
       row.push(cell);
       if (row.some(value => value.trim())) rows.push(row);
       row = []; cell = '';
