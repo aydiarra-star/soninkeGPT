@@ -1,5 +1,9 @@
 name: Integrer les 200 audios validés du lot 25
 on:
+  pull_request:
+    paths:
+      - "scripts/integrate_lot25_user_validated.py"
+      - ".github/workflows/integrate-lot25-user-validated.yml"
   push:
     branches: [main]
     paths:
@@ -16,7 +20,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+      - name: Download exact preserved lot-25 artifact (no regeneration)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17913259941/zip" \
+            --output /tmp/lot25-artifact.zip
+          unzip -t /tmp/lot25-artifact.zip >/dev/null
+          test -s /tmp/lot25-artifact.zip
+      - name: Run full non-destructive integration validation in an isolated checkout
+        run: |
+          python -m py_compile scripts/integrate_lot25_user_validated.py
+          python scripts/integrate_lot25_user_validated.py --artifact /tmp/lot25-artifact.zip --repo-root .
+          python - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("data/reports/lot25-integration-report.json").read_text())
+          assert report["integrated_or_already_integrated"] == 200
+          assert report["newly_added"] + report["upgraded_from_unreviewed"] + report["already_present_identically"] == 200
+          assert len(report["files"]) == 200
+          assert len({x["sha256"] for x in report["files"]}) == 200
+          assert report["lexicon_modified"] is False
+          print("Lot 25: 200/200 WAVs technically valid, unique and accounted for.")
+          PY
   integrate:
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
