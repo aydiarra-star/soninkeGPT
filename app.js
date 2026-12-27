@@ -3018,12 +3018,193 @@ function formatRichTermResponse(term, lk, pb, direction) {
   return unknownAnswer(term);
 }
 
+function classifyTemporalQuestion(message) {
+  const text = normalizeWord(String(message || "")).trim();
+  if (!text) return null;
+
+  // Preserve ordinary vocabulary, translation and weather questions.
+  const exclusions = [
+    /\b(traduis|traduire|translate|traduction|comment dire|comment traduire|definition|definis|signifie)\b/u,
+    /\b(meteo|weather|quel temps fait|il fait quel temps|temps qu il fait|prevision meteo)\b/u
+  ];
+  if (exclusions.some((pattern) => pattern.test(text))) return null;
+
+  const intents = [
+    { type: "clock", pattern: /\b(quelle?s? heure|heure actuelle|heure locale|heure exacte|il est quelle heure|donne moi l heure|what time is it|current time|local time|clock)\b/u },
+    { type: "date", pattern: /\b(quelle date|quelle est la date|date du jour|date actuelle|date exacte|on est le combien|what is the date|current date|today s date)\b/u },
+    { type: "weekday", pattern: /\b(quel jour|jour de la semaine|on est quel jour|quel jour sommes nous|what day is it|day of the week)\b/u },
+    { type: "month", pattern: /\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\b/u },
+    { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
+    { type: "season", pattern: /\b(quelle saison|saison actuelle|dans quelle saison|what season is it|current season)\b/u },
+    { type: "relative", pattern: /\b(aujourd(?:'| )hui|aujourdhui|today|maintenant|en ce moment|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow|la veille|le lendemain|prochainement|la semaine prochaine|next week|le mois prochain|next month|l annee prochaine|next year|la semaine derniere|last week|le mois dernier|last month|l annee derniere|last year)\b/u },
+    { type: "period", pattern: /\b(quel moment de la journee|moment de la journee|matin|matinee|morning|midi|noon|apres midi|afternoon|soir|soiree|evening|minuit|midnight|nuit|night|semaine|week end|weekend|trimestre|semestre|saison|season|siecle|century)\b/u }
+  ];
+
+  const matched = intents.filter((item) => item.pattern.test(text)).map((item) => item.type);
+  if (!matched.length) return null;
+
+  // A bare lexical query such as "jour en soninké" is not a request for today's date.
+  const interrogative = /\b(quel|quelle|quels|quelles|combien|quand|what|when|how|donne|indique|sommes nous|est il|is it)\b/u.test(text);
+  const currentAnchor = /\b(aujourd(?:'| )hui|aujourdhui|today|maintenant|right now|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|next|dernier|derniere|last|hier|yesterday|demain|tomorrow)\b/u.test(text);
+  const temporalNoun = /\b(heure|jour|date|mois|annee|semaine|moment|saison|periode|calendrier|time|day|month|year|week|season)\b/u.test(text);
+  const bareRelative = /^(aujourd(?:'| )hui|aujourdhui|today|maintenant|right now|hier|avant hier|yesterday|day before yesterday|demain|apres demain|tomorrow|day after tomorrow)[?.! ]*$/u.test(text);
+  if (!interrogative && !(currentAnchor && temporalNoun) && !bareRelative) return null;
+
+  return [...new Set(matched)];
+}
+
+function isTemporalQuestion(message) {
+  return classifyTemporalQuestion(message) !== null;
+}
+
+function getTemporalFacts(now = new Date()) {
+  const timezone = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "local"; }
+    catch { return "local"; }
+  })();
+  const options = { timeZone: timezone };
+  const formatDate = (date) => new Intl.DateTimeFormat("fr-FR", {
+    ...options, weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+  const shiftDays = (base, amount) => {
+    const date = new Date(base);
+    date.setDate(date.getDate() + amount);
+    return date;
+  };
+  const shiftMonths = (base, amount) => {
+    const date = new Date(base);
+    const day = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + amount);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, lastDay));
+    return date;
+  };
+  const shiftYears = (base, amount) => {
+    const date = new Date(base);
+    const month = date.getMonth();
+    const day = date.getDate();
+    date.setDate(1);
+    date.setFullYear(date.getFullYear() + amount);
+    date.setMonth(month);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, lastDay));
+    return date;
+  };
+  return {
+    iso: now.toISOString(),
+    timezone,
+    date_fr: formatDate(now),
+    weekday_fr: new Intl.DateTimeFormat("fr-FR", { ...options, weekday: "long" }).format(now),
+    day: new Intl.DateTimeFormat("fr-FR", { ...options, day: "numeric" }).format(now),
+    month_fr: new Intl.DateTimeFormat("fr-FR", { ...options, month: "long" }).format(now),
+    year: new Intl.DateTimeFormat("fr-FR", { ...options, year: "numeric" }).format(now),
+    time_fr: new Intl.DateTimeFormat("fr-FR", {
+      ...options, hour: "2-digit", minute: "2-digit"
+    }).format(now),
+    relative_dates: {
+      day_before_yesterday: formatDate(shiftDays(now, -2)),
+      yesterday: formatDate(shiftDays(now, -1)),
+      tomorrow: formatDate(shiftDays(now, 1)),
+      day_after_tomorrow: formatDate(shiftDays(now, 2)),
+      last_week: formatDate(shiftDays(now, -7)),
+      next_week: formatDate(shiftDays(now, 7)),
+      last_month: formatDate(shiftMonths(now, -1)),
+      next_month: formatDate(shiftMonths(now, 1)),
+      last_year: formatDate(shiftYears(now, -1)),
+      next_year: formatDate(shiftYears(now, 1))
+    }
+  };
+}
+
+function temporalLocalFallback(message) {
+  const text = normalizeWord(String(message || ""));
+  const intents = classifyTemporalQuestion(message) || [];
+  const facts = getTemporalFacts();
+  const wantsTime = intents.includes("clock") || /\b(heure|horaire|horloge)\b/u.test(text);
+  const wantsYear = intents.includes("year");
+  const wantsMonth = intents.includes("month");
+  const wantsWeekday = intents.includes("weekday");
+  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd(?:'| )hui|aujourdhui|today)\b/u.test(text);
+  const wantsSeason = intents.includes("season");
+  const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
+  let out = "**Repères temporels exacts**\n";
+  // La date du jour ne doit pas être ajoutée si la question vise une date relative.
+
+  if (wantsWeekday) out += "Jour de la semaine : " + facts.weekday_fr + ".\n";
+  if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\n";
+  if (wantsMonth) out += "Mois actuel : " + facts.month_fr + ".\n";
+  if (wantsYear) out += "Année : " + facts.year + ".\n";
+  if (wantsSeason) out += "Saison : je ne déduis pas une saison locale sans calendrier régional fiable.\n";
+  if (wantsPeriod) out += "Moment de la journée : " + (Number(facts.time_fr.slice(0, 2)) < 12 ? "matin" : Number(facts.time_fr.slice(0, 2)) < 18 ? "après-midi" : "soir") + ".\n";
+
+  const relativeDate = (() => {
+    const shifted = new Date();
+    const relativeRules = [
+      { pattern: /\b(avant hier|day before yesterday)\b/u, days: -2, label: "avant-hier" },
+      { pattern: /\b(hier|veille|yesterday)\b/u, days: -1, label: "hier" },
+      { pattern: /\b(apres demain|day after tomorrow)\b/u, days: 2, label: "après-demain" },
+      { pattern: /\b(demain|lendemain|tomorrow)\b/u, days: 1, label: "demain" },
+      { pattern: /\b(semaine prochaine|next week)\b/u, days: 7, label: "la semaine prochaine" },
+      { pattern: /\b(semaine derniere|last week)\b/u, days: -7, label: "la semaine dernière" }
+    ];
+    for (const rule of relativeRules) {
+      if (rule.pattern.test(text)) {
+        shifted.setDate(shifted.getDate() + rule.days);
+        return { label: rule.label, facts: getTemporalFacts(shifted) };
+      }
+    }
+    const monthRule = /\b(mois prochain|next month|mois dernier|last month)\b/u.exec(text);
+    if (monthRule) {
+      const next = /prochain|next/u.test(monthRule[0]);
+      const originalDay = shifted.getDate();
+      shifted.setDate(1);
+      shifted.setMonth(shifted.getMonth() + (next ? 1 : -1));
+      const lastDay = new Date(shifted.getFullYear(), shifted.getMonth() + 1, 0).getDate();
+      shifted.setDate(Math.min(originalDay, lastDay));
+      return { label: next ? "le mois prochain" : "le mois dernier", facts: getTemporalFacts(shifted) };
+    }
+    const yearRule = /\b(annee prochaine|next year|annee derniere|last year)\b/u.exec(text);
+    if (yearRule) {
+      const next = /prochaine|next/u.test(yearRule[0]);
+      const originalMonth = shifted.getMonth();
+      const originalDay = shifted.getDate();
+      shifted.setDate(1);
+      shifted.setFullYear(shifted.getFullYear() + (next ? 1 : -1));
+      shifted.setMonth(originalMonth);
+      const lastDay = new Date(shifted.getFullYear(), shifted.getMonth() + 1, 0).getDate();
+      shifted.setDate(Math.min(originalDay, lastDay));
+      return { label: next ? "l’année prochaine" : "l’année dernière", facts: getTemporalFacts(shifted) };
+    }
+    return null;
+  })();
+  if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\n";
+  if (wantsDate && !relativeDate) out += "Date locale : " + facts.date_fr + ".\n";
+
+  const lexical = [];
+  if (/\b(aujourd(?:'| )hui|aujourdhui|today)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
+  if (/\b(jour|date|semaine|weekday)\b/u.test(text)) lexical.push(["koota", "jour"]);
+  if (/\b(hier|veille|yesterday)\b/u.test(text)) lexical.push(["daru", "hier"]);
+  if (/\b(demain|lendemain|tomorrow)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
+  if (/\b(matin|matinee)\b/u.test(text)) lexical.push(["suxuba", "matin"]);
+  if (/\b(semaine)\b/u.test(text)) lexical.push(["koye", "semaine"]);
+  if (lexical.length) {
+    out += "\n**Mots soninkés attestés disponibles**\n";
+    for (const [form, meaning] of lexical) out += soninkeBlock(form, meaning, "mot");
+  }
+  out += "\nJe donne les faits calendaires exacts. Pour les exprimer en phrase soninkée, j’utilise uniquement une phrase complète ou une règle grammaticale déjà validée ; je ne transforme pas des mots isolés en phrase.";
+  return out;
+}
+
 function generateResponse(message) {
   const trimmed = String(message || "").trim();
   const lower = trimmed.toLocaleLowerCase("fr");
   const ortho = normalizeSoninkeOrtho(trimmed);
   const direction = detectDirection(trimmed);
   const level = currentLevel();
+
+  // Les questions calendaires utilisent l'horloge locale réelle, jamais une date devinée.
+  if (isTemporalQuestion(trimmed)) return temporalLocalFallback(trimmed);
 
   // 0. Forme explicitement écartée (non soninké) : jamais présentée comme du soninké
   const excludedMatch = [...state.guard].find(
@@ -4312,6 +4493,7 @@ async function generateConversationResponse(message, conversation) {
         response_language: responseLanguage,
         history,
         corpus_context: retrieved.context,
+        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
         web_search: mode === "culture_history"
       })
     });

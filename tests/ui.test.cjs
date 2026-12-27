@@ -238,6 +238,47 @@ const sandbox = {
 };
 vm.createContext(sandbox);
 vm.runInContext(js, sandbox);
+
+// Temporal questions cover broad clock/calendar intents without hijacking lexical or weather queries.
+assert.equal(vm.runInContext("isTemporalQuestion('Quel jour sommes-nous aujourd’hui ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('En quelle année sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle est la date aujourd’hui ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle saison sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel est le jour de la semaine ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il maintenant ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Comment dire jour en soninké ?')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Travail demain')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Je viendrai demain')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Jour aujourd’hui')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('demain')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What time is it now?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What day is it today?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('What month is it?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('tomorrow')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Traduis « je mange le riz chaque jour » en soninké')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Il fait quel temps aujourd’hui ?')", sandbox), false);
+const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-27T15:30:00Z'))", sandbox);
+assert.equal(fixedTemporalFacts.year, '2026');
+assert.ok(fixedTemporalFacts.timezone, 'Le contexte temporel doit déclarer le fuseau local.');
+assert.ok(fixedTemporalFacts.weekday_fr && fixedTemporalFacts.month_fr && fixedTemporalFacts.day);
+assert.equal(fixedTemporalFacts.relative_dates.tomorrow, 'lundi 28 décembre 2026');
+assert.equal(fixedTemporalFacts.relative_dates.yesterday, 'samedi 26 décembre 2026');
+const localTemporalAnswer = vm.runInContext("temporalLocalFallback('Quel jour sommes-nous aujourd’hui ?')", sandbox);
+assert.match(localTemporalAnswer, /Date locale/);
+assert.match(localTemporalAnswer, /lenki/);
+assert.match(localTemporalAnswer, /koota/);
+assert.match(localTemporalAnswer, /règle grammaticale déjà validée/);
+const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure est-il ?')", sandbox);
+assert.match(localClockAnswer, /Heure locale/);
+const tomorrowAnswer = vm.runInContext("temporalLocalFallback('Quelle date sera-t-on demain ?')", sandbox);
+assert.match(tomorrowAnswer, /Date de demain/);
+assert.doesNotMatch(tomorrowAnswer, /Date locale/);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel moment de la journée sommes-nous ?')", sandbox), true);
+assert.doesNotMatch(localClockAnswer, /Mots soninkés attestés disponibles/);
+
+
 vm.runInContext(`
   state.entries = [
     { soninke: 'xari', francais: 'pierre', english: 'good', statut: 'valide_par_referent_linguistique', exemple_original: 'God is good.' },

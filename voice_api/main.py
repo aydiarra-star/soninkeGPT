@@ -81,6 +81,7 @@ class ChatRequest(BaseModel):
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
     corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
+    temporal_context: str = Field(default="", max_length=1200)
     web_search: bool = False
 
 
@@ -328,6 +329,24 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
         )
     else:
         system_prompt += "\n\nLANGUE DE RÉPONSE : réponds en français."
+    temporal_context = request.temporal_context.strip()
+    if temporal_context:
+        system_prompt_temporal = (
+            "\n\nQUESTIONS TEMPORELLES — RÈGLE PRIORITAIRE POUR L’HEURE, LES DATES ET LES PÉRIODES : "
+            "Les données temporelles structurées ci-dessous proviennent de l’horloge locale de l’appareil "
+            "de l’utilisateur. Utilise-les pour répondre exactement aux questions sur l’heure, le moment de la "
+            "journée, le jour de la semaine, la date, le mois, l’année et les repères calendaires associés. Respecte le fuseau horaire indiqué; ne déduis pas "
+            "un autre fuseau et ne calcule pas les dates relatives à partir de tes connaissances : utilise les valeurs fournies dans relative_dates. "
+            "Pour la partie soninkée, cherche d’abord une phrase complète attestée dans le contexte lexical. "
+            "Tu peux donner séparément les mots temporels dont le sens et le statut sont explicitement fournis. "
+            "N’assemble jamais ces mots en phrase et n’invente aucun nom de jour, mois, nombre, particule ou "
+            "construction. Si aucune phrase complète ou règle grammaticale validée ne permet de répondre, "
+            "donne quand même l’information calendaire exacte en français et indique sobrement que la phrase "
+            "soninkée complète doit encore être validée. Ne réponds pas seulement par une liste de mots. Si la question porte sur une saison, une durée, une période historique ou un calendrier régional qui n’est pas contenu dans les faits transmis, signale précisément cette limite au lieu de déduire une réponse."
+            "\nDonnées temporelles locales : " + temporal_context
+        )
+        system_prompt += system_prompt_temporal
+
     if context_block:
         system_prompt += "\n\nContexte linguistique récupéré du corpus local (formes, traductions et statuts de validation) :\n" + context_block
     else:
