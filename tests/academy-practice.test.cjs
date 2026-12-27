@@ -7,6 +7,24 @@ assert.equal(practice.grade("eaux", "eau"), false);
 assert.equal(practice.grade("ŋ", "n"), false,
   "Les lettres soninkées distinctives ne doivent pas être normalisées entre elles");
 
+const choiceQuestions = practice.buildQuestions([
+  { form: "ji", french: "eau" },
+  { form: "daga", french: "aller" },
+  { form: "sire", french: "bon" },
+  { form: "goli", french: "travail" }
+]);
+const tapChoices = practice.buildChoiceOptions(choiceQuestions, choiceQuestions[0], 0, 4);
+assert.equal(tapChoices.length, 4);
+assert.ok(tapChoices.includes("eau"));
+assert.equal(new Set(tapChoices.map(practice.normalize)).size, tapChoices.length,
+  "Les choix tactiles doivent être uniques.");
+assert.deepEqual(practice.buildChoiceOptions(choiceQuestions, {
+  type: "to-french", expected: "introuvable"
+}, 0, 4).includes("introuvable"), true,
+  "La réponse attendue doit toujours rester parmi les choix.");
+assert.deepEqual(practice.buildChoiceOptions([], choiceQuestions[0]), [],
+  "Sans distracteurs attestés, l'interface doit proposer la réponse écrite.");
+
 const questions = practice.buildQuestions([
   { form: "ji", french: "eau" },
   { form: "daga", french: "aller" },
