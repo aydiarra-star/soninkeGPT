@@ -279,6 +279,8 @@ jobs:
           node tests/academy-practice.test.cjs
       - name: Validate owner-approved Soninke reference corpus
         run: python -m unittest tests/test_reference_corpus_2026_12_22.py
+      - name: Validate trees and fields research dossier
+        run: python -m unittest discover -s tests -p "test_arbres_champs_research.py" -v
       - name: Validate referent-confirmed lexical attestations
         run: python -m unittest tests/test_referent_attestations.py
       - name: Validate owner-confirmed lexical reintegration
