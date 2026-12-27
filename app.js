@@ -5392,7 +5392,7 @@ async function loadAllData() {
     const note = String(row.notes || "");
     if (sameSense) {
       sameSense.source = [...new Set([sameSense.source, incomingSource].filter(Boolean))].join(" | ");
-      sameSense.exemple_original = [...new Set([sameSense.exemple_original, note].filter(Boolean))].join("\\n");
+      sameSense.exemple_original = [...new Set([sameSense.exemple_original, note].filter(Boolean))].join("\n");
       if (/^valide_par_referent$/i.test(String(row.statut || ""))) {
         sameSense.statut = "valide_par_referent";
         sameSense.isCandidate = false;
