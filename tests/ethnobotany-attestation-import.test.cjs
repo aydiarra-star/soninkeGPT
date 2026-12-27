@@ -52,9 +52,14 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
       form + ' doit conserver la provenance de l’attestation du référent');
   }
 
-  const gelle = evaluate('lookupTerm("gellé").exact').filter(entry => entry.soninke === 'gellé');
+  const gelle = evaluate('lookupTerm("gelle").exact').filter(entry => entry.soninke === 'gelle');
   assert(gelle.some(entry => /doum/i.test(entry.francais)),
-    'Le sens déjà présent de gellé doit être conservé sans le remplacer par une identification inconnue');
+    'Le sens déjà présent de gelle (sans accent) = doum doit être conservé');
+  const gelleAccent = evaluate('lookupTerm("gellé").exact').filter(entry => entry.soninke === 'gellé');
+  assert(gelleAccent.some(entry => /nom de plante non identifié/i.test(entry.francais)),
+    'gellé doit rester une attestation distincte à clarifier, sans fusion avec gelle');
+  assert(gelleAccent.every(entry => entry.isCandidate === true),
+    'gellé doit rester candidate tant que son identification n’est pas confirmée');
 
   const taxaye = evaluate('lookupTerm("taxaye").exact').filter(entry => entry.soninke === 'taxaye');
   assert.equal(taxaye.length, 1, 'taxaye doit enrichir son entrée existante sans créer de doublon');
