@@ -469,6 +469,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const seenWords = new Map();
   let validatedHomonymEntries = 0;
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
+  // Xoso = « mois, lune » is a separately validated Lot 22 lexical entry;
+  // keep it distinct from the two SIL/IPS verbal homonyms without counting
+  // the source-queue copy as another arbitrated homonym record.
+  const isLot22XosoQueueEntry = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("Xoso")') && /liste-lexicale-validee-2026-10-25\.csv/.test(e.source || "") && /valide_par_referent_linguistique/.test(e.statut || "");
+  const isApprovedHomonymOccurrence = e => isValidatedHomonym(e) || isLot22XosoQueueEntry(e);
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
   const isResearchCandidate = e => evaluate(`state.researchLexicalRecords.some(row => row.soninke === ${JSON.stringify(e.soninke)} && row.source === ${JSON.stringify(e.source)} && row.statut === "a_verifier")`);
@@ -483,7 +488,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchRecord(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchRecord(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
+      assert(isApprovedHomonymOccurrence(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchRecord(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isApprovedHomonymOccurrence(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchRecord(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
