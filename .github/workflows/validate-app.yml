@@ -61,6 +61,8 @@ on:
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
       - "data/source/lexique-soninke-fr-base.csv"
+      - "data/candidates/reconciliation-soninkara-212-2026-12-27.csv"
+      - "tests/test_external_lexicon_159_integration.py"
       - "scripts/prepare_english_gloss_queue.py"
       - "tests/test_english_gloss_queue.py"
       - "docs/PIPELINE-TRADUCTIONS-ANGLAISES.md"
@@ -361,6 +363,8 @@ jobs:
         run: python -m unittest tests/test_lexicon_batch_tw.py
       - name: Validate 800 approved lexical entries and English glosses in lot 27
         run: python -m unittest tests/test_lot27_lexical_integration.py
+      - name: Validate 212 external lexical decisions and 159 central additions
+        run: python -m unittest tests/test_external_lexicon_159_integration.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py
