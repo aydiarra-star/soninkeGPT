@@ -342,7 +342,7 @@
     section.setAttribute("aria-label", "Exercices pratiques de la leçon");
     section.append(element("h5", "", "Entraînement actif"));
     section.append(element("p", "setting-info",
-      "Répondez en touchant une proposition lorsque les choix sont fiables. Lorsqu’une production écrite est nécessaire, vous pouvez saisir votre réponse et la valider."));
+      "Répondez en touchant une proposition lorsque les choix sont fiables. Lorsqu’une production écrite est nécessaire, vous pouvez saisir votre réponse et la valider. Chaque forme non ambiguë retenue pour cette leçon donne lieu à deux exercices."));
     const previous = core.readProgress()[lessonId];
     const history = element("p", "academy-practice-history", previous
       ? `Votre progression : ${previous.attempts} séance(s) · dernier résultat ${previous.lastScore}% · meilleur résultat ${previous.bestScore}%.`
