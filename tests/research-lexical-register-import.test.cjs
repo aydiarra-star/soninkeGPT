@@ -45,8 +45,8 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   ]) {
     assert(evaluate('lookupTerm(' + JSON.stringify(form) + ').exact').length > 0,
       'La forme documentaire doit être consultable : ' + form);
-    assert.equal(evaluate('attestationOf(' + JSON.stringify(form) + ').level'), 'review',
-      'La forme documentaire doit rester au statut de vérification : ' + form);
+    assert(evaluate('state.researchLexicalRecords.some(row => row.soninke === ' + JSON.stringify(form) + ' && row.statut === "a_verifier")'),
+      'La ligne documentaire doit conserver son statut de vérification : ' + form);
   }
 
   assert(evaluate('lookupTerm("xaso").exact').some(entry => entry.soninke === 'xaso'),
