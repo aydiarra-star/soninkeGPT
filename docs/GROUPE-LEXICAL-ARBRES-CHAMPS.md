@@ -1991,3 +1991,20 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - *Contribution à une meilleure connaissance des aliments locaux négligés au Sénégal*, p. 57 : https://www.mcours.net/fra19/fra19rapham1669.pdf
 - PROTA, *Hyphaene thebaica* : https://prota.prota4u.org/protav8.asp?p=Hyphaene+thebaica
 - Ressources forestières du Niger, fiche *Hyphaene thebaica* : https://cgspace.cgiar.org/server/api/core/bitstreams/810ad9e6-d436-4bd8-9b7b-c8586b612496/content
+
+
+### BE10 — Précision directe sur la cuisson du fruit et la consommation de l’intérieur de la graine
+
+- **Forme locale :** gellé.
+- **Espèce :** *Hyphaene thebaica* (palmier doum), identification déjà validée.
+- **Zone :** témoignage de l’utilisateur dans le contexte de Gajaaga/Bakel.
+- **Séquence rapportée :**
+  1. Le fruit est bouilli afin de ramollir la partie que l’on mange.
+  2. Après avoir consommé cette partie, si on le souhaite, on casse la graine/la coque.
+  3. On peut alors manger la partie blanche située à l’intérieur.
+- **Distinction anatomique prudente :** la partie blanche intérieure correspond vraisemblablement à l’amande (albumen/endosperme) contenue dans la coque dure. Cette identification anatomique est une interprétation botanique du témoignage ; conserver les mots descriptifs de l’utilisateur (« le blanc qui est dedans ») comme formulation première.
+- **Correction de la description antérieure :** le témoignage précise désormais que l’ébullition sert à ramollir la partie du fruit consommée, et non simplement à faciliter l’extraction de celle-ci de la coque.
+- **Modes déjà rapportés :** le fruit peut aussi être consommé cru, avec prudence pour les dents.
+- **Limites :** aucune durée de cuisson, aucun degré de maturité, aucune variété, ni fréquence de consommation de la partie blanche n’ont été indiqués. Ne pas les inventer. La consommation de la partie blanche est facultative (« si on veut »), pas systématique.
+- **Statut :** témoignage direct local, à distinguer des usages comparatifs rapportés dans les publications. Ne pas généraliser à toute la population du Gajaaga.
+
