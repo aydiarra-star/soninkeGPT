@@ -30,7 +30,8 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ";")');
   assert.equal(rows.length, 41, 'Le registre doit conserver les 41 attestations directes');
   assert.equal(new Set(rows.map(row => row.candidate_id)).size, rows.length, 'Les identifiants doivent être uniques');
-  assert(rows.every(row => row.statut === 'valide_par_referent'), 'Chaque ligne du lot doit être une attestation directe validée');
+  assert(rows.every(row => ['valide_par_referent', 'a_clarifier'].includes(row.statut)), 'Les attestations confirmées et les formes explicitement à clarifier doivent garder leur statut');
+  assert.equal(rows.filter(row => row.statut === 'a_clarifier').length, 1, 'Une forme ambiguë doit rester à clarifier');
   assert(rows.every(row => row.soninke && row.francais && row.english), 'Chaque forme consultable doit avoir une glose française et anglaise');
 
   await evaluate('loadAllData()');
@@ -42,6 +43,10 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     assert.equal(evaluate('attestationOf(' + JSON.stringify(form) + ').level'), 'referent',
       'La forme attestée doit garder le statut référent : ' + form);
   }
+
+  const gelle = evaluate('lookupTerm("gellé").exact').filter(entry => entry.soninke === 'gellé');
+  assert(gelle.some(entry => /doum/i.test(entry.francais)),
+    'Le sens déjà présent de gellé doit être conservé sans le remplacer par une identification inconnue');
 
   const taxaye = evaluate('lookupTerm("taxaye").exact').filter(entry => entry.soninke === 'taxaye');
   assert.equal(taxaye.length, 1, 'taxaye doit enrichir son entrée existante sans créer de doublon');
