@@ -44,6 +44,15 @@ class ChatEndpointTests(unittest.TestCase):
             "ne prétends pas avoir consulté Internet",
             "botanique",
             "demandes futures",
+            "PROTOCOLE PERMANENT POUR TOUTE NOUVELLE RECHERCHE",
+            "deux sources réellement indépendantes",
+            "exclus les sources sous licence CC BY 4.0",
+            "Une source consultable n'est pas automatiquement réutilisable",
+            "témoignage du référent reste un témoignage local distinct",
+            "nom vernaculaire de l'identification taxonomique",
+            "registre central consultable avec identifiants stables",
+            "un audio validé",
+            "Une recherche n'est annoncée comme terminée qu'après contrôle",
         )
         for mode in ("general", "translation_vocabulary", "culture_history"):
             with self.subTest(mode=mode), patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
