@@ -104,6 +104,8 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertIn("800/800 lignes", text)
         self.assertIn("799 formes distinctes", text)
         self.assertIn("757 gloses anglaises", text)
+        self.assertIn("PR #355 est fusionnée", text)
+        self.assertIn("PR #360 signale 757 gloses anglaises", text)
         self.assertIn("Tinte", text)
         self.assertIn("aucune traduction ne doit être inventée", text)
 
