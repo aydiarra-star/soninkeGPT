@@ -4246,7 +4246,7 @@ function buildTeachingCorpusQuery(conversation, fallbackQuery) {
     .slice(-20)
     .map((item) => String(item.content));
   const historyText = " " + normalizeWord(priorMessages.join(" "))
-    .replace(/[^\\p{L}\\p{N}]+/gu, " ").replace(/\\s+/g, " ").trim() + " ";
+    .replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\s+/g, " ").trim() + " ";
   const approvedStatuses = new Set([
     "valide_par_referent",
     "valide_par_referent_linguistique",
@@ -4254,7 +4254,7 @@ function buildTeachingCorpusQuery(conversation, fallbackQuery) {
     "validation_referent_utilisateur"
   ]);
   const hasAlreadyAppeared = (value) => {
-    const normalized = normalizeWord(value).replace(/[^\\p{L}\\p{N}]+/gu, " ").trim();
+    const normalized = normalizeWord(value).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
     if (!normalized || normalized.length < 3) return true;
     return historyText.includes(" " + normalized + " ");
   };
