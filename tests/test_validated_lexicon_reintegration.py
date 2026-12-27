@@ -57,6 +57,7 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         ):
             self.assertIn(form, text)
         self.assertIn("sans fusionner les deux homonymes", text)
+        self.assertIn("Xoso` = « mois, lune »", text)
         self.assertIn("appât pour pêcher les poissons", text)
 
     def test_repetitive_and_compound_forms_are_kept_without_guessed_meanings(self):
