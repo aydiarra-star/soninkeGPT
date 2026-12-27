@@ -72,6 +72,12 @@ on:
       - "tests/test_tw_english_glosses.py"
       - "tests/test_kanmu_ji_central_integration.py"
       - "tests/test_validated_lexicon_reintegration.py"
+      - "tests/test_lot27_lexical_integration.py"
+      - "data/review/lot27-candidates-800-validation-queue.csv"
+      - "data/source/audio-lot-27-validated-queue.csv"
+      - "data/review/lot27-english-translation-queue.csv"
+      - "data/review/lot27-english-gloss-map.json"
+      - "data/reports/lot27-lexicon-integration-audit.json"
       - "docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md"
       - "tests/research-lexical-register-import.test.cjs"
       - "tests/test_arbres_champs_research.py"
@@ -174,6 +180,12 @@ on:
       - "tests/test_english_gloss_queue.py"
       - "docs/PIPELINE-TRADUCTIONS-ANGLAISES.md"
       - "tests/test_validated_lexicon_reintegration.py"
+      - "tests/test_lot27_lexical_integration.py"
+      - "data/review/lot27-candidates-800-validation-queue.csv"
+      - "data/source/audio-lot-27-validated-queue.csv"
+      - "data/review/lot27-english-translation-queue.csv"
+      - "data/review/lot27-english-gloss-map.json"
+      - "data/reports/lot27-lexicon-integration-audit.json"
       - "app.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
@@ -347,6 +359,8 @@ jobs:
         run: python3 scripts/validate_lexical_quarantine.py
       - name: Validate owner-approved T-W lexicon batch
         run: python -m unittest tests/test_lexicon_batch_tw.py
+      - name: Validate 800 approved lexical entries and English glosses in lot 27
+        run: python -m unittest tests/test_lot27_lexical_integration.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py

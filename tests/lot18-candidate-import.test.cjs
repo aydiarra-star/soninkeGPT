@@ -60,17 +60,17 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(!JSON.stringify(context).includes('LOT18-SNK-002'),
     'Les notes d’arbitrage ne doivent pas devenir des traductions ou synonymes recherchables');
 
-  // Guard the exact current status of active lexical matches: phonetic or semantic
-  // proximity must never silently promote a December 18 review-only candidate.
+  // Guard exact existing statuses; only entries explicitly confirmed in the 800-row lot 27
+  // receive the additional referent-validation marker. Proximity alone never promotes a candidate.
   const expectedCentralStatuses = {
     'SNK-LEX-1867': 'candidat_dictionnaire_a_verifier',
     'SNK-LEX-1868': 'candidat_dictionnaire_a_verifier',
-    'SNK-LEX-3869': 'source_externe_a_verifier',
+    'SNK-LEX-3869': 'source_externe_a_verifier;valide_par_referent',
     'SNK-LEX-4517': 'source_externe_a_verifier',
     'SNK-LEX-1910': 'candidat_dictionnaire_a_verifier',
-    'SNK-LEX-3349': 'source_externe_a_verifier',
-    'SNK-LEX-3401': 'source_externe_a_verifier',
-    'SNK-LEX-3936': 'source_externe_a_verifier',
+    'SNK-LEX-3349': 'source_externe_a_verifier;valide_par_referent',
+    'SNK-LEX-3401': 'source_externe_a_verifier;valide_par_referent',
+    'SNK-LEX-3936': 'source_externe_a_verifier;valide_par_referent',
     'SNK-LEX-4243': 'source_externe_a_verifier',
     'SNK-LEX-4560': 'source_externe_a_verifier',
     'SNK-LEX-5512': 'source_externe_a_verifier',

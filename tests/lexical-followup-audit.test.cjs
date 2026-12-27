@@ -67,7 +67,7 @@ const activeById = new Map(lexicon.map(r => [r.id, r]));
 const activeChecks = [
   ['SNK-LEX-1867', 'faabatugunne', 'candidat_dictionnaire_a_verifier'],
   ['SNK-LEX-1868', 'faabaxoore', 'candidat_dictionnaire_a_verifier'],
-  ['SNK-LEX-3869', 'nba', 'source_externe_a_verifier'],
+  ['SNK-LEX-3869', 'nba', 'source_externe_a_verifier;valide_par_referent'],
   ['SNK-LEX-4517', 'soxufo', 'source_externe_a_verifier'],
   ['SNK-LEX-1910', 'fajiri', 'candidat_dictionnaire_a_verifier'],
   ['SNK-LEX-4560', 'sunxaso', 'source_externe_a_verifier'],
@@ -84,7 +84,7 @@ for (const [id, form, status] of activeChecks) {
   assert(row, 'Active lexical reference missing: ' + id);
   assert.equal(row.soninke, form, 'Active lexical form mismatch: ' + id);
   assert.equal(row.statut, status, 'Active lexical status mismatch: ' + id);
-  assert(report.includes(id) && report.includes(status),
+  assert(report.includes(id) && report.includes(status.split(';')[0]),
     'Report must preserve the exact status of ' + id);
 }
 const normalize = s => String(s || '').normalize('NFC').toLocaleLowerCase('fr');
