@@ -1545,3 +1545,35 @@ Les synthèses consacrées au rônier recensent plusieurs parties consommées, m
 - Stauffer et al. (2021), « The Palm flora of West Africa », *Archives des Sciences*, vol. 72.
 - Chevalier (1930), « Le *Borassus aethiopum* de l'Afrique Occidentale et son utilisation », *Journal d'agriculture traditionnelle et de botanique appliquée*, vol. 10.
 - Kew, Plants of the World Online, fiche *Borassus aethiopum* : synthèse des usages et noms communs, sans attestation d'un nom soninké à Bakel.
+
+
+## AS — Noms régionaux du rônier et contrôle des langues
+
+### AS1. Noms vernaculaires publiés par Kew
+La fiche de *Borassus aethiopum* de Plants of the World Online (Kew) donne les noms communs suivants avec leur attribution linguistique :
+- `duhle` : peul (Fula).
+- `ron` : wolof.
+- `sibo` : mandingue (Mandinka).
+
+Ces trois formes sont utiles pour l'histoire des contacts linguistiques et la comparaison régionale, mais aucune ne constitue une attestation du nom soninké au Gajaaga. Elles ne doivent pas être ajoutées comme synonymes soninkés de `kayé yité`.
+
+### AS2. Autres inventaires multilingues : provenance à conserver
+- Des inventaires de Guinée-Bissau donnent des noms du rônier attribués à plusieurs langues locales (notamment balanta, biafada, bijagó, créole, peul, mandinga, manjaco et pepel). Ces données ne peuvent pas être transférées au soninké sans attribution explicite de langue.
+- Une fiche de semences forestières mentionne `sebe` comme nom bambara, ainsi que des noms mooré, swahili et somali. `sebe` n'est donc pas à enregistrer comme soninké sur la seule base de cette source.
+- Les formes françaises `rônier` et anglaises `ron palm` sont des noms communs internationaux, pas des formes lexicales soninkées.
+
+### AS3. Identification botanique : vigilance entre espèces
+Les publications récentes rappellent que *Borassus akeassii* a été distingué de *Borassus aethiopum* et que les deux espèces ont pu être confondues dans des documents plus anciens. Certains inventaires d'usages regroupent encore les deux espèces sous le nom de *Borassus*. Pour le Gajaaga, conserver l'identification locale fournie `kayé yité` = *Borassus aethiopum* comme donnée de travail attestée par l'utilisateur, mais signaler qu'une confirmation par spécimen botanique serait nécessaire pour une validation taxonomique indépendante.
+
+### AS4. Résultat négatif documenté et protocole
+- Dans les sources comparatives consultées ici, aucun nom soninké distinct du rônier, de son fruit, de sa pulpe, de sa graine ou de sa sève n'a pu être confirmé.
+- Ce résultat signifie « non retrouvé dans ces sources », et non « le soninké ne possède pas de nom ».
+- La recherche doit se poursuivre dans les lexiques soninkés régionaux, les enquêtes orales de Bakel/Gajaaga et les sources anciennes qui donnent explicitement la langue du terme.
+- Conserver les graphies exactes des sources et leurs étiquettes linguistiques ; ne jamais déduire une langue à partir de la seule proximité géographique.
+- Aucune entrée lexicale de production n'est créée ou modifiée par cette section.
+
+### AS5. Références
+- Royal Botanic Gardens, Kew, Plants of the World Online, *Borassus aethiopum* — usages et noms communs attribués (Fula, Wolof, Mandinka).
+- Michon et al. (2018), « Notes on *Borassus aethiopum* Mart., a Multi-Purpose Palm in Togo and Benin », *PALMS*, 62(2), pp. 57–69.
+- « A comprehensive checklist of the wild edible plants of Guinea-Bissau, West Africa » — inventaire comparatif multilingue, non transposable au soninké.
+- Seed Leaflet No. 120 (2007), *Borassus aethiopum Mart.* — noms communs attribués à plusieurs langues africaines, dont le bambara `sebe`.
