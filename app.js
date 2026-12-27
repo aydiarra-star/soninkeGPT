@@ -5384,28 +5384,39 @@ async function loadAllData() {
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
     const key = normalizeLexicalKey(soninke);
+    const existingHeadword = entries.find(entry => normalizeLexicalKey(entry.soninke) === key);
+    const unresolvedCollision = /nom de plante non identifié/i.test(francais) && Boolean(existingHeadword);
     const sameSense = entries.find(entry =>
       normalizeLexicalKey(entry.soninke) === key &&
       normalizeWord(entry.francais) === normalizeWord(francais)
-    ) || entries.find(entry =>
-      // Le lexique de référence contient déjà taxaye = feuilles de baobab moulues ;
-      // l'attestation directe « feuilles de baobab pilées » enrichit cette acception,
-      // sans créer un doublon ni écraser la glose historique.
-      normalizeLexicalKey(soninke) === normalizeLexicalKey("taxaye") &&
-      normalizeLexicalKey(entry.soninke) === key &&
-      /baobab/.test(normalizeWord(entry.francais)) &&
-      /feuilles?/.test(normalizeWord(entry.francais)) &&
-      /baobab/.test(normalizeWord(francais)) &&
-      /feuilles?/.test(normalizeWord(francais))
-    );
+    ) || entries.find(entry => {
+      if (normalizeLexicalKey(entry.soninke) !== key) return false;
+      const existingGloss = normalizeWord(entry.francais);
+      const incomingGloss = normalizeWord(francais);
+      const form = normalizeLexicalKey(soninke);
+      // Ces rapprochements sont sémantiques et documentés, pas phonétiques :
+      // taxaye = feuilles de baobab moulues/pilées ; lenburu = orange ;
+      // mollé = haricot/niébé ; xande = quinquéliba / Combretum micranthum.
+      if (form === "taxaye") return /baobab/.test(existingGloss) && /feuilles?/.test(existingGloss) && /baobab/.test(incomingGloss) && /feuilles?/.test(incomingGloss);
+      if (form === "lenburu") return /orange/.test(existingGloss) && /orange/.test(incomingGloss);
+      if (form === "molle") return /haricot|niebe/.test(existingGloss) && /haricot|niebe/.test(incomingGloss);
+      if (form === "xande") return /quinqueliba|kinkeliba/.test(existingGloss) && /combretum micranthum/.test(incomingGloss);
+      if (unresolvedCollision) return true;
+      return false;
+    });
     const incomingSource = String(row.source || "Attestation directe du référent");
     const note = String(row.notes || "");
     if (sameSense) {
       sameSense.source = [...new Set([sameSense.source, incomingSource].filter(Boolean))].join(" | ");
       sameSense.exemple_original = [...new Set([sameSense.exemple_original, note].filter(Boolean))].join("\n");
-      if (/^valide_par_referent$/i.test(String(row.statut || ""))) {
+      if (!unresolvedCollision && /^valide_par_referent$/i.test(String(row.statut || ""))) {
         sameSense.statut = "valide_par_referent";
         sameSense.isCandidate = false;
+      }
+      if (!unresolvedCollision && normalizeWord(sameSense.francais) !== normalizeWord(francais)) {
+        const synonyms = [...String(sameSense.synonymes_fr || "").split(/[;,|]/), francais]
+          .map(value => String(value || "").trim()).filter(Boolean);
+        sameSense.synonymes_fr = [...new Map(synonyms.map(value => [normalizeWord(value), value])).values()].join("; ");
       }
       if (!sameSense.english && row.english) sameSense.english = row.english;
       continue;
