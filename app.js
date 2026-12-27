@@ -3137,7 +3137,7 @@ function temporalLocalFallback(message) {
     }
     return null;
   })();
-  if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\\n";
+  if (relativeDate) out += "Date de " + relativeDate.label + " : " + relativeDate.facts.date_fr + ".\n";
 
   const lexical = [];
   if (/\b(aujourd hui|aujourdhui)\b/u.test(text) || (wantsDate && !relativeDate)) lexical.push(["lenki", "aujourd’hui"]);
