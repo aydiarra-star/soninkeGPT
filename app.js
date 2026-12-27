@@ -34,7 +34,7 @@ const REVUE_DICT_URL = "data/source/reports/revue-enrichissement-dictionnaire-so
 const RENVOIS_URL = "data/source/reports/controle-renvois-dictionnaire-soninke-2026-10-21.csv";
 
 const GUARD_URL = "data/validation/non-soninke-forms.json";
-const VOICE_MEMORY_URL = "data/voice-memory.json";
+const VOICE_MEMORY_URL = "data/voice-memory.json?v=20261227-audio-recency-1";
 
 const STORAGE_KEY = "soninkegpt_conversations";
 const THEME_KEY = "soninkegpt_theme";
@@ -5013,11 +5013,16 @@ function renderDictResults() {
         if (!query) return true;
         return normalizeWord(item.text).includes(query) || normalizeWord(item.francais || "").includes(query) || String(item.id || "").includes(query);
       })
-      // Afficher d'abord le dernier lot validé, sans masquer les anciens enregistrements.
+      // Les lots validés les plus récents apparaissent en premier. Les dates sont
+      // portées par le manifeste central ; les anciens lots restent accessibles ensuite.
       .sort((a, b) => {
-        const aRecent = String(a.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
-        const bRecent = String(b.url || "").includes("audio/lots/lot-100-2026-10-24/") ? 1 : 0;
-        return bRecent - aRecent || normalizeWord(a.text).localeCompare(normalizeWord(b.text), "fr");
+        const aDate = Date.parse(a.validation_date || a.date_validation_prononciation || "") || 0;
+        const bDate = Date.parse(b.validation_date || b.date_validation_prononciation || "") || 0;
+        if (aDate !== bDate) return bDate - aDate;
+        const aBatch = String(a.validation_batch || "");
+        const bBatch = String(b.validation_batch || "");
+        if (aBatch !== bBatch) return bBatch.localeCompare(aBatch, "fr");
+        return normalizeWord(a.text).localeCompare(normalizeWord(b.text), "fr");
       });
     const matchingAudios = allMatchingAudios.slice(0, dictAudioDisplayLimit);
 
@@ -6088,7 +6093,7 @@ async function loadAllData() {
         if (!item || !item.text || !item.url) continue;
         const key = normalizeAudioKey(item.text);
         const ortho = normalizeSoninkeOrtho(item.text);
-        if (!key || state.audioByWord.has(key)) continue; // conserve toujours l'audio déjà présent
+        if (!key) continue;
         const matchedEntry = entriesByWord.get(key) || null;
         const validatedPronoun = matchedEntry &&
           matchedEntry.categorie === "pronom_personnel" &&
@@ -6098,9 +6103,16 @@ async function loadAllData() {
           francais: validatedPronoun ? matchedEntry.francais : (item.francais || (matchedEntry ? matchedEntry.francais : "")),
           generated: String(item.url).startsWith("audio/generated/"),
         };
-        state.audioByWord.set(key, info);
+        const previous = state.audioByWord.get(key);
+        const incomingDate = Date.parse(info.validation_date || info.date_validation_prononciation || "");
+        const previousDate = Date.parse(previous?.validation_date || previous?.date_validation_prononciation || "");
+        // Le fichier validé le plus récent devient la lecture par défaut, sans supprimer
+        // les anciens enregistrements : chaque URL reste visible dans l'explorateur.
+        if (!previous || (incomingDate && (!previousDate || incomingDate > previousDate))) {
+          state.audioByWord.set(key, info);
+        }
         registerAudioOrtho(ortho, info);
-        state.audioList.push(info);
+        if (!state.audioList.some((audio) => audio.url === info.url)) state.audioList.push(info);
         const stem = key.replace(/-(nde|ye|ŋe)$/, "").split(/\s+/)[0];
         if (stem && stem !== key) {
           if (!state.relatedAudioByStem.has(stem)) state.relatedAudioByStem.set(stem, []);

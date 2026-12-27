@@ -14,7 +14,10 @@ const sandbox = {
   localStorage: { getItem: key => storage.has(key) ? storage.get(key) : null, setItem: (key, value) => storage.set(key, String(value)) },
   fetch: async (url) => {
     try {
-      const txt = fs.readFileSync(url, 'utf8');
+      // Les URLs versionnées par query string désignent le même fichier local
+      // dans ce banc Node que la ressource HTTP côté navigateur.
+      const localPath = String(url).split('?')[0];
+      const txt = fs.readFileSync(localPath, 'utf8');
       return { ok: true, text: async () => txt, json: async () => JSON.parse(txt) };
     } catch {
       return { ok: false, text: async () => '' };
