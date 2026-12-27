@@ -1705,3 +1705,34 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 - Espèce : *Adansonia digitata*, conformément à l'entrée locale déjà validée.
 - À conserver dans le dossier documentaire ethnobotanique ; aucune intégration automatique au lexique actif ou au RAG de production sans le processus de validation prévu.
 
+
+
+## AY — Prélèvement et transformation de l’écorce de kide en corde : précision locale
+
+### AY.1. Témoignage direct — Gajaaga, région de Bakel
+
+L’utilisateur précise la technique locale de fabrication des cordes à partir de l’écorce de `kide` (*Adansonia digitata*, baobab) :
+
+- l’écorce est enlevée sur une branche ;
+- elle est ensuite pliée ou transformée en fil.
+
+Cette description est une attestation directe de l’utilisateur pour le Gajaaga autour de Bakel. Elle doit rester distincte des descriptions botaniques générales de prélèvement d’écorce sur le tronc.
+
+### AY.2. Limites de l’attestation
+
+Ne pas ajouter d’étapes non rapportées : trempage, grattage, séchage, torsion, assemblage de plusieurs brins, diamètre ou longueur de corde. Le témoignage indique « pliée ou transformée en fil » ; la séquence exacte et les gestes intermédiaires restent à préciser auprès d’autres locuteurs ou artisans.
+
+Ne pas attribuer automatiquement ces cordes à la pêche, à l’élevage, à l’agriculture ou à la vannerie : leurs usages particuliers ne sont pas encore documentés dans ce témoignage.
+
+### AY.3. Statut documentaire
+
+- Forme soninkée : `kide`.
+- Identification botanique : *Adansonia digitata*.
+- Partie : écorce de branche.
+- Transformation rapportée : pliage ou transformation en fil.
+- Produit : corde.
+- Aire : Gajaaga, autour de Bakel.
+- Source : témoignage direct de l’utilisateur.
+- Statut : attestation locale confirmée ; détails techniques complémentaires ouverts.
+
+Conserver cette entrée sans la fusionner avec les descriptions générales d’extraction de fibres sur le tronc. Aucune intégration automatique au lexique actif ou au RAG n’est autorisée par cette seule mise à jour documentaire.
