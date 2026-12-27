@@ -45,7 +45,7 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
         self.assertIn("PR #360 signale 800 correspondances exactes forme+glose", self.text)
         self.assertIn("768 statuts à mettre à jour", self.text)
         self.assertIn("758 lignes", self.text)
-        self.assertIn("PR #360 signale 800 correspondances exactes forme+glose", self.text)
+        self.assertIn("data/review/lot27-english-translation-queue.csv", self.text)
         self.assertIn("aucune traduction ne doit être inventée", self.text)
 
     def test_botanical_body_and_hydrology_lists_are_recovered(self):
