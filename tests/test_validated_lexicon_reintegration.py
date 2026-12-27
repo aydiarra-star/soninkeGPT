@@ -74,6 +74,16 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         self.assertNotIn("| morceler |", text)
         self.assertNotIn("| courir très vite", text)
 
+    def test_fishing_terms_and_documentary_fish_names_are_preserved(self):
+        text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
+        for form in ("Crène", "gorin puncce", "dibininoxo", "sawta",
+                     "botoxa", "fanŋe", "xaaru", "bologan xoore",
+                     "balde", "wandoone", "xuude", "bandanŋe"):
+            self.assertIn(form, text)
+        self.assertIn("Heterotis niloticus", text)
+        self.assertIn("Brycinus leuciscus", text)
+        self.assertIn("toponyme rapporté", text)
+
     def test_botanical_body_and_hydrology_lists_are_recovered(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         for form in ("gellé", "khamé", "kide", "nete", "sexenne",
