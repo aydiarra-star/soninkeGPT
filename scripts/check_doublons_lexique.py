@@ -134,7 +134,27 @@ def main(argv: list[str]) -> int:
                     for o in centrales
                 )
             )
-            if not lot_t_w_valide and not integration_documentaire_valide:
+            # Le lot L57–L70 contient des sens homonymes explicitement validés
+            # par le référent. Autoriser uniquement les fiches portant cette
+            # provenance exacte, avec au plus une entrée centrale antérieure,
+            # des gloses françaises toutes distinctes et aucune collision de sens
+            # avec une attestation documentaire conservée.
+            lot_l57_l70 = [
+                o for o in centrales
+                if "Lot lexical L57–L70 fourni par le référent — 2026-12-19" in o["source"]
+            ]
+            anciennes_l57 = [o for o in centrales if o not in lot_l57_l70]
+            gloses_l57 = [glose_cle(o["francais"]) for o in lot_l57_l70]
+            gloses_centrales = [glose_cle(o["francais"]) for o in centrales]
+            l57_l70_homonymes_valides = (
+                bool(lot_l57_l70)
+                and len(anciennes_l57) <= 1
+                and all("valide_par_referent" in o["statut"] for o in lot_l57_l70)
+                and all(gloses_centrales)
+                and len(gloses_centrales) == len(set(gloses_centrales))
+                and not any(glose_cle(o["francais"]) in gloses_l57 for o in recherches)
+            )
+            if not lot_t_w_valide and not integration_documentaire_valide and not l57_l70_homonymes_valides:
                 doublons.append((k, occurrences))          # vraie duplication
         elif len({o["id"] for o in occurrences}) > 1:
             renvois.append((k, occurrences))               # mot en variante ailleurs
