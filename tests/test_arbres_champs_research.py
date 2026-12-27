@@ -20,7 +20,7 @@ class ResearchDocumentTests(unittest.TestCase):
         self.assertEqual(len(headings), len(set(headings)), "Duplicate headings can break navigation")
 
     def test_gelle_local_calendar_is_explicit_and_unextrapolated(self):
-        match = re.search(r"^### BE16[\s\S]*?(?=^### BE17|\\Z)", self.content, flags=re.MULTILINE)
+        match = re.search(r"^### BE16[\s\S]*?(?=^### BE17|\Z)", self.content, flags=re.MULTILINE)
         self.assertIsNotNone(match, "BE16 local gellé testimony is missing")
         section = match.group(0)
         for required in ("\u0060gellé\u0060", "*Hyphaene thebaica*", "Bakel / Gajaaga",
@@ -29,7 +29,7 @@ class ResearchDocumentTests(unittest.TestCase):
             self.assertIn(required, section)
 
     def test_comparative_calendar_is_separate_from_local_testimony(self):
-        match = re.search(r"^### BE15[\s\S]*?(?=^### BE16|\\Z)", self.content, flags=re.MULTILINE)
+        match = re.search(r"^### BE15[\s\S]*?(?=^### BE16|\Z)", self.content, flags=re.MULTILINE)
         self.assertIsNotNone(match, "BE15 comparative calendar is missing")
         section = match.group(0)
         self.assertIn("Niger", section)
