@@ -4,6 +4,20 @@ const assert = require('node:assert/strict');
 
 const csvPath = 'data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv';
 const csv = fs.readFileSync(csvPath, 'utf8');
+const researchProtocol = fs.readFileSync('docs/PROTOCOLE-PERMANENT-RECHERCHE.md', 'utf8');
+for (const rule of [
+  'Exclure les sources sous licence CC BY 4.0',
+  'au moins deux sources indépendantes',
+  'Témoignage direct',
+  "nom vernaculaire et l'identification taxonomique",
+  'registre central',
+  'Les données externes non validées restent',
+  'Ne jamais écraser une entrée validée',
+  'tests automatisés et les contrôles de non-régression'
+]) {
+  assert(researchProtocol.toLocaleLowerCase('fr').includes(rule.toLocaleLowerCase('fr')),
+    'Le protocole général de recherche doit préserver la règle : ' + rule);
+}
 const researchDocument = fs.readFileSync('docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md', 'utf8');
 assert(researchDocument.length > 100000, 'Le dossier arbres/champs doit rester complet');
 const researchHeadings = [...researchDocument.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => match[1]);
@@ -54,6 +68,12 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Les formes documentaires non directement validées doivent rester en révision');
 
   await evaluate('loadAllData()');
+  const researchContext = evaluate('buildLocalCorpusContext("palmier doum")');
+  assert(researchContext.context.includes('LEXIQUE | Soninké: kaye') &&
+    researchContext.context.includes('à vérifier'),
+    'Les recherches conversationnelles doivent retrouver les données documentaires candidates sans les promouvoir.');
+  assert(researchContext.sources.some(source => source.type === 'lexique' && source.status === 'à vérifier'),
+    'Le statut de vérification doit rester attaché aux résultats documentaires transmis au moteur conversationnel.');
   assert.equal(evaluate('state.researchLexicalRecords.length'), rows.length,
     'Toutes les lignes du registre doivent être chargées par SoninkeGPT');
 

@@ -117,6 +117,16 @@ assert(academyPracticeJs.includes("Chaque forme non ambiguë retenue pour cette 
   "Les exercices doivent préciser qu’ils portent sur des formes non ambiguës.");
 assert(js.includes("pendingExactSamples"),
   "Une correspondance d’exemple candidate ne doit pas être présentée comme une traduction exacte confirmée.");
+const teachingRetrieval = js.slice(js.indexOf("function buildTeachingCorpusQuery"), js.indexOf("async function generateConversationResponse"));
+assert(teachingRetrieval.includes("valide_par_referent_linguistique") &&
+  teachingRetrieval.includes("historyText") &&
+  teachingRetrieval.includes("!hasAlreadyAppeared(form)") &&
+  teachingRetrieval.includes("!hasAlreadyAppeared(french)"),
+  "Une nouvelle leçon doit être choisie dans le lexique confirmé en excluant les formes et sens déjà enseignés.");
+assert(js.includes("buildTeachingCorpusQuery(conversation, message)"),
+  "Les demandes d'enseignement doivent utiliser l'historique pour sélectionner un nouveau contenu.");
+assert(!js.includes('const retrievalQuery = teachingRequest ? "Nawari" : message;'),
+  "Le moteur ne doit plus forcer Nawari comme contenu de toutes les leçons.");
 assert(js.includes("Prononciation validée · sens à confirmer"),
   "La validation de la prononciation ne doit pas être confondue avec la validation du sens.");
 assert(dictionaryRenderer.includes('state.documentCollisionRecords') && dictionaryRenderer.includes('Glose actuelle du lexique'),

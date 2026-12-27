@@ -804,8 +804,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "Le livret local ne doit plus déclarer nawaari comme variante de Nawari");
   assert(teachingContext.toLowerCase().includes("merci"),
     "Le corpus doit fournir le sens français associé à Nawari");
-  assert(source.includes('teachingRequest ? "Nawari" : message'),
-    "Une demande ouverte d'enseignement doit lancer la récupération sur la forme Nawari");
+  assert(source.includes("function buildTeachingCorpusQuery(conversation, fallbackQuery)") &&
+    source.includes("buildTeachingCorpusQuery(conversation, message)"),
+    "Une demande ouverte d'enseignement doit choisir un terme confirmé nouveau depuis le lexique et l'historique, sans imposer Nawari");
   assert(!source.includes("if (payload.warning)"),
     "Les avertissements techniques ne doivent plus être ajoutés au texte visible");
 
