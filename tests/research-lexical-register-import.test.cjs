@@ -9,8 +9,11 @@ assert(researchDocument.length > 100000, 'Le dossier arbres/champs doit rester c
 const researchHeadings = [...researchDocument.matchAll(/^#{1,6}\\s+(.+)$/gm)].map(match => match[1]);
 assert(researchHeadings.length > 0, 'Le dossier doit conserver ses titres');
 assert.equal(new Set(researchHeadings).size, researchHeadings.length, 'Les titres Markdown du dossier doivent être uniques');
-const be15 = researchDocument.match(/^### BE15[\\s\\S]*?(?=^### BE16|\\Z)/m)?.[0] || '';
-const be16 = researchDocument.match(/^### BE16[\\s\\S]*$/m)?.[0] || '';
+const be15Start = researchDocument.indexOf('### BE15');
+const be16Start = researchDocument.indexOf('### BE16');
+assert(be15Start >= 0 && be16Start > be15Start, 'Les sections BE15 et BE16 doivent être présentes dans l’ordre');
+const be15 = researchDocument.slice(be15Start, be16Start);
+const be16 = researchDocument.slice(be16Start);
 assert(be15.includes('Niger') && be15.includes('Soudan') && be15.includes('Mali'),
   'Le calendrier comparatif doit conserver les régions de ses sources');
 assert(be16.includes('`gellé`') && be16.includes('*Hyphaene thebaica*') &&
