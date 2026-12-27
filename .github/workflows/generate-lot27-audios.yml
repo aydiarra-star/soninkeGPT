@@ -88,18 +88,16 @@ jobs:
           root=Path(".")
           queue=list(csv.DictReader(Path("data/source/audio-lot-27-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
           memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
-          by_text={item.get("text","").casefold():item for item in memory.get("audio",[])}
           out=Path("review-bundle")
           (out/"audio/generated").mkdir(parents=True,exist_ok=True)
           shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
           shutil.copy2("data/source/audio-lot-27-validated-queue.csv",out/"audio-lot-27-validated-queue.csv")
           copied=set()
-          for row in queue:
-              item=by_text.get(row["soninke"].casefold())
-              if not item or item.get("kind") != "voice_clone_unreviewed":
+          for item in memory.get("audio",[]):
+              if item.get("kind") != "voice_clone_unreviewed" or item.get("generation_queue") != "data/source/audio-lot-27-validated-queue.csv":
                   continue
               src=root/item["url"]
-              if src.is_file() and item.get("generation_queue")=="data/source/audio-lot-27-validated-queue.csv":
+              if src.is_file():
                   dest=out/item["url"]
                   dest.parent.mkdir(parents=True,exist_ok=True)
                   shutil.copy2(src,dest)
