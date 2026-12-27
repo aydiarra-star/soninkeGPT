@@ -66,7 +66,7 @@ class ChatEndpointTests(unittest.TestCase):
                 self.assertIn(rule, prompt)
 
     def test_temporal_context_is_used_for_clock_and_calendar_questions_without_inventing_grammar(self):
-        temporal = '{"iso":"2026-12-27T15:30:00+01:00","timezone":"Europe/Paris","date_fr":"dimanche 27 décembre 2026","time_fr":"15:30","year":"2026"}'
+        temporal = '{"iso":"2026-12-27T15:30:00+01:00","timezone":"Europe/Paris","date_fr":"dimanche 27 décembre 2026","time_fr":"15:30","year":"2026","relative_dates":{"tomorrow":"lundi 28 décembre 2026"}}'
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
             "main.urllib.request.urlopen", return_value=self.groq_response()
         ) as urlopen:
@@ -85,6 +85,7 @@ class ChatEndpointTests(unittest.TestCase):
         self.assertIn("Europe/Paris", prompt)
         self.assertIn("dimanche 27 décembre 2026", prompt)
         self.assertIn("15:30", prompt)
+        self.assertIn("lundi 28 décembre 2026", prompt)
         self.assertIn("jour de la semaine", prompt)
         self.assertIn("calendrier régional", prompt)
         self.assertIn("N’assemble jamais ces mots en phrase", prompt)
