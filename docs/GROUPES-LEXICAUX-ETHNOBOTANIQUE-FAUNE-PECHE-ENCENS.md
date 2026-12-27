@@ -384,3 +384,12 @@ Un registre distinct, `data/candidates/attestations-referent-ethnobotanique-faun
 Les autres formes issues des dictionnaires, enquêtes régionales, témoignages communautaires et identifications botaniques restent dans le dossier documentaire et ne sont pas promues automatiquement dans les réponses de production. Les exemples de phrases et les audios ne sont pas générés par ce dossier.
 
 **Garde-fous :** le lexique canonique, les audios validés et les données/index Supabase ne sont pas modifiés par cet import. Aucun déploiement n'est déclenché. Le test `tests/ethnobotany-attestation-import.test.cjs` vérifie le chargement consultable, les gloses, les sens multiples, les variantes confirmées et les formes proches qui doivent rester distinctes. Toute fusion ultérieure dans le lexique canonique devra être un changement séparé, contrôlé et auditable.
+
+
+## 7. Registre élargi des formes consultables dans SoninkeGPT
+
+Le fichier `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv` ajoute **434 lignes de recherche** couvrant les termes généraux de végétation, arbres, fruits, cultures, champs et outils, faune et anatomie animale, animaux domestiques et sauvages, oiseaux, reptiles, insectes, hydrologie, climat, poissons et pratiques de pêche.
+
+Ces lignes sont chargées par l'application dans l'index de recherche, mais toutes portent le statut `a_verifier`. Cela signifie qu'elles sont consultables pour retrouver les attestations et les sources, mais qu'elles ne sont pas déclarées validées par le référent ni promues comme réponses certaines dans le corpus pédagogique. Les transcriptions tonales, graphies proches, homonymes, sens régionaux et divergences botaniques sont conservés comme des lignes séparées. La provenance indique lorsqu'une forme vient du Kingi, de Mauritanie, d'Orkadiéré/Matam, d'une source générale ou d'un témoignage communautaire.
+
+Les 41 attestations directes du registre initial restent dans leur fichier distinct et gardent leurs statuts propres. Le lexique canonique, les audios et Supabase ne sont pas modifiés. Le nouveau test `tests/research-lexical-register-import.test.cjs` contrôle le chargement du registre élargi et le maintien du statut de révision.
