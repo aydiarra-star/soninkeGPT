@@ -37,12 +37,14 @@ class PeaceCorps124ReconciliationTests(unittest.TestCase):
         self.assertTrue(all("RES-" in r["source"] and "Peace Corps" in r["source"] for r in added))
         self.assertTrue(all(not r["exemple_original"] for r in added))
 
-    def test_16_existing_exact_matches_receive_english_glosses(self):
+    def test_existing_exact_matches_have_english_glosses(self):
         with LEXICON.open(encoding="utf-8", newline="") as f:
             rows = list(csv.DictReader(f, delimiter=";"))
-        ids = {"SNK-LEX-0704", "SNK-LEX-1482", "SNK-LEX-0709", "SNK-LEX-0712", "SNK-LEX-0714", "SNK-LEX-0872", "SNK-LEX-5047", "SNK-LEX-0803", "SNK-LEX-0921", "SNK-LEX-4082", "SNK-LEX-0698", "SNK-LEX-0772", "SNK-LEX-0744", "SNK-LEX-0907", "SNK-LEX-0685", "SNK-LEX-0962"}
         by_id = {r["id"]: r for r in rows}
-        self.assertTrue(all(by_id[i]["english"].strip() for i in ids))
+        audit = [json.loads(line) for line in AUDIT.read_text(encoding="utf-8").splitlines() if line.strip()]
+        exact = [r for r in audit if r["reconciliation_status"] == "exact_form_and_gloss_already_present"]
+        self.assertEqual(len(exact), 35)
+        self.assertTrue(all(by_id[r["lexicon_id"]]["english"].strip() for r in exact))
 
     def test_report_and_rights_caveat_are_explicit(self):
         report = REPORT.read_text(encoding="utf-8")
