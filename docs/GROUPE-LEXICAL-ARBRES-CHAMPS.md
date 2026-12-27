@@ -1093,3 +1093,51 @@ Chastanet rapporte, en s'appuyant notamment sur C. Monteil et J.-H. Saint-Père,
 - Étude sur `Guiera senegalensis` et `Piliostigma reticulatum` au Burkina Faso : bois de feu, cordage, préparation de feuilles et pharmacopée, données burkinabè uniquement.
 - Badji et al., « Ethnobotanical Survey and Quantitative Indices Assessment of Traditional Medicinal Uses of *Stylochaeton hypogaeus* Lepr. in Bignona, Senegal », *European Journal of Medicinal Plants*, vol. 37, no 1, 2026, pp. 107–119 : mention comparative de `Saba senegalensis`, données de Casamance.
 - Aucune nouvelle forme soninkée ni aucun nouvel usage local de Bakel n'est établi par ces sources. Cette section reste un inventaire de pistes comparatives ; aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
+
+
+## AI — Plantes sauvages alimentaires : parties consommées, catégories et techniques de récolte
+
+### AI1. Catégories alimentaires et morphologiques — précisions Gajaaga
+
+- Chastanet distingue quatre catégories de parties végétales consommées :
+  - `dere` : feuilles ; le terme s'étend aussi à la sauce de feuilles, qu'elles soient sauvages ou cultivées.
+  - `yitti renme` ou `renme` : fruits ; sans précision supplémentaire, le terme peut viser la pulpe, `tiye`, ou les graines, `funse`.
+  - `funse` : graines de céréales ou de fruits.
+  - `yelle` : tubercules.
+- Les composés cités dans la source comprennent `jaaji funse` (graines du fonio sauvage), `budi yelle` (tubercules du nénuphar) et `budi funse` (graines du nénuphar). Ces expressions décrivent la partie récoltée et ne doivent pas être confondues avec de nouveaux noms d'espèces.
+- La catégorie des graines inclut fonctionnellement des produits susceptibles d'être réduits en farine. La classification populaire articule donc morphologie et préparation alimentaire, et ne recoupe pas exactement les catégories botaniques.
+- `xabiila` désigne une « famille » ou « branche » et sert aussi à classer les végétaux à différents niveaux ; `xabiilani` est le pluriel cité pour les différentes « sortes » de plantes. La correspondance avec famille, genre, espèce ou variété botanique n'est pas fixe.
+
+### AI2. Variétés populaires de fonio spontané — provenance à préserver
+
+- Pour le Gajaaga, Chastanet donne trois sortes de fonio spontané : `binne`, `dara` et `gajane`.
+- Pour le Gidimaxa et le Xañaaga, la source donne `binne`, `baqqe` et `garaje`.
+- Les trois sortes ont des cycles et caractères morphologiques différents (taille du grain, hauteur de la tige) et mûrissent successivement de juin à septembre. Les deux premières sont davantage consommées ; la troisième mûrit à la période du maïs, plante de soudure, et son nom est moins répandu.
+- Au Xañaaga, la source associe ces sortes à des habitats distincts ; ne pas transférer cette distribution écologique au Gajaaga sans preuve.
+- Ces formes étaient déjà présentes dans le dossier comme formes céréalières ; la présente section précise leur statut : sortes populaires de fonio spontané, et non synonymes automatiques ni espèces botaniques identifiées.
+
+### AI3. Techniques et instruments — compléments de vocabulaire
+
+- `muude` : mesure/contenant de mesure en forme de cône de bois ; Chastanet indique une capacité variable d'environ 2,5 à 4 kg selon la céréale et l'usage. Ce n'est pas un nom de plante.
+- `cabbala` : nom pulaar du panier de récolte du fonio, donné à titre comparatif ; ne pas l'intégrer comme mot soninké.
+- `donpo` : énoncé rythmique répété dans un chant de récolte du nénuphar ; la source lui attribue une fonction de protection rituelle face aux dangers de la mare. À conserver comme élément de chant/contexte rituel, pas comme nom botanique.
+- `solle` : bâton recourbé fabriqué pour l'occasion et utilisé pour faire tomber les fruits du baobab ; la forme et l'usage de l'outil sont documentés, sans créer une entrée de plante.
+- `tontonnwe` : action collective consistant à se réunir à plusieurs pour abattre du bétail, évoquée comme stratégie alimentaire en temps de crise ; ce n'est pas une technique de cueillette végétale.
+- `meyisi` : étudiants/élèves mentionnés dans le contexte de la collecte de ressources pour la famille du marabout ; statut lexical et morphologique à vérifier avant toute normalisation.
+
+### AI4. Vocabulaire de la nourriture et des rapports sociaux — expressions de contexte
+
+- `xote` : « lourd », ce qui tient au corps ; terme employé pour caractériser la nourriture de base qui nourrit et soutient, par contraste avec les aliments d'appoint ou de famine.
+- `yugo n xalle` : « part de l'homme », associée à la fourniture des céréales de base.
+- `yaxare n xalle` : « part de la femme », associée aux condiments et à la sauce ; la source précise que la répartition réelle des tâches est plus complexe.
+- `yaxari n sire` : « bonne épouse », expression évoquée à propos de la gestion et de l'augmentation des réserves alimentaires.
+- `mara n ya`, `yille n ya` et `na ka n marana` : expressions citées autour de l'idée que le grenier ou le mil « fait la loi » dans la maison ; graphies et segmentation reproduites selon le texte source, à vérifier sur fac-similé avant normalisation.
+- Ces expressions éclairent l'organisation symbolique de l'alimentation ; elles ne sont ni des noms de plantes ni des règles sociales universelles ou intemporelles.
+
+### AI5. Statut, limites et source
+
+- Source principale : Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chapitre XI, pp. 254–285 ; catégories des parties végétales et classification populaire, pp. 268–270 ; techniques de récolte et panier à fonio, pp. 270–271.
+- Le travail de terrain a été réalisé entre 1980 et 1986 principalement au Gajaaga, mais inclut également des témoignages du Bundu, du Fuuta Tooro, du Gidimaxa mauritanien et du Xañaaga malien. Les formes explicitement attribuées à ces régions restent séparées.
+- La source précise ne pas proposer un inventaire ethnobotanique exhaustif. Les formes déjà consignées dans le dossier ne sont pas de nouvelles découvertes ; cette section apporte des définitions fonctionnelles et des distinctions de statut.
+- Aucune identification botanique nouvelle n'est déduite des seules catégories de parties végétales ou des expressions de préparation.
+- Section documentaire de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
