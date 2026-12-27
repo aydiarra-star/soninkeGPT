@@ -956,7 +956,6 @@ tinte;Proche, situé près.;redigee_a_valider;
 laate;Éloigné, situé loin.;redigee_a_valider;
 i ni ce;Formule de salutation adressée à une personne dans la source externe Targumi.;a_clarifier;Forme exclue par data/validation/non-soninke-forms.json : salutation bambara (« i ni ce »), non soninké. Équivalent soninké attesté : Xa wouy Diom / an wouydiom.
 olu ni ce;Formule de salutation adressée à plusieurs personnes dans la source externe Targumi.;a_clarifier;Forme exclue par data/validation/non-soninke-forms.json : variante plurielle bambara (« aw ni ce / olu ni ce »), non soninké. Équivalent soninké attesté : Xa wouy Diom.
-i kera di;Formule demandant des nouvelles (« comment vas-tu ? ») dans la source externe Targumi.;a_clarifier;Forme issue de la source externe Targumi (statut source_externe_a_verifier), à vérifier par le référent en regard du soninké attesté an moxo.
 haayi;Oui, d'accord (interjection d'approbation).;redigee_a_valider;
 foyi ma ke;Formule signifiant « pas de problème, il n'y a rien de mal » dans la source externe Targumi.;a_clarifier;Forme issue de la source externe Targumi (statut source_externe_a_verifier), très proche du bambara foyi ma kɛ : appartenance au soninké à trancher par le référent (en regard de toora nta).
 ni barka;Formule de remerciement (« merci ») dans la source externe Targumi.;a_clarifier;Forme exclue par data/validation/non-soninke-forms.json : remerciement bambara/malinké, non soninké. Équivalent soninké attesté : nawari.

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-10-23",
+  "updated": "2026-12-27",
   "purpose": "Formes qui ne doivent jamais être présentées comme du soninké par SoninkeGPT. Le corpus source reste inchangé : cette liste est un garde-fou d'affichage et de génération.",
   "policy": [
     "Une forme listée ici n'est jamais proposée comme traduction soninké, même si elle figure dans une source externe à vérifier.",
@@ -26,12 +26,17 @@
     {
       "form": "i ka kene",
       "reason": "Formule bambara (« comment vas-tu »), parfois confondue avec le soninké dans les ressources en ligne.",
-      "replacement": "i kera di ? / an moxo ?"
+      "replacement": "an moxo"
     },
     {
       "form": "njoxo na",
       "reason": "Formule wolof, sans attestation soninké dans le corpus.",
       "replacement": "Xa wouy Diom / Toora nta"
+    },
+    {
+      "form": "i kera di",
+      "reason": "Forme déclarée non-soninké par le référent linguistique le 2026-12-27. À exclure des réponses, des leçons et du lexique actif.",
+      "replacement": "an moxo"
     }
   ]
 }
