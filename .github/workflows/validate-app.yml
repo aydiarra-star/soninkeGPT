@@ -162,6 +162,8 @@ on:
       - "data/reports/lot24-audio-integration-request.json"
   pull_request:
     paths:
+      - "tests/lexical-followup-audit.test.cjs"
+      - "data/source/reports/suivi-famille-salutations-religion-2026-12-27.md"
       - "data/candidates/attestations-referent-2026-12-24.csv"
       - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
       - "tests/test_referent_attestations.py"
