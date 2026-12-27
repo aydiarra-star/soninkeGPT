@@ -1658,3 +1658,29 @@ Les publications récentes rappellent que *Borassus akeassii* a été distingué
 
 ### AV4. Référence
 - Diakho, Fodé, Ibrahima Oumar Sy et Amadou Thiam (2022), « Résultats préliminaires de l’étude archéologique du paysage de l’une des capitales du Gajaaga (Tuabou) », *Nyame Akuma*, no 97, pp. 49–55, en particulier pp. 53–55. Étude de prospection archéologique du Gajaaga occidental ; résultats préliminaires.
+
+
+## AW. Écorce fibreuse du baobab : ressource attestée entre Bakel et la Falémé, mais nom et usage soninkés à confirmer
+
+### AW1. Donnée botanique et géographique ancienne
+- Kerharo, J. et Adam, J. G. (1964), « Plantes médicinales et toxiques des Peul et des Toucouleur du Sénégal », *Journal d'agriculture tropicale et de botanique appliquée*, vol. 11, nos 10–11, pp. 384–444, notice de *Adansonia digitata*.
+- Les auteurs situent des peuplements de baobabs sur sols compacts, argileux ou marneux, notamment « entre Bakel et la Falémé », où les peuplements sont décrits comme plus clairs.
+- Ils indiquent que le tronc peut être déformé par les prélèvements d'écorce, laquelle fournit des fibres jugées excellentes. C'est une donnée directement pertinente pour la disponibilité régionale d'une matière première fibreuse.
+- Attention à la portée linguistique : l'article porte explicitement sur les plantes des Peul et des Toucouleur. Les noms vernaculaires qu'il donne pour le baobab sont `bai` (Peul) et `bôki` (Peul/Toucouleur selon la notation de l'article) ; ils ne sont pas des noms soninkés et ne doivent pas être importés dans le lexique soninké.
+
+### AW2. Ce que l'on peut conclure — et ce qui reste ouvert
+- *Adansonia digitata* est une ressource végétale fibreuse présente dans le secteur Bakel–Falémé ; l'écorce est une matière première potentielle pour des cordages ou autres objets en fibres.
+- La source de 1964 ne démontre pas que les Soninkés de Bakel prélevaient cette écorce, ni qu'ils fabriquaient avec elle des cordes, des filets ou des paniers. Ne pas convertir la proximité géographique en preuve d'un usage culturel.
+- Le lien entre `kide` (nom soninké déjà validé pour le baobab) et une éventuelle technique locale de cordage doit rester une question d'enquête, non une entrée d'usage confirmée.
+- Questions de terrain : l'écorce était-elle prélevée sur le tronc ou les racines ? Était-elle battue, trempée, séchée, torsadée ou filée ? Servait-elle aux cordes d'attache, aux filets de pêche, aux liens agricoles ou à d'autres objets ? Quels noms soninkés désignent la fibre, le fil, la corde et les opérations ?
+- Une notice environnementale sénégalaise distincte mentionne l'écorce de baobab employée pour des cordes servant à attacher les moutons ; faute de localisation précise au Gajaaga dans l'extrait retrouvé, cette donnée reste comparative et ne confirme pas l'usage à Bakel.
+
+### AW3. Règle de classement
+- Classer la présence régionale de l'espèce et la qualité fibreuse de son écorce comme données botaniques/historiques.
+- Classer l'utilisation soninkée de cette écorce comme « non confirmée » tant qu'une source du Gajaaga ou un témoignage local ne l'établit pas.
+- Conserver les noms peuls/toucouleurs uniquement comme noms attribués à ces langues par la source de 1964.
+- Aucun nouveau lexème soninké, aucune nouvelle espèce et aucun usage local certain ne sont ajoutés au lexique actif.
+
+### AW4. Références
+- Kerharo, J. et Adam, J. G. (1964), « Plantes médicinales et toxiques des Peul et des Toucouleur du Sénégal », *Journal d'agriculture tropicale et de botanique appliquée*, 11(10–11), pp. 384–444, entrée *Adansonia digitata* ; notice bibliographique et texte consultés via Persée.
+- Ministère de l'Environnement et de la Protection de la Nature du Sénégal, inventaire écologique consulté : mention de l'écorce de *Adansonia digitata* comme fibre pour cordes d'attache des moutons ; localisation non établie dans l'extrait, donc donnée comparative seulement.
