@@ -3018,19 +3018,41 @@ function formatRichTermResponse(term, lk, pb, direction) {
   return unknownAnswer(term);
 }
 
-function isTemporalQuestion(message) {
+function classifyTemporalQuestion(message) {
   const text = normalizeWord(String(message || "")).trim();
-  if (!text || /\\b(traduis|traduire|translate|traduction|comment dire|comment traduire|explique|definition|definis|meteo|weather|il fait quel temps|quel temps fait)\\b/u.test(text)) return false;
-  // Do not steal ordinary lexical/grammar queries merely because they contain "jour", "temps", etc.
-  // Match requests for current clock/calendar facts, including short mobile-style fragments.
-  const patterns = [
-    /\\b(quelle?s? heure|il est quelle heure|donne moi l heure|heure actuelle|heure locale|what time is it|current time|local time)\\b/u,
-    /\\b(quel jour|quelle date|date du jour|date actuelle|aujourd hui on est|on est quel jour|what day is it|what is the date|today s date|current date)\\b/u,
-    /\\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\\b/u,
-    /\\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\\b/u,
-    /\\b(aujourd hui|aujourdhui|maintenant|en ce moment)\\b/u
+  if (!text) return null;
+
+  // Preserve ordinary vocabulary, translation and weather questions.
+  const exclusions = [
+    /\b(traduis|traduire|translate|traduction|comment dire|comment traduire|definition|definis|signifie)\b/u,
+    /\b(meteo|weather|quel temps fait|il fait quel temps|temps qu il fait|prevision meteo)\b/u
   ];
-  return patterns.some(pattern => pattern.test(text));
+  if (exclusions.some((pattern) => pattern.test(text))) return null;
+
+  const intents = [
+    { type: "clock", pattern: /\b(quelle?s? heure|heure actuelle|heure locale|heure exacte|il est quelle heure|donne moi l heure|what time is it|current time|local time|clock)\b/u },
+    { type: "date", pattern: /\b(quelle date|date du jour|date actuelle|date exacte|on est le combien|what is the date|current date|today s date)\b/u },
+    { type: "weekday", pattern: /\b(quel jour|jour de la semaine|on est quel jour|quel jour sommes nous|what day is it|day of the week)\b/u },
+    { type: "month", pattern: /\b(quel mois|mois actuel|mois sommes nous|what month is it|current month)\b/u },
+    { type: "year", pattern: /\b(quelle annee|en quelle annee|annee actuelle|annee sommes nous|what year is it|current year)\b/u },
+    { type: "season", pattern: /\b(quelle saison|saison actuelle|dans quelle saison|what season is it|current season)\b/u },
+    { type: "relative", pattern: /\b(aujourd hui|aujourdhui|maintenant|en ce moment|hier|avant hier|demain|apres demain|la veille|le lendemain|prochainement|la semaine prochaine|le mois prochain|l annee prochaine|la semaine derniere|le mois dernier|l annee derniere)\b/u },
+    { type: "period", pattern: /\b(matin|matinee|midi|apres midi|soir|soiree|minuit|nuit|semaine|week end|weekend|trimestre|semestre|saison|siecle)\b/u }
+  ];
+
+  const matched = intents.filter((item) => item.pattern.test(text)).map((item) => item.type);
+  if (!matched.length) return null;
+
+  // A bare lexical query such as "jour en soninké" is not a request for today's date.
+  const interrogative = /\b(quel|quelle|quels|quelles|combien|quand|what|when|how|donne|indique|sommes nous|est il|is it)\b/u.test(text);
+  const currentAnchor = /\b(aujourd hui|aujourdhui|maintenant|actuel|actuelle|actuels|actuelles|en ce moment|prochain|prochaine|dernier|derniere|hier|demain)\b/u.test(text);
+  if (!interrogative && !currentAnchor) return null;
+
+  return [...new Set(matched)];
+}
+
+function isTemporalQuestion(message) {
+  return classifyTemporalQuestion(message) !== null;
 }
 
 function getTemporalFacts(now = new Date()) {
@@ -3038,41 +3060,55 @@ function getTemporalFacts(now = new Date()) {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || "local"; }
     catch { return "local"; }
   })();
+  const options = { timeZone: timezone };
   return {
     iso: now.toISOString(),
     timezone,
     date_fr: new Intl.DateTimeFormat("fr-FR", {
-      weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: timezone
+      ...options, weekday: "long", day: "numeric", month: "long", year: "numeric"
     }).format(now),
+    weekday_fr: new Intl.DateTimeFormat("fr-FR", { ...options, weekday: "long" }).format(now),
+    day: new Intl.DateTimeFormat("fr-FR", { ...options, day: "numeric" }).format(now),
+    month_fr: new Intl.DateTimeFormat("fr-FR", { ...options, month: "long" }).format(now),
+    year: new Intl.DateTimeFormat("fr-FR", { ...options, year: "numeric" }).format(now),
     time_fr: new Intl.DateTimeFormat("fr-FR", {
-      hour: "2-digit", minute: "2-digit", timeZone: timezone
-    }).format(now),
-    year: new Intl.DateTimeFormat("fr-FR", { year: "numeric", timeZone: timezone }).format(now)
+      ...options, hour: "2-digit", minute: "2-digit"
+    }).format(now)
   };
 }
 
 function temporalLocalFallback(message) {
   const text = normalizeWord(String(message || ""));
+  const intents = classifyTemporalQuestion(message) || [];
   const facts = getTemporalFacts();
-  const wantsTime = /\b(heure|heures|horaire|horloge)\b/u.test(text);
-  const wantsYear = /\b(annee|an|annees)\b/u.test(text);
-  const wantsMonth = /\b(mois)\b/u.test(text);
-  const wantsDay = /\b(jour|date|aujourd hui|aujourdhui|hier|demain|semaine)\b/u.test(text);
-  let out = "**Repères temporels actuels**\n";
-  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) out += "Date locale : " + facts.date_fr + ".\n";
+  const wantsTime = intents.includes("clock") || /\b(heure|horaire|horloge)\b/u.test(text);
+  const wantsYear = intents.includes("year");
+  const wantsMonth = intents.includes("month");
+  const wantsWeekday = intents.includes("weekday");
+  const wantsDate = intents.includes("date") || wantsWeekday || /\b(aujourd hui|aujourdhui|hier|demain)\b/u.test(text);
+  const wantsSeason = intents.includes("season");
+  const wantsPeriod = intents.includes("period") || /\b(moment|periode)\b/u.test(text);
+  let out = "**Repères temporels exacts**\n";
+  if (wantsDate) out += "Date locale : " + facts.date_fr + ".\n";
+  if (wantsWeekday) out += "Jour de la semaine : " + facts.weekday_fr + ".\n";
   if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\n";
-  if (wantsMonth) out += "Mois actuel : " + new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: facts.timezone }).format(new Date(facts.iso)) + ".\n";
+  if (wantsMonth) out += "Mois actuel : " + facts.month_fr + ".\n";
   if (wantsYear) out += "Année : " + facts.year + ".\n";
-  out += "\n**Repères soninkés disponibles dans le lexique**\n";
-  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) {
-    out += soninkeBlock("lenki", "aujourd’hui", "mot");
-    out += soninkeBlock("koota", "jour", "mot");
+  if (wantsSeason) out += "Saison : je ne déduis pas une saison locale sans calendrier régional fiable.\n";
+  if (wantsPeriod) out += "Moment de la journée : " + (Number(facts.time_fr.slice(0, 2)) < 12 ? "matin" : Number(facts.time_fr.slice(0, 2)) < 18 ? "après-midi" : "soir") + ".\n";
+
+  const lexical = [];
+  if (/\b(aujourd hui|aujourdhui)\b/u.test(text) || wantsDate) lexical.push(["lenki", "aujourd’hui"]);
+  if (/\b(jour|date|semaine|weekday)\b/u.test(text)) lexical.push(["koota", "jour"]);
+  if (/\b(hier|veille)\b/u.test(text)) lexical.push(["daru", "hier"]);
+  if (/\b(demain|lendemain)\b/u.test(text)) lexical.push(["xunbane", "demain"]);
+  if (/\b(matin|matinee)\b/u.test(text)) lexical.push(["suxuba", "matin"]);
+  if (/\b(semaine)\b/u.test(text)) lexical.push(["koye", "semaine"]);
+  if (lexical.length) {
+    out += "\n**Mots soninkés attestés disponibles**\n";
+    for (const [form, meaning] of lexical) out += soninkeBlock(form, meaning, "mot");
   }
-  if (/\b(hier)\b/u.test(text)) out += soninkeBlock("daru", "hier", "mot");
-  if (/\b(demain)\b/u.test(text)) out += soninkeBlock("xunbane", "demain", "mot");
-  if (/\b(matin)\b/u.test(text)) out += soninkeBlock("suxuba", "matin", "mot");
-  if (/\b(semaine)\b/u.test(text)) out += soninkeBlock("koye", "semaine", "mot");
-  out += "\nJe peux donner la date et l’heure exactes, mais je ne fabrique pas une phrase soninkée : une formulation complète doit être attestée ou validée grammaticalement. Les formes isolées ci-dessus ne sont pas une phrase.";
+  out += "\nJe donne les faits calendaires exacts. Pour les exprimer en phrase soninkée, j’utilise uniquement une phrase complète ou une règle grammaticale déjà validée ; je ne transforme pas des mots isolés en phrase.";
   return out;
 }
 
