@@ -30,8 +30,9 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const rows = evaluate('parseCSV(' + JSON.stringify(csv) + ', ";")');
   assert.equal(rows.length, 41, 'Le registre doit conserver les 41 attestations directes');
   assert.equal(new Set(rows.map(row => row.candidate_id)).size, rows.length, 'Les identifiants doivent être uniques');
-  assert(rows.every(row => ['valide_par_referent', 'a_clarifier'].includes(row.statut)), 'Les attestations confirmées et les formes explicitement à clarifier doivent garder leur statut');
+  assert(rows.every(row => ['valide_par_referent', 'a_clarifier', 'a_verifier'].includes(row.statut)), 'Les attestations confirmées et les formes explicitement à clarifier doivent garder leur statut');
   assert.equal(rows.filter(row => row.statut === 'a_clarifier').length, 1, 'Une forme ambiguë doit rester à clarifier');
+  assert.equal(rows.filter(row => row.statut === 'a_verifier').length, 1, 'Une identification communautaire doit rester à vérifier');
   assert(rows.every(row => row.soninke && row.francais && row.english), 'Chaque forme consultable doit avoir une glose française et anglaise');
 
   await evaluate('loadAllData()');
