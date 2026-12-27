@@ -266,7 +266,7 @@ jobs:
       - name: Ouvrir une PR pour revue des contrôles
         uses: peter-evans/create-pull-request@v7
         with:
-          token: \${{ secrets.GITHUB_TOKEN }}
+          token: ${{ github.token }}
           branch: audio-validation/lot26-200-2026-12-27
           base: main
           delete-branch: false
