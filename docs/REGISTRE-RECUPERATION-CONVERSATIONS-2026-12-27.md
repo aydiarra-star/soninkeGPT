@@ -100,11 +100,12 @@ Les gloses ci-dessous sont celles d'un relevé comparatif antérieur. Elles ne c
 - `Tinte` est confirmé comme forme, mais sa glose française manque ; aucune traduction ne doit être inventée.
 - Registre de décision : `data/review/lot27-candidates-800-validation-queue.csv`.
 - File de travail audio : `data/source/audio-lot-27-validated-queue.csv`.
-- Audit d'intégration lexicale : `data/reports/lot27-lexicon-integration-audit.json`.
+- Audit d'intégration lexicale, dans la branche de la PR #360 (pas encore dans `main`) : `data/reports/lot27-lexicon-integration-audit.json`.
+- File anglaise de la PR #360 : `data/review/lot27-english-translation-queue.csv` (758 lignes : 757 gloses françaises à traduire et une ligne sans glose française, `Tinte`).
 - PR de validation et préparation de la file audio : [#355](https://github.com/aydiarra-star/soninkeGPT/pull/355) — **fusionnée** ; les fichiers de validation et la file de revue audio sont désormais dans `main`.
 - PR de mise à jour des statuts lexicaux : [#360](https://github.com/aydiarra-star/soninkeGPT/pull/360) — **encore ouverte, non fusionnée**.
 
-**État vérifié :** PR #355 est fusionnée. La PR #360 signale 757 gloses anglaises encore à traduire depuis le français et 1 glose française manquante (`Tinte`). Ne pas fusionner la mise à jour des statuts lexicaux du lot 27 avant la couverture anglaise exigée, la vérification des doublons et les tests. Aucun audio du lot 27 n'est validé ni généré dans ce travail : l'écoute explicite reste obligatoire.
+**État vérifié :** PR #355 est fusionnée. La PR #360 signale 800 correspondances exactes forme+glose, 768 statuts à mettre à jour (32 déjà validés), 0 glose anglaise ajoutée depuis la revue existante, 757 gloses anglaises à traduire depuis le français et 1 glose française manquante (`Tinte`). Ne pas fusionner la mise à jour des statuts lexicaux du lot 27 avant la couverture anglaise exigée, la vérification des doublons et les tests. Aucun audio du lot 27 n'est validé ni généré dans ce travail : l'écoute explicite reste obligatoire.
 
 ### 3.2 Lot L57–L70
 
