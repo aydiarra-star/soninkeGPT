@@ -181,6 +181,9 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         homonyms = Path("data/source/lexique-homonymes-valides-2026-10-25.csv").read_text(encoding="utf-8")
         self.assertIn("xoso1 [verbe]: vaincre", homonyms)
         self.assertIn("xoso2 [verbe]: casser, briser, vaincre", homonyms)
+        self.assertIn("xoso3 [nom]: mois, lune", homonyms)
+        self.assertIn("sens casser/briser confirmé par référent", homonyms)
+        self.assertIn("Xoso = « mois, lune » (lot 22)", homonyms)
 
     def test_lot27_800_validated_rows_preserve_799_forms_and_special_cases(self):
         path = Path("data/review/lot27-candidates-800-validation-queue.csv")
@@ -216,6 +219,42 @@ class TestConversationLexicalRecoveryRegistry(unittest.TestCase):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
         self.assertIn("0 formulation soninkée validée", text)
         self.assertIn("prompts français", text)
+
+    def test_direct_user_confirmations_are_integrated_without_merging_homonyms(self):
+        with Path("data/source/lexique-soninke-fr-base.csv").open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle, delimiter=";"))
+        by_id = {row["id"]: row for row in rows}
+
+        expected = {
+            "SNK-RES-0448": ("xude", "ver (sens général)", "worm (general sense)"),
+            "SNK-RES-0449": ("dugunoxo", "ver de terre utilisé comme appât pour pêcher les poissons", "earthworm used as fishing bait"),
+            "SNK-RES-0450": ("bante", "absent", "absent"),
+            "SNK-RES-0451": ("bala", "refuser", "refuse"),
+            "SNK-RES-0452": ("balaaxu", "refus", "refusal"),
+            "SNK-RES-0453": ("Ni xutu jara", "je me venge", "I take revenge; I avenge myself"),
+        }
+        for entry_id, (form, french, english) in expected.items():
+            row = by_id[entry_id]
+            self.assertEqual(row["soninke"], form)
+            self.assertEqual(row["francais"], french)
+            self.assertEqual(row["english"], english)
+            self.assertIn("valide_par_referent", row["statut"])
+
+        self.assertEqual(by_id["SNK-RES-0451"]["variantes"], "bara")
+        self.assertIn("valide_par_referent", by_id["SNK-LEX-0093"]["statut"])
+        self.assertIn("bala", by_id["SNK-LEX-0093"]["variantes"])
+        self.assertIn("valide_par_referent", by_id["SNK-LEX-0459"]["statut"])
+        self.assertEqual(by_id["SNK-LEX-0459"]["english"], "break; snap; shatter")
+
+        bala_senses = [row["francais"] for row in rows if row["soninke"].lower() == "bala"]
+        self.assertTrue(any("être coincé" in sense for sense in bala_senses))
+        self.assertIn("refuser", bala_senses)
+        balaaxu_senses = [row["francais"] for row in rows if row["soninke"].lower() == "balaaxu"]
+        self.assertTrue(any("absence" in sense for sense in balaaxu_senses))
+        self.assertIn("refus", balaaxu_senses)
+        bante_senses = [row["francais"] for row in rows if row["soninke"].lower() == "bante"]
+        self.assertTrue(any("absenter" in sense for sense in bante_senses))
+        self.assertIn("absent", bante_senses)
 
     def test_audio_validation_is_separate_from_lexical_validation(self):
         text = Path("docs/REGISTRE-RECUPERATION-CONVERSATIONS-2026-12-27.md").read_text(encoding="utf-8")
