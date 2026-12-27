@@ -284,7 +284,18 @@
     };
   }
 
-  return { normalize, buildQuestions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, assessmentProgressKey, STORAGE_KEY };
+  function buildChoiceOptions(questions, question, index = 0, size = 4) {
+    const source = Array.isArray(questions) ? questions : [];
+    if (!question || !question.type) return [];
+    const candidates = source
+      .filter(item => item && item.type === question.type)
+      .map(item => item.expected);
+    const unique = [...new Set(candidates.map(value => String(value || "").trim()).filter(Boolean))];
+    if (unique.length < 2) return [];
+    return choiceSet(unique, question.expected, index, size);
+  }
+
+  return { normalize, buildQuestions, buildChoiceOptions, grade, readProgress, recordAssessment, saveProgress, summarizeCurriculumProgress, buildProgressiveAssessments, assessmentProgressKey, STORAGE_KEY };
 });
 
 (function () {
@@ -394,47 +405,73 @@
       else prompt.lang = "snk";
       stage.append(prompt);
 
+      const feedback = element("p", "academy-practice-feedback");
+      feedback.setAttribute("aria-live", "polite");
+      stage.append(feedback);
+
+      const next = element("button", "btn-secondary", "Exercice suivant");
+      next.type = "button";
+      next.disabled = true;
+
+      function validate(value) {
+        if (checked) return;
+        checked = true;
+        attempts += 1;
+        const isCorrect = core.grade(value, question.expected);
+        if (isCorrect) correct += 1;
+        else mistakes.push({ form: question.type === "to-french" ? question.prompt : question.expected,
+          french: question.type === "to-french" ? question.expected : question.prompt });
+        feedback.textContent = isCorrect
+          ? "Bonne réponse."
+          : `Réponse attendue : ${question.expected}`;
+        stage.querySelectorAll(".academy-practice-choices button, .academy-practice-input, .academy-practice-check, .academy-practice-write").forEach(control => {
+          control.disabled = true;
+        });
+        next.disabled = false;
+      }
+
+      const options = core.buildChoiceOptions(sessionQuestions, question, index, 4);
+      if (options.length >= 2) {
+        const choices = element("div", "academy-practice-choices");
+        choices.setAttribute("role", "group");
+        choices.setAttribute("aria-label", "Choisissez votre réponse");
+        options.forEach(option => {
+          const choice = element("button", "btn-secondary", option);
+          choice.type = "button";
+          choice.addEventListener("click", () => validate(option));
+          choices.append(choice);
+        });
+        stage.append(choices);
+      }
+
+      const write = element("button", "btn-secondary academy-practice-write",
+        options.length >= 2 ? "Écrire ma réponse" : "Saisir ma réponse");
+      write.type = "button";
+      stage.append(write);
+      const writing = element("div", "academy-practice-writing");
+      writing.hidden = options.length >= 2;
       const input = element("input", "academy-practice-input");
       input.type = "text";
       input.autocomplete = "off";
       input.spellcheck = false;
       input.setAttribute("aria-label", question.type === "to-french" ? "Votre traduction française" : "Votre réponse en soninké");
       input.lang = question.type === "to-soninke" ? "snk" : "fr";
-      stage.append(input);
-
-      const feedback = element("p", "academy-practice-feedback");
-      feedback.setAttribute("aria-live", "polite");
-      stage.append(feedback);
-
-      const check = element("button", "btn-secondary", "Vérifier");
+      const check = element("button", "btn-secondary academy-practice-check", "Valider ma réponse");
       check.type = "button";
-      stage.append(check);
-      const next = element("button", "btn-secondary", "Exercice suivant");
-      next.type = "button";
-      next.disabled = true;
-      stage.append(next);
-
-      function validate() {
-        if (checked) return;
-        checked = true;
-        attempts += 1;
-        const isCorrect = core.grade(input.value, question.expected);
-        if (isCorrect) correct += 1;
-        else mistakes.push({ form: question.type === "to-french" ? question.prompt : question.expected,
-          french: question.type === "to-french" ? question.expected : question.prompt });
-        input.disabled = true;
-        check.disabled = true;
-        feedback.textContent = isCorrect
-          ? "Bonne réponse."
-          : `Réponse attendue : ${question.expected}`;
-        next.disabled = false;
-      }
-      check.addEventListener("click", validate);
-      input.addEventListener("keydown", event => {
-        if (event.key === "Enter") validate();
+      writing.append(input, check);
+      stage.append(writing);
+      write.hidden = options.length < 2;
+      write.addEventListener("click", () => {
+        writing.hidden = false;
+        write.hidden = true;
+        input.focus();
       });
+      check.addEventListener("click", () => validate(input.value));
+      input.addEventListener("keydown", event => {
+        if (event.key === "Enter") validate(input.value);
+      });
+      stage.append(next);
       next.addEventListener("click", () => { index += 1; renderQuestion(); });
-      input.focus();
     }
 
     start.addEventListener("click", () => {
