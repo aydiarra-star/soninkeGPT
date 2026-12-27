@@ -244,6 +244,12 @@ assert.equal(vm.runInContext("isTemporalQuestion('Quel jour sommes-nous aujourd�
 assert.equal(vm.runInContext("isTemporalQuestion('Quelle heure est-il ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
 assert.equal(vm.runInContext("isTemporalQuestion('En quelle année sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle est la date aujourd’hui ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel mois sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Quelle année sommes-nous ?')", sandbox), true);
+assert.equal(vm.runInContext("isTemporalQuestion('Traduis « je mange le riz chaque jour » en soninké')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Il fait quel temps aujourd’hui ?')", sandbox), false);
+assert.equal(vm.runInContext("isTemporalQuestion('Comment dire jour en soninké ?')", sandbox), false);
 const fixedTemporalFacts = vm.runInContext("getTemporalFacts(new Date('2026-12-27T15:30:00Z'))", sandbox);
 assert.equal(fixedTemporalFacts.year, '2026');
 assert.ok(fixedTemporalFacts.timezone, 'Le contexte temporel doit déclarer le fuseau local.');
