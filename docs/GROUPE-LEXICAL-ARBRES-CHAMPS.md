@@ -1194,3 +1194,42 @@ L'article mentionne également les espèces suivantes parmi les légumes-feuille
 - Les noms scientifiques constituent des pistes d'identification botanique ; aucune nouvelle dénomination soninkée n'est établie par cette publication.
 - Les données nationales agrégées ne doivent pas être présentées comme des attestations villageoises de Bakel.
 - Section de recherche uniquement : aucun ajout au lexique actif, au RAG, aux index de production ou aux audios.
+
+
+## AK — Nénuphars, plantes des mares et tubercules sauvages : distinction des milieux et des usages
+
+### AK1. Nénuphar alimentaire — `bude`
+
+- Chastanet, dans son enquête historique principalement menée au Gooy/Gajaaga entre 1980 et 1986, mentionne `bude` comme nénuphar (`Nymphaea` sp.) parmi les ressources alimentaires de période de pénurie.
+- Les parties récoltées sont précisées dans le chapitre : fruits et tubercules ; la classification populaire des parties végétales mentionne également `budi yelle` (tubercules du nénuphar) et `budi funse` (graines du nénuphar). Conserver ces expressions comme désignations de parties récoltées, et non comme noms d'espèces supplémentaires.
+- La source indique que les tubercules peuvent être bouillis et que les fruits peuvent être transformés en pâte ou en couscous. Elle distingue par ailleurs plusieurs types populaires de nénuphars ; l'identification au seul genre `Nymphaea` ne permet pas de fixer l'espèce botanique exacte.
+- Le billet communautaire Soninkara de 2009 évoque lui aussi la cueillette de plusieurs types de `bude`, mais son lieu et sa variété linguistique ne sont pas suffisamment établis pour en faire une attestation villageoise précise.
+
+### AK2. Tubercule sauvage — `jannwa`
+
+- Chastanet cite `jannwa` comme tubercule sauvage et l'identifie à `Raphionacme brownii` dans son inventaire des aliments de soudure/famine. La forme est conservée exactement ; aucune variante graphique supplémentaire n'est créée.
+- La référence taxonomique Plants of the World Online (Kew) accepte `Raphionacme brownii` et indique une aire native comprenant le Sénégal, le Mali, la Guinée, la Guinée-Bissau et plusieurs autres pays d'Afrique tropicale occidentale. Kew classe l'espèce comme géophyte tubéreuse des milieux tropicaux saisonnièrement secs.
+- Les ressources botaniques consultées décrivent le tubercule comme comestible dans certaines régions de son aire. Une fiche PROTA rapporte qu'il peut être consommé cru ou rôti après retrait de l'enveloppe externe ; cette préparation ne doit pas être attribuée spécifiquement au Gajaaga sans preuve locale.
+- **Précaution écologique :** ne pas ranger automatiquement `jannwa` parmi les plantes aquatiques ou strictement marécageuses. Les données botaniques disponibles indiquent plutôt une plante de savane/biome tropical saisonnièrement sec ; son microhabitat précis au Gajaaga reste à établir.
+
+### AK3. Contexte des mares et plaines inondables de Bakel — données écologiques, pas lexique végétal
+
+- Une dépêche de l'Agence de presse sénégalaise décrit les mares du département de Bakel comme des milieux autrefois liés à la pêche, à l'élevage, au maraîchage et à l'agriculture de décrue ; elles sont alimentées par les pluies, les ruissellements et, en période de crue, par le fleuve Sénégal.
+- Une étude de contexte du bassin du fleuve Sénégal décrit en aval de Bakel un vaste lit majeur inondable, important pour les cultures de décrue, le pâturage, les forêts et les frayères. Ces éléments justifient une enquête ciblée sur les plantes des mares et des terres temporairement inondées, mais ne fournissent aucun nom soninké de plante supplémentaire.
+- Les nénuphars et les tubercules cités par Chastanet restent donc des attestations historiques distinctes des données écologiques générales sur les mares contemporaines de Bakel.
+
+### AK4. Questions d'enquête locale à conserver
+
+- À quels types de `bude` les locuteurs de Bakel donnent-ils ce nom ? Les distinctions portent-elles sur la couleur des graines, la forme des feuilles/fleurs, la profondeur de l'eau ou la saison ?
+- Les expressions `budi yelle` et `budi funse` sont-elles encore connues et prononcées ainsi dans les villages du Gajaaga ?
+- Le tubercule `jannwa` est-il connu à Bakel/Moudéry ? Dans quels sols et habitats est-il récolté, à quelle saison, et quelle préparation locale est réellement pratiquée ?
+- Existe-t-il d'autres plantes comestibles des mares, mares temporaires, bras morts et plaines de décrue ? Pour chaque réponse, noter la graphie exacte, le village, le témoin, la partie consommée, la saison et la préparation.
+- Ne pas confondre les tubercules botaniques avec les « graines » au sens vernaculaire décrit dans le témoignage Diguithié : cette dernière appellation locale désigne des tubercules arrondis récupérés après séchage et brûlage de la plante, et doit rester une fiche ethnobotanique séparée tant que son espèce n'est pas identifiée.
+
+### AK5. Sources et statut
+
+- Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, chapitre XI, notamment pp. 262–263 et 268–270 ; PDF IRD : https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_7/b_fdi_03_05/34407.pdf.
+- Royal Botanic Gardens, Kew, Plants of the World Online, notice `Raphionacme brownii` : https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:100778-1.
+- PROTA / Pl@ntUse, notice `Raphionacme brownii` : données comparatives sur l'aire et la consommation du tubercule, sans attribution spécifique au Gajaaga.
+- APS, « Les mares de Bakel, “oasis dormants” en quête de réhabilitation » : contexte écologique local, sans inventaire lexical botanique.
+- Cette section reste documentaire : aucune nouvelle forme n'est ajoutée au lexique actif, au RAG, aux index de production ou aux audios. Les attestations historiques et les données botaniques comparatives ne remplacent pas une validation par des locuteurs de Bakel.
