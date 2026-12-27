@@ -367,6 +367,8 @@ jobs:
         run: python -m unittest tests/test_external_lexicon_159_integration.py
       - name: Validate 124 Peace Corps reconciliations and 89 attestations
         run: python -m unittest tests/test_peace_corps_124_reconciliation.py
+      - name: Validate 107 public-domain Faidherbe attestations and exclusions
+        run: python -m unittest tests/test_faidherbe_107_reconciliation.py
       - name: Validate audio queue tooling
         run: |
           python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py scripts/integrate_validated_audio_lot.py
