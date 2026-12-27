@@ -81,10 +81,12 @@ class ChatEndpointTests(unittest.TestCase):
             )
         self.assertEqual(response.status_code, 200)
         prompt = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))["messages"][0]["content"]
-        self.assertIn("QUESTIONS SUR L’HEURE ET LE CALENDRIER", prompt)
+        self.assertIn("QUESTIONS TEMPORELLES", prompt)
         self.assertIn("Europe/Paris", prompt)
         self.assertIn("dimanche 27 décembre 2026", prompt)
         self.assertIn("15:30", prompt)
+        self.assertIn("jour de la semaine", prompt)
+        self.assertIn("calendrier régional", prompt)
         self.assertIn("N’assemble jamais ces mots en phrase", prompt)
         self.assertIn("phrase complète attestée", prompt)
 
