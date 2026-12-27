@@ -880,11 +880,11 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const exactCount = reviewedRows.filter(row => exactWords.has(normalize(row.soninke))).length;
   const variantOnly = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && variantWords.has(normalize(row.soninke)));
   const absentWords = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && !variantWords.has(normalize(row.soninke)));
-  assert.equal(exactCount, 242, "242 formes doivent être des entrées exactes du lexique central");
+  assert.equal(exactCount, 243, "243 formes doivent être des entrées exactes du lexique central après intégration de aliyatiime");
   assert.deepEqual(variantOnly.map(row => row.soninke).sort(), ["baaga", "baananbe", "bataaxe", "battamaxe"].sort(),
     "Les quatre variantes doivent rester reliées à leurs entrées, sans fusion destructive");
-  assert.deepEqual(absentWords.map(row => row.soninke).sort(), ["Ala", "Alikeebu", "Alimaami", "Aliyatiime"].sort(),
-    "Seuls les quatre candidats externes connus doivent rester absents du lexique central");
+  assert.deepEqual(absentWords.map(row => row.soninke).sort(), ["Ala", "Alikeebu", "Alimaami"].sort(),
+    "Seuls les trois candidats externes encore absents doivent rester hors du lexique central");
 
   const candidateRows = parseDelimitedCsv(fs.readFileSync("data/candidates/external-lexicon-candidates.csv", "utf8"), ",");
   const candidateHeader = candidateRows[0];
