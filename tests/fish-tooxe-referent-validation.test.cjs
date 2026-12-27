@@ -47,7 +47,8 @@ assert.equal(tooxe[0].statut, 'valide_par_referent_linguistique');
 assert.match(tooxe[0].exemple_original, /tooxinte nia ni/);
 assert.match(tooxe[0].exemple_original, /ça fait mal/);
 assert.match(tooxe[0].definition, /piqûre de l’abeille fait mal/);
-assert.equal(tooxe[0].english, '', 'English gloss must remain pending separate verification');
+assert.equal(tooxe[0].english, 'pain; hurt; to hurt', 'English draft must be derived from the validated French gloss');
+assert.match(tooxe[0].definition, /pending linguistic review/, 'English gloss must remain explicitly pending linguistic review');
 assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe').length, 1, 'Case-only duplicates of tooxe must be consolidated');
 assert.equal(rows.filter(row => row.soninke.toLowerCase() === 'tooxe' && /poisson|poison|venin/i.test(row.francais)).length, 0,
   'No case variant of Tooxe may retain the incorrect fish/poison meanings');
