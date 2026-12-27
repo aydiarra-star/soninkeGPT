@@ -23,6 +23,8 @@ class LexicalRecoveryRegistryTests(unittest.TestCase):
         self.assertIn("xoso1", self.text)
         self.assertIn("xoso2", self.text)
         self.assertIn("sans fusionner les deux homonymes", self.text)
+        self.assertIn("Xoso` = « mois, lune »", self.text)
+        self.assertIn("lot 22", self.text)
 
     def test_repetitive_and_compound_forms_are_preserved_without_guessed_glosses(self):
         for form in ("kutu kutu", "kutukutunde", "kutu-kutu",
