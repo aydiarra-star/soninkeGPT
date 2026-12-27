@@ -3061,19 +3061,57 @@ function getTemporalFacts(now = new Date()) {
     catch { return "local"; }
   })();
   const options = { timeZone: timezone };
+  const formatDate = (date) => new Intl.DateTimeFormat("fr-FR", {
+    ...options, weekday: "long", day: "numeric", month: "long", year: "numeric"
+  }).format(date);
+  const shiftDays = (base, amount) => {
+    const date = new Date(base);
+    date.setDate(date.getDate() + amount);
+    return date;
+  };
+  const shiftMonths = (base, amount) => {
+    const date = new Date(base);
+    const day = date.getDate();
+    date.setDate(1);
+    date.setMonth(date.getMonth() + amount);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, lastDay));
+    return date;
+  };
+  const shiftYears = (base, amount) => {
+    const date = new Date(base);
+    const month = date.getMonth();
+    const day = date.getDate();
+    date.setDate(1);
+    date.setFullYear(date.getFullYear() + amount);
+    date.setMonth(month);
+    const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+    date.setDate(Math.min(day, lastDay));
+    return date;
+  };
   return {
     iso: now.toISOString(),
     timezone,
-    date_fr: new Intl.DateTimeFormat("fr-FR", {
-      ...options, weekday: "long", day: "numeric", month: "long", year: "numeric"
-    }).format(now),
+    date_fr: formatDate(now),
     weekday_fr: new Intl.DateTimeFormat("fr-FR", { ...options, weekday: "long" }).format(now),
     day: new Intl.DateTimeFormat("fr-FR", { ...options, day: "numeric" }).format(now),
     month_fr: new Intl.DateTimeFormat("fr-FR", { ...options, month: "long" }).format(now),
     year: new Intl.DateTimeFormat("fr-FR", { ...options, year: "numeric" }).format(now),
     time_fr: new Intl.DateTimeFormat("fr-FR", {
       ...options, hour: "2-digit", minute: "2-digit"
-    }).format(now)
+    }).format(now),
+    relative_dates: {
+      day_before_yesterday: formatDate(shiftDays(now, -2)),
+      yesterday: formatDate(shiftDays(now, -1)),
+      tomorrow: formatDate(shiftDays(now, 1)),
+      day_after_tomorrow: formatDate(shiftDays(now, 2)),
+      last_week: formatDate(shiftDays(now, -7)),
+      next_week: formatDate(shiftDays(now, 7)),
+      last_month: formatDate(shiftMonths(now, -1)),
+      next_month: formatDate(shiftMonths(now, 1)),
+      last_year: formatDate(shiftYears(now, -1)),
+      next_year: formatDate(shiftYears(now, 1))
+    }
   };
 }
 
