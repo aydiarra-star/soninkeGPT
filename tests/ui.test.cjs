@@ -264,6 +264,8 @@ const localClockAnswer = vm.runInContext("temporalLocalFallback('Quelle heure es
 assert.match(localClockAnswer, /Heure locale/);
 const tomorrowAnswer = vm.runInContext("temporalLocalFallback('Quelle date sera-t-on demain ?')", sandbox);
 assert.match(tomorrowAnswer, /Date de demain/);
+assert.doesNotMatch(tomorrowAnswer, /Date locale/);
+assert.equal(vm.runInContext("isTemporalQuestion('Quel moment de la journée sommes-nous ?')", sandbox), true);
 assert.doesNotMatch(localClockAnswer, /Mots soninkés attestés disponibles/);
 
 
