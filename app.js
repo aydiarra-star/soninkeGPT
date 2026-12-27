@@ -3020,7 +3020,7 @@ function formatRichTermResponse(term, lk, pb, direction) {
 
 function isTemporalQuestion(message) {
   const text = normalizeWord(String(message || ""));
-  return /\\b(heure|heures|quelle heure|horaire|horloge|temps|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\\b/u.test(text);
+  return /\b(heure|heures|quelle heure|horaire|horloge|temps|date|jour|aujourd hui|aujourdhui|hier|demain|semaine|mois|annee|an|calendrier|matin|midi|soir|nuit)\b/u.test(text);
 }
 
 function getTemporalFacts(now = new Date()) {
@@ -3044,25 +3044,24 @@ function getTemporalFacts(now = new Date()) {
 function temporalLocalFallback(message) {
   const text = normalizeWord(String(message || ""));
   const facts = getTemporalFacts();
-  const wantsTime = /\\b(heure|heures|horaire|horloge)\\b/u.test(text);
-  const wantsYear = /\\b(annee|an|annees)\\b/u.test(text);
-  const wantsMonth = /\\b(mois)\\b/u.test(text);
-  const wantsDay = /\\b(jour|date|aujourd hui|aujourdhui|hier|demain|semaine)\\b/u.test(text);
-  let out = "**Repères temporels actuels**\\n";
-  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) out += "Date locale : " + facts.date_fr + ".\\n";
-  if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\\n";
-  if (wantsMonth) out += "Mois actuel : " + new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: facts.timezone }).format(new Date(facts.iso)) + ".\\n";
-  if (wantsYear) out += "Année : " + facts.year + ".\\n";
-  out += "\\n**Repères soninkés disponibles dans le lexique**\\n";
+  const wantsTime = /\b(heure|heures|horaire|horloge)\b/u.test(text);
+  const wantsYear = /\b(annee|an|annees)\b/u.test(text);
+  const wantsMonth = /\b(mois)\b/u.test(text);
+  const wantsDay = /\b(jour|date|aujourd hui|aujourdhui|hier|demain|semaine)\b/u.test(text);
+  let out = "**Repères temporels actuels**\n";
+  if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) out += "Date locale : " + facts.date_fr + ".\n";
+  if (wantsTime) out += "Heure locale : " + facts.time_fr + ".\n";
+  if (wantsMonth) out += "Mois actuel : " + new Intl.DateTimeFormat("fr-FR", { month: "long", timeZone: facts.timezone }).format(new Date(facts.iso)) + ".\n";
+  if (wantsYear) out += "Année : " + facts.year + ".\n";
+  out += "\n**Repères soninkés disponibles dans le lexique**\n";
   if (wantsDay || (!wantsTime && !wantsYear && !wantsMonth)) {
     out += soninkeBlock("lenki", "aujourd’hui", "mot");
     out += soninkeBlock("koota", "jour", "mot");
   }
-  if (/\\b(hier)\\b/u.test(text)) out += soninkeBlock("daru", "hier", "mot");
-  if (/\\b(demain)\\b/u.test(text)) out += soninkeBlock("xunbane", "demain", "mot");
-  if (/\\b(matin)\\b/u.test(text)) out += soninkeBlock("suxuba", "matin", "mot");
-  if (wantsTime) out += soninkeBlock("waxati su", "à tout moment", "expression");
-  out += "\\nJe peux donner la date et l’heure exactes, mais je ne fabrique pas une phrase soninkée : une formulation complète doit être attestée ou validée grammaticalement. Les formes isolées ci-dessus ne sont pas une phrase.";
+  if (/\b(hier)\b/u.test(text)) out += soninkeBlock("daru", "hier", "mot");
+  if (/\b(demain)\b/u.test(text)) out += soninkeBlock("xunbane", "demain", "mot");
+  if (/\b(matin)\b/u.test(text)) out += soninkeBlock("suxuba", "matin", "mot");
+  out += "\nJe peux donner la date et l’heure exactes, mais je ne fabrique pas une phrase soninkée : une formulation complète doit être attestée ou validée grammaticalement. Les formes isolées ci-dessus ne sont pas une phrase.";
   return out;
 }
 
