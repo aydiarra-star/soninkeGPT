@@ -150,6 +150,21 @@ La validation porte sur le sens « poisson », pas sur une synonymie, une varié
 - `dolla` : candidat documentaire à vérifier, non promu.
 - `tooxe` n'appartient pas au champ « poisson » : sens « mal / douleur / faire mal ».
 
+### Autres termes de pêche et formes aquatiques — attestations documentaires à vérifier
+
+- `Crène` — nylon de pêche.
+- `gorin puncce` — hameçon.
+- `dibininoxo` — ver de terre / appât ; garder cette forme documentaire séparée de `dugunoxo`, dont la définition utilisateur est précise.
+- `sawta` — herminette utilisée pour déterrer les vers.
+- `botoxa` — boue de berge.
+- `fanŋe` — fleuve ; `xaaru` — mares et marigots.
+- `bologan xoore` — débarcadère de Bakel ; c'est un toponyme rapporté, pas un nom commun.
+- `balde` — nom de poisson documentaire associé à *Heterotis niloticus*.
+- `wandoone` — nom de poisson documentaire associé à *Brycinus leuciscus*.
+- `xuude` — chenille / ver dans une source documentaire ; `bandanŋe` — gros ver / chenille. Conserver ces formes séparément de `xude` et `dugunoxo`.
+
+**Homonymes et gloses concurrentes à conserver :** `bakkata` est également attesté pour colombe / variété de tourterelle ; `boona` a une glose documentaire « poisson avec mamelles » et une autre « mollet ». Ces sens non aquatiques restent des fiches distinctes à examiner, sans écraser le sens de poisson validé. `dolla` reste un candidat documentaire décrit comme un poisson d'environ 20 cm, blanc/noir, de faible valeur commerciale ; ne pas le promouvoir sans confirmation.
+
 Référence de contrôle : PR #339 fusionnée ; test `tests/fish-tooxe-referent-validation.test.cjs`.
 
 ## 5. Végétation, agriculture, faune, climat, hydrologie et ethnobotanique
