@@ -5,9 +5,9 @@ from pathlib import Path
 CANDIDATES = Path("data/candidates/quarantaine-import-document-2026-12-18.csv")
 LEXICON = Path("data/source/lexique-soninke-fr-base.csv")
 EXPECTED = 485
-# Tinte's unglossed lot-27 row is kept outside the active lexicon; the four
-# lot-27 confirmations that overlap this older documentary quarantine do not
-# promote any of its 485 candidate records.
+# Tinte's lot-27 row without a French gloss is kept outside the active lexicon.
+# The quarantine file itself remains unchanged and all 485 documentary candidates
+# stay review-only; only the active-ID collision count is recalculated.
 EXPECTED_COLLISIONS = 133
 EXPECTED_FREE = 352
 
