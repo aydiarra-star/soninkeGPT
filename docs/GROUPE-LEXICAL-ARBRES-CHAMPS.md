@@ -1325,11 +1325,11 @@ Pour chaque plante observée, consigner séparément : forme soninkée exacte ; 
 
 ### AN1. Habitat des stations de fonio sauvage
 
-Monique Chastanet décrit le fonio sauvage sous la forme soninkée `jaaje` et refuse de fixer une espèce botanique unique : elle note seulement *Panicum* sp., en précisant que `jaaje` peut désigner plusieurs espèces ou même d'autres graminées sauvages. Les stations de reproduction annuelle sont nommées `jaaji n daare` au Gajaaga ; la forme `jaaji n dewure` est rapportée au Gidimaxa. Les habitats cités sont les cuvettes de waalo, les bas-fonds de jeeri, les sols argileux ou argilo-sableux et les zones laissées incultes parce qu'elles sont trop boueuses pendant l'hivernage. Ne pas confondre cette description du Gajaaga avec le terme propre au Gidimaxa.
+Monique Chastanet décrit le fonio sauvage sous la forme soninkée `jaaje` et refuse de fixer une espèce botanique unique : elle note seulement *Panicum* sp., en précisant que `jaaje` peut désigner plusieurs espèces ou même d'autres graminées sauvages. Les stations de reproduction annuelle sont nommées `jaaji n duare` au Gajaaga ; la forme `jaaji n dewure` est rapportée au Gidimaxa. Les habitats cités sont les cuvettes de waalo, les bas-fonds de jeeri, les sols argileux ou argilo-sableux et les zones laissées incultes parce qu'elles sont trop boueuses pendant l'hivernage. Ne pas confondre cette description du Gajaaga avec le terme propre au Gidimaxa.
 
 ### AN2. Repérage par le ver : `xina` et `Xina n Sanba`
 
-Lorsque les stations connues sont épuisées, Chastanet rapporte une méthode chantée : les femmes tiennent un ver appelé `xina` par le milieu du corps et lui chantent « Xina n Sanba, montre-moi le chemin du jaaje ». `Xina n Sanba` est présenté comme le surnom ou nom d'honneur du ver, non comme le nom d'une plante. Selon le récit, la direction vers laquelle le ver tourne la tête indique où trouver le fonio. L'autrice laisse ouvertes les interprétations de cette pratique (dimension magique, ludique ou les deux). Conserver le chant comme témoignage ethnographique et ne pas le transformer en méthode botanique vérifiée.
+Lorsque les stations connues sont épuisées, Chastanet rapporte une méthode chantée : les femmes tiennent un ver appelé `xinu` par le milieu du corps et lui chantent « Xina n Sanba, montre-moi le chemin du jaaje ». `Xina n Sanba` est présenté comme le surnom ou nom d'honneur du ver, non comme le nom d'une plante. Selon le récit, la direction vers laquelle le ver tourne la tête indique où trouver le fonio. L'autrice laisse ouvertes les interprétations de cette pratique (dimension magique, ludique ou les deux). Conserver le chant comme témoignage ethnographique et ne pas le transformer en méthode botanique vérifiée.
 
 ### AN3. Protection et gestion des stations
 
@@ -1342,9 +1342,9 @@ Le geste de récolte est nommé `jaaji kateye`, littéralement « battre les ép
 ### AN5. Précaution lexicale et botanique
 
 - `jaaje` : fonio sauvage / graminées sauvages selon le contexte de la source ; identification scientifique limitée à *Panicum* sp. par Chastanet.
-- `jaaji n daare` : station de fonio sauvage au Gajaaga.
+- `jaaji n duare` : station de fonio sauvage au Gajaaga.
 - `jaaji n dewure` : forme attribuée au Gidimaxa, à garder séparée.
-- `xina` : ver utilisé dans le récit de repérage ; espèce zoologique non identifiée.
+- `xinu` : ver utilisé dans le récit de repérage ; espèce zoologique non identifiée.
 - `Xina n Sanba` : surnom / nom d'honneur du ver dans le chant, non un phytonyme.
 - Ne pas attribuer automatiquement à `jaaje` le nom scientifique d'une espèce cultivée de fonio ni fusionner les trois sortes régionales `binne`, `dara` et `gajane` avec des taxons botaniques sans enquête complémentaire.
 
@@ -1353,3 +1353,66 @@ Le geste de récolte est nommé `jaaji kateye`, littéralement « battre les ép
 - Monique Chastanet, « La cueillette des plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, pp. 254–271, particulièrement pp. 267–271.
 - Les données sont principalement issues d'enquêtes orales au Gajaaga entre 1980 et 1986, avec comparaisons explicites au Gidimaxa, au Xanyaga et à des régions voisines ; les formes régionales restent attribuées à leur aire respective.
 - Section documentaire de recherche : elle enrichit la description des savoirs de cueillette, sans créer de nouvelle identification botanique certaine ni d'entrée lexicale de production.
+
+
+## AO — Préparation, transformation et conservation des produits de cueillette
+
+### AO1. Fonio sauvage `jaaje` : du grain récolté au couscous et à la bouillie
+
+Chastanet décrit une préparation rapide, généralement réalisée le jour même de la récolte :
+1. Les grains sont chauffés dans une marmite pour faciliter le premier pilage.
+2. Le premier pilage sert à enlever le son.
+3. Les grains sont lavés puis séchés.
+4. Ils sont pilés et vannés plusieurs fois successivement.
+5. Le travail donne une semoule destinée au couscous et des brisures utilisées pour la bouillie.
+
+Les femmes pouvaient partir à l'aube, revenir dans l'après-midi et préparer le repas du soir avec la récolte du jour. Cette description concerne le fonio sauvage de l'enquête soninkée ; ne pas la remplacer par les étapes industrielles ou les pratiques d'autres régions.
+
+### AO2. Nénuphar `bude` : préparation des graines et des tubercules
+
+Pour les graines extraites des fruits :
+1. Les fruits sont mis à sécher en tas dans une pièce pendant deux à trois jours.
+2. Les graines sont extraites.
+3. Elles sont lavées puis séchées au soleil.
+4. Elles sont pilées et vannées plusieurs fois.
+5. Elles servent ensuite à préparer du couscous, de la pâte ou de la bouillie.
+
+Chastanet distingue ailleurs les fruits / graines (`budi funse`) et les tubercules (`budi yelle`). Le passage sur le séchage décrit les graines des fruits ; il ne faut pas lui attribuer le même procédé pour les tubercules. L'article indique séparément que les tubercules de plantes de cueillette sont bouillis comme des patates douces, sans détailler ici un protocole propre au nénuphar.
+
+### AO3. Graines de fourmilière `jongoone` : séparation des impuretés
+
+La préparation est décrite comme longue et pénible :
+- Après ouverture de la fourmilière à la houe, les graines sont récupérées avec un mélange d'argile et de petits cailloux.
+- Les femmes tamisent plusieurs fois le mélange sur place.
+- De retour au village, elles retamisent les graines.
+- Elles les lavent au fleuve avant de les piler.
+
+Ne pas confondre le nom du produit `jongoone` et le geste de récolte `jongon kareye` (« casser / ouvrir la fourmilière »).
+
+### AO4. Fruits amers de `Boscia senegalensis` : trempage
+
+Chastanet rapporte que les fruits de `Boscia senegalensis` doivent tremper dans l'eau pendant quelques jours afin de perdre leur amertume. Les noms soninkés mentionnés dans le dossier sont `mandaxxe` et `juujo` ; conserver ces formes séparément tant qu'une relation de variante n'est pas établie. La source ne donne pas ici de durée exacte ni de changement d'eau : ne pas les inventer.
+
+### AO5. Feuilles de baobab et réserves alimentaires
+
+Les feuilles de baobab (`kiide` dans la transcription de ce passage) sont consommées dans une sauce avec la pâte de mil, ou séchées puis pilées avant d'être mélangées au couscous de mil pour en lier les grains. Chastanet rapporte également la constitution de réserves de produits de cueillette, notamment les fruits de jujubier et de baobab, gérées par les femmes au Gajaaga. Elle distingue explicitement le Gidimaxa, où elle a observé un petit grenier séparé pour certains produits, dispositif qu'elle dit ne pas avoir observé au Gajaaga.
+
+### AO6. Feuilles sauvages et préparations simples
+
+Les feuilles cueillies comme condiments peuvent être consommées crues ou bouillies avec du sel, parfois accompagnées d'arachides. Les plats `jukka`, `Bakkari xamisa` et `Sanba kiye` sont décrits comme des feuilles bouillies avec du sel, auxquelles peuvent être ajoutées des arachides et du poisson. Chastanet précise que les témoignages sur leur composition sont contradictoires et que ces préparations étaient déjà presque disparues au moment de son enquête. Ne pas attribuer une recette unique et définitive à chacun de ces noms.
+
+### AO7. Réserves et prudence sur les noms
+
+- `fayi fo` : son, résidu de céréales cité dans la source ; conserver cette graphie imprimée.
+- `kage` : balle de mil, résidu cité comme ressource de crise.
+- `jongoone` : graines récupérées dans les fourmilières ; ce produit n'est pas une céréale cultivée.
+- `budi funse` / `budi yelle` : graines des fruits / tubercules de nénuphar, deux organes et deux préparations à distinguer.
+- `kiide` : graphie dans le passage sur la préparation des feuilles de baobab ; conserver le lien documentaire avec `kide` / `kiide` déjà présent sans effacer les formes.
+- `menetznwe` : forme OCR / transcription incertaine mentionnée plus loin dans l'article pour une ancienne plante cultivée ; ne pas fusionner avec `menenŋe` (sésame) ni créer d'identification botanique.
+
+### AO8. Source, portée et statut
+
+- Monique Chastanet, « La cueillette de plantes alimentaires en pays soninké, Sénégal depuis la fin du XIXème siècle : histoire et devenir d'un savoir-faire », dans *Savoirs paysans et développement*, Karthala / ORSTOM, 1991, pp. 253–287, particulièrement pp. 262–264 et 270–274.
+- Les enquêtes orales ont été recueillies de 1980 à 1986, principalement au Gajaaga, avec des comparaisons explicitement signalées au Gidimaxa, au Xanyaaga, au Bundu et au Fuuta Tooro. Chaque provenance doit rester attachée à son témoignage.
+- Les procédés sont des descriptions ethnographiques historiques, non des recommandations sanitaires actuelles. Ne pas extrapoler les temps de conservation, la sécurité alimentaire ou des recettes non détaillées par la source.
+- Section de recherche documentaire uniquement : aucune nouvelle entrée lexicale de production, aucun changement du RAG ou des audios validés.
