@@ -1940,3 +1940,19 @@ Le bourgeon terminal est parfois consommé comme légume, sous le nom génériqu
 - **Attestation directe :** l’utilisateur déclare avoir lui-même consommé le fruit de `gellé` et le trouver « très bon ».
 - **Portée exacte :** cette attestation confirme que le fruit est consommé et apprécié par au moins un locuteur/témoin local. Elle ne précise ni la partie exacte consommée (pulpe, chair ou autre), ni le stade de maturité, ni une préparation, ni la fréquence ou la généralité de cet usage.
 - **Statut :** témoignage direct de consommation et d’appréciation gustative ; conserver séparément des descriptions alimentaires comparatives issues de la littérature. Ne pas généraliser à toute la population ni inventer de recette.
+
+
+### BE7 — Témoignage direct : modes de consommation du fruit de gellé
+
+- **Forme locale :** `gellé`.
+- **Identification botanique retenue :** palmier doum, *Hyphaene thebaica*.
+- **Zone du témoignage :** Gajaaga / Bakel, selon le contexte local déjà établi.
+- **Statut :** témoignage direct de consommation personnelle, confirmé par l’utilisateur.
+- **Modes de consommation rapportés :**
+  1. Le fruit peut être bouilli pour le rendre plus facile à manger.
+  2. Il peut aussi être consommé cru.
+  3. Pour la consommation crue, il faut faire attention aux dents.
+- **Appréciation :** le fruit est décrit par l’utilisateur comme « très bon ».
+- **Limites :** aucune durée de cuisson, recette, fréquence, maturité du fruit ni partie botanique précise consommée n’a été indiquée. Ne pas les déduire. Le témoignage confirme les deux modes rapportés sans établir qu’ils sont pratiqués par tous les habitants de la région.
+- **Règle documentaire :** conserver cette attestation locale distincte des descriptions générales de PROTA et des usages alimentaires rapportés dans d’autres régions.
+
