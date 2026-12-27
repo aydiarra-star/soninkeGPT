@@ -55,7 +55,12 @@ class EnglishGlossBatch0201To0231Tests(unittest.TestCase):
             with self.subTest(entry_id=entry_id):
                 row = self.rows[entry_id]
                 self.assertIn("translation candidate only", row["definition"])
-                self.assertEqual(row["statut"], "valide_par_referent" if entry_id not in {"SNK-LEX-0213","SNK-LEX-0217","SNK-LEX-0218","SNK-LEX-0226","SNK-LEX-0228","SNK-LEX-0231"} else row["statut"])
+                expected_status = (
+                    "valide_par_referent;candidat_dictionnaire_a_verifier"
+                    if entry_id in {"SNK-LEX-0213", "SNK-LEX-0217", "SNK-LEX-0218", "SNK-LEX-0226", "SNK-LEX-0228", "SNK-LEX-0231"}
+                    else "valide_par_referent"
+                )
+                self.assertEqual(row["statut"], expected_status)
 
 if __name__ == "__main__":
     unittest.main()
