@@ -1,7 +1,7 @@
 {
   "batch": "audio-lot-22-2026-12-25",
-  "user_confirmation": "200 audios explicitement écoutés et validés par l’utilisateur",
-  "imported": 200,
+  "user_confirmation": "199 audios explicitly listened to and validated by the user",
+  "imported": 199,
   "newly_added": 0,
   "already_present_identical_and_validated": [
     {
@@ -998,27 +998,13 @@
       "text": "Xatti",
       "url": "audio/generated/cb50673c91126dbde72ffb27.wav",
       "sha256": "9bea693d62c5330056b66b1ae569b0b38486aaec1a3ca7bd06a322a2c38ae507"
-    },
-    {
-      "text": "ra",
-      "url": "audio/generated/37e7702e5ce449c1225fa1b3.wav",
-      "sha256": "989076537b0be0c1c945fa70d4019b79f65a294f0d77dee9794cfc95eadffff7",
-      "source": "data/source/lexique-l-y-valide-par-referent-2026-10-25.csv",
-      "queue": "data/source/audio-lot-23-single-audio-queue.csv"
     }
   ],
-  "excluded": [],
+  "excluded": [
+    "ra"
+  ],
   "status": "voice_clone_validated",
-  "sha256_unique": 200,
+  "sha256_unique": 199,
   "newly_added_sha256_unique": 0,
-  "queue": "data/source/audio-lot-22-validated-queue.csv",
-  "supplemental_queue_entries": [
-    {
-      "text": "ra",
-      "queue": "data/source/audio-lot-23-single-audio-queue.csv",
-      "validation_status": "valide_par_referent_linguistique",
-      "validation_date": "2026-12-25",
-      "validation_source": "Confirmation explicite de l’utilisateur après écoute"
-    }
-  ]
+  "queue": "data/source/audio-lot-22-validated-queue.csv"
 }
