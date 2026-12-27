@@ -5157,7 +5157,10 @@ async function loadAllData() {
         pushEntry(incoming, { checkVariants: false, allowHomonyms: true });
       }
     } else {
-      pushEntry(incoming, { checkVariants: false });
+      // Les lignes intégrées depuis les registres ETHNO/RES restent distinctes lorsqu’elles portent des sens différents.
+      // Les doublons exacts ont déjà été rapprochés dans le fichier central, sans effacer leurs provenances.
+      const isCentralResearchRecord = /^SNK-(?:ETH|RES)-\d+$/.test(String(incoming.id || ""));
+      pushEntry(incoming, { checkVariants: false, allowHomonyms: isCentralResearchRecord });
     }
   }
   for (const e of entries) {
