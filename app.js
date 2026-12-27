@@ -5399,7 +5399,7 @@ async function loadAllData() {
       // mollé = haricot/niébé ; xande = quinquéliba / Combretum micranthum.
       if (form === "taxaye") return /baobab/.test(existingGloss) && /feuilles?/.test(existingGloss) && /baobab/.test(incomingGloss) && /feuilles?/.test(incomingGloss);
       if (form === "lenburu") return /orange/.test(existingGloss) && /orange/.test(incomingGloss);
-      if (form === "molle") return /haricot|niebe/.test(existingGloss) && /haricot|niebe/.test(incomingGloss);
+      if (form === "mollé") return /haricot|niebe/.test(existingGloss) && /haricot|niebe/.test(incomingGloss);
       if (form === "xande") return /quinqueliba|kinkeliba/.test(existingGloss) && /combretum micranthum/.test(incomingGloss);
       if (unresolvedCollision) return true;
       return false;
