@@ -1840,3 +1840,11 @@ Le nom `gellé` et son identification botanique ont été validés précédemmen
 - World Agroforestry, Agroforestree Database, *Hyphaene thebaica*, usages des feuilles, racines et fibres : https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hyphaene_thebaica.PDF
 - Stauffer et al. (2021), *The Palm flora of West Africa*, Archives des Sciences 72, synthèse comparative sur les usages artisanaux des palmiers : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
 
+
+
+### BC7. Témoignage direct — vannerie de gellé dans le Gajaaga
+
+L'utilisateur confirme que, dans le Gajaaga autour de Bakel, les feuilles de `gellé` (*Hyphaene thebaica*, palmier doum) servent à fabriquer des objets tressés comme ceux montrés dans l'image de vannerie, notamment des paniers et des nattes. Il s'agit d'une attestation directe locale pour ces catégories d'objets.
+
+Ne pas en déduire la technique détaillée, la partie précise de la feuille employée (limbe, nervure, pétiole), les étapes de préparation, ni d'autres objets non confirmés. Les descriptions botaniques comparatives de la section BC2–BC3 restent distinctes de ce témoignage.
+
