@@ -72,7 +72,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
         self.assertTrue(any("pluie, ciel" in row["francais"] for row in kanme))
         self.assertTrue(any("sens divergents" in row["francais"] for row in kanme))
 
-        xaare = [row for row in self.rows if row["soninke"] == "xaare"]
+        xaare = [row for row in self.rows if row["soninke"].casefold() == "xaare"]
         self.assertTrue(any("mare" in row["francais"] for row in xaare))
         self.assertTrue(any("karité" in row["francais"] for row in xaare))
 
