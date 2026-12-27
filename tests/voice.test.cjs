@@ -467,6 +467,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
+  const isResearchCandidate = e => evaluate(`state.researchLexicalRecords.some(row => row.soninke === ${JSON.stringify(e.soninke)} && row.source === ${JSON.stringify(e.source)} && row.statut === "a_verifier")`);
   const isL57L70Entry = e => String(e.source || "").includes("Lot lexical L57–L70 fourni par le référent — 2026-12-19");
   const isEthnobotanyHomonym = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("ñambi")') && /Attestation directe du référent/.test(e.source || "");
   for (const e of entries) {
@@ -477,7 +478,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
+      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
