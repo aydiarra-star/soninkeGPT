@@ -80,7 +80,8 @@ class ChatRequest(BaseModel):
     response_language: Literal["fr", "en"] = "fr"
     history: list[ChatMessage] = Field(default_factory=list, max_length=MAX_CHAT_HISTORY_MESSAGES)
     # Caller supplies context retrieved from the validated local corpus.
-    corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)\n    temporal_context: str = Field(default="", max_length=1200)
+    corpus_context: str = Field(default="", max_length=MAX_CORPUS_CONTEXT_CHARS)
+    temporal_context: str = Field(default="", max_length=1200)
     web_search: bool = False
 
 
