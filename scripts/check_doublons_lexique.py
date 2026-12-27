@@ -22,7 +22,9 @@ from __future__ import annotations
 
 import csv
 import importlib.util
+import re
 import sys
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
 
@@ -77,7 +79,36 @@ def main(argv: list[str]) -> int:
                 all(o["statut"] == LOT_TW_STATUS for o in lot) and
                 len(gloses_lot) == len(set(gloses_lot))
             )
-            if not lot_t_w_valide:
+            # Les entrées RES/ETHNO intégrées au registre central restent
+            # séparées lorsqu'elles documentent un sens distinct. Elles ne
+            # peuvent toutefois pas masquer une duplication entre entrées
+            # centrales, ni répéter exactement une glose déjà présente.
+            recherches = [
+                o for o in tete_uniques
+                if re.fullmatch(r"SNK-(?:ETH|RES)-\\d+", o["id"])
+                and re.search(r"(?:RES|ETHNO)-\\d{3,4}", o["source"])
+                and re.search(r"(?:a_verifier|a_clarifier)", o["statut"])
+            ]
+            centrales = [o for o in tete_uniques if o not in recherches]
+
+            def glose_cle(texte: str) -> str:
+                texte = unicodedata.normalize("NFD", texte.casefold())
+                texte = "".join(c for c in texte if not unicodedata.combining(c))
+                texte = re.sub(r"[^a-z0-9ñŋɓɗƴɛɔ ]", " ", texte)
+                return re.sub(r"\\s+", " ", texte).strip()
+
+            gloses_recherche = [glose_cle(o["francais"]) for o in recherches]
+            integration_documentaire_valide = (
+                bool(recherches)
+                and len(centrales) <= 1
+                and all(gloses_recherche)
+                and len(gloses_recherche) == len(set(gloses_recherche))
+                and not any(
+                    glose_cle(o["francais"]) in gloses_recherche
+                    for o in centrales
+                )
+            )
+            if not lot_t_w_valide and not integration_documentaire_valide:
                 doublons.append((k, occurrences))          # vraie duplication
         elif len({o["id"] for o in occurrences}) > 1:
             renvois.append((k, occurrences))               # mot en variante ailleurs
