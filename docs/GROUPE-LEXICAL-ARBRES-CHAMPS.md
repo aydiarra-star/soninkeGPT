@@ -1883,3 +1883,50 @@ Le compte rendu de la mission scientifique Hyphaene au Sénégal en 2018 signale
 - Mission Hyphaene au Sénégal, 2018, observations autour de Matam et du marché local : https://www.hyphaene.org/index.php/fieldwork/field-mission-senegal-2018
 - Stauffer et al., *The Palm flora of West Africa*, Archives des Sciences 72 (2021), p. 1–77, usages artisanaux comparatifs : https://www.unige.ch/sphn/Publications/ArchivesSciences/AdS2021/Vol_72_pp_001_078_Stauffer.pdf
 
+
+
+## BE — gellé : fruit, pulpe, graine et usages alimentaires comparatifs
+
+### BE1. Identification et attestation locale disponible
+
+`gellé` est le nom local validé par l'utilisateur pour le palmier doum, *Hyphaene thebaica*. Dans le Gajaaga autour de Bakel, les feuilles sont confirmées pour la fabrication de paniers et de nattes. À ce stade, aucun témoignage direct n'a encore confirmé la consommation du fruit, de la pulpe, de la graine, du bourgeon ou de la jeune plantule dans cette région.
+
+### BE2. Fruit et pulpe — usages comparatifs
+
+Le fruit mûr possède une enveloppe externe et un mésocarpe/pulpe fibreux, farineux et parfois sucré, dont la saveur est souvent comparée au pain d'épices. Les sources rapportent plusieurs pratiques selon les régions :
+- consommation directe de la pulpe ;
+- découpe ou broyage de la couverture du fruit ;
+- séchage et réduction en poudre, ajoutée comme aromatisant à des aliments ;
+- transformation en sirop, mélasse, friandises et gâteaux ;
+- infusion de la pulpe pour préparer une boisson dans certaines descriptions historiques d'Égypte.
+
+Ces pratiques sont comparatives et ne doivent pas être attribuées au Gajaaga sans témoignage local. La pulpe peut varier d'un arbre à l'autre ; certaines sources signalent que le mésocarpe de certains fruits est peu agréable ou non comestible.
+
+### BE3. Graine, noyau et amande — distinction nécessaire
+
+Ne pas employer « graine » et « noyau » comme synonymes sans précision :
+- Les graines immatures sont rapportées comme consommées après préparation appropriée dans certaines régions ; les sources consultées ne donnent pas toujours le détail du procédé.
+- Le noyau/endocarpe très dur du fruit mûr sert à fabriquer des boutons, perles, petites sculptures et petits contenants dans diverses régions.
+- L'amande/endosperme durcie du fruit mûr a historiquement été utilisée comme « ivoire végétal » pour de petits objets.
+- Le fruit germé et la partie de la plantule située sous terre sont également rapportés comme aliments dans certaines régions.
+
+Aucun de ces usages alimentaires ou artisanaux n'est actuellement validé localement à Bakel.
+
+### BE4. Autres parties consommées dans les sources comparatives
+
+Le bourgeon terminal est parfois consommé comme légume, sous le nom générique de « chou palmiste » ; le cœur du palmier et l'hypocotyle de jeunes plantules sont aussi mentionnés dans des sources ethnobotaniques. Ces usages peuvent impliquer la récolte ou l'abattage de la plante et ne doivent pas être présentés comme des pratiques locales sans preuve. La sève et le vin de palme sont traités dans une fiche distincte si une attestation locale apparaît.
+
+### BE5. Précautions documentaires
+
+- Conserver séparément pulpe/mésocarpe, enveloppe du fruit, graine immature, endocarpe/noyau, amande/endosperme, plantule germée et bourgeon terminal.
+- Ne pas créer de nom soninké pour ces parties ni pour les préparations sans attestation.
+- Ne pas transposer au Gajaaga les recettes documentées en Égypte, au Soudan, en Éthiopie, au Kenya ou au Nigeria.
+- Les informations alimentaires de cette section sont des pistes comparatives ; le seul usage local de `gellé` confirmé dans ce dossier reste pour l'instant la vannerie des feuilles (paniers et nattes).
+
+### BE6. Références
+
+- PROTA, *Hyphaene thebaica* (L.) Mart., usages alimentaires et artisanaux, version française : https://plantuse.plantnet.org/fr/Hyphaene_thebaica_%28PROTA%29
+- Orwa et al. (2009), *Agroforestree Database*, *Hyphaene thebaica*, produits alimentaires, fibres et bois : https://apps.worldagroforestry.org/treedb2/AFTPDFS/Hyphaene_thebaica.PDF
+- World Agroforestry, *Useful Trees and Shrubs of Ethiopia*, fiche *Hyphaene thebaica* : https://apps.worldagroforestry.org/usefultrees/pdflib/Hyphaene_thebaica_ETH.pdf
+- Nalado et al. (2023), « Ethnobotanical Survey of *Hyphaene thebaica* Products and their uses among Inhabitants of Katsina Metropolis », *UMYU Scientifica* 2(4), 189–194 : https://doi.org/10.56919/usci.2324.023
+
