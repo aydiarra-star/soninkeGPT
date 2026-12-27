@@ -363,7 +363,7 @@ jobs:
         run: python -m unittest tests/test_lexicon_batch_tw.py
       - name: Validate 800 approved lexical entries and English glosses in lot 27
         run: python -m unittest tests/test_lot27_lexical_integration.py
-      - name: Validate 212 external lexical decisions and 159 central additions
+      - name: Validate 212 external lexical decisions, 80 new headwords and 73 attestations
         run: python -m unittest tests/test_external_lexicon_159_integration.py
       - name: Validate audio queue tooling
         run: |
