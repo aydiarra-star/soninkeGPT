@@ -6,7 +6,7 @@ const csvPath = 'data/candidates/recherche-lexicale-vegetation-faune-hydrologie-
 const csv = fs.readFileSync(csvPath, 'utf8');
 const researchDocument = fs.readFileSync('docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md', 'utf8');
 assert(researchDocument.length > 100000, 'Le dossier arbres/champs doit rester complet');
-const researchHeadings = [...researchDocument.matchAll(/^#{1,6}\\s+(.+)$/gm)].map(match => match[1]);
+const researchHeadings = [...researchDocument.matchAll(/^#{1,6}\s+(.+)$/gm)].map(match => match[1]);
 assert(researchHeadings.length > 0, 'Le dossier doit conserver ses titres');
 assert.equal(new Set(researchHeadings).size, researchHeadings.length, 'Les titres Markdown du dossier doivent être uniques');
 const be15Start = researchDocument.indexOf('### BE15');
