@@ -70,26 +70,6 @@ def main(argv: list[str]) -> int:
             # qu'il n'existe au plus qu'une entrée antérieure, et que les
             # gloses du lot ne sont pas dupliquées entre elles.
             tete_uniques = list({o["id"]: o for o in tete}.values())
-            lot = [o for o in tete_uniques if o["source"] == LOT_TW_SOURCE]
-            anciennes = [o for o in tete_uniques if o["source"] != LOT_TW_SOURCE]
-            gloses_lot = [o["francais"].casefold().strip() for o in lot]
-            lot_t_w_valide = (
-                bool(lot) and
-                len(anciennes) <= 1 and
-                all(o["statut"] == LOT_TW_STATUS for o in lot) and
-                len(gloses_lot) == len(set(gloses_lot))
-            )
-            # Les entrées RES/ETHNO intégrées au registre central restent
-            # séparées lorsqu'elles documentent un sens distinct. Elles ne
-            # peuvent toutefois pas masquer une duplication entre entrées
-            # centrales, ni répéter exactement une glose déjà présente.
-            recherches = [
-                o for o in tete_uniques
-                if re.fullmatch(r"SNK-(?:ETH|RES)-\d+", o["id"])
-                and re.search(r"(?:RES|ETHNO)-\d{3,4}", o["source"])
-                and re.search(r"(?:a_verifier|a_clarifier)", o["statut"])
-            ]
-            centrales = [o for o in tete_uniques if o not in recherches]
 
             def glose_cle(texte: str) -> str:
                 texte = unicodedata.normalize("NFD", texte.casefold())
@@ -97,12 +77,46 @@ def main(argv: list[str]) -> int:
                 texte = re.sub(r"[^a-z0-9ñŋɓɗƴɛɔ ]", " ", texte)
                 return re.sub(r"\s+", " ", texte).strip()
 
+            def est_recherche(o: dict) -> bool:
+                return (
+                    re.fullmatch(r"SNK-(?:ETH|RES)-\d+", o["id"]) is not None
+                    and re.search(r"(?:RES|ETHNO)-\d{3,4}", o["source"]) is not None
+                    and re.search(r"(?:a_verifier|a_clarifier|valide_par_referent)", o["statut"]) is not None
+                )
+
+            recherches = [o for o in tete_uniques if est_recherche(o)]
+            centrales = [o for o in tete_uniques if not est_recherche(o)]
+
+            # Les entrées T–W peuvent porter des sources complémentaires
+            # (ex. Girier/Creissels) sans perdre leur statut de lot validé.
+            lot = [o for o in centrales if LOT_TW_SOURCE in o["source"]]
+            anciennes = [o for o in centrales if o not in lot]
+            gloses_lot = [glose_cle(o["francais"]) for o in lot]
+            lot_t_w_valide = (
+                bool(lot)
+                and len(anciennes) <= 1
+                and all(o["statut"] == LOT_TW_STATUS for o in lot)
+                and all(gloses_lot)
+                and len(gloses_lot) == len(set(gloses_lot))
+            )
+
             gloses_recherche = [glose_cle(o["francais"]) for o in recherches]
+            # Deux sources peuvent attester la même expression avec une
+            # graphie typographique différente (espaces/traits d'union).
+            # On les conserve toutes si les formes et provenances restent distinctes.
+            attestations_meme_sens_distinctes = (
+                len(set(gloses_recherche)) == 1
+                and len({o["forme"] for o in recherches}) == len(recherches)
+                and len({o["source"] for o in recherches}) == len(recherches)
+            )
             integration_documentaire_valide = (
                 bool(recherches)
                 and len(centrales) <= 1
                 and all(gloses_recherche)
-                and len(gloses_recherche) == len(set(gloses_recherche))
+                and (
+                    len(gloses_recherche) == len(set(gloses_recherche))
+                    or attestations_meme_sens_distinctes
+                )
                 and not any(
                     glose_cle(o["francais"]) in gloses_recherche
                     for o in centrales
