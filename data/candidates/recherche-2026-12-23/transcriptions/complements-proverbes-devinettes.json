@@ -1,0 +1,16 @@
+{
+ "_note": "Compléments à des fiches déjà présentes dans le projet, relevés dans l'article anglais « Oral traditions of the Soninke people » (Wikipédia, CC BY-SA 4.0), lu le 2026-12-23. L'article cite lui-même le blog « Research on Islam and Muslims in Africa » (2013) pour les proverbes et Gunnandeppu (B. S. Daraame, © SIL Mali, 2016) pour les devinettes : la licence de Wikipédia ne couvre pas forcément ces textes d'origine.",
+ "url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+ "proverbes": [
+  {"fiche": "DOC18-0463", "valide": 8, "soninke": "Maxa an kittidun ñexen wara ti an taadun ñexe.", "francais": "Ne lâche pas le poisson que tu tiens dans la main pour celui que tu as sous le pied.", "anglais": "Don't let go of the fish in your hand for the one under your foot.", "usage": ""},
+  {"fiche": "DOC18-0464", "valide": 9, "soninke": "Fare ga na an' danpu, an'xa ga na a danpu: xa su ña faru.", "francais": "Si un âne te donne une ruade et que tu la lui rends, vous devenez tous deux des ânes.", "anglais": "If a donkey kicks you and you kick him back, you both become donkeys.", "usage": ""},
+  {"fiche": "DOC18-0458", "valide": null, "soninke": "Baanantara gana ti i ke da Alla wori, koxan katta a kutaana?", "francais": "Si un solitaire soutient qu’il a vu Dieu, qui peut le contredire ?", "anglais": "If a solitary maintains that he has seen God, who can contradict him?", "usage": "Se dit lorsqu’une personne semble parler en connaissance de cause."},
+  {"fiche": "DOC18-0406", "valide": 4, "soninke": "Maxa an kitte ro yitten do i koromen naxa.", "francais": "Entre l’arbre et l’écorce, il ne faut point mettre le doigt.", "anglais": "Between the tree and the bark, one should not put one's finger.", "usage": "Il ne faut jamais intervenir entre proches."},
+  {"fiche": "DOC18-0459", "valide": 5, "soninke": "Kine gana yinbe ro angha, an ni bakka a da minne?", "francais": "Si le crocodile te met le feu, comment te vengeras-tu ?", "anglais": "If the crocodile sets you on fire, how will you take revenge?", "usage": "Lorsqu’une personne beaucoup plus puissante que toi t’offense, tu ne peux pas te venger."}
+ ],
+ "devinettes": [
+  {"fiche": "DOC18-0473", "numero_source": 5, "enonce": "Yittitin gabe wa jiilagen na, na dari baane ga na yere jin di, a su bure. Ken ni mani yi?", "enonce_francais": "Il y a beaucoup d’arbres au bord de l’eau mais si une seule feuille tombe dans l’eau, ça fait mal. Que sont-ils ?", "reponse": "Ken ni yaaxayintun ya yi.", "reponse_francais": "Ce sont les sourcils de l’œil.", "explication": ""},
+  {"fiche": "DOC18-0474", "numero_source": 8, "enonce": "Gunbulen tuurinten da fanŋen kara. Ken wure ni mani yi?", "enonce_francais": "Un taureau fou a traversé le fleuve. Cela veut dire quoi ?", "reponse": "Ken ni marafan ya yi, baawo nan toxo fanŋen falle, an ga n’a katu, a wa dangini.", "reponse_francais": "C’est un fusil.", "explication": "Quand on tire depuis une rive du fleuve, la balle peut atteindre l’autre rive."},
+  {"fiche": "DOC18-0486", "numero_source": 27, "enonce": "N d’in sin wurundi n’a wurundi, n ma a taabatten wari. Ken wure ni mani yi?", "enonce_francais": "J’ai fait courir mon cheval, je n’ai pas vu sa trace. Qu’est-ce que c’est ?", "reponse": "Ken wure ni futten ya yi.", "reponse_francais": "C’est une sueur.", "explication": ""}
+ ]
+}

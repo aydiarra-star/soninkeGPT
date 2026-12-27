@@ -1,0 +1,321 @@
+{
+  "lot": "recherche-2026-12-23",
+  "date": "2026-12-23",
+  "statut": "candidats, aucune entrée validée ni chargée par l'application",
+  "script": "scripts/construire_lots_recherche_2026_12_23.py",
+  "format": "JSONL et non CSV : un CSV sous data/ serait pris pour vocabulaire par scripts/generate_voice.py",
+  "lots": [
+    {
+      "fichier": "lots/lot-a1-mots-recoupes.jsonl",
+      "entrees": 6,
+      "sha256": "0547dfdb3bb15592caebd7c115cafcab2b46ef21815da8cef09ce100f474b268",
+      "sources": {
+        "SRC-BAF2-2022": 2,
+        "SRC-FAIDHERBE-1887": 4
+      },
+      "confiance": {
+        "haute": 6
+      },
+      "droits": {
+        "domaine_public": 4,
+        "licence_ouverte": 2
+      }
+    },
+    {
+      "fichier": "lots/lot-a2-mots-modernes.jsonl",
+      "entrees": 40,
+      "sha256": "cd47be63d3c17cbb44169dc5a241d65464dcc7af8ac2dcbf97155b266856e446",
+      "sources": {
+        "SRC-BLOOM-SNK": 39,
+        "SRC-WIKTIONNAIRE-SNK": 1
+      },
+      "confiance": {
+        "basse": 22,
+        "moyenne": 18
+      },
+      "droits": {
+        "licence_ouverte": 39,
+        "partage_a_l_identique": 1
+      }
+    },
+    {
+      "fichier": "lots/lot-a3-mots-anciens.jsonl",
+      "entrees": 104,
+      "sha256": "f6def20951763f0d4d388aacbd494b3120f7221419c8c21e450f732e6438a271",
+      "sources": {
+        "SRC-DANIEL-1910": 1,
+        "SRC-FAIDHERBE-1887": 103
+      },
+      "confiance": {
+        "basse": 104
+      },
+      "droits": {
+        "domaine_public": 103,
+        "rights_to_verify": 1
+      }
+    },
+    {
+      "fichier": "lots/lot-b1-expressions-opensnk.jsonl",
+      "entrees": 153,
+      "sha256": "4b59e2a41490169c1b427a0f52ae3e2783de0701f0da331daf507c95b13662ee",
+      "sources": {
+        "SRC-OPENSNK": 153
+      },
+      "confiance": {
+        "moyenne": 153
+      },
+      "droits": {
+        "licence_ouverte": 153
+      }
+    },
+    {
+      "fichier": "lots/lot-b2-phrases-snk-engine.jsonl",
+      "entrees": 155,
+      "sha256": "ad569b53e28646d4f474d7c024f1c248459cb2bbeabd31df1f984e957f0c75b8",
+      "sources": {
+        "SRC-SNK-ENGINE": 155
+      },
+      "confiance": {
+        "basse": 5,
+        "moyenne": 150
+      },
+      "droits": {
+        "licence_ouverte": 155
+      }
+    },
+    {
+      "fichier": "lots/lot-b3-groupes-de-mots.jsonl",
+      "entrees": 27,
+      "sha256": "04fe85b71c80dc84565ec71df42dd6a320641da8ef9b1e7709b83bba730d5d74",
+      "sources": {
+        "SRC-BLOOM-SNK": 27
+      },
+      "confiance": {
+        "basse": 7,
+        "moyenne": 20
+      },
+      "droits": {
+        "licence_ouverte": 27
+      }
+    },
+    {
+      "fichier": "lots/lot-c-proverbes-complements.jsonl",
+      "entrees": 5,
+      "sha256": "df397a2c7dc9b94478b8bcd83872db58c4ea72420fd44c705091f56bb7c4d6dc",
+      "sources": {
+        "SRC-WIKIPEDIA-ORAL": 5
+      },
+      "confiance": {
+        "moyenne": 5
+      },
+      "droits": {
+        "rights_to_verify": 5
+      }
+    },
+    {
+      "fichier": "lots/lot-d-devinettes-complements.jsonl",
+      "entrees": 3,
+      "sha256": "621983a6e0a8287d19adffadcf3c4fb6d0ee88b74388b7a5bad297fc6b0adf38",
+      "sources": {
+        "SRC-WIKIPEDIA-ORAL": 3
+      },
+      "confiance": {
+        "moyenne": 3
+      },
+      "droits": {
+        "rights_to_verify": 3
+      }
+    },
+    {
+      "fichier": "lots/lot-e-dialogues.jsonl",
+      "entrees": 32,
+      "sha256": "696ec91d209a9a54712b57e78188df8beebcc2d2f19e374fb05eedbe72e777f8",
+      "sources": {
+        "SRC-BLOOM-SNK": 9,
+        "SRC-FAIDHERBE-1887": 15,
+        "SRC-OPENSNK": 7,
+        "SRC-SNK-ENGINE": 1
+      },
+      "confiance": {
+        "basse": 15,
+        "moyenne": 17
+      },
+      "droits": {
+        "domaine_public": 15,
+        "licence_ouverte": 17
+      }
+    },
+    {
+      "fichier": "lots/lot-f-contes.jsonl",
+      "entrees": 31,
+      "sha256": "f06bbc3ea46214f581b40bacaa9e0c04295bb0c3b1eb5a71ce192c0cb7502329",
+      "sources": {
+        "SRC-BLOOM-SNK": 8,
+        "SRC-DANIEL-1910": 10,
+        "SRC-MONTEIL-1905": 13
+      },
+      "confiance": {
+        "moyenne": 31
+      },
+      "droits": {
+        "domaine_public": 13,
+        "licence_ouverte": 8,
+        "rights_to_verify": 10
+      }
+    },
+    {
+      "fichier": "lots/lot-g-grammaire-1887.jsonl",
+      "entrees": 130,
+      "sha256": "9dd0fb99fd3e2a5ed57d8fbaff5e71e0f16a03b5f9c63764fca23a37e546abd8",
+      "sources": {
+        "SRC-FAIDHERBE-1887": 130
+      },
+      "confiance": {
+        "basse": 130
+      },
+      "droits": {
+        "domaine_public": 130
+      }
+    },
+    {
+      "fichier": "lots/lot-h-variantes.jsonl",
+      "entrees": 13,
+      "sha256": "8d72d13cf75210b595ce8a3afb09005fcf9a9ca0df8d04ab518b19262d96ace9",
+      "sources": {
+        "SRC-BAF2-2022": 11,
+        "SRC-FAIDHERBE-1887": 1,
+        "SRC-KOELLE-1854": 1
+      },
+      "confiance": {
+        "basse": 2,
+        "moyenne": 11
+      },
+      "droits": {
+        "domaine_public": 1,
+        "licence_ouverte": 12
+      }
+    }
+  ],
+  "lot_i_audios": {
+    "entrees": 0,
+    "motif": "aucun enregistrement soninké sous licence compatible trouvé ; aucun audio généré"
+  },
+  "total_entrees": 699,
+  "comparaison": {
+    "formes_comparees": 1913,
+    "par_source": {
+      "SRC-BAF2-2022": {
+        "absent": 13,
+        "forme_connue_autre_glose": 37,
+        "forme_connue_sens_non_donne": 3,
+        "forme_et_sens_connus": 150,
+        "forme_proche_autre_glose": 6,
+        "variante_finale_meme_sens": 2
+      },
+      "SRC-DANIEL-1910": {
+        "absent": 29,
+        "forme_connue_autre_glose": 20,
+        "forme_connue_sens_non_donne": 1,
+        "forme_et_sens_connus": 20,
+        "forme_proche_autre_glose": 6,
+        "variante_finale_meme_sens": 1
+      },
+      "SRC-FAIDHERBE-1887": {
+        "absent": 605,
+        "forme_connue_autre_glose": 308,
+        "forme_connue_sens_non_donne": 15,
+        "forme_et_sens_connus": 427,
+        "forme_proche_autre_glose": 48,
+        "variante_finale_meme_sens": 45
+      },
+      "SRC-KOELLE-1854": {
+        "absent": 29,
+        "forme_connue_autre_glose": 25,
+        "forme_connue_sens_non_donne": 1,
+        "forme_et_sens_connus": 112,
+        "forme_proche_autre_glose": 10
+      }
+    },
+    "phrases_deja_presentes": 6,
+    "fiches_du_projet_confirmees": 11
+  },
+  "transcriptions": {
+    "baf2-soninke.psv": "9f66b4115bb1facbf8d8ff76ffb6f3bb03f5de07c36e7d920c006a49bd671c11",
+    "bloom-livres-cc-by.txt": "35c0234b840fbb2210ed18ccd33a33a09c6468da3753a1eecae4aa7c28aa0478",
+    "bloom-mots-en-contexte.psv": "2ccbdcafd5e041139e009cbf16c25c20ac14c66b3e6ea750e1f22436c8c52d01",
+    "complements-proverbes-devinettes.json": "265a783d7c8a4164dec077890e3a76c4f2da99c86af272cdd0489ae6399a135b",
+    "contes-francais-resumes.json": "efe03bae2f69ee7f3c31b53223ad3dac6a6cff05e830e8dd7b1a727b96b21873",
+    "daniel-1910-mots.psv": "428c9393ac5e1fec48287d750c859e106e94b020032156ab661b572a3af51f09",
+    "faidherbe-1887-chant.psv": "1083d2de721bf74999c6f75704b37f8ab3600f84a3eec2999339e38d7eaf3348",
+    "faidherbe-1887-grammaire.psv": "640c31ea5e0b57c71d59795fe14ec92d8b1e1f323b6f0cd7b579c8a11f1c8dec",
+    "faidherbe-1887-phrases.psv": "39ca6467d11a0d18d7bc79f56ee1380d8af9f1826c8e07a1f0d3b12f06699b22",
+    "faidherbe-1887-vocabulaire.psv": "64b03a50a920f7dcb7f2539cf450d13e16307c2c660535b2df1b3fa6d457a7b4",
+    "gloses-anglais-francais.psv": "f060a81f1d7ec410e8a026f6be3c123d8e33d864227736e1441968bba29705a3",
+    "koelle-1854-gadsaga.psv": "58b60caa32b2b0d6024e2d6302661dd5960f3fc87ec008b87db9ae811e1a41b0",
+    "opensnk-contributions.jsonl": "7202a31d3198701e9904fdb6557b0f1e9301697be2354703ac9e46ab5deac475",
+    "snk-engine-locuteur.jsonl": "4fe1aea1ec98e99f006b9b93d7ea8edbd933f27a9ac8d0e77bc3385ea8f207ea",
+    "wiktionnaire-lemmes.psv": "155826b3114baf48c4523553d8f105a310f33eeb0619f17b744aea270fb40c51"
+  },
+  "sources": {
+    "SRC-FAIDHERBE-1887": {
+      "titre": "Faidherbe, Langues sénégalaises, 1887",
+      "url": "https://archive.org/details/louis-faidherbe-langues-senegalaises",
+      "licence": "domaine public (auteur mort en 1889)",
+      "droits": "domaine_public"
+    },
+    "SRC-KOELLE-1854": {
+      "titre": "Koelle, Polyglotta Africana, 1854 (Lexibank polyglottaafricana 45cab9c)",
+      "url": "https://github.com/lexibank/polyglottaafricana",
+      "licence": "CC BY 4.0",
+      "droits": "licence_ouverte"
+    },
+    "SRC-BAF2-2022": {
+      "titre": "Hantgan 2022, liste Soninke (Lexibank baf2 1d0d305)",
+      "url": "https://github.com/lexibank/baf2",
+      "licence": "CC BY 4.0",
+      "droits": "licence_ouverte"
+    },
+    "SRC-DANIEL-1910": {
+      "titre": "Daniel, Étude sur les Soninkés ou Sarakolés, Anthropos 5, 1910",
+      "url": "https://archive.org/details/anthropos_1910_5",
+      "licence": "publication de 1910, date de décès de l'auteur inconnue",
+      "droits": "rights_to_verify"
+    },
+    "SRC-MONTEIL-1905": {
+      "titre": "Monteil, Contes soudanais, 1905",
+      "url": "https://archive.org/details/soudanfranaisco00montgoog",
+      "licence": "domaine public (auteur mort en 1949)",
+      "droits": "domaine_public"
+    },
+    "SRC-BLOOM-SNK": {
+      "titre": "Livres en soninké de Bloom Library (LiNEMA, SIL LEAD / SIL International)",
+      "url": "https://bloomlibrary.org/language:snk",
+      "licence": "CC BY 4.0",
+      "droits": "licence_ouverte"
+    },
+    "SRC-OPENSNK": {
+      "titre": "OpenSNK / Sooninkanxanne, contributions (f3c8c434)",
+      "url": "https://github.com/Birama-cloud/soninke-dataset",
+      "licence": "CC BY 4.0",
+      "droits": "licence_ouverte"
+    },
+    "SRC-SNK-ENGINE": {
+      "titre": "snk_engine, phrases du locuteur (61947c0)",
+      "url": "https://github.com/oscarmedra/snk_engine",
+      "licence": "CC BY 4.0",
+      "droits": "licence_ouverte"
+    },
+    "SRC-WIKTIONNAIRE-SNK": {
+      "titre": "Wiktionnaire, lemmes en soninké (éditions française et anglaise)",
+      "url": "https://fr.wiktionary.org/wiki/Catégorie:soninké",
+      "licence": "CC BY-SA 4.0",
+      "droits": "partage_a_l_identique"
+    },
+    "SRC-WIKIPEDIA-ORAL": {
+      "titre": "Wikipédia (en), Oral traditions of the Soninke people",
+      "url": "https://en.wikipedia.org/wiki/Oral_traditions_of_the_Soninke_people",
+      "licence": "CC BY-SA 4.0 ; textes d'origine cités aux droits non établis",
+      "droits": "rights_to_verify"
+    }
+  }
+}

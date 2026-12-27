@@ -1,0 +1,563 @@
+# Livres en soninké de Bloom Library (projet LiNEMA, SIL LEAD / SIL International), lus les 2026-12-23 et 2026-12-24.
+# Seuls figurent ici les livres dont la fiche ET la source d'origine indiquent CC BY 4.0. Texte original conservé ; seules retouches : espace rétablie après un point collé dans l’extraction, et français coupé quand il dépasse la phrase soninké (signalé en remarque).
+# Ligne « @ » : id|titre soninké|titre français|titre d'origine|auteur|version soninké|relecture|illustration|droits de l'origine|dossier Bloom
+# Ligne de contenu : type|soninké|français|anglais|remarque. Types : T = texte de la page, I = description de l'image, M = mot ou groupe de mots.
+# Remarque « fr_decale » : le français de la page ne traduit pas la phrase soninké ; ne pas employer la paire comme traduction.
+@kIc88D2TS4|Gundo lenbononte|La fille chérie|Beloved daughter|Ritah Katetemera et Mulongo Bukheye|Alimusutafa Hawusa et Banjugu S. Daraame|Muusa Hanmadi Jara|Brian Wambi|Copyright © 2016, African Storybook Initiative, CC BY 4.0|rajib_mitra@sil-lead.org/2b60c9cb-179a-475b-be38-bdb1960c7539
+I|Yaxarinnen taaxunten ni i saaraanun naxa, i su sewonto. Faaben da a kitti baanen raga. A da a kitti baanen saxu saaxen kunken ŋa. Yugunnu tunmi wa tonkan katini i falle.|La fille s’accroupie sur une natte entre ses parents. Son père lui tient une main, elle pose l’autre main sur l’épaule de sa mère. Derrière eux, ses six frères jouent au foot.||
+T|Gundo do i gidanyugu tunmi.|Voici Natabo. Elle a six frères.||
+I|Gundo do ginen wa kanberan di. A saaraanon wa a faayini. I su su sewonto.|Une fille est assise dans la cour d’une maison, elle joue avec un pot. Un homme et une femme la regardent. Ils sont tous heureux.||français plus long que le soninké, coupé à la partie correspondante
+T|A saaraanun da gine faranfare kini a yi.|Ses parents lui donnent un beau pot.||
+I|Yugunnu tunmi wa sutten di. I wa yi na koccen sedi. Gine ke karante wa sutten di.|Les six frères sont dans les buissons, ils lancent des cailloux sur l’arbre. Il y a un pot cassé est dans les buissons.||
+T|Koota yi, gidanyugun da gine ke kara.|Un jour, ses frères cassent le pot.||
+I|A saaraanun do a maarenyugu baane wa nan sefe do a yi, na a neene. Gidanyugu kuttun jootinton ni.|Son père, sa mère et un de ses frères lui parlent. Ses autres frères sont inquiets.||
+T|Gundo wu nan wu i ginen karayen ŋa.|Natabo pleure et pleure pour son pot cassé.||
+I|Yaxarinnen wa sutten di.|La fille est dans la foret.||
+T|A wuru nan daga sege yitti gille yi.|Elle s'enfuit et grimpe sur un grand arbre.||
+I|Yaxarinnen wa yitten tonben di. A saaraanun kittun beerenton wa a yi yitten wure.|La fille est sur un arbre, ses parents sont sous l’arbre. Ils lui tendent leurs mains.||
+T|A saaraanun daga a xanjo a nan yanqa.|Ses parents la supplient : - Descends, Natabo. Descends.||
+I|A gidanyugun ri yitten wure, baane wa fulen fuutene a danŋa, kuttun wa a xanjono.|Ses frères viennent aussi sous l’arbre. L’un des frères siffle une flute pour elle, les autres la supplient.||
+T|A gidanyugun xa daga suugu a danŋa a nan yanqa.|Ses frères lui chantent : - Descends, Natabo. Descends.||
+I|Gidanyugun wa yi na a xanjo, xa a nta i terinkana.|Ses frères la supplient encore et encore mais elle ne les écoute pas.||
+T|Gundo soyi i suugu ku yi.|Natabo se moque de leur chanson.||
+I|A menjanŋen ri yitten wure na i kitten fuutu katta a yi na a xanjo.|Son amie vient sous l’arbre, elle lui tend ses mains et la supplie.||
+T|A menjanŋen ri suugu a da a nan yanqa.|Puis l'amie de Natabo arrive. "Descends, s'il te plaît," chante-t-elle.||
+I|A da i menjanŋen faayi nan yanqa bakka yitten kanma.|Son amie la regarde descendre de l’arbre.||
+T|Gundo duŋe nan yanqa.|Son amie chante jusqu'à ce que Natabo descende de l'arbre.||fr_decale
+I|Menjanŋu ku filli wa yi na me kittun raga killen di.|Les deux filles se tiennent les mains.||
+T|Menjanŋun filli ri doome kan di.|Les deux amies rentrent ensemble à la maison.||
+I|Taaxalenmun su ri yaxarinnen kaaran ŋa. Yugun do yaxarun do leminu, hari xirisun xa. Yigandi gabe, minifoonu, tufulle, i wa suugunu, i wa legene, baane su ɲaxalinten ni.|Tout le voisinage vient chez la fille : les hommes, les femmes, les enfants et même les vieilles personnes. C’est la fête, il y a beaucoup de nourritures des boissons et du gâteau. Ils chantent et dansent, tout le monde est content.||
+T|A ɲa ɲaxa yi kan di. Gundo da gina kurunba kita.|||fr_decale : le français de la page est « Son amie arrive et elle lui chante »
+@vqkxbW0KFE|Golliraqu|Les métiers|Jobs|Tandi Jackson|Banjugu S. Daraame|Muusa Hanmadi Jara|Michael Mape|Copyright © 2021, SIL-PNG Education for Life, CC BY 4.0 (© Asia Foundation et © Bilum Books, CC BY 4.0)|rajib_mitra@sil-lead.org/51e6d023-1e91-4417-87c4-b0e352d2c1a9
+I|Yaxaren wa yittirenmun gaagana taabalin kanma.|Une femme derrière une table vend des fruits et légumes.||
+M|yaxarin gaagandaana|vendeuse||
+I|Yugon wa sikki bitigin di xoodan yokkun falle.|Un homme est derrière le comptoir d'un magasin d'équipement sportif.||
+M|yugo gaagandaana|vendeur||
+I|Yugon wa masi dinka wurundini.|Un homme conduit une grande machine.||
+M|wurundaana|conducteur||
+I|Yaxarin abiyon wurundaana wa abiyonyiraamun di nan sigi abiyon tetten ŋa.|Une femme pilote en uniforme s'appuie sur un avion.||
+M|abiyo wurundaana|pilote||
+I|Yugon wa mobilin wuɲini na a sirondi.|Un homme regarde sous le capot d'une voiture pour la réparer.||
+M|mobili sirondindaana|mécanicien||
+I|Yaxare wa yugunne kitten jaarana.|Une femme panse le bras d'un garçon.||
+M|jaarandaana|infirmière||
+I|Yittun wa yugo yoorini. A wa soxono ti tongen ŋa.|Un homme, entouré de plantes, travaille la terre avec une houe.||
+M|soxaana|fermier||
+I|Yaxare wa taaxunu na ŋuno lifi.|Une femme est assise sur le sol et coud une jupe.||
+M|lifindaana|couturière||
+I|Yugu filli wa sollin konpe sigindini.|Deux hommes construisent un bâtiment en bois.||
+M|sakke|charpentier||
+@xKf7pBSfD6|Xibaarinde|Cors et percussions|Cors et percussions|Kaba Diouara et Bandiougou S. Dramé|texte d'origine en soninké|Muusa Hanmadi Jara|Yacouba Diarra dit Kays|Copyright © 2022, SIL-Mali, CC BY 4.0|rajib_mitra@sil-lead.org/217047d6-89f9-4097-93b9-710b7b82dc7f
+I|Yugo yogo wa dinxoore tinmi ti i kittun ŋa. Dinxoore ke wa taaxunu ɲiiɲen kanma.|||
+T|Kure nda xenu debe yi, taballen na timi.|||
+I|Yugo yogo wa dinme tinmi ti sollen ŋa. Dinme ke faten booxe.|||
+T|Debigume nda xenu, danŋe na kati ta sikko.|||
+I|Yugo yogo wa marafan katta kanmun ŋa.|||
+T|Xaɲaana xoore nda saxu, marafan wa katini.|||
+I|Maxanbaane yogo maxanyetunten wa buutun tinmi.|||
+T|Taalibon tuwini ti buutun ya yi.|||
+I|Maaɲo yogo wa taaxunu gudaaden kanma. A kittun do a taanun katunton ni ti jaben ŋa. Yirangillun wa a kunkun ŋa. Yaxaru filli wa legene do suugitan ŋa do maaɲo ke falle.|||
+T|Dexumen timini maaɲon ya da.|||
+I|Soxaana yogo, tongen wa a kunken ŋa, a wa tinmidifo yogo fuutene.|||
+T|Tulaaren timini leminun ya da.|||
+I|Yugo yogo wa jenben tinmi.|||
+T|Jenbe timindaanan kallen tuwini ti a katunde ta sikko.|||
+I|Yugo yogo do i yiranxooron do kufune yinmen ŋa a wa taaxunu na ɲiimen tinmi. Tinmidifo ke wa a tan kanma.|||
+T|Geseren do jaaren xibaarini ti ganbaren ya yi.|||
+I|Xirindifo kurunbanu filli faayi.|||
+T|Arajon do telefon ya n jawo ku su yi.|||
+@jK1ozJ2erz|Ke ni mani yi ?|Qu'est-ce que c'est ?|Ke ni mani yi ?|Banjugu S. Daraame|texte d'origine en soninké|Muusa Hanmadi Jara|Sue Beattie, Yaxuba Jara dit Kays et autres|Copyright © 2022, SIL LEAD Inc. et SIL International, CC BY 4.0|rajib_mitra@sil-lead.org/2d32885d-b0fd-4a7b-90d2-4d47d101ebe8
+I|Ku ni yokku ya yi gollen ga wa ɲaana ti i ya.|||
+T|Ke ni mani yi ?|Qu'est-ce que c'est ?||
+T|Mangon ya ni.|||
+T|Kiyen ya ni.|||
+T|Karotin ya ni.|||
+T|Kiiden ya ni.|||
+T|Tigan ya ni.|||
+T|Kayen ya ni.|||
+T|Tongen ya ni.|||
+T|Kanden ya ni.|||
+T|Gudaaden ya ni.|||
+@kLqbSFDRLL|Fantan haqiraliŋe|La petite grenouille intelligente|Kèng Kẹc Học Chữ (The Smart Frog)|Nguyễn Trần Thiên Lộc|Banjugu S. Daraame|Muusa Hanmadi Jara|Trần Lưu Đăng Nguyên|Copyright © 2012, Room to Read, CC BY 4.0|rajib_mitra@sil-lead.org/f5ffc89a-8c5e-466a-a087-f4828f7d9626
+I|Fantanbuccinne wa taaxunu korondonmen kanma jinxannen ŋa. A wa kitaaben xaraŋa a do nan tangi.|La Petite Grenouille est assise sur une feuille de nénuphar au bord d’un étang. Elle est en train de lire un livre et en même temps elle fait la pêche.||
+I|Fantanŋe wa xo a ga butu. Fantankuttun su wa a faayini ma nuqu laate yi.|Petite Grenouille semble triste. Toutes les autres grenouilles la regardent de loin.||
+T|Ke ni fantanŋe yogo, a wa birene naaxo di. Beesu wa soyini a yi. Sere su nta munda a do a nan sanga.|Petite grenouille vit dans un jardin. Tout le monde se moque d’elle. Personne ne veut jouer avec elle.||
+I|Yugunne wa padin ŋa i baren kanma. A konpen yokkun sanqinton ni. Fantanŋe fuxu a baren wure.|Un petit garçon est sur son lit, en train de faire un puzzle. Sa chambre est en désordre. Sous son lit est Petite Grenouille.||
+T|Fantanŋe ke butu. A bagu naaxon di. A ro konpen di. A daga fuxu yugunne baren wure.|Petite grenouille est très triste. Elle quitte le jardin et entre dans une maison. Elle se cache sous le lit d’un petit garçon.||
+I|Yugunnen ma da a xaranŋen jaabindun faayi. Yugunnen da i falle koyi i ma yi.|La maman du petit garçon regarde ses résultats scolaires. Le garçon a tourné le dos vers la maman, désintéressé.||
+T|Yugunnen ma ro a konpen di. A da a xaranŋen jaabindun faayi. A ti : - Jaabindi sirun nta an maxa. An nta munda nan ɲa yugunna haqiraliŋe ya yi ba ?|La maman du garçon entre dans sa chambre. Elle regarde ses résultats scolaires. Elle dit : « Tu n’as pas de bonnes notes. Tu ne veux pas devenir un garçon intelligent ? »||
+I|Yugunnen wa xenqene. A kayen wuɲinte. Sigirirenmun su yere bakka kaaranun di.|Le petit garçon est en train de dormir. Son cahier est ouvert et toutes les lettres s’échappent des pages.||
+T|Yugunnen nta gollini. A fuurinte. Koota yi, sigirirenmun su yere bakka a kayen di. Jaatirenmun xa yere bakka kaaranun ŋa.|Le petit garçon ne travaille pas du tout. Il est très paresseux. Un jour, toutes les lettres tombent de son cahier ! Et tous les chiffres tombent de leurs pages !||
+I|Fantanŋe ɲaxalinten kanpi bakka sigirirenmun naxa.|Petite Grenouille saute de joie parmi les lettres qui tombent.||
+T|Fantanŋe wa finna fuqu baren wure. A ga da sigirirenmun wari, a xaaru : - N wa a su xaraŋa. N haqiren wa liŋono. I ntaxa soyini in ŋa.|Petite grenouille est toujours cachée sous son lit. Quand elle voit les lettres, elle crie : « Je vais tout apprendre. Je serai intelligente et ils ne vont plus se moquer de moi ! »||
+I|Fantanŋe wa sigirirenmun su suusana. Taanun do kittun wa i ya. I wa fantanŋe deemana suusanden ŋa.|Petite Grenouille nettoie les lettres. Les lettres ont des mains et des pieds et elles aident à la grenouille à nettoyer.||
+T|Dooren gaben wa sigirirenmun do jaatirenmun ŋa. Golle ma ɲa ti i ya gelli wucci laate di. Fantanŋe xusa i su suusa.|Les lettres et les chiffres sont pleins de poussière. Ils n'ont pas été utilisés depuis longtemps. Petite grenouille les nettoie tous.||
+I|Fantanŋe kaawa sefetaanun do jaatun naxa. Kaye do xaalibe wa a maxa.|Petite Grenouille est étonnée au milieu des mots et des calculs. Elle tient un cahier et un crayon.||
+T|Sigirirenmun wa fantanŋe deemana na i xara na i safa. Jaatirenmun wa a deemana ti jaatenden do yiriganden ŋa.|Les lettres aident petite grenouille à épeler les mots et à écrire. Les chiffres l’aident à apprendre à compter et à faire des calculs.||
+I|Fantanŋe xaliben wa a maxa taaxunu i kayen kaane.|Petite Grenouille est agenouillée devant son cahier, son crayon en main.||
+T|Xaso noxon di, fantanŋe golli siri.|Petite Grenouille travaille dur pendant un mois.||
+I|Fantanŋe wa taaxunu kitaabi dinka raqa wuɲinten kaane na a xara. Kitaabi gabe wa a tetten ŋa.|Petite Grenouille est assise devant un grand livre ouvert en train de lire. Il y a des tas de livres.||
+T|Keeta ke, fantanŋe ra wa fo wo fo su xaraŋa.|Maintenant Petite Grenouille sait lire tout ce qu’elle veut.||
+I|Saaxen da sellaaden ɲa na fantanŋe xata bakka naaxon di.|Avec son balai, maman a chassé Petite Grenouille dans le jardin.||
+T|Koota yogo, yugunnen ma da fantanŋe ke wari i konpen di. A da a xata bakka.|Un jour, la maman du garçon découvre Petite Grenouille dans la chambre. Elle la chasse de la maison.||
+I|Fantanŋe wa abcd safana seyiŋen kanma. Fantanŋu tananu kaawanton wa a yoorini.|Petite Grenouille est en train d’écrire l’abc dans le sable. Elle est entourée d’autres grenouilles, qui sont étonnées.||
+T|A ga saage katta i naaxon ŋa, fantanŋen wa finna xaraŋa. Fantan kuttun ti a danŋa : - An ra wa xaraŋa, nan safandi, a do nan jaatendi, ken siro ! Yaala an ra wa o xa xaranŋundini ?|De retour dans son jardin, Petite Grenouille continue de s’instruire. Les autres grenouilles lui disent : « Tu sais lire, écrire et calculer, c’est génial ! Est-ce que tu peux nous donner des cours ? »||
+T|Ken yillakaran ŋa, yugunnen da i kayen wuɲi. A xaari : - Jaati-renmun do sigirirenmun su daga minna ? A nta tu ti fantanŋe da i su wutu. Saasa, a ya ni naaxon sere haqiraliŋen ŋa.|Le lendemain, le petit garçon ouvre son cahier. Il crie : « Où sont passés tous les chiffres et les lettres ? » Il ne sait pas que Petite Grenouille les a tous emportés. Elle est maintenant la plus intelligente du jardin.||
+@SltfcQarof|O kandeye|Notre décision|We made a decision (Decision)|Ursula Nafula|Banjugu S. Daraame|Muusa Hanmadi Jara|Vusi Malindi|Copyright © 2015, African Storybook Initiative, CC BY 4.0|rajib_mitra@sil-lead.org/416eba54-55e6-40dc-830f-01088d037494
+I|Debidunko, yugo do yaxare, lemine do xirise da me kafi me yi yitti xoore wure. I wa sefene me da, i ɲaxalinto.|||
+T|Fi gabe wa in deben di. Jiiwutira baane ya na non ŋa. Jaman wa dallana sikki do me yi kuudo na jin kita.|Mon village a beaucoup de problèmes. Il y a un seul point d'eau. Nous faisons une longue attente pour avoir de l'eau.|My village had many problems. We made a long line to fetch water from one tap.|
+T|Dinmanu ya, mobili xoore wa riini biraadon taxandi soron naxan ŋa. Jaman wa a dukku yitti xoore wure kuudo na i taqi xallun kita.|De temps en temps, un camion apporte des dons de nourriture. Nous attendons sous un grand arbre pour recevoir notre part.|We waited under one big tree for food donated by others.|
+T|Wuron ga na ro, o na o konpun raqun soxo kuudo fayaanon nan maxa ri xenu o yi.|Le soir nous fermons nos maisons à clé, très tôt, par peur du vol.|We locked our houses early because of theft.|
+T|Leminan gabe muruti na xaranŋen sigindi.|Beaucoup d'enfants abandonnent l'école.|Many children dropped out of school.|
+T|Yaxarinnun wa gollini buru an tini bulubondi yaxarinnu beenu ga debi xooron di.|Les jeunes filles travaillent comme servantes dans d'autres villes.|Young girls worked as maids in other villages.|
+T|Golle fo wo fo nta fonnanxayun maxa deben di. I yogonu wa gollini taaxalenmon teenun ya di.|Les garçons n'ont pas de travail dans le village. Quelques-uns travaillent dans des fermes voisines.|Young boys roamed around the village while others worked on people's farms.|
+T|Fanken ga na kare tanni, an na manan gabe gaben ya walli do noqun su ya.|Quand le vent souffle, il y a des sachets en plastique partout.|When the wind blew, waste paper hung on trees and fences.|
+T|Orodonmu kabanun wa fittene do noqun su ya. Soron wa terene kun kanma ma yogonu ga joogi.|Des tessons de bouteilles sont généralement jeté sur le sol. Les gens marchaient dessus quelques fois et se blessaient souvent.|People were cut by broken glass that was thrown carelessly.|
+T|Koota yogo ya, ji nta ponpe ke yi. Ken ŋa, o gongonun duurun ya n toqo.|Un jour, la pompe n’a plus donné d'eau. Alors nos seaux sont restés vides.|Then one day, the tap dried up and our containers were empty.|
+T|N faaba da meɲiye dabari debidunkon danŋa. Ken ŋa, a kiɲe ka do ka yi kuudo beesu nan ri ɲimi meɲiye ke yi.|Mon père a alors organisé une réunion des villageois. Il est allé de maison en maison pour inviter tout le monde à la réunion.|My father walked from house to house calling people to attend a village meeting.|
+T|Soron bagu na me ɲi yitti xoore wure, allankuye biraadon ga wa taxandini soron do me naxa noqu be yi.|Les gens se sont rassemblés sous le grand arbre où nous recevons les dons de nourriture.|People gathered under the big tree where we had got donated food.|
+T|N faaba sigi jaman naxa. A ti, O n xawa o deben fiinun yaaxen bagandini. Ken ŋa, o nan xawa nan golli doome ya.|Mon père s'est mis au milieu du rassemblement. Il a dit : « Nous devons résoudre les problèmes de notre village. Nous devons travailler ensemble. »|My father stood in the middle of the group. He said, “We need to solve the problems in our village. We need to work together.”|
+T|Siixu wuyun wa siino segi ya, a wa ginge kanma nan terinke. A xusa ti : - N wa sikki ti senoyen ŋa.|Diouma, 8 ans, écoutait, assis sur un tronc d'arbre. Il s’est porté volontaire : « Laisse-moi aider à nettoyer. »|Eight-year-old Juma, sitting on a tree trunk shouted, “I can help with cleaning up.”|
+T|Yaxare xa ti : - Oku yaxaru ra wa soxono.|Une femme a dit : « Nous, les femmes, pouvons cultiver. »|One middle-aged woman said, “The women can join me to grow food.”|
+T|Yugo giri nan sigi. A xa ti : - Oku xa yugu ra wa gede soxono kuudo na ji kita.|Un homme s'est levé. Il a dit : « Nous, les hommes, allons creuser un puits pour l'eau. »|Another man stood up and said, “The men will dig a well for water.”|
+T|O su su da xaarixan baane ɲa nan ti, o n xawa nan yille ya. Gelli ken kootan ŋa, o su duŋe nan golli doome kuudo na o fiinun yaaxen bagandi doome.|Nous avons tous crié d'une seule voix : « Nous devons changer nos vies. » Depuis ce jour-là, nous avons travaillé ensemble et résolu nos problèmes.|We all shouted with one voice, “We must change our lives.” From that day we worked together and solved our problems.|
+@KYjiEJDYic|Du koroosi ! Kasaara !|Attention ! Danger !|Dangerous Objects|Awua Gasper|Banjugu S. Daraame|Muusa Hanmadi Jara|Wiehan de Jager et SIL International|Copyright © 2015, Arua Core PTC, CC BY 4.0|rajib_mitra@sil-lead.org/9b14e2db-cec6-46d1-8ec6-364eb03f5b52
+T|Du koroosi ! Kasaara !|Attention ! Danger !|Dangerous Objects|
+M|saasu|les épines|Thorn|
+M|yinbe|le feu|Fire|
+M|siyindifo|la lame de rasoir|Razorblade|
+M|jaasi|la machette|Panga Knife|
+M|lomeeda|l'aiguille|Needle|
+M|marafa|le fusil|Gun|
+M|posine|le poison|Poison|
+M|samaqe|le serpent|Snake|
+@0f19EhhrOE|N naaxolenme|Mon petit jardin|My Little Garden|Bridget Krone, Sarah Slater et Glynis Lloyd|Banjugu S. Daraame|Muusa Hanmadi Jara|Megan Lotter|Copyright © 2021, SIL-PNG Education for Life, CC BY 4.0|rajib_mitra@sil-lead.org/4f1cf5f5-7edb-4423-a553-4cb5c0ed05c1
+I|Yugunne wa legene naaxolenme kaane. Deri dinkanun wa a kitten di. A ɲaxalinte. Yitti gabe wa wotorolenmen noxon di.|Un garçon heureux danse devant un petit jardin, en tenant de grandes feuilles. Dans une brouette se trouvent diverses plantes.||
+I|Yugunne wa terene a faaba kitten wa a maxa. A wa bera yogo koyini i faaba yi. Ɲagamen gaben wa non ŋa.|Un petit garçon marche en tenant la main de son père. Il montre du doigt un terrain qui n'est pas occupé. Il y a beaucoup d'ordures.||
+T|Bera yogo faayi !|Voici un terrain !||
+I|Yugunne da namasa fate wutu. A wa i nuxunnen ragana baawo a timen wa bakka.|Le garçon a ramassé une peau de banane. Il se bouche le nez parce que ça sent trop mauvais.||
+T|N wa a suusana.|Je le nettoie.||
+I|A faaba wa ɲagamu tananu kappa me yi.|Son père ramasse d’autres ordures.||
+T|N wa gollini xoyi in faaba.|Comme mon père.||français plus court : littéralement « je travaille » n’est pas rendu
+I|Yugunnen wa taaxunu buwaati duuro noxon di na du ɲa xoyi a ga wa mobilin wurundini.|Le garçon est assis dans une boîte vide et fait semblant qu'il conduit une voiture.||
+T|N wa sangana.|Je joue.||
+I|A faaba wa mobilin pinenun kappa me yi dingira di.|Son père empile des pneus de voiture.||
+T|N faaba wa gollini.|Mon père travaille.||
+I|Yugunnen wa doori sire roono buwaatin noxon di.|Le garçon met de la bonne terre dans la boîte en bois.||
+T|N wa ŋuɲen soxono.|Je travaille la terre.||
+I|A faaba wa ŋuɲen jagana.|Son père creuse la terre.||
+I|Yugunnen wa legene. Dari dinkanun wa a kitten di.|Le garçon danse en tenant de grandes feuilles.||
+T|N wa darun kuttu.|Je prends des feuilles.||
+I|A faaaba wa deri dinkanun kuttu. Yitti xabila gabe wa wotorolenmen noxon di.|Son père coupe de grandes feuilles. Dans une brouette se trouvent diverses plantes.||
+I|Yugunnen wa funsun tippi buwaatin noxon di.|Le garçon plante des graines dans la terre dans sa boîte.||
+T|N wa funsu tippi.|Je plante des graines.||
+I|A faaba wa funsun tippi a bera soxonten di.|Son père plante des graines dans la terre qu'il a labourée.||
+I|Yugunnen wa yittikingi buccinnun lolini.|Le garçon plante des petites branches d’arbre.||
+T|N wa yittun lolini.|Je plante des arbres.||
+I|A faaba da yitte loli " pinun " noxon di.|Son père a planté un arbre dans la terre dans le tas de pneus.||
+I|Yugunnen wa i yitti lolinton xumaarini ti jin ŋa.|Le garçon arrose ses arbres plantés avec une bouteille d'eau.||
+T|N wa in yittun xumaarini.|J’arrose mes arbres.||
+I|A faaba wa yitti lolinton xumaarini ti xumaaridifon ŋa.|Son père arrose les arbres plantés avec un arrosoir.||
+I|Yugunnen wa sangana ti mobililenmen ŋa.|Le garçon joue avec une voiture miniature.||
+I|A faaba wa yittu tananu lolini.|Son père plante d'autres plantes.||
+I|Yugunnen ɲaxalinten wa kanpini. A faaba wa i naxon faayini.|Le garçon saute joyeusement. Son père regarde son jardin.||
+T|Yaaa !|Hourra !||
+I|Yugunnen wa i naaxo lenmen faayini buwaatin di nan xaari.|Le garçon regarde son petit jardin dans la boîte et il crie.||
+T|Naaxo wa in maxa !|J’ai un jardin !||
+I|A faaba wa finna gollini i naaxon di.|Son père travaille toujours dans son jardin.||
+@FoPNapcrXn|Kanme|La pluie|Rain|Letta Machoga|Banjugu S. Daraame|Muusa Hanmadi Jara|Marleen Visser|Copyright © 2014, African Storybook Initiative et Molteno Institute, CC BY 4.0|rajib_mitra@sil-lead.org/3f939e54-d515-42f2-bfa4-d000f020e518
+I|Yaxarinne ɲaxalinten wa sangana kanmen wure.|Une fille joue sous la pluie, toute contente.||
+I|Yaxarinnen wa gongon fakkan jin roono xollen di.|La fille verse l'eau d'un seau dans une bassine.||
+T|Jin liŋen ni.|J’aime l’eau.||
+I|Yaxarinnen wa orodonmen fakkan jin roono orodonme tana noxon di.|La fille verse l'eau d'un verre dans un autre verre.||
+T|Jin sangen liŋen ni.|J’aime jouer avec l’eau.||
+I|Kanmen wa riini konpun do killun kanma. Noqun su xawo.|La pluie tombe sur les maisons et sur la route. Tout est mouillé.||
+T|Kanmen wa texene.|Il pleut.||
+I|Xollun do gongonun wa konpen kaane kuudo na kanjin raga.|Devant la maison, il y a des bassines et des seaux pour recueillir l'eau de pluie.||
+T|Kanmen wa jin kinni.|La pluie nous donne de l'eau.||
+I|Ŋuɲen kaawante, yaxarinnen do i menjanŋen wa sangana sellan ŋa. I wa sangana ti mobili dabarinton ŋa ti mexen ŋa.|Une autre fois, lorsqu'il fait sec, la fille joue dehors avec une amie. Elles jouent avec des voitures en fil de fer.||
+T|Sellan sangen liŋen ni.|J'aime jouer dehors.||
+I|Yaxarinnen wa kanmen faayini do palanteerin ŋa. A ɲaxalinte fe baawo a nta munda i baane nan toxo noxon di.|La fille regarde la pluie par la fenêtre. Elle n’est pas contente parce qu’elle ne veut pas rester à l’intérieur.||
+T|A wa kanna.|Mais il pleut.||fr_decale : la phrase soninké semble dire autre chose, à faire lire par un locuteur
+I|Yaxarinnen wa sangana sellan ŋa kanmen wure, a sewante.|La fille joue sous la pluie, toute contente.||
+T|Kanmen wure sangen liŋen ni.|J’aime jouer dehors sous la pluie.||
+I|Yaxarinnen saage konpen ŋa. A yintun xayu. A faaba wa a yintun senteni ti sentaaden ŋa.|La fille est retournée dans la maison. Ses cheveux sont mouillés. Son père l’aide à démêler ses cheveux avec un peigne.||
+T|A da i yintun xawondi.|Même si ça mouille mes cheveux.||
+@xzQNlFEhB0|An yaaxen na mani ya kanmun di ?|Qu’est-ce que tu vois dans le ciel ?|Look in the sky. What do you see?|Craig Aldred|Banjugu S. Daraame|Muusa Hanmadi Jara|Craig Aldred|Copyright © 2015, Craig Aldred, CC BY 4.0|rajib_mitra@sil-lead.org/c64e72fa-b42d-4f66-a7d4-b27d982bd6ca
+T|An yaaxen na mani ya kanmun di ?|Qu’est-ce que tu vois dans le ciel ?|Look in the sky. What do you see?|
+I|Yugunne wa kanmun faayini. Ke kitaabe noxon di, a wa kanmun fon su walla.|Un garçon regarde le ciel. Dans ce livre il verra toutes sortes de choses dans le ciel.||
+T|Kiyen bagu. Jabaren wa di.|Il fait jour et il fait chaud.||
+M|kiye|le soleil||
+T|Wuron ro.|Il fait nuit.||
+M|xaso|la lune||
+T|An taron wa manqanŋen di kanmun di.|Tu entends des petits bruits dans l'air.||
+M|yelinŋu|des oiseaux||
+T|Dire !|BOUM !||
+M|meɲexetiye|l’éclair||
+T|An wa xawono.|Tu vas être mouillé.||
+M|kanme|la pluie||
+T|Kiyen wa di, xa kiyen sanku.|Il fait jour mais le soleil se cache.||
+M|tabulle|des nuages||
+T|An taron wa masin manqanŋen di kanmun di.|Tu entends le ronronnement d'un moteur très haut dans le ciel.||
+M|fuurakanpinte|un avion||
+T|Aa ! A time ! A wa an texundini !|Ah, ça pue et te fait tousser.||
+M|tiide|la fumée||
+T|Kanmen do kiyen bagu. I da giya sirun bagandi.|La pluie et le soleil sont là en même temps et font de belles couleurs.||
+M|jaarunbun-danŋe|l'arc-en-ciel||
+M|saanu|les étoiles||
+@S65Ar64J5H|Tangaano|C'est mon poisson !|"My fish !" "No, my fish !"|Suraj J Menon|Sexina Kone et Banjugu S. Daraame|Muusa Hanmadi Jara|Soumya Menon|Copyright © 2014, Pratham Books, CC BY 4.0|rajib_mitra@sil-lead.org/cada85ec-9bc5-4aea-8496-f3ccd7c4fd6c
+I|Tangi sollun wa yugunnu filli siginton maxa.|Les deux garçons ont des cannes à pêche.||
+I|Yugunne ɲi saqa i konpen di. A wa du fuutunu i yinjogaade kanma. A yaaxen wa kiyen wa do palanteerin ŋa.|Un garçon est couché dans sa chambre. Il s’étire fort sur sa couchette. Il voit le soleil à travers la fenêtre. Une souris est à côté de sa couchette.||la souris n’est pas dans le soninké
+T|Karimu giri fane nan daga tangi.|Karim se réveille. - Allons à la pêche.||fr_decale
+I|Yugunnu ku filli do i tangisollun wa i kunkun ŋa nan yaala.|Les deux garçons marchent l’un vers l’autre avec leurs cannes à pêche sur les épaules. Ils sont heureux.||
+T|Karimu do Muusa wa dagana fanŋen ŋa.|Il part avec son ami Moussa.||fr_decale
+I|Yugunnun do yaxarinne wa me faayini. I su ɲaxalinton ni.|La fille et les garçons se regardent.||français plus long que le soninké, coupé à la partie correspondante
+T|I da Asa wari yitten tatten ŋa.|Ils voient Mariyama. - Viens avec nous !||fr_decale : Asa en soninké, Mariyama en français
+I|Yaxannen wa sefene yugunnun danŋa. Yugunnun wa kanna.|La fille parle aux garçons. Les garçons ont peur.||
+T|Asa wa i tonŋono nan maxa yanqa jin di.|Mariyama les avertit : - Ne tombez pas dans l’eau !||Asa en soninké, Mariyama en français
+I|Yugunnun wa dagana. Yaxarinnen wa wurunu do yugunnun ŋa.|Les garçons s’en vont. La fille et le son chat courent derrière les garçons. La fille essaye d’arrêter les garçons.||
+T|Asa wa dagana do i batte.|- Attendez-moi ! Je viens avec vous.||fr_decale
+I|Yugunnun do yaxarinne wa fanxannen ŋa. Yaxarinnen wa kanna, xa yugunnun wa soyini. I wa i tangisollun fittana jin di.|Les garçons arrivent au fleuve. Mais les garçons rient. Ils plongent les cannes à pêche dans l’eau.||français plus long que le soninké, coupé
+T|Fanŋen ŋa, i da gorenun fitta jin di.|Ils s’installent au bord du fleuve.||fr_decale
+I|Yugunnun do yaxarinnen wa riini ɲexe dinkanu kita. I su ɲaxalinton xaari.|Les garçons et la fille s’apprêtent à accueillir de gros poissons. Ils crient tous de joie.||
+T|I da ɲexen raga. I su ɲaxali.|Hé, les deux pêcheurs ont une touche !||fr_decale
+I|Yugunnun wa manqanŋen ŋa i tangi sollun wa i maxa.|Les garçons se disputent.||
+T|Karimu do Muusa wa gajanŋa do ɲexen ŋa.|- C’est mon poisson ! - Non, c’est le mien !||fr_decale
+I|Yugunnun nta wansono.|Les garçons ne se découragent pas.||
+T|Baananbe su wa kaccen fuutunu ti senben ŋa.|Chacun tire de toutes ses forces.||
+I|Tangisollun filli xose. Yugunne xenu jin di. Baanen xenu seyinŋen di. Tiirun da a raga.|Un garçon tombe dans l’eau. L’eau asperge. L’autre garçon tombe sur son dos sur le sable. Il a des vertiges.||français plus long que le soninké, coupé
+T|Leminun da du fitta jin di.|Ils tombent dans l’eau.||
+I|Gorun wa jin di kuudo na ɲexon raga. A da gorun kiɲandi gidi xoore yi.|||fr_decale
+T|Ɲexen da gorinkaccun fanama giden ŋa nan daga.|Hein ? Regarde ce que les poissons ont fait !||fr_decale
+@9zIzggW4k3|N yiraamu|Mes vêtements d'école|My school clothes|African Storybook, Clare Verbeek, Limbali Muyendekwa, Maureen Musale, Thembani Dladla et Zanele Buthelezi|Mahame Jaabi|Muusa Hanmadi Jara|Mlungisi Dlamini|Copyright © 2018, School of Education (UKZN) et African Storybook Initiative, CC BY 4.0|rajib_mitra@sil-lead.org/e7b13f25-9eaa-446f-aaf8-84c40cc70c8c
+I|Yaxananbucce da doroki bucce ro orobu xooren wure, taanun duuru. A diinan sire fe.|Une petite fille porte un t-shirt sous une grande robe avec les pieds nus. Elle serre le visage||
+T|N gida doroken nan xooro in da.|La robe de ma sœur est trop grande.||
+I|Orobu do puloweerin wa yaxanne yi. A ɲaxalinte fe.|Une fille porte une robe et un pull. Elle n’est pas contente.||
+T|Gidanyugon doroken nan xooro in da.|Le pull de mon frère est trop grand.||
+I|Yaxanne ta duuron wa terene. A ma a durantooro.|Une fille marche pied nu avec un sac à l’épaule. Elle ne se plaint pas trop.||
+T|Ke saki xooren ni.|Mon cartable est grand, mais pas trop grand.||français plus long que le soninké
+I|Yaxanne wa kanma na i dusiitaaden siiti. Gollen xoto a maxa.|Une fille essaye d’attacher sa ceinture. Elle se donne beaucoup de peines.||
+T|Ke dusiitaade nan roxo in da.|Cette vieille ceinture est trop petite.||
+I|Yaxanne wa i kittun gusunu me yi, a butunten ni. Taaxaade wa a falle.|Une fille croise les bras, elle est triste. Derrière elle il y a une chaise.||
+T|Ke kufune nan roxo in da.|Le chapeau de ma poupée est petit.||
+I|Yaxanne ke wa taaxunu taaxaade kanma, susetin wa a ta duuron di. A butunten ni.|La fille est assise sur une chaise, elle porte des chaussettes sans chaussure. Elle est triste.||
+T|Susetinun wa in tan di.|Mes chaussettes sont de la bonne taille… mais de la mauvaise couleur.||fr_decale
+I|Teppunun wa konpen noxon di, roraqen do palanteerin texenton ni.|Une paire de chaussure est dans une chambre, la porte et la fenêtre sont fermées.||
+T|Nke wa ku teppunu munda.|J’aime mes nouvelles chaussures.||
+I|Kufune wa yaxanne yinmen ŋa, doroki bucce wa orobun wure, susetinun wa tan ŋa, teppu raxa texenton noxon ŋa. A ɲaxalinten ni.|Une fille porte un chapeau sur sa tête, un t-shirt sous une robe, des chaussettes et des chaussures fermées. Elle est contente.||
+T|Ku yiraamu da in raga. N wa dagana xaralan ŋa.|Je suis prête pour aller à l’école.||
+@4nbOCcwnKI|Nan kuuɲindi|Saluer|Greetings|Tandi Jackson|Kaba Diouara|Muusa Hanmadi Jara|Michael Mape|Copyright © 2021, SIL-PNG Education for Life, CC BY 4.0 (© Asia Foundation et © Bilum Books, CC BY 4.0)|rajib_mitra@sil-lead.org/642c3a89-e952-486a-ba12-b57ceccba4c8
+I|Yaxarinne wundi suxuban ŋa, a wa du fuutunu. Menjanyaxanne da a kuuɲi ti palanteerin ŋa.|||
+T|- An wuyi jamu ! - Ma jamu ! An moxo ?|||
+I|Gidanyaxare wa i xoxonnayugon kuuրini, i daganto xaranlan ŋa, a booton wa a fallen ŋa.|||le livre écrit « kuuրini » avec une lettre arménienne à la place de ɲ
+T|- E ! Sira ! - Muusa, an wuyi kan moxo yi ?|||
+I|Yaxarinnen kiɲe xaranlan ŋa, a wa i menjanŋun kuuɲini.|||
+T|N menjanŋu, xa moxo ! - Sira, xori jamu ya n wuyi ?|||
+I|Xaramoxoyaxaren do xaranlenmon wa me kuuɲini xarankonpen noxon ŋa.|||
+T|- N ma yaxare, an wuyi jamu ! - Leminu, xori toora ma wuyi !|||
+I|Kootan xaranŋen ɲame. Xaranlenmon wa dagana.|||
+T|- N ma yaxare, hari na o koyi me yi ! - O wa xunbane, na xa siru kiɲandi !|||
+I|Killen ŋa, yaxarinnen wa i menjanŋu filli kuuɲini : yugunne do yaxanne.|||
+T|- N menjanŋu, xa moxo ! - Sira, an kira jamu ?|||
+I|A ga kiɲe kan ŋa, yaxarinnen do i xoxonnayugon kuuɲi ken do sangen ga me yi.|||
+T|- Muusa, an moxo ? - Sira, an do ke dinma !|||
+I|Yaxarinnen wurunten gemu i faaba yi na a kuuրi.|||le livre écrit « kuuրi » avec une lettre arménienne à la place de ɲ
+T|- N faaba, lella ! - Sira, an kira kan moxo yi ? Xaranlan moxo ?|||
+I|Wuron ro. Deenan wa xenqene. Yaxarinnen wa dagana saxu. Saaraanon taaxunton wa xuben noxon ŋa, i da me kuuɲi.|||
+T|- N faaba, jamu na wuyi, n ma jamu na wuyi. N baayi, na o wuyindi jamu ya ! - Sira, na wuron xeerin kini o su yi !|||
+@EGIj27WKeb|Yittu|Les arbres|Trees|Tandi Jackson|Banjugu S. Daraame|Muusa Hanmadi Jara|Michael Mape|Copyright © 2021, SIL-PNG Education for Life, CC BY 4.0 (© Asia Foundation et © Bilum Books, CC BY 4.0)|rajib_mitra@sil-lead.org/2439a651-3f94-43d9-b5fe-77e2bb2e7e51
+I|Kore wa yigene yitti xoore wure. Leminun wa sangana yitten kanma.|Une famille est assise sous un grand arbre, en train de manger. Des enfants jouent dans l’arbre.||
+I|Mangoro tindinka wa no. Gingu, koronme, a do ɲiimun do darun wa a yi. Yittirenmun wa a yi, kun ga ni mangoronun ŋa.|Il y a un grand arbre, un manguier constitué d’un tronc entouré d’écorce, de racines, de branches, de rameaux, de feuilles et il porte des fruits : des mangues.||
+T|Yitten wa fo gabe kinni o yi.|Les arbres nous offrent beaucoup.||
+I|Yugo wa yittitiŋen kuttu ti sagaade yi na a ɲa fuure yi.|Avec une grande hache, un homme découpe un tronc d'arbre couché pour en faire un bateau.||
+M|Yitten tiŋe|Leurs troncs||
+I|Soron wa derun ɲaana biiren ŋa.|Les gens mettent de grandes feuilles sur un cadre en bois pour faire un toit.||
+M|Yitten deru|Leurs feuilles||
+I|Yugunne do yaxarinne wa mangu liŋu kanbunu.|Un garçon et une fille mangent des mangues juteuses.||
+M|Yitten renmu|Leurs fruits||
+I|Yelinsonka do yelinlenmu filli wa yitte kanma. Sollen do tibankonpe wa i falle.|Dans un arbre, il y a le nid d'un oiseau avec deux petits. Derrière elle se trouve une maison faite de bois et de feuilles.||
+M|O konpun danŋa|Pour nos maisons||
+I|Yugunne wa koko yigana koko tiŋe wure.|Un garçon sous un palmier mange des noix.||
+M|O yigandun danŋa|Pour notre nourriture||
+I|Yugo wa darun juruni gollanlenme noxon di.|Quelqu'un écrase des feuilles avec un pilon dans un petit mortier.||
+M|O safaarun danŋa|Pour nos médicaments||
+I|Kayitin do kitaabe wa yugunne kaane, a wa dare yogo ɲoomini.|Un garçon a un tas de papier et un livre devant lui et montre du doigt une feuille de papier.||
+M|O kayitinun danŋa|Pour notre papier||
+M|Sirafun danŋa|Pour l’ombre||
+M|Liŋoyen danŋa|Pour notre plaisir||
+I|Debi xoore kaaran ŋa, leminun wa sangana jin di yitte kaaran ŋa.|Près d'une grande ville, des enfants jouent dans l'eau sous un arbre.||
+T|O yittun nan liŋi o danŋa.|Nous aimons nos arbres.||
+@kOCCqSolBV|N menjanŋu|Mes amis|Friends|Zimbili Dlamini et Hlengiwe Zondi|Kaba Juwara et Banjugu S. Daraame|Muusa Hanmadi Jara|Catherine Groenewald|Copyright © 2014, African Storybook Initiative et Molteno Institute, CC BY 4.0|rajib_mitra@sil-lead.org/008ac825-6723-4cba-ac21-29245552e4a6
+T|Nke toxon ni Siixu.|Bonjour, je m’appelle Sékou.||« Bonjour » n’est pas dans le soninké
+T|N do in menjanŋun faayi.|Voici mes amis.||
+T|N menjanŋun faayi : - Sira, Fanta, Hawa, a do Muusa.|Sira, Fanta, Hawa et Moussa.||
+I|Xooda kati yiraamu wa yaxanne yi, a wa xoodan katta.|Une fille porte une tenue sportive, elle joue au ballon.||
+T|Sira wa xoodan katta.|Sira aime jouer au football.||fr_decale : le soninké ne dit pas « aime »
+I|Yaxanne wa lanben ŋa, a wa xinini.|Une fille est dans une rivière, elle nage.||
+T|Fanta wa xinini.|Fanta aime nager.||fr_decale : le soninké ne dit pas « aime »
+I|Yugunne taaxunten wa soyini yitte falle.|Un garçon est assis derrière un arbre.||
+T|Muusa wa muqu- muqen mulla.|Moussa aime jouer à cache-cache.||
+I|Yaxanne taaxunten wa yitte wure, kitaabe ŋuɲinte wa a kitten ŋa.|Une fille est assise sous un arbre, elle tient un livre ouvert.||
+T|Nke wa ku su mulla.|Moi, j’aime tout ça.||
+T|N do Sira wa xooda katini doome.|Jouer au football avec Sira.||
+I|Yugunne do yaxanne wa lanbe yi. Yugunnen wa jin sanqini katta yaxannen ŋa.|Un garçon et une fille sont dans la rivière, le garçon asperge l’eau sur la fille.||
+T|N do Fanta wa xinini doome.|Nager avec Fanta.||
+I|Yugunnen wa muqu yitte falle, a wa muuɲunu, yugunne tana wa a muurunu.|Un garçon se cache derrière un arbre, il sourit. Un autre garçon le cherche.||
+T|N do Muusa wa muqu-muqen ŋa.|Jouer à cache-cache avec Moussa.||
+T|Anken na mani mulla ?|Qu’est-ce que tu aimes faire ?||
+T|O na xoodan katu !|Viens jouer au football !||
+T|O nan xini doome !|Viens nager !||
+T|O na muqu-muqen dabari !|Viens jouer à cache-cache !||
+T|Xa ri o n xara !|Viens lire !||
+I|Leminu ku karagi wa lanben ŋa. Fillo wa xinini ti mana fanka fanken ŋa.|Les trois filles et les deux garçons sont dans la rivière. Un garçon et une fille nagent à l’aide d’une chambre à air.||
+@fhFwtH31Ze|Tiganu|Tout un tas d’arachides|Tout un tas d’arachides|Marian Hagg|Banjugu S. Daraame|Muusa Hanmadi Jara|Marieke Duijm|Copyright © 2022, SIL-Mali, CC BY 4.0|rajib_mitra@sil-lead.org/71c8764e-f810-459e-8f77-74f7b4ce6e3d
+I|Yugunne do yaxarinne wa tiganun kappa me yi do nan sanga ti i ya.|||
+T|Tiga baane wa Kunda do Tanba maxa.|Adama et Hawa ont chacun une arachide.||Kunda et Tanba en soninké, Adama et Hawa en français
+T|Ken yillankara, tiganu filli wa baane su maxa.|Le lendemain ils en apportent deux chacun.||
+T|Ken falle, tiganu naxati wa baane su maxa.|Alors le jour suivant, chacun apporte combien d’arachides ? Quatre.||
+T|Bita naxatandi, tiganu seegi wa baane su maxa.|Alors le quatrième jour, chacun en apporte combien ? Huit.||
+T|Bita karagandi, tiganu tanmi do tunmu wa baane su maxa.|Alors le cinquième jour, chacun apporte combien d’arachides ? Seize.||
+T|Bita tunmundi, tandunme do tiganu naxati wa baane su maxa.|Alors le sixième jour, chacun apporte combien d’arachides ? Trente-deux.||incohérence dans le livre : tandunme do … naxati se lit 24 et non 32 (à confirmer)
+T|Koyen tinme, i da tiganun gana ti kande yi.|Le septième jour, ils ont besoin d’un panier pour les apporter.||
+T|Koyi fillandi, i da tiganun gana ti wotoro yi.|À la fin de la deuxième semaine, ils ont besoin d'une brouette.||français plus long que le soninké, coupé
+T|Ken falle, i kawu wurufon da tiganun gana.|La troisième semaine, leur oncle vient les aider avec son camion.||français plus long que le soninké, coupé
+T|Xason tinme, Kunda do Tanba da tigan gaben kita.|Et vers la fin du mois, tu peux t’imaginer ?||fr_decale
+T|Xa da tiga yogo noono.|Peux-tu trouver quelques arachides ?||fr_decale
+T|Keeta, an ra wa i fillana ta manime ?|Tu sais doubler jusqu’à combien ?||
+@yYnnpX9t3T|Gundufoonun wa riini mini|Les animaux viennent boire|Counting animals|Zanele Buthelezi, Thembani Dladla et Clare Verbeek|Almoustapha Haoussa|Muusa Hanmadi Jara|Rob Owen|Copyright © 2007, School of Education and Development (UKZN) et African Storybook Initiative, CC BY 4.0|rajib_mitra@sil-lead.org/1b5ca241-3de6-46c1-b0e2-fd8056ee7a1d
+T|Tuuri baane wa minni.|Un éléphant vient boire.||
+T|Gundunɲogomu filli wa minni.|Deux girafes viennent boire.||
+T|Gundunaanu sikki wa minni.|Trois buffles viennent boire.||
+T|Waaliwaalinu naxati wa minni.|Quatre aigrettes viennent boire||
+T|Siinu karagi wa minni.|Cinq gazelles viennent boire.||fr_decale : dans le livre Fonmuumu tanmi, siinu = chevaux ; l’image montrerait des phacochères
+T|Gijinfaru tunmi wa minni.|Six phacochères viennent boire.||fr_decale : même inversion que la ligne précédente
+T|Gundunfaru ɲeri wa minni.|Sept zèbres viennent boire.||
+T|Fantanŋu seegi wa banbene.|Huit grenouilles nagent dans l’eau.||
+T|Ɲexu kaabi wa banbene.|Neuf poissons nagent dans l’eau.||
+T|Jarinten wa riini.|Puis, un lion vient boire !||
+T|Ko wa toqo do jarinten ŋa ?|Qui ose rester là ?||
+@d1uPe7nIMc|Fonmuumu tanmi|10 animaux|This ... These|Lecture Pour Tous, Cambodge|Mahame Jaabi et Banjugu S. Daraame|Muusa Hanmadi Jara|Bi Cha Ryea|Copyright © 2019, The Asia Foundation, CC BY 4.0|rajib_mitra@sil-lead.org/9548e96a-1590-4378-aa5d-634f29b8d543
+I|Tuure, si, tuune, gijinganja, samaqe, seliŋe, wandalle, yeliŋe, yeliŋe tana, a do waaliwaali.|Un éléphant, un cheval, un chacal, un rhinocéros, un serpent, un coq, un canard, un oiseau et une aigrette.||
+I|Ganman wa taabalin kanma nan yige.|Le coq est à table.||français plus long que le soninké, coupé
+M|ganma baane|1 coq||
+I|Wandallu filli wa xinini jin di.|Deux canards sont sur l’eau.||français plus long que le soninké, coupé
+M|wandallu filli|2 canards||
+M|yeliŋu sikki|3 oiseaux||
+I|Yeliŋu naxati deere.|Quatre oiseaux volent.||
+M|yeliŋu naxati|4 oiseaux||
+I|Waaliwaalinu naxati wa jin di. Karagandin wa munda nan tugi.|Quatre aigrettes sont sur l’eau. La cinquième aigrette descend sur l’eau.||
+M|waaliwaalinu karagi|5 aigrettes||
+M|samaqu tunmi|6 serpents||
+I|Siinu ɲeri wa baamini gunnen di.|Sept chevaux galopent dans la brousse.||
+M|siinu ɲeri|7 chevaux||
+M|ginjinganjanu seegi|8 rhinocéros||gijinganja sur la couverture, ginjinganjanu dans la page
+M|tuunu kaabi|9 chacals||
+M|tuuru tanmi|10 éléphants||
+M|fonmuumun su|tous les animaux||
+@cdzBNo0ekL|Duna gunnu|Les paysages du monde|Les paysages du monde|Hazel Large et Marian Hagg|Banjugu S. Daraame|Muusa Hanmadi Jara|Pexels.com|Copyright © 2022, SIL-Mali, CC BY 4.0|rajib_mitra@sil-lead.org/55357b6d-4930-45e8-965d-a65431b999a1
+I|Soron do ɲogomun wa seyinŋen kanma gunjuran di.|||
+I|Ɲogongumun do i ɲogomun wa dindinŋan kanma.|||
+T|Yugun wa ɲogomun kanma gunjuran di.|||
+I|Nagaanan wa katta gundunfarun ŋa. I wa yigene gunnen di.|||
+T|Nagaanan do gundunfarun wa sokken do yittun di.|||
+I|Yitti gabe da teenun do deben yoori.|||
+T|Yitti xoorun gaben wa xoroban (digan) di.|||
+I|Yugu filli do i fudinun wa yanqana bakka giden ŋa. Yittun do teenun wa non ŋa.|||
+T|Soron wa sette gidi gillun kanma.|||
+I|Tangindaanan wa i jalan fitana xaaren di.|||
+T|Tangaanan wa i jalan fittana fanŋen di.|||
+I|Soxaano filli wa naanun fuutunu neesin di.|||
+T|Soxaanan do i naanun wa mullen do neesin di.|||
+I|Saxa ɲaxanten wa debixooren di.|||
+T|Soron do wurufon gaben wa debixooren di.|||
+I|Jiidunfuuri dinka wa geeji kanma kanfinan wure.|||
+T|Jiidunfuuren wa geeji kanma.|||
+@N9Q8hoemb6|Selinyaxare do Tuɲiiɲa|La poule et le millepatte|Chicken and Millipede|Winny Asara|AMALAN (Ncanba Silla do Sixina Saaxo)|Muusa Hanmadi Jara|Winny Asara|Copyright © 2014, African Storybook Initiative, CC BY 4.0 (anglais repris de africanstorybook.org, livre 9094, CC BY 4.0)|rajib_mitra@sil-lead.org/d03f221d-747e-4f61-9a71-937af9c3bb01
+I|Selinyaxare do tuɲiiɲa wa terene doome killen kanma.|||
+T|Selinyaxare do tuɲiiɲan ni menjanŋun ya yi. Dinma su, i na me firinden ya yi. Koota yogo, i ti i wa xoodan katta na a tu i soro filli di sere be ga xoodan katta siri.||Chicken and Millipede were friends. But they were always competing. One day, they decided to play football to see who was the best player.|page 1
+I|Selinyaxare do tuɲiiɲa wa doome xooda katiran ŋa.|||
+T|I daga xoodakatiran ŋa na xooda katten joppa. Selinyaxare jayen ɲi, xa, Tuɲiiɲa ɲi ga n jawo a yi. Selinyaxare ɲi xoodan katta ma noqu laate. Tuɲiiɲa xalle ɲi laatono diina seliŋe yi. Selinyaxare da butten jonŋa.||They went to the football field and started their game. Chicken was fast, but Millipede was faster. Chicken kicked far, but Millipede kicked further. Chicken started to feel angry.|page 2
+I|Selinyaxare do i kanpi dandanton ɲa jallan tangandaanan ŋa.|||
+T|Ken ŋa, i gemu a di sere baane su na xoodan katu katta jalan tangandaanan ŋa. Tuɲiiɲa fana ɲa jalan tangandaanan ŋa. Selinyaxare da jalan yonko ta baane. Ken falle, Selinyaxare xa ɲa jalan tangandaanan ŋa.||They decided to play a penalty shoot-out. First Millipede was goal keeper. Chicken scored only one goal. Then it was Chicken's turn to defend the goal.|page 3
+I|Tuɲiiɲa da jallan yonko ta baane, Selinyaxare sigiten xenu.|||
+T|Tuɲiiɲa da xoodan katu na jalan yonko. Tuɲiiɲa da xoodan yillankupa nan jalan yonko. Tuɲiiɲa da xoodan turuki na jalan yonko xadi. Ken di, tuɲiiɲa da jalan yonko ta karago.||Millipede kicked the ball and scored. Millipede dribbled the ball and scored. Millipede headed the ball and scored. Millipede scored five goals!|page 4
+I|Tuɲiiɲa da safandimasin faayi fo be ga a koyini nan ti i da Selinyaxare firi xoodakatten ŋa. Selinyaxare do i soomon dandanton giri katta a yi.|||
+T|Selinyaxare butu baawo xoodakatten ma liŋi a yi. Tuɲiiɲa soyi a yi baawo menjanŋen da noqun su ɲa manqanŋen ŋa.||Chicken was furious that she lost. She was a very bad loser. Millipede started laughing because his friend was making such a fuss.|page 5
+I|Selinyaxare da xoodan wara i feqen wure, a do Tuɲiiɲa ma gemu killen di.|||
+T|Selinyaxare ga butu, a xusa tuɲiiɲan toni.||Chicken was so angry that she opened her beak wide and swallowed Millipede.|page 6
+I|Selinyaxare da i kuusen faayi baawo a toron wa manqanŋe di. Tuɲiiɲa ma xa da a faayi.|||
+T|Selinyaxare dagante kan ŋa, a do tuɲiiɲa ma gemu killen di. Tuɲiiɲa ma da a tirindi : « An ma in renmen wari ba ? » Selinyaxare ma sefe, tuɲiiɲa ma jootinten ɲi.||As Chicken was walking home, she met Mother Millipede. Mother Millipede asked, "Have you seen my child?" Chicken didn't say anything. Mother Millipede was worried.|page 7
+I|Selinyaxare wa xo a ma selle.|||
+T|Tuɲiiɲa ma da manqanŋinne mugu « N ma, n deema. » Ken di tuɲiiɲa ma terinkandi. Manqanŋen ɲi bakka ti Selinyaxare raqen ŋa.||Then Mother Millipede heard a tiny voice. "Help me mom!" cried the voice. Mother Millipede looked around and listened carefully. The voice came from inside the chicken.|page 8
+T|Tuɲiiɲan ma ti i renmen da : « dudoxoto ti an feeranun ŋa. » Tuɲiiɲan timen bagu ma selinyaxare ga watini.||Mother Millipede shouted, "Use your special power my child!" Millipedes can make a bad smell and a terrible taste. Chicken began to feel ill.|page 9
+I|Tuɲiiɲa soyinten xenu seyen di.|||
+T|Selinyaxare goqi nan xaaxi. Tuɲiiɲa tirigiso, nan texu, nan texu. Tuɲiiɲa tunbagu.||Chicken burped. Then she swallowed and spat. Then she sneezed and coughed. And coughed. Millipede tasted disgusting!|page 10 ; le soninké écrit Tuɲiiɲa là où l’anglais parle de la poule
+I|Tuɲiiɲun filli sege yitten ŋa. Selinyaxare da i falle koyi nan ŋiɲen bunu.|||
+T|Selinyaxare texu ma a ga tuɲiiɲa ficcana. Tuɲiiɲa do i ma daga fuxu yitte yogo wure.||Chicken coughed until she coughed out Millipede. Mother Millipede and her child crawled up a tree to hide.|page 11
+T|Gelli ken ŋa, selinyaxare do tuɲiiɲan ɲa xonno yi.||From that time, all chickens and millipedes were enemies.|page 12
+@CPLWH5RQ0U|Geesimeraana do Janba|Anansi et le vautour|Anansi and Vulture|Conte du Ghana|AMALAN (Ncanba Silla do Sixina Saaxo)|Muusa Hanmadi Jara|Wiehan de Jager|Copyright © 2014, African Storybook Initiative, CC BY 4.0 (anglais repris de africanstorybook.org, livre 996, CC BY 4.0)|rajib_mitra@sil-lead.org/2eeeb9c6-ffd7-4d88-baab-7d9a0b2132d9
+I|Geesimeraana do janba wa yinmanken do xirisun faayini. Geesimeraana butu, janba wa soyini.|||
+I|Geesimeraana do kanjaane wa gallen noxon di, i wa janqilaado sirun faayini. Kanjaane ɲaxalinten ni, xa, geesimeraana na xo nuxulenmiten ya.|||
+T|Geesimeraana do kanjaane ɲi menjanŋun ya yi. I ɲi debe laxafiyante di giden kanma. Galli xoore ɲi kanjaane maxa janqilaadon do yittirenmun gabun ga a noxon ŋa. Kanjaane da i nuxudunxullaaxun su ɲa katta i menjanŋen ŋa, ken ma geesimeraana fata suuxuye yi.||Anansi the Spider, and Rabbit were friends. They lived in a peaceful village in the mountains. Rabbit owned a big farm with lots of vegetables and fruit. Even though Rabbit shared generously with his friend, Anansi was unhappy and jealous.|page 1
+T|Ken ŋa, geesimeraana da feera bure sinma i ga n katta kanjaane gallen ragana a yi moxo be ya. Wuccinne kanjaane yille tanpiyen di hari wuyira nta a maxa. Geesimeraana ɲa bannan ŋa ti Kanjaane ŋiiɲen do i nuxudufoonun ŋa.||So Anansi thought of a clever plan to take over Rabbit's farm. Soon Rabbit was left poor and homeless. Anansi was the proud owner of all Rabbit's land, vegetables, and fruit.|page 2
+T|Geesimeraana daga i yittirenmun do i janqilaadonun gaaga saxan di. A ga da xaalisi be kita, ken wa kande fakka. A da makka xobo i koren da ti xaalisi buccinne yi. A da a saxundi xaalisin kutten kanma kanden noxon di.||Anansi went to the market to sell his fruit and vegetables. He made so much money that he filled a big basket with it! With some of the money, he bought maize for his family, and put it on top of the money in the basket.|page 3
+T|Geesimeraana da i kan killen raga yokken wa a yinmen di, a wa suugunu. A wa a kanma nan sinme i ga n xawa fo wo fo su xobono ti i xaalisin ŋa.||Anansi happily headed home with his basket on his head, singing. He was thinking about all the things he was going to buy with his money.|page 4
+T|Killen di, kanmen da a fina. Ken lagarun ɲa ji xoore ya. Geesimeraana da i yokkun wara killen kaara baanen ŋa, yitti xoore wure. A taaxunten yaaxen na kande ke ya yi.||On the way, it started to drizzle. Soon the drizzle turned into a heavy downpour. Anansi the Spider left his basket on the side of the road to shelter under a tree. But from there he kept a close watch on his precious basket.|page 5
+T|Kanmen texe ma geesimeraana faten ga safini nan muro. Ken di, a wuru katta kunme yi nan ti du danŋa. « N wa toqo ke kunme di ma kanmen ga n kuti, a nda ɲa moxo wo moxo, makka ke wa roono in goden do jin naxa. »||It started to rain even more heavily, and Anansi was getting cold and wet. So he ran into a hole. "I will stay in this hole until the rain stops," said Anansi to himself. "At least my money is protected by the maize I put on top of it."|page 6
+T|Wucce ga dangi, janba da yokken wari taaxunu killin tatten ŋa. A da makkan do xaalisin wari kande ke noxon ŋa. A da i kanpun bifindi kanden kanma saado kanmen ga sikki.||A little while later, Vulture was flying around and spotted the basket on the side of the road. He saw that there was money and maize in the basket. So he covered the basket with his wings and waited for the rain to stop.|page 7
+T|Geesimeraana da janba wari taaxunu i kanden kanma. A ti janba danŋa : « Nuwaari in menjanŋen an ga da in kanden tanga. » Janba ti : « Geesimeraana an haqutoxo, an ra wa saagene an digaame ke yi ba ? An kanden ba ? » Ke ni in ke xallen ya yi. N da a ɲi killen kaara baanen ŋa. Geesimeraana ma saxu a yi. A saage tini : « N ke xallen ya ni. »||Anansi saw Vulture sitting on his basket. "Oh thank you, my friend, for protecting my basket," he said to the Vulture. "Excuse me, Anansi, did I hear you right?" asked Vulture. "Your basket? This basket is mine! I found it here on the road side!" Anansi could not believe his ears! "It's mine, I tell you!"|page 8
+T|Geesimeraana butunten daga fayiyen moxon ko yinmanken danŋa. Janba ti yinmanken do xirisun danŋa, « Ko n katta kande fakka xaalisi do makka walla killinxannen ŋa koroosinda ga nta a yi ? » Geesimeraana ti : « N ke yaaxen ɲi in kanden ŋa an ga riini dinma be. » Janba ti : « N ɲi kande ke koroosini ma biranbe an ga riini ti an xallen ya ni. »||Furious, Anansi reported the theft to the chief. But Vulture said to the chief and his elders, "How could anyone leave a basket full of money and maize unguarded on the road?" "But I was watching my basket. It's my money and my maize!" said Anansi. "I was looking after the basket when you came and said it was yours!" replied Vulture.|page 9
+T|Yinmanken do xirisun ga da sefaanon filli terinka, i da a muuru i maxa i nan laato i ya. Xirisun da me wari wucci laate noxo ya fi ke kanma. Ken falle, i gemu fo baane kanma.||When the chief and his elders had listened carefully to both sides, they sent Anansi and Vulture away. They discussed the story for a long time. Eventually they reached a decision.|page 10
+T|I da geesimeraana do janba xiri. I ti i danŋa : « Janba tonŋun wa an maxa, an feti fayaana yi. Geesimeraana an sigi do fo yi an xalle ga feti ke be yi. » Geesimeraana ma saxu a yi, a xusa wu.||They summoned Anansi and the Vulture again. "We believe Vulture's story," they said. "He is not the thief. You were trying to claim something that was not yours." Anansi could not believe his ears! He burst into tears.|page 11
+T|Geesimeraana jaragindi xibaaren sanqi do fanken ŋa. A daganten taron wa kanjaane soyixannen ŋa. Kanjaane yille katta i ten ŋa nan jokki do i janqiladonun do i yittirenmun soxoyen ŋa. Xa, geesimeraana kori xadi, menjanŋen ntaxa a maxa.||The news soon spread that the judgement had gone against Anansi. As he walked away, he heard Rabbit laughing and laughing. Rabbit went back to his farm and grew fruit and vegetables. But Anansi was poor again, with no friends.|page 12
+@EJbShQcqJN|Tunka jarinte ma saha|Le roi est malade|Lion is Sick|Francisco Escondido|Banjugu S. Daraame|Banjugu S. Daraame|Claudio Molina|Copyright © 2014, Little Zebra Books, texte © SIL-Mozambique, CC BY 4.0. Le texte soninké est une adaptation courte : l’anglais (africanstorybook.org, livre 31702) ne s’aligne pas page à page|rajib_mitra@sil-lead.org/b5846e0c-81ff-4603-9ceb-f6da7b1ce18e
+I|Jarinte yogo ya ni. A wa xenqene i baren kanma. Xufa xoore wa bifini a yi. Jarinte ke ni tunkan ya yi. A ma saha.|||
+T|Jarinte do gundufo tananu wa gunnen di. Koota yi, i xirise tunka jarinte watu nan watu nan dangi haqen di.|||
+I|Tuure, tibile, a do gundufo tana wa yaalana gunnen di. I sunonton do i tanpinto. Wuron wa roono.|||
+T|Ken di, gundufoonun giri do nuqun su. I ri bagu tunka jarinte yi. I da feeran su kutu na tunka jarinte deema. Nxa, tunka jarinte xaaru i ya. I su xusa wuru nan daga.|||
+I|Laxabure da tunka jarinte watunten wari. A saaganten da i kitten wutu ti o wa katti kaane. A ɲaŋontan soyi nan daga.|||
+T|Ken falle, laxabure xa ri. A nta kanjaane munda. Ken ŋa, laxabure xusa sefe jarinte da. A ti, an yitten na kanjaane ya maxa.|||
+I|Laxabure daga sefe kanjaane da na i kitten ɲoomi nuqu laate. Kanjaane terinke nan kaawa.|||
+T|Ken falle, laxabure daga kanjaane banŋe. A da kanjaane wuli i tibankonpen di. A ti tunka jarinte haajun wa an ŋa saasa saasa.|||
+I|Laxabure do kanjaane daga bagu tunka jarinte yi. I da a ɲi i baren kanma.|||
+T|Gelli ganni, kanjaane gotonten ya ni. A xusa a faamu ti laxabure na gaaren ya yi. Ken ŋa, a sinme na haqirila yogo kita laxabure digaame ke kanma.|||
+I|Tunka jarinte wa taaxunu i baren kanma. A tanpinten do a watunte.|||
+T|Ken di, kanjaane daga tunka jarinte banŋe nan ti, tunka jarinte, fi baane yan katta na an kendendi. Saasa, feera kutu an na laxabure butten kita na a yiga. Laxabure wa sikki na i faayi.|||
+I|Laxabure kanu.|||
+T|Gelli laxabure ga da kanjaane da ken digaame mugu, a kanu buru, nan saralle. A xa da kanjaane xoni nan dangi haqen di.|||
+I|Ken ŋa, tunka jarinte da kanjaane digaamun terinka, a ga wa sere be koyini i na a yiga.|||
+T|Ken di, tunka jarinte xusa giri bakka xenqon ŋa. Kanjaane ti a da, ayiwa, laxabure faayi, wuru do a yi na a raga.|||
+I|Ken di, laxabure wuru. A kanunte. A kittun wa kanmun di. Kanmun dunbu xa borototo.|||
+T|Tunka jarinte wa i baren kanma. A xusa mullin yanqa nan wuru do laxabure yi. Gelli ken ŋa, haxati su, jarintun na laxaburun ya xatana. Laxaburun xa wa kanjaanun xatana.|||
+@Cuz524VsQ1|Geesimiraana Anansi do leelaane do kinu|Anansi, les corbeaux et les crocodiles|Anansi, the crows, and the crocodiles|Conte du Ghana|Banjugu S. Daraame|Banjugu S. Daraame|Wiehan de Jager|Copyright © 2014, African Storybook Initiative, CC BY 4.0. Adaptation : l’anglais (africanstorybook.org, livre 1946) ne s’aligne pas page à page|rajib_mitra@sil-lead.org/34c8d64a-d270-47dc-a11d-b8ee483a1af3
+I|Geesimiraana Anansi wa wuunu kinen kanma lanben naxaanen di.|||
+I|Anansi ri leelaanun banŋe. A wa yi na i xanjo siri. I wa gunnen di.|||
+T|Ke ɲa koota ya, geesimiraana Anansi da leelaanun faayi yigene. I wa dindirenmen wuttu dunden kanma katta yitten ŋa. Ken da a ɲi dullen diginten wa Anansi ya.|||
+I|Anansi do i yaaxanjin wa kopu koyini. A wa fo yogo mundunu leelaane maxa.|||
+T|Anansi ga ɲi dagana yinbi wuti leelaanun banŋe, a da malen ro i tinŋun ŋa. A ga kiɲe yinben wutiran ŋa, dindirenme xusa mali a tinŋun ŋa.|||
+T|Anansi ga kiɲe kan ŋa, a da dindirenme ke yiga. Ken falle, a daga yinbi wuti xadi. Ken su ya, leelaanun ma saxu a yi.|||
+I|Leelaanun wuru katta a yi.|||
+I|I da Anansi yoori. A xusa kanu.|||
+T|Ken ŋa, leelaanun finne Anansi yi. Leelaanun da Anansi riti dinden wure dunden kanma. Nxa, a ɲi a munda na dindirenmun su mara. Leelaanun da Anansi yoori.|||
+I|Kinun wa a koroosini siri.|||
+T|Wuron ga ro, leelaanun daga. Anansi kanpinten xusa xenu jin di kinun do me naxa.|||
+I|Kinun da Anansi yoori. A kanu buru.|||
+T|Kine yogo ti, aa, lenki liŋen ya ni, o da yigande kita. Anansi ti, xa finne in ŋa, n ni axa me ya yi.|||
+I|Kinun wa a koroosini siri. I raqun wa katta a yi.|||
+T|Kinun ti, gelli an ga ni oku me ya yi, ke yigande yiga saasa. Anansi da du ɲa xoyi na a yiga. A ti, ee ke yigande liŋen ni de, a wa xo in maama soronde.|||
+I|Kinun duŋe Anansi da.|||
+T|Ken di, kinun ti, wolayi, anken ni o yinme ya yi. I xusa Anansi toxono. A xenqe i xooran di. A ti, xunbane, n wa sefene in du kanma axa da.|||
+I|Anansi do kini baane wa sefene. A wa kine ke xanjono.|||
+T|Gelli fajirin ŋa, Anansi da kine yogo wuli. A ti a nan daga i tunsi i yaqen ne kuudo a nan sefe i kanma.|||
+I|A wa kinen xoodon di jin noxon di. Yittun wa jin kaaran ŋa.|||
+T|Ken di, kinen xini ti Anansi ya katta lanben ŋa. Ken falle, Anansi ti kinen na i dugu yere.|||
+I|Kinen wa lanben di. A butu ma a ga da yaaxon danda.|||
+T|Kinen dalla nan dalla Anansi dukku. A do i nuxunnen wuɲi, na i yaaxon feete jin di.|||
+@Ehfup4QfAK|Janqilaadonu|Les légumes|Fruits and Vegetables|Little Zebra Books|AMALAN (Ncanba Silla do Sixina Saaxo)|Muusa Hanmadi Jara|Sue Beattie|Copyright © 2019, African Storybook Initiative, CC BY 4.0|rajib_mitra@sil-lead.org/bc76a82d-9bc7-41e0-b186-d0cad65966f6
+M|Janqilaadon xabilanu|||sans traduction dans le livre
+M|foronto|||mot sous image, sans traduction dans le livre
+M|su|||mot sous image, sans traduction dans le livre
+M|xollinŋe|||mot sous image, sans traduction dans le livre
+M|tigandeppe|||mot sous image, sans traduction dans le livre
+M|mollon sakite|||mot sous image, sans traduction dans le livre
+M|puwaworo|||mot sous image, sans traduction dans le livre
+M|jaxatanŋe|||mot sous image, sans traduction dans le livre
+M|salaati|||mot sous image, sans traduction dans le livre
+M|makka|||mot sous image, sans traduction dans le livre
+M|tubaabun xoolinŋe|||mot sous image, sans traduction dans le livre ; xoolinŋe ici, xollinŋe plus haut
+M|mentenŋe|||mot sous image, sans traduction dans le livre
+M|kaaroti|||mot sous image, sans traduction dans le livre
+M|awoka|||mot sous image, sans traduction dans le livre
+M|fataata|||mot sous image, sans traduction dans le livre
+M|ɲamaku|||mot sous image, sans traduction dans le livre
+M|layi|||mot sous image, sans traduction dans le livre
+M|jaba|||mot sous image, sans traduction dans le livre
+M|pomiteeri|||mot sous image, sans traduction dans le livre
+@rS17p8FPtm|Maali yittirenmu|Les fruits et les noix du Mali|Fruits of Bangladesh|Mohammad Nurul Azim et Marian Hagg|Banjugu S. Daraame|Muusa Hanmadi Jara||Copyright © 2017, Mohammad Nurul Azim, Thana Resource Center, Chandgaon, Chittagong, CC BY 4.0|rajib_mitra@sil-lead.org/ea70c9ae-cd9b-425d-8a1b-b93215ba5adf
+I|Ku yittirenmu su wa gaagene saxan di.|Toutes sortes de fruits en vente au marché||
+I|Ku yittirenmu liŋun ni.|||
+M|mango|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu wa me kanma. I leesu kuudo na i yiga.|||
+M|namasa|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu dinkanu, i liŋu, a do daru mullun wa i ya.|||
+M|jabiibe|||mot sous image, sans traduction dans le livre
+I|Ke yittirenme tinmen liŋen ni.|||
+M|buyaagi|||mot sous image, sans traduction dans le livre
+I|Yittiren dinkanun nan kuti nan yige. I noxonun jin wa xoyi xatti.|||
+M|koko|||mot sous image, sans traduction dans le livre
+I|Jin do funsi gabe wa ku yittirenmu ya.|||
+M|kiye|||mot sous image, sans traduction dans le livre
+I|Yittiren maracu, i liŋun ni lipiton do minifon di.|||
+M|lenburu malacce|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu taxandinton ni, funsun wa fo wo fo di. I liŋu-liŋun ni.|||
+M|sunsu|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu wa kitene gunnen di. I ra wa ɲaana minifo yi.|||
+M|kiide|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu xanton do i fakkan ya ni jin ŋa. O ra wa i sugunu.|||
+M|lenburu|||mot sous image, sans traduction dans le livre
+I|Ku yittiren dinkanu wa yitten kingen ŋa.|||
+M|papakaye|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu wa ɲaana ten ŋa.|||
+M|tamare|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu wa xoyi mollonu.|||
+M|xaralle|||mot sous image, sans traduction dans le livre
+I|Ku yittirenmu wa kitene gunnen di.|||
+M|fa|||mot sous image, sans traduction dans le livre
+I|Ku funsu wa ɲaana xariten ŋa.|||
+M|xarite|||mot sous image, sans traduction dans le livre
+M|somo|||mot sous image, sans traduction dans le livre
+@jU43EmwmSO|Golliɲanyokku|Les outils|Tools|Gemma D. Cabinta|AMALAN (Ncanba Silla do Sixina Saaxo)|Muusa Hanmadi Jara|openclipart.org|Copyright © 2018, Enabling Writers Project, University of San Jose-Recoletos, puis © 2020, SIL LEAD Inc. et SIL International, CC BY 4.0|rajib_mitra@sil-lead.org/06c50a9e-e1b0-4670-97ee-627b8ce55a85
+M|fulama|||mot sous image, sans traduction dans le livre
+M|yide|||mot sous image, sans traduction dans le livre
+M|xedo|||mot sous image, sans traduction dans le livre
+M|labo|||mot sous image, sans traduction dans le livre
+M|peelu|||mot sous image, sans traduction dans le livre
+M|tonge|||mot sous image, sans traduction dans le livre
+M|jaasi|||mot sous image, sans traduction dans le livre
+M|xaxaade|||mot sous image, sans traduction dans le livre
+M|bureti|||mot sous image, sans traduction dans le livre
+M|turunewisi|||mot sous image, sans traduction dans le livre
+@sxJAYOoP0E|O biraado|Notre nourriture|Notre nourriture|Marian Hagg|AMALAN (Ncanba Silla do Sixina Saaxo)|Muusa Hanmadi Jara|Marian Hagg|Copyright © 2020, SIL International et SIL LEAD Inc., CC BY 4.0|rajib_mitra@sil-lead.org/fd6b61ec-3c9f-4a84-b090-6b70978273ad
+I|Yaxaren wa futon do taxayen yeregene.|||
+M|yillitinŋe|||mot sous image, sans traduction dans le livre
+M|yille|||mot sous image, sans traduction dans le livre
+I|Fuugu makkanjinman wa tigatinŋen ŋa.|||
+M|tigatinŋe|||mot sous image, sans traduction dans le livre
+I|Yaxaru sikki wa jinmi na tigan ten soxo.|||
+M|soxanten golle|||mot sous image, sans traduction dans le livre
+I|Yugu filli do yaxare wa soxan ten ŋa. yugu baane wa sikki wottoro kanma na tigan woyi.|||
+M|Na tigan woyi|||mot sous image, sans traduction dans le livre
+I|Jaxatanyokku filli.|||
+M|jaxatanŋe|||mot sous image, sans traduction dans le livre
+I|Yaxaru filli wa ciyen kutunu yokken di.|||
+M|tiye|||mot sous image, sans traduction dans le livre
+I|Yaxaren jiminten wa yillen wanqini yokke xoore noxon ŋa, gongonu filli wa a kaara ŋa.|||
+M|Na yillen yanqi|||yanqi dans la légende, wanqini dans la description : à vérifier
+I|Yaxaren wa ɲenekon do makkan kaawandini texu sikki kanma. Booton wa xolle yogo kaara ŋa.|||
+M|Na ɲenekon do makkan kaawandi|||mot sous image, sans traduction dans le livre
+I|Yaxaru sikki wa yillen gollo. Leminen malinten wa i ma ya.|||
+M|Na yillen goro|||mot sous image, sans traduction dans le livre
+I|Yaxaren wa futon yeregene.|||
+M|Nan sore|||mot sous image, sans traduction dans le livre
+I|Baraman wa kiŋun kanma yinben wa a wure. Beŋen fakka futon wa taaxunu baraman kanma.|||
+M|Nan sorondi|||mot sous image, sans traduction dans le livre
+I|Soron wa yigene.|||
+M|Nan yige|||mot sous image, sans traduction dans le livre
+@dcMSOJkPwd|Yittun do i nafanu|Nous aimons nos arbres|Nous aimons nos arbres|Kaba Diouara et Banjugu S. Daraame||Muusa Hanmadi Jara|Yacouba Diarra dit Kays|Copyright © 2022, SIL-Mali, CC BY 4.0|rajib_mitra@sil-lead.org/57645374-116d-48aa-ae92-e1a7e53aad10
+I|Yugo do i kisimarun wa taaxunu dindi xoore wure. A wa taarixu koono i da.|||
+I|Ke yitte wa sirafun kinni. A renmun xa liŋun ni xo yaage.|||
+T|Mangon nafan ni renmun do sirafun ya yi.|||
+I|Ke yittitindinka wa kitene gunnen ya di.|||
+T|Kiiden nafan ni renmun do darun ya yi.|||
+I|Kitte nta ke yitte yi. A gillen ni buru. Yittidari xoorun do yittirenmun wa a yi. Sollun do yittirenmun do kaccun wa a wure.|||
+T|Kayen nafan ni renmun do naaten ya yi.|||
+I|Yittirenmun gaben wa ke yitte yi. A yittirenmu ku su liŋun ni xo yaage.|||
+T|Tamaren nafan ni renmun ya yi.|||
+I|Ke faayi yittitinxoore digante ya yi. Yittidarun gabun yere a wure.|||
+T|Tuudon nafan ni safaaren do jabanden ya yi.|||
+I|Yittirenmun do kittun gabun wa ke yitte yi. A yittidarun ni fo buccinnun ya yi.|||
+T|Lenburun nafan ni renmun a do jabanden ya yi.|||
+I|Kitte su nta ke yitte yi, xa, a wa rendinkanun kinni. Yittidari dinkanun wa a yi.|||
+T|Papakayen nafan ni renmun do ɲiimun do darun ya yi.|||
+I|Yugo do i kisimarun wa taaxunu yittitinxoore sirafun wure.|||
+T|Dinden nafan ni renmun do sirafun ya yi.|||
