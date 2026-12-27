@@ -61,7 +61,11 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
                 row = self.by_id[entry_id]
                 self.assertEqual(row["francais"], "")
                 self.assertEqual(row["english"], "")
-                self.assertIn("sens non établi", row["definition"].lower())
+                if entry_id == "SNK-RES-0435":
+                    self.assertIn("forme associée à ɲugu", row["definition"])
+                    self.assertIn("Synonymie non confirmée", row["definition"])
+                else:
+                    self.assertIn("sens non établi", row["definition"].lower())
 
     def test_conflicting_senses_and_homonyms_remain_distinct(self):
         kanme = [row for row in self.rows if row["soninke"] == "kanme"]
