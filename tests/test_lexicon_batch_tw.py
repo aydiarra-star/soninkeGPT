@@ -11,7 +11,7 @@ VALIDATED_LIST = ROOT / "data/source/liste-lexicale-validee-2026-10-25.csv"
 BATCH_SOURCE = "Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"
 BATCH_STATUS = "valide_par_referent_linguistique"
 BATCH_ID_RANGE = range(5578, 5702)
-EXCLUDED_BATCH_IDS = {5644}
+EXCLUDED_BATCH_IDS = {5631, 5644}
 
 
 def batch_rows():
@@ -26,9 +26,9 @@ def batch_rows():
 
 
 class ApprovedTWBatchTests(unittest.TestCase):
-    def test_all_124_non_duplicate_rows_are_imported_and_validated(self):
+    def test_122_glossed_rows_are_imported_and_validated(self):
         rows = batch_rows()
-        self.assertEqual(len(rows), 123)
+        self.assertEqual(len(rows), 122)
         self.assertEqual(
             [row["id"] for row in rows],
             [f"SNK-LEX-{number:04d}" for number in BATCH_ID_RANGE if number not in EXCLUDED_BATCH_IDS],
@@ -53,10 +53,12 @@ class ApprovedTWBatchTests(unittest.TestCase):
 
     def test_morphology_notes_and_missing_gloss_are_not_invented(self):
         rows = batch_rows()
-        tinte = next(row for row in rows if row["soninke"] == "Tinte")
         long_life = next(row for row in rows if row["soninke"] == "Wuyi" and row["francais"] == "Longue vie")
+        queue_path = ROOT / "data/review/lot27-english-translation-queue.csv"
+        with queue_path.open(encoding="utf-8", newline="") as stream:
+            tinte = next(row for row in csv.DictReader(stream, delimiter=";") if row["soninke"] == "Tinte")
         self.assertEqual(tinte["francais"], "")
-        self.assertEqual(tinte["variantes"], "a, o")
+        self.assertEqual(tinte["translation_status"], "glose_francaise_manquante")
         self.assertEqual(long_life["variantes"], "i,")
         self.assertEqual(next(row for row in rows if row["soninke"] == "Ta")["variantes"], "a, taanu")
 
