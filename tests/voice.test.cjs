@@ -468,7 +468,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
   const isResearchCandidate = e => evaluate(`state.researchLexicalRecords.some(row => row.soninke === ${JSON.stringify(e.soninke)} && row.source === ${JSON.stringify(e.source)} && row.statut === "a_verifier")`);
-  const isCentralResearchCandidate = e => /^SNK-(?:ETH|RES)-\\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier)/.test(e.statut || "");
+  const isCentralResearchCandidate = e => /^SNK-(?:ETH|RES)-\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier)/.test(e.statut || "");
   const isL57L70Entry = e => String(e.source || "").includes("Lot lexical L57–L70 fourni par le référent — 2026-12-19");
   const isEthnobotanyHomonym = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("ñambi")') && /Attestation directe du référent/.test(e.source || "");
   for (const e of entries) {
