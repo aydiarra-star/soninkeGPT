@@ -3061,6 +3061,7 @@ function temporalLocalFallback(message) {
   if (/\b(hier)\b/u.test(text)) out += soninkeBlock("daru", "hier", "mot");
   if (/\b(demain)\b/u.test(text)) out += soninkeBlock("xunbane", "demain", "mot");
   if (/\b(matin)\b/u.test(text)) out += soninkeBlock("suxuba", "matin", "mot");
+  if (/\b(semaine)\b/u.test(text)) out += soninkeBlock("koye", "semaine", "mot");
   out += "\nJe peux donner la date et l’heure exactes, mais je ne fabrique pas une phrase soninkée : une formulation complète doit être attestée ou validée grammaticalement. Les formes isolées ci-dessus ne sont pas une phrase.";
   return out;
 }
