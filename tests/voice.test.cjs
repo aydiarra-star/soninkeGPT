@@ -880,15 +880,19 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const exactCount = reviewedRows.filter(row => exactWords.has(normalize(row.soninke))).length;
   const variantOnly = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && variantWords.has(normalize(row.soninke)));
   const absentWords = reviewedRows.filter(row => !exactWords.has(normalize(row.soninke)) && !variantWords.has(normalize(row.soninke)));
-  assert.equal(exactCount, 242, "242 formes doivent être des entrées exactes du lexique central");
+  assert.equal(exactCount, 243, "243 formes doivent être des entrées exactes du lexique central, Aliyatiime correspondant à aliyatiime sans distinction de casse");
   assert.deepEqual(variantOnly.map(row => row.soninke).sort(), ["baaga", "baananbe", "bataaxe", "battamaxe"].sort(),
     "Les quatre variantes doivent rester reliées à leurs entrées, sans fusion destructive");
-  assert.deepEqual(absentWords.map(row => row.soninke).sort(), ["Ala", "Alikeebu", "Alimaami", "Aliyatiime"].sort(),
-    "Seuls les quatre candidats externes connus doivent rester absents du lexique central");
+  assert.deepEqual(absentWords.map(row => row.soninke).sort(), ["Ala", "Alikeebu", "Alimaami"].sort(),
+    "Seuls les trois candidats externes sans entrée correspondante doivent rester absents du lexique central");
 
   const candidateRows = parseDelimitedCsv(fs.readFileSync("data/candidates/external-lexicon-candidates.csv", "utf8"), ",");
   const candidateHeader = candidateRows[0];
   const externalCandidates = candidateRows.slice(1).map(cells => Object.fromEntries(candidateHeader.map((key, index) => [key, cells[index] || ""])));
+  const aliyatiimeCandidate = externalCandidates.find(item => normalize(item.soninke) === normalize("Aliyatiime"));
+  assert(aliyatiimeCandidate, "Aliyatiime must remain documented as an external candidate");
+  assert.equal(aliyatiimeCandidate.validation_status, "a_verifier", "The external Aliyatiime record must retain its review-only status");
+  assert.equal(aliyatiimeCandidate.license_status, "rights_to_verify", "The external Aliyatiime record must retain its rights review");
   for (const word of absentWords) {
     const candidate = externalCandidates.find(item => normalize(item.soninke) === normalize(word.soninke));
     assert(candidate, `${word.soninke}: candidat externe non conservé`);
