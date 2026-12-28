@@ -23,6 +23,12 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   assert(distant.includes('Futur lointain') && distant.includes('rini'));
   const pastObject = evaluate("buildLocalCorpusContext('Comment exprimer le passé avec un objet ?').context");
   assert(pastObject.includes('Passé avec objet') && pastObject.includes('di') && pastObject.includes('da'));
+  const daParadigm = evaluate("buildLocalCorpusContext('Explique la conjugaison de da au passé transitif').context");
+  for (const form of ['N da', 'An da', 'A da', 'O da', 'Xa da', 'I da']) {
+    assert(daParadigm.includes(form), `Le paradigme confirmé doit contenir ${form}`);
+  }
+  assert(daParadigm.includes('N da maro yiga') && daParadigm.includes('I da maro yiga'));
+  assert(daParadigm.includes('pas un verbe autonome') || daParadigm.includes('pas un verbe'));
   const imperative = evaluate("buildLocalCorpusContext('Comment faire un impératif négatif au pluriel ?').context");
   assert(imperative.includes('Impératif') && imperative.includes('maxa') && imperative.includes('xa guiri'));
 
