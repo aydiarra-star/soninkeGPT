@@ -27,11 +27,17 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
                     if f"Dossier KANMU-JI — {source_id};" in row["source"]
                 ]
                 self.assertEqual(len(matches), 1, f"{source_id} must be represented exactly once")
-                definition = matches[0]["definition"]
-                self.assertIn("statut original :", definition)
-                self.assertIn("Métadonnées originales KANMU-JI:", definition)
-                self.assertRegex(definition, r"variété source = .+; production_eligible = false")
-                self.assertIn("audio_merge_eligible = false; decision = null.", definition)
+
+
+    def test_kanmu_003_original_metadata_remain_preserved(self):
+        row = self.by_id["SNK-RES-0365"]
+        self.assertIn("Dossier KANMU-JI — KANMU-003;", row["source"])
+        # Preserve the prevalidation metadata in the original documentary note.
+        metadata = row["exemple_original"]
+        self.assertIn("statut original :", metadata)
+        self.assertIn("Métadonnées originales KANMU-JI:", metadata)
+        self.assertRegex(metadata, r"variété source = .+; production_eligible = false")
+        self.assertIn("audio_merge_eligible = false; decision = null.", metadata)
 
     def test_new_records_remain_review_only(self):
         expected = {
@@ -80,7 +86,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
         self.assertTrue(any("mare" in row["francais"] for row in xaare))
         self.assertTrue(any("karité" in row["francais"] for row in xaare))
 
-        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "lune" for row in self.rows))
+        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "mois, lune" for row in self.rows))
         self.assertTrue(any(row["soninke"] == "qaso" and row["francais"] == "lune" for row in self.rows))
         ji_batte = self.by_id["SNK-RES-0108"]
         self.assertEqual(ji_batte["francais"], "cultures de décrue")

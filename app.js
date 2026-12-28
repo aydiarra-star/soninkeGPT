@@ -5444,9 +5444,16 @@ async function fetchTextSafe(url) {
     ? setTimeout(() => controller.abort(), 10000)
     : null;
   try {
+    // Les navigateurs doivent revalider les CSV publiés après une mise à jour ;
+    // les tests Node conservent les chemins locaux sans chaîne de requête.
+    const requestUrl = typeof window !== "undefined" &&
+      /^https?:\/\//i.test(String(window.location?.href || "")) &&
+      !/[?&]v=/.test(String(url))
+      ? String(url) + (String(url).includes("?") ? "&" : "?") + "v=20261228-lexicon-deploy-2"
+      : url;
     const r = controller
-      ? await fetch(url, { signal: controller.signal })
-      : await fetch(url);
+      ? await fetch(requestUrl, { signal: controller.signal })
+      : await fetch(requestUrl);
     return r.ok ? await r.text() : "";
   } catch {
     return "";
