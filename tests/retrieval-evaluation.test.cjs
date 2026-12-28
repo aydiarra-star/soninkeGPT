@@ -65,8 +65,19 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Une phrase issue d’une source non revalidée doit conserver un statut candidat sans exposer sa provenance');
 
   const childPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu l’enfant").context');
-  assert(childPhrase.includes("Soninké: lemine") && childPhrase.includes("Français: enfant"),
-    'Une entrée lexicale pour « enfant » doit rester dans le contexte même au milieu d’une phrase longue');
+  for (const expected of [
+    "Soninké: wulle", "Français: chien",
+    "Soninké: lemine", "Français: enfant",
+    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi",
+  ]) {
+    assert(childPhrase.includes(expected),
+      'La phrase complète doit rappeler chaque élément lexical présent : ' + expected);
+  }
+  assert(childPhrase.includes("Validation: à vérifier"),
+    "Les formes de « mordre » doivent conserver leur statut à vérifier dans le contexte");
+  const morduForms = evaluate('buildLocalCorpusContext("mordu").context');
+  assert(morduForms.includes("Soninké: qinyi") && morduForms.includes("Soninké: xiɲi"),
+    "Le participe passé irrégulier « mordu » doit retrouver les entrées dont le lemme est « mordre »");
   const followUp = evaluate('buildLocalCorpusContext("Pourquoi as-tu ignoré le mot enfant dans la première phrase ?").context');
   assert(followUp.includes("Soninké: lemine"),
     'Une question de suivi contenant « enfant » doit retrouver la même entrée du corpus');
