@@ -1699,7 +1699,10 @@ function scoreCorpusEntry(entry, directKey = "") {
   const frNorm = normalizeWord(entry.francais);
   const statut = String(entry.statut || "");
   if (directKey && snkNorm === directKey) score += 1000;
-  // Une traduction française exactement égale à la requête doit primer sur un\n  // mot seulement inclus dans un sens composé (chien ≠ chien du fusil).\n  if (directKey && splitSenses(entry.francais).includes(directKey)) score += 1000;\n  else if (directKey && frNorm === directKey) score += 120;
+  // Une traduction française exactement égale à la requête doit primer sur un
+  // mot seulement inclus dans un sens composé (chien ≠ chien du fusil).
+  if (directKey && splitSenses(entry.francais).includes(directKey)) score += 1000;
+  else if (directKey && frNorm === directKey) score += 120;
   if (/valide_par_referent|fourni_par_referent/i.test(statut)) score += 60;
   else if (!entry.isCandidate && !/a_verifier|externe/i.test(statut)) score += 30;
   else score -= 15;
