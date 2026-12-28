@@ -43,6 +43,18 @@ class ReferentCorrectionsDecember27Tests(unittest.TestCase):
         bara = self.by_id("SNK-LEX-0093")
         self.assertIn("bala", bara["variantes"].split(" | "))
 
+    def test_xaso_month_moon_is_directly_confirmed_and_distinct_from_verb(self):
+        row = self.by_id("SNK-RES-0365")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["soninke"], "xaso")
+        self.assertEqual(row["francais"], "mois, lune")
+        self.assertIn("valide_par_referent", row["statut"])
+        self.assertEqual(row["english"], "month; moon")
+        verb = self.by_id("SNK-LEX-0122")
+        self.assertEqual(verb["soninke"], "xaso")
+        self.assertEqual(verb["francais"], "vieillir")
+        self.assertNotEqual(row["id"], verb["id"])
+
     def test_xoso_homonyms_remain_separate(self):
         xoso2 = next(r for r in self.homonyms if r["id"] == "SNK-HOM-LY-2026-0338")
         xoso3 = next(r for r in self.homonyms if r["id"] == "SNK-HOM-LY-2026-0381")
