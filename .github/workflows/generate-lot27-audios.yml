@@ -126,11 +126,11 @@ jobs:
               writer.writeheader()
               writer.writerows(manifest)
           (out/"README.txt").write_text(
-              "Lot 27 — paquet de revue humaine\\n"
-              f"Fichiers WAV valides copiés: {len(copied)}\\n"
-              f"Lignes de candidats conservées: {len(manifest)}\\n"
-              "Tous les clones restent NON VALIDÉS. Écouter chaque fichier et confirmer explicitement avant toute fusion.\\n"
-              "Maro conserve son audio enregistré préexistant; les deux sens de ñambi restent deux lignes lexicales.\\n",
+              "Lot 27 — paquet de revue humaine\n"
+              f"Fichiers WAV valides copiés: {len(copied)}\n"
+              f"Lignes de candidats conservées: {len(manifest)}\n"
+              "Tous les clones restent NON VALIDÉS. Écouter chaque fichier et confirmer explicitement avant toute fusion.\n"
+              "Maro conserve son audio enregistré préexistant; les deux sens de ñambi restent deux lignes lexicales.\n",
               encoding="utf-8")
           print(f"Audios valides prêts pour écoute: {len(copied)} / 798 attendus.")
           PY
@@ -175,7 +175,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/generated/*.wav data/voice-memory.json
-          git diff --cached --quiet && { echo "Aucun nouveau fichier à enregistrer."; exit 1; }
-          git commit -m "Préparer les audios non validés du lot 27"
+          git add data/voice-memory.json
+          git diff --cached --quiet && { echo "Aucun nouveau manifeste à enregistrer."; exit 1; }
+          git commit -m "Enregistrer le manifeste des audios non validés du lot 27"
           git push origin "HEAD:$GITHUB_REF_NAME"
