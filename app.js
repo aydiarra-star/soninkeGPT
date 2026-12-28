@@ -4484,19 +4484,29 @@ async function generateConversationResponse(message, conversation) {
     .map((item) => ({ role: item.role, content: String(item.content).slice(0, 4000) }));
 
   try {
-    const response = await fetch(apiBase + "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: String(message).slice(0, 4000),
-        mode,
-        response_language: responseLanguage,
-        history,
-        corpus_context: retrieved.context,
-        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
-        web_search: mode === "culture_history"
-      })
-    });
+    // Render peut mettre quelques secondes à réveiller une instance inactive.
+    // Borner l'attente distante afin que le repli local reste prévisible sur mobile.
+    const chatController = typeof AbortController === "function" ? new AbortController() : null;
+    const chatTimeoutId = chatController ? setTimeout(() => chatController.abort(), 9000) : null;
+    let response;
+    try {
+      response = await fetch(apiBase + "/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: chatController ? chatController.signal : undefined,
+        body: JSON.stringify({
+          message: String(message).slice(0, 4000),
+          mode,
+          response_language: responseLanguage,
+          history,
+          corpus_context: retrieved.context,
+          temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
+          web_search: mode === "culture_history"
+        })
+      });
+    } finally {
+      if (chatTimeoutId !== null) clearTimeout(chatTimeoutId);
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
