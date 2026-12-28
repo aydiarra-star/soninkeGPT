@@ -88,7 +88,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(composedBite && composedBite.sentence,
     "Le moteur doit tenter une phrase composée avec les mots lexicaux reconnus");
   assert(/wulle/i.test(composedBite.sentence) && /lemine|komo/i.test(composedBite.sentence),
-    "La composition doit conserver le sujet et l'objet demandés");
+    "La composition doit conserver le sujet et l'objet demandés. Diagnostic: " + JSON.stringify({ sentence: composedBite && composedBite.sentence, subject: parsedBite.subjectEntry && { soninke: parsedBite.subjectEntry.soninke, francais: parsedBite.subjectEntry.francais }, object: parsedBite.objectEntry && { soninke: parsedBite.objectEntry.soninke, francais: parsedBite.objectEntry.francais }, verb: parsedBite.verbEntry && { soninke: parsedBite.verbEntry.soninke, francais: parsedBite.verbEntry.francais }, tense: parsedBite.tense }));
   assert(/qinyi|xiɲindi|xiɲi/i.test(composedBite.sentence),
     "La composition doit réutiliser un verbe disponible correspondant à « mordre »");
   assert((composedBite.notes || []).some(note => /statut|vérifi|confirmer/i.test(note)),
