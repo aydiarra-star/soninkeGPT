@@ -4050,8 +4050,11 @@ function buildLocalCorpusContext(query) {
   // Rapproche seulement des flexions françaises régulières très courantes.
   // Cette normalisation sert au rappel, jamais à modifier les formes affichées.
   const frenchSearchTokenForms = (value) => {
-    const token = normalizeWord(value || "");
-    const forms = new Set(token ? [token] : []);
+    const rawToken = normalizeWord(value || "");
+    // Détacher les élisions françaises (« l'enfant », « d'accord ») pour
+    // retrouver le lemme lexical sans perdre la requête originale.
+    const token = rawToken.replace(/^(?:[ldjnmtsquc])'/i, "");
+    const forms = new Set([rawToken, token].filter(Boolean));
     if (token.length < 5) return forms;
     if (token.endsWith("s")) forms.add(token.slice(0, -1));
     for (const suffix of ["aient", "ement", "ations", "ation", "ées", "ée", "és", "ent", "ons", "ez", "ais", "ait", "er", "ir", "re", "es", "e"]) {
