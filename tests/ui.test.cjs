@@ -618,12 +618,12 @@ const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki',
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
 
 /* 7. Les modules secondaires sont chargés à la demande, sans bloquer le démarrage du chat. */
-const initialScriptSources = [...html.matchAll(/<script\\b[^>]*\\bsrc="([^"]+)"/g)].map(match => match[1]);
-const featureLoaderScript = initialScriptSources.filter(src => /(?:^|\\/)feature-loader\\.js\\?v=/.test(src));
+const initialScriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+const featureLoaderScript = initialScriptSources.filter(src => /(?:^|\/)feature-loader\.js\?v=/.test(src));
 assert.equal(featureLoaderScript.length, 1, 'Le chargeur des modules secondaires doit être inclus une seule fois');
 assert.equal(featureLoaderScript[0].split('?v=')[1], '20261228-lazy-secondary-1',
   'Le chargeur doit utiliser son cache-buster dédié');
-assert.equal(initialScriptSources.some(src => /(?:^|\\/)(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\\.js\\?v=/.test(src)), false,
+assert.equal(initialScriptSources.some(src => /(?:^|\/)(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\.js\?v=/.test(src)), false,
   'Aucun script de l’Académie ou An Dutu ne doit être chargé au premier affichage');
 const academyMainUrl = 'academy.js?v=20261221-academy-runtime-3';
 const academyPracticeUrl = 'academy-practice.js?v=20261227-tap-answer-2';
@@ -643,7 +643,7 @@ assert(featureLoaderJs.indexOf(academyRegistryUrl) < featureLoaderJs.indexOf(aca
   'Les dépendances de l’Académie doivent rester chargées dans leur ordre historique');
 assert(anDutuUrls.every((url, index) => index === 0 || featureLoaderJs.indexOf(anDutuUrls[index - 1]) < featureLoaderJs.indexOf(url)),
   'Les dépendances An Dutu doivent rester chargées dans leur ordre historique');
-assert.match(academyPracticeJs, /document\.readyState === "loading"[\\s\\S]*else observeLessons\\(\\)/,
+assert.match(academyPracticeJs, /document\.readyState === "loading"[\s\S]*else observeLessons\(\)/,
   'Les exercices doivent aussi s’initialiser si le module est chargé après DOMContentLoaded');
 
 // Audio explorer: paginate rather than silently truncating the validated voice archive.
