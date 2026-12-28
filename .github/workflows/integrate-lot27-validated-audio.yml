@@ -1,6 +1,7 @@
 name: Integrer les audios validés du lot 27
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - integration/lot27-audio-validation-2026-12-28
