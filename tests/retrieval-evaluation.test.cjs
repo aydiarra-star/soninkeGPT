@@ -65,13 +65,14 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
     'Une phrase issue d’une source non revalidée doit conserver un statut candidat sans exposer sa provenance');
 
   const childPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu l’enfant").context');
+  const childPhraseFolded = childPhrase.toLocaleLowerCase("fr");
   for (const expected of [
     "Soninké: wulle", "Français: chien",
     "Soninké: lemine", "Français: enfant",
-    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi",
+    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi", "Soninké: qiɲi",
   ]) {
-    assert(childPhrase.includes(expected),
-      'La phrase complète doit rappeler chaque élément lexical présent : ' + expected);
+    assert(childPhraseFolded.includes(expected.toLocaleLowerCase("fr")),
+      'La phrase complète doit rappeler chaque élément lexical présent, sans imposer la casse de la graphie source : ' + expected);
   }
   assert(childPhrase.includes("Validation: à vérifier"),
     "Les formes de « mordre » doivent conserver leur statut à vérifier dans le contexte");
