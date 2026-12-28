@@ -667,6 +667,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/Mots et expressions associés/i.test(fallbackReply),
     'Les correspondances lexicales et leurs statuts doivent rester visibles');
 
+  // Une structure française avec « être » ne doit plus interrompre l'essai lexical.
+  const copulaDraft = evaluate("grammarAnswer('je suis à Dakar')");
+  assert(/structure française avec « être »/i.test(copulaDraft),
+    'La limite grammaticale de la copule doit être explicitée');
+  assert(!/La phrase n'est pas composée : la structure avec la copule/i.test(copulaDraft),
+    'Une copule non documentée ne doit plus bloquer toute tentative de brouillon lexical');
+
   // ── Composition grammaticale : Sujet + Auxiliaire + Objet + Verbe (corpus attesté) ──
   // Inaccompli transitif : S + wa + O + V(-na/-ne/-ni)
   const pres = evaluate("generateResponse('Traduis « je mange le riz chaque jour » en soninké')");
