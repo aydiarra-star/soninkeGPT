@@ -63,6 +63,13 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const candidatePhrase = evaluate('buildLocalCorpusContext("Tu as mangé le riz").context');
   assert(candidatePhrase.includes('Validation: à vérifier'),
     'Une phrase issue d’une source non revalidée doit conserver un statut candidat sans exposer sa provenance');
+
+  const childPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu l’enfant").context');
+  assert(childPhrase.includes("Soninké: lemine") && childPhrase.includes("Français: enfant"),
+    'Une entrée lexicale pour « enfant » doit rester dans le contexte même au milieu d’une phrase longue');
+  const followUp = evaluate('buildLocalCorpusContext("Pourquoi as-tu ignoré le mot enfant dans la première phrase ?").context');
+  assert(followUp.includes("Soninké: lemine"),
+    'Une question de suivi contenant « enfant » doit retrouver la même entrée du corpus');
   console.log('Retrieval benchmark passed: ' + frenchToSoninke + ' French→Soninke + ' +
     soninkeToFrench + ' Soninke→French + 4 short-query routing + grammar + candidate abstention');
 })().catch(error => {
