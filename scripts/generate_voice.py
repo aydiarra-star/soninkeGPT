@@ -348,6 +348,25 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
             f"{max(0, len(pending) - len(batch))} mots resteront en attente."
         )
         failures = []
+        # Journal durable dans l'espace de travail du runner : une ligne est écrite
+        # immédiatement après chaque WAV réussi, sans attendre la reconstruction
+        # finale de voice-memory.json.
+        progress_path = None
+        queue_by_key = {}
+        if validated_queue and Path(validated_queue).name == "audio-lot-27-validated-queue.csv":
+            for queue_row in rows(ROOT / validated_queue):
+                queue_word = queue_row.get("soninke", "").strip()
+                if queue_word:
+                    queue_by_key.setdefault(key(queue_word), []).append(queue_row)
+            progress_path = ROOT / "data/reports/lot27-audio-generation-progress.csv"
+            progress_path.parent.mkdir(parents=True, exist_ok=True)
+            write_header = not progress_path.exists() or progress_path.stat().st_size == 0
+            with progress_path.open("a", encoding="utf-8", newline="") as handle:
+                writer = csv.writer(handle, delimiter=";")
+                if write_header:
+                    writer.writerow(
+                        ["candidate_id", "soninke", "francais", "wav_path", "sha256", "status"]
+                    )
         for index, item in enumerate(batch, 1):
             output_path = ROOT / item["url"]
             if output_path.exists() and valid_wav(output_path) and key(item["text"]) not in retry_word_set:
@@ -371,6 +390,22 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
                     temporary_path.unlink(missing_ok=True)
                     raise ValueError("le WAV créé n’a pas passé le contrôle technique")
                 temporary_path.replace(output_path)
+                if progress_path is not None:
+                    matching_queue_rows = queue_by_key.get(key(item["text"]), [])
+                    if not matching_queue_rows:
+                        matching_queue_rows = [{}]
+                    with progress_path.open("a", encoding="utf-8", newline="") as handle:
+                        writer = csv.writer(handle, delimiter=";")
+                        for queue_row in matching_queue_rows:
+                            writer.writerow([
+                                queue_row.get("candidate_id", ""),
+                                item["text"],
+                                queue_row.get("francais", item.get("francais", "")),
+                                str(output_path.relative_to(ROOT)),
+                                hashlib.sha256(output_path.read_bytes()).hexdigest(),
+                                "wav_created_unreviewed",
+                            ])
+                        handle.flush()
                 print(f"[{index}/{len(batch)}] WAV créé (à écouter) : {item['text']}")
             except Exception as exc:
                 failures.append((item["text"], str(exc)))

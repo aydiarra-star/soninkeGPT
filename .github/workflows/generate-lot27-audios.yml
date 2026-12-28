@@ -92,36 +92,86 @@ jobs:
             exit 1
           fi
           git diff --exit-code "$LOT27_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
-      - name: Préparer le paquet d'écoute
+      - name: Préparer le paquet d'écoute (y compris les WAV partiels)
         if: always()
         run: |
           python - <<'PY'
-          import csv, json, shutil
+          import csv, hashlib, shutil, wave
           from pathlib import Path
           root=Path(".")
-          queue=list(csv.DictReader(Path("data/source/audio-lot-27-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
-          memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          queue_path=Path("data/source/audio-lot-27-validated-queue.csv")
+          with queue_path.open(encoding="utf-8-sig", newline="") as handle:
+              queue=list(csv.DictReader(handle, delimiter=";"))
           out=Path("review-bundle")
           (out/"audio/generated").mkdir(parents=True,exist_ok=True)
-          shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
-          shutil.copy2("data/source/audio-lot-27-validated-queue.csv",out/"audio-lot-27-validated-queue.csv")
-          copied=set()
-          for item in memory.get("audio",[]):
-              if item.get("kind") != "voice_clone_unreviewed" or item.get("generation_queue") != "data/source/audio-lot-27-validated-queue.csv":
+          shutil.copy2(queue_path,out/"audio-lot-27-validated-queue.csv")
+          memory=Path("data/voice-memory.json")
+          if memory.is_file():
+              shutil.copy2(memory,out/"voice-memory.json")
+          report=[]
+          copied=0
+          progress_path=Path("data/reports/lot27-audio-generation-progress.csv")
+          progress_by_id={}
+          if progress_path.is_file():
+              shutil.copy2(progress_path,out/"lot27-audio-generation-progress.csv")
+              with progress_path.open(encoding="utf-8",newline="") as handle:
+                  for item in csv.DictReader(handle,delimiter=";"):
+                      progress_by_id[item.get("candidate_id","")]=item.get("wav_path","")
+          for row in queue:
+              word=row.get("soninke","").strip()
+              cid=row.get("candidate_id","")
+              # Maro dispose déjà d'un enregistrement authentique : ne pas le cloner.
+              if word.casefold()=="maro":
+                  report.append([cid,word,row.get("francais",""),"","audio_authentique_existant","non_applicable"])
                   continue
-              src=root/item["url"]
+              # Le journal incrémental conserve le texte exact choisi par le générateur.
+              progress_rel=Path(progress_by_id.get(cid,"")) if progress_by_id.get(cid) else None
+              digest=hashlib.sha256(word.encode("utf-8")).hexdigest()[:24]
+              rel=progress_rel if progress_rel and str(progress_rel).startswith("audio/generated/") else Path("audio/generated")/(digest+".wav")
+              src=root/rel
+              status="absent"
               if src.is_file():
-                  dest=out/item["url"]
-                  dest.parent.mkdir(parents=True,exist_ok=True)
-                  shutil.copy2(src,dest)
-                  copied.add(item["url"])
+                  try:
+                      with wave.open(str(src),"rb") as wav:
+                          frames=wav.getnframes()
+                          raw=wav.readframes(frames)
+                          valid=(frames>0 and wav.getframerate()>0 and wav.getcomptype()=="NONE" and bool(raw))
+                          if valid and wav.getsampwidth()==2:
+                              from array import array
+                              import sys
+                              samples=array("h"); samples.frombytes(raw)
+                              if sys.byteorder!="little": samples.byteswap()
+                              valid=any(samples)
+                          elif valid and wav.getsampwidth()==1:
+                              valid=any(sample!=128 for sample in raw)
+                          elif valid:
+                              valid=any(raw)
+                      if valid:
+                          dest=out/rel
+                          dest.parent.mkdir(parents=True,exist_ok=True)
+                          shutil.copy2(src,dest)
+                          copied+=1
+                          status="wav_copie_et_controle_technique_ok"
+                      else:
+                          status="wav_invalide_ou_silencieux"
+                  except (OSError, EOFError, ValueError, wave.Error):
+                      status="wav_illisible"
+              report.append([cid,word,row.get("francais",""),str(rel) if status=="wav_copie_et_controle_technique_ok" else "",status,"ecoute_humaine_requise_non_valide"])
+          with (out/"manifest-ecoute-lot27.csv").open("w",encoding="utf-8",newline="") as handle:
+              writer=csv.writer(handle,delimiter=";")
+              writer.writerow(["candidate_id","soninke","francais","wav_path","controle_technique","validation_humaine"])
+              writer.writerows(report)
+          missing=sum(1 for row in report if row[4]!="wav_copie_et_controle_technique_ok" and row[4]!="audio_authentique_existant")
           (out/"README.txt").write_text(
-              f"Lot 27 — paquet de revue humaine\n"
-              f"Fichiers audio générés copiés: {len(copied)}\n"
-              "Ces clones restent non validés. Écouter chaque fichier et confirmer explicitement avant toute fusion.\n"
-              "Maro conserve son audio enregistré préexistant; les deux sens de ñambi restent deux lignes lexicales.\n",
+              "Lot 27 — paquet de revue humaine\n"
+              f"Entrées dans la file: {len(queue)}\n"
+              f"WAV générés récupérés directement depuis audio/generated/: {copied}\n"
+              f"WAV absents/invalides: {missing}\n"
+              "Les WAV copiés restent NON VALIDÉS. Le contrôle technique ne remplace jamais l'écoute.\n"
+              "Écouter chaque fichier et confirmer explicitement avant toute intégration.\n"
+              "L'enregistrement authentique de Maro est conservé et n'est pas cloné.\n",
               encoding="utf-8")
-          print(f"Audios prêts pour écoute: {len(copied)}")
+          print(f"Paquet d'écoute: {copied} WAV récupérés directement; {missing} absents/invalides.")
           PY
       - name: Publier le paquet d'écoute même en cas d'échec partiel
         if: always()
