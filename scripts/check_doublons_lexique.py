@@ -32,6 +32,16 @@ LEXIQUE = Path("data/source/lexique-soninke-fr-base.csv")
 LOT_TW_SOURCE = "Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22"
 LOT_TW_STATUS = "valide_par_referent_linguistique"
 
+# Homonymies explicitement confirmées par le référent le 27-12-2026.
+# Les identifiants sont précis : aucune nouvelle collision homographe n'est
+# autorisée par simple ressemblance de forme ou de sens.
+DIRECT_REFERENT_HOMONYM_GROUPS = {
+    "xude": {"SNK-LEX-5337", "SNK-RES-0735"},
+    "bante": {"SNK-LEX-0129", "SNK-RES-0737"},
+    "bala": {"SNK-LEX-0327", "SNK-RES-0738"},
+    "balaaxu": {"SNK-LEX-0330", "SNK-RES-0739"},
+}
+
 
 def charger_cle():
     """Réutilise la normalisation du script d'import (une seule définition)."""
@@ -174,11 +184,19 @@ def main(argv: list[str]) -> int:
                     for o in centrales
                 )
             )
+            direct_referent_homonyms = (
+                k in DIRECT_REFERENT_HOMONYM_GROUPS
+                and {o["id"] for o in tete_uniques} == DIRECT_REFERENT_HOMONYM_GROUPS[k]
+                and all("valide_par_referent" in o["statut"] for o in recherches)
+                and all(glose_cle(o["francais"]) for o in tete_uniques)
+                and len({glose_cle(o["francais"]) for o in tete_uniques}) == len(tete_uniques)
+            )
             if (
                 not lot_t_w_valide
                 and not integration_documentaire_valide
                 and not l57_l70_homonymes_valides
                 and not external_referent_attestations
+                and not direct_referent_homonyms
             ):
                 doublons.append((k, occurrences))          # vraie duplication
         elif len({o["id"] for o in occurrences}) > 1:
