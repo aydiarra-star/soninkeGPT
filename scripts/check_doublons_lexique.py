@@ -160,8 +160,8 @@ def main(argv: list[str]) -> int:
             # gloses distinctes. Ils ne créent pas de nouvelles têtes lexicales.
             external_confirmed = [
                 o for o in recherches
-                if ("candidate_id=EXT-" in o["source"] or "candidate_id=MERGED-" in o["source"])
-                and "source_license=rights_to_verify" in o["source"]
+                if any(marker in o["source"] for marker in ("candidate_id=EXT-", "candidate_id=MERGED-", "candidate_id=RECH23-"))
+                and any(marker in o["source"] for marker in ("source_license=rights_to_verify", "source_license=domaine_public"))
             ]
             gloses_external = [glose_cle(o["francais"]) for o in external_confirmed]
             external_referent_attestations = (
