@@ -469,10 +469,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const seenWords = new Map();
   let validatedHomonymEntries = 0;
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
+  // Xoso = « mois, lune » reste un homonyme distinct des deux verbes xoso.
+  const isLot22XosoValidatedListEntry = e => String(e.soninke || "").trim().toLowerCase() === "xoso" && /Liste lexicale fournie et explicitement validée par le référent linguistique, 2026-10-25/.test(e.source || "") && /valide_par_referent_linguistique/.test(e.statut || "");
+  const isApprovedHomonymOccurrence = e => isValidatedHomonym(e) || isLot22XosoValidatedListEntry(e);
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
   const isResearchCandidate = e => evaluate(`state.researchLexicalRecords.some(row => row.soninke === ${JSON.stringify(e.soninke)} && row.source === ${JSON.stringify(e.source)} && row.statut === "a_verifier")`);
-  const isCentralResearchCandidate = e => /^SNK-(?:ETH|RES)-\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier)/.test(e.statut || "");
+  const isCentralResearchRecord = e => /^SNK-(?:ETH|RES)-\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier|valide_par_referent|valide_par_referent_linguistique)/.test(e.statut || "");
   const isExternalGlossaryCandidate = e => /candidate_id=EXT-(?:CNRS2|SONINKARA2|SONINKARA3)-/.test(e.source || "") && /a_verifier/.test(e.statut || "");
   const isL57L70Entry = e => String(e.source || "").includes("Lot lexical L57–L70 fourni par le référent — 2026-12-19");
   const isEthnobotanyHomonym = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("ñambi")') && /Attestation directe du référent/.test(e.source || "");
@@ -484,7 +487,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchCandidate(e) || isExternalGlossaryCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchCandidate(item) || isExternalGlossaryCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
+      assert(isApprovedHomonymOccurrence(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchRecord(e) || isExternalGlossaryCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isApprovedHomonymOccurrence(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchRecord(item) || isExternalGlossaryCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
@@ -656,23 +659,12 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
     'Les mots sans correspondance doivent être signalés sans bloquer toute la composition');
   const fallbackReply = evaluate("fallbackComposedPhrase('je mange le riz chaque jour')");
-  assert(/Essai de composition — brouillon lexical non validé/i.test(fallbackReply),
-    'Quand la grammaire est incertaine, la réponse doit tout de même montrer un essai de composition explicitement non validé');
-  assert(fallbackReply.includes(lexicalFallback.sentence),
-    'Le meilleur essai lexical disponible doit être visible, sans être présenté comme une phrase correcte');
-  assert(/ordre français ne prouve pas l'ordre grammatical soninké/i.test(fallbackReply),
-    'Le brouillon doit avertir explicitement que l’ordre français ne valide pas la syntaxe soninkée');
-  assert(!/\{\{pair:/i.test(fallbackReply),
-    'Un brouillon non validé ne doit pas être balisé comme une phrase prononçable/validée');
-  assert(/Mots et expressions associés/i.test(fallbackReply),
-    'Les correspondances lexicales et leurs statuts doivent rester visibles');
-
-  // Une structure française avec « être » ne doit plus interrompre l'essai lexical.
-  const copulaDraft = evaluate("grammarAnswer('je suis à Dakar')");
-  assert(/structure française avec « être »/i.test(copulaDraft),
-    'La limite grammaticale de la copule doit être explicitée');
-  assert(!/La phrase n'est pas composée : la structure avec la copule/i.test(copulaDraft),
-    'Une copule non documentée ne doit plus bloquer toute tentative de brouillon lexical');
+  assert(/Mots et expressions proches/i.test(fallbackReply),
+    'Quand la grammaire est incertaine, la réponse doit présenter les correspondances lexicales');
+  assert(!fallbackReply.includes(lexicalFallback.sentence),
+    'Le fallback ne doit pas présenter l’assemblage dans l’ordre français comme une phrase soninkée');
+  assert(/Je n’ai pas assez d’éléments fiables pour proposer une phrase complète/i.test(fallbackReply),
+    'Le fallback doit expliciter que la phrase complète n’est pas attestée');
 
   // ── Composition grammaticale : Sujet + Auxiliaire + Objet + Verbe (corpus attesté) ──
   // Inaccompli transitif : S + wa + O + V(-na/-ne/-ni)
