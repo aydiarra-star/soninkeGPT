@@ -2128,7 +2128,11 @@ function parseFrenchStructure(text) {
       // Nom le plus court d'abord : ne jamais avaler l'auxiliaire (« l'enfant a mangé »)
       for (let len = 1; len <= probeTokens.length; len++) {
         const piece = probeTokens.slice(0, len).join(" ");
-        const entry = bestSoninkeEntry(lookupTerm(piece), "nom|syntagme|lexeme|partie_du_corps", { definite, directKey: piece, strictContent: true });
+        // La regex du groupe nominal conserve parfois l'article (« le chien »).
+        // Le retirer avant la recherche permet au sens exact « chien » de primer
+        // sur un homonyme plus spécifique comme « chien du fusil ».
+        const lexicalPiece = stripLeadingArticle(piece);
+        const entry = bestSoninkeEntry(lookupTerm(lexicalPiece), "nom|syntagme|lexeme|partie_du_corps", { definite, directKey: lexicalPiece, strictContent: true });
         if (entry) {
           g.subjectEntry = entry;
           work = work.slice(work.indexOf(piece) + piece.length).trim();
