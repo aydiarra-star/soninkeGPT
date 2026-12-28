@@ -5,10 +5,14 @@ on:
       - main
     paths:
       - "data/voice-memory.json"
+      - "scripts/generate_voice.py"
+      - "tests/test_generate_voice_multisense.py"
       - ".github/workflows/validate-voice-memory.yml"
   pull_request:
     paths:
       - "data/voice-memory.json"
+      - "scripts/generate_voice.py"
+      - "tests/test_generate_voice_multisense.py"
       - ".github/workflows/validate-voice-memory.yml"
 
 permissions:
@@ -22,6 +26,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - name: Tester la conservation des sens partageant un même WAV
+        run: python tests/test_generate_voice_multisense.py
       - name: Reconstruire les métadonnées canoniques des validations existantes
         if: github.event_name == 'push'
         run: python scripts/generate_voice.py

@@ -110,15 +110,21 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
     # Conserve les validations humaines déjà inscrites dans le manifeste précédent.
     previous_memory_path = ROOT / "data/voice-memory.json"
     previous_audio = {}
+    previous_audio_extra = []
     previous_memory = None
     if previous_memory_path.exists():
         try:
             previous_memory = json.loads(previous_memory_path.read_text(encoding="utf-8"))
-            previous_audio = {
-                key(item.get("text", "")): item
-                for item in previous_memory.get("audio", [])
-                if item.get("text")
-            }
+            for previous_item in previous_memory.get("audio", []):
+                normalized = key(previous_item.get("text", ""))
+                if not normalized:
+                    continue
+                if normalized in previous_audio:
+                    # Plusieurs sens peuvent partager la même forme et le même WAV.
+                    # Garder chaque référence distincte au lieu d'écraser les précédentes.
+                    previous_audio_extra.append(previous_item)
+                else:
+                    previous_audio[normalized] = previous_item
         except (json.JSONDecodeError, OSError):
             previous_audio = {}
 
@@ -385,10 +391,28 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
             print(f"{len(failures)} échec(s) consignés dans {report.relative_to(ROOT)}.")
         return rebuild_full_memory_after_generation(limit, device, validated_queue)
 
+    audio_records = list(audio.values())
+    seen_audio_records = {
+        (key(item.get("text", "")), item.get("url", ""), key(item.get("francais", "")))
+        for item in audio_records
+    }
+    for previous_item in previous_audio_extra:
+        text = previous_item.get("text", "")
+        url = previous_item.get("url", "")
+        if not text or not url:
+            continue
+        previous_path = ROOT / str(url)
+        if not previous_path.is_file() or not valid_wav(previous_path):
+            continue
+        record_key = (key(text), url, key(previous_item.get("francais", "")))
+        if record_key not in seen_audio_records:
+            audio_records.append(dict(previous_item))
+            seen_audio_records.add(record_key)
+
     memory = {
         "model": "k2-fsa/OmniVoice",
         "references": ["audio/snk-00054.wav", "audio/snk-00258.wav"],
-        "audio": list(audio.values()),
+        "audio": audio_records,
         "pending": pending,
         "syllables": [],
         "note": "Les clones générés restent non validés jusqu’à écoute humaine. Aucun WAV original n’est écrasé.",
