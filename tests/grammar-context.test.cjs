@@ -9,6 +9,14 @@ assert(grammarYaml.includes('particule_verbe: false # exemples confirmés sans p
   'Le verbe après l’objet doit conserver la forme attestée sans particule ajoutée.');
 assert(grammarYaml.includes('personnes: [n, an, a, o, xa, i]'),
   'Seule la série diminutive directement confirmée doit être générée pour da.');
+assert(grammarYaml.includes("l'apostrophe n'est pas obligatoire dans la variante fournie « n'da »"),
+  'La graphie avec apostrophe doit rester facultative pour la variante validée.');
+const grammarRetrieval = JSON.parse(fs.readFileSync('data/grammaire/grammar-retrieval.json', 'utf8'));
+const daRule = grammarRetrieval.rules.find(rule => rule.id === 'past-object');
+assert(daRule.examples.includes('N da maro yiga') && daRule.examples.includes("n'da maro yiga"),
+  'La forme de référence et la variante avec apostrophe doivent être retrouvables.');
+assert(daRule.facts.some(fact => fact.includes('maar o') || fact.includes('maaro') && fact.includes('maaron')),
+  'La nuance documentaire maro/maaro et maaron doit être conservée sans réécriture automatique.');
 const sandbox = {
   console, document: { querySelector: () => null, querySelectorAll: () => [] }, window: {},
   localStorage: { getItem: () => null, setItem: () => {} },
