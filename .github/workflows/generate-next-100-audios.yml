@@ -111,7 +111,14 @@ jobs:
           if bad: raise SystemExit(1)
           PY
           mkdir -p review-bundle/audio/generated
-          find audio/generated -maxdepth 1 -type f -name '*.wav' ! -name 'reference.wav' -exec cp {} review-bundle/audio/generated/ \;
+          # Ne joindre que les WAV créés ou modifiés pendant ce run.
+          mapfile -t changed_audio < <(git ls-files --others --modified --exclude-standard -- audio/generated/*.wav)
+          printf '%s\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
+          for path in "${changed_audio[@]}"; do
+            [ -n "$path" ] || continue
+            mkdir -p "review-bundle/$(dirname "$path")"
+            cp "$path" "review-bundle/$path"
+          done
           if [ -f data/voice-generation-errors.csv ]; then cp data/voice-generation-errors.csv review-bundle/; fi
       - name: Publier l'artefact pour validation humaine
         if: always()

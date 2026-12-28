@@ -42,12 +42,19 @@ class AudioBatchWorkflowTests(unittest.TestCase):
     def setUpClass(cls):
         cls.content = WORKFLOW.read_text(encoding="utf-8")
 
-    def test_generation_has_manual_and_scoped_request_triggers(self):
+    def test_generation_has_manual_and_scoped_lot22_request_triggers(self):
         self.assertIn("  workflow_dispatch:", self.content)
         self.assertIn(
             '  push:\n    branches:\n      - main\n    paths:\n      - "data/reports/lot22-audio-batch-request.json"',
             self.content,
         )
+        self.assertIn('--limit "${' + "{ inputs.batch_limit || '200' }}", self.content)
+        self.assertIn("--validated-queue data/source/audio-lot-22-validated-queue.csv", self.content)
+
+    def test_review_bundle_contains_only_new_or_modified_wavs(self):
+        self.assertIn("git ls-files --others --modified --exclude-standard -- audio/generated/*.wav", self.content)
+        self.assertIn("generated-audio-files.txt", self.content)
+        self.assertIn("printf '%s\\n'", self.content)
 
     def test_captures_main_sha_before_generation(self):
         capture = self.content.index("SONINKE_AUDIO_BASE_SHA=$(git rev-parse HEAD)")
