@@ -102,6 +102,7 @@ const state = {
   favoriteFilter: "all",
   level: "debutant",
   dataReady: null,
+  coreDataReady: null,
   shiftHeld: false,
 };
 
@@ -4618,9 +4619,11 @@ async function sendMessage(text, opts = {}) {
   updateSendButton();
   showTypingIndicator();
 
-  // Attendre les données du corpus si la page vient tout juste de s'ouvrir !
-  if (state.dataReady) {
-    try { await state.dataReady; } catch {}
+  // Attendre le lexique principal, pas l'ensemble des ressources secondaires.
+  // Les compléments continuent de charger en arrière-plan sans bloquer la première saisie.
+  const coreReady = state.coreDataReady || state.dataReady;
+  if (coreReady) {
+    try { await coreReady; } catch {}
   }
 
   const response = await generateConversationResponse(cleanText, conv);
@@ -5377,6 +5380,30 @@ async function fetchJsonSafe(url) {
 async function loadAllData() {
   const startupStartedAt = Date.now();
   console.info("[SoninkeGPT startup] begin");
+  // Le lexique principal est le minimum requis pour répondre utilement.
+  // Le rendre disponible dès son chargement évite de bloquer la première
+  // question sur les 26 ressources documentaires et audio secondaires.
+  const baseCsvPromise = fetchTextSafe(DATA_URL);
+  state.coreDataReady = baseCsvPromise.then((coreCsv) => {
+    const rows = parseCSV(coreCsv, ";");
+    state.entries = rows.filter(row => row.soninke && row.francais).map(row => ({
+      id: row.id || uid(),
+      soninke: String(row.soninke).trim(),
+      francais: String(row.francais).trim(),
+      english: row.english || "",
+      categorie: row.categorie || "",
+      source: row.source || "",
+      statut: row.statut || "",
+      variantes: row.variantes || "",
+      exemple_original: row.exemple_original || "",
+      definition: row.definition || "",
+      definitionStatut: row.definition_statut || "",
+      synonymes_fr: row.synonymes_fr || "",
+      isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.statut || ""),
+    }));
+    console.info("[SoninkeGPT startup] core lexicon ready", state.entries.length, Math.round(Date.now() - startupStartedAt), "ms");
+    return coreCsv;
+  });
   const [
     baseCsv,
     manifestCsv,
@@ -5406,7 +5433,7 @@ async function loadAllData() {
     referenceCorpusPayload,
     culturalAudioPayload,
   ] = await Promise.all([
-    fetchTextSafe(DATA_URL),
+    baseCsvPromise,
     fetchTextSafe(MANIFEST_URL),
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),
