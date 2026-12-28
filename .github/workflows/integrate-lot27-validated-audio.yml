@@ -143,7 +143,7 @@ jobs:
           out_manifest = Path("data/reports/manifest-ecoute-lot27.csv")
           out_manifest.parent.mkdir(parents=True, exist_ok=True)
           with out_manifest.open("w", encoding="utf-8-sig", newline="") as f:
-              writer = csv.DictWriter(f, fieldnames=list(manifest[0].keys()), delimiter=";")
+              writer = csv.DictWriter(f, fieldnames=list(manifest[0].keys()), delimiter=";", lineterminator="\\n")
               writer.writeheader()
               writer.writerows(manifest)
 
