@@ -1733,7 +1733,12 @@ function bestSoninkeEntry(lookup, preferredCategory = "", opts = {}) {
   ).filter((e) => e && !isExcludedForm(e.soninke));
   if (!pool.length) return null;
   const catRegex = preferredCategory ? new RegExp(preferredCategory, "i") : null;
-  const primary = catRegex ? pool.filter((e) => catRegex.test(e.categorie || "")) : pool;
+  // Les entrées validées peuvent ne pas encore avoir de catégorie renseignée.
+  // Les conserver dans le classement évite qu'un homonyme mieux catégorisé
+  // supplante un sens français exact (ex. « Chien » → wulle).
+  const primary = catRegex
+    ? pool.filter((e) => catRegex.test(e.categorie || "") || !String(e.categorie || "").trim())
+    : pool;
   const directKey = normalizeWord(opts.directKey || "");
   const ranked = (primary.length ? primary : pool).slice()
     .sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
