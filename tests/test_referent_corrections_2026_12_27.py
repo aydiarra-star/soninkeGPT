@@ -53,6 +53,8 @@ class ReferentCorrectionsDecember27Tests(unittest.TestCase):
         verb = self.by_id("SNK-LEX-0122")
         self.assertEqual(verb["soninke"], "xaso")
         self.assertEqual(verb["francais"], "vieillir")
+        self.assertIn("valide_par_referent", verb["statut"])
+        self.assertEqual(verb["english"], "grow old; age")
         self.assertNotEqual(row["id"], verb["id"])
 
     def test_xoso_homonyms_remain_separate(self):
