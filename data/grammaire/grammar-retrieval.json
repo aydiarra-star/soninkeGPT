@@ -144,14 +144,34 @@
         "objet",
         "transitif",
         "di",
-        "da"
+        "da",
+        "conjugaison",
+        "conjuguer",
+        "pronoms",
+        "personne",
+        "sujet",
+        "perfectif",
+        "j'ai",
+        "tu as",
+        "il a",
+        "nous avons",
+        "vous avez",
+        "ils ont"
       ],
       "facts": [
-        "Le passé avec objet est documenté avec le marqueur di.",
-        "Une variante avec da est également confirmée comme équivalente à di dans les données du projet.",
-        "La particule s'applique au marqueur et le verbe qui suit l'objet prend aussi la particule."
+        "Dans le modèle confirmé par le référent, da est un marqueur d'aspect perfectif dans une construction transitive ; ce n'est pas un verbe autonome signifiant « avoir » ni un auxiliaire possessif.",
+        "Paradigme diminutif directement confirmé par le référent : N da (1sg), An da (2sg), A da (3sg), O da (1pl), Xa da (2pl), I da (3pl).",
+        "Ces formes sujet + da correspondent en français au début « j'ai / tu as / il-elle a / nous avons / vous avez / ils-elles ont » d'une construction accomplie transitive ; elles appellent la suite de la phrase.",
+        "Exemples complets confirmés par le référent : N da maro yiga = J'ai mangé du riz ; An da maro yiga = Tu as mangé du riz ; A da maro yiga = Il a mangé du riz ; O da maro yiga = Nous avons mangé du riz ; Xa da maro yiga = Vous avez mangé du riz ; I da maro yiga = Ils ont mangé du riz.",
+        "Le corpus documentaire du projet atteste aussi la construction avec di. Ne pas déduire que da et di sont interchangeables dans tous les contextes au-delà des exemples confirmés."
       ],
       "examples": [
+        "N da maro yiga",
+        "An da maro yiga",
+        "A da maro yiga",
+        "O da maro yiga",
+        "Xa da maro yiga",
+        "I da maro yiga",
         "ake n'di maro n'yiga"
       ]
     },

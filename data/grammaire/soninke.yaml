@@ -74,10 +74,10 @@ temps:
     particule: true
   past_object_da:
     nom: passé avec objet (da)
-    marqueur: da          # confirmé : « da » et « di » s'emploient l'un pour l'autre
-    particule: true
+    marqueur: da          # marqueur confirmé par le référent dans les six formes diminutives ci-dessous
+    particule: false      # formes directement confirmées : N da, An da, A da, O da, Xa da, I da
     objet: true
-    particule_verbe: true
+    particule_verbe: false # exemples confirmés sans particule ajoutée au verbe après l'objet
   en_cours_wa:
     nom: action en cours (wa)
     marqueur: wa          # xoxone ke wa yigene ; équivaut à yi et fayi
@@ -182,8 +182,8 @@ classes:
       en_cours_objet_wa:
         forme: "{gerondif_objet}"
         personnes: [nke, anke, ake, oku, xaku, iku, n, an, a, o, xa, i]
-      past_object_da:  # confirmé : « da » s'emploie comme « di »
-        personnes: [nke, anke, ake, oku, xaku, iku, n, an, a, o, xa, i]
+      past_object_da:  # paradigme diminutif confirmé par le référent ; série longue non déduite
+        personnes: [n, an, a, o, xa, i]
       en_cours_wa:     # confirmé 2026-09-25 : wa, yi et fayi sont interchangeables
         forme: "{gerondif}"
         personnes: [nke, anke, ake, oku, xaku, iku, n, an, a, o, xa, i]

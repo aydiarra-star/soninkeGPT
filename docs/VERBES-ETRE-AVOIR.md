@@ -244,6 +244,37 @@ auxiliaire** : l'accompli se marque par la position du marqueur de temps-mode
 | **A da marafan luuti baren wure.** | Il a dissimulé le fusil sous le lit. | ✔ SNK-LEX-0392 |
 | **Xa daga.** | Vous êtes partis. | ✔ livret d'alphabétisation |
 
+#### Paradigme sujet + da directement confirmé par le référent
+
+Dans cette construction transitive à l'accompli, `da` est un **marqueur
+grammatical**, pas le verbe « avoir » et pas une forme de possession. Les six
+formes sujet + marqueur sont confirmées :
+
+| Personne | Soninké | Valeur française dans la construction |
+| --- | --- | --- |
+| 1sg | **N da** | J'ai… |
+| 2sg | **An da** | Tu as… |
+| 3sg | **A da** | Il / elle a… |
+| 1pl | **O da** | Nous avons… |
+| 2pl | **Xa da** | Vous avez… |
+| 3pl | **I da** | Ils / elles ont… |
+
+Exemples complets confirmés par le référent :
+
+| Soninké | Français |
+| --- | --- |
+| **N da maro yiga** | J'ai mangé du riz. |
+| **An da maro yiga** | Tu as mangé du riz. |
+| **A da maro yiga** | Il a mangé du riz. |
+| **O da maro yiga** | Nous avons mangé du riz. |
+| **Xa da maro yiga** | Vous avez mangé du riz. |
+| **I da maro yiga** | Ils ont mangé du riz. |
+
+Le complément et le verbe suivent le marqueur : `N da` seul est donc une
+amorce de construction (« j'ai… »), et non une phrase complète signifiant
+« je possède ». `di` est également documenté dans le corpus ; cette fiche ne
+généralise pas une interchangeabilité de `da` et `di` à tous les contextes.
+
 ---
 
 ## 5. Fiche mémo
