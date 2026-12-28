@@ -4268,6 +4268,7 @@ function buildLocalCorpusContext(query) {
   // Le top 24 global peut évincer un nom simple (ex. « enfant ») au profit
   // d'entrées qui recouvrent plusieurs mots fréquents. Réserver au moins la
   // meilleure correspondance lexicale de chaque terme français significatif.
+  const scoredEntryByEntry = new Map(scoredEntries.map((item) => [item.entry, item]));
   const selectedEntryMatches = new Map(
     scoredEntries.slice(0, 24).map((item) => [item.entry, item])
   );
@@ -4280,7 +4281,7 @@ function buildLocalCorpusContext(query) {
     );
     if (!tokenMatches.length) continue;
     const best = tokenMatches
-      .map((entry) => scoredEntries.find((item) => item.entry === entry) || {
+      .map((entry) => scoredEntryByEntry.get(entry) || {
         entry,
         score: scoreText(frenchEntryValues(entry), [entry.soninke, entry.variantes])
       })
