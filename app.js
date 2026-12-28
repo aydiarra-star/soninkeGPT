@@ -4645,8 +4645,9 @@ async function sendRecordedVoiceMessage(voiceNoteUrl) {
   ensureAudioUnlocked();
   if (state.isGenerating || state.activeStream) flushActiveStream();
 
-  if (state.dataReady) {
-    try { await state.dataReady; } catch {}
+  const coreReady = state.coreDataReady || state.dataReady;
+  if (coreReady) {
+    try { await coreReady; } catch {}
   }
 
   if (!state.activeConversationId) {
