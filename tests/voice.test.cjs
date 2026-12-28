@@ -484,7 +484,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     const key = evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`);
     const previous = seenWords.get(key) || [];
     if (previous.length) {
-      assert(isValidatedHomonym(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchCandidate(e) || isExternalGlossaryCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isValidatedHomonym(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchCandidate(item) || isExternalGlossaryCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
+      assert(isApprovedHomonymOccurrence(e) || isApprovedTWEntry(e) || isDocumentCandidate(e) || isResearchCandidate(e) || isCentralResearchRecord(e) || isExternalGlossaryCandidate(e) || isL57L70Entry(e) || isEthnobotanyHomonym(e) || previous.every(item => isApprovedHomonymOccurrence(item) || isApprovedTWEntry(item) || isDocumentCandidate(item) || isResearchCandidate(item) || isCentralResearchRecord(item) || isExternalGlossaryCandidate(item) || isL57L70Entry(item) || isEthnobotanyHomonym(item)),
         `Unexpected duplicate Soninke headword outside approved homonym groups: ${e.soninke} (${key})`);
     }
     previous.push(e);
