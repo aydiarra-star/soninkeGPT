@@ -1704,7 +1704,7 @@ function scoreCorpusEntry(entry, directKey = "") {
   // Les articles français initiaux sont neutralisés pour comparer « le chien »
   // à la requête « chien », sans accepter « chien du fusil ».
   const exactFrenchSense = splitSenses(entry.francais).some((sense) =>
-    sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\\s*/, "") === directKey
+    sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\s*/, "") === directKey
   );
   if (directKey && exactFrenchSense) score += 1000;
   else if (directKey && frNorm === directKey) score += 120;
