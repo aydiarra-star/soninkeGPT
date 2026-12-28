@@ -66,6 +66,9 @@ async function getAvailablePort() {
     await page.waitForFunction(() => document.querySelector("#sidebar")?.classList.contains("open"), null, { timeout: 5000 });
     await page.locator("#academy-btn").scrollIntoViewIfNeeded();
     await page.locator("#academy-btn").click();
+    // Le module Académie est chargé à la demande : attendre son ouverture réelle
+    // avant de vérifier que le menu mobile a été refermé.
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 10000 });
     const opened = await page.evaluate(() => ({
       triggerExists: Boolean(document.querySelector("#academy-btn")),
       sidebarOpen: Boolean(document.querySelector("#sidebar")?.classList.contains("open")),
