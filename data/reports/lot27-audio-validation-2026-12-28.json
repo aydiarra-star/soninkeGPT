@@ -1,0 +1,29 @@
+{
+  "lot": 27,
+  "date_validation": "2026-12-28",
+  "source_workflow_run_id": 52228364269,
+  "source_artifact_id": 18044851292,
+  "source_artifact_sha256": "dd7fa9d291dced4c15bf0f3f81b37137c283e357e6562504f9b91b0e826387f8",
+  "candidate_rows_with_generated_audio": 765,
+  "distinct_wav_files_validated": 764,
+  "missing_audio_candidates": 34,
+  "preexisting_audio_preserved": [
+    "Maro"
+  ],
+  "shared_audio_reference": {
+    "path": "audio/generated/433235ceb56cbc49871f2718.wav",
+    "word": "ñambi",
+    "candidate_ids": [
+      "LOT27-CAND-0031",
+      "LOT27-CAND-0032"
+    ],
+    "glosses": [
+      "igname",
+      "manioc"
+    ]
+  },
+  "user_confirmation": "L’utilisateur confirme après écoute que les 764 WAV distincts correspondent à sa voix authentique et les valide explicitement.",
+  "new_memory_records_added": 765,
+  "lexical_source_csv_modified": false,
+  "automatic_lexical_merge": false
+}

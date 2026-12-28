@@ -62,11 +62,16 @@ def main():
     if not isinstance(manifest_audio, list):
         fail("manifest.audio is not a list")
     by_url = {}
+    seen_word_url = set()
     for item in manifest_audio:
         url = item.get("url")
-        if url in by_url:
-            fail(f"manifest contains duplicate URL: {url}")
-        by_url[url] = item
+        text = " ".join((item.get("text") or "").split()).casefold()
+        gloss = " ".join((item.get("francais") or "").split()).casefold()
+        key = (text, url, gloss)
+        if key in seen_word_url:
+            fail(f"manifest contains duplicate word/audio/sense: {text}, {url}, {gloss}")
+        seen_word_url.add(key)
+        by_url.setdefault(url, []).append(item)
 
     case_differences = []
     for item in entries:
@@ -74,15 +79,19 @@ def main():
         expected_hash = item["sha256"]
         if not re.fullmatch(r"audio/generated/[A-Za-z0-9._-]+\.wav", url or ""):
             fail(f"unsafe or unexpected audio path: {url!r}")
-        manifest_item = by_url.get(url)
-        if manifest_item is None:
+        manifest_matches = by_url.get(url, [])
+        if not manifest_matches:
             fail(f"audio URL missing from manifest: {url}")
-        if manifest_item.get("kind") != "voice_clone_validated":
-            fail(f"audio is not marked validated in manifest: {url}")
         report_text = " ".join((item.get("text") or "").split()).casefold()
-        manifest_text = " ".join((manifest_item.get("text") or "").split()).casefold()
-        if report_text != manifest_text:
-            fail(f"text identity mismatch for {url}: {item.get('text')!r} vs {manifest_item.get('text')!r}")
+        matching = [
+            candidate for candidate in manifest_matches
+            if " ".join((candidate.get("text") or "").split()).casefold() == report_text
+        ]
+        if len(matching) != 1:
+            fail(f"expected exactly one manifest entry matching {item.get('text')!r} at {url}; found {len(matching)}")
+        manifest_item = matching[0]
+        if manifest_item.get("kind") != "voice_clone_validated":
+            fail(f"audio is not marked validated in manifest: {url} ({item.get('text')})")
         if item.get("text") != manifest_item.get("text"):
             case_differences.append((item.get("text"), manifest_item.get("text"), url))
 
