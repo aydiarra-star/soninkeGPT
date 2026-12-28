@@ -2,6 +2,13 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const source = fs.readFileSync('app.js', 'utf8');
+const grammarYaml = fs.readFileSync('data/grammaire/soninke.yaml', 'utf8');
+assert(grammarYaml.includes('particule: false      # formes directement confirmées : N da, An da, A da, O da, Xa da, I da'),
+  'La construction da confirmée ne doit pas ajouter les particules des autres paradigmes.');
+assert(grammarYaml.includes('particule_verbe: false # exemples confirmés sans particule ajoutée au verbe après l’objet'),
+  'Le verbe après l’objet doit conserver la forme attestée sans particule ajoutée.');
+assert(grammarYaml.includes('personnes: [n, an, a, o, xa, i]'),
+  'Seule la série diminutive directement confirmée doit être générée pour da.');
 const sandbox = {
   console, document: { querySelector: () => null, querySelectorAll: () => [] }, window: {},
   localStorage: { getItem: () => null, setItem: () => {} },
