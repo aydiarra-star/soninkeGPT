@@ -4056,6 +4056,16 @@ function buildLocalCorpusContext(query) {
     // retrouver le lemme lexical sans perdre la requête originale.
     const token = rawToken.replace(/^(?:[ldjnmtsquc])'/i, "");
     const forms = new Set([rawToken, token].filter(Boolean));
+    // Participes passés irréguliers français : les rattacher au lemme
+    // uniquement pour le rappel lexical (ex. « mordu » → « mordre »).
+    // Les formes affichées et les statuts du corpus restent inchangés.
+    const irregularFrenchLemmas = {
+      mordu: ["mordre"], mordue: ["mordre"], mordus: ["mordre"], mordues: ["mordre"],
+    };
+    for (const lemma of irregularFrenchLemmas[token] || []) {
+      forms.add(lemma);
+      forms.add(lemma.replace(/re$/, ""));
+    }
     if (token.length < 5) return forms;
     if (token.endsWith("s")) forms.add(token.slice(0, -1));
     for (const suffix of ["aient", "ement", "ations", "ation", "ées", "ée", "és", "ent", "ons", "ez", "ais", "ait", "er", "ir", "re", "es", "e"]) {
