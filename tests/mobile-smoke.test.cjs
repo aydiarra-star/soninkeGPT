@@ -67,7 +67,7 @@ const assert = require("node:assert/strict");
 
     const eagerSecondaryScripts = await page.evaluate(() => performance.getEntriesByType("resource")
       .map(entry => entry.name)
-      .filter(name => /\\/(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\\.js(?:\\?|$)/.test(name)));
+      .filter(name => /\/(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\.js(?:\?|$)/.test(name)));
     assert.deepEqual(eagerSecondaryScripts, [],
       "Academy and An Dutu scripts must not be downloaded during initial chat startup");
 
@@ -301,7 +301,7 @@ const assert = require("node:assert/strict");
     await page.waitForFunction(() => window.SoninkeAcademyCore && window.SoninkeAcademyPractice, null, { timeout: 10000 });
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), true);
     const academyScriptsLoaded = await page.evaluate(() => performance.getEntriesByType("resource")
-      .map(entry => entry.name).filter(name => /\\/(?:academy-level-registry|academy|academy-practice)\\.js(?:\\?|$)/.test(name)));
+      .map(entry => entry.name).filter(name => /\/(?:academy-level-registry|academy|academy-practice)\.js(?:\?|$)/.test(name)));
     assert.equal(academyScriptsLoaded.length, 3, "The three Academy dependencies must load only after opening the Academy");
     await page.locator("#academy-close").tap();
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), false);
