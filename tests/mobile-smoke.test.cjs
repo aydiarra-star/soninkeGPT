@@ -34,6 +34,28 @@ const assert = require("node:assert/strict");
     await page.emulateMedia({ media: "screen" });
     await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
+    await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
+
+    // Probe the real interaction window before the asynchronous corpus finishes.
+    // These are the exact controls reported as unresponsive on iPhone Safari.
+    const earlyInput = page.locator("#message-input");
+    await earlyInput.waitFor({ state: "visible", timeout: 10000 });
+    const inputTapStartedAt = Date.now();
+    await earlyInput.tap({ timeout: 10000 });
+    const inputTapMs = Date.now() - inputTapStartedAt;
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "message-input",
+      "The composer must receive focus before the full corpus has finished loading");
+    assert(inputTapMs < 1500, \`The composer tap must stay responsive during startup (took \${inputTapMs}ms)\`);
+
+    const menuTapStartedAt = Date.now();
+    await page.locator("#menu-btn").tap({ timeout: 10000 });
+    const menuTapMs = Date.now() - menuTapStartedAt;
+    assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true,
+      "The mobile menu must open before the full corpus has finished loading");
+    assert(menuTapMs < 1500, \`The hamburger tap must stay responsive during startup (took \${menuTapMs}ms)\`);
+    await page.locator("#sidebar-close").tap();
+    console.log(\`mobile-smoke: early composer \${inputTapMs}ms, menu \${menuTapMs}ms\`);
+
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
     console.log("mobile-smoke: waiting for corpus status");
