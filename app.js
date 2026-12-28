@@ -1995,7 +1995,8 @@ function lookupFrenchNounPhrase(tokens, maxLen = 2, opts = {}) {
   // On privilégie d'abord le nom simple (évite d'avaler l'auxiliaire ou l'adjectif)
   for (let len = 1; len <= Math.min(maxLen, tokens.length); len++) {
     const piece = tokens.slice(0, len).join(" ");
-    const entry = bestSoninkeEntry(lookupTerm(piece), "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { ...opts, directKey: piece, strictContent: true });
+    const lexicalPiece = stripLeadingArticle(piece);
+    const entry = bestSoninkeEntry(lookupTerm(lexicalPiece), "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { ...opts, directKey: lexicalPiece, strictContent: true });
     if (entry && /nom|syntagme|lexeme|partie_du_corps|expression|numeral|nombre/i.test(entry.categorie || "")) {
       return { entry, length: len, text: piece };
     }
