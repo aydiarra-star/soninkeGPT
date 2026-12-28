@@ -4291,18 +4291,26 @@ function buildLocalCorpusContext(query) {
       )
     );
     if (!tokenMatches.length) continue;
-    const best = tokenMatches
+    // Réserver plusieurs formes distinctes pour un même sens français :
+    // un verbe peut avoir plusieurs entrées documentaires non fusionnées
+    // (ex. qinyi, xiɲindi et xiɲi pour « mordre »). Ne pas en choisir une seule.
+    const bestMatches = tokenMatches
       .map((entry) => scoredEntryByEntry.get(entry) || {
         entry,
         score: scoreText(frenchEntryValues(entry), [entry.soninke, entry.variantes])
       })
-      .sort((a, b) => b.score - a.score)[0];
-    if (best && !selectedEntryMatches.has(best.entry)) {
-      selectedEntryMatches.set(best.entry, best);
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+    for (const match of bestMatches) {
+      if (!selectedEntryMatches.has(match.entry)) {
+        selectedEntryMatches.set(match.entry, match);
+      }
     }
   }
+  // La marge supplémentaire permet de conserver les réservations par terme
+  // sans faire disparaître les formes moins fréquentes en fin de sélection.
   const entryMatches = [...selectedEntryMatches.values()]
-    .sort((a, b) => b.score - a.score).slice(0, 32);
+    .sort((a, b) => b.score - a.score).slice(0, 48);
 
   const referenceMatches = (state.referenceCorpusRecords || []).map((record) => {
     const soninkeValues = [record.soninke, record.continuation || ""];
