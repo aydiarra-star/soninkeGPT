@@ -63,6 +63,50 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   const candidatePhrase = evaluate('buildLocalCorpusContext("Tu as mangé le riz").context');
   assert(candidatePhrase.includes('Validation: à vérifier'),
     'Une phrase issue d’une source non revalidée doit conserver un statut candidat sans exposer sa provenance');
+
+  const childPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu l’enfant").context');
+  const childPhraseFolded = childPhrase.toLocaleLowerCase("fr");
+  for (const expected of [
+    "Soninké: wulle", "Français: chien",
+    "Soninké: lemine", "Français: enfant",
+    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi", "Variantes: qiɲi",
+  ]) {
+    assert(childPhraseFolded.includes(expected.toLocaleLowerCase("fr")),
+      'La phrase complète doit rappeler chaque élément lexical présent, sans imposer la casse de la graphie source : ' + expected);
+  }
+  assert(childPhrase.includes("Validation: à vérifier"),
+    "Les formes de « mordre » doivent conserver leur statut à vérifier dans le contexte");
+
+  const parsedBite = evaluate('parseFrenchStructure("Le chien a mordu les enfants")');
+  assert(parsedBite && parsedBite.verbEntry,
+    "Le participe passé irrégulier « mordu » doit être reconnu comme le verbe lexical « mordre » par l'analyse grammaticale");
+  assert(parsedBite.subjectEntry && /chien/i.test(parsedBite.subjectEntry.francais),
+    "Le sujet « le chien » doit être conservé dans la structure analysée");
+  assert(parsedBite.objectEntry && /enfant/i.test(parsedBite.objectEntry.francais),
+    "Le complément pluriel « les enfants » doit retrouver son entrée lexicale au singulier");
+  const composedBite = evaluate('composeSoninkeTranslation(parseFrenchStructure("Le chien a mordu les enfants"))');
+  assert(composedBite && composedBite.sentence,
+    "Le moteur doit tenter une phrase composée avec les mots lexicaux reconnus");
+  assert(/wulle/i.test(composedBite.sentence) && /lemine|komo/i.test(composedBite.sentence),
+    "La composition doit conserver le sujet et l'objet demandés. Diagnostic: " + JSON.stringify({ sentence: composedBite && composedBite.sentence, subject: parsedBite.subjectEntry && { soninke: parsedBite.subjectEntry.soninke, francais: parsedBite.subjectEntry.francais }, object: parsedBite.objectEntry && { soninke: parsedBite.objectEntry.soninke, francais: parsedBite.objectEntry.francais }, verb: parsedBite.verbEntry && { soninke: parsedBite.verbEntry.soninke, francais: parsedBite.verbEntry.francais }, tense: parsedBite.tense }));
+  assert(/qinyi|xiɲindi|xiɲi/i.test(composedBite.sentence),
+    "La composition doit réutiliser un verbe disponible correspondant à « mordre »");
+  assert((composedBite.notes || []).some(note => /statut|vérifi|confirmer/i.test(note)),
+    "Une forme verbale candidate doit conserver son avertissement de validation");
+
+  const pluralChildrenPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu les enfants").context');
+  const pluralChildrenFolded = pluralChildrenPhrase.toLocaleLowerCase("fr");
+  assert(pluralChildrenFolded.includes("soninké: lemine") || pluralChildrenFolded.includes("soninké: komo"),
+    "Le pluriel français « enfants » doit retrouver au moins une entrée lexicale de « enfant » sans changer son statut");
+  assert(pluralChildrenPhrase.includes("Validation: à vérifier") ||
+    pluralChildrenPhrase.includes("Validation: validé par le référent"),
+    "Le rappel du pluriel doit conserver le statut documentaire de chaque forme");
+  const morduForms = evaluate('buildLocalCorpusContext("mordu").context');
+  assert(morduForms.includes("Soninké: qinyi") && morduForms.includes("Soninké: xiɲi"),
+    "Le participe passé irrégulier « mordu » doit retrouver les entrées dont le lemme est « mordre »");
+  const followUp = evaluate('buildLocalCorpusContext("Pourquoi as-tu ignoré le mot enfant dans la première phrase ?").context');
+  assert(followUp.includes("Soninké: lemine"),
+    'Une question de suivi contenant « enfant » doit retrouver la même entrée du corpus');
   console.log('Retrieval benchmark passed: ' + frenchToSoninke + ' French→Soninke + ' +
     soninkeToFrench + ' Soninke→French + 4 short-query routing + grammar + candidate abstention');
 })().catch(error => {

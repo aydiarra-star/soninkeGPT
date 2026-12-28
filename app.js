@@ -102,6 +102,7 @@ const state = {
   favoriteFilter: "all",
   level: "debutant",
   dataReady: null,
+  coreDataReady: null,
   shiftHeld: false,
 };
 
@@ -1698,7 +1699,20 @@ function scoreCorpusEntry(entry, directKey = "") {
   const frNorm = normalizeWord(entry.francais);
   const statut = String(entry.statut || "");
   if (directKey && snkNorm === directKey) score += 1000;
-  if (directKey && frNorm === directKey) score += 120;
+  // Une traduction française exactement égale à la requête doit primer sur un
+  // mot seulement inclus dans un sens composé (chien ≠ chien du fusil).
+  // Les articles français initiaux sont neutralisés pour comparer « le chien »
+  // à la requête « chien », sans accepter « chien du fusil ».
+  // Les parenthèses peuvent porter un complément qui distingue un homonyme
+  // (« chien (du fusil) ») : ne pas les supprimer pour une correspondance exacte.
+  const exactFrenchSense = String(entry.francais || "")
+    .split(/[;/,]/)
+    .map((sense) => normalizeWord(sense))
+    .some((sense) =>
+      sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\s*/, "") === directKey
+    );
+  if (directKey && exactFrenchSense) score += 1000;
+  else if (directKey && frNorm === directKey) score += 120;
   if (/valide_par_referent|fourni_par_referent/i.test(statut)) score += 60;
   else if (!entry.isCandidate && !/a_verifier|externe/i.test(statut)) score += 30;
   else score -= 15;
@@ -1719,7 +1733,12 @@ function bestSoninkeEntry(lookup, preferredCategory = "", opts = {}) {
   ).filter((e) => e && !isExcludedForm(e.soninke));
   if (!pool.length) return null;
   const catRegex = preferredCategory ? new RegExp(preferredCategory, "i") : null;
-  const primary = catRegex ? pool.filter((e) => catRegex.test(e.categorie || "")) : pool;
+  // Les entrées validées peuvent ne pas encore avoir de catégorie renseignée.
+  // Les conserver dans le classement évite qu'un homonyme mieux catégorisé
+  // supplante un sens français exact (ex. « Chien » → wulle).
+  const primary = catRegex
+    ? pool.filter((e) => catRegex.test(e.categorie || "") || !String(e.categorie || "").trim())
+    : pool;
   const directKey = normalizeWord(opts.directKey || "");
   const ranked = (primary.length ? primary : pool).slice()
     .sort((a, b) => scoreCorpusEntry(b, directKey) - scoreCorpusEntry(a, directKey));
@@ -1733,7 +1752,7 @@ function bestSoninkeEntry(lookup, preferredCategory = "", opts = {}) {
 function splitSenses(francais) {
   return String(francais || "")
     .split(/[;/,]/)
-    .map((s) => normalizeWord(s.replace(/\([^)]*\)/g, "")))
+    .map((s) => normalizeWord(s))
     .filter(Boolean);
 }
 
@@ -1986,7 +2005,8 @@ function lookupFrenchNounPhrase(tokens, maxLen = 2, opts = {}) {
   // On privilégie d'abord le nom simple (évite d'avaler l'auxiliaire ou l'adjectif)
   for (let len = 1; len <= Math.min(maxLen, tokens.length); len++) {
     const piece = tokens.slice(0, len).join(" ");
-    const entry = bestSoninkeEntry(lookupTerm(piece), "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { ...opts, directKey: piece, strictContent: true });
+    const lexicalPiece = stripLeadingArticle(piece);
+    const entry = bestSoninkeEntry(lookupTerm(lexicalPiece), "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { ...opts, directKey: lexicalPiece, strictContent: true });
     if (entry && /nom|syntagme|lexeme|partie_du_corps|expression|numeral|nombre/i.test(entry.categorie || "")) {
       return { entry, length: len, text: piece };
     }
@@ -1994,10 +2014,36 @@ function lookupFrenchNounPhrase(tokens, maxLen = 2, opts = {}) {
   return null;
 }
 
+// Formes françaises irrégulières explicitement reconnues pour retrouver le lemme
+// du corpus. Cette table sert uniquement à la recherche : elle ne modifie jamais
+// les graphies soninkées ni les statuts lexicaux.
+const FRENCH_IRREGULAR_VERB_LEMMAS = Object.freeze({
+  mordu: ["mordre"], mordue: ["mordre"], mordus: ["mordre"], mordues: ["mordre"],
+  fait: ["faire"], faite: ["faire"], faits: ["faire"], faites: ["faire"],
+  pris: ["prendre"], prise: ["prendre"], prises: ["prendre"],
+  mis: ["mettre"], mise: ["mettre"], mises: ["mettre"],
+  dit: ["dire"], dite: ["dire"], dites: ["dire"],
+  vu: ["voir"], vue: ["voir"], vues: ["voir"],
+  lu: ["lire"], lue: ["lire"], lues: ["lire"],
+  ecrit: ["écrire"], ecrite: ["écrire"], ecrits: ["écrire"], ecrites: ["écrire"],
+  ouvert: ["ouvrir"], ouverte: ["ouvrir"], ouverts: ["ouvrir"], ouvertes: ["ouvrir"],
+  offert: ["offrir"], offerte: ["offrir"], offerts: ["offrir"], offertes: ["offrir"],
+  venu: ["venir"], venue: ["venir"], venus: ["venir"], venues: ["venir"],
+  tenu: ["tenir"], tenue: ["tenir"], tenus: ["tenir"], tenues: ["tenir"],
+  bu: ["boire"], bue: ["boire"], bus: ["boire"], bues: ["boire"],
+  connu: ["connaître"], connue: ["connaître"], connus: ["connaître"], connues: ["connaître"],
+  recu: ["recevoir"], recue: ["recevoir"], recus: ["recevoir"], recues: ["recevoir"],
+  voulu: ["vouloir"], voulue: ["vouloir"], voulus: ["vouloir"], voulues: ["vouloir"],
+  pu: ["pouvoir"], du: ["devoir"], due: ["devoir"], dus: ["devoir"], dues: ["devoir"],
+  mort: ["mourir"], morte: ["mourir"], morts: ["mourir"], mortes: ["mourir"],
+  ne: ["naître"], nee: ["naître"], nes: ["naître"], nées: ["naître"],
+});
+
 function lookupFrenchVerbToken(token) {
   if (!token || FR_SKIP_TOKENS.has(token)) return null;
   const seen = new Set();
-  for (const form of [token, ...candidateWordForms(token)]) {
+  const irregularLemmas = FRENCH_IRREGULAR_VERB_LEMMAS[normalizeWord(token)] || [];
+  for (const form of [token, ...candidateWordForms(token), ...irregularLemmas]) {
     const key = normalizeWord(form);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -2087,7 +2133,11 @@ function parseFrenchStructure(text) {
       // Nom le plus court d'abord : ne jamais avaler l'auxiliaire (« l'enfant a mangé »)
       for (let len = 1; len <= probeTokens.length; len++) {
         const piece = probeTokens.slice(0, len).join(" ");
-        const entry = bestSoninkeEntry(lookupTerm(piece), "nom|syntagme|lexeme|partie_du_corps", { definite, directKey: piece, strictContent: true });
+        // La regex du groupe nominal conserve parfois l'article (« le chien »).
+        // Le retirer avant la recherche permet au sens exact « chien » de primer
+        // sur un homonyme plus spécifique comme « chien du fusil ».
+        const lexicalPiece = stripLeadingArticle(piece);
+        const entry = bestSoninkeEntry(lookupTerm(lexicalPiece), "nom|syntagme|lexeme|partie_du_corps", { definite, directKey: lexicalPiece, strictContent: true });
         if (entry) {
           g.subjectEntry = entry;
           work = work.slice(work.indexOf(piece) + piece.length).trim();
@@ -2355,7 +2405,7 @@ function composeSoninkeTranslation(g) {
     notes.push(`La forme « ${form} » est présente dans le lexique (statut : ${status}) ; la phrase est indicative et cette forme doit encore être vérifiée.`);
   }
   if (missing.length) {
-    return { sentence: null, notes: [...notes, ...missing.map((m) => `Forme à faire valider par le référent : « ${m} ».`)] };
+    notes.push(...missing.map((m) => `Forme à faire valider par le référent : « ${m} ».`));
   }
   let structure;
   if (ruleKey === "past") {
@@ -4050,8 +4100,21 @@ function buildLocalCorpusContext(query) {
   // Rapproche seulement des flexions françaises régulières très courantes.
   // Cette normalisation sert au rappel, jamais à modifier les formes affichées.
   const frenchSearchTokenForms = (value) => {
-    const token = normalizeWord(value || "");
-    const forms = new Set(token ? [token] : []);
+    const rawToken = normalizeWord(value || "");
+    // Détacher les élisions françaises (« l'enfant », « d'accord ») pour
+    // retrouver le lemme lexical sans perdre la requête originale.
+    const token = rawToken.replace(/^(?:[ldjnmtsquc])'/i, "");
+    const forms = new Set([rawToken, token].filter(Boolean));
+    // Participes passés irréguliers français : les rattacher au lemme
+    // uniquement pour le rappel lexical (ex. « mordu » → « mordre »).
+    // Les formes affichées et les statuts du corpus restent inchangés.
+    const irregularFrenchLemmas = {
+      mordu: ["mordre"], mordue: ["mordre"], mordus: ["mordre"], mordues: ["mordre"],
+    };
+    for (const lemma of irregularFrenchLemmas[token] || []) {
+      forms.add(lemma);
+      forms.add(lemma.replace(/re$/, ""));
+    }
     if (token.length < 5) return forms;
     if (token.endsWith("s")) forms.add(token.slice(0, -1));
     for (const suffix of ["aient", "ement", "ations", "ation", "ées", "ée", "és", "ent", "ons", "ez", "ais", "ait", "er", "ir", "re", "es", "e"]) {
@@ -4248,7 +4311,7 @@ function buildLocalCorpusContext(query) {
   })).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 10);
 
-  const entryMatches = state.entries.map((entry) => {
+  const scoredEntries = state.entries.map((entry) => {
     const soninkeValues = [entry.soninke, entry.variantes];
     return {
       entry,
@@ -4259,7 +4322,44 @@ function buildLocalCorpusContext(query) {
         scoreText(frenchEntryValues(entry), soninkeValues)
     };
   }).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 24);
+    .sort((a, b) => b.score - a.score);
+
+  // Rappel équilibré : une phrase peut contenir plusieurs mots utiles.
+  // Le top 24 global peut évincer un nom simple (ex. « enfant ») au profit
+  // d'entrées qui recouvrent plusieurs mots fréquents. Réserver au moins la
+  // meilleure correspondance lexicale de chaque terme français significatif.
+  const scoredEntryByEntry = new Map(scoredEntries.map((item) => [item.entry, item]));
+  const selectedEntryMatches = new Map(
+    scoredEntries.slice(0, 24).map((item) => [item.entry, item])
+  );
+  for (const token of tokens) {
+    const tokenForms = frenchSearchTokenForms(token);
+    const tokenMatches = state.entries.filter((entry) =>
+      frenchEntryValues(entry).some((value) =>
+        [...wordSet(value)].some((word) => tokenForms.has(word))
+      )
+    );
+    if (!tokenMatches.length) continue;
+    // Réserver plusieurs formes distinctes pour un même sens français :
+    // un verbe peut avoir plusieurs entrées documentaires non fusionnées
+    // (ex. qinyi, xiɲindi et xiɲi pour « mordre »). Ne pas en choisir une seule.
+    const bestMatches = tokenMatches
+      .map((entry) => scoredEntryByEntry.get(entry) || {
+        entry,
+        score: scoreText(frenchEntryValues(entry), [entry.soninke, entry.variantes])
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5);
+    for (const match of bestMatches) {
+      if (!selectedEntryMatches.has(match.entry)) {
+        selectedEntryMatches.set(match.entry, match);
+      }
+    }
+  }
+  // La marge supplémentaire permet de conserver les réservations par terme
+  // sans faire disparaître les formes moins fréquentes en fin de sélection.
+  const entryMatches = [...selectedEntryMatches.values()]
+    .sort((a, b) => b.score - a.score).slice(0, 48);
 
   const referenceMatches = (state.referenceCorpusRecords || []).map((record) => {
     const soninkeValues = [record.soninke, record.continuation || ""];
@@ -4370,7 +4470,7 @@ function buildLocalCorpusContext(query) {
   const grammarLines = grammarMatches.map(({ rule, matched }) => "RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
     " | Termes correspondants : " + matched.join(", ") + " | Règles : " + (rule.facts || []).slice(0, 8).join(" ") +
     ((rule.examples || []).length ? " | Exemples présents dans les données : " + rule.examples.slice(0, 6).join(" ; ") : ""));
-  return { context: [...grammarLines, ...lines].join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  return { context: [...grammarLines, ...lines].join("\n").slice(0, 24000), sources: sources.slice(0, 10) };
 }
 
 function getConversationalApiBase() {
@@ -4473,30 +4573,51 @@ async function generateConversationResponse(message, conversation) {
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
   const teachingRequest = /\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\b/.test(normalizeWord(message));
-  // Une nouvelle leçon est recherchée dans le lexique validé, en excluant les
-  // formes et sens déjà vus dans l'historique ; aucun mot fixe n'est réinjecté.
-  const retrievalQuery = teachingRequest ? buildTeachingCorpusQuery(conversation, message) : message;
-  const retrieved = buildLocalCorpusContext(retrievalQuery);
   const history = (conversation?.messages || [])
     .slice(0, -1)
     .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
-    .slice(-10)
+    .slice(-20)
     .map((item) => ({ role: item.role, content: String(item.content).slice(0, 4000) }));
+  // Une question qui renvoie à une réponse ou une phrase précédente doit
+  // récupérer aussi le dernier énoncé utilisateur : le contexte conversationnel
+  // ne doit pas dépendre uniquement de la mémoire du modèle distant.
+  const followUpReference = /\b(pourquoi|comment|alors|et|mais)\b.*\b(ignor|oubli|omis|premier|premiere|phrase|mot|corpus|réponse|reponse|ça|cela|lui|le|la|les)\b/i.test(normalizeWord(message)) ||
+    /\b(cette phrase|la phrase précédente|le mot précédent|tu l'as|vous l'avez|dans le corpus)\b/i.test(normalizeWord(message));
+  const previousUserMessages = history.filter((item) => item.role === "user").slice(-2).map((item) => item.content);
+  const contextualQuery = followUpReference && previousUserMessages.length
+    ? [...previousUserMessages, message].join(" ")
+    : message;
+  // Une nouvelle leçon est recherchée dans le lexique validé, en excluant les
+  // formes et sens déjà vus dans l'historique ; aucun mot fixe n'est réinjecté.
+  const retrievalQuery = teachingRequest
+    ? buildTeachingCorpusQuery(conversation, message)
+    : contextualQuery;
+  const retrieved = buildLocalCorpusContext(retrievalQuery);
 
   try {
-    const response = await fetch(apiBase + "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: String(message).slice(0, 4000),
-        mode,
-        response_language: responseLanguage,
-        history,
-        corpus_context: retrieved.context,
-        temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
-        web_search: mode === "culture_history"
-      })
-    });
+    // Render peut mettre quelques secondes à réveiller une instance inactive.
+    // Borner l'attente distante afin que le repli local reste prévisible sur mobile.
+    const chatController = typeof AbortController === "function" ? new AbortController() : null;
+    const chatTimeoutId = chatController ? setTimeout(() => chatController.abort(), 9000) : null;
+    let response;
+    try {
+      response = await fetch(apiBase + "/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal: chatController ? chatController.signal : undefined,
+        body: JSON.stringify({
+          message: String(message).slice(0, 4000),
+          mode,
+          response_language: responseLanguage,
+          history,
+          corpus_context: retrieved.context,
+          temporal_context: isTemporalQuestion(message) ? JSON.stringify(getTemporalFacts()) : "",
+          web_search: mode === "culture_history"
+        })
+      });
+    } finally {
+      if (chatTimeoutId !== null) clearTimeout(chatTimeoutId);
+    }
     const payload = await response.json().catch(() => ({}));
     if (!response.ok || !String(payload.answer || "").trim()) throw new Error("chat_unavailable");
     let answer = String(payload.answer).trim();
@@ -4565,9 +4686,11 @@ async function sendMessage(text, opts = {}) {
   updateSendButton();
   showTypingIndicator();
 
-  // Attendre les données du corpus si la page vient tout juste de s'ouvrir !
-  if (state.dataReady) {
-    try { await state.dataReady; } catch {}
+  // Attendre le lexique principal, pas l'ensemble des ressources secondaires.
+  // Les compléments continuent de charger en arrière-plan sans bloquer la première saisie.
+  const coreReady = state.coreDataReady || state.dataReady;
+  if (coreReady) {
+    try { await coreReady; } catch {}
   }
 
   const response = await generateConversationResponse(cleanText, conv);
@@ -4589,8 +4712,9 @@ async function sendRecordedVoiceMessage(voiceNoteUrl) {
   ensureAudioUnlocked();
   if (state.isGenerating || state.activeStream) flushActiveStream();
 
-  if (state.dataReady) {
-    try { await state.dataReady; } catch {}
+  const coreReady = state.coreDataReady || state.dataReady;
+  if (coreReady) {
+    try { await coreReady; } catch {}
   }
 
   if (!state.activeConversationId) {
@@ -5324,6 +5448,30 @@ async function fetchJsonSafe(url) {
 async function loadAllData() {
   const startupStartedAt = Date.now();
   console.info("[SoninkeGPT startup] begin");
+  // Le lexique principal est le minimum requis pour répondre utilement.
+  // Le rendre disponible dès son chargement évite de bloquer la première
+  // question sur les 26 ressources documentaires et audio secondaires.
+  const baseCsvPromise = fetchTextSafe(DATA_URL);
+  state.coreDataReady = baseCsvPromise.then((coreCsv) => {
+    const rows = parseCSV(coreCsv, ";");
+    state.entries = rows.filter(row => row.soninke && row.francais).map(row => ({
+      id: row.id || uid(),
+      soninke: String(row.soninke).trim(),
+      francais: String(row.francais).trim(),
+      english: row.english || "",
+      categorie: row.categorie || "",
+      source: row.source || "",
+      statut: row.statut || "",
+      variantes: row.variantes || "",
+      exemple_original: row.exemple_original || "",
+      definition: row.definition || "",
+      definitionStatut: row.definition_statut || "",
+      synonymes_fr: row.synonymes_fr || "",
+      isCandidate: /(?:a_verifier|a_clarifier)/i.test(row.statut || ""),
+    }));
+    console.info("[SoninkeGPT startup] core lexicon ready", state.entries.length, Math.round(Date.now() - startupStartedAt), "ms");
+    return coreCsv;
+  });
   const [
     baseCsv,
     manifestCsv,
@@ -5353,7 +5501,7 @@ async function loadAllData() {
     referenceCorpusPayload,
     culturalAudioPayload,
   ] = await Promise.all([
-    fetchTextSafe(DATA_URL),
+    baseCsvPromise,
     fetchTextSafe(MANIFEST_URL),
     fetchTextSafe(AUDIO_AUDIT_URL),
     fetchTextSafe(CANDIDATES_URL),

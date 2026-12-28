@@ -27,7 +27,7 @@ APP_NAME = "SoninkeGPT Voice API"
 MAX_AUDIO_BYTES = int(os.getenv("MAX_AUDIO_BYTES", str(20 * 1024 * 1024)))
 MAX_CHAT_MESSAGE_CHARS = int(os.getenv("MAX_CHAT_MESSAGE_CHARS", "4000"))
 MAX_CHAT_HISTORY_MESSAGES = int(os.getenv("MAX_CHAT_HISTORY_MESSAGES", "20"))
-MAX_CORPUS_CONTEXT_CHARS = int(os.getenv("MAX_CORPUS_CONTEXT_CHARS", "12000"))
+MAX_CORPUS_CONTEXT_CHARS = int(os.getenv("MAX_CORPUS_CONTEXT_CHARS", "24000"))
 CONTRIBUTION_RATE_LIMIT_MAX = max(1, int(os.getenv("CONTRIBUTION_RATE_LIMIT_MAX", "5")))
 CONTRIBUTION_RATE_LIMIT_WINDOW = max(60, int(os.getenv("CONTRIBUTION_RATE_LIMIT_WINDOW", "900")))
 _contribution_attempts: dict[str, list[float]] = {}
@@ -208,10 +208,19 @@ def chat(request: ChatRequest):
             "une traduction, un exemple ou une source; n'invente pas non plus de particule, de conjugaison "
             "ni d'ordre des mots. Ne concatène jamais "
             "les traductions mot à mot dans l'ordre français pour prétendre former une phrase soninkée. "
-            "Si une phrase exacte n'existe pas et qu'aucune règle grammaticale attestée ne permet de la "
-            "composer, donne les mots attestés séparément, nomme les éléments manquants et dis clairement "
-            "que la phrase complète n'est pas confirmée. Ne présente jamais une phrase composée comme "
-            "attestée. Utilise les statuts de validation uniquement pour évaluer la fiabilité. "
+            "Si une phrase exacte n'existe pas, tente tout de même une composition indicative en réutilisant "
+            "chaque mot demandé qui possède une correspondance dans le corpus. OBLIGATION D'ESSAI DE "
+            "COMPOSITION : pour toute demande de phrase ou d'utilisation de plusieurs mots, ne t'arrête "
+            "jamais à une simple liste lexicale. Recherche toutes les formes pertinentes, y compris les "
+            "variantes et les entrées candidates ; ne te limite pas au premier résultat et n'omets aucun "
+            "mot demandé sans l'expliquer. Choisis les formes selon leur catégorie, leur sens français "
+            "et le contexte. Applique d'abord les règles et exemples grammaticaux présents. Si une règle "
+            "manque, ne fabrique ni flexion ni particule : propose une structure partielle avec "
+            "[élément grammatical à confirmer], puis précise exactement ce qui empêche une phrase "
+            "naturelle fiable. Si plusieurs formes soninkées concurrentes existent, conserve leurs "
+            "statuts et signale l'ambiguïté. L'essai de composition n'est jamais une validation. "
+            "Ne présente jamais une phrase composée comme attestée. Utilise les statuts de validation "
+            "uniquement pour évaluer la fiabilité. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Demande une validation humaine lorsque les éléments sont insuffisants."
         )
