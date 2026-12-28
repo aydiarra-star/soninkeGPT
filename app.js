@@ -2574,10 +2574,17 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
   const result = composeLexicalPhraseFallback(sourceText);
   if (!result) return null;
 
-  // Sécurité linguistique : ne pas transformer une liste de correspondances
-  // françaises en phrase soninkée en conservant l'ordre du français.
-  let out = "**Mots et expressions proches**\n";
-  out += "*Je n’ai pas assez d’éléments fiables pour proposer une phrase complète.*\n\n";
+  // Montrer le meilleur essai lexical sans le faire passer pour une phrase
+  // grammaticalement correcte. L'ordre source est conservé uniquement comme
+  // brouillon de travail; aucune particule ni flexion n'est ajoutée ici.
+  let out = "**Essai de composition — brouillon lexical non validé**\n";
+  if (result.sentence) {
+    out += "« " + result.sentence + " »\n";
+    out += "*Les formes lexicales reconnues sont réunies dans l'ordre de la demande. Cet ordre français ne prouve pas l'ordre grammatical soninké : ne pas employer ce brouillon comme traduction correcte avant vérification.*\n\n";
+  } else {
+    out += "*Aucune formulation unique n'est proposée, car plusieurs correspondances concurrentes existent.*\n\n";
+  }
+  if (extraNote) out += "*" + extraNote + "*\n\n";
   if (result.mapped && result.mapped.length) {
     out += "**Mots et expressions associés**\n";
     for (const item of result.mapped.slice(0, currentLevel().maxEntries)) {
@@ -2598,7 +2605,7 @@ function fallbackComposedPhrase(sourceText, extraNote = "") {
   }
   const audioSegments = extractAvailableAudioSegments(result.mapped.map((x) => x.snk).join(" "));
   if (audioSegments.length) out += "*Vous pouvez écouter séparément : " + audioSegments.map((x) => x.text).join(" · ") + ".*\n\n";
-  out += "Pour proposer une phrase naturelle, il me faut un exemple complet ou une règle grammaticale suffisamment claire.\n\n";
+  out += "Pour transformer ce brouillon en phrase naturelle, il faut confirmer l'ordre des constituants et les éventuels marqueurs grammaticaux avec un exemple attesté ou le référent.\n\n";
   out += levelNote();
   return out;
 }
@@ -4686,11 +4693,14 @@ async function sendMessage(text, opts = {}) {
   updateSendButton();
   showTypingIndicator();
 
-  // Attendre le lexique principal, pas l'ensemble des ressources secondaires.
-  // Les compléments continuent de charger en arrière-plan sans bloquer la première saisie.
-  const coreReady = state.coreDataReady || state.dataReady;
-  if (coreReady) {
-    try { await coreReady; } catch {}
+  // Une réponse linguistique doit voir le corpus complet : lexique, variantes,
+  // exemples, règles grammaticales et index. Répondre après le seul lexique
+  // principal créait des résultats différents selon le moment du premier envoi.
+  const corpusReady = state.dataReady || state.coreDataReady;
+  if (corpusReady) {
+    try { await corpusReady; } catch (error) {
+      console.error("[SoninkeGPT] corpus readiness failed before response", error);
+    }
   }
 
   const response = await generateConversationResponse(cleanText, conv);
@@ -4712,9 +4722,12 @@ async function sendRecordedVoiceMessage(voiceNoteUrl) {
   ensureAudioUnlocked();
   if (state.isGenerating || state.activeStream) flushActiveStream();
 
-  const coreReady = state.coreDataReady || state.dataReady;
-  if (coreReady) {
-    try { await coreReady; } catch {}
+  // Même garantie de corpus complet pour une transcription ou demande vocale.
+  const corpusReady = state.dataReady || state.coreDataReady;
+  if (corpusReady) {
+    try { await corpusReady; } catch (error) {
+      console.error("[SoninkeGPT] corpus readiness failed before voice response", error);
+    }
   }
 
   if (!state.activeConversationId) {
