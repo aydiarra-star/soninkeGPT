@@ -58622,6 +58622,19 @@
       "pronunciation_validation": "validated_by_linguistic_referent",
       "validation_date": "2026-12-28",
       "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
+    },
+    {
+      "text": "ñambi",
+      "source": "data/source/audio-lot-27-validated-queue.csv",
+      "francais": "igname",
+      "url": "audio/generated/433235ceb56cbc49871f2718.wav",
+      "kind": "voice_clone_validated",
+      "validation_prononciation": "validee_par_referent_linguistique",
+      "date_validation_prononciation": "2026-12-28",
+      "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute du paquet de 764 WAV distincts du lot 27, le 2026-12-28",
+      "pronunciation_validation": "validated_by_linguistic_referent",
+      "validation_date": "2026-12-28",
+      "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
     }
   ],
   "pending": [
