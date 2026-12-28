@@ -4602,10 +4602,12 @@ async function generateConversationResponse(message, conversation) {
   const retrieved = buildLocalCorpusContext(retrievalQuery);
 
   try {
-    // Render peut mettre quelques secondes à réveiller une instance inactive.
-    // Borner l'attente distante afin que le repli local reste prévisible sur mobile.
+    // Le démarrage à froid de Render dépasse parfois 9 s. Pour une demande
+    // linguistique, laisser à l'API le temps de charger le contexte et de composer;
+    // conserver une borne plus courte pour les autres échanges.
+    const chatTimeoutMs = mode === "translation_vocabulary" ? 30000 : 9000;
     const chatController = typeof AbortController === "function" ? new AbortController() : null;
-    const chatTimeoutId = chatController ? setTimeout(() => chatController.abort(), 9000) : null;
+    const chatTimeoutId = chatController ? setTimeout(() => chatController.abort(), chatTimeoutMs) : null;
     let response;
     try {
       response = await fetch(apiBase + "/api/chat", {
@@ -4631,7 +4633,12 @@ async function generateConversationResponse(message, conversation) {
     // Les diagnostics de récupération restent dans les métadonnées API ;
     // ne pas exposer les avertissements techniques dans la conversation.
     return answer;
-  } catch {
+  } catch (error) {
+    console.warn("[SoninkeGPT chat] distant response unavailable; using local fallback", {
+      mode,
+      reason: error?.name || "unknown",
+      message: error?.message || String(error || "unknown")
+    });
     if (responseLanguage === "en") {
       const localEnglishMatch = buildEnglishLocalFallback(message);
       if (localEnglishMatch) return localEnglishMatch;
