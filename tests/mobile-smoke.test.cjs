@@ -64,6 +64,13 @@ const assert = require("node:assert/strict");
       throw error;
     }
     console.log("mobile-smoke: corpus status check complete");
+
+    const eagerSecondaryScripts = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name)
+      .filter(name => /\/(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\.js(?:\?|$)/.test(name)));
+    assert.deepEqual(eagerSecondaryScripts, [],
+      "Academy and An Dutu scripts must not be downloaded during initial chat startup");
+
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
@@ -290,9 +297,21 @@ const assert = require("node:assert/strict");
     assert.equal(await languageSelect.inputValue(), "fr", "The sidebar selector must switch back to French");
 
     await page.locator("#academy-btn").tap();
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 10000 });
+    await page.waitForFunction(() => window.SoninkeAcademyCore && window.SoninkeAcademyPractice, null, { timeout: 10000 });
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), true);
+    const academyScriptsLoaded = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name).filter(name => /\/(?:academy-level-registry|academy|academy-practice)\.js(?:\?|$)/.test(name)));
+    assert.equal(academyScriptsLoaded.length, 3, "The three Academy dependencies must load only after opening the Academy");
     await page.locator("#academy-close").tap();
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), false);
+
+    await page.locator("#menu-btn").tap();
+    await page.locator("#an-dutu-btn").tap();
+    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 10000 });
+    await page.waitForFunction(() => window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function", null, { timeout: 10000 });
+    await page.locator("#an-dutu-close").tap();
+    assert.equal(await page.locator("#an-dutu-modal").evaluate(el => el.classList.contains("visible")), false);
 
     for (const [button, modal, close] of [
       ["#sidebar-voice-btn", "#voice-modal", "#voice-modal-close"],
