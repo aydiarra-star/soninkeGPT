@@ -76,6 +76,14 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   }
   assert(childPhrase.includes("Validation: à vérifier"),
     "Les formes de « mordre » doivent conserver leur statut à vérifier dans le contexte");
+
+  const pluralChildrenPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu les enfants").context');
+  const pluralChildrenFolded = pluralChildrenPhrase.toLocaleLowerCase("fr");
+  assert(pluralChildrenFolded.includes("soninké: lemine") || pluralChildrenFolded.includes("soninké: komo"),
+    "Le pluriel français « enfants » doit retrouver au moins une entrée lexicale de « enfant » sans changer son statut");
+  assert(pluralChildrenPhrase.includes("Validation: à vérifier") ||
+    pluralChildrenPhrase.includes("Validation: validé par le référent"),
+    "Le rappel du pluriel doit conserver le statut documentaire de chaque forme");
   const morduForms = evaluate('buildLocalCorpusContext("mordu").context');
   assert(morduForms.includes("Soninké: qinyi") && morduForms.includes("Soninké: xiɲi"),
     "Le participe passé irrégulier « mordu » doit retrouver les entrées dont le lemme est « mordre »");
