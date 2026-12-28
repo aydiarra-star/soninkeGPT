@@ -10,7 +10,7 @@
    ============================================ */
 
 // ── Constants ──
-const DATA_URL = "data/source/lexique-soninke-fr-base.csv";
+const DATA_URL = "data/source/lexique-soninke-fr-base.csv?v=20261228-lexicon-deploy-1";
 const REFERENCE_CORPUS_URL = "data/source/lot-proverbes-salutations-lexique-k-2026-12-22.json";
 const HOMONYMS_URL = "data/source/lexique-homonymes-valides-2026-10-25.csv";
 const PRONOUNS_URL = "data/source/pronoms-personnels-valides-2026-10-25.csv";
