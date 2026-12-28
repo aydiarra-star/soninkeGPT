@@ -269,7 +269,7 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
             word = next((row.get(column, "").strip() for column in
                          ("soninke", "text", "lemme_corrige", "lemme")
                          if row.get(column, "").strip()), "")
-            if word and status in {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent"}:
+            if word and status in {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent", "audio_generation_authorized_lexical_review_pending"}:
                 approved.add(key(word))
         if not approved:
             raise RuntimeError(f"Aucune forme explicitement validée dans {validated_queue} ; génération annulée.")
@@ -426,8 +426,14 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
 
 
 def apply_validated_queue_provenance(memory, queue_path):
-    """Keep the approved queue's lexical provenance after rebuilding the full manifest."""
-    approved = {}
+    """Keep queue provenance without upgrading lexical or pronunciation validation."""
+    queue_items = {}
+    accepted_statuses = {
+        "valide_par_referent",
+        "valide_par_referent_linguistique",
+        "validated_by_referent",
+        "audio_generation_authorized_lexical_review_pending",
+    }
     for row in rows(queue_path):
         status = row.get("validation_status", row.get("statut", "")).strip().casefold()
         word = next(
@@ -436,23 +442,22 @@ def apply_validated_queue_provenance(memory, queue_path):
              if row.get(column, "").strip()),
             "",
         )
-        if word and status in {
-            "valide_par_referent",
-            "valide_par_referent_linguistique",
-            "validated_by_referent",
-        }:
-            approved[key(word)] = row
+        if word and status in accepted_statuses:
+            queue_items[key(word)] = row
 
     for item in memory.get("audio", []):
-        row = approved.get(key(item.get("text", "")))
+        row = queue_items.get(key(item.get("text", "")))
         if not row or item.get("kind") != "voice_clone_unreviewed":
             continue
         source = row.get("source", "").strip()
         french = row.get("francais", "").strip()
+        lexical_status = row.get("lexical_status", "").strip()
         if source:
             item["source"] = source
         if french and not item.get("francais"):
             item["francais"] = french
+        if lexical_status:
+            item["lexical_status"] = lexical_status
         item["generation_queue"] = (
             str(queue_path.relative_to(ROOT))
             if queue_path.is_relative_to(ROOT) else str(queue_path)
@@ -487,7 +492,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--validated-queue", default=None,
-        help="CSV source autorisant la génération uniquement pour les formes dont validation_status est validé par le référent.",
+        help="CSV source autorisant la génération pour les formes validées ou explicitement autorisées à la génération avec statut lexical à vérifier.",
     )
     args = parser.parse_args()
     build(args.generate, args.limit, args.device, args.validated_queue)
