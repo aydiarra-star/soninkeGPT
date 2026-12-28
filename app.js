@@ -1701,7 +1701,12 @@ function scoreCorpusEntry(entry, directKey = "") {
   if (directKey && snkNorm === directKey) score += 1000;
   // Une traduction française exactement égale à la requête doit primer sur un
   // mot seulement inclus dans un sens composé (chien ≠ chien du fusil).
-  if (directKey && splitSenses(entry.francais).includes(directKey)) score += 1000;
+  // Les articles français initiaux sont neutralisés pour comparer « le chien »
+  // à la requête « chien », sans accepter « chien du fusil ».
+  const exactFrenchSense = splitSenses(entry.francais).some((sense) =>
+    sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\\s*/, "") === directKey
+  );
+  if (directKey && exactFrenchSense) score += 1000;
   else if (directKey && frNorm === directKey) score += 120;
   if (/valide_par_referent|fourni_par_referent/i.test(statut)) score += 60;
   else if (!entry.isCandidate && !/a_verifier|externe/i.test(statut)) score += 30;
