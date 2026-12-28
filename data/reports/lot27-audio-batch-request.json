@@ -1,12 +1,13 @@
 {
   "lot": "27",
   "requested_by": "project_owner",
-  "requested_at": "2026-12-27",
+  "requested_at": "2026-12-28",
   "queue": "data/source/audio-lot-27-validated-queue.csv",
   "lexical_entries": 800,
   "distinct_soninke_forms": 799,
   "expected_new_audio_files": 798,
   "existing_recorded_form": "Maro",
-  "status": "generation_requested_review_only",
+  "status": "generation_authorized_review_only",
+  "scope_confirmation": "User explicitly accepted 800 attestations, 799 distinct forms, 798 new audio files, and preservation of the two ñambi senses.",
   "merge_policy": "No automatic merge; all generated audio requires human listening and explicit validation."
 }
