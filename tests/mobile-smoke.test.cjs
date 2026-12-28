@@ -45,16 +45,16 @@ const assert = require("node:assert/strict");
     const inputTapMs = Date.now() - inputTapStartedAt;
     assert.equal(await page.evaluate(() => document.activeElement?.id), "message-input",
       "The composer must receive focus before the full corpus has finished loading");
-    assert(inputTapMs < 1500, \`The composer tap must stay responsive during startup (took \${inputTapMs}ms)\`);
+    assert(inputTapMs < 1500, "The composer tap must stay responsive during startup (took " + inputTapMs + "ms)");
 
     const menuTapStartedAt = Date.now();
     await page.locator("#menu-btn").tap({ timeout: 10000 });
     const menuTapMs = Date.now() - menuTapStartedAt;
     assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true,
       "The mobile menu must open before the full corpus has finished loading");
-    assert(menuTapMs < 1500, \`The hamburger tap must stay responsive during startup (took \${menuTapMs}ms)\`);
+    assert(menuTapMs < 1500, "The hamburger tap must stay responsive during startup (took " + menuTapMs + "ms)");
     await page.locator("#sidebar-close").tap();
-    console.log(\`mobile-smoke: early composer \${inputTapMs}ms, menu \${menuTapMs}ms\`);
+    console.log("mobile-smoke: early composer " + inputTapMs + "ms, menu " + menuTapMs + "ms");
 
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
