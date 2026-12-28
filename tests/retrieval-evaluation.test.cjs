@@ -69,7 +69,7 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   for (const expected of [
     "Soninké: wulle", "Français: chien",
     "Soninké: lemine", "Français: enfant",
-    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi", "Soninké: qiɲi",
+    "Soninké: qinyi", "Soninké: xiɲindi", "Soninké: xiɲi", "Variantes: qiɲi",
   ]) {
     assert(childPhraseFolded.includes(expected.toLocaleLowerCase("fr")),
       'La phrase complète doit rappeler chaque élément lexical présent, sans imposer la casse de la graphie source : ' + expected);
