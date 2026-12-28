@@ -2006,18 +2006,18 @@ const FRENCH_IRREGULAR_VERB_LEMMAS = Object.freeze({
   dit: ["dire"], dite: ["dire"], dites: ["dire"],
   vu: ["voir"], vue: ["voir"], vues: ["voir"],
   lu: ["lire"], lue: ["lire"], lues: ["lire"],
-  écrit: ["écrire"], écrite: ["écrire"], écrits: ["écrire"], écrites: ["écrire"],
+  ecrit: ["écrire"], ecrite: ["écrire"], ecrits: ["écrire"], ecrites: ["écrire"],
   ouvert: ["ouvrir"], ouverte: ["ouvrir"], ouverts: ["ouvrir"], ouvertes: ["ouvrir"],
   offert: ["offrir"], offerte: ["offrir"], offerts: ["offrir"], offertes: ["offrir"],
   venu: ["venir"], venue: ["venir"], venus: ["venir"], venues: ["venir"],
   tenu: ["tenir"], tenue: ["tenir"], tenus: ["tenir"], tenues: ["tenir"],
   bu: ["boire"], bue: ["boire"], bus: ["boire"], bues: ["boire"],
   connu: ["connaître"], connue: ["connaître"], connus: ["connaître"], connues: ["connaître"],
-  reçu: ["recevoir"], reçue: ["recevoir"], reçus: ["recevoir"], reçues: ["recevoir"],
+  recu: ["recevoir"], recue: ["recevoir"], recus: ["recevoir"], recues: ["recevoir"],
   voulu: ["vouloir"], voulue: ["vouloir"], voulus: ["vouloir"], voulues: ["vouloir"],
-  pu: ["pouvoir"], dû: ["devoir"], due: ["devoir"], dus: ["devoir"], dues: ["devoir"],
+  pu: ["pouvoir"], du: ["devoir"], due: ["devoir"], dus: ["devoir"], dues: ["devoir"],
   mort: ["mourir"], morte: ["mourir"], morts: ["mourir"], mortes: ["mourir"],
-  né: ["naître"], née: ["naître"], nés: ["naître"], nées: ["naître"],
+  ne: ["naître"], nee: ["naître"], nes: ["naître"], nées: ["naître"],
 });
 
 function lookupFrenchVerbToken(token) {
