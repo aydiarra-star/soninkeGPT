@@ -1747,7 +1747,7 @@ function bestSoninkeEntry(lookup, preferredCategory = "", opts = {}) {
 function splitSenses(francais) {
   return String(francais || "")
     .split(/[;/,]/)
-    .map((s) => normalizeWord(s.replace(/\([^)]*\)/g, "")))
+    .map((s) => normalizeWord(s))
     .filter(Boolean);
 }
 
