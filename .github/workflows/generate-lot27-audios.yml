@@ -110,6 +110,13 @@ jobs:
               shutil.copy2(memory,out/"voice-memory.json")
           report=[]
           copied=0
+          progress_path=Path("data/reports/lot27-audio-generation-progress.csv")
+          progress_by_id={}
+          if progress_path.is_file():
+              shutil.copy2(progress_path,out/"lot27-audio-generation-progress.csv")
+              with progress_path.open(encoding="utf-8",newline="") as handle:
+                  for item in csv.DictReader(handle,delimiter=";"):
+                      progress_by_id[item.get("candidate_id","")]=item.get("wav_path","")
           for row in queue:
               word=row.get("soninke","").strip()
               cid=row.get("candidate_id","")
@@ -117,8 +124,10 @@ jobs:
               if word.casefold()=="maro":
                   report.append([cid,word,row.get("francais",""),"","audio_authentique_existant","non_applicable"])
                   continue
+              # Le journal incrémental conserve le texte exact choisi par le générateur.
+              progress_rel=Path(progress_by_id.get(cid,"")) if progress_by_id.get(cid) else None
               digest=hashlib.sha256(word.encode("utf-8")).hexdigest()[:24]
-              rel=Path("audio/generated")/(digest+".wav")
+              rel=progress_rel if progress_rel and str(progress_rel).startswith("audio/generated/") else Path("audio/generated")/(digest+".wav")
               src=root/rel
               status="absent"
               if src.is_file():
