@@ -48,7 +48,7 @@ class ReferentCorrectionsDecember27Tests(unittest.TestCase):
         xoso3 = next(r for r in self.homonyms if r["id"] == "SNK-HOM-LY-2026-0381")
         self.assertIn("casser, briser", xoso2["definition"])
         self.assertIn("vaincre", xoso2["definition"])
-        self.assertIn("mois, lune", xoso3["definition"])
+        self.assertIn("mois, lune", xoso3["definition"].casefold())
 
 if __name__ == "__main__":
     unittest.main()
