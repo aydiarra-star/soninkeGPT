@@ -4248,7 +4248,7 @@ function buildLocalCorpusContext(query) {
   })).filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score).slice(0, 10);
 
-  const entryMatches = state.entries.map((entry) => {
+  const scoredEntries = state.entries.map((entry) => {
     const soninkeValues = [entry.soninke, entry.variantes];
     return {
       entry,
@@ -4259,7 +4259,35 @@ function buildLocalCorpusContext(query) {
         scoreText(frenchEntryValues(entry), soninkeValues)
     };
   }).filter((item) => item.score > 0)
-    .sort((a, b) => b.score - a.score).slice(0, 24);
+    .sort((a, b) => b.score - a.score);
+
+  // Rappel équilibré : une phrase peut contenir plusieurs mots utiles.
+  // Le top 24 global peut évincer un nom simple (ex. « enfant ») au profit
+  // d'entrées qui recouvrent plusieurs mots fréquents. Réserver au moins la
+  // meilleure correspondance lexicale de chaque terme français significatif.
+  const selectedEntryMatches = new Map(
+    scoredEntries.slice(0, 24).map((item) => [item.entry, item])
+  );
+  for (const token of tokens) {
+    const tokenForms = frenchSearchTokenForms(token);
+    const tokenMatches = state.entries.filter((entry) =>
+      frenchEntryValues(entry).some((value) =>
+        [...wordSet(value)].some((word) => tokenForms.has(word))
+      )
+    );
+    if (!tokenMatches.length) continue;
+    const best = tokenMatches
+      .map((entry) => scoredEntries.find((item) => item.entry === entry) || {
+        entry,
+        score: scoreText(frenchEntryValues(entry), [entry.soninke, entry.variantes])
+      })
+      .sort((a, b) => b.score - a.score)[0];
+    if (best && !selectedEntryMatches.has(best.entry)) {
+      selectedEntryMatches.set(best.entry, best);
+    }
+  }
+  const entryMatches = [...selectedEntryMatches.values()]
+    .sort((a, b) => b.score - a.score).slice(0, 32);
 
   const referenceMatches = (state.referenceCorpusRecords || []).map((record) => {
     const soninkeValues = [record.soninke, record.continuation || ""];
