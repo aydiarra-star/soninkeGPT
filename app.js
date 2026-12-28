@@ -2382,7 +2382,7 @@ function composeSoninkeTranslation(g) {
     notes.push(`La forme « ${form} » est présente dans le lexique (statut : ${status}) ; la phrase est indicative et cette forme doit encore être vérifiée.`);
   }
   if (missing.length) {
-    return { sentence: null, notes: [...notes, ...missing.map((m) => `Forme à faire valider par le référent : « ${m} ».`)] };
+    notes.push(...missing.map((m) => `Forme à faire valider par le référent : « ${m} ».`));
   }
   let structure;
   if (ruleKey === "past") {
