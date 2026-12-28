@@ -66,9 +66,10 @@ def main():
     for item in manifest_audio:
         url = item.get("url")
         text = " ".join((item.get("text") or "").split()).casefold()
-        key = (text, url)
+        gloss = " ".join((item.get("francais") or "").split()).casefold()
+        key = (text, url, gloss)
         if key in seen_word_url:
-            fail(f"manifest contains duplicate word/audio pair: {text}, {url}")
+            fail(f"manifest contains duplicate word/audio/sense: {text}, {url}, {gloss}")
         seen_word_url.add(key)
         by_url.setdefault(url, []).append(item)
 
