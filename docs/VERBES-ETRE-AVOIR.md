@@ -270,6 +270,19 @@ Exemples complets confirmés par le référent :
 | **Xa da maro yiga** | Vous avez mangé du riz. |
 | **I da maro yiga** | Ils ont mangé du riz. |
 
+La graphie `n'da maro yiga` est également acceptée par le référent ; l'apostrophe
+n'est pas obligatoire. La forme de référence reste `N da maro yiga`. Ne pas
+étendre cette variante orthographique aux autres pronoms sans validation.
+
+**Riz : indéfini et défini.** Girier donne une opposition documentaire :
+`n da maaro yiga` « j'ai mangé du riz » (indéfini/partitif) et
+`n da maaron yiga` « j'ai mangé le riz » (défini). Le référent précise que
+l'article français (« du » / « le ») est souvent sous-entendu dans son parler.
+Cette observation locale doit être respectée : les exemples validés en
+`maro` ne sont pas automatiquement transformés en `maron`, et la marque
+`-n` n'est pas imposée à chaque occurrence. La différence est documentée,
+mais son application dans chaque contexte reste liée au parler et au contexte.
+
 Le complément et le verbe suivent le marqueur : `N da` seul est donc une
 amorce de construction (« j'ai… »), et non une phrase complète signifiant
 « je possède ». `di` est également documenté dans le corpus ; cette fiche ne

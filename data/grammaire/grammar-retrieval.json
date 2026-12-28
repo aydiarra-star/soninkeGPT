@@ -163,10 +163,13 @@
         "Paradigme diminutif directement confirmé par le référent : N da (1sg), An da (2sg), A da (3sg), O da (1pl), Xa da (2pl), I da (3pl).",
         "Ces formes sujet + da correspondent en français au début « j'ai / tu as / il-elle a / nous avons / vous avez / ils-elles ont » d'une construction accomplie transitive ; elles appellent la suite de la phrase.",
         "Exemples complets confirmés par le référent : N da maro yiga = J'ai mangé du riz ; An da maro yiga = Tu as mangé du riz ; A da maro yiga = Il a mangé du riz ; O da maro yiga = Nous avons mangé du riz ; Xa da maro yiga = Vous avez mangé du riz ; I da maro yiga = Ils ont mangé du riz.",
-        "Le corpus documentaire du projet atteste aussi la construction avec di. Ne pas déduire que da et di sont interchangeables dans tous les contextes au-delà des exemples confirmés."
+        "Le corpus documentaire du projet atteste aussi la construction avec di. Ne pas déduire que da et di sont interchangeables dans tous les contextes au-delà des exemples confirmés.",
+        "Dans l'écriture du référent, l'apostrophe de la variante n'da n'est pas obligatoire : N da reste la forme de référence et n'da maro yiga est une graphie acceptée, sans normalisation forcée.",
+        "Pour le nom « riz », une source de Girier distingue maaro (indéfini/partitif : du riz) et maaron (défini : le riz). Le référent indique que l'article français est souvent sous-entendu dans son parler ; ne pas imposer maaron ni réécrire les exemples confirmés N da maro yiga."
       ],
       "examples": [
         "N da maro yiga",
+        "n'da maro yiga",
         "An da maro yiga",
         "A da maro yiga",
         "O da maro yiga",

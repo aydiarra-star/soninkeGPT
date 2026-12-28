@@ -78,6 +78,8 @@ temps:
     particule: false      # formes directement confirmées : N da, An da, A da, O da, Xa da, I da
     objet: true
     particule_verbe: false # exemples confirmés sans particule ajoutée au verbe après l'objet
+    # Graphie : l'apostrophe n'est pas obligatoire dans la variante fournie « n'da » ;
+    # conserver « N da » comme forme de référence et accepter « n'da » sans normalisation.
   en_cours_wa:
     nom: action en cours (wa)
     marqueur: wa          # xoxone ke wa yigene ; équivaut à yi et fayi
