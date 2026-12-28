@@ -77,6 +77,23 @@ const evaluate = expression => vm.runInContext(expression, sandbox);
   assert(childPhrase.includes("Validation: à vérifier"),
     "Les formes de « mordre » doivent conserver leur statut à vérifier dans le contexte");
 
+  const parsedBite = evaluate('parseFrenchStructure("Le chien a mordu les enfants")');
+  assert(parsedBite && parsedBite.verbEntry,
+    "Le participe passé irrégulier « mordu » doit être reconnu comme le verbe lexical « mordre » par l'analyse grammaticale");
+  assert(parsedBite.subjectEntry && /chien/i.test(parsedBite.subjectEntry.francais),
+    "Le sujet « le chien » doit être conservé dans la structure analysée");
+  assert(parsedBite.objectEntry && /enfant/i.test(parsedBite.objectEntry.francais),
+    "Le complément pluriel « les enfants » doit retrouver son entrée lexicale au singulier");
+  const composedBite = evaluate('composeSoninkeTranslation(parseFrenchStructure("Le chien a mordu les enfants"))');
+  assert(composedBite && composedBite.sentence,
+    "Le moteur doit tenter une phrase composée avec les mots lexicaux reconnus");
+  assert(/wulle/i.test(composedBite.sentence) && /lemine|komo/i.test(composedBite.sentence),
+    "La composition doit conserver le sujet et l'objet demandés");
+  assert(/qinyi|xiɲindi|xiɲi/i.test(composedBite.sentence),
+    "La composition doit réutiliser un verbe disponible correspondant à « mordre »");
+  assert((composedBite.notes || []).some(note => /statut|vérifi|confirmer/i.test(note)),
+    "Une forme verbale candidate doit conserver son avertissement de validation");
+
   const pluralChildrenPhrase = evaluate('buildLocalCorpusContext("Le chien a mordu les enfants").context');
   const pluralChildrenFolded = pluralChildrenPhrase.toLocaleLowerCase("fr");
   assert(pluralChildrenFolded.includes("soninké: lemine") || pluralChildrenFolded.includes("soninké: komo"),
