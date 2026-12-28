@@ -1320,6 +1320,13 @@
       document.querySelectorAll(".modal-overlay.visible").forEach(node => node.classList.remove("visible"));
     }
     if (typeof closeSidebar === "function") closeSidebar();
+    else {
+      // Secours défensif si le contrôleur global du menu n’est pas exposé.
+      $("#sidebar")?.classList.remove("open");
+      $("#sidebar-overlay")?.classList.remove("visible");
+      $("#menu-btn")?.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
     modal.classList.add("visible");
     modal.setAttribute("aria-hidden", "false");
     const academyButton = $("#academy-btn");
