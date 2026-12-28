@@ -80,7 +80,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
         self.assertTrue(any("mare" in row["francais"] for row in xaare))
         self.assertTrue(any("karité" in row["francais"] for row in xaare))
 
-        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "lune" for row in self.rows))
+        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "mois, lune" for row in self.rows))
         self.assertTrue(any(row["soninke"] == "qaso" and row["francais"] == "lune" for row in self.rows))
         ji_batte = self.by_id["SNK-RES-0108"]
         self.assertEqual(ji_batte["francais"], "cultures de décrue")
