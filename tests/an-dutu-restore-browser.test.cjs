@@ -41,18 +41,9 @@ const assert = require("node:assert/strict");
       contentType: "application/javascript; charset=utf-8",
       body: `
         document.addEventListener("DOMContentLoaded", () => {
-          if (!window.SoninkeAnDutu || (!document.querySelector("#an-dutu-import-file") && !window.SoninkeAnDutu.init(document))) {
-            throw new Error("An Dutu runtime could not initialize its real DOM form.");
-          }
           const menu = document.querySelector("#menu-btn");
           const sidebar = document.querySelector("#sidebar");
-          const openButton = document.querySelector("#an-dutu-btn");
-          const modal = document.querySelector("#an-dutu-modal");
           if (menu && sidebar) menu.addEventListener("click", () => sidebar.classList.add("open"));
-          if (openButton && modal) openButton.addEventListener("click", () => {
-            modal.classList.add("visible");
-            modal.setAttribute("aria-hidden", "false");
-          });
         });
       `
     }));
@@ -76,27 +67,16 @@ const assert = require("node:assert/strict");
       status: 200, contentType: "application/json", body: JSON.stringify({ reports: [] })
     }));
     await page.goto("http://127.0.0.1:4173/", { waitUntil: "domcontentloaded", timeout: 15000 });
-    try {
-      await page.waitForFunction(() =>
-        window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
-      , null, { timeout: 20000 });
-    } catch (error) {
-      const diagnostics = await Promise.race([
-        page.evaluate(() => ({
-          readyState: document.readyState,
-          scripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, type: script.type })),
-          title: document.title,
-          menuPresent: Boolean(document.querySelector("#menu-btn")),
-          runtimeType: typeof window.SoninkeAnDutu
-        })),
-        new Promise(resolve => setTimeout(() => resolve({ unavailable: "main thread did not answer diagnostic evaluation within 3s" }), 3000))
-      ]);
-      throw new Error(`An Dutu runtime did not load. Diagnostics: ${JSON.stringify(diagnostics)}. Script responses: ${JSON.stringify(scriptResponses)}. Failed requests: ${JSON.stringify(failedRequests)}. Console errors: ${JSON.stringify(consoleErrors)}. Page errors: ${JSON.stringify(pageErrors)}. ${error.message}`);
-    }
+    assert.equal(await page.evaluate(() => typeof window.SoninkeAnDutu), "undefined",
+      "An Dutu must not load before the user opens the feature");
     await page.locator("#menu-btn").waitFor({ state: "visible", timeout: 15000 });
 
     await page.locator("#menu-btn").tap();
     await page.locator("#an-dutu-btn").tap();
+    await page.waitForFunction(() =>
+      window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function"
+    , null, { timeout: 20000 });
+
     const modal = page.locator("#an-dutu-modal");
     await modal.waitFor({ state: "visible" });
     assert.equal(await modal.getAttribute("aria-hidden"), "false");
