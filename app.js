@@ -5854,7 +5854,7 @@ async function loadAllData() {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
-    const duplicate = entries.find(entry =>
+    const duplicate = (entriesByHeadword.get(normalizeLexicalKey(soninke)) || []).find(entry =>
       exactSourceForm(entry.soninke) === exactSourceForm(soninke) &&
       normalizeWord(entry.francais) === normalizeWord(francais)
     );
@@ -5882,13 +5882,12 @@ async function loadAllData() {
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
     const key = normalizeLexicalKey(soninke);
-    const existingHeadword = entries.find(entry => normalizeLexicalKey(entry.soninke) === key);
+    const sameHeadwordEntries = entriesByHeadword.get(key) || [];
+    const existingHeadword = sameHeadwordEntries[0] || null;
     const unresolvedCollision = /nom de plante non identifié/i.test(francais) && Boolean(existingHeadword);
-    const sameSense = entries.find(entry =>
-      normalizeLexicalKey(entry.soninke) === key &&
+    const sameSense = sameHeadwordEntries.find(entry =>
       normalizeWord(entry.francais) === normalizeWord(francais)
-    ) || entries.find(entry => {
-      if (normalizeLexicalKey(entry.soninke) !== key) return false;
+    ) || sameHeadwordEntries.find(entry => {
       const existingGloss = normalizeWord(entry.francais);
       const incomingGloss = normalizeWord(francais);
       const form = normalizeLexicalKey(soninke);
@@ -5940,8 +5939,7 @@ async function loadAllData() {
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;
     const lexicalKey = normalizeLexicalKey(soninke);
-    const sameSense = entries.find((entry) =>
-      normalizeLexicalKey(entry.soninke) === lexicalKey &&
+    const sameSense = (entriesByHeadword.get(lexicalKey) || []).find((entry) =>
       normalizeWord(entry.francais) === normalizeWord(francais)
     );
     if (sameSense) continue;
@@ -6099,7 +6097,7 @@ async function loadAllData() {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!key || !soninke || !francais) continue;
-    const existing = entries.find((entry) => normalizeLexicalKey(entry.soninke) === key);
+    const existing = findEntryByLexicalKey(key);
     const validated = {
       categorie: row.categorie || (existing ? existing.categorie : "") || "",
       source: row.source || "Liste lexicale validée par le référent linguistique",
