@@ -113,10 +113,25 @@ def validate(post_generation: bool = False):
                 raise ValueError(f"{len(relevant)} échec(s) de génération consignés pour le lot 27.")
         print("Contrôle post-génération réussi: 798 nouveaux WAV valides et non validés; Maro conservé; les deux sens de ñambi préservés.")
     else:
+        expected_paths = set()
         for word in unique - {"maro"}:
-            digest = hashlib.sha256(next(row["soninke"] for row in queue if key(row["soninke"]) == word).encode("utf-8")).hexdigest()[:24]
-            if (ROOT / f"audio/generated/{digest}.wav").exists():
-                raise ValueError(f"Un WAV préexistant doit être audité avant génération: {word}")
+            original = next(row["soninke"] for row in queue if key(row["soninke"]) == word)
+            digest = hashlib.sha256(original.encode("utf-8")).hexdigest()[:24]
+            path = ROOT / f"audio/generated/{digest}.wav"
+            expected_paths.add(path.resolve())
+            if path.exists() and not valid_wav(path):
+                raise ValueError(f"WAV de reprise invalide, à examiner avant relance: {word}")
+        # Les WAV valides laissés par une exécution interrompue sont des points
+        # de reprise autorisés; aucun fichier étranger ne doit être repris.
+        generated_dir = ROOT / "audio/generated"
+        if generated_dir.exists():
+            for path in generated_dir.glob("*.wav"):
+                if path.name == "reference.wav":
+                    continue
+                if path.resolve() not in expected_paths:
+                    raise ValueError(f"WAV généré hors file du lot 27: {path.name}")
+                if not valid_wav(path):
+                    raise ValueError(f"WAV de reprise invalide: {path.name}")
         print("Contrôle pré-génération réussi: 800 lignes validées, 799 formes distinctes, 798 audios à créer; Maro déjà enregistré.")
         print("Note: Tinte n'a pas de glose française; ñambi conserve ses deux sens séparés.")
 
