@@ -1703,9 +1703,14 @@ function scoreCorpusEntry(entry, directKey = "") {
   // mot seulement inclus dans un sens composé (chien ≠ chien du fusil).
   // Les articles français initiaux sont neutralisés pour comparer « le chien »
   // à la requête « chien », sans accepter « chien du fusil ».
-  const exactFrenchSense = splitSenses(entry.francais).some((sense) =>
-    sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\s*/, "") === directKey
-  );
+  // Les parenthèses peuvent porter un complément qui distingue un homonyme
+  // (« chien (du fusil) ») : ne pas les supprimer pour une correspondance exacte.
+  const exactFrenchSense = String(entry.francais || "")
+    .split(/[;/,]/)
+    .map((sense) => normalizeWord(sense))
+    .some((sense) =>
+      sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\s*/, "") === directKey
+    );
   if (directKey && exactFrenchSense) score += 1000;
   else if (directKey && frNorm === directKey) score += 120;
   if (/valide_par_referent|fourni_par_referent/i.test(statut)) score += 60;
