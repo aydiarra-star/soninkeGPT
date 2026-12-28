@@ -58981,6 +58981,12 @@
       "url": "audio/generated/b0c8a7a54009c3f33d7810ff.wav"
     },
     {
+      "text": "dugunoxo",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "ver de terre utilisé comme appât pour pêcher les poissons",
+      "url": "audio/generated/ad68984e44661f757274f196.wav"
+    },
+    {
       "text": "Déhé",
       "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "*Bergia suffructicosa*",
@@ -62789,6 +62795,12 @@
       "source": "data/reviews/questions-referent-2026-10-24.csv",
       "francais": "merci",
       "url": "audio/generated/5a0362666738ef1a0ca9aa41.wav"
+    },
+    {
+      "text": "Ni xutu jara",
+      "source": "data/source/lexique-soninke-fr-base.csv",
+      "francais": "je me venge",
+      "url": "audio/generated/81cff8b39356f1aa08be8c44.wav"
     },
     {
       "text": "ni ya me",
