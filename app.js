@@ -2692,7 +2692,14 @@ function grammarAnswer(sourceText) {
   const parsed = parseFrenchStructure(sourceText);
   if (!parsed) return fallbackComposedPhrase(sourceText);
 
-  if (parsed.copuleMissing) return "La phrase n'est pas composée : la structure avec la copule « être » n'a pas encore de règle soninkée confirmée pour ce contexte. Je ne remplace pas cette structure par une juxtaposition de mots.\n\n" + levelNote();
+  if (parsed.copuleMissing) {
+    const fallback = fallbackComposedPhrase(
+      sourceText,
+      "La structure française avec « être » n'a pas de copule soninkée confirmée dans ce contexte. Le brouillon ci-dessus ne traduit donc pas cette relation grammaticale."
+    );
+    if (fallback) return fallback;
+    return "La structure française avec « être » n'a pas de copule soninkée confirmée dans ce contexte. Je ne peux pas proposer de phrase complète sans inventer cette relation grammaticale.\n\n" + levelNote();
+  }
 
   if (!parsed.verbWord && !parsed.objectWord && !parsed.subjectPronoun && !parsed.subjectEntry) return null;
   if (!parsed.verbWord && !parsed.objectWord) return null;
