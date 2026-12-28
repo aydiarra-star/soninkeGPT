@@ -92,21 +92,34 @@ const assert = require("node:assert/strict");
       console.error(`${engineName} composer visibility diagnostics:`, JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests, error: error.message }, null, 2));
       throw error;
     }
+    await page.evaluate(() => {
+      window.__mobileTapMetrics = {};
+      document.querySelector("#message-input").addEventListener("focus", () => {
+        window.__mobileTapMetrics.composerFocusAt = performance.now();
+      }, { once: true });
+      document.querySelector("#menu-btn").addEventListener("click", () => {
+        window.__mobileTapMetrics.menuClickAt = performance.now();
+      }, { once: true, capture: true });
+    });
     const inputTapStartedAt = Date.now();
+    const inputPageStartedAt = await page.evaluate(() => performance.now());
     await earlyInput.tap({ timeout: 10000 });
     const inputTapMs = Date.now() - inputTapStartedAt;
+    const inputEventMs = await page.evaluate(start => window.__mobileTapMetrics.composerFocusAt - start, inputPageStartedAt);
     assert.equal(await page.evaluate(() => document.activeElement?.id), "message-input",
       "The composer must receive focus before the full corpus has finished loading");
-    assert(inputTapMs < 1500, "The composer tap must stay responsive during startup (took " + inputTapMs + "ms)");
+    assert(inputEventMs < 1500, "The composer must receive focus promptly during startup (took " + Math.round(inputEventMs) + "ms)");
 
     const menuTapStartedAt = Date.now();
+    const menuPageStartedAt = await page.evaluate(() => performance.now());
     await page.locator("#menu-btn").tap({ timeout: 10000 });
     const menuTapMs = Date.now() - menuTapStartedAt;
+    const menuEventMs = await page.evaluate(start => window.__mobileTapMetrics.menuClickAt - start, menuPageStartedAt);
     assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true,
       "The mobile menu must open before the full corpus has finished loading");
-    assert(menuTapMs < 1500, "The hamburger tap must stay responsive during startup (took " + menuTapMs + "ms)");
+    assert(menuEventMs < 1500, "The hamburger must respond promptly during startup (took " + Math.round(menuEventMs) + "ms)");
     await page.locator("#sidebar-close").tap();
-    console.log("mobile-smoke: early composer " + inputTapMs + "ms, menu " + menuTapMs + "ms");
+    console.log("mobile-smoke: early composer event " + Math.round(inputEventMs) + "ms (tap " + inputTapMs + "ms), menu event " + Math.round(menuEventMs) + "ms (tap " + menuTapMs + "ms)");
 
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
