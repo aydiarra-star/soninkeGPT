@@ -656,12 +656,16 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
     'Les mots sans correspondance doivent être signalés sans bloquer toute la composition');
   const fallbackReply = evaluate("fallbackComposedPhrase('je mange le riz chaque jour')");
-  assert(/Mots et expressions proches/i.test(fallbackReply),
-    'Quand la grammaire est incertaine, la réponse doit présenter les correspondances lexicales');
-  assert(!fallbackReply.includes(lexicalFallback.sentence),
-    'Le fallback ne doit pas présenter l’assemblage dans l’ordre français comme une phrase soninkée');
-  assert(/Je n’ai pas assez d’éléments fiables pour proposer une phrase complète/i.test(fallbackReply),
-    'Le fallback doit expliciter que la phrase complète n’est pas attestée');
+  assert(/Essai de composition — brouillon lexical non validé/i.test(fallbackReply),
+    'Quand la grammaire est incertaine, la réponse doit tout de même montrer un essai de composition explicitement non validé');
+  assert(fallbackReply.includes(lexicalFallback.sentence),
+    'Le meilleur essai lexical disponible doit être visible, sans être présenté comme une phrase correcte');
+  assert(/ordre français ne prouve pas l'ordre grammatical soninké/i.test(fallbackReply),
+    'Le brouillon doit avertir explicitement que l’ordre français ne valide pas la syntaxe soninkée');
+  assert(!/\{\{pair:/i.test(fallbackReply),
+    'Un brouillon non validé ne doit pas être balisé comme une phrase prononçable/validée');
+  assert(/Mots et expressions associés/i.test(fallbackReply),
+    'Les correspondances lexicales et leurs statuts doivent rester visibles');
 
   // ── Composition grammaticale : Sujet + Auxiliaire + Objet + Verbe (corpus attesté) ──
   // Inaccompli transitif : S + wa + O + V(-na/-ne/-ni)
