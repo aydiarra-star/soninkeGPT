@@ -46,6 +46,7 @@ on:
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/academy.browser.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/voice.test.cjs"
