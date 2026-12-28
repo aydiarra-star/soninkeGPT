@@ -32,8 +32,8 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
     def test_kanmu_003_original_metadata_remain_preserved(self):
         row = self.by_id["SNK-RES-0365"]
         self.assertIn("Dossier KANMU-JI — KANMU-003;", row["source"])
-        # Preserve the prevalidation metadata in the documentary definition.
-        metadata = row["definition"]
+        # Preserve the prevalidation metadata in the original documentary note.
+        metadata = row["exemple_original"]
         self.assertIn("statut original :", metadata)
         self.assertIn("Métadonnées originales KANMU-JI:", metadata)
         self.assertRegex(metadata, r"variété source = .+; production_eligible = false")
