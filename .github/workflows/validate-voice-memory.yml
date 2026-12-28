@@ -56,9 +56,10 @@ jobs:
                   errors.append(f"entrée {i}: mot vide")
               if not url:
                   errors.append(f"entrée {i}: chemin audio vide ({word or 'sans mot'})")
-              key = (word.casefold(), url)
+              gloss = " ".join(str(item.get("francais", "")).split()).casefold()
+              key = (word.casefold(), url, gloss)
               if key in seen:
-                  errors.append(f"entrée {i}: doublon mot/audio ({word}, {url})")
+                  errors.append(f"entrée {i}: doublon mot/audio/sens ({word}, {url}, {gloss})")
               seen.add(key)
 
               if item.get("kind") == "voice_clone_validated":
