@@ -34,7 +34,26 @@ const assert = require("node:assert/strict");
     await page.emulateMedia({ media: "screen" });
     await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
-    await page.waitForLoadState("domcontentloaded", { timeout: 15000 });
+    console.log("mobile-smoke: waiting for DOMContentLoaded");
+    try {
+      await withTimeout(page.waitForLoadState("domcontentloaded"), 15000, `${engineName} DOMContentLoaded`);
+      console.log("mobile-smoke: DOMContentLoaded");
+    } catch (error) {
+      const diagnostics = await Promise.race([
+        page.evaluate(() => ({
+          readyState: document.readyState,
+          title: document.title,
+          inputPresent: Boolean(document.querySelector("#message-input")),
+          menuPresent: Boolean(document.querySelector("#menu-btn")),
+          activeScripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, async: script.async })),
+          resources: performance.getEntriesByType("resource").map(entry => ({ name: entry.name, duration: Math.round(entry.duration) })).slice(-35),
+        })),
+        new Promise(resolve => setTimeout(() => resolve({ diagnosticsTimedOut: true }), 4000)),
+      ]);
+      try { await Promise.race([page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }), new Promise(resolve => setTimeout(resolve, 4000))]); } catch {}
+      console.error(`${engineName} DOMContentLoaded diagnostics:`, JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests, error: error.message }, null, 2));
+      throw error;
+    }
 
     // Probe the real interaction window before the asynchronous corpus finishes.
     // These are the exact controls reported as unresponsive on iPhone Safari.
