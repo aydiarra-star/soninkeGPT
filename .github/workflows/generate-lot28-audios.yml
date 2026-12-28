@@ -1,0 +1,172 @@
+name: Générer le lot audio Soninké 28 — 800 mots
+on:
+  push:
+    branches:
+      - audio-review/lot28-800-2026-12-28
+    paths:
+      - "data/reports/lot28-audio-batch-request.json"
+  workflow_dispatch:
+
+concurrency:
+  group: soninkegpt-lot28-audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer la branche dédiée du lot 28
+        uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-800-2026-12-28
+          fetch-depth: 0
+      - name: Mémoriser main et protéger les audios validés
+        run: |
+          git fetch origin main
+          echo "LOT28_BASE_SHA=$(git rev-parse origin/main)" >> "$GITHUB_ENV"
+          cp data/voice-memory.json /tmp/voice-memory-before.json
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier les 800 formes, leurs statuts et l'absence d'audio
+        run: |
+          python - <<'PY'
+          import csv, json, unicodedata
+          from pathlib import Path
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          assert len(q)==800, f"800 lignes attendues, trouvé {len(q)}"
+          key=lambda s:" ".join(unicodedata.normalize("NFC",s).lower().split())
+          assert len({key(r["soninke"]) for r in q})==800, "Formes dupliquées"
+          assert sum(r["validation_status"] in {"valide_par_referent","valide_par_referent_linguistique"} for r in q)==300
+          assert sum(r["validation_status"]=="audio_generation_authorized_lexical_review_pending" for r in q)==500
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          existing={key(x.get("text","")) for x in mem.get("audio",[])}
+          overlap=[r["soninke"] for r in q if key(r["soninke"]) in existing]
+          assert not overlap, f"Audio déjà indexé pour: {overlap[:10]}"
+          print("800 formes distinctes sans audio: 300 linguistiquement validées, 500 à statut lexical à vérifier.")
+          PY
+      - name: Vérifier les références vocales authentiques
+        run: |
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav","audio/snk-00258.wav"):
+              with wave.open(p,"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0
+              print("Référence WAV valide:",p)
+          PY
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+      - name: Générer les 800 formes du lot 28
+        run: python scripts/generate_voice.py --generate --device cpu --limit 800 --validated-queue data/source/audio-lot-28-queue.csv
+      - name: Contrôler les 800 WAV et préserver les validations antérieures
+        run: |
+          python - <<'PY'
+          import csv, json, wave
+          from pathlib import Path
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          by_text={" ".join(x.get("text","").normalize("NFC").lower().split()):x for x in []}
+          def key(s):
+              import unicodedata
+              return " ".join(unicodedata.normalize("NFC",s).lower().split())
+          audio={key(x.get("text","")):x for x in mem.get("audio",[])}
+          missing=[]
+          for row in q:
+              item=audio.get(key(row["soninke"]))
+              if not item or item.get("kind")!="voice_clone_unreviewed" or item.get("generation_queue")!="data/source/audio-lot-28-queue.csv":
+                  missing.append(row["soninke"]); continue
+              p=Path(item["url"])
+              assert p.is_file(), f"WAV absent: {p}"
+              with wave.open(str(p),"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0 and w.getcomptype()=="NONE"
+                  assert w.readframes(w.getnframes()), f"WAV vide: {p}"
+          assert not missing, f"{len(missing)} audios manquants: {missing[:10]}"
+          before=json.loads(Path("/tmp/voice-memory-before.json").read_text(encoding="utf-8"))
+          after={(x.get("text"),x.get("url")):x for x in mem.get("audio",[])}
+          fields=("kind","linguistic_validation","pronunciation_validation","validation_prononciation","translation_validation","validation_batch","validation_date","validated_by")
+          for old in before.get("audio",[]):
+              if old.get("kind")!="voice_clone_validated": continue
+              new=after.get((old.get("text"),old.get("url")))
+              assert new is not None, f"Audio validé disparu: {old.get('text')}"
+              for field in fields:
+                  if field in old: assert new.get(field)==old[field], f"Validation modifiée: {old.get('text')} / {field}"
+          print("800/800 audios générés et techniquement lisibles; validations précédentes conservées.")
+          PY
+          if git diff --name-status "$LOT28_BASE_SHA" -- audio/ | grep -Ev '^A[[:space:]]'; then
+            echo "::error::Un audio existant a été modifié ou supprimé."
+            exit 1
+          fi
+          git diff --exit-code "$LOT28_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
+      - name: Préparer le paquet d'écoute du lot 28
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, json, shutil
+          from pathlib import Path
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          by_text={" ".join(x.get("text","").casefold().split()):x for x in mem.get("audio",[])}
+          out=Path("review-bundle")
+          (out/"audio/generated").mkdir(parents=True,exist_ok=True)
+          shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
+          shutil.copy2("data/source/audio-lot-28-queue.csv",out/"audio-lot-28-queue.csv")
+          copied=0
+          for row in q:
+              item=by_text.get(" ".join(row["soninke"].casefold().split()))
+              if not item: continue
+              src=Path(item.get("url",""))
+              if src.is_file():
+                  dest=out/src
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(src,dest); copied+=1
+          if Path("data/voice-generation-errors.csv").exists():
+              shutil.copy2("data/voice-generation-errors.csv",out/"voice-generation-errors.csv")
+          (out/"README.txt").write_text(
+              f"Lot 28 — paquet de revue humaine\nAudios copiés: {copied}/800\n"
+              "Les 300 formes linguistiquement validées conservent leur statut; les 500 autres restent à vérifier lexicalement.\n"
+              "Tous les clones générés restent non validés en prononciation jusqu'à écoute et confirmation explicites.\n"
+              "Aucun audio n'est fusionné automatiquement dans main.\n",encoding="utf-8")
+          print(f"Paquet d'écoute: {copied}/800 audios copiés.")
+          PY
+      - name: Publier le paquet d'écoute
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot28-800-audios-a-ecouter
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Refuser un lot basé sur une version obsolète de main
+        if: success()
+        run: |
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$LOT28_BASE_SHA" || { echo "::error::main a avancé pendant la génération."; exit 1; }
+      - name: Proposer les audios en PR sans fusion automatique
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot28-generated-800
+          base: main
+          delete-branch: false
+          title: "Revue humaine — lot audio 28 — 800 mots"
+          body: |
+            Lot 28: 800 formes lexicales sans audio exact au contrôle initial.
+            300 formes étaient déjà validées linguistiquement; 500 restent à vérifier lexicalement.
+            Les 800 clones restent non validés en prononciation jusqu'à écoute et confirmation explicites.
+            Aucune source lexicale ni aucun audio validé antérieur n'est modifié.
+            Aucun audio n'est fusionné automatiquement dans main.
+          commit-message: "Préparer les 800 audios du lot 28 pour écoute"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
