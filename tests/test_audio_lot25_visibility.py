@@ -26,7 +26,7 @@ class AudioVisibilityTests(unittest.TestCase):
         self.assertIn('Date.parse(b.validation_date || b.date_validation_prononciation || "")', app)
         self.assertIn("if (!key) continue;", app)
         self.assertIn("if (!state.audioList.some((audio) => audio.url === info.url)) state.audioList.push(info);", app)
-        self.assertIn("app.js?v=20261227-audio-recency-1", index)
+        self.assertIn("app.js?v=20261228-lexicon-deploy-2", index)
         self.assertIn("data/voice-memory.json?v=20261227-audio-recency-1", app)
 
 
