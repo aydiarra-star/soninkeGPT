@@ -7,6 +7,7 @@ const css = fs.readFileSync('styles.css', 'utf8');
 const js = fs.readFileSync('app.js', 'utf8');
 const academyJs = fs.readFileSync('academy.js', 'utf8');
 const academyPracticeJs = fs.readFileSync('academy-practice.js', 'utf8');
+const featureLoaderJs = fs.readFileSync('feature-loader.js', 'utf8');
 
 function extractElementById(markup, id) {
   const startRe = new RegExp(`<([a-z0-9-]+)\\b[^>]*\\bid="${id}"[^>]*>`, 'i');
@@ -616,22 +617,34 @@ assert(approvedHomonymsRows.some(row => row.soninke === 'timi' && /jouer un inst
 const sourceHiddenMarkup = vm.runInContext("formatEntryBullet({ soninke: 'buki', francais: 'livre', categorie: 'objet', statut: 'valide_par_referent_linguistique', source: 'INTERNAL_SOURCE_SECRET' })", sandbox);
 assert(!sourceHiddenMarkup.includes('INTERNAL_SOURCE_SECRET'), 'La provenance ne doit jamais apparaître dans l’interface publique');
 
-/* 7. Les scripts de l’Académie doivent utiliser les ressources runtime actualisées. */
-const academyScriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
-const academyMainScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy\.js\?v=([^&"]+)/)).find(Boolean);
-const academyPracticeScript = academyScriptSources.map(src => src.match(/(?:^|\/)academy-practice\.js\?v=([^&"]+)/)).find(Boolean);
-assert(academyMainScript, 'Le script principal de l’Académie doit être chargé');
-assert(academyPracticeScript, 'Le script d’exercices de l’Académie doit être chargé');
-assert.equal(academyMainScript[1], '20261221-academy-runtime-3',
-  'Le script principal doit utiliser le cache-buster runtime actualisé');
-assert.equal(academyPracticeScript[1], '20261227-tap-answer-2',
-  'Le script d’exercices doit utiliser le cache-buster runtime actualisé');
-assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy\.js\?v=/.test(src)).length, 1,
-  'Le script principal de l’Académie doit être chargé une seule fois');
-assert.equal(academyScriptSources.filter(src => /(?:^|\/)academy-practice\.js\?v=/.test(src)).length, 1,
-  'Le script d’exercices de l’Académie doit être chargé une seule fois');
-
-
+/* 7. Les modules secondaires sont chargés à la demande, sans bloquer le démarrage du chat. */
+const initialScriptSources = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+const featureLoaderScript = initialScriptSources.filter(src => /(?:^|\/)feature-loader\.js\?v=/.test(src));
+assert.equal(featureLoaderScript.length, 1, 'Le chargeur des modules secondaires doit être inclus une seule fois');
+assert.equal(featureLoaderScript[0].split('?v=')[1], '20261228-lazy-secondary-1',
+  'Le chargeur doit utiliser son cache-buster dédié');
+assert.equal(initialScriptSources.some(src => /(?:^|\/)(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\.js\?v=/.test(src)), false,
+  'Aucun script de l’Académie ou An Dutu ne doit être chargé au premier affichage');
+const academyMainUrl = 'academy.js?v=20261221-academy-runtime-3';
+const academyPracticeUrl = 'academy-practice.js?v=20261227-tap-answer-2';
+const academyRegistryUrl = 'academy-level-registry.js?v=20261222-level-registry-1';
+const anDutuUrls = [
+  'an-dutu-media.js?v=20261221-an-dutu-media-2',
+  'an-dutu-media-archive.js?v=20261221-an-dutu-archive-1',
+  'an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1',
+  'an-dutu-review.js?v=20261221-an-dutu-review-1',
+  'an-dutu.js?v=20261222-an-dutu-restore-2'
+];
+for (const url of [academyRegistryUrl, academyMainUrl, academyPracticeUrl, ...anDutuUrls]) {
+  assert(featureLoaderJs.includes(url), 'Le chargeur différé doit conserver la ressource et sa version : ' + url);
+}
+assert(featureLoaderJs.indexOf(academyRegistryUrl) < featureLoaderJs.indexOf(academyMainUrl)
+  && featureLoaderJs.indexOf(academyMainUrl) < featureLoaderJs.indexOf(academyPracticeUrl),
+  'Les dépendances de l’Académie doivent rester chargées dans leur ordre historique');
+assert(anDutuUrls.every((url, index) => index === 0 || featureLoaderJs.indexOf(anDutuUrls[index - 1]) < featureLoaderJs.indexOf(url)),
+  'Les dépendances An Dutu doivent rester chargées dans leur ordre historique');
+assert.match(academyPracticeJs, /document\.readyState === "loading"[\s\S]*else observeLessons\(\)/,
+  'Les exercices doivent aussi s’initialiser si le module est chargé après DOMContentLoaded');
 
 // Audio explorer: paginate rather than silently truncating the validated voice archive.
 assert.match(js, /let dictAudioDisplayLimit = MAX_DISPLAY/,
