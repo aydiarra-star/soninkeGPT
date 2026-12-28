@@ -27,11 +27,13 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
                     if f"Dossier KANMU-JI — {source_id};" in row["source"]
                 ]
                 self.assertEqual(len(matches), 1, f"{source_id} must be represented exactly once")
-                definition = matches[0]["definition"]
-                self.assertIn("statut original :", definition)
-                self.assertIn("Métadonnées originales KANMU-JI:", definition)
-                self.assertRegex(definition, r"variété source = .+; production_eligible = false")
-                self.assertIn("audio_merge_eligible = false; decision = null.", definition)
+                # Provenance and eligibility metadata belong to the source field;
+                # the definition remains reserved for lexical meaning and validation.
+                provenance = matches[0]["source"]
+                self.assertIn("statut original :", provenance)
+                self.assertIn("Métadonnées originales KANMU-JI:", provenance)
+                self.assertRegex(provenance, r"variété source = .+; production_eligible = false")
+                self.assertIn("audio_merge_eligible = false; decision = null.", provenance)
 
     def test_new_records_remain_review_only(self):
         expected = {
@@ -80,7 +82,7 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
         self.assertTrue(any("mare" in row["francais"] for row in xaare))
         self.assertTrue(any("karité" in row["francais"] for row in xaare))
 
-        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "lune" for row in self.rows))
+        self.assertTrue(any(row["soninke"] == "xaso" and row["francais"] == "mois, lune" for row in self.rows))
         self.assertTrue(any(row["soninke"] == "qaso" and row["francais"] == "lune" for row in self.rows))
         ji_batte = self.by_id["SNK-RES-0108"]
         self.assertEqual(ji_batte["francais"], "cultures de décrue")
