@@ -391,7 +391,7 @@ jobs:
           grep -q 'id="academy-btn"' index.html
           git diff --check
       - name: Run real mobile browser interaction smoke tests
-        timeout-minutes: 15
+        timeout-minutes: 5
         run: |
           npm install --no-save playwright@1.57.0
           if command -v google-chrome >/dev/null 2>&1; then
