@@ -15,7 +15,7 @@ const grammarRetrieval = JSON.parse(fs.readFileSync('data/grammaire/grammar-retr
 const daRule = grammarRetrieval.rules.find(rule => rule.id === 'past-object');
 assert(daRule.examples.includes('N da maro yiga') && daRule.examples.includes("n'da maro yiga"),
   'La forme de référence et la variante avec apostrophe doivent être retrouvables.');
-assert(daRule.facts.some(fact => fact.includes('maar o') || fact.includes('maaro') && fact.includes('maaron')),
+assert(daRule.facts.some(fact => fact.includes('maaro') && fact.includes('maaron')),
   'La nuance documentaire maro/maaro et maaron doit être conservée sans réécriture automatique.');
 const sandbox = {
   console, document: { querySelector: () => null, querySelectorAll: () => [] }, window: {},
