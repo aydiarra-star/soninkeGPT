@@ -469,10 +469,13 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const seenWords = new Map();
   let validatedHomonymEntries = 0;
   const isValidatedHomonym = e => /Arbitrage d’homonymes validé par le référent linguistique/.test(e.source || "");
+  // Xoso = « mois, lune » reste un homonyme distinct des deux verbes xoso.
+  const isLot22XosoValidatedListEntry = e => String(e.soninke || "").trim().toLowerCase() === "xoso" && /Liste lexicale fournie et explicitement validée par le référent linguistique, 2026-10-25/.test(e.source || "") && /valide_par_referent_linguistique/.test(e.statut || "");
+  const isApprovedHomonymOccurrence = e => isValidatedHomonym(e) || isLot22XosoValidatedListEntry(e);
   const isApprovedTWEntry = e => /Lot lexical T–W communiqué et validé par le référent linguistique, 2026-12-22/.test(e.source || "");
   const isDocumentCandidate = e => String(e.source || "").startsWith("Mots soninké.docx — ") && /candidat_document_a_verifier/.test(e.statut || "");
   const isResearchCandidate = e => evaluate(`state.researchLexicalRecords.some(row => row.soninke === ${JSON.stringify(e.soninke)} && row.source === ${JSON.stringify(e.source)} && row.statut === "a_verifier")`);
-  const isCentralResearchCandidate = e => /^SNK-(?:ETH|RES)-\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier)/.test(e.statut || "");
+  const isCentralResearchRecord = e => /^SNK-(?:ETH|RES)-\\d+$/.test(String(e.id || "")) && /(?:RES|ETHNO)-\\d{3,4}/.test(e.source || "") && /(?:a_verifier|a_clarifier|valide_par_referent|valide_par_referent_linguistique)/.test(e.statut || "");
   const isExternalGlossaryCandidate = e => /candidate_id=EXT-(?:CNRS2|SONINKARA2|SONINKARA3)-/.test(e.source || "") && /a_verifier/.test(e.statut || "");
   const isL57L70Entry = e => String(e.source || "").includes("Lot lexical L57–L70 fourni par le référent — 2026-12-19");
   const isEthnobotanyHomonym = e => evaluate(`normalizeLexicalKey(${JSON.stringify(e.soninke)})`) === evaluate('normalizeLexicalKey("ñambi")') && /Attestation directe du référent/.test(e.source || "");
