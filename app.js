@@ -4501,15 +4501,26 @@ async function generateConversationResponse(message, conversation) {
   const apiBase = String(window.SONINKEGPT_API_BASE || "https://soninkegpt-voice-api.onrender.com").trim().replace(/\/$/, "");
   const mode = inferConversationalMode(message) || "general";
   const teachingRequest = /\b(enseigne|enseigner|apprends|apprendre|cours|lecon|lecons|initie|initiation)\b/.test(normalizeWord(message));
-  // Une nouvelle leçon est recherchée dans le lexique validé, en excluant les
-  // formes et sens déjà vus dans l'historique ; aucun mot fixe n'est réinjecté.
-  const retrievalQuery = teachingRequest ? buildTeachingCorpusQuery(conversation, message) : message;
-  const retrieved = buildLocalCorpusContext(retrievalQuery);
   const history = (conversation?.messages || [])
     .slice(0, -1)
     .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
     .slice(-10)
     .map((item) => ({ role: item.role, content: String(item.content).slice(0, 4000) }));
+  // Une question qui renvoie à une réponse ou une phrase précédente doit
+  // récupérer aussi le dernier énoncé utilisateur : le contexte conversationnel
+  // ne doit pas dépendre uniquement de la mémoire du modèle distant.
+  const followUpReference = /\b(pourquoi|comment|alors|et|mais)\b.*\b(ignor|oubli|omis|premier|premiere|phrase|mot|corpus|réponse|reponse|ça|cela|lui|le|la|les)\b/i.test(normalizeWord(message)) ||
+    /\b(cette phrase|la phrase précédente|le mot précédent|tu l'as|vous l'avez|dans le corpus)\b/i.test(normalizeWord(message));
+  const previousUserMessages = history.filter((item) => item.role === "user").slice(-2).map((item) => item.content);
+  const contextualQuery = followUpReference && previousUserMessages.length
+    ? [...previousUserMessages, message].join(" ")
+    : message;
+  // Une nouvelle leçon est recherchée dans le lexique validé, en excluant les
+  // formes et sens déjà vus dans l'historique ; aucun mot fixe n'est réinjecté.
+  const retrievalQuery = teachingRequest
+    ? buildTeachingCorpusQuery(conversation, message)
+    : contextualQuery;
+  const retrieved = buildLocalCorpusContext(retrievalQuery);
 
   try {
     // Render peut mettre quelques secondes à réveiller une instance inactive.
