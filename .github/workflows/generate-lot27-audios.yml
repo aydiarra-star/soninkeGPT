@@ -115,9 +115,9 @@ jobs:
               if source.is_file():
                   try:
                       with wave.open(str(source),"rb") as wav:
-                          valid=wav.getnframes()>0 and wav.getframerate()>0 and wav.getcomptype()=="NONE"
-                          if valid:
-                              wav.readframes(wav.getnframes())
+                          raw=wav.readframes(wav.getnframes())
+                          valid=(wav.getnframes()>0 and wav.getframerate()>0
+                                 and wav.getcomptype()=="NONE" and bool(raw) and any(raw))
                   except (wave.Error,OSError,EOFError):
                       valid=False
               if valid:
