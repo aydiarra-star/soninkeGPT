@@ -6136,7 +6136,7 @@ async function loadAllData() {
     if (!soninke || !francais) continue;
     const key = normalizeLexicalKey(soninke);
     if (!key) continue;
-    const existing = entries.find((entry) => normalizeLexicalKey(entry.soninke) === key);
+    const existing = findEntryByLexicalKey(key);
     const variants = String(row.variantes || "").split(/[;,|]/).map((v) => v.trim()).filter(Boolean);
     const source = row.source || "Validation du référent linguistique";
     const category = /compos/i.test(row.categorie || "") ? "numeration_cardinale_composee" : "numeration_cardinale";
