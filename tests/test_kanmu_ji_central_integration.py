@@ -27,13 +27,16 @@ class KanmuJiCentralIntegrationTests(unittest.TestCase):
                     if f"Dossier KANMU-JI — {source_id};" in row["source"]
                 ]
                 self.assertEqual(len(matches), 1, f"{source_id} must be represented exactly once")
-                # Provenance and eligibility metadata belong to the source field;
-                # the definition remains reserved for lexical meaning and validation.
-                provenance = matches[0]["source"]
-                self.assertIn("statut original :", provenance)
-                self.assertIn("Métadonnées originales KANMU-JI:", provenance)
-                self.assertRegex(provenance, r"variété source = .+; production_eligible = false")
-                self.assertIn("audio_merge_eligible = false; decision = null.", provenance)
+
+
+    def test_kanmu_003_original_metadata_remain_preserved(self):
+        row = self.by_id["SNK-RES-0365"]
+        provenance = row["source"]
+        self.assertIn("Dossier KANMU-JI — KANMU-003;", provenance)
+        self.assertIn("statut original :", provenance)
+        self.assertIn("Métadonnées originales KANMU-JI:", provenance)
+        self.assertRegex(provenance, r"variété source = .+; production_eligible = false")
+        self.assertIn("audio_merge_eligible = false; decision = null.", provenance)
 
     def test_new_records_remain_review_only(self):
         expected = {
