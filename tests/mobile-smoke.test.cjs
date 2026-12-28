@@ -58,7 +58,40 @@ const assert = require("node:assert/strict");
     // Probe the real interaction window before the asynchronous corpus finishes.
     // These are the exact controls reported as unresponsive on iPhone Safari.
     const earlyInput = page.locator("#message-input");
-    await earlyInput.waitFor({ state: "visible", timeout: 10000 });
+    try {
+      await earlyInput.waitFor({ state: "visible", timeout: 10000 });
+    } catch (error) {
+      const diagnostics = await Promise.race([
+        page.evaluate(() => {
+          const describe = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            const rect = node.getBoundingClientRect();
+            return {
+              tag: node.tagName, id: node.id, className: String(node.className || ""),
+              display: style.display, visibility: style.visibility, opacity: style.opacity,
+              position: style.position, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+            };
+          };
+          return {
+            readyState: document.readyState,
+            title: document.title,
+            body: describe(document.body),
+            app: describe(document.querySelector("#app")),
+            input: describe(document.querySelector("#message-input")),
+            inputArea: describe(document.querySelector("#input-area")),
+            menu: describe(document.querySelector("#menu-btn")),
+            corpusStatus: document.querySelector("#corpus-status")?.textContent,
+            scripts: [...document.scripts].map(script => ({ src: script.src, ready: script.readyState || null })),
+            resources: performance.getEntriesByType("resource").map(entry => entry.name).slice(-40),
+          };
+        }),
+        new Promise(resolve => setTimeout(() => resolve({ diagnosticsTimedOut: true }), 4000)),
+      ]);
+      try { await Promise.race([page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }), new Promise(resolve => setTimeout(resolve, 4000))]); } catch {}
+      console.error(`${engineName} composer visibility diagnostics:`, JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests, error: error.message }, null, 2));
+      throw error;
+    }
     const inputTapStartedAt = Date.now();
     await earlyInput.tap({ timeout: 10000 });
     const inputTapMs = Date.now() - inputTapStartedAt;
