@@ -1995,10 +1995,36 @@ function lookupFrenchNounPhrase(tokens, maxLen = 2, opts = {}) {
   return null;
 }
 
+// Formes françaises irrégulières explicitement reconnues pour retrouver le lemme
+// du corpus. Cette table sert uniquement à la recherche : elle ne modifie jamais
+// les graphies soninkées ni les statuts lexicaux.
+const FRENCH_IRREGULAR_VERB_LEMMAS = Object.freeze({
+  mordu: ["mordre"], mordue: ["mordre"], mordus: ["mordre"], mordues: ["mordre"],
+  fait: ["faire"], faite: ["faire"], faits: ["faire"], faites: ["faire"],
+  pris: ["prendre"], prise: ["prendre"], prises: ["prendre"],
+  mis: ["mettre"], mise: ["mettre"], mises: ["mettre"],
+  dit: ["dire"], dite: ["dire"], dites: ["dire"],
+  vu: ["voir"], vue: ["voir"], vues: ["voir"],
+  lu: ["lire"], lue: ["lire"], lues: ["lire"],
+  écrit: ["écrire"], écrite: ["écrire"], écrits: ["écrire"], écrites: ["écrire"],
+  ouvert: ["ouvrir"], ouverte: ["ouvrir"], ouverts: ["ouvrir"], ouvertes: ["ouvrir"],
+  offert: ["offrir"], offerte: ["offrir"], offerts: ["offrir"], offertes: ["offrir"],
+  venu: ["venir"], venue: ["venir"], venus: ["venir"], venues: ["venir"],
+  tenu: ["tenir"], tenue: ["tenir"], tenus: ["tenir"], tenues: ["tenir"],
+  bu: ["boire"], bue: ["boire"], bus: ["boire"], bues: ["boire"],
+  connu: ["connaître"], connue: ["connaître"], connus: ["connaître"], connues: ["connaître"],
+  reçu: ["recevoir"], reçue: ["recevoir"], reçus: ["recevoir"], reçues: ["recevoir"],
+  voulu: ["vouloir"], voulue: ["vouloir"], voulus: ["vouloir"], voulues: ["vouloir"],
+  pu: ["pouvoir"], dû: ["devoir"], due: ["devoir"], dus: ["devoir"], dues: ["devoir"],
+  mort: ["mourir"], morte: ["mourir"], morts: ["mourir"], mortes: ["mourir"],
+  né: ["naître"], née: ["naître"], nés: ["naître"], nées: ["naître"],
+});
+
 function lookupFrenchVerbToken(token) {
   if (!token || FR_SKIP_TOKENS.has(token)) return null;
   const seen = new Set();
-  for (const form of [token, ...candidateWordForms(token)]) {
+  const irregularLemmas = FRENCH_IRREGULAR_VERB_LEMMAS[normalizeWord(token)] || [];
+  for (const form of [token, ...candidateWordForms(token), ...irregularLemmas]) {
     const key = normalizeWord(form);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -4421,7 +4447,7 @@ function buildLocalCorpusContext(query) {
   const grammarLines = grammarMatches.map(({ rule, matched }) => "RÈGLE GRAMMATICALE INDEXÉE | " + rule.title +
     " | Termes correspondants : " + matched.join(", ") + " | Règles : " + (rule.facts || []).slice(0, 8).join(" ") +
     ((rule.examples || []).length ? " | Exemples présents dans les données : " + rule.examples.slice(0, 6).join(" ; ") : ""));
-  return { context: [...grammarLines, ...lines].join("\n").slice(0, 11500), sources: sources.slice(0, 10) };
+  return { context: [...grammarLines, ...lines].join("\n").slice(0, 24000), sources: sources.slice(0, 10) };
 }
 
 function getConversationalApiBase() {
@@ -4527,7 +4553,7 @@ async function generateConversationResponse(message, conversation) {
   const history = (conversation?.messages || [])
     .slice(0, -1)
     .filter((item) => (item.role === "user" || item.role === "assistant") && String(item.content || "").trim())
-    .slice(-10)
+    .slice(-20)
     .map((item) => ({ role: item.role, content: String(item.content).slice(0, 4000) }));
   // Une question qui renvoie à une réponse ou une phrase précédente doit
   // récupérer aussi le dernier énoncé utilisateur : le contexte conversationnel
