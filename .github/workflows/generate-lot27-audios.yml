@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - review/lot27-candidates-800-2026-12-27
+      - fix/lot27-audio-checkpoint-main-2026-12-28
     paths:
       - "data/reports/lot27-audio-batch-request.json"
   workflow_dispatch:
