@@ -114,13 +114,16 @@ def validate(post_generation: bool = False):
         print("Contrôle post-génération réussi: 798 nouveaux WAV valides et non validés; Maro conservé; les deux sens de ñambi préservés.")
     else:
         expected_paths = set()
+        resumable = 0
         for word in unique - {"maro"}:
             original = next(row["soninke"] for row in queue if key(row["soninke"]) == word)
             digest = hashlib.sha256(original.encode("utf-8")).hexdigest()[:24]
             path = ROOT / f"audio/generated/{digest}.wav"
             expected_paths.add(path.resolve())
-            if path.exists() and not valid_wav(path):
-                raise ValueError(f"WAV de reprise invalide, à examiner avant relance: {word}")
+            if path.exists():
+                if not valid_wav(path):
+                    raise ValueError(f"WAV de reprise invalide, à examiner avant relance: {word}")
+                resumable += 1
         # Les WAV valides laissés par une exécution interrompue sont des points
         # de reprise autorisés; aucun fichier étranger ne doit être repris.
         generated_dir = ROOT / "audio/generated"
@@ -132,7 +135,7 @@ def validate(post_generation: bool = False):
                     raise ValueError(f"WAV généré hors file du lot 27: {path.name}")
                 if not valid_wav(path):
                     raise ValueError(f"WAV de reprise invalide: {path.name}")
-        print("Contrôle pré-génération réussi: 800 lignes validées, 799 formes distinctes, 798 audios à créer; Maro déjà enregistré.")
+        print(f"Contrôle pré-génération réussi: 800 lignes validées, 799 formes distinctes, {resumable} WAV valides à reprendre, {798-resumable} à générer; Maro déjà enregistré.")
         print("Note: Tinte n'a pas de glose française; ñambi conserve ses deux sens séparés.")
 
 if __name__ == "__main__":
