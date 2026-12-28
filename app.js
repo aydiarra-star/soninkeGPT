@@ -5298,7 +5298,7 @@ async function fetchTextSafe(url) {
     const requestUrl = typeof window !== "undefined" &&
       /^https?:\/\//i.test(String(window.location?.href || "")) &&
       !/[?&]v=/.test(String(url))
-      ? String(url) + (String(url).includes("?") ? "&" : "?") + "v=20261228-lexicon-deploy-1"
+      ? String(url) + (String(url).includes("?") ? "&" : "?") + "v=20261228-lexicon-deploy-2"
       : url;
     const r = controller
       ? await fetch(requestUrl, { signal: controller.signal })
