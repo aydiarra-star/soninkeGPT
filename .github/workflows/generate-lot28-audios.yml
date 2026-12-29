@@ -178,7 +178,7 @@ jobs:
               "Aucun audio n'est fusionné automatiquement dans main.\n",encoding="utf-8")
           print(f"Paquet cumulatif: {copied}/800 audios WAV.")
           with open(__import__("os").environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
-              handle.write("complete=" + ("true" if copied==800 else "false") + "\\n")
+              handle.write("complete=" + ("true" if copied==800 else "false") + "\n")
           if copied==800:
               print("LOT28_COMPLETE=1")
           PY
