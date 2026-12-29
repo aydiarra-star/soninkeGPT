@@ -15,7 +15,7 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
 
 ## 2. Méthodologie
 
-1. **Extraction automatique** via `scripts/lot02_extract.py` (lecture seule, 0 modification de corpus) :
+1. **Extraction automatique** via `research/lexicon/fauna/lot02_extract.py` (lecture seule, 0 modification de corpus) :
    - lexique de base `data/source/lexique-soninke-fr-base.csv` ;
    - registre faune candidats `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv` ;
    - registre d'attestations de référents `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv`.
@@ -29,6 +29,13 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
 
 3. **Normalisation orthographique (audit 2) :** les formes utilisant **ɲ** ont été converties en **ñ** (phonème palatal nasal identique, norme sénégalaise privilégiée) ; **ŋ** (eng) est conservé. Les homonymes et distinctions de sens sont préservés, aucune variante n'a été fusionnée.
 
+4. **Refonte des scripts (audit 3) :** les six scripts sont devenus **reproductibles et sûrs** :
+   - suppression des chemins absolus ; chemins relatifs calculés depuis le fichier Python (`research/lexicon/fauna/`) ;
+   - les `build.py` écrivent **uniquement** dans `research/lexicon/fauna/` (livrables), avec garde-fou refusant toute écriture dans `data/`, les audios ou les autres dossiers du projet ;
+   - **aucun écrasement** d'un fichier existant sans autorisation explicite (`--force`) ; mode de **vérification sans écriture** (`--check`) sur les builds ;
+   - **suppression des variantes strictement redondantes** (formes identiques à la forme principale, indépendantes de la casse) — les variantes régionales/tonales distinctes sont conservées, aucun homonyme fusionné ;
+   - sortie CSV en LF, byte-identique à la regénération ;
+   - les **accents préexistants** sur les formes (`senè`, `bènne`, `siyánŋè`) sont **conservés** — ce sont des graphies documentées, non des marques tonales introduites par l'audit.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -86,7 +93,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 
 ## 6. Sources utilisées
 
-1. **Lexique de base** — `data/source/lexique-sonineke-fr-base.csv` (Girier — lexique, RES-0278…0302 ; Dictionnaire soninké SIL/IPS ;
+1. **Lexique de base** — `data/source/lexique-soninke-fr-base.csv` (Girier — lexique, RES-0278…0302 ; Dictionnaire soninké SIL/IPS ;
    Dictionnaire soninké.docx / Google Doc ; CNRS transcription tonale ; validations de référents — lot 27 ; Faidherbe 1887).
 2. **Registre faune candidats** — `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv`.
 3. **Registre d'attestations de référents** — `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv` (0 hit utile).
@@ -102,7 +109,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 
 ## 8. Fiches de variantes et non résolus
 
-- **`lot02_insectes_variantes.csv`** — 24 lignes : formes alternatives/orthographiques (ex. `Suwaane/Siyane/siyánŋè` pour mouche ;
+- **`lot02_insectes_variantes.csv`** — 22 lignes : formes alternatives/orthographiques (ex. `Suwaane/Siyane/siyánŋè` pour mouche ;
   `bununbuna/bunanbuna` pour guêpe ; `tuŋuñiñe/Tugunuuñe` pour mille-pattes). **Non fusionnées** — à valider séparément.
 - **`lot02_insectes_non_resolus.csv`** — 57 lignes : notions sans forme, avec piste d'élicitation et, le cas échéant,
   mention des faux positifs écartés.
@@ -121,15 +128,15 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 5. **Ce document n'est pas prêt pour la production.** Toute intégration doit passer par un contrôle linguistique humain
    (sens exact, catégorie grammaticale, homonymes, variants orthographiques, distinction espèce/stade) avant toute fusion.
 
-## 10. Fichiers créés (tous dans `/home/user/soninkeGPT/`)
+## 10. Fichiers créés (tous dans `research/lexicon/fauna/`)
 
 | Fichier | Contenu |
 |---|---|
 | `lot02_insectes_100.csv` | Tableau principal : 100 notions, colonnes N°/Français/Soninke/Région/Définition/Source/Statut |
 | `lot02_insectes_rapport.md` | Ce rapport d'audit |
-| `lot02_insectes_variantes.csv` | Variantes/formes alternatives (24 lignes) |
+| `lot02_insectes_variantes.csv` | Variantes/formes alternatives (22 lignes) |
 | `lot02_insectes_non_resolus.csv` | Notions non résolues + pistes d'élicitation (57 lignes) |
-| `scripts/lot02_extract.py` | Script d'extraction (lecture seule, réutilisable) |
-| `scripts/lot02_build.py` | Script de génération des CSV (lecture seule, réutilisable) |
+| `research/lexicon/fauna/lot02_extract.py` | Script d'extraction (lecture seule, réutilisable) |
+| `research/lexicon/fauna/lot02_build.py` | Script de génération des CSV (lecture seule, réutilisable) |
 
 **Aucun fichier de corpus officiel (`data/`) n'a été modifié, fusionné ou supprimé.**

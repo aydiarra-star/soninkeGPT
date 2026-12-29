@@ -15,7 +15,7 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 
 ## 2. Méthodologie
 
-1. **Extraction automatique** via `scripts/lot03_extract.py` (lecture seule, 0 modification de corpus) :
+1. **Extraction automatique** via `research/lexicon/fauna/lot03_extract.py` (lecture seule, 0 modification de corpus) :
    - lexique de base `data/source/lexique-soninke-fr-base.csv` ;
    - registre faune candidats `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv` ;
    - registre d'attestations de référents (0 hit utile).
@@ -28,6 +28,13 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 
 3. **Normalisation orthographique (audit 2) :** les formes utilisant **ɲ** ont été converties en **ñ** (phonème palatal nasal identique, norme sénégalaise privilégiée) ; **ŋ** (eng) est conservé. Les homonymes et distinctions de sens sont préservés, aucune variante n'a été fusionnée.
 
+4. **Refonte des scripts (audit 3) :** les six scripts sont devenus **reproductibles et sûrs** :
+   - suppression des chemins absolus ; chemins relatifs calculés depuis le fichier Python (`research/lexicon/fauna/`) ;
+   - les `build.py` écrivent **uniquement** dans `research/lexicon/fauna/` (livrables), avec garde-fou refusant toute écriture dans `data/`, les audios ou les autres dossiers du projet ;
+   - **aucun écrasement** d'un fichier existant sans autorisation explicite (`--force`) ; mode de **vérification sans écriture** (`--check`) sur les builds ;
+   - **suppression des variantes strictement redondantes** (formes identiques à la forme principale, indépendantes de la casse) — les variantes régionales/tonales distinctes sont conservées, aucun homonyme fusionné ;
+   - sortie CSV en LF, byte-identique à la regénération ;
+   - les **accents préexistants** sur les formes (`senè`, `bènne`, `siyánŋè`) sont **conservés** — ce sont des graphies documentées, non des marques tonales introduites par l'audit.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -84,7 +91,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 
 ## 6. Sources utilisées
 
-1. **Lexique de base** — `data/source/lexique-sonineke-fr-base.csv` (Dictionnaire soninké SIL/IPS ; Dictionnaire soninké.docx /
+1. **Lexique de base** — `data/source/lexique-soninke-fr-base.csv` (Dictionnaire soninké SIL/IPS ; Dictionnaire soninké.docx /
    Google Doc ; CNRS transcription tonale ; validations de référents — lot 27 et lot L57–L70 ; lots lexicaux T–W validés
    par le référent linguistique ; glossaire_communautaire_web soninkara.com).
 2. **Registre faune candidats** — `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv`.
@@ -120,7 +127,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 5. **Ce document n'est pas prêt pour la production.** Toute intégration doit passer par un contrôle linguistique humain
    (sens exact, catégorie grammaticale, homonymes, variants orthographiques, distinction espèce/stade/sexe) avant toute fusion.
 
-## 10. Fichiers créés (tous dans `/home/user/soninkeGPT/`)
+## 10. Fichiers créés (tous dans `research/lexicon/fauna/`)
 
 | Fichier | Contenu |
 |---|---|
@@ -128,7 +135,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 | `lot03_oiseaux_rapport.md` | Ce rapport d'audit |
 | `lot03_oiseaux_variantes.csv` | Variantes/formes alternatives (28 lignes) |
 | `lot03_oiseaux_non_resolus.csv` | Notions non résolues + pistes d'élicitation (56 lignes) |
-| `scripts/lot03_extract.py` | Script d'extraction (lecture seule, réutilisable) |
-| `scripts/lot03_build.py` | Script de génération des CSV (lecture seule, réutilisable) |
+| `research/lexicon/fauna/lot03_extract.py` | Script d'extraction (lecture seule, réutilisable) |
+| `research/lexicon/fauna/lot03_build.py` | Script de génération des CSV (lecture seule, réutilisable) |
 
 **Aucun fichier de corpus officiel (`data/`) n'a été modifié, fusionné ou supprimé.**

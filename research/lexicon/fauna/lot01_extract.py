@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-# Extraction LOT 1 : animaux domestiques et elevation - 100 notions
-# Recherche dans le lexique de base + registres candidats.
+# Extraction LOT LOT 1 : animaux domestiques et elevation - 100 notions.
 # Le script est en LECTURE SEUL : il n'modifie aucun fichier de corpus.
 
-import csv, re, sys
+import csv, re, os, argparse
 
 CSV_FIELD_LIMIT = 10**7
 csv.field_size_limit(CSV_FIELD_LIMIT)
 
-ROOT = "/home/user/soninkeGPT"
-BASE_LEX = f"{ROOT}/data/source/lexique-soninke-fr-base.csv"
-DEFS_RED = f"{ROOT}/data/source/definitions-redigees.csv"
-FAUNE_REG = f"{ROOT}/data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
-ATT_REG = f"{ROOT}/data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv"
+# Chemins relatifs robustes, calcules depuis ce fichier (research/lexicon/fauna/).
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("SONINKEGPT_ROOT") or os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+BASE_LEX = os.path.join(ROOT, "data", "source", "lexique-soninke-fr-base.csv")
+DEFS_RED = os.path.join(ROOT, "data", "source", "definitions-redigees.csv")
+FAUNE_REG = os.path.join(ROOT, "data", "candidates", "recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv")
+ATT_REG = os.path.join(ROOT, "data", "candidates", "attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv")
 
 # 100 notions : (n, french_fr, list of french keywords to match)
 NOTIONS = [
@@ -222,4 +223,17 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description="Extraction (lecture seule)")
+    ap.add_argument("--check", action="store_true", help="Mode verification : aucune ecriture, diagnostic uniquement")
+    a = ap.parse_args()
+    if a.check:
+        # Diagnostic : verifier l'accessibilite des sources sans lancer l'extraction lourde
+        for name, p in [("BASE_LEX", BASE_LEX), ("FAUNE_REG", FAUNE_REG), ("ATT_REG", ATT_REG)]:
+            try:
+                ok = os.path.exists(p)
+                print(f"  [check] {name}: {'OK' if ok else 'INACCESSIBLE'} -> {p}")
+            except Exception as e:
+                print(f"  [check] {name}: ERREUR {e}")
+        print("  Mode verification : aucune ecriture effectuee.")
+    else:
+        main()

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-# Generation des livrables LOT 3 : oiseaux et especes aviaires - 100 notions.
+# Generation des livrables LOT LOT 3 : oiseaux et especes aviaires - 100 notions.
 # Fichiers de travail uniquement ; aucun fichier de corpus n'est modifie.
-import csv, os
+import csv, os, argparse
 from collections import Counter
 
-ROOT = "/home/user/soninkeGPT"
-OUT = ROOT
+# Chemins relatifs robustes, calcules depuis ce fichier (research/lexicon/fauna/).
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.environ.get("SONINKEGPT_ROOT") or os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+# Les livrables sont deposés dans le meme dossier que les scripts.
+OUT = HERE
+
 
 STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
 
@@ -19,7 +23,7 @@ ROWS = [
 (6,"Poulet","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","","donga = gésier (poulet), jobi-jobi = manger (poulet) — sens distincts."),
 (7,"Pintade","kengele","Gajaaga / Bakel","Pintade.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","kenne; bedere",""),
 (8,"Pintadeau","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(9,"Canard","Wandalle","Gajaaga / Bakel","Canard.","Lot lexical T–W validé par le référent linguistique 2026-12-22; Dictionnaire soninké SIL/IPS L–Y","ATTESTÉ DOCUMENTAIREMENT","wandalle; kokoone; korolle","kokoone = canard casqué ; korolle = variété de canard."),
+(9,"Canard","Wandalle","Gajaaga / Bakel","Canard.","Lot lexical T–W validé par le référent linguistique 2026-12-22; Dictionnaire soninké SIL/IPS L–Y","ATTESTÉ DOCUMENTAIREMENT","kokoone; korolle","kokoone = canard casqué ; korolle = variété de canard."),
 (10,"Cane","xaxara","non précisé","Petit oiseau rouge ; cane.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","","Sens et espèce à confirmer."),
 (11,"Caneton","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (12,"Oie","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -37,7 +41,7 @@ ROWS = [
 (24,"Autruche","firige","non précisé","Autruche.","Dictionnaire soninké.docx; Source lexicale régionale · RES-0238","CANDIDAT À VÉRIFIER","",""),
 (25,"Coucou","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (26,"Huppe fasciée","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(27,"Calao","Kanjanbare","Gajaaga / Bakel","Calao.","Glossaire communautaire — à vérifier · RES-0251","DÉJÀ PRÉSENT DANS LE CORPUS","kanjanbare; kuume","kanjanbare = Calao à bec rouge (validé référent_linguistique) ; kuume = calao d'Abyssinie."),
+(27,"Calao","Kanjanbare","Gajaaga / Bakel","Calao.","Glossaire communautaire — à vérifier · RES-0251","DÉJÀ PRÉSENT DANS LE CORPUS","kuume","kanjanbare = Calao à bec rouge (validé référent_linguistique) ; kuume = calao d'Abyssinie."),
 (28,"Guêpier","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (29,"Rollier","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (30,"Martin-pêcheur","karadige","Gajaaga / Bakel","Vautour, épervier, martin pêcheur (polysémie).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","janba","Polysémie forte — sens spécifique « martin pêcheur » à confirmer ; janba = même polysémie (verbe/nom)."),
@@ -46,7 +50,7 @@ ROWS = [
 (33,"Faucon","goppe","non précisé","Rapace, faucon.","Source lexicale régionale — à vérifier · RES-0239","CANDIDAT À VÉRIFIER","","gope = aigle (sens proche, distinct à ne pas fondre sans validation)."),
 (34,"Épervier","karadige","Gajaaga / Bakel","Vautour, épervier, martin pêcheur (polysémie).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","janba","Polysémie forte — sens spécifique « épervier » à confirmer."),
 (35,"Buse","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(36,"Vautour","karadige","Gajaaga / Bakel","Vautour.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","janba; Karadige","janba = polysémie vautour/épervier/martin pêcheur ; Karadige = vautour (régional)."),
+(36,"Vautour","karadige","Gajaaga / Bakel","Vautour.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","janba","janba = polysémie vautour/épervier/martin pêcheur ; Karadige = vautour (régional)."),
 (37,"Vautour charognard","","","","","NON RÉSOLU","","Pas de forme spécifique ; karadige = vautour générique."),
 (38,"Milan","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (39,"Balbuzard pêcheur","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -113,40 +117,86 @@ ROWS = [
 (100,"Se percher","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 ]
 
-def wcsv(path, header, rows):
-    if "/data/" in path or path.startswith("data/"):
-        raise SystemExit(f"Garde-fou : refus d'ecrire dans le lexique officiel (data/) : {path}")
-    with open(path, "w", newline="", encoding="utf-8-sig") as f:
-        wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL)
+def wcsv(path, header, rows, check=False, force=False):
+    """Ecrire un CSV de livrable, avec garde-fous stricts.
+
+    - Mode verification (check=True) : aucune ecriture, simple rapport.
+    - Ecriture autorisee UNIQUEMENT sous OUT (research/lexicon/fauna/).
+    - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
+    - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
+    """
+    abs_path = os.path.abspath(path)
+    norm = abs_path.replace(os.sep, "/")
+    here_abs = os.path.abspath(HERE)
+    # Garde-fou 1 : ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/),
+    # independant de la variable OUT (qui peut etre redirigee).
+    if not abs_path.startswith(here_abs + os.sep):
+        raise SystemExit(f"Garde-fou : ecriture interdite hors de {here_abs} : {path}")
+    # Garde-fou 2 : dossiers protégés interdits (data, audio, autres projets)
+    for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
+        if bad in norm:
+            raise SystemExit(f"Garde-fou : ecriture interdite dans un dossier protégé ({bad}) : {path}")
+    if check:
+        print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune ecriture)")
+        return
+    if os.path.exists(abs_path) and not force:
+        raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
+    with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+        wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
         wr.writerow(header)
         wr.writerows(rows)
+    print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
 
-wcsv(os.path.join(OUT,"lot03_oiseaux_100.csv"),
-     ["N°","Français","Soninke","Région","Définition","Source","Statut"],
-     [[n,fr,sn,reg,d,src,st] for (n,fr,sn,reg,d,src,st,var,note) in ROWS])
 
-var_rows = [[n,fr,sn,var,src,st] for (n,fr,sn,reg,d,src,st,var,note) in ROWS if var and var.strip()]
-wcsv(os.path.join(OUT,"lot03_oiseaux_variantes.csv"),
-     ["N°","Français","Soninke principal","Variantes / formes alternatives","Source","Statut"], var_rows)
+def main(check=False, force=False):
+    print(f"=== LOT 3 (oiseaux) : generation des livrables ===")
+    print(f"Dossier de sortie : {OUT}")
+    print(f"Mode : {'VERIFICATION (sans ecriture)' if check else 'ECRITURE'}")
+    print()
 
-nr_rows = [[n,fr,note] for (n,fr,sn,reg,d,src,st,var,note) in ROWS if st=="NON RÉSOLU"]
-wcsv(os.path.join(OUT,"lot03_oiseaux_non_resolus.csv"),
-     ["N°","Français","Note / piste d'élicitation"], nr_rows)
+    # 1. Tableau principal
+    wcsv(os.path.join(OUT, "lot03_oiseaux_100.csv"),
+         ["N°","Français","Soninke","Région","Définition","Source","Statut"],
+         [[n,fr,sn,reg,d,src,st] for (n,fr,sn,reg,d,src,st,var,note) in ROWS],
+         check=check, force=force)
 
-c = Counter(st for (_,_,_,_,_,_,st,_,_) in ROWS)
-attested = c["ATTESTÉ DOCUMENTAIREMENT"]
-present = c["DÉJÀ PRÉSENT DANS LE CORPUS"]
-candidats = c["CANDIDAT À VÉRIFIER"]
-variantes = c["VARIANTE RÉGIONALE"]
-conf_gajaaga = c["À CONFIRMER AU GAJAAGA"]
-nonresolu = c["NON RÉSOLU"]
-print("=== RAPPORT COMPTES ===")
-print(f"Notions examinees : {len(ROWS)}")
-print(f"Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) : {present}")
-print(f"ATTESTÉ DOCUMENTAIREMENT : {attested}")
-print(f"CANDIDAT À VÉRIFIER : {candidats}")
-print(f"À CONFIRMER AU GAJAAGA : {conf_gajaaga}")
-print(f"VARIANTE RÉGIONALE : {variantes}")
-print(f"NON RÉSOLU : {nonresolu}")
-print(f"Nouveaux candidats (CANDIDAT + À CONFIRMER) : {candidats+conf_gajaaga}")
-print(f"Formes documentees (ATTESTÉ + DÉJÀ PRÉSENT) : {attested+present}")
+    # 2. Variantes
+    var_rows = [[n,fr,sn,var,src,st] for (n,fr,sn,reg,d,src,st,var,note) in ROWS if var and var.strip()]
+    wcsv(os.path.join(OUT, "lot03_oiseaux_variantes.csv"),
+         ["N°","Français","Soninke principal","Variantes / formes alternatives","Source","Statut"],
+         var_rows, check=check, force=force)
+
+    # 3. Non résolus
+    nr_rows = [[n,fr,note] for (n,fr,sn,reg,d,src,st,var,note) in ROWS if st=="NON RÉSOLU"]
+    wcsv(os.path.join(OUT, "lot03_oiseaux_non_resolus.csv"),
+         ["N°","Français","Note / piste d'élicitation"],
+         nr_rows, check=check, force=force)
+
+    # Comptes pour le rapport
+    c = Counter(st for (_,_,_,_,_,_,st,_,_) in ROWS)
+    attested = c["ATTESTÉ DOCUMENTAIREMENT"]
+    present = c["DÉJÀ PRÉSENT DANS LE CORPUS"]
+    candidats = c["CANDIDAT À VÉRIFIER"]
+    variantes = c["VARIANTE RÉGIONALE"]
+    conf_gajaaga = c["À CONFIRMER AU GAJAAGA"]
+    nonresolu = c["NON RÉSOLU"]
+    new_candidats = sum(1 for (_,_,_,_,_,_,st,_,_) in ROWS if st in ("CANDIDAT À VÉRIFIER","À CONFIRMER AU GAJAAGA"))
+    print("=== RAPPORT COMPTES ===")
+    print(f"Notions examinees : {len(ROWS)}")
+    print(f"Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) : {present}")
+    print(f"ATTESTÉ DOCUMENTAIREMENT : {attested}")
+    print(f"CANDIDAT À VÉRIFIER : {candidats}")
+    print(f"À CONFIRMER AU GAJAAGA : {conf_gajaaga}")
+    print(f"VARIANTE RÉGIONALE : {variantes}")
+    print(f"NON RÉSOLU : {nonresolu}")
+    print(f"Nouveaux candidats (CANDIDAT + À CONFIRMER) : {new_candidats}")
+    print(f"Formes documentees (ATTESTÉ + DÉJÀ PRÉSENT) : {attested + present}")
+    print(f"Formes localement confirmees (ATTESTÉ) : {attested}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description=f"Generation des livrables LOT 3 (oiseaux)")
+    ap.add_argument("--check", action="store_true", help="Mode verification : aucune ecriture")
+    ap.add_argument("--force", action="store_true", help="Autorise l'écrasement des fichiers existants")
+    a = ap.parse_args()
+    main(check=a.check, force=a.force)
