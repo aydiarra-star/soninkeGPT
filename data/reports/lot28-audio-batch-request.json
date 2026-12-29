@@ -11,5 +11,6 @@
   "resume_strategy": "each completed batch is committed to this dedicated branch before the review artifact is published",
   "merge_policy": "human_audio_validation_required",
   "created_at": "2026-12-29",
-  "note": "Resume only missing lot 28 audio files; preserve existing validated audio and keep lexical review status separate from pronunciation validation."
+  "note": "Reprendre la génération uniquement pour les WAV absents de la file du lot 28; préserver les 200 WAV déjà sauvegardés, tous les audios validés antérieurs et séparer validation lexicale et validation de prononciation. Publier un ZIP cumulatif pour écoute humaine; aucune fusion automatique dans main.",
+  "resume_trigger": "2026-12-29T15:00:00+01:00"
 }
