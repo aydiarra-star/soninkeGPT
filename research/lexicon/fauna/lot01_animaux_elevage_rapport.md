@@ -1,0 +1,133 @@
+# LOT 1 — Animaux domestiques et élevage — 100 notions
+## Rapport d'extraction, de recherche et d'audit (document de travail)
+
+**Date :** 2026-12-29
+**Branche :** `arena/d2af9ce4-soninkegpt` (depuis `main` `37c2ed1`)
+**Statut :** document de base pour audit linguistique humain — **non prêt pour intégration** dans SoninkeGPT
+
+---
+
+## 1. Objectif
+
+Produire un tableau numéroté de 100 notions françaises relatives aux animaux domestiques et à l'élevage,
+avec pour chaque notion une forme soninké (ou l'absence de forme), une région, une définition, une source
+et un statut de fiabilité. **Aucun fichier de corpus officiel n'a été modifié** : les livrables sont des
+fichiers de travail neufs.
+
+## 2. Méthodologie
+
+1. **Extraction automatique** via `scripts/lot01_extract.py` (lecture seule, 0 modification de corpus) :
+   - lexique de base `data/source/lexique-soninke-fr-base.csv` (séparateur `;`) ;
+   - `data/source/definitions-redigees.csv` ;
+   - registre faune candidats `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv` ;
+   - registre d'attestations de référents `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv`.
+   - Match par mots entiers (`word_boundary_match`) pour les mots courts, sous-chaine pour les locutions.
+   - Résultat de l'extraction : **196 hits dans le lexique de base, 36 dans le registre faune, 0 dans le registre d'attestations** (les attestations utiles étaient déjà consignées dans le lexique de base).
+2. **Revue manuelle** de chaque notion : filtrage des faux positifs (robes/couleurs, actions, rituels) ;
+   distinction des sens (animal vs. robe vs. action) ; repérage des homonymes (ex. `sene` = bœuf vs. `senè` = bœuf castré ; `fare` = âne vs. sang).
+3. **Recherche ciblée** des formes manquantes dans les sources autorisées (glossaire Soninkara/Hadiya Wagué ;
+   publication scientifique Halaoui 2002). Aucune recherche répétée inutile.
+4. **Attribution d'un statut** parmi les six valeurs autorisées, en distinguant attestation documentaire,
+   candidat à vérifier, variété régionale, à confirmer au Gajaaga, non résolu, déjà présent dans le corpus.
+
+## 3. Statuts autorisés (contrôle fermé)
+
+- `ATTESTÉ DOCUMENTAIREMENT`
+- `CANDIDAT À VÉRIFIER`
+- `VARIANTE RÉGIONALE`
+- `À CONFIRMER AU GAJAAGA`
+- `NON RÉSOLU`
+- `DÉJÀ PRÉSENT DANS LE CORPUS`
+
+## 4. Comptes de l'audit final
+
+| Indicateur | Valeur |
+|---|---|
+| Nombre de notions examinées | **100** |
+| Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **19** |
+| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **17** |
+| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **13** |
+| Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **3** |
+| Variantes régionales (VARIANTE RÉGIONALE) | **1** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **17** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **36** |
+| Notions non résolues (NON RÉSOLU) | **47** |
+
+Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.
+
+## 5. Distribution par bloc de notions
+
+- **Bovins (1–10) :** forte couverture (`sene`, `na-yaxare`, `gunbo`, `nallenme`, `yeere`, `benne`).
+  Vacants : bouvillon, bœuf castré (au Gajaaga), troupeau de bovins, agnelle, mouton castré.
+  `senè / sene` (bœuf castré) est une **variété régionale mauritanienne** (Halaoui 2002) — homonyme potentiel avec `sene` = bœuf ; non fondable sans validation.
+- **Ovins (11–20) :** couverture excellente (`jaaxe`, `jaxa-yaxare`, `jaaxandige`, `jaxallenme`). Vacants : agnelle,
+  mouton castré, troupeau de moutons, toison, bêlement ; `laine` non résolu (seulement bajjo = couverture en laine).
+- **Caprins (21–30) :** couverture excellente (`sugo`, `sugundige`, `sugullenme`, `sugu-yaxare`). Vacants : chevrette,
+  chèvre laitière, chèvre gestante, troupeau de chèvres, cornes de chèvre, lait de chèvre, chevreau nouveau-né.
+- **Équidés (31–40) :** couverture excellente (`si`, `si-yaxare`, `si-yugo`, `sillenme`, `fare`, `sinfare`, `fari xoore`).
+  Vacants : pouliche, ânesse, ânon ; `mule` en candidat.
+- **Petits animaux (41–50) :** `wulle` (chien), `muusine` (chat), `boore` (pigeon), `jaajinboore` (tourterelle).
+  Vacants : chienne, chiot, chatte, chaton, lapin domestique, **cobaye** (0 hit).
+- **Volailles (51–60) :** `ganma` (coq), `selinŋe` (poule), `wandalle` (canard). Vacants : poussin, poule pondeuse,
+  poule couveuse, caneton, **oie**, **dindon** (0 hit).
+- **Reproduction/morphologie (61–70) :** `bangaye` (naissance), `kati` (gestation, polysémie), `faatiye` (mort).
+  Vacants : accouplement, fécondation, allaitement (sugu = téter, à confirmer), sevrage, mue, croissance animale.
+- **Alimentation/abris (71–82) :** `burutolle` (pâturage), `fuura` (mangeoire), `dukku` (poulailler), `galle` (enclos).
+  Vacants : fourrage, foin, herbe fraîche, son de céréales, aliment pour animaux, abreuvoir, étable, bergerie.
+- **Pratiques d'élevage (83–90) :** `nagaana` (berger), `xamu` (traire), `nagaani` (paître/garder). Vacants : éleveur,
+  nourrir les animaux ; `bori` (attacher) et `saare` (mise bas) sont des glossaire-level — à confirmer au Gajaaga.
+- **Parties/pathologies (91–100) :** `ta` (patte), `kopobe` (sabot), `ɲuuɲu` (museau), `qoqqe` (queue), `jigijikke` (crinière),
+  `benne` (corne), `konbe` (mamelle). Vacants : peau animale, maladie animale, parasite animal.
+
+## 6. Sources utilisées
+
+1. **Lexique de base** — `data/source/lexique-sonineke-fr-base.csv` (Girier — lexique, RES-0158…0247 ; Dictionnaire soninké SIL/IPS ; Dictionnaire soninké.docx / Google Doc ; CNRS transcription tonale ; validations de référents).
+2. **Registre faune candidats** — `data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv`.
+3. **Registre d'attestations de référents** — `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv` (0 hit utile supplémentaire).
+4. **Glossaire Soninkara / Hadiya Wagué** — `goumbou.free.fr/documents/glossaire-soninke-fran-ais.pdf`.
+   Niveau de fiabilité : **glossaire communautaire** — formes à confirmer, jamais une attestation locale Gajaaga.
+5. **Halaoui (2002)** — *Singulier et pluriel dans le nom en soninke*, Journal of West African Languages, vol. 33.
+   Attestation scientifique de `senè / sene` = bœuf castré (parlers de Mauritanie). Source académique, domaine vérifiable.
+6. **Faidherbe (1887)** — *Langues sénégalaises* (archive.org, domaine public). Attestations historiques : `Broké` (génisse), `Diakhallémé` (agneau). Confidence **basse**, OCR à vérifier.
+
+## 7. Sources exclues
+
+- Sources sous **CC BY 4.0**, conformément à la politique documentée (EXTERNAL-LEXICON-SOURCES.md).
+- Sites de dictionnaires génériques sans provenance vérifiable pour la forme soninké (Wikipedia, Wiktionnaire, etc.) — non retenus comme attestations.
+- Toutes les sources dont la provenance géographique/parler ne pouvait être identifiée ont été exclues ou marquées `non précisé` sans être présentées comme Gajaaga.
+
+## 8. Fiches de varianle et non résolus
+
+- **`lot01_animaux_elevage_variantes.csv`** — 37 lignes : pour chaque notion avec formes alternatives,
+  les variantes/orthographes alternatives (ex. `jaxe` pour `jaaxe` ; `baxalle` pour `sinfare` ; `saafo` pour `jigijikke`).
+  Les variantes **n'ont pas été fusionnées** dans les formes principales : à valider séparément.
+- **`lot01_animaux_elevage_non_resolus.csv`** — 47 lignes : notions sans forme trouvée, avec piste d'élicitation
+  (quelles formes semblent exister dans des registres voisins sans être confirmées).
+
+## 9. Problématiques et recommandations pour l'audit
+
+1. **Formes régionales vs. Gajaaga/Bakel :** `senè/sene` (bœuf castré, Mauritanie) reste **séparée** de `sene`
+   (bœuf, Girier). Ne pas auto-réintégrer ni présenter comme Gajaaga sans attestation locale.
+2. **Homonymies à ne pas fondre :** `sene` (bœuf) vs. `senè` (bœuf castré) ; `fare` (âne) vs. `fare` (sang) ;
+   `sugo/sugu` (chèvre / téter) ; `nagaana` (berger) vs. `nagaani` (paître/garder).
+3. **Glossaire ≠ attestation :** `saare`, `sugu` (allaitement), `bori` (attacher), `setu` (cheval) sont des
+   traductions de glossaire — statut `À CONFIRMER AU GAJAAGA`, jamais `ATTESTÉ`.
+4. **Vacants critiques pour l'élevage :** troupeau (collectif), castration, étable/bergerie, fourrage/foin,
+   reproduciture fine (accouplement, fécondation, sevrage), pathologies (maladie, parasite). Ces notions
+   demanderont une élicitation directe sur le terrain Gajaaga/Bakel.
+5. **Ce document n'est pas prêt pour la production.** Toute intégration dans le lexique officiel doit passer
+   par un contrôle linguistique humain (sens exact, catégorie grammaticale, homonymes, variants orthographiques,
+   distinction sexe/âge/espèce) avant toute fusion.
+
+## 10. Fichiers créés (tous dans `/home/user/soninkeGPT/`)
+
+| Fichier | Contenu |
+|---|---|
+| `lot01_animaux_elevage_100.csv` | Tableau principal : 100 notions, colonnes N°/Français/Soninke/Région/Définition/Source/Statut |
+| `lot01_animaux_elevage_rapport.md` | Ce rapport d'audit |
+| `lot01_animaux_elevage_variantes.csv` | Variantes/formes alternatives (37 lignes) |
+| `lot01_animaux_elevage_non_resolus.csv` | Notions non résolues + pistes d'élicitation (47 lignes) |
+| `scripts/lot01_extract.py` | Script d'extraction (lecture seule, réutilisable) |
+| `scripts/lot01_build.py` | Script de génération des CSV (lecture seule, réutilisable) |
+
+**Aucun fichier de corpus officiel (`data/`) n'a été modifié, fusionné ou supprimé.**
