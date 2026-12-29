@@ -5123,27 +5123,150 @@ function attestedSoninkeSentenceKeySet() {
   return set;
 }
 
+// Phase 2.1 — garde-fou des réponses distantes (client).
+// Détection : formes balisées {{pair:...}}, citations entre guillemets (hors
+// citations jugées françaises) et suites de jetons soninké-vraisemblables
+// même sans guillemets ni balises. La détection passe par un squelette
+// Unicode (NFKC + homoglyphes cyrilliques/grecs ramenés au latin ; ŋ/ñ/ɲ
+// toutes casses) ; la validation compare la forme brute aux attestations par
+// égalité exacte — jamais par sous-chaîne, jamais après conversion d'un
+// homoglyphe en latin. En cas de doute, la forme distante est rejetée et le
+// repli local est utilisé.
+const REMOTE_GUARD_CONFUSABLES = new Map(Object.entries({
+  "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0445": "x", "\u0443": "y",
+  "\u0456": "i", "\u0458": "j", "\u0455": "s", "\u04bb": "h", "\u0501": "d", "\u050d": "g", "\u051b": "q",
+  "\u051d": "w", "\u0475": "v", "\u043a": "k", "\u043c": "m", "\u043d": "h", "\u0442": "t", "\u0432": "b",
+  "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O",
+  "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0423": "Y", "\u0425": "X",
+  "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u03ba": "k", "\u03bd": "v", "\u03bf": "o", "\u03c1": "p",
+  "\u03c4": "t", "\u03c5": "u", "\u03c7": "x", "\u03c9": "w",
+  "\u0391": "A", "\u0395": "E", "\u0399": "I", "\u039a": "K", "\u039c": "M", "\u039d": "N", "\u039f": "O",
+  "\u03a1": "P", "\u03a4": "T", "\u03a7": "X",
+}));
+
+const REMOTE_GUARD_FRENCH_TOKENS = new Set((
+  "je tu il elle nous vous ils elles on le la les de des du un une est sont suis es ai as et ou mais que qui quoi dont " +
+  "ce cet cette ces dans pour avec sans sur sous chez aux au en y a ne pas plus mon ton son notre votre mes tes ses leur leurs " +
+  "se sa ma ta comment pourquoi quand tout tous toute toutes comme etre avoir fait faire dit dire soninke corpus lexique " +
+  "forme formes phrase mots mot sens langue francais merci bonjour salut revoir oui bienvenue aurevoir"
+).split(" "));
+
+const REMOTE_GUARD_PARTICLE_TOKENS = new Set(["wa", "yi", "rini", "fayi", "da", "nta", "ndi", "ke", "su", "ga", "tan", "xa", "do"]);
+
+function remoteGuardSkeleton(text) {
+  return String(text || "")
+    .normalize("NFKC")
+    .replace(/[\u0370-\u03FF\u0400-\u052F]/g, (ch) => REMOTE_GUARD_CONFUSABLES.get(ch) || ch);
+}
+
+function remoteGuardFoldToken(token) {
+  return String(token || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’‘]/g, "'")
+    .trim()
+    .toLocaleLowerCase("fr");
+}
+
+function remoteGuardHasStrongChar(skeletonText) {
+  return /[ŋŊñÑɲƝ]/.test(String(skeletonText || ""));
+}
+
+function remoteGuardTokenPlausible(folded) {
+  if (!folded || folded.length < 2) return false;
+  if (REMOTE_GUARD_FRENCH_TOKENS.has(folded)) return false;
+  const bare = folded.replace(/'/g, "");
+  if (!bare) return false;
+  // Détection volontairement permissive (lettres d'emprunt incluses) : la
+  // validation exacte par attestation reste, elle, stricte. Seules les
+  // lettres non latines de base et les chiffres excluent le jeton.
+  if (/[^a-zŋɲ]/.test(bare)) return false;
+  // Voyelles mixtes adjacentes (oi, ou, au, ai…) : marqueur français.
+  for (let i = 1; i < bare.length; i++) {
+    if ("aeiou".includes(bare[i - 1]) && "aeiou".includes(bare[i]) && bare[i - 1] !== bare[i]) return false;
+  }
+  // Suites consonantiques : initiale/finale au plus 1, interne au plus 2.
+  const runs = bare.match(/[^aeiouŋɲ]+/g) || [];
+  for (let i = 0; i < runs.length; i++) {
+    if (runs[i].length > 2) return false;
+    if (runs[i].length === 2 && (i === 0 || i === runs.length - 1)) return false;
+    if (runs[i].length === 2 && ["ch", "gn", "ll", "qu", "ph", "th"].includes(runs[i])) return false;
+  }
+  if (!/[aeiou]/.test(bare)) return false;
+  if (/(tion|sion|ment|ette|eaux|aux|ance|ence|ite|ais|ait|aient|ez|iez|ons|ent|er)$/.test(bare)) return false;
+  return true;
+}
+
+function remoteGuardSpanLooksFrench(foldedTokens) {
+  if (!foldedTokens.length) return false;
+  if (foldedTokens.length === 1) return REMOTE_GUARD_FRENCH_TOKENS.has(foldedTokens[0]);
+  return foldedTokens.some((token) => REMOTE_GUARD_FRENCH_TOKENS.has(token));
+}
+
+function remoteGuardFoldedTokens(text) {
+  return String(text || "")
+    .split(/[^\p{L}\p{M}\d'-]+/u)
+    .filter(Boolean)
+    .map((token) => remoteGuardFoldToken(token));
+}
+
 function extractRemoteSoninkeCandidates(answer) {
+  const text = String(answer || "");
   const candidates = [];
   const wordCache = soninkeFormWordCache();
-  const push = (text) => {
-    const trimmed = String(text || "").trim();
+  const push = (value) => {
+    const trimmed = String(value || "").trim();
     if (trimmed) candidates.push(trimmed);
   };
-  // Le balisage pair est par construction une forme soninkée proposée.
-  for (const match of String(answer || "").matchAll(/\{\{pair:([^|}]+)\|/g)) push(match[1]);
-  // Les guillemets ne sont retenus que s'ils ressemblent à du soninké
-  // (jetons connus, caractères spécifiques ou marqueur grammatical).
-  for (const match of String(answer || "").matchAll(/«([^»]+)»/g)) {
-    const text = match[1].trim();
-    if (!text) continue;
-    const tokens = normalizeWord(text).split(/[^\p{L}\p{M}\d'-]+/u).filter(Boolean);
-    const allKnown = tokens.length > 0 && tokens.every((token) => wordCache.has(token));
-    const hasSoninkeChar = /[ŋñɲ]/.test(text);
-    const hasGrammarMarker = /\b(wa|yi|rini|fayi|n'di|da|nta)\b/i.test(text) && tokens.length >= 3;
-    if (allKnown || hasSoninkeChar || hasGrammarMarker) push(text);
+  // 1. Le balisage pair est par construction une forme soninkée proposée.
+  for (const match of text.matchAll(/\{\{pair:([^|}]+)\|/g)) push(match[1]);
+  // 2. Citations entre guillemets, sauf jugement français (mots-outils
+  // français présents) — sauf caractère soninké fort ou jetons tous attestés.
+  const quotedPatterns = [/«([^»]+)»/g, /“([^”]+)”/g, /"([^"\n]+)"/g, /‘([^’]+)’/g, /(?:^|[\s(])'([^'\n]{2,}?)'(?=[\s).,;:!?]|$)/g];
+  for (const pattern of quotedPatterns) {
+    for (const match of text.matchAll(pattern)) {
+      const span = String(match[1] || "").trim();
+      if (!span) continue;
+      const foldedTokens = remoteGuardFoldedTokens(remoteGuardSkeleton(span));
+      const allKnown = foldedTokens.length > 0 && foldedTokens.every((token) => wordCache.has(remoteGuardFoldToken(token)));
+      if (remoteGuardSpanLooksFrench(foldedTokens) && !remoteGuardHasStrongChar(remoteGuardSkeleton(span)) && !allKnown) continue;
+      push(span);
+    }
   }
-  return candidates;
+  // 3. Suites non citées : balises et citations masquées, puis jetons
+  // soninké-vraisemblables consécutifs (attestés, porteurs d'un caractère
+  // fort, particules, ou phonotactiquement plausibles hors français).
+  const masked = text
+    .replace(/\{\{pair:[^}]*\}\}/g, (m) => " ".repeat(m.length))
+    .replace(/«[^»]*»|“[^”]*”|"[^"\n]*"|‘[^’]*’/g, (m) => " ".repeat(m.length));
+  const tokenRe = /[\p{L}\p{M}]+(?:['’][\p{L}\p{M}]+)*/gu;
+  let run = [];
+  const flushRun = () => {
+    if (!run.length) return;
+    if (run.length >= 3 || run.some((token) => token.strong)) {
+      push(text.slice(run[0].index, run[run.length - 1].index + run[run.length - 1].raw.length));
+    }
+    run = [];
+  };
+  let prevEnd = -1;
+  for (const match of masked.matchAll(tokenRe)) {
+    const raw = match[0];
+    // Ponctuation de phrase ou citation masquée entre deux jetons : la suite
+    // soninkée ne franchit pas cette frontière (« composée : N wa maro... »).
+    if (prevEnd >= 0 && /[.!?;:,…]/.test(masked.slice(prevEnd, match.index))) flushRun();
+    if (prevEnd >= 0 && / {3,}/.test(masked.slice(prevEnd, match.index))) flushRun();
+    const skeleton = remoteGuardSkeleton(raw);
+    const folded = remoteGuardFoldToken(skeleton);
+    const strong = remoteGuardHasStrongChar(skeleton);
+    const known = wordCache.has(remoteGuardFoldToken(raw));
+    const suggestive = known || strong ||
+      (!REMOTE_GUARD_FRENCH_TOKENS.has(folded) && (REMOTE_GUARD_PARTICLE_TOKENS.has(folded) || remoteGuardTokenPlausible(folded)));
+    if (suggestive) run.push({ raw, index: match.index, strong });
+    else flushRun();
+    prevEnd = match.index + raw.length;
+  }
+  flushRun();
+  return [...new Set(candidates)];
 }
 
 function remoteAnswerHasUnvalidatedSoninke(answer) {
@@ -5152,9 +5275,14 @@ function remoteAnswerHasUnvalidatedSoninke(answer) {
   const sentenceKeys = attestedSoninkeSentenceKeySet();
   const wordCache = soninkeFormWordCache();
   for (const candidate of candidates) {
+    // Homoglyphe cyrillique/grec ou pleine chasse détecté dans la forme
+    // brute : jamais accepté par conversion en latin, même si le squelette
+    // correspond à une forme attestée.
+    if (/[\u0370-\u03FF\u0400-\u052F\uFF01-\uFF5E]/.test(candidate)) return true;
     const key = normalizeLexicalKey(candidate).replace(/[?.!…]+$/, "").trim();
     const tokens = key.split(/\s+/).filter(Boolean);
     if (tokens.length <= 1) {
+      // Égalité exacte du jeton normalisé — jamais de sous-chaîne.
       if (!wordCache.has(normalizeWord(candidate))) return true;
     } else if (!sentenceKeys.has(key)) {
       return true;
