@@ -408,16 +408,15 @@ jobs:
           diag() {
             name="$1"; shift
             log="/tmp/diag-${name}.log"
-            echo "::error::DIAG_START ${name}"
             "$@" > "$log" 2>&1
             code=$?
             cat "$log"
-            echo "::error::DIAG_END ${name} exit=${code}"
             if [ "$code" -ne 0 ]; then
               overall=1
-              grep -E "AssertionError|timed out|Timeout|Error|error|Failed|failed" "$log" | head -n 3 | while IFS= read -r line; do echo "::error::DIAG_FAIL ${name}: $(printf '%s' "$line" | cut -c1-220)"; done
-              grep -E "at .*\.cjs:[0-9]+" "$log" | head -n 3 | while IFS= read -r line; do echo "::error::DIAG_STACK ${name}: $(printf '%s' "$line" | cut -c1-220)"; done
+              detail=$( { grep -E "AssertionError|timed out|Timeout|Error|error|Failed|failed" "$log" | head -n 3; grep -E "at .*\.cjs:[0-9]+" "$log" | head -n 3; tail -n 2 "$log"; } | cut -c1-180 | sed -e 's/%/%25/g' -e 's/\r//g' | awk '{printf "%s%%0A", $0}' )
+              echo "::error::DIAG_FAIL ${name} exit=${code} bytes=$(wc -c < "$log") :: ${detail}"
             fi
+            echo "::error::DIAG_END ${name} exit=${code}"
             return 0
           }
           diag install-npm npm install --no-save playwright@1.57.0
