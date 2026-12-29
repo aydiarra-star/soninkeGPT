@@ -41,6 +41,11 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
    - **Distinction validation audio / linguistique :** le statut `valide_par_referent` (sans suffixe `_linguistique`) ne constitue **pas** une validation linguistique explicite — il peut recouvrir une validation audio. Seul le statut `valide_par_referent_linguistique` atteste une validation linguistique précise.
    - **Aucune source documentaire précise** (dictionnaire ou lexique citant explicitement la forme avec attestation ferme) ne justifiait le statut **ATTESTÉ DOCUMENTAIREMENT** pour ces entrées. Elles ont été **rétrogradées en CANDIDAT À VÉRIFIER** (LOT 1 : N°39 sinfare, N°44 muusine, N°49 makkaboore, N°83 nagaana, N°86 nagaani ; LOT 2 : N°1 moxaane, N°46 ñanto, N°55 ñantonsi, N°93 neenu ; LOT 3 : N°66 legano, N°77 kanpe, N°91 kanpi).
    - **Accents préexistants** (`senè`, `bènne`, `siyánŋè`, etc.) : provenance vérifiée (Halaoui 2002 ; CNRS transcription tonale ; Taine-Cheikh source régionale). **Conservés en l'état**, ni supprimés ni modifiés arbitrairement — ils sont des graphies documentées, non des marques tonales introduites par l'audit.
+
+6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée.
+   - **Distinction stricte** : attestation documentaire externe (dictionnaire, CNRS, Girier, Faidherbe) ≠ validation linguistique du référent ≠ validation audio ≠ présence dans le lexique.
+   - **5 entrées rétrogradées en CANDIDAT À VÉRIFIER** car leur source était uniquement **validation référent / liste référent** (pas d'attestation documentaire externe) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
+   - **28 ATTESTÉ conservés** : tous justifiés par une **source documentaire réelle** (Dictionnaire soninké SIL/IPS ou Google Doc g–k, CNRS lexique, Girier lexique, Faidherbe 1887). Le détail des preuves est dans `ATTESTATIONS-EXAMEN.md`.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -56,12 +61,12 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **4** |
-| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **13** |
-| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **26** |
+| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
+| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **27** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **1** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **0** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **13** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **17** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **16** |
 | Notions non résolues (NON RÉSOLU) | **56** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.

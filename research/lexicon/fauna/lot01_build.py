@@ -102,7 +102,7 @@ ROWS = [
 (82,"Enclos","galle","Gajaaga / Bakel","Enclos, enclos à bétail.","Dictionnaire soninké (Google Doc) g–k; Glossaire Soninkara · RES-0304","ATTESTÉ DOCUMENTAIREMENT","sangallé",""),
 (83,"Berger","nagaana","Gajaaga / Bakel","Berger.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","nagaanaana",""),
 (84,"Éleveur","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(85,"Traire","xamu","Gajaaga / Bakel","Traire.","Lot lexical L57–L70 fourni par le référent — 2026-12-19","ATTESTÉ DOCUMENTAIREMENT","xamundi",""),
+(85,"Traire","xamu","Gajaaga / Bakel","Traire.","Lot lexical L57–L70 fourni par le référent — 2026-12-19","CANDIDAT À VÉRIFIER","xamundi",""),
 (86,"Faire paître","nagaani","Gajaaga / Bakel","Faire paître, garder les troupeaux.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","samandi",""),
 (87,"Abreuver","minindi","non précisé","Arroser, abreuver, tremper.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","",""),
 (88,"Nourrir les animaux","","","","","NON RÉSOLU","","Pas de forme spécifique."),
@@ -149,21 +149,52 @@ def _resolve_dest(path):
     return real_path, via_symlink_out
 
 
+def _resolve_dest(path):
+    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
+
+    Retourne (real_path, via_symlink_outside_here).
+    """
+    abs_path = os.path.abspath(path)
+    here_abs = os.path.abspath(HERE)
+    real_path = os.path.realpath(abs_path)
+    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
+    parts = abs_path.split(os.sep)
+    cur = os.sep
+    via_symlink_out = False
+    for p in parts[1:]:
+        cur = os.path.join(cur, p) if cur else p
+        try:
+            if os.path.islink(cur):
+                target = os.path.realpath(cur)
+                if not target.startswith(here_abs + os.sep) and target != here_abs:
+                    via_symlink_out = True
+        except OSError:
+            pass
+    return real_path, via_symlink_out
+
+
+def _WRITE_NOFOLLOW():
+    """Retourne la constante O_NOFOLLOW si disponible (Linux), sinon None."""
+    return getattr(os, "O_NOFOLLOW", None)
+
+
 def wcsv(path, header, rows, check=False, force=False):
     """Ecrire un CSV de livrable, avec garde-fous stricts.
 
     - Mode verification (check=True) : aucune ecriture, simulation + coherence.
     - Ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/), verifiee
-      via realpath (liens symboliques resolus, destinations reelles verifiees).
+      via realpath (liens symboliques intermediaires detectes).
     - Refus des liens symboliques conduisant hors de HERE.
     - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
+    - Ouverture atomique O_NOFOLLOW : le fichier de destination final ne peut pas
+      être un lien symbolique (protection anti-TOCTOU sur le dernier composant).
     - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
     real_path, via_symlink_out = _resolve_dest(abs_path)
     here_abs = os.path.abspath(HERE)
     norm = real_path.replace(os.sep, "/")
-    # Garde-fou A : lien symbolique conduisant hors de HERE
+    # Garde-fou A : lien symbolique intermediaire conduisant hors de HERE
     if via_symlink_out:
         raise SystemExit(f"Garde-fou : lien symbolique refusé hors de {here_abs} : {path}")
     # Garde-fou B : destination reelle hors du dossier de livrables HERE
@@ -178,39 +209,132 @@ def wcsv(path, header, rows, check=False, force=False):
         return
     if os.path.exists(abs_path) and not force:
         raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
-    with open(real_path, "w", newline="\n", encoding="utf-8-sig") as f:
-        wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-        wr.writerow(header)
-        wr.writerows(rows)
+    # Ouverture atomique : refuse de suivre un lien symbolique sur le fichier final.
+    nofollow = _WRITE_NOFOLLOW()
+    if nofollow is not None:
+        # O_NOFOLLOW refuse l'ouverture si le dernier composant est un lien.
+        fd = os.open(abs_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | nofollow, 0o644)
+        try:
+            with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
+                wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+                wr.writerow(header)
+                wr.writerows(rows)
+        except Exception:
+            os.close(fd)
+            raise
+    else:
+        # Portage : pas de O_NOFOLLOW. Vérification prealable (non atomique,
+        # limite TOCTOU documentée) — refuse un lien symbolique sur la destination.
+        if os.path.islink(abs_path):
+            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans O_NOFOLLOW) : {path}")
+        with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+            wr.writerow(header)
+            wr.writerows(rows)
     print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
 
 
 
-STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
+EXP_HEADER_MAIN = ["N°","Français","Soninke","Région","Définition","Source","Statut"]
+EXP_HEADER_VAR = ["N°","Français","Soninke principal","Variantes / formes alternatives","Source","Statut"]
+EXP_HEADER_NR = ["N°","Français","Note / piste d'élicitation"]
 
 
-def verifier_coherence(rows, label=""):
-    """Vérifier la cohérence des données des ROWS (simulation, sans écriture).
+def _read_csv(path):
+    with open(path, newline="", encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f, delimiter=";"))
 
-    Vérifie : nombre = 100, continuité N°1..100, statuts valides,
-    variantes ⊆ principal, non_resolus = statut NON RÉSOLU.
-    Retourne une liste de messages d'erreur (vide si cohérent).
+
+def verifier_csv_disque(prefix):
+    """Vérification RÉELLE des CSV présents sur disque (mode --check, sans écriture).
+
+    Compare les CSV sur disque avec les données attendues (construites depuis ROWS).
+    Détecte : CSV absent, colonnes incorrectes, lignes manquantes, doublons,
+    écarts de contenu, variantes incohérentes, non-résolus incohérents, comptes.
+    Ne prétend PAS avoir vérifié un CSV absent.
     """
     errs = []
-    if len(rows) != 100:
-        errs.append(f"nombre de notions = {len(rows)} (attendu 100)")
-    nums = [r[0] for r in rows]
-    if nums != list(range(1, len(rows) + 1)):
-        errs.append(f"continuité des N° introuvable (ouvert {nums[0] if nums else '?'} .. {nums[-1] if nums else '?'})")
-    for r in rows:
-        if r[6] not in STATUSES:
-            errs.append(f"N°{r[0]} ({r[1]}) : statut invalide {r[6]!r}")
-    var_ids = {r[0] for r in rows if r[7] and r[7].strip()}
-    if not var_ids <= set(range(1, 101)):
-        errs.append(f"variantes hors du principal : {sorted(var_ids - set(range(1,101)))}")
-    nr_ids = {r[0] for r in rows if r[6] == "NON RÉSOLU"}
-    if not nr_ids <= set(range(1, 101)):
-        errs.append("non-résolus hors du principal")
+    main_p = os.path.join(HERE, prefix + "_100.csv")
+    var_p = os.path.join(HERE, prefix + "_variantes.csv")
+    nr_p = os.path.join(HERE, prefix + "_non_resolus.csv")
+
+    exp_main = [[n, fr, sn, reg, d, src, st] for (n, fr, sn, reg, d, src, st, var, note) in ROWS]
+    exp_var = [[n, fr, sn, var, src, st] for (n, fr, sn, reg, d, src, st, var, note) in ROWS if var and var.strip()]
+    exp_nr = [[n, fr, note] for (n, fr, sn, reg, d, src, st, var, note) in ROWS if st == "NON RÉSOLU"]
+
+    from collections import Counter as _C
+    exp_stat = _C(st for (_, _, _, _, _, _, st, _, _) in ROWS)
+
+    def compare(path, exp_rows, exp_header, label):
+        if not os.path.exists(path):
+            errs.append(f"[{label}] CSV attendu ABSENT sur disque : {os.path.basename(path)} (non vérifié)")
+            return
+        try:
+            rows = _read_csv(path)
+        except Exception as e:
+            errs.append(f"[{label}] CSV ILLISIBLE : {os.path.basename(path)} : {e}")
+            return
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            header = next(csv.reader(f, delimiter=";"))
+        if header != exp_header:
+            errs.append(f"[{label}] colonnes incorrectes : attendu {exp_header}, trouvé {header}")
+        ids = [r.get("N°") for r in rows]
+        if len(ids) != len(set(ids)):
+            dupes = [x for x in set(ids) if ids.count(x) > 1]
+            errs.append(f"[{label}] doublons de N° : {dupes}")
+        exp_ids = {str(r[0]) for r in exp_rows}
+        got_ids = set(ids)
+        missing = exp_ids - got_ids
+        if missing:
+            errs.append(f"[{label}] lignes manquantes (N°) : {sorted(missing)}")
+        extra = got_ids - exp_ids
+        if extra:
+            errs.append(f"[{label}] N° non attendus : {sorted(extra)}")
+        got_by_id = {r.get("N°"): r for r in rows}
+        for r in exp_rows:
+            gid = str(r[0])
+            g = got_by_id.get(gid)
+            if g is None:
+                continue
+            for ci, col in enumerate(exp_header):
+                exp_val = str(r[ci]) if ci < len(r) else ""
+                got_val = g.get(col, "")
+                if exp_val != got_val:
+                    errs.append(f"[{label}] N°{gid} écart colonne '{col}' : attendu {exp_val!r}, trouvé {got_val!r}")
+
+    compare(main_p, exp_main, EXP_HEADER_MAIN, "principal")
+    compare(var_p, exp_var, EXP_HEADER_VAR, "variantes")
+    compare(nr_p, exp_nr, EXP_HEADER_NR, "non_resolus")
+
+    if os.path.exists(main_p) and os.path.exists(var_p):
+        main_rows = _read_csv(main_p)
+        var_rows = _read_csv(var_p)
+        main_by_id = {r["N°"]: r for r in main_rows}
+        for r in var_rows:
+            gid = r["N°"]
+            if gid not in main_by_id:
+                errs.append(f"[variantes] N°{gid} : variante sans forme principale correspondante")
+                continue
+            if r["Soninke principal"].strip().lower() != main_by_id[gid]["Soninke"].strip().lower():
+                errs.append(f"[variantes] N°{gid} : 'Soninke principal' incohérent avec le principal")
+            if r["Statut"] != main_by_id[gid]["Statut"]:
+                errs.append(f"[variantes] N°{gid} : statut variante incohérent")
+
+    if os.path.exists(main_p) and os.path.exists(nr_p):
+        main_rows = _read_csv(main_p)
+        nr_rows = _read_csv(nr_p)
+        nr_expected = {r["N°"] for r in main_rows if r["Statut"] == "NON RÉSOLU"}
+        nr_got = {r["N°"] for r in nr_rows}
+        if nr_expected != nr_got:
+            errs.append(f"[non_resolus] incohérent : attendu {sorted(nr_expected)}, trouvé {sorted(nr_got)}")
+
+    if os.path.exists(main_p):
+        main_rows = _read_csv(main_p)
+        got_stat = _C(r["Statut"] for r in main_rows)
+        for st, cnt in exp_stat.items():
+            if got_stat.get(st, 0) != cnt:
+                errs.append(f"[comptes] statut {st} : attendu {cnt}, trouvé {got_stat.get(st, 0)}")
+
     return errs
 
 def main(check=False, force=False):
@@ -218,14 +342,15 @@ def main(check=False, force=False):
     print(f"Dossier de sortie : {OUT}")
     print(f"Mode : {'VERIFICATION (sans ecriture)' if check else 'ECRITURE'}")
     if check:
-        errs = verifier_coherence(ROWS)
-        print("  [cohérence] vérification des données attendues :")
+        prefix = "lot01_animaux_elevage"
+        errs = verifier_csv_disque(prefix)
+        print("  [cohérence] vérification RÉELLE des CSV sur disque (sans écriture) :")
         if errs:
             for e in errs:
                 print(f"    ERREUR : {e}")
-            raise SystemExit(f"Garde-fou : incohérence des données LOT ({len(errs)} erreur(s))")
+            raise SystemExit(f"Garde-fou : incohérence des CSV ({len(errs)} erreur(s))")
         else:
-            print("    OK : 100 notions, continuité, statuts, variantes, non-résolus cohérents")
+            print("    OK : CSV présents, colonnes, contenu, variantes, non-résolus et comptes cohérents")
     print()
 
     # 1. Tableau principal
