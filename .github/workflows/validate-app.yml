@@ -397,26 +397,49 @@ jobs:
           git diff --check
       - name: Run real mobile browser interaction smoke tests
         timeout-minutes: 15
+        # Phase 2.2 — diagnostic temporaire : chaque sous-commande est exécutée
+        # à l'identique, son code de sortie et ses lignes d'erreur/assertion
+        # sont aussi publiés en annotations ::error:: (lisibles via l'API
+        # check-runs quand les logs bruts sont inaccessibles). À retirer
+        # après identification de la cause racine. Aucun test n'est modifié.
         run: |
-          npm install --no-save playwright@1.57.0
+          set +e
+          overall=0
+          diag() {
+            name="$1"; shift
+            log="/tmp/diag-${name}.log"
+            echo "::error::DIAG_START ${name}"
+            "$@" > "$log" 2>&1
+            code=$?
+            cat "$log"
+            echo "::error::DIAG_END ${name} exit=${code}"
+            if [ "$code" -ne 0 ]; then
+              overall=1
+              grep -E "AssertionError|timed out|Timeout|Error|error|Failed|failed" "$log" | head -n 3 | while IFS= read -r line; do echo "::error::DIAG_FAIL ${name}: $(printf '%s' "$line" | cut -c1-220)"; done
+              grep -E "at .*\.cjs:[0-9]+" "$log" | head -n 3 | while IFS= read -r line; do echo "::error::DIAG_STACK ${name}: $(printf '%s' "$line" | cut -c1-220)"; done
+            fi
+            return 0
+          }
+          diag install-npm npm install --no-save playwright@1.57.0
           if command -v google-chrome >/dev/null 2>&1; then
             echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
           elif command -v google-chrome-stable >/dev/null 2>&1; then
             echo "CHROME_BIN=$(command -v google-chrome-stable)" >> "$GITHUB_ENV"
           else
-            npx playwright install chromium
+            diag install-chromium-fallback npx playwright install chromium
           fi
           # The Academy browser test launches Playwright's own Chromium binary,
           # which is not provided by the system Chrome installation above.
-          npx playwright install chromium
-          npx playwright install webkit --with-deps
+          diag install-chromium npx playwright install chromium
+          diag install-webkit-deps npx playwright install webkit --with-deps
           python -m http.server 4173 --bind 127.0.0.1 >/tmp/soninkegpt-http.log 2>&1 &
           SERVER_PID=$!
           trap "kill $SERVER_PID" EXIT
-          node tests/mobile-smoke.test.cjs
-          BROWSER_ENGINE=webkit node tests/mobile-smoke.test.cjs
-          node tests/academy.browser.test.cjs
-          node tests/an-dutu-restore-browser.test.cjs
+          diag smoke-chromium node tests/mobile-smoke.test.cjs
+          diag smoke-webkit env BROWSER_ENGINE=webkit node tests/mobile-smoke.test.cjs
+          diag academy-browser node tests/academy.browser.test.cjs
+          diag an-dutu-browser node tests/an-dutu-restore-browser.test.cjs
+          exit $overall
 
       - name: Upload mobile smoke failure screenshot
         if: always()
