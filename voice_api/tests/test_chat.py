@@ -318,6 +318,88 @@ class ChatEndpointTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 422)
 
+    def test_translation_mode_prompt_forbids_free_soninke_composition(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange le riz » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Soninké: maro | Français: riz | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        prompt = body["messages"][0]["content"]
+        self.assertIn(
+            "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.",
+            prompt,
+        )
+        self.assertNotIn("OBLIGATION D'ESSAI", prompt)
+        self.assertNotIn("brouillon lexical", prompt)
+        self.assertNotIn("tente néanmoins une composition", prompt)
+        self.assertNotIn("tente tout de même une composition", prompt)
+
+    def test_remote_pair_form_absent_from_corpus_context_is_rejected(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response("{{pair:N wa foobar baz|Je mange quelque chose}}"),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Soninké: maro | Français: riz | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(
+            payload["answer"],
+            "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.",
+        )
+        self.assertTrue(payload["degraded"])
+
+    def test_remote_pair_form_present_in_corpus_context_is_accepted(self):
+        attested = "{{pair:N wa maro ke yigene|Je mange le riz}}"
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response(attested),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange le riz » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Phrase attestée : N wa maro ke yigene | Français : Je mange le riz",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], attested)
+
+    def test_remote_pair_form_absent_from_context_uses_english_refusal(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response("{{pair:Xa zzz foobar|something fabricated}}"),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Translate 'something' into Soninke",
+                    "mode": "translation_vocabulary",
+                    "response_language": "en",
+                    "corpus_context": "Soninke: maro | French: rice",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["answer"],
+            "I don't yet have the validated linguistic elements needed to construct this sentence.",
+        )
+
 
 class VoiceEndpointTests(unittest.TestCase):
     def setUp(self):

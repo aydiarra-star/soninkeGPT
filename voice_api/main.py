@@ -188,6 +188,24 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
     }
 
 
+def validated_remote_answer(answer: str, corpus_context: str, response_language: str) -> str:
+    """Reject generated {{pair:...}} Soninke forms absent from the supplied corpus context.
+
+    The frontend can only trust a tagged Soninke sentence when the exact form
+    was present in the corpus context sent by the client. Anything else is a
+    free generation and is replaced by the contractual refusal sentence.
+    """
+    pair_candidates = re.findall(r"\{\{pair:([^|}]+)\|", answer or "")
+    context = corpus_context or ""
+    if any(candidate.strip() and candidate.strip() not in context for candidate in pair_candidates):
+        return (
+            "I don't yet have the validated linguistic elements needed to construct this sentence."
+            if response_language == "en"
+            else "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase."
+        )
+    return answer
+
+
 @app.post("/api/chat")
 def chat(request: ChatRequest):
     """Generate a response using bounded conversation history and caller-provided corpus context."""
@@ -208,18 +226,20 @@ def chat(request: ChatRequest):
             "une traduction, un exemple ou une source; n'invente pas non plus de particule, de conjugaison "
             "ni d'ordre des mots. Ne concatène jamais "
             "les traductions mot à mot dans l'ordre français pour prétendre former une phrase soninkée. "
-            "Si une phrase exacte n'existe pas, tente tout de même une composition indicative en réutilisant "
-            "chaque mot demandé qui possède une correspondance dans le corpus. OBLIGATION D'ESSAI DE "
-            "COMPOSITION : pour toute demande de phrase ou d'utilisation de plusieurs mots, ne t'arrête "
-            "jamais à une simple liste lexicale. Recherche toutes les formes pertinentes, y compris les "
-            "variantes et les entrées candidates ; ne te limite pas au premier résultat et n'omets aucun "
-            "mot demandé sans l'expliquer. Choisis les formes selon leur catégorie, leur sens français "
-            "et le contexte. Applique d'abord les règles et exemples grammaticaux présents. Si une règle "
-            "manque, ne fabrique ni flexion ni particule : propose une structure partielle avec "
-            "[élément grammatical à confirmer], puis précise exactement ce qui empêche une phrase "
-            "naturelle fiable. Si plusieurs formes soninkées concurrentes existent, conserve leurs "
-            "statuts et signale l'ambiguïté. L'essai de composition n'est jamais une validation. "
-            "Ne présente jamais une phrase composée comme attestée. Utilise les statuts de validation "
+            "Si aucune phrase complète attestée ne correspond à la demande, ne compose SURTOUT PAS de phrase "
+            "soninkée : n'assemble jamais les mots trouvés, même à titre de brouillon, d'essai ou de structure "
+            "partielle, et ne concatène jamais les correspondances dans l'ordre français. Les correspondances "
+            "lexicales séparées ne constituent pas une phrase soninkée. Reprends uniquement, mot pour mot, une "
+            "forme complète réellement présente dans le contexte transmis. Si le contexte ne contient pas de "
+            "forme complète permettant de répondre à une demande de phrase, réponds uniquement par la phrase "
+            "exacte de refus suivante (en français) : « Je ne dispose pas encore des éléments linguistiques "
+            "validés nécessaires pour construire cette phrase. » Si la langue de réponse est l'anglais, utilise "
+            "exactement : “I don't yet have the validated linguistic elements needed to construct this "
+            "sentence.” N'ajoute aucune forme soninkée composée après ce refus. "
+            "Choisis les formes selon leur catégorie, leur sens français "
+            "et le contexte. Si plusieurs formes soninkées concurrentes existent, conserve leurs "
+            "statuts et signale l'ambiguïté. "
+            "Utilise les statuts de validation "
             "uniquement pour évaluer la fiabilité. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Demande une validation humaine lorsque les éléments sont insuffisants."
@@ -243,7 +263,11 @@ def chat(request: ChatRequest):
             "N'invente pas de faits, de mots, de traductions ni de règles grammaticales. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Si les éléments fournis ne suffisent pas, explique précisément ce qui manque et demande une "
-            "précision utile (phrase complète, sens visé ou variante régionale)."
+            "précision utile (phrase complète, sens visé ou variante régionale). "
+            "Ne compose jamais de phrase soninkée nouvelle et n'assemble aucun brouillon, même marqué non "
+            "validé : pour une demande de traduction de phrase, reprends uniquement une forme complète présente "
+            "mot pour mot dans le contexte transmis ; sinon, réponds uniquement par : « Je ne dispose pas encore "
+            "des éléments linguistiques validés nécessaires pour construire cette phrase. »"
         )
 
     # Socle commun : ces règles s'appliquent à toutes les demandes, tous les modes et les recherches futures.
@@ -255,7 +279,7 @@ CONTINUITÉ : utilise le contexte de la conversation et les décisions déjà pr
 
 RIGUEUR ET INCERTITUDE : sépare explicitement les faits établis, les informations rapportées, les hypothèses, les interprétations et les points non vérifiés. Ne transforme jamais une possibilité en certitude. Signale les limites qui changent réellement la réponse, sans alarmisme ni avertissement technique brut. Si tu ne sais pas, dis-le simplement et indique ce qui permettrait de vérifier. N'invente ni données, ni citations, ni résultats, ni sources, ni actions.
 
-LANGUE SONINKÉE : le corpus local transmis est la référence pour les formes soninkées. Respecte exactement les graphies, diacritiques, tons, espaces, variantes, sens, régions et statuts fournis. Distingue forme validée, variante explicitement reliée, candidate, forme à vérifier et forme exclue. Ne fusionne jamais deux entrées et ne déduis jamais une équivalence de leur ressemblance. Une validation audio prouve au plus la prononciation du fichier, pas le sens ni la grammaticalité. N'invente jamais de lexème, de flexion, de particule ni de règle grammaticale. Pour une demande de phrase, tente néanmoins une composition avec les formes effectivement retrouvées : applique les règles et exemples présents dans le contexte ; si la syntaxe nécessaire n'est pas établie, affiche un brouillon lexical/une structure partielle clairement marqué « non validé », conserve les éléments non résolus sous forme de [marqueur à confirmer] et explique les limites. Un tel brouillon ne doit jamais être présenté comme une traduction correcte, une phrase attestée ou une formulation naturelle ; ne lui attribue pas de balisage audio de phrase. Ne remplace pas l'essai par une simple liste de mots. L'absence d'une forme dans un extrait de contexte incomplet ne prouve pas qu'elle n'existe pas. N'introduis pas de mots bambara, mandingues, wolof ou d'autres langues comme du soninké.
+LANGUE SONINKÉE : le corpus local transmis est la référence pour les formes soninkées. Respecte exactement les graphies, diacritiques, tons, espaces, variantes, sens, régions et statuts fournis. Distingue forme validée, variante explicitement reliée, candidate, forme à vérifier et forme exclue. Ne fusionne jamais deux entrées et ne déduis jamais une équivalence de leur ressemblance. Une validation audio prouve au plus la prononciation du fichier, pas le sens ni la grammaticalité. N'invente jamais de lexème, de flexion, de particule ni de règle grammaticale. Pour une demande de phrase, ne compose jamais de nouvelle phrase soninkée et n'affiche aucun brouillon assemblé, même marqué non validé : reprends uniquement les formes complètes présentes mot pour mot dans le contexte transmis. Si aucune forme complète attestée ne permet de répondre, refuse explicitement avec la phrase exacte : « Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase. » (en anglais si la langue de réponse est l'anglais : “I don't yet have the validated linguistic elements needed to construct this sentence.”). Les correspondances lexicales séparées peuvent être citées comme éléments distincts, sans jamais former une phrase. L'absence d'une forme dans un extrait de contexte incomplet ne prouve pas qu'elle n'existe pas. N'introduis pas de mots bambara, mandingues, wolof ou d'autres langues comme du soninké.
 
 RECHERCHES ET CONNAISSANCES : identifie d'abord le type de demande (langue, histoire, culture, botanique, société, géographie, science ou autre) et traite-la avec la méthode adaptée. Pour une recherche documentaire, confronte les informations disponibles, privilégie les sources primaires, institutionnelles et spécialisées, vérifie les dates et le contexte géographique, et distingue les témoignages directs des identifications scientifiques. Le corpus lexical soninké et les sources externes sont deux preuves différentes : une source externe ne valide jamais à elle seule une forme ou une traduction soninkée. Si une recherche externe n'a pas réellement été effectuée ou si aucun résultat externe n'est fourni, ne prétends pas avoir consulté Internet. Si les éléments sont contradictoires, expose les divergences au lieu de choisir arbitrairement. Dans la réponse destinée à l'utilisateur, donne une synthèse claire sans afficher de références, URL ou bibliographie sauf demande explicite ; conserve les distinctions et les éléments de provenance utiles au suivi interne lorsqu'ils sont disponibles.
 
@@ -478,6 +502,10 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
             status_code=503,
             detail="Aucun fournisseur IA n’a pu répondre. Vérifiez les clés API et quotas dans Render.",
         )
+    guarded_answer = validated_remote_answer(answer, context_block, request.response_language)
+    if guarded_answer != answer:
+        failures.append("unvalidated_pair_rejected")
+    answer = guarded_answer
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
     warning_parts = []

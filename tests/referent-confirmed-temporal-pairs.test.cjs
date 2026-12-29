@@ -47,8 +47,9 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
   for (const sentence of ['La maison est grande', 'Les voisins sont à Paris', "Un enfant est à l'école"]) {
     const answer = evaluate('grammarAnswer(' + JSON.stringify(sentence) + ')');
     assert(
-      /brouillon lexical non validé|Je ne peux pas proposer de phrase complète sans inventer/i.test(answer),
-      'Une copule non confirmée doit être signalée sans inventer de relation grammaticale : ' + sentence
+      /Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase\./.test(answer) &&
+      /copule soninkée confirmée/.test(answer),
+      'Une copule non confirmée doit conduire au refus contractuel, sans brouillon : ' + sentence
     );
     assert(!/\{\{pair:[^|]+\|[^|]+\|phrase\}\}/.test(answer),
       'Aucune phrase complète ne doit être inventée avec la copule : ' + sentence);

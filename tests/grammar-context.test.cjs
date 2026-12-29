@@ -27,7 +27,7 @@ vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
   const evaluate = expression => vm.runInContext(expression, sandbox);
-  assert.equal(evaluate('state.grammarRules.length'), 11, 'Les onze groupes grammaticaux doivent être chargés');
+  assert.equal(evaluate('state.grammarRules.length'), 13, 'Les treize groupes grammaticaux projetés depuis soninke.yaml doivent être chargés');
   const pronouns = evaluate("buildLocalCorpusContext('Explique les pronoms personnels').context");
   assert(pronouns.includes('Séries de pronoms personnels') && pronouns.includes('nke (1sg)') && pronouns.includes('i (3pl)'));
   const particles = evaluate("buildLocalCorpusContext('Comment fonctionne la particule avant le verbe ?').context");
