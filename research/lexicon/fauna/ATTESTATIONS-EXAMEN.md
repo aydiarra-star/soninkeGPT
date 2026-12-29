@@ -19,18 +19,20 @@ une validation référent, une validation audio, une simple présence dans le le
 du lexique **ne constitue pas une attestation documentaire**. Si la preuve n'est pas retrouvable,
 rétrogradation en **CANDIDAT À VÉRIFIER**. Rien n'est inventé.
 
-## Entrée conservée ATTESTÉ DOCUMENTAIREMENT (1 seule)
+## Entrée rétrogradée en audit 7 (0 entrée ATTESTÉ conservée)
 
-### LOT 3 N°52 — Pélican — Dibongué
+### LOT 3 N°52 — Pélican — Dibongué → CANDIDAT À VÉRIFIER
 - **Numéro / forme exacte :** N°52, `Dibongué` (id `SNK-RES-0699`).
-- **Sens français attesté :** pélican.
+- **Sens français attesté :** pélican (selon la référence historique).
 - **Référence bibliographique complète :** Louis Faidherbe, *Langues sénégalaises*, 1887.
-- **Page / emplacement consultable :** p. 141 ; source_url `https://archive.org/details/louis-faidherbe-langues-senegalaises` ; `reference=p. 141` ; source_id `SRC-FAIDHERBE-1887` ; candidate_id `RECH23-A3-068`.
-- **Parler / région documenté :** Sénégal (parler non précisé dans la source).
-- **Justification du statut :** source historique documentaire, domaine public, référence complète
-  avec page et URL consultable. **Limite signalée :** confiance OCR basse (`source_confidence=basse`,
-  `source_historique_ocr_a_verifier`), graphie à vérifier — la forme est attestée historiquement,
-  pas une validation locale Gajaaga.
+- **Page / emplacement consultable :** p. 141 ; source_url `https://archive.org/details/louis-faidherbe-langues-senegalaises` ; `reference=p. 141`.
+- **Parler / région documenté :** Sénégal (parler non précisé).
+- **Statut audit 6 :** conservé ATTESTÉ DOCUMENTAIREMENT.
+- **Rétrogradation audit 7 :** la page 141 de Faidherbe **n'a pas pu être examinée
+  visuellement** (archive.org hors accès dans l'environnement de travail). La graphie
+  reste **incertaine** (confiance OCR basse, `source_historique_ocr_a_verifier`).
+  Conformément à la consigne, rétrogradation en **CANDIDAT À VÉRIFIER**. Aucune
+  attestation maintenue sur une preuve non vérifiée.
 
 ## 27 entrées rétrogradées en CANDIDAT À VÉRIFIER (audit 6)
 
@@ -73,8 +75,9 @@ rétrogradation en **CANDIDAT À VÉRIFIER**. Rien n'est inventé.
 | 47 | Grande aigrette | jenjerinxulle | Dictionnaire soninké (Google Doc) g–k | Réf. vague « Google Doc g–k » — insuffisante |
 | 49 | Cigogne | jinme | Source lexicale régionale — à vérifier · RES-0242 (a_verifier) | Source à vérifier, pas d'attestation ferme |
 
-## Récapitulatif audit 6
-- **28** entrées ATTESTÉ DOCUMENTAIREMENT réexaminées.
-- **1 conservée** (LOT 3 N°52 Dibongué, Faidherbe 1887 p.141, domaine public).
+## Récapitulatif audit 6 → audit 7
+- **28** entrées ATTESTÉ DOCUMENTAIREMENT réexaminées (audit 6).
+- **1 conservée** par l'audit 6 (LOT 3 N°52 Dibongué).
 - **27 rétrogradées** en CANDIDAT À VÉRIFIER (référence vague / source à vérifier / validation référent / absence du lexique).
+- **Audit 7 :** Dibongué rétrogradé en CANDIDAT À VÉRIFIER (page 141 non examinable visuellement, graphie incertaine). **0 entrée ATTESTÉ DOCUMENTAIREMENT conservée** dans les 3 lots à l'état final.
 - **Aucune source, page ou validation inventée.**

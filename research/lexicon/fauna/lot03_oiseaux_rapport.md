@@ -61,28 +61,28 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **4** |
-| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **1** |
-| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **38** |
+| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **0** |
+| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **39** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **1** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **0** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **1** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **5** |
+| Formes attestées documentairement (ATTESTÉ DOCUMENTAIREMENT) | **0** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **4** |
 | Notions non résolues (NON RÉSOLU) | **56** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.
-**Les comptes ci-dessus correspond exactement aux CSV `lot0X_*_100.csv` générés au commit audit 6 (b083227+).**
+**Les comptes ci-dessus correspond exactement aux CSV `lot03_oiseaux_100.csv` générés au commit audit 7.**
 
 ## 5. Distribution par bloc de notions
 
 - **Oiseaux domestiques (1–15):** `selinŋe` (Poule, candidat); `ganma` (Coq, candidat); `selinŋe` (Poulet, candidat); `kengele` (Pintade, candidat); `Wandalle` (Canard, candidat); `xaxara` (Cane, candidat)
 - **Oiseaux sauvages terrestres (16–30):** `jaxanŋoña` (Caille, candidat); `boore` (Tourterelle, candidat); `baxubaxu` (Pigeon domestique, candidat); `jaxaŋooñe` (Outarde, candidat); `firige` (Autruche, candidat); `Kanjanbare` (Calao, corpus); `karadige` (Martin-pêcheur, candidat)
 - **Rapaces (31–45):** `gope` (Aigle, candidat); `goppe` (Faucon, candidat); `karadige` (Épervier, candidat); `karadige` (Vautour, candidat); `gurugute` (Hibou, candidat)
-- **Oiseaux aquatiques/migrateurs (46–60):** `jitooregume` (Héron, candidat); `jenjerinxulle` (Grande aigrette, candidat); `jinme` (Cigogne, candidat); `xumaare` (Grue, candidat); `saaxulle` (Flamant rose, candidat); `Dibongué` (Pélican, attésté); `sanbatunnane` (Canard sauvage, candidat)
+- **Oiseaux aquatiques/migrateurs (46–60):** `jitooregume` (Héron, candidat); `jenjerinxulle` (Grande aigrette, candidat); `jinme` (Cigogne, candidat); `xumaare` (Grue, candidat); `saaxulle` (Flamant rose, candidat); `Dibongué` (Pélican, candidat); `sanbatunnane` (Canard sauvage, candidat)
 - **Petits oiseaux/chanteurs (61–75):** `firifiraane` (Hirondelle, candidat); `borondonyelinŋe` (Martinet, candidat); `ciloone` (Bergeronnette, candidat); `legano` (Tisserin, candidat); `Xaaxe` (Corbeau, corpus)
 - **Anatomie (76–90):** `yìntê` (Plume, corpus); `kanpe` (Aile, candidat); `Soome` (Bec, candidat); `tâ` (Patte, corpus); `qoqqe` (Queue, candidat); `jonbo` (Crête, candidat); `Singe` (Barbe (ornement), candidat); `yelle` (Œuf, à confirmer); `sonka` (Nid, candidat)
 - **Comportements (91–100):** `kanpi` (Voler (pour un oiseau), candidat); `suge` (Chanter, candidat); `xaru` (Crier (cri d'oiseau), candidat); `sopi` (Picorer, candidat); `xeefu` (Couver, candidat)
 
-*Les statuts indiqués entre parenthèses sont ceux des CSV `lot0X_*_100.csv` courants (audit 6).*
+*Les statuts indiqués entre parenthèses sont ceux des CSV `lot03_oiseaux_100.csv` courants (audit 7).*
 
 ## 6. Sources utilisées
 
@@ -93,6 +93,25 @@ Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fi
 3. **Registre d'attestations de référents** — `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv` (0 hit utile).
 4. **Faidherbe (1887)** — *Langues sénégalaises* (archive.org, domaine public). Attestation historique : `Dibongué` = pélican (p. 141).
    Confidence basse, OCR à vérifier, normalisation proposée : `dibonge`.
+
+## État final et historique des audits
+
+**État final (audit 7, commit `6093d47`+) :** les statuts des CSV `lot0X_*_100.csv`
+sont les **seuls valables**. Ils sont reconcilés avec les comptes et les
+distributions de la section 4 et 5. À l'état final : **0 entrée ATTESTÉ
+DOCUMENTAIREMENT** dans les 3 lots (la seule entrée conservée par l'audit 6,
+LOT 3 N°52 `Dibongué`, a été rétrogradée en CANDIDAT À VÉRIFIER en audit 7
+car la page 141 de Faidherbe ne pouvait être examinée visuellement dans
+l'environnement — graphie incertaine).
+
+**Historique (supersédé, à ne pas considérer comme état valide) :**
+- Audit 4 : rétrogradations des « validation référent — lot 27 ».
+- Audit 5 : rétrogradation de 5 ATTESTÉ (source validation référent/liste référent).
+- Audit 6 : rétrogradation de 27 ATTESTÉ (références vagues, sources à vérifier,
+  validations référents, absence du lexique) ; conservation de Dibongué.
+Ces mentions historiques sont conservées pour la traçabilité mais **ne
+déterminent pas** les statuts courants. Le vérificateur `verifier_rapports.py`
+contrôle que l'état final correspond exactement aux CSV.
 
 ## 7. Sources exclues
 

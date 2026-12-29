@@ -66,7 +66,7 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
 | Nouveaux candidats (CANDIDAT À VÉRIFIER) | **35** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **3** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **0** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **0** |
+| Formes attestées documentairement (ATTESTÉ DOCUMENTAIREMENT) | **0** |
 | Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **5** |
 | Notions non résolues (NON RÉSOLU) | **57** |
 
@@ -94,6 +94,25 @@ Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fi
 3. **Registre d'attestations de référents** — `data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv` (0 hit utile).
 4. **Faidherbe (1887)** — *Langues sénégalaises* (archive.org, domaine public). Attestation historique : `Sambamirané` = araignée (p. 79).
    Confidence élevée, OCR à vérifier.
+
+## État final et historique des audits
+
+**État final (audit 7, commit `6093d47`+) :** les statuts des CSV `lot0X_*_100.csv`
+sont les **seuls valables**. Ils sont reconcilés avec les comptes et les
+distributions de la section 4 et 5. À l'état final : **0 entrée ATTESTÉ
+DOCUMENTAIREMENT** dans les 3 lots (la seule entrée conservée par l'audit 6,
+LOT 3 N°52 `Dibongué`, a été rétrogradée en CANDIDAT À VÉRIFIER en audit 7
+car la page 141 de Faidherbe ne pouvait être examinée visuellement dans
+l'environnement — graphie incertaine).
+
+**Historique (supersédé, à ne pas considérer comme état valide) :**
+- Audit 4 : rétrogradations des « validation référent — lot 27 ».
+- Audit 5 : rétrogradation de 5 ATTESTÉ (source validation référent/liste référent).
+- Audit 6 : rétrogradation de 27 ATTESTÉ (références vagues, sources à vérifier,
+  validations référents, absence du lexique) ; conservation de Dibongué.
+Ces mentions historiques sont conservées pour la traçabilité mais **ne
+déterminent pas** les statuts courants. Le vérificateur `verifier_rapports.py`
+contrôle que l'état final correspond exactement aux CSV.
 
 ## 7. Sources exclues
 
