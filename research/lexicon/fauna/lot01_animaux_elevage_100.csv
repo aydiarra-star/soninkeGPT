@@ -1,7 +1,7 @@
 ﻿N°;Français;Soninke;Région;Définition;Source;Statut
 1;Bœuf;sene;Gajaaga / Bakel;Bœuf, animal de trait et de boucherie.;Girier — lexique · RES-0197;DÉJÀ PRÉSENT DANS LE CORPUS
 2;Vache;na-yaxare;Gajaaga / Bakel;Vache, femelle du bovin.;Girier — lexique · RES-0198;DÉJÀ PRÉSENT DANS LE CORPUS
-3;Taureau;gunbo;Gajaaga / Bakel;Taureau, mâle du bovin.;"Dictionnaire soninké (Google Doc) g–k; Girier — lexique · RES-0196";ATTESTÉ DOCUMENTAIREMENT
+3;Taureau;gunbo;Gajaaga / Bakel;Taureau, mâle du bovin.;"Dictionnaire soninké (Google Doc) g–k; Girier — lexique · RES-0196";CANDIDAT À VÉRIFIER
 4;Veau;nallenme;Gajaaga / Bakel;Veau, petit du bovin.;Girier — lexique · RES-0200;DÉJÀ PRÉSENT DANS LE CORPUS
 5;Génisse;yeere;Gajaaga / Bakel;Génisse, jeune vache non encore fécondée.;Girier — lexique · RES-0199;DÉJÀ PRÉSENT DANS LE CORPUS
 6;Bouvillon;;;;;NON RÉSOLU
@@ -39,7 +39,7 @@
 38;Ânon;;;;;NON RÉSOLU
 39;Mulet;sinfare;Gajaaga / Bakel;Mulet, bête de somme et de trait.;"Dictionnaire soninké.docx; validation référent — lot 27";CANDIDAT À VÉRIFIER
 40;Mule;fari xoore;non précisé;Mule / mulet hybride.;Dictionnaire soninké.docx (Google Doc d–f);CANDIDAT À VÉRIFIER
-41;Chien;wulle;Gajaaga / Bakel;Chien.;"Girier — lexique · RES-0158; CNRS transcription · RES-0209";ATTESTÉ DOCUMENTAIREMENT
+41;Chien;wulle;Gajaaga / Bakel;Chien.;"Girier — lexique · RES-0158; CNRS transcription · RES-0209";CANDIDAT À VÉRIFIER
 42;Chienne;;;;;NON RÉSOLU
 43;Chiot;;;;;NON RÉSOLU
 44;Chat;muusine;Gajaaga / Bakel;Chat.;"Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27";CANDIDAT À VÉRIFIER
@@ -48,13 +48,13 @@
 47;Lapin domestique;;;;;NON RÉSOLU
 48;Cobaye;;;;;NON RÉSOLU
 49;Pigeon domestique;boore;non précisé;Pigeon domestique / tourterelle.;"Dictionnaire soninké.docx; makkaboore validé par référent — lot 27";CANDIDAT À VÉRIFIER
-50;Tourterelle domestique;jaajinboore;Gajaaga / Bakel;Tourterelle domestique.;Dictionnaire soninké (Google Doc) g–k;ATTESTÉ DOCUMENTAIREMENT
-51;Coq;ganma;Gajaaga / Bakel;Coq, oiseau mâle.;"Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307";ATTESTÉ DOCUMENTAIREMENT
+50;Tourterelle domestique;jaajinboore;Gajaaga / Bakel;Tourterelle domestique.;Dictionnaire soninké (Google Doc) g–k;CANDIDAT À VÉRIFIER
+51;Coq;ganma;Gajaaga / Bakel;Coq, oiseau mâle.;"Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307";CANDIDAT À VÉRIFIER
 52;Poule;selinŋe;non précisé;Poule, poulet.;Dictionnaire soninké SIL/IPS L–Y;CANDIDAT À VÉRIFIER
 53;Poussin;;;;;NON RÉSOLU
 54;Poule pondeuse;;;;;NON RÉSOLU
 55;Poule couveuse;;;;;NON RÉSOLU
-56;Canard;wandalle;non précisé;Canard.;"Dictionnaire soninké SIL/IPS L–Y; Source lexicale régionale · RES-0245";ATTESTÉ DOCUMENTAIREMENT
+56;Canard;wandalle;non précisé;Canard.;"Dictionnaire soninké SIL/IPS L–Y; Source lexicale régionale · RES-0245";CANDIDAT À VÉRIFIER
 57;Cane;xaxara;non précisé;"Petit oiseau rouge ; cane.";Dictionnaire soninké SIL/IPS L–Y;CANDIDAT À VÉRIFIER
 58;Caneton;;;;;NON RÉSOLU
 59;Oie;;;;;NON RÉSOLU
@@ -80,7 +80,7 @@
 79;Étable;;;;;NON RÉSOLU
 80;Bergerie;;;;;NON RÉSOLU
 81;Poulailler;dukku;non précisé;Poulailler.;Dictionnaire soninké.docx (Google Doc d–f);CANDIDAT À VÉRIFIER
-82;Enclos;galle;Gajaaga / Bakel;Enclos, enclos à bétail.;"Dictionnaire soninké (Google Doc) g–k; Glossaire Soninkara · RES-0304";ATTESTÉ DOCUMENTAIREMENT
+82;Enclos;galle;Gajaaga / Bakel;Enclos, enclos à bétail.;"Dictionnaire soninké (Google Doc) g–k; Glossaire Soninkara · RES-0304";CANDIDAT À VÉRIFIER
 83;Berger;nagaana;Gajaaga / Bakel;Berger.;"Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27";CANDIDAT À VÉRIFIER
 84;Éleveur;;;;;NON RÉSOLU
 85;Traire;xamu;Gajaaga / Bakel;Traire.;Lot lexical L57–L70 fourni par le référent — 2026-12-19;CANDIDAT À VÉRIFIER
@@ -88,14 +88,14 @@
 87;Abreuver;minindi;non précisé;Arroser, abreuver, tremper.;Dictionnaire soninké SIL/IPS L–Y;CANDIDAT À VÉRIFIER
 88;Nourrir les animaux;;;;;NON RÉSOLU
 89;Attacher un animal;bori;non précisé;Attacher.;Glossaire Soninkara/Hadiya Wagué;À CONFIRMER AU GAJAAGA
-90;Garder un troupeau;nagaani;Gajaaga / Bakel;Garder les troupeaux (voir notion 86).;Dictionnaire soninké SIL/IPS L–Y;ATTESTÉ DOCUMENTAIREMENT
+90;Garder un troupeau;nagaani;Gajaaga / Bakel;Garder les troupeaux (voir notion 86).;Dictionnaire soninké SIL/IPS L–Y;CANDIDAT À VÉRIFIER
 91;Patte;ta;Gajaaga / Bakel;Pied / patte.;CNRS — transcription tonale · RES-0179;DÉJÀ PRÉSENT DANS LE CORPUS
-92;Sabot;kopobe;Gajaaga / Bakel;Sabot.;Dictionnaire soninké (Google Doc) g–k;ATTESTÉ DOCUMENTAIREMENT
-93;Museau;ñuuñu;Gajaaga / Bakel;Mufle, museau.;"Dictionnaire soninké SIL/IPS L–Y; glossaire_communautaire_web";ATTESTÉ DOCUMENTAIREMENT
+92;Sabot;kopobe;Gajaaga / Bakel;Sabot.;Dictionnaire soninké (Google Doc) g–k;CANDIDAT À VÉRIFIER
+93;Museau;ñuuñu;Gajaaga / Bakel;Mufle, museau.;"Dictionnaire soninké SIL/IPS L–Y; glossaire_communautaire_web";CANDIDAT À VÉRIFIER
 94;Queue;qoqqe;non précisé;Queue d'un animal.;"CNRS lexique des noms; Dictionnaire soninké SIL/IPS L–Y";CANDIDAT À VÉRIFIER
-95;Crinière;jigijikke;Gajaaga / Bakel;Crinière.;Dictionnaire soninké (Google Doc) g–k;ATTESTÉ DOCUMENTAIREMENT
+95;Crinière;jigijikke;Gajaaga / Bakel;Crinière.;Dictionnaire soninké (Google Doc) g–k;CANDIDAT À VÉRIFIER
 96;Peau animale;;;;;NON RÉSOLU
 97;Corne;benne;Gajaaga / Bakel;Corne d'un animal à cornes.;"Dictionnaire soninké.docx; CNRS · RES-0167";DÉJÀ PRÉSENT DANS LE CORPUS
-98;Mamelle;konbe;Gajaaga / Bakel;Sein, mamelle, tétine.;Dictionnaire soninké (Google Doc) g–k;ATTESTÉ DOCUMENTAIREMENT
+98;Mamelle;konbe;Gajaaga / Bakel;Sein, mamelle, tétine.;Dictionnaire soninké (Google Doc) g–k;CANDIDAT À VÉRIFIER
 99;Maladie animale;;;;;NON RÉSOLU
 100;Parasite animal;;;;;NON RÉSOLU

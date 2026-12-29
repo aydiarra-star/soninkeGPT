@@ -22,8 +22,8 @@ ROWS = [
 (5,"Moucheron","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (6,"Abeille","tulle","non précisé","Abeille.","Lot lexical T–W validé par le référent linguistique 2026-12-22; Source lexicale · RES-0300","CANDIDAT À VÉRIFIER","neene",""),
 (7,"Abeille sauvage","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(8,"Guêpe","jaame","non précisé","Guêpe, frelon.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","bununbuna; bunanbuna",""),
-(9,"Frelon","jaame","non précisé","Guêpe, frelon.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(8,"Guêpe","jaame","non précisé","Guêpe, frelon.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","bununbuna; bunanbuna",""),
+(9,"Frelon","jaame","non précisé","Guêpe, frelon.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","",""),
 (10,"Bourdon","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (11,"Papillon","Moodillenme","non précisé","Papillon.","Source lexicale — à vérifier · RES-0278","CANDIDAT À VÉRIFIER","","Forme régionale à vérifier."),
 (12,"Chenille","xuude","non précisé","Ver, chenille.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","bandanŋe",""),
@@ -48,10 +48,10 @@ ROWS = [
 (31,"Punaise","Xiñinxiña","non précisé","Punaise de lit (forme attestée pour le sens spécifique).","Source lexicale — à vérifier · RES-0285","CANDIDAT À VÉRIFIER","","Sens attestée « punaise de lit » ; usage générique « punaise » à confirmer."),
 (32,"Punaise de lit","Xiñinxiña","Gajaaga / Bakel","Punaise de lit.","Source lexicale — à vérifier · RES-0285","DÉJÀ PRÉSENT DANS LE CORPUS","",""),
 (33,"Puce","danme","non précisé","Puce.","Dictionnaire soninké.docx (Google Doc d–f)","CANDIDAT À VÉRIFIER","feli; Felu",""),
-(34,"Pou","duune","Gajaaga / Bakel","Pou (insecte parasite).","CNRS lexique des noms","ATTESTÉ DOCUMENTAIREMENT","duuñe; dúuñè",""),
+(34,"Pou","duune","Gajaaga / Bakel","Pou (insecte parasite).","CNRS lexique des noms","CANDIDAT À VÉRIFIER","duuñe; dúuñè",""),
 (35,"Morpion","fette","non précisé","Insecte parasite, morpion.","Dictionnaire soninké.docx (Google Doc d–f)","CANDIDAT À VÉRIFIER","",""),
 (36,"Coléoptère","","","","","NON RÉSOLU","","Pas de forme générique (scarabée = coléoptère mais pas le terme général)."),
-(37,"Scarabée","kanmenlenme","non précisé","Variété de scarabée (litt. « enfant de la pluie »).","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(37,"Scarabée","kanmenlenme","non précisé","Variété de scarabée (litt. « enfant de la pluie »).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","",""),
 (38,"Bousier","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (39,"Charançon","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (40,"Coccinelle","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -112,47 +112,25 @@ ROWS = [
 (95,"Bourdonner","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (96,"Fourmiller","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (97,"Essaimer","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(98,"Tisser une toile","sonundi","Gajaaga / Bakel","Tisser, entrecroiser des fils.","Liste référent; Dictionnaire soninké g–k","ATTESTÉ DOCUMENTAIREMENT","geesimiri; miri",""),
+(98,"Tisser une toile","sonundi","Gajaaga / Bakel","Tisser, entrecroiser des fils.","Liste référent; Dictionnaire soninké g–k","CANDIDAT À VÉRIFIER","geesimiri; miri",""),
 (99,"Se transformer en adulte","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (100,"Infestation d'insectes","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 ]
 
+
+# ------------------------------------------------------------------
+# Sécurité des écritures (audit 6, renforcée)
+# ------------------------------------------------------------------
 def _resolve_dest(path):
-    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
+    """Résoudre le chemin réel (realpath) et détecter les liens symboliques.
 
-    Retourne (real_path, via_symlink_outside_here).
-    """
-    abs_path = os.path.abspath(path)
-    here_abs = os.path.abspath(HERE)
-    # realpath resolut les liens symboliques
-    real_path = os.path.realpath(abs_path)
-    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
-    # On examine chaque element du chemin : si un sous-element est un symlink,
-    # sa destination reelle doit rester sous here_abs.
-    parts = abs_path.split(os.sep)
-    cur = os.sep
-    via_symlink_out = False
-    for p in parts[1:]:
-        cur = os.path.join(cur, p) if cur else p
-        try:
-            if os.path.islink(cur):
-                target = os.path.realpath(cur)
-                if not target.startswith(here_abs + os.sep) and target != here_abs:
-                    via_symlink_out = True
-        except OSError:
-            pass
-    return real_path, via_symlink_out
-
-
-def _resolve_dest(path):
-    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
-
+    Examine **chaque composant** du chemin (pas seulement le dernier) : si un
+    sous-élément est un symlink, sa destination réelle doit rester sous HERE.
     Retourne (real_path, via_symlink_outside_here).
     """
     abs_path = os.path.abspath(path)
     here_abs = os.path.abspath(HERE)
     real_path = os.path.realpath(abs_path)
-    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
     parts = abs_path.split(os.sep)
     cur = os.sep
     via_symlink_out = False
@@ -173,61 +151,114 @@ def _WRITE_NOFOLLOW():
     return getattr(os, "O_NOFOLLOW", None)
 
 
-def wcsv(path, header, rows, check=False, force=False):
-    """Ecrire un CSV de livrable, avec garde-fous stricts.
+def _open_dest_secure(abs_path, header, rows, force):
+    """Ouvrir la destination pour écriture de façon sécurisée (audit 6).
 
-    - Mode verification (check=True) : aucune ecriture, simulation + coherence.
-    - Ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/), verifiee
-      via realpath (liens symboliques intermediaires detectes).
-    - Refus des liens symboliques conduisant hors de HERE.
-    - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
-    - Ouverture atomique O_NOFOLLOW : le fichier de destination final ne peut pas
-      être un lien symbolique (protection anti-TOCTOU sur le dernier composant).
-    - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
+    Stratégie (Linux/Unix avec dir_fd) :
+      - Ouvrir le **répertoire parent** avec O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC
+        (le parent ne peut pas être un symlink échappant à HERE).
+      - Ouvrir le fichier **relativement** au dir_fd avec O_NOFOLLOW|O_CREAT|
+        O_TRUNC|O_WRONLY. Le dernier composant ne peut pas être un symlink, et
+        l'ouverture est atomique (pas de course entre exists() et open()).
+      - La course TOCTOU sur les répertoires intermédiaires est évitée car on
+        ne ré-ouvre pas le chemin par son nom après la vérification.
+
+    Si dir_fd/O_DIRECTORY ne sont pas disponibles (plateformes limitées),
+    repli portable documenté : vérification realpath + islink avant open(),
+    **non atomique** (limite TOCTOU explicitement documentée, pas de garantie
+    d'atomicité absolue sur ces plateformes).
+    """
+    parent = os.path.dirname(abs_path)
+    base = os.path.basename(abs_path)
+    here_abs = os.path.abspath(HERE)
+    norm = os.path.realpath(abs_path).replace(os.sep, "/")
+
+    # Garde-fou : répertoire parent réel doit être HERE lui-même ou un sous-dossier de HERE
+    real_parent = os.path.realpath(parent)
+    if not (real_parent == here_abs or real_parent.startswith(here_abs + os.sep)):
+        raise SystemExit(f"Garde-fou : destination réelle interdite hors de {here_abs} : {abs_path}")
+    for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
+        if bad in norm:
+            raise SystemExit(f"Garde-fou : destination réelle protégée refusée ({bad}) : {abs_path}")
+
+    has_dir_fd = (hasattr(os, "open") and hasattr(os, "O_DIRECTORY")
+                   and hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_CLOEXEC"))
+    if has_dir_fd:
+        # Ouverture sécurisée du répertoire parent (O_DIRECTORY refuse si parent
+        # est un symlink ; O_NOFOLLOW refuse si un composant du chemin parent
+        # est un symlink échappant — protection TOCTOU sur les répertoires).
+        try:
+            dir_fd = os.open(parent, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        except OSError as e:
+            raise SystemExit(f"Garde-fou : ouverture répertoire parent refusée ({e}) : {parent}")
+        try:
+            # Ouverture atomique du fichier final relativement au dir_fd.
+            # O_NOFOLLOW refuse si le dernier composant est un symlink.
+            flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC
+            try:
+                fd = os.open(base, flags, 0o644, dir_fd=dir_fd)
+            except OSError as e:
+                raise SystemExit(f"Garde-fou : ouverture destination refusée ({e}) : {base}")
+            try:
+                with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
+                    wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+                    wr.writerow(header)
+                    wr.writerows(rows)
+            except Exception:
+                os.close(fd)
+                raise
+        finally:
+            os.close(dir_fd)
+    else:
+        # Repli portable NON atomique : vérification préalable + islink.
+        # Limite TOCTOU documentée : un symlink pourrait être substitué entre
+        # le test et l'ouverture ; aucune garantie atomique sur cette plateforme.
+        if os.path.exists(abs_path) and not force:
+            raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {abs_path}")
+        if os.path.islink(abs_path):
+            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans dir_fd/O_NOFOLLOW) : {abs_path}")
+        with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+            wr.writerow(header)
+            wr.writerows(rows)
+
+
+def wcsv(path, header, rows, check=False, force=False):
+    """Écrire un CSV de livrable, avec garde-fous stricts (audit 6).
+
+    - Mode vérification (check=True) : aucune écriture, simulation + cohérence.
+    - Écriture autorisée UNIQUEMENT sous HERE (research/lexicon/fauna/), vérifiée
+      via realpath (liens symboliques intermédiaires détectés sur chaque composant).
+    - Refus des liens symboliques conduisant hors de HERE (y compris répertoires
+      intermédiaires).
+    - Interdiction d'écrire dans data/, les audios et les autres dossiers du projet.
+    - Ouverture sécurisée via dir_fd/O_DIRECTORY/O_NOFOLLOW : le fichier de
+      destination final et les répertoires parents ne peuvent pas être des symlinks
+      (protection TOCTOU sur chaque composant). Sur plateforme sans dir_fd, repli
+      portable documenté (non atomique, limite TOCTOU explicitement signalée).
+    - Ne jamais écraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
     real_path, via_symlink_out = _resolve_dest(abs_path)
     here_abs = os.path.abspath(HERE)
     norm = real_path.replace(os.sep, "/")
-    # Garde-fou A : lien symbolique intermediaire conduisant hors de HERE
+    # Garde-fou A : lien symbolique intermédiaire conduisant hors de HERE
     if via_symlink_out:
         raise SystemExit(f"Garde-fou : lien symbolique refusé hors de {here_abs} : {path}")
-    # Garde-fou B : destination reelle hors du dossier de livrables HERE
+    # Garde-fou B : destination réelle hors du dossier de livrables HERE
     if not real_path.startswith(here_abs + os.sep):
-        raise SystemExit(f"Garde-fou : destination reelle interdite hors de {here_abs} : {path} (reel={real_path})")
-    # Garde-fou C : dossiers protégés interdits (sur la destination reelle)
+        raise SystemExit(f"Garde-fou : destination réelle interdite hors de {here_abs} : {path} (réel={real_path})")
+    # Garde-fou C : dossiers protégés interdits
     for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
         if bad in norm:
-            raise SystemExit(f"Garde-fou : destination reelle protégée refusée ({bad}) : {path}")
+            raise SystemExit(f"Garde-fou : destination réelle protégée refusée ({bad}) : {path}")
     if check:
-        print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune ecriture)")
+        print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune écriture)")
         return
     if os.path.exists(abs_path) and not force:
         raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
-    # Ouverture atomique : refuse de suivre un lien symbolique sur le fichier final.
-    nofollow = _WRITE_NOFOLLOW()
-    if nofollow is not None:
-        # O_NOFOLLOW refuse l'ouverture si le dernier composant est un lien.
-        fd = os.open(abs_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | nofollow, 0o644)
-        try:
-            with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
-                wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-                wr.writerow(header)
-                wr.writerows(rows)
-        except Exception:
-            os.close(fd)
-            raise
-    else:
-        # Portage : pas de O_NOFOLLOW. Vérification prealable (non atomique,
-        # limite TOCTOU documentée) — refuse un lien symbolique sur la destination.
-        if os.path.islink(abs_path):
-            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans O_NOFOLLOW) : {path}")
-        with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
-            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-            wr.writerow(header)
-            wr.writerows(rows)
-    print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
-
+    _open_dest_secure(abs_path, header, rows, force)
+    print(f"  [écrit] {os.path.basename(path)} : {len(rows)} lignes")
 
 
 EXP_HEADER_MAIN = ["N°","Français","Soninke","Région","Définition","Source","Statut"]

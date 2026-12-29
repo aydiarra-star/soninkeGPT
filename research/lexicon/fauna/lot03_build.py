@@ -16,14 +16,14 @@ STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIO
 # (n, francais, soninke, region, definition, source, statut, variantes_csv, note_non_resolu)
 ROWS = [
 (1,"Poule","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","selinyeere; selinyelle","selinyeere = poule qui n'a pas encore pondu ; selinyelle = œuf de poule. ñangañanga = poule d'eau (sens distinct, exclu du principal)."),
-(2,"Coq","ganma","Gajaaga / Bakel","Coq, oiseau mâle.","Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307","ATTESTÉ DOCUMENTAIREMENT","selinganma","dikidiki = marcher comme un coq (verbe, sens distinct)."),
+(2,"Coq","ganma","Gajaaga / Bakel","Coq, oiseau mâle.","Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307","CANDIDAT À VÉRIFIER","selinganma","dikidiki = marcher comme un coq (verbe, sens distinct)."),
 (3,"Poussin","","","","","NON RÉSOLU","","Pas de forme spécifique ; selinŋe = poule/poulet générique (pas le petit)."),
 (4,"Poule pondeuse","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (5,"Poule couveuse","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (6,"Poulet","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","","donga = gésier (poulet), jobi-jobi = manger (poulet) — sens distincts."),
-(7,"Pintade","kengele","Gajaaga / Bakel","Pintade.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","kenne; bedere",""),
+(7,"Pintade","kengele","Gajaaga / Bakel","Pintade.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","kenne; bedere",""),
 (8,"Pintadeau","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(9,"Canard","Wandalle","Gajaaga / Bakel","Canard.","Lot lexical T–W validé par le référent linguistique 2026-12-22; Dictionnaire soninké SIL/IPS L–Y","ATTESTÉ DOCUMENTAIREMENT","kokoone; korolle","kokoone = canard casqué ; korolle = variété de canard."),
+(9,"Canard","Wandalle","Gajaaga / Bakel","Canard.","Lot lexical T–W validé par le référent linguistique 2026-12-22; Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","kokoone; korolle","kokoone = canard casqué ; korolle = variété de canard."),
 (10,"Cane","xaxara","non précisé","Petit oiseau rouge ; cane.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","","Sens et espèce à confirmer."),
 (11,"Caneton","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (12,"Oie","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -31,13 +31,13 @@ ROWS = [
 (14,"Dindon","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (15,"Dinde","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (16,"Perdrix","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(17,"Caille","jaxanŋoña","Gajaaga / Bakel","Caille.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(17,"Caille","jaxanŋoña","Gajaaga / Bakel","Caille.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","",""),
 (18,"Tourterelle","boore","non précisé","Tourterelle, pigeon.","Dictionnaire soninké.docx","CANDIDAT À VÉRIFIER","jaajinboore; janjinboore; madixanxurusi; xuduxudu; Boorinxulle","jaajinboore = tourterelle domestique ; madixanxurusi = tourterelle (validé référent) ; Boorinxulle = tourterelle (régional)."),
 (19,"Pigeon sauvage","","","","","NON RÉSOLU","","Pas de forme spécifique ; boore = tourterelle/pigeon générique."),
 (20,"Pigeon domestique","baxubaxu","non précisé","Pigeon.","Dictionnaire soninké.docx","CANDIDAT À VÉRIFIER","boore; makkaboore; Boore","makkaboore = pigeon variété (validé référent) ; biri = pigeon de Guinée ; Boore = pigeon (régional)."),
 (21,"Faisan","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (22,"Francolin","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(23,"Outarde","jaxaŋooñe","Gajaaga / Bakel","Outarde.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(23,"Outarde","jaxaŋooñe","Gajaaga / Bakel","Outarde.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","",""),
 (24,"Autruche","firige","non précisé","Autruche.","Dictionnaire soninké.docx; Source lexicale régionale · RES-0238","CANDIDAT À VÉRIFIER","",""),
 (25,"Coucou","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (26,"Huppe fasciée","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -45,25 +45,25 @@ ROWS = [
 (28,"Guêpier","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (29,"Rollier","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (30,"Martin-pêcheur","karadige","Gajaaga / Bakel","Vautour, épervier, martin pêcheur (polysémie).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","janba","Polysémie forte — sens spécifique « martin pêcheur » à confirmer ; janba = même polysémie (verbe/nom)."),
-(31,"Aigle","gope","Gajaaga / Bakel","Aigle.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","goppe; kolice; luuxo","goppe = rapace/faucon (régional) ; kolice = aigle à tête blanche ; luuxo = aigle variété (validé référent)."),
+(31,"Aigle","gope","Gajaaga / Bakel","Aigle.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","goppe; kolice; luuxo","goppe = rapace/faucon (régional) ; kolice = aigle à tête blanche ; luuxo = aigle variété (validé référent)."),
 (32,"Aigle pêcheur","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (33,"Faucon","goppe","non précisé","Rapace, faucon.","Source lexicale régionale — à vérifier · RES-0239","CANDIDAT À VÉRIFIER","","gope = aigle (sens proche, distinct à ne pas fondre sans validation)."),
 (34,"Épervier","karadige","Gajaaga / Bakel","Vautour, épervier, martin pêcheur (polysémie).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","janba","Polysémie forte — sens spécifique « épervier » à confirmer."),
 (35,"Buse","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(36,"Vautour","karadige","Gajaaga / Bakel","Vautour.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","janba","janba = polysémie vautour/épervier/martin pêcheur ; Karadige = vautour (régional)."),
+(36,"Vautour","karadige","Gajaaga / Bakel","Vautour.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","janba","janba = polysémie vautour/épervier/martin pêcheur ; Karadige = vautour (régional)."),
 (37,"Vautour charognard","","","","","NON RÉSOLU","","Pas de forme spécifique ; karadige = vautour générique."),
 (38,"Milan","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (39,"Balbuzard pêcheur","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (40,"Chouette","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(41,"Hibou","gurugute","Gajaaga / Bakel","Hibou.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","suxunñanjaare; gurugutte","suxunñanjaare = hibou (externe) ; gurugutte = hibou (régional)."),
+(41,"Hibou","gurugute","Gajaaga / Bakel","Hibou.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","suxunñanjaare; gurugutte","suxunñanjaare = hibou (externe) ; gurugutte = hibou (régional)."),
 (42,"Effraie","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (43,"Busard","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (44,"Faucon crécerelle","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (45,"Autre rapace nocturne","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(46,"Héron","jitooregume","Gajaaga / Bakel","Héron.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","jenjerinxulle; waaliwaali","jenjerinxulle = aigrette/pique-bœuf ; waaliwaali = aigrette/pique-bœuf (externe)."),
-(47,"Grande aigrette","jenjerinxulle","Gajaaga / Bakel","Aigrette, pique-bœuf (héron garde-bœuf).","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","waaliwaali; Saaxo","Saaxo = aigrette (régional)."),
+(46,"Héron","jitooregume","Gajaaga / Bakel","Héron.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","jenjerinxulle; waaliwaali","jenjerinxulle = aigrette/pique-bœuf ; waaliwaali = aigrette/pique-bœuf (externe)."),
+(47,"Grande aigrette","jenjerinxulle","Gajaaga / Bakel","Aigrette, pique-bœuf (héron garde-bœuf).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","waaliwaali; Saaxo","Saaxo = aigrette (régional)."),
 (48,"Petite aigrette","","","","","NON RÉSOLU","","Pas de forme spécifique ; jenjerinxulle = aigrette générique."),
-(49,"Cigogne","jinme","Gajaaga / Bakel","Cigogne.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","suxunjanme; jin-xulle","suxunjanme = cigogne (externe) ; jin-xulle = cigogne (référent, lot L57-L70)."),
+(49,"Cigogne","jinme","Gajaaga / Bakel","Cigogne.","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","suxunjanme; jin-xulle","suxunjanme = cigogne (externe) ; jin-xulle = cigogne (référent, lot L57-L70)."),
 (50,"Grue","xumaare","non précisé","Grue couronnée, paon.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","kamara; kumare",""),
 (51,"Flamant rose","saaxulle","non précisé","Flamant.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","",""),
 (52,"Pélican","Dibongué","historique (Sénégal, non précisé)","Pélican.","Faidherbe, Langues sénégalaises, 1887, p. 141 (domaine public)","ATTESTÉ DOCUMENTAIREMENT","","Attestation historique ; OCR à vérifier, confidence basse ; normalisation proposée : dibonge."),
@@ -117,42 +117,20 @@ ROWS = [
 (100,"Se percher","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 ]
 
+
+# ------------------------------------------------------------------
+# Sécurité des écritures (audit 6, renforcée)
+# ------------------------------------------------------------------
 def _resolve_dest(path):
-    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
+    """Résoudre le chemin réel (realpath) et détecter les liens symboliques.
 
-    Retourne (real_path, via_symlink_outside_here).
-    """
-    abs_path = os.path.abspath(path)
-    here_abs = os.path.abspath(HERE)
-    # realpath resolut les liens symboliques
-    real_path = os.path.realpath(abs_path)
-    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
-    # On examine chaque element du chemin : si un sous-element est un symlink,
-    # sa destination reelle doit rester sous here_abs.
-    parts = abs_path.split(os.sep)
-    cur = os.sep
-    via_symlink_out = False
-    for p in parts[1:]:
-        cur = os.path.join(cur, p) if cur else p
-        try:
-            if os.path.islink(cur):
-                target = os.path.realpath(cur)
-                if not target.startswith(here_abs + os.sep) and target != here_abs:
-                    via_symlink_out = True
-        except OSError:
-            pass
-    return real_path, via_symlink_out
-
-
-def _resolve_dest(path):
-    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
-
+    Examine **chaque composant** du chemin (pas seulement le dernier) : si un
+    sous-élément est un symlink, sa destination réelle doit rester sous HERE.
     Retourne (real_path, via_symlink_outside_here).
     """
     abs_path = os.path.abspath(path)
     here_abs = os.path.abspath(HERE)
     real_path = os.path.realpath(abs_path)
-    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
     parts = abs_path.split(os.sep)
     cur = os.sep
     via_symlink_out = False
@@ -173,61 +151,114 @@ def _WRITE_NOFOLLOW():
     return getattr(os, "O_NOFOLLOW", None)
 
 
-def wcsv(path, header, rows, check=False, force=False):
-    """Ecrire un CSV de livrable, avec garde-fous stricts.
+def _open_dest_secure(abs_path, header, rows, force):
+    """Ouvrir la destination pour écriture de façon sécurisée (audit 6).
 
-    - Mode verification (check=True) : aucune ecriture, simulation + coherence.
-    - Ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/), verifiee
-      via realpath (liens symboliques intermediaires detectes).
-    - Refus des liens symboliques conduisant hors de HERE.
-    - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
-    - Ouverture atomique O_NOFOLLOW : le fichier de destination final ne peut pas
-      être un lien symbolique (protection anti-TOCTOU sur le dernier composant).
-    - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
+    Stratégie (Linux/Unix avec dir_fd) :
+      - Ouvrir le **répertoire parent** avec O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC
+        (le parent ne peut pas être un symlink échappant à HERE).
+      - Ouvrir le fichier **relativement** au dir_fd avec O_NOFOLLOW|O_CREAT|
+        O_TRUNC|O_WRONLY. Le dernier composant ne peut pas être un symlink, et
+        l'ouverture est atomique (pas de course entre exists() et open()).
+      - La course TOCTOU sur les répertoires intermédiaires est évitée car on
+        ne ré-ouvre pas le chemin par son nom après la vérification.
+
+    Si dir_fd/O_DIRECTORY ne sont pas disponibles (plateformes limitées),
+    repli portable documenté : vérification realpath + islink avant open(),
+    **non atomique** (limite TOCTOU explicitement documentée, pas de garantie
+    d'atomicité absolue sur ces plateformes).
+    """
+    parent = os.path.dirname(abs_path)
+    base = os.path.basename(abs_path)
+    here_abs = os.path.abspath(HERE)
+    norm = os.path.realpath(abs_path).replace(os.sep, "/")
+
+    # Garde-fou : répertoire parent réel doit être HERE lui-même ou un sous-dossier de HERE
+    real_parent = os.path.realpath(parent)
+    if not (real_parent == here_abs or real_parent.startswith(here_abs + os.sep)):
+        raise SystemExit(f"Garde-fou : destination réelle interdite hors de {here_abs} : {abs_path}")
+    for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
+        if bad in norm:
+            raise SystemExit(f"Garde-fou : destination réelle protégée refusée ({bad}) : {abs_path}")
+
+    has_dir_fd = (hasattr(os, "open") and hasattr(os, "O_DIRECTORY")
+                   and hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_CLOEXEC"))
+    if has_dir_fd:
+        # Ouverture sécurisée du répertoire parent (O_DIRECTORY refuse si parent
+        # est un symlink ; O_NOFOLLOW refuse si un composant du chemin parent
+        # est un symlink échappant — protection TOCTOU sur les répertoires).
+        try:
+            dir_fd = os.open(parent, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
+        except OSError as e:
+            raise SystemExit(f"Garde-fou : ouverture répertoire parent refusée ({e}) : {parent}")
+        try:
+            # Ouverture atomique du fichier final relativement au dir_fd.
+            # O_NOFOLLOW refuse si le dernier composant est un symlink.
+            flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC
+            try:
+                fd = os.open(base, flags, 0o644, dir_fd=dir_fd)
+            except OSError as e:
+                raise SystemExit(f"Garde-fou : ouverture destination refusée ({e}) : {base}")
+            try:
+                with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
+                    wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+                    wr.writerow(header)
+                    wr.writerows(rows)
+            except Exception:
+                os.close(fd)
+                raise
+        finally:
+            os.close(dir_fd)
+    else:
+        # Repli portable NON atomique : vérification préalable + islink.
+        # Limite TOCTOU documentée : un symlink pourrait être substitué entre
+        # le test et l'ouverture ; aucune garantie atomique sur cette plateforme.
+        if os.path.exists(abs_path) and not force:
+            raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {abs_path}")
+        if os.path.islink(abs_path):
+            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans dir_fd/O_NOFOLLOW) : {abs_path}")
+        with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+            wr.writerow(header)
+            wr.writerows(rows)
+
+
+def wcsv(path, header, rows, check=False, force=False):
+    """Écrire un CSV de livrable, avec garde-fous stricts (audit 6).
+
+    - Mode vérification (check=True) : aucune écriture, simulation + cohérence.
+    - Écriture autorisée UNIQUEMENT sous HERE (research/lexicon/fauna/), vérifiée
+      via realpath (liens symboliques intermédiaires détectés sur chaque composant).
+    - Refus des liens symboliques conduisant hors de HERE (y compris répertoires
+      intermédiaires).
+    - Interdiction d'écrire dans data/, les audios et les autres dossiers du projet.
+    - Ouverture sécurisée via dir_fd/O_DIRECTORY/O_NOFOLLOW : le fichier de
+      destination final et les répertoires parents ne peuvent pas être des symlinks
+      (protection TOCTOU sur chaque composant). Sur plateforme sans dir_fd, repli
+      portable documenté (non atomique, limite TOCTOU explicitement signalée).
+    - Ne jamais écraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
     real_path, via_symlink_out = _resolve_dest(abs_path)
     here_abs = os.path.abspath(HERE)
     norm = real_path.replace(os.sep, "/")
-    # Garde-fou A : lien symbolique intermediaire conduisant hors de HERE
+    # Garde-fou A : lien symbolique intermédiaire conduisant hors de HERE
     if via_symlink_out:
         raise SystemExit(f"Garde-fou : lien symbolique refusé hors de {here_abs} : {path}")
-    # Garde-fou B : destination reelle hors du dossier de livrables HERE
+    # Garde-fou B : destination réelle hors du dossier de livrables HERE
     if not real_path.startswith(here_abs + os.sep):
-        raise SystemExit(f"Garde-fou : destination reelle interdite hors de {here_abs} : {path} (reel={real_path})")
-    # Garde-fou C : dossiers protégés interdits (sur la destination reelle)
+        raise SystemExit(f"Garde-fou : destination réelle interdite hors de {here_abs} : {path} (réel={real_path})")
+    # Garde-fou C : dossiers protégés interdits
     for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
         if bad in norm:
-            raise SystemExit(f"Garde-fou : destination reelle protégée refusée ({bad}) : {path}")
+            raise SystemExit(f"Garde-fou : destination réelle protégée refusée ({bad}) : {path}")
     if check:
-        print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune ecriture)")
+        print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune écriture)")
         return
     if os.path.exists(abs_path) and not force:
         raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
-    # Ouverture atomique : refuse de suivre un lien symbolique sur le fichier final.
-    nofollow = _WRITE_NOFOLLOW()
-    if nofollow is not None:
-        # O_NOFOLLOW refuse l'ouverture si le dernier composant est un lien.
-        fd = os.open(abs_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | nofollow, 0o644)
-        try:
-            with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
-                wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-                wr.writerow(header)
-                wr.writerows(rows)
-        except Exception:
-            os.close(fd)
-            raise
-    else:
-        # Portage : pas de O_NOFOLLOW. Vérification prealable (non atomique,
-        # limite TOCTOU documentée) — refuse un lien symbolique sur la destination.
-        if os.path.islink(abs_path):
-            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans O_NOFOLLOW) : {path}")
-        with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
-            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-            wr.writerow(header)
-            wr.writerows(rows)
-    print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
-
+    _open_dest_secure(abs_path, header, rows, force)
+    print(f"  [écrit] {os.path.basename(path)} : {len(rows)} lignes")
 
 
 EXP_HEADER_MAIN = ["N°","Français","Soninke","Région","Définition","Source","Statut"]

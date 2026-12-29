@@ -46,10 +46,10 @@ fichiers de travail neufs.
    - **Aucune source documentaire précise** (dictionnaire ou lexique citant explicitement la forme avec attestation ferme) ne justifiait le statut **ATTESTÉ DOCUMENTAIREMENT** pour ces entrées. Elles ont été **rétrogradées en CANDIDAT À VÉRIFIER** (LOT 1 : N°39 sinfare, N°44 muusine, N°49 makkaboore, N°83 nagaana, N°86 nagaani ; LOT 2 : N°1 moxaane, N°46 ñanto, N°55 ñantonsi, N°93 neenu ; LOT 3 : N°66 legano, N°77 kanpe, N°91 kanpi).
    - **Accents préexistants** (`senè`, `bènne`, `siyánŋè`, etc.) : provenance vérifiée (Halaoui 2002 ; CNRS transcription tonale ; Taine-Cheikh source régionale). **Conservés en l'état**, ni supprimés ni modifiés arbitrairement — ils sont des graphies documentées, non des marques tonales introduites par l'audit.
 
-6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée.
+6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5 → audit 6) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée, puis réexaminée en audit 6.
    - **Distinction stricte** : attestation documentaire externe (dictionnaire, CNRS, Girier, Faidherbe) ≠ validation linguistique du référent ≠ validation audio ≠ présence dans le lexique.
-   - **5 entrées rétrogradées en CANDIDAT À VÉRIFIER** car leur source était uniquement **validation référent / liste référent** (pas d'attestation documentaire externe) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
-   - **28 ATTESTÉ conservés** : tous justifiés par une **source documentaire réelle** (Dictionnaire soninké SIL/IPS ou Google Doc g–k, CNRS lexique, Girier lexique, Faidherbe 1887). Le détail des preuves est dans `ATTESTATIONS-EXAMEN.md`.
+   - **Audit 5 (historique, supersédé) :** 5 entrées rétrogradées (source = validation référent / liste référent) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
+   - **Audit 6 (état final) :** les 27 ATTESTÉ conservés par l'audit 5 ont été réexaminés à l'aune des critères renforcés : **référence bibliographique complète + page/numéro d'entrée/emplacement consultable + région/parler documenté**. Une référence vague (`Dictionnaire soninké (Google Doc), sections g–k`), une source `à vérifier`, une validation référent, ou une absence du lexique **ne constitue pas une attestation documentaire**. **27 entrées rétrogradées en CANDIDAT À VÉRIFIER** ; **1 seule entrée conserve ATTESTÉ DOCUMENTAIREMENT** : LOT 3 N°52 `Dibongué` (Faidherbe, *Langues sénégalaises*, 1887, p. 141, archive.org, domaine public, région Sénégal documentée). Détail dans `ATTESTATIONS-EXAMEN.md`.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -65,39 +65,31 @@ fichiers de travail neufs.
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **19** |
-| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **11** |
-| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **19** |
+| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **0** |
+| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **30** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **3** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **1** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **11** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **30** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **0** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **19** |
 | Notions non résolues (NON RÉSOLU) | **47** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.
+**Les comptes ci-dessus correspond exactement aux CSV `lot0X_*_100.csv` générés au commit audit 6 (b083227+).**
 
 ## 5. Distribution par bloc de notions
 
-- **Bovins (1–10) :** forte couverture (`sene`, `na-yaxare`, `gunbo`, `nallenme`, `yeere`, `benne`).
-  Vacants : bouvillon, bœuf castré (au Gajaaga), troupeau de bovins, agnelle, mouton castré.
-  `senè / sene` (bœuf castré) est une **variété régionale mauritanienne** (Halaoui 2002) — homonyme potentiel avec `sene` = bœuf ; non fondable sans validation.
-- **Ovins (11–20) :** couverture excellente (`jaaxe`, `jaxa-yaxare`, `jaaxandige`, `jaxallenme`). Vacants : agnelle,
-  mouton castré, troupeau de moutons, toison, bêlement ; `laine` non résolu (seulement bajjo = couverture en laine).
-- **Caprins (21–30) :** couverture excellente (`sugo`, `sugundige`, `sugullenme`, `sugu-yaxare`). Vacants : chevrette,
-  chèvre laitière, chèvre gestante, troupeau de chèvres, cornes de chèvre, lait de chèvre, chevreau nouveau-né.
-- **Équidés (31–40) :** couverture excellente (`si`, `si-yaxare`, `si-yugo`, `sillenme`, `fare`, `sinfare`, `fari xoore`).
-  Vacants : pouliche, ânesse, ânon ; `mule` en candidat.
-- **Petits animaux (41–50) :** `wulle` (chien), `muusine` (chat), `boore` (pigeon), `jaajinboore` (tourterelle).
-  Vacants : chienne, chiot, chatte, chaton, lapin domestique, **cobaye** (0 hit).
-- **Volailles (51–60) :** `ganma` (coq), `selinŋe` (poule), `wandalle` (canard). Vacants : poussin, poule pondeuse,
-  poule couveuse, caneton, **oie**, **dindon** (0 hit).
-- **Reproduction/morphologie (61–70) :** `bangaye` (naissance), `kati` (gestation, polysémie), `faatiye` (mort).
-  Vacants : accouplement, fécondation, allaitement (sugu = téter, à confirmer), sevrage, mue, croissance animale.
-- **Alimentation/abris (71–82) :** `burutolle` (pâturage), `fuura` (mangeoire), `dukku` (poulailler), `galle` (enclos).
-  Vacants : fourrage, foin, herbe fraîche, son de céréales, aliment pour animaux, abreuvoir, étable, bergerie.
-- **Pratiques d'élevage (83–90) :** `nagaana` (berger), `xamu` (traire), `nagaani` (paître/garder). Vacants : éleveur,
-  nourrir les animaux ; `bori` (attacher) et `saare` (mise bas) sont des glossaire-level — à confirmer au Gajaaga.
-- **Parties/pathologies (91–100) :** `ta` (patte), `kopobe` (sabot), `ñuuñu` (museau), `qoqqe` (queue), `jigijikke` (crinière),
-  `benne` (corne), `konbe` (mamelle). Vacants : peau animale, maladie animale, parasite animal.
+- **Bovins (1–10):** `sene` (Bœuf, corpus); `na-yaxare` (Vache, corpus); `gunbo` (Taureau, candidat); `nallenme` (Veau, corpus); `yeere` (Génisse, corpus); `sanburi` (Zébu, candidat); `senè / sene` (Bœuf castré, variété régionale); `benne` (Cornes, corpus)
+- **Ovins (11–20):** `jaaxe` (Mouton, corpus); `jaxa-yaxare` (Brebis, corpus); `jaaxandige` (Bélier, corpus); `jaxallenme` (Agneau, corpus)
+- **Caprins (21–30):** `sugo` (Chèvre, corpus); `sugundige` (Bouc, corpus); `sugullenme` (Chevreau, corpus)
+- **Équidés (31–40):** `si` (Cheval, corpus); `si-yaxare` (Jument, corpus); `si-yugo` (Étalon, corpus); `sillenme` (Poulain, corpus); `fare` (Âne, corpus); `sinfare` (Mulet, candidat); `fari xoore` (Mule, candidat)
+- **Petits animaux (41–50):** `wulle` (Chien, candidat); `muusine` (Chat, candidat); `boore` (Pigeon domestique, candidat); `jaajinboore` (Tourterelle domestique, candidat)
+- **Volailles (51–60):** `ganma` (Coq, candidat); `selinŋe` (Poule, candidat); `wandalle` (Canard, candidat); `xaxara` (Cane, candidat)
+- **Reproduction/morphologie (61–70):** `bangaye` (Naissance animale, candidat); `saare` (Mise bas, à confirmer); `kati` (Gestation, candidat); `kawandi` (Accouplement, candidat); `sugu` (Allaitement, à confirmer); `faatiye` (Mort d'un animal, candidat)
+- **Alimentation/abris (71–82):** `burutolle` (Pâturage, candidat); `fuura` (Mangeoire, candidat); `dukku` (Poulailler, candidat); `galle` (Enclos, candidat)
+- **Pratiques d'élevage (83–90):** `nagaana` (Berger, candidat); `xamu` (Traire, candidat); `nagaani` (Faire paître, candidat); `minindi` (Abreuver, candidat); `bori` (Attacher un animal, à confirmer); `nagaani` (Garder un troupeau, candidat)
+- **Parties/pathologies (91–100):** `ta` (Patte, corpus); `kopobe` (Sabot, candidat); `ñuuñu` (Museau, candidat); `qoqqe` (Queue, candidat); `jigijikke` (Crinière, candidat); `benne` (Corne, corpus); `konbe` (Mamelle, candidat)
+
+*Les statuts indiqués entre parenthèses sont ceux des CSV `lot0X_*_100.csv` courants (audit 6).*
 
 ## 6. Sources utilisées
 

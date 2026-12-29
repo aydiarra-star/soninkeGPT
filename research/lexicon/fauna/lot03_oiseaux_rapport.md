@@ -42,10 +42,10 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
    - **Aucune source documentaire précise** (dictionnaire ou lexique citant explicitement la forme avec attestation ferme) ne justifiait le statut **ATTESTÉ DOCUMENTAIREMENT** pour ces entrées. Elles ont été **rétrogradées en CANDIDAT À VÉRIFIER** (LOT 1 : N°39 sinfare, N°44 muusine, N°49 makkaboore, N°83 nagaana, N°86 nagaani ; LOT 2 : N°1 moxaane, N°46 ñanto, N°55 ñantonsi, N°93 neenu ; LOT 3 : N°66 legano, N°77 kanpe, N°91 kanpi).
    - **Accents préexistants** (`senè`, `bènne`, `siyánŋè`, etc.) : provenance vérifiée (Halaoui 2002 ; CNRS transcription tonale ; Taine-Cheikh source régionale). **Conservés en l'état**, ni supprimés ni modifiés arbitrairement — ils sont des graphies documentées, non des marques tonales introduites par l'audit.
 
-6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée.
+6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5 → audit 6) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée, puis réexaminée en audit 6.
    - **Distinction stricte** : attestation documentaire externe (dictionnaire, CNRS, Girier, Faidherbe) ≠ validation linguistique du référent ≠ validation audio ≠ présence dans le lexique.
-   - **5 entrées rétrogradées en CANDIDAT À VÉRIFIER** car leur source était uniquement **validation référent / liste référent** (pas d'attestation documentaire externe) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
-   - **28 ATTESTÉ conservés** : tous justifiés par une **source documentaire réelle** (Dictionnaire soninké SIL/IPS ou Google Doc g–k, CNRS lexique, Girier lexique, Faidherbe 1887). Le détail des preuves est dans `ATTESTATIONS-EXAMEN.md`.
+   - **Audit 5 (historique, supersédé) :** 5 entrées rétrogradées (source = validation référent / liste référent) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
+   - **Audit 6 (état final) :** les 27 ATTESTÉ conservés par l'audit 5 ont été réexaminés à l'aune des critères renforcés : **référence bibliographique complète + page/numéro d'entrée/emplacement consultable + région/parler documenté**. Une référence vague (`Dictionnaire soninké (Google Doc), sections g–k`), une source `à vérifier`, une validation référent, ou une absence du lexique **ne constitue pas une attestation documentaire**. **27 entrées rétrogradées en CANDIDAT À VÉRIFIER** ; **1 seule entrée conserve ATTESTÉ DOCUMENTAIREMENT** : LOT 3 N°52 `Dibongué` (Faidherbe, *Langues sénégalaises*, 1887, p. 141, archive.org, domaine public, région Sénégal documentée). Détail dans `ATTESTATIONS-EXAMEN.md`.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -61,44 +61,28 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **4** |
-| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
-| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **27** |
+| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **1** |
+| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **38** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **1** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **0** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **16** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **1** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **5** |
 | Notions non résolues (NON RÉSOLU) | **56** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.
-
-**Note sur VARIANTE RÉGIONALE = 0 :** aucune forme identifiée ne porte une provenance régionale
-(Mali/Mauritanie/Gambie) clairement distincte du Gajaaga/Bakel. Les formes « non précisé » sont marquées
-comme telles et ne sont pas présentées comme Gajaaga sans preuve.
+**Les comptes ci-dessus correspond exactement aux CSV `lot0X_*_100.csv` générés au commit audit 6 (b083227+).**
 
 ## 5. Distribution par bloc de notions
 
-- **A. Oiseaux domestiques (1–15) :** `selinŋe` (poule/poulet), `ganma` (coq, attestée), `kengele` (pintade, attestée),
-  `Wandalle` (canard, attestée), `boore` (tourterelle/pigeon), `baxubaxu` (pigeon).
-  Vacants : poussin, poule pondeuse/couveuse, pintadeau, caneton, oie, oison, dindon, dinde.
-- **B. Oiseaux sauvages terrestres (16–30) :** `jaxanŋoña` (caille, attestée), `jaxaŋooñe` (outarde, attestée),
-  `Kanjanbare` (calao, corpus), `firige` (autruche, candidat).
-  Polysémie rapace : `karadige`/`janba` (vautour/épervier/martin-pêcheur, candidat).
-  Vacants : perdrix, faisan, francolin, coucou, huppe fasciée, guêpier, rollier, aigle pêcheur.
-- **C. Rapaces (31–45) :** `gope` (aigle, attestée), `karadige` (vautour, attestée), `gurugute` (hibou, attestée).
-  Vacants : buse, vautour charognard, milan, balbuzard, chouette, effraie, busard, faucon crécerelle, rapace nocturne.
-- **D. Oiseaux aquatiques/migrateurs (46–60) :** `jitooregume` (héron, attestée), `jenjerinxulle` (aigrette, attestée),
-  `jinme` (cigogne, attestée), `xumaare` (grue), `saaxulle` (flamant), `sanbatunnane` (canard sauvage), `Dibongué`
-  (pélican — attestation historique Faidherbe 1887).
-  Vacants : petite aigrette, cormoran, sarcelle, bécasse, bécassine, chevalier, avocette, ibis.
-- **E. Petits oiseaux/chanteurs (61–75) :** `firifiraane` (hirondelle/martinet), `borondonyelinŋe` (martinet),
-  `ciloone` (bergeronnette), `legano` (tisserin, candidat), `Xaaxe` (corbeau — identification incertaine).
-  Vacants : moineau, veuve dominicaine, chardonneret, serin, bulbul, souimanga, rouge-gorge, rossignol, alouette.
-- **F. Anatomie (76–90) :** `yìntê` (plume, corpus), `kanpe` (aile, candidat), `tâ` (patte, corpus), `qoqqe` (queue),
-  `Soome` (bec, polysémie), `jonbo` (crête, polysémie), `yelle` (œuf, à confirmer), `sonka` (nid).
-  Vacants : serre, griffe, aile déployée, plumage (faux positif écarté), coquille d'œuf (faux positif écarté), nidification.
-- **G. Comportements (91–100) :** `kanpi` (voler, candidat), `suge` (chanter, attestée), `xaru` (crier),
-  `sopi` (picorer, polysémie), `xeefu` (couver).
-  Vacants : pépier, croasser, éclore, migrer, se percher.
+- **Oiseaux domestiques (1–15):** `selinŋe` (Poule, candidat); `ganma` (Coq, candidat); `selinŋe` (Poulet, candidat); `kengele` (Pintade, candidat); `Wandalle` (Canard, candidat); `xaxara` (Cane, candidat)
+- **Oiseaux sauvages terrestres (16–30):** `jaxanŋoña` (Caille, candidat); `boore` (Tourterelle, candidat); `baxubaxu` (Pigeon domestique, candidat); `jaxaŋooñe` (Outarde, candidat); `firige` (Autruche, candidat); `Kanjanbare` (Calao, corpus); `karadige` (Martin-pêcheur, candidat)
+- **Rapaces (31–45):** `gope` (Aigle, candidat); `goppe` (Faucon, candidat); `karadige` (Épervier, candidat); `karadige` (Vautour, candidat); `gurugute` (Hibou, candidat)
+- **Oiseaux aquatiques/migrateurs (46–60):** `jitooregume` (Héron, candidat); `jenjerinxulle` (Grande aigrette, candidat); `jinme` (Cigogne, candidat); `xumaare` (Grue, candidat); `saaxulle` (Flamant rose, candidat); `Dibongué` (Pélican, attésté); `sanbatunnane` (Canard sauvage, candidat)
+- **Petits oiseaux/chanteurs (61–75):** `firifiraane` (Hirondelle, candidat); `borondonyelinŋe` (Martinet, candidat); `ciloone` (Bergeronnette, candidat); `legano` (Tisserin, candidat); `Xaaxe` (Corbeau, corpus)
+- **Anatomie (76–90):** `yìntê` (Plume, corpus); `kanpe` (Aile, candidat); `Soome` (Bec, candidat); `tâ` (Patte, corpus); `qoqqe` (Queue, candidat); `jonbo` (Crête, candidat); `Singe` (Barbe (ornement), candidat); `yelle` (Œuf, à confirmer); `sonka` (Nid, candidat)
+- **Comportements (91–100):** `kanpi` (Voler (pour un oiseau), candidat); `suge` (Chanter, candidat); `xaru` (Crier (cri d'oiseau), candidat); `sopi` (Picorer, candidat); `xeefu` (Couver, candidat)
+
+*Les statuts indiqués entre parenthèses sont ceux des CSV `lot0X_*_100.csv` courants (audit 6).*
 
 ## 6. Sources utilisées
 
