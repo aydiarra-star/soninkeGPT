@@ -48,7 +48,7 @@ jobs:
           q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
           assert len(q)==800, f"800 lignes attendues, trouvé {len(q)}"
           assert len({key(r["soninke"]) for r in q})==800, "Formes dupliquées"
-          assert sum(r["validation_status"]=="valide_par_referent" for r in q)==300
+          assert sum(r["validation_status"] in {"valide_par_referent","valide_par_referent_linguistique"} for r in q)==300
           assert sum(r["validation_status"]=="audio_generation_authorized_lexical_review_pending" for r in q)==500
           mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
           indexed={key(x.get("text","")):x for x in mem.get("audio",[])}
@@ -130,6 +130,7 @@ jobs:
 
       - name: Sauvegarder le lot généré dans la branche pour permettre la reprise
         run: |
+          rm -f audio/generated/reference.wav
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           find audio/generated -maxdepth 1 -type f -name '*.wav' ! -name 'reference.wav' -print0 | xargs -0 -r git add --
@@ -143,6 +144,7 @@ jobs:
           fi
 
       - name: Préparer le paquet d'écoute cumulatif
+        id: bundle
         run: |
           python - <<'PY'
           import csv, json, shutil, unicodedata
@@ -175,6 +177,8 @@ jobs:
               "Tous les clones générés restent non validés en prononciation jusqu'à écoute et confirmation explicites.\n"
               "Aucun audio n'est fusionné automatiquement dans main.\n",encoding="utf-8")
           print(f"Paquet cumulatif: {copied}/800 audios WAV.")
+          with open(__import__("os").environ["GITHUB_OUTPUT"],"a",encoding="utf-8") as handle:
+              handle.write("complete=" + ("true" if copied==800 else "false") + "\\n")
           if copied==800:
               print("LOT28_COMPLETE=1")
           PY
@@ -182,13 +186,13 @@ jobs:
       - name: Publier le paquet d'écoute
         uses: actions/upload-artifact@v4
         with:
-          name: soninkegpt-lot28-progress-${{ github.run_number }}
+          name: soninkegpt-lot28-progress-${{ github.run_id }}-${{ github.run_attempt }}
           path: review-bundle/
           if-no-files-found: error
           retention-days: 30
 
       - name: Proposer les audios en PR sans fusion automatique
-        if: success()
+        if: steps.bundle.outputs.complete == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
