@@ -1,0 +1,128 @@
+name: Préparer les audios générés à écouter
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - ".github/workflows/package-unvalidated-generated-audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout branche de récupération
+        uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-resumable-2026-12-29
+          lfs: true
+
+      - name: Construire le paquet des WAV non validés ou sans référence
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import csv, json, shutil, wave
+          from pathlib import Path
+
+          root = Path(".")
+          memory = json.loads((root / "data/voice-memory.json").read_text(encoding="utf-8"))
+          by_url = {}
+          for item in memory.get("audio", []):
+              url = item.get("url")
+              if isinstance(url, str) and url.startswith("audio/generated/"):
+                  by_url.setdefault(url, []).append(item)
+
+          source_files = sorted((root / "audio/generated").glob("*.wav"))
+          out = root / "review-audio"
+          audio_out = out / "audio/generated"
+          audio_out.mkdir(parents=True, exist_ok=True)
+          rows = []
+          copied = 0
+          validated_skipped = 0
+
+          for src in source_files:
+              rel = src.as_posix()
+              entries = by_url.get(rel, [])
+              if entries and all(item.get("kind") == "voice_clone_validated" for item in entries):
+                  validated_skipped += 1
+                  continue
+
+              shutil.copy2(src, audio_out / src.name)
+              copied += 1
+
+              if not entries:
+                  rows.append({
+                      "fichier": src.name, "soninke": "", "francais": "",
+                      "statut": "sans_reference_manifest", "source": "",
+                      "type": "à identifier / écouter"
+                  })
+                  continue
+
+              for item in entries:
+                  kind = item.get("kind", "")
+                  status = "à écouter — clone non validé" if kind == "voice_clone_unreviewed" else "à identifier / écouter"
+                  rows.append({
+                      "fichier": src.name,
+                      "soninke": item.get("text", ""),
+                      "francais": item.get("francais", ""),
+                      "statut": status,
+                      "source": item.get("generation_queue", item.get("source", "")),
+                      "type": kind
+                  })
+
+          csv_path = out / "index-audios-a-ecouter.csv"
+          with csv_path.open("w", encoding="utf-8-sig", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=["fichier","soninke","francais","statut","source","type"])
+              writer.writeheader()
+              writer.writerows(rows)
+
+          shutil.copy2(root / "data/voice-memory.json", out / "voice-memory-reference.json")
+          queue = root / "data/source/audio-lot-28-queue.csv"
+          if queue.exists():
+              shutil.copy2(queue, out / queue.name)
+
+          wav_ok = 0
+          wav_bad = []
+          for p in audio_out.glob("*.wav"):
+              try:
+                  with wave.open(str(p), "rb") as w:
+                      ok = w.getnframes() > 0 and w.getframerate() > 0 and w.getcomptype() == "NONE" and bool(w.readframes(w.getnframes()))
+                  if ok:
+                      wav_ok += 1
+                  else:
+                      wav_bad.append(p.name)
+              except Exception:
+                  wav_bad.append(p.name)
+
+          readme = (
+              "SONINKEGPT — AUDIOS GÉNÉRÉS À ÉCOUTER\n"
+              f"WAV inclus : {copied}\n"
+              f"WAV valides techniquement au contrôle WAV : {wav_ok}\n"
+              f"WAV à contrôler techniquement : {len(wav_bad)}\n"
+              f"WAV déjà marqués voice_clone_validated exclus : {validated_skipped}\n\n"
+              "Aucun fichier de ce paquet n'est considéré comme validé par cette exportation. "
+              "Les 200 clones du lot 28 restent à écouter. Les fichiers sans référence dans "
+              "le manifeste sont inclus séparément avec le statut « à identifier / écouter ».\n"
+              "Aucune fusion dans main n'est effectuée.\n"
+              "L'index CSV associe chaque fichier à sa forme soninké et à sa traduction lorsque disponibles.\n"
+          )
+          (out / "LISEZ-MOI.txt").write_text(readme, encoding="utf-8")
+          print(f"WAV copiés: {copied}; validés antérieurs exclus: {validated_skipped}; références CSV: {len(rows)}")
+          if copied != 301:
+              raise SystemExit(f"Comptage inattendu : 301 WAV non validés/sans référence attendus, {copied} trouvés.")
+          if len(wav_bad):
+              print("WAV à contrôler techniquement:", wav_bad)
+          PY
+
+      - name: Publier le ZIP d'écoute
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-audios-generes-a-ecouter
+          path: review-audio/
+          if-no-files-found: error
+          retention-days: 90
