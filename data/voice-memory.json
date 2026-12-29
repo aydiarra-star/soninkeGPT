@@ -60424,6 +60424,1797 @@
       "generation_queue": "data/source/audio-lot-28-queue.csv"
     },
     {
+      "text": "Sassé yite",
+      "source": "Attestation directe du référent · ETHNO-011",
+      "francais": "arbre épineux",
+      "url": "audio/generated/1602513ad36418ffd0824550.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "ragandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "allumer",
+      "url": "audio/generated/4154f9d1d0cdd994425f58f5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxindinnoqu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "autel",
+      "url": "audio/generated/56e8f1e90300dc4c1d2c9a06.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safandaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "écrivain",
+      "url": "audio/generated/6c2429d70d5f4034e7804615.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxindaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "sacrificateur",
+      "url": "audio/generated/9a0c165f12a3cc7443b6b464.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rabatasi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "pleine lune: le 14ième ou 15ième jour après la nouvelle lune",
+      "url": "audio/generated/1176d4210b7b5e54f213bf05.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rabatu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "suivre, respecter",
+      "url": "audio/generated/077eb9f6f663c146a9f04dd1.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rakuto",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "destin",
+      "url": "audio/generated/d9d9a5c03589a8d1d50bee54.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rakutu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "bénir, juger, récompenser",
+      "url": "audio/generated/90745c945f5201828e580265.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "ramuuru",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "demander, souhaiter, vouloir",
+      "url": "audio/generated/cc5651d8c62c751fc02d1364.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rasaga",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "se repentir",
+      "url": "audio/generated/7a38e188010956ed53a77cce.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "raxe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "lieu, endroit",
+      "url": "audio/generated/0148ef34e4b1e04021c42ca0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "reese",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "raisin",
+      "url": "audio/generated/a7e4962f7840041e875590a6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "regaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "danseur / danseuse",
+      "url": "audio/generated/0a656a2cfea8b411beb9f0f5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "renga",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "utérus",
+      "url": "audio/generated/4e6ebeabd2642381b7fdc62d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "renme",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "enfant / fruit",
+      "url": "audio/generated/87cfc4fcd16851f4305a91a7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "renxotte",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mot",
+      "url": "audio/generated/49f441fdafcd318406e4b0c5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "renmu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "avoir des fruits",
+      "url": "audio/generated/86b09e17e5ce7e471c87bf25.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "renyaxare",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "fille",
+      "url": "audio/generated/22a1b75cf819c9e8f070c056.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "riiba",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "objet détourné",
+      "url": "audio/generated/ac1beee5266371fe98df3c8f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "ro",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "entrer / arriver / mettre dedans",
+      "url": "audio/generated/7ef9ec0cf2c4facafddd03ab.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "rorexe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "raison, motif",
+      "url": "audio/generated/5bb3182c5eef62a098d055dd.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "roxonde",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être désobéissant, être humilié",
+      "url": "audio/generated/ed68540b8a0da2fdfc05967d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "runmaani",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "grenade",
+      "url": "audio/generated/57be31df960e834dfe70db0a.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "merci, réponse au bisimilla",
+      "url": "audio/generated/4cf6829aa93728e8f3c97df9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaba",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "nom de mois",
+      "url": "audio/generated/677d46285484aed37873b773.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saabali",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "moringa",
+      "url": "audio/generated/af050d45c972f9a168da065e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saabara",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "marmite",
+      "url": "audio/generated/7ab4312a263294bc2c7bf435.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saabudunsere",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "individu querelleur, irrascible",
+      "url": "audio/generated/454323dfeb0de87f2e78eb48.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saabune",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "savon",
+      "url": "audio/generated/29e28b2396cf80e5916f44f3.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saada",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "répartir en différents tas / tas, part, lot",
+      "url": "audio/generated/55e7127f4ea6ba42cc6f7f1b.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saado",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "avant que, avant de, au lieu de",
+      "url": "audio/generated/787d852092d06d2ebce861d4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "supporter (quelqu'un)",
+      "url": "audio/generated/96de255a64ac714a322e9c17.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafari",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "voyager",
+      "url": "audio/generated/1b1d4db3b42928e8c77ed2b5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "houe à semer, outil à creuser",
+      "url": "audio/generated/11d02ac641aee6af19e875e6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être lépreux",
+      "url": "audio/generated/f72ce46dc17230842e5393d9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafinte",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "la lèpre, un(e) lépreux(euse)",
+      "url": "audio/generated/603fd8af0eeed466fe1edc20.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saafo",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "crinière",
+      "url": "audio/generated/3eeb42515dae286dbec2afa7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaga",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "rendre, ramener, remplacer",
+      "url": "audio/generated/7bc052d44f5f6312e7b70fa9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saagande",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "retourné",
+      "url": "audio/generated/3d40a75bdf81cd642fe4846b.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saagandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire retourner / marier la femme d'un frère décédé",
+      "url": "audio/generated/da2f17e5ea51140aac231dc7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saagira",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "entretenir, prendre soin de",
+      "url": "audio/generated/b4acac6eb8f4a8f0302d2df8.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saago",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être courageux, brave, sûr de soi, oser",
+      "url": "audio/generated/6a39252b78bf25cfc8c192d4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaheli",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "nord",
+      "url": "audio/generated/2721364a0c4d2f000bc577ef.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saahi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être courageux pour faire quelque chose",
+      "url": "audio/generated/b1b3029a1b90a349fa0bc952.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saahintaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "courage",
+      "url": "audio/generated/d5cbe4d09e2694307213c791.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saahu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "courage, détermination",
+      "url": "audio/generated/28bed9976a2eea1ef7b5324c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaka",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "brave",
+      "url": "audio/generated/207d51a268bcbc88ca81892f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saake",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "brave, courageux",
+      "url": "audio/generated/7ebac090e6f3eba08ecba71e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saako",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être courageux",
+      "url": "audio/generated/8855ba23c9b52edfc53b4d8f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaku",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "brave (être), être digne",
+      "url": "audio/generated/46ea00520c7f17fd7daaecef.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saale",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "finir de fructifier",
+      "url": "audio/generated/5748c3c1134854d99fc8c921.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saalunfune",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "singe rouge",
+      "url": "audio/generated/554b9794672404dd20ad2673.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saama",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "devancer, précéder",
+      "url": "audio/generated/1b462466654cf8d36cd3e811.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saamaaba",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "serpent mythique, python",
+      "url": "audio/generated/e189e283498e95b39d6bdaad.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Saami",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "Sem",
+      "url": "audio/generated/9510b23eedbcc6f349cce28f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "pareil, même chose",
+      "url": "audio/generated/4ffc2aa4a75f9b007991f6d0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saanaji",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "pleurer (terme poli)",
+      "url": "audio/generated/d524e43e488d302695e4b09c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saarana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "parent (père ou mère)",
+      "url": "audio/generated/74002bacde9fb4c3209631ea.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saranbaane",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "frère ou soeur de même père ou même mère",
+      "url": "audio/generated/984c8b42d3756ccb9dd3ec35.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saareka",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "utérus",
+      "url": "audio/generated/8eb15e5529786d4c324ee409.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saareye",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "naissance",
+      "url": "audio/generated/95a39b8a732844cb1fbe19c3.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saarido",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "naître de (X) / captif de case, esclave domestique",
+      "url": "audio/generated/f9ddd9187f2da40cf1238206.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaro",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "ancien cimetière",
+      "url": "audio/generated/fb7d526d4d669dab5738e261.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saasa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "maintenant",
+      "url": "audio/generated/66d232b611224b285ceeea5e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saase",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Girier — lexique · RES-0014",
+      "francais": "épine",
+      "url": "audio/generated/21c7cfbfb250a7ced7b3304d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saasi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mousseline, soie, tissu léger",
+      "url": "audio/generated/5edc75f8438c4ede431f33e7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saata",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "planifier",
+      "url": "audio/generated/cf9a798b3e1e0296a4d45910.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saate",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "cause du décès",
+      "url": "audio/generated/feaede1c4d6fc6fcd10d51c0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaxulle",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "flamant",
+      "url": "audio/generated/2514a741bc1e51c45fa9d680.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saayi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être décomposé, pourri, fondu",
+      "url": "audio/generated/166cd44b5a1c3fbd1e8fb90e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabaabu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "cause, raison, force spirituelle / causer",
+      "url": "audio/generated/8579209591a6fb44cd2e1684.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabari",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "attendre, avoir patienter",
+      "url": "audio/generated/1a786e108f0b13aae415f1f9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabarindi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "calmer, conseiller quelqu'un",
+      "url": "audio/generated/a4006c36f57b6996e5fab566.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabarintaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "sagesse",
+      "url": "audio/generated/1f6ff8a35475b15e0706ebb4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabati",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être sérieux, stable, réussi, sûr",
+      "url": "audio/generated/78a2f84ef575ae1329109120.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabatinbali",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "aventurier",
+      "url": "audio/generated/90cf889315fe244213e09051.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabatindi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "établir",
+      "url": "audio/generated/b14756a42addbb049f8b86f0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabatinte",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "sérieux, stable, sur",
+      "url": "audio/generated/1750b5f6213b7697abea2f96.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sabuda",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "car, parce que (conjonction de coordination)",
+      "url": "audio/generated/1a5b521202dd54a69c4e6e23.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "charité, aumône, sacrifice",
+      "url": "audio/generated/7326b4b9cab4bb467faf30d0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "celui qui offre",
+      "url": "audio/generated/beb1bd730d3bcff2a09948e2.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "sacrifier, donner en aumône",
+      "url": "audio/generated/aec52afdf2f6e3926d4ccf5d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sadaxindi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire un sacrifice, donner de l'aumône",
+      "url": "audio/generated/3ef8d156079de2f473223d91.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "écrire",
+      "url": "audio/generated/aa77f4c75cfb52deb9382433.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safante",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "écrit, chose écrite",
+      "url": "audio/generated/e004deddf6e690aeadf11e53.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être écrit(e)",
+      "url": "audio/generated/8b3369944dd2a3fab39e32d1.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safaare",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "médicament, remède",
+      "url": "audio/generated/d8957fd4ba8ff4d50c8fc87e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safaye",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "gris-gris de verset coranique, amulette",
+      "url": "audio/generated/b96e30e48beb01b0cbf8fbb5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "safurulayi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "exclamation de tort: je me suis trompé",
+      "url": "audio/generated/4cae987b181030181d4f5db5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagaade",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "hache",
+      "url": "audio/generated/7504a496a74e2d566dcfd284.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagalanme",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25 | Source lexicale — à vérifier · RES-0234",
+      "francais": "porc-épic",
+      "url": "audio/generated/4ffb0ed019f1c528edf9f02d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagalle",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "impôt, taxe",
+      "url": "audio/generated/10ed075e489a454dce6dcb1b.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagande",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "défrichage",
+      "url": "audio/generated/fbd6ee153ab8e3e8f929f652.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "défricher",
+      "url": "audio/generated/06a358bc7b646534a0462026.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagaɲanŋe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mollet des pattes de l'éléphant",
+      "url": "audio/generated/2ca4d51ea8b8d15fde2da992.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sagiifa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "bordeur",
+      "url": "audio/generated/4ebc4fe8ee10ca37756cd6af.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sago",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "désir, souhait, choix",
+      "url": "audio/generated/a07ce972a6f7c3821cec9ec8.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sahaba",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "meilleure solution, succès, amélioration, raison, coïncidence",
+      "url": "audio/generated/b584b6ca75bc2c86f27c105e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sahabantaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "fidélité",
+      "url": "audio/generated/3866c2e2356bb20bc464cb4c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sahante",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "fidèle, juste",
+      "url": "audio/generated/4e9afc42cb959778512f9418.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sahe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "moringa",
+      "url": "audio/generated/9b2fa237b33f42b70aab470f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sakke",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "sculpteur, menuisier, artisan",
+      "url": "audio/generated/48ad5f818f06bba6c2fdf01b.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sala",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "pirogue à voile",
+      "url": "audio/generated/d3cb0b473dc5daeacd5b4bf5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salali",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "parole rituelle, formule magique",
+      "url": "audio/generated/cf6ebe430b46910b1aecafc9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salanqu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "rincer",
+      "url": "audio/generated/e189ed4e9f96c590eeef209f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salaqe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "glissant, gluant, visqueux",
+      "url": "audio/generated/9988a28a318908d074f3dea0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salati",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "salade",
+      "url": "audio/generated/e7a228e3178db6ba7d58e5bf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salaxo",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être lisse, visqueux, glissant",
+      "url": "audio/generated/f2e59aa02c8f4c149f9f153e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salaxondi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire lisse, raboter",
+      "url": "audio/generated/0008332b9613a635e195685a.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salle",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "prière / fête, cérémonie",
+      "url": "audio/generated/16dda1bdc995a95cf9231d00.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;valide_par_referent",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salli",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "prier / célébrer",
+      "url": "audio/generated/8150f80ee4b9c6f90a72a621.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sallinbeelo",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "jarre pour faire les ablutions avant la prière",
+      "url": "audio/generated/eadb02314087ed43e925b902.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sallindi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "circoncire / diriger la prière",
+      "url": "audio/generated/36873a1c40663c000d3721ba.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sallumaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mendiant",
+      "url": "audio/generated/a862308b8671d688d5a0be7c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sallume",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mendier, demander l'aumône",
+      "url": "audio/generated/5c00144be2c50e4ba98fece0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saluma",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "champ des cadets",
+      "url": "audio/generated/1fc6adb3436bf30b0ac4b63c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sama",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "paître",
+      "url": "audio/generated/4ae0b8d730c641ee770936a4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samaama",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "paludisme / fin de l'hivernage",
+      "url": "audio/generated/636f3e87845a16ac59b0df11.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samaari",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "manger",
+      "url": "audio/generated/9f5a0da070ba1664f68b7abd.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samande",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "pâture des troupeaux sur les champs après les récoltes",
+      "url": "audio/generated/8933cf743f40d95d76c2a6dd.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire paître",
+      "url": "audio/generated/1ff166914736cc3179975755.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samaqe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "serpent",
+      "url": "audio/generated/e1bbc205b696413eaa0c7505.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samari",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "se restaurer",
+      "url": "audio/generated/b74905c46812ee1494a535cf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samaxata",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "violent, grossier",
+      "url": "audio/generated/6f98f1a9778618d9c2295a70.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "same",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "lit, couchette",
+      "url": "audio/generated/0967115f2813a3541eaef77d.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "se tromper, s'égarer",
+      "url": "audio/generated/4ff862ef606408fe969c18d1.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samuntaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "ignorance",
+      "url": "audio/generated/865e3c37b433f413799338e3.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samundi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire tromper",
+      "url": "audio/generated/0b7d3ca016e0f3d2bd8d59bd.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "les restes qui collent dans la marmite",
+      "url": "audio/generated/7b50943dab3f7f92f4120ca9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbalaqe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "père de l'arrière-grand-père",
+      "url": "audio/generated/4d0ea8d781ec0670ffc1a47f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbameraana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "araignée",
+      "url": "audio/generated/7e39f234a5e5ab6c5afb190e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbameranjala",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "toile d'araignée",
+      "url": "audio/generated/e01b386d7a4b609ff683f1e7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbanjiibone",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "ombrette",
+      "url": "audio/generated/fbdeb409911e292d4ff44e20.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbatunnane",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "variété de canard sauvage plongeon",
+      "url": "audio/generated/657e5136bccd0ea97e5a8e59.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbaxa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "civière mortuaire",
+      "url": "audio/generated/3e11b91da39228a875721a08.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanbe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "variété d'arbre assez dur dont l'écorce sert à faire des cordes",
+      "url": "audio/generated/ab10a00ec5ca1a6a9a3c9b98.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanburi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "zébu de couleur pie noir, assez méchant",
+      "url": "audio/generated/419cc4e32542ce71b5bdcf87.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanda",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "mode, époque",
+      "url": "audio/generated/cfb0684ac6e310b7e0b16c0c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "groupe, rangée, génération, bande armée, troupeau (de chameau)",
+      "url": "audio/generated/0b287bc211c65221a3ba83f2.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "crépir / s'attraper, s'accrocher à la lutte / embrasser",
+      "url": "audio/generated/46f843559b7015efb3cc6f83.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapindaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "crépissure",
+      "url": "audio/generated/165a2b9ea881bca2f423c8f9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapinde",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "crépissage",
+      "url": "audio/generated/c05b5e98526a5c1f36a57d94.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapindi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "faire crépir / avoir des enfants à intervalles rapprochés",
+      "url": "audio/generated/51c8f92f24a9bd54399cf6cf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sapinroxe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "un individu sans valeur",
+      "url": "audio/generated/a3a5e33c7acc0fddde1b9889.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saqalenmaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "relations sexuelles",
+      "url": "audio/generated/42dc6f3aeaed0813198a2216.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saqallenmaaxu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "union charnelle des époux / consommer le mariage",
+      "url": "audio/generated/744431d48a65896e0e5cf393.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sarafate",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "variété de courge",
+      "url": "audio/generated/a88ef9c842a59a42967c7752.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sarafuta",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "frôler",
+      "url": "audio/generated/08d2e23ee2dc1919ab253efe.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saralle",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "trembler",
+      "url": "audio/generated/97acbf6e35c3fc46b0f77eb7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Saralo",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "Sierra Leone",
+      "url": "audio/generated/d993f1629bef326247e00d6a.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sarandi",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "dérailler, tromper",
+      "url": "audio/generated/8f39b2ac6784e10ef7b33535.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sarati",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "se mettre d'accord, faire un accord, convenir / condition, délai",
+      "url": "audio/generated/b2341a82ed7c6a4a97aa501a.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sareti",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "charrette",
+      "url": "audio/generated/4df706ef5b051067d75111f9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sari",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "charrue / labourer à la charrue",
+      "url": "audio/generated/4475e5594fdc5c2a65efccd2.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sariya",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "la loi",
+      "url": "audio/generated/9aa2d0b6885f664bbe6130cb.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "satasatta",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "être très agité",
+      "url": "audio/generated/e8098120e3b7610bcd810b42.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawa",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "cheval au poil semblable à celui du chameau",
+      "url": "audio/generated/c6afc084dc45355bfff5ccb5.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawaane",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "la fille qui porte le repas aux circoncis",
+      "url": "audio/generated/2ba2312058f1103d8fa0c0ff.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawaaxe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "bijoutier",
+      "url": "audio/generated/cf0e5527b06fb37f234e7451.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawu",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "garder, conserver",
+      "url": "audio/generated/0746b3ce34611e0fa3635c83.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawundaana",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "celui qui conserve/garde, gardian",
+      "url": "audio/generated/bfca0a4cad589090d45674aa.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawunde",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "conservation, action de garder",
+      "url": "audio/generated/030e2b6fefbeabefa1bcb7c7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawundira",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "lieu de conservation",
+      "url": "audio/generated/be45922acfc3ecc12e55e78b.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawura",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "forme",
+      "url": "audio/generated/db6c95ad4ba4bfb81d2a51b6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sawuta",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "binette, petite daba pour semer",
+      "url": "audio/generated/dc0f22162ec37a71fc248c07.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saxabanxotte",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "cote",
+      "url": "audio/generated/cf016dc4c87aa03e9d0405d6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saxamo",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "hésiter à prendre une décision / être pudique / pudeur, discrétion",
+      "url": "audio/generated/437d7721d5a69cc30724059e.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saxamuye",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "l'hésitation",
+      "url": "audio/generated/a1dc1a887f0b6ad94921b875.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saxanbanŋe",
+      "source": "Dictionnaire soninké SIL/IPS, lettres L–Y, audit indépendant du 2026-10-25",
+      "francais": "flanc, côte, côté",
+      "url": "audio/generated/511523f385fba72a3d4c8ab4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Salaamu aleykum",
+      "source": "Peace Corps Soninke Language Lessons — cours de Mauritanie; candidate_id=MERGED-0025; source_ids=peace_corps_soninke_lessons_pdf; source_url=https://www.fsi-language-courses.org/soninke/courses/peace-corps-soninke-language-lessons/; pdf_pages=7; audio_lesson_numbers=3; source_license=rights_to_verify; FSI page indicates public-domain status; file-specific rights and attribution still to confirm; validation explicite du référent — 2026-12-27; aucun audio de mot ni exemple de phrase importé; RES-0554",
+      "francais": "Paix sur toi (toute la journée)",
+      "url": "audio/generated/10a8eeccacf3a0fc105986b4.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sakkoosi",
+      "source": "Peace Corps Soninke Language Lessons — cours de Mauritanie; candidate_id=MERGED-0067; source_ids=peace_corps_soninke_lessons_pdf; source_url=https://www.fsi-language-courses.org/soninke/courses/peace-corps-soninke-language-lessons/; pdf_pages=9; audio_lesson_numbers=5; source_license=rights_to_verify; FSI page indicates public-domain status; file-specific rights and attribution still to confirm; validation explicite du référent — 2026-12-27; aucun audio de mot ni exemple de phrase importé; RES-0585",
+      "francais": "Sac",
+      "url": "audio/generated/cdcd97b912e5c863b04ae7f7.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "salluma",
+      "source": "Chastanet — Gajaaga · RES-0106",
+      "francais": "Champ individuel/personnel (cultivé par un cadet)",
+      "url": "audio/generated/9e1b93d1066a4f7a960734a2.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "a_verifier;valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanjaane",
+      "source": "Creissels — Kingi · RES-0150",
+      "francais": "saison des récoltes",
+      "url": "audio/generated/27a962b4d4b84f15869f1858.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "a_verifier;valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "quudo",
+      "source": "CNRS lexique des noms",
+      "francais": "ver",
+      "url": "audio/generated/17bbc96930996c465a9b4dcf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier;a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Saabadu",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0025; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Cause",
+      "url": "audio/generated/6d6e1269cc6f5b00a7e9c85a.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sakkaati",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0040; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Surtout",
+      "url": "audio/generated/232d3e4e9ce76f377562b99f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sangallé",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0045; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Enclos",
+      "url": "audio/generated/e40e4bedd21cd197e40394fa.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sangumme",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0046; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Oseille, chanvre",
+      "url": "audio/generated/8d8c89f1d197717726529fef.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sanke",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0048; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Moustiquaire",
+      "url": "audio/generated/b5706d74f99f6c4fa3a42983.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sanpa",
+      "source": "glossaire_communautaire_web; https://www.soninkara.com/langue/apprendre-le-soninke/glossaire-de-mots-soninke-francais-p-s.html; candidate_id=EXT-SONINKARA2-0049; source_license=rights_to_verify; validation explicite du référent — 2026-12-27; aucune phrase d'exemple copiée",
+      "francais": "Paume, claque; gifler",
+      "url": "audio/generated/124e3f5c5c7f8ea0e7f94b64.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "saaxe",
+      "source": "CNRS lexique des noms",
+      "francais": "mère (qui a mis au monde)",
+      "url": "audio/generated/8c9762841f586a717048cfaf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Safandi fo",
+      "source": "Peace Corps Soninke Language Lessons — cours de Mauritanie; candidate_id=MERGED-0063; source_ids=peace_corps_soninke_lessons_pdf; source_url=https://www.fsi-language-courses.org/soninke/courses/peace-corps-soninke-language-lessons/; pdf_pages=9; audio_lesson_numbers=5; source_license=rights_to_verify; FSI page indicates public-domain status; file-specific rights and attribution still to confirm; validation explicite du référent — 2026-12-27; aucun audio de mot ni exemple de phrase importé; RES-0583",
+      "francais": "stylo",
+      "url": "audio/generated/2afd65f0fa924f361d4966a6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sambamirané",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A1-004; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 79; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=haute; source_normalization_proposal=sambamirane; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=ou; validation explicite du référent — 2026-12-27; RES-0630",
+      "francais": "araignée",
+      "url": "audio/generated/796c4a085be69768bf24e3c0.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sangantianga",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-040; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 113; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=sangancanga; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0671",
+      "francais": "gai",
+      "url": "audio/generated/f86a908ec122641d305e37ef.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Saota",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-045; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 117; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=saota; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0676",
+      "francais": "herminette",
+      "url": "audio/generated/9e6f98fc787c2b0dfb07af91.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sabaryé",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-073; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 147; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=sabarye; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0704",
+      "francais": "prudent",
+      "url": "audio/generated/cb2f706d4d7b1a86ff9b06f6.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Rougo",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-077; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 149; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=rugo; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0708",
+      "francais": "razzia",
+      "url": "audio/generated/cc2cd850fcdd7ad30f2e5be2.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sappiroyé",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-083; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 153; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=sappiroye; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0714",
+      "francais": "saler",
+      "url": "audio/generated/95b6794b8ff733c615593dde.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "Sagallibaganda",
+      "source": "Faidherbe, Langues sénégalaises, 1887; source_id=SRC-FAIDHERBE-1887; candidate_id=RECH23-A3-095; source_url=https://archive.org/details/louis-faidherbe-langues-senegalaises; reference=p. 163; attribution=Faidherbe, Langues sénégalaises, 1887; source_license=domaine_public; parler=non précisé (Sénégal); source_confidence=basse; source_normalization_proposal=sagallibaganda; source_normalization_note=règles de graphie automatiques ; longueur des voyelles et consonnes doubles à vérifier; source_plural=; ni la forme ni le sens français n'ont été trouvés dans le lexique.; validation explicite du référent — 2026-12-27; RES-0726",
+      "francais": "tributaire",
+      "url": "audio/generated/ca9e60b01d8a719fdbe60444.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "valide_par_referent;source_historique_ocr_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "samaqqe",
+      "source": "CNRS lexique des noms",
+      "francais": "serpent",
+      "url": "audio/generated/ca4da510a05ea8d83832dc52.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "qotte",
+      "source": "CNRS lexique des noms",
+      "francais": "os",
+      "url": "audio/generated/f2ad3879e4ab2345c5b249d9.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "qoqqe",
+      "source": "CNRS lexique des noms;CNRS/LGIDF lexique des noms;CNRS LGIDF lexique",
+      "francais": "queue",
+      "url": "audio/generated/50aa8000d0f417b3e3380e6f.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sappe",
+      "source": "CNRS lexique des noms",
+      "francais": "sel",
+      "url": "audio/generated/1b300effed7dc31b1f8b04cf.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "quuse",
+      "source": "CNRS lexique des verbes",
+      "francais": "tourner",
+      "url": "audio/generated/daaab715d02bf9c767341756.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sanga",
+      "source": "CNRS lexique des verbes",
+      "francais": "jouer",
+      "url": "audio/generated/494687cc184b70f384187f21.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "qote",
+      "source": "CNRS lexique des adjectifs",
+      "francais": "lourd",
+      "url": "audio/generated/f21e118a7da1a490e4508b75.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "qulle",
+      "source": "CNRS lexique des adjectifs",
+      "francais": "blanc",
+      "url": "audio/generated/1564727488b415963b7d092c.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
+      "text": "sahinte",
+      "source": "CNRS LGIDF lexique",
+      "francais": "mouillé",
+      "url": "audio/generated/6a5c67f9cd3b1a0141502bab.wav",
+      "kind": "voice_clone_unreviewed",
+      "lexical_status": "source_externe_a_verifier",
+      "generation_queue": "data/source/audio-lot-28-queue.csv"
+    },
+    {
       "text": "ñambi",
       "source": "data/source/audio-lot-27-validated-queue.csv",
       "francais": "igname",
@@ -64393,52 +66184,16 @@
       "url": "audio/generated/3034ef6f485be34caaacbf18.wav"
     },
     {
-      "text": "qoqqe",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "queue",
-      "url": "audio/generated/50aa8000d0f417b3e3380e6f.wav"
-    },
-    {
-      "text": "qote",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "lourd",
-      "url": "audio/generated/f21e118a7da1a490e4508b75.wav"
-    },
-    {
-      "text": "qotte",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "os",
-      "url": "audio/generated/f2ad3879e4ab2345c5b249d9.wav"
-    },
-    {
       "text": "questionnaires)",
       "source": "data/source/audio-queue-mots-document-2026-12-18.csv",
       "francais": "Nom et signification uniquement, en graphie officielle avec ñ et ŋ.",
       "url": "audio/generated/36e53cb1ea754c5500883636.wav"
     },
     {
-      "text": "qulle",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "blanc",
-      "url": "audio/generated/1564727488b415963b7d092c.wav"
-    },
-    {
       "text": "Qunyu-bunyi",
       "source": "data/reviews/questions-referent-2026-10-24.csv",
       "francais": "sens non établi — composé à identifier",
       "url": "audio/generated/c54cc33ac1524d95ef8b1f80.wav"
-    },
-    {
-      "text": "quudo",
-      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
-      "francais": "ver",
-      "url": "audio/generated/17bbc96930996c465a9b4dcf.wav"
-    },
-    {
-      "text": "quuse",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "tourner",
-      "url": "audio/generated/daaab715d02bf9c767341756.wav"
     },
     {
       "text": "qánnè",
@@ -64477,46 +66232,10 @@
       "url": "audio/generated/2baf7f6eb8d0dded95fcb36f.wav"
     },
     {
-      "text": "rabatasi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pleine lune: le 14ième ou 15ième jour après la nouvelle lune",
-      "url": "audio/generated/1176d4210b7b5e54f213bf05.wav"
-    },
-    {
-      "text": "rabatu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "suivre, respecter",
-      "url": "audio/generated/077eb9f6f663c146a9f04dd1.wav"
-    },
-    {
-      "text": "ragandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "allumer",
-      "url": "audio/generated/4154f9d1d0cdd994425f58f5.wav"
-    },
-    {
       "text": "Rahaabu",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/0efc4b48c745992708533567.wav"
-    },
-    {
-      "text": "rakuto",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "destin",
-      "url": "audio/generated/d9d9a5c03589a8d1d50bee54.wav"
-    },
-    {
-      "text": "rakutu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bénir, juger, récompenser",
-      "url": "audio/generated/90745c945f5201828e580265.wav"
-    },
-    {
-      "text": "ramuuru",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "demander, souhaiter, vouloir",
-      "url": "audio/generated/cc5651d8c62c751fc02d1364.wav"
     },
     {
       "text": "raqe",
@@ -64531,30 +66250,6 @@
       "url": "audio/generated/a9679dd00f1a964cbc303b36.wav"
     },
     {
-      "text": "rasaga",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se repentir",
-      "url": "audio/generated/7a38e188010956ed53a77cce.wav"
-    },
-    {
-      "text": "raxe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lieu, endroit",
-      "url": "audio/generated/0148ef34e4b1e04021c42ca0.wav"
-    },
-    {
-      "text": "reese",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "raisin",
-      "url": "audio/generated/a7e4962f7840041e875590a6.wav"
-    },
-    {
-      "text": "regaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "danseur / danseuse",
-      "url": "audio/generated/0a656a2cfea8b411beb9f0f5.wav"
-    },
-    {
       "text": "ren yaxare",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "fille",
@@ -64565,18 +66260,6 @@
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "fils",
       "url": "audio/generated/a988ac3ba427745372c330e4.wav"
-    },
-    {
-      "text": "renga",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "utérus",
-      "url": "audio/generated/4e6ebeabd2642381b7fdc62d.wav"
-    },
-    {
-      "text": "renme",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "enfant / fruit",
-      "url": "audio/generated/87cfc4fcd16851f4305a91a7.wav"
     },
     {
       "text": "Renmen nan xawa i saara nafana",
@@ -64591,34 +66274,10 @@
       "url": "audio/generated/f4ba6bb0617d13bd70132437.wav"
     },
     {
-      "text": "renmu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "avoir des fruits",
-      "url": "audio/generated/86b09e17e5ce7e471c87bf25.wav"
-    },
-    {
-      "text": "renxotte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mot",
-      "url": "audio/generated/49f441fdafcd318406e4b0c5.wav"
-    },
-    {
-      "text": "renyaxare",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "fille",
-      "url": "audio/generated/22a1b75cf819c9e8f070c056.wav"
-    },
-    {
       "text": "Renyaxaru naxati ya n'a maxa, i gaa laalimi xooran sefene, i ma yaxi abada",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Il avait quatre filles, elles donnaient de grandes prophéties, elle ne s'étaient jamais mariées",
       "url": "audio/generated/201a20d6d9f9bcbcbf24595c.wav"
-    },
-    {
-      "text": "riiba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "objet détourné",
-      "url": "audio/generated/ac1beee5266371fe98df3c8f.wav"
     },
     {
       "text": "riiti",
@@ -64627,70 +66286,16 @@
       "url": "audio/generated/4cd0e9e50477e578826b3ab7.wav"
     },
     {
-      "text": "ro",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "entrer / arriver / mettre dedans",
-      "url": "audio/generated/7ef9ec0cf2c4facafddd03ab.wav"
-    },
-    {
-      "text": "rorexe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "raison, motif",
-      "url": "audio/generated/5bb3182c5eef62a098d055dd.wav"
-    },
-    {
-      "text": "Rougo",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "razzia",
-      "url": "audio/generated/cc2cd850fcdd7ad30f2e5be2.wav"
-    },
-    {
-      "text": "roxonde",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être désobéissant, être humilié",
-      "url": "audio/generated/ed68540b8a0da2fdfc05967d.wav"
-    },
-    {
       "text": "Rubeeni",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7c551b75d9d9db3ebc0b8507.wav"
     },
     {
-      "text": "runmaani",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "grenade",
-      "url": "audio/generated/57be31df960e834dfe70db0a.wav"
-    },
-    {
-      "text": "sa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "merci, réponse au bisimilla",
-      "url": "audio/generated/4cf6829aa93728e8f3c97df9.wav"
-    },
-    {
       "text": "saa maama",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Paludisme (fièvre)",
       "url": "audio/generated/281486b1cab6a80913aa5f5c.wav"
-    },
-    {
-      "text": "saaba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "nom de mois",
-      "url": "audio/generated/677d46285484aed37873b773.wav"
-    },
-    {
-      "text": "Saabadu",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Cause",
-      "url": "audio/generated/6d6e1269cc6f5b00a7e9c85a.wav"
-    },
-    {
-      "text": "saabali",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "moringa",
-      "url": "audio/generated/af050d45c972f9a168da065e.wav"
     },
     {
       "text": "saaban fana",
@@ -64705,22 +66310,10 @@
       "url": "audio/generated/b114dce1770e12db0c6b3b99.wav"
     },
     {
-      "text": "saabara",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "marmite",
-      "url": "audio/generated/7ab4312a263294bc2c7bf435.wav"
-    },
-    {
       "text": "saabuda",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/15221dd8b653e3b2e622e5b4.wav"
-    },
-    {
-      "text": "saabudunsere",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "individu querelleur, irrascible",
-      "url": "audio/generated/454323dfeb0de87f2e78eb48.wav"
     },
     {
       "text": "saabugume",
@@ -64729,28 +66322,10 @@
       "url": "audio/generated/8e50882567f024681a4dffc1.wav"
     },
     {
-      "text": "saabune",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "savon",
-      "url": "audio/generated/29e28b2396cf80e5916f44f3.wav"
-    },
-    {
       "text": "saabusire",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/f7ccff49e7cd0149a5a9fe50.wav"
-    },
-    {
-      "text": "saada",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "répartir en différents tas / tas, part, lot",
-      "url": "audio/generated/55e7127f4ea6ba42cc6f7f1b.wav"
-    },
-    {
-      "text": "saado",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "avant que, avant de, au lieu de",
-      "url": "audio/generated/787d852092d06d2ebce861d4.wav"
     },
     {
       "text": "Saado o ga xobene , o nan sugandindi fila",
@@ -64765,148 +66340,10 @@
       "url": "audio/generated/87cc80f89da51ba8ad6ceb43.wav"
     },
     {
-      "text": "saafa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "supporter (quelqu'un)",
-      "url": "audio/generated/96de255a64ac714a322e9c17.wav"
-    },
-    {
-      "text": "saafari",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "voyager",
-      "url": "audio/generated/1b1d4db3b42928e8c77ed2b5.wav"
-    },
-    {
-      "text": "saafe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "houe à semer, outil à creuser",
-      "url": "audio/generated/11d02ac641aee6af19e875e6.wav"
-    },
-    {
-      "text": "saafi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être lépreux",
-      "url": "audio/generated/f72ce46dc17230842e5393d9.wav"
-    },
-    {
-      "text": "saafinte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "la lèpre, un(e) lépreux(euse)",
-      "url": "audio/generated/603fd8af0eeed466fe1edc20.wav"
-    },
-    {
-      "text": "saafo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "crinière",
-      "url": "audio/generated/3eeb42515dae286dbec2afa7.wav"
-    },
-    {
-      "text": "saaga",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "rendre, ramener, remplacer",
-      "url": "audio/generated/7bc052d44f5f6312e7b70fa9.wav"
-    },
-    {
-      "text": "saagande",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "retourné",
-      "url": "audio/generated/3d40a75bdf81cd642fe4846b.wav"
-    },
-    {
-      "text": "saagandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire retourner / marier la femme d'un frère décédé",
-      "url": "audio/generated/da2f17e5ea51140aac231dc7.wav"
-    },
-    {
-      "text": "saagira",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "entretenir, prendre soin de",
-      "url": "audio/generated/b4acac6eb8f4a8f0302d2df8.wav"
-    },
-    {
-      "text": "saago",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être courageux, brave, sûr de soi, oser",
-      "url": "audio/generated/6a39252b78bf25cfc8c192d4.wav"
-    },
-    {
-      "text": "saaheli",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "nord",
-      "url": "audio/generated/2721364a0c4d2f000bc577ef.wav"
-    },
-    {
-      "text": "saahi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être courageux pour faire quelque chose",
-      "url": "audio/generated/b1b3029a1b90a349fa0bc952.wav"
-    },
-    {
-      "text": "saahintaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "courage",
-      "url": "audio/generated/d5cbe4d09e2694307213c791.wav"
-    },
-    {
-      "text": "saahu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "courage, détermination",
-      "url": "audio/generated/28bed9976a2eea1ef7b5324c.wav"
-    },
-    {
       "text": "saajo",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/1c32557040c918a18696f73a.wav"
-    },
-    {
-      "text": "saaka",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "brave",
-      "url": "audio/generated/207d51a268bcbc88ca81892f.wav"
-    },
-    {
-      "text": "saake",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "brave, courageux",
-      "url": "audio/generated/7ebac090e6f3eba08ecba71e.wav"
-    },
-    {
-      "text": "saako",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être courageux",
-      "url": "audio/generated/8855ba23c9b52edfc53b4d8f.wav"
-    },
-    {
-      "text": "saaku",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "brave (être), être digne",
-      "url": "audio/generated/46ea00520c7f17fd7daaecef.wav"
-    },
-    {
-      "text": "saale",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "finir de fructifier",
-      "url": "audio/generated/5748c3c1134854d99fc8c921.wav"
-    },
-    {
-      "text": "saalunfune",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "singe rouge",
-      "url": "audio/generated/554b9794672404dd20ad2673.wav"
-    },
-    {
-      "text": "saama",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "devancer, précéder",
-      "url": "audio/generated/1b462466654cf8d36cd3e811.wav"
-    },
-    {
-      "text": "saamaaba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "serpent mythique, python",
-      "url": "audio/generated/e189e283498e95b39d6bdaad.wav"
     },
     {
       "text": "saamakata",
@@ -64915,28 +66352,10 @@
       "url": "audio/generated/d20456b2e4c991b02947eeb2.wav"
     },
     {
-      "text": "Saami",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "Sem",
-      "url": "audio/generated/9510b23eedbcc6f349cce28f.wav"
-    },
-    {
-      "text": "saana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pareil, même chose",
-      "url": "audio/generated/4ffc2aa4a75f9b007991f6d0.wav"
-    },
-    {
       "text": "saanabaane",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/e4d78a6522feb796ff5ff44a.wav"
-    },
-    {
-      "text": "saanaji",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pleurer (terme poli)",
-      "url": "audio/generated/d524e43e488d302695e4b09c.wav"
     },
     {
       "text": "Saara nta ɲeqe i ren watunten di",
@@ -64945,88 +66364,16 @@
       "url": "audio/generated/75101ea993c1c6db6ce9814c.wav"
     },
     {
-      "text": "saarana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "parent (père ou mère)",
-      "url": "audio/generated/74002bacde9fb4c3209631ea.wav"
-    },
-    {
-      "text": "saareka",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "utérus",
-      "url": "audio/generated/8eb15e5529786d4c324ee409.wav"
-    },
-    {
-      "text": "saareye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "naissance",
-      "url": "audio/generated/95a39b8a732844cb1fbe19c3.wav"
-    },
-    {
-      "text": "saarido",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "naître de (X) / captif de case, esclave domestique",
-      "url": "audio/generated/f9ddd9187f2da40cf1238206.wav"
-    },
-    {
-      "text": "saaro",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "ancien cimetière",
-      "url": "audio/generated/fb7d526d4d669dab5738e261.wav"
-    },
-    {
-      "text": "saasa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "maintenant",
-      "url": "audio/generated/66d232b611224b285ceeea5e.wav"
-    },
-    {
-      "text": "saase",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "épine",
-      "url": "audio/generated/21c7cfbfb250a7ced7b3304d.wav"
-    },
-    {
-      "text": "saasi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mousseline, soie, tissu léger",
-      "url": "audio/generated/5edc75f8438c4ede431f33e7.wav"
-    },
-    {
-      "text": "saata",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "planifier",
-      "url": "audio/generated/cf9a798b3e1e0296a4d45910.wav"
-    },
-    {
-      "text": "saate",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "cause du décès",
-      "url": "audio/generated/feaede1c4d6fc6fcd10d51c0.wav"
-    },
-    {
       "text": "saawa",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/575d3e089953c49355759ee0.wav"
     },
     {
-      "text": "saaxe",
-      "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
-      "francais": "mère (qui a mis au monde)",
-      "url": "audio/generated/8c9762841f586a717048cfaf.wav"
-    },
-    {
       "text": "Saaxo da i lenyaxare tunsi i kan di",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les mères ont accompagné leur fille au domicile conjugal",
       "url": "audio/generated/c5307b41327c8e8db61daa9b.wav"
-    },
-    {
-      "text": "saaxulle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "flamant",
-      "url": "audio/generated/2514a741bc1e51c45fa9d680.wav"
     },
     {
       "text": "saaye",
@@ -65041,142 +66388,16 @@
       "url": "audio/generated/a782902195aa687628c8afc8.wav"
     },
     {
-      "text": "saayi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être décomposé, pourri, fondu",
-      "url": "audio/generated/166cd44b5a1c3fbd1e8fb90e.wav"
-    },
-    {
-      "text": "sabaabu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "cause, raison, force spirituelle / causer",
-      "url": "audio/generated/8579209591a6fb44cd2e1684.wav"
-    },
-    {
       "text": "sababu",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/36606c3679324c91cb59dec6.wav"
     },
     {
-      "text": "sabari",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "attendre, avoir patienter",
-      "url": "audio/generated/1a786e108f0b13aae415f1f9.wav"
-    },
-    {
-      "text": "sabarindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "calmer, conseiller quelqu'un",
-      "url": "audio/generated/a4006c36f57b6996e5fab566.wav"
-    },
-    {
-      "text": "sabarintaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "sagesse",
-      "url": "audio/generated/1f6ff8a35475b15e0706ebb4.wav"
-    },
-    {
-      "text": "Sabaryé",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "prudent",
-      "url": "audio/generated/cb2f706d4d7b1a86ff9b06f6.wav"
-    },
-    {
-      "text": "sabati",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être sérieux, stable, réussi, sûr",
-      "url": "audio/generated/78a2f84ef575ae1329109120.wav"
-    },
-    {
-      "text": "sabatinbali",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "aventurier",
-      "url": "audio/generated/90cf889315fe244213e09051.wav"
-    },
-    {
-      "text": "sabatindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "établir",
-      "url": "audio/generated/b14756a42addbb049f8b86f0.wav"
-    },
-    {
-      "text": "sabatinte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "sérieux, stable, sur",
-      "url": "audio/generated/1750b5f6213b7697abea2f96.wav"
-    },
-    {
       "text": "sabu",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/ade42c8d8740e9cf379b7034.wav"
-    },
-    {
-      "text": "sabuda",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "car, parce que (conjonction de coordination)",
-      "url": "audio/generated/1a5b521202dd54a69c4e6e23.wav"
-    },
-    {
-      "text": "sadaxa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "charité, aumône, sacrifice",
-      "url": "audio/generated/7326b4b9cab4bb467faf30d0.wav"
-    },
-    {
-      "text": "sadaxaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "celui qui offre",
-      "url": "audio/generated/beb1bd730d3bcff2a09948e2.wav"
-    },
-    {
-      "text": "sadaxi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "sacrifier, donner en aumône",
-      "url": "audio/generated/aec52afdf2f6e3926d4ccf5d.wav"
-    },
-    {
-      "text": "sadaxindaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "sacrificateur",
-      "url": "audio/generated/9a0c165f12a3cc7443b6b464.wav"
-    },
-    {
-      "text": "sadaxindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire un sacrifice, donner de l'aumône",
-      "url": "audio/generated/3ef8d156079de2f473223d91.wav"
-    },
-    {
-      "text": "sadaxindinnoqu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "autel",
-      "url": "audio/generated/56e8f1e90300dc4c1d2c9a06.wav"
-    },
-    {
-      "text": "safaare",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "médicament, remède",
-      "url": "audio/generated/d8957fd4ba8ff4d50c8fc87e.wav"
-    },
-    {
-      "text": "safandaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "écrivain",
-      "url": "audio/generated/6c2429d70d5f4034e7804615.wav"
-    },
-    {
-      "text": "safandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "écrire",
-      "url": "audio/generated/aa77f4c75cfb52deb9382433.wav"
-    },
-    {
-      "text": "Safandi fo",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "stylo",
-      "url": "audio/generated/2afd65f0fa924f361d4966a6.wav"
     },
     {
       "text": "safandifo",
@@ -65197,22 +66418,10 @@
       "url": "audio/generated/cad3ea7c3ea840eaf91d6776.wav"
     },
     {
-      "text": "safante",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "écrit, chose écrite",
-      "url": "audio/generated/e004deddf6e690aeadf11e53.wav"
-    },
-    {
       "text": "safare",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/c27b172f3155cfc1215f0527.wav"
-    },
-    {
-      "text": "safaye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "gris-gris de verset coranique, amulette",
-      "url": "audio/generated/b96e30e48beb01b0cbf8fbb5.wav"
     },
     {
       "text": "safayon",
@@ -65221,28 +66430,10 @@
       "url": "audio/generated/c7ee41be8abee6ddfc6d5fa6.wav"
     },
     {
-      "text": "safe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être écrit(e)",
-      "url": "audio/generated/8b3369944dd2a3fab39e32d1.wav"
-    },
-    {
       "text": "safi",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/0348c76428666c1631905c2f.wav"
-    },
-    {
-      "text": "safurulayi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "exclamation de tort: je me suis trompé",
-      "url": "audio/generated/4cae987b181030181d4f5db5.wav"
-    },
-    {
-      "text": "sagaade",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "hache",
-      "url": "audio/generated/7504a496a74e2d566dcfd284.wav"
     },
     {
       "text": "sagalamme",
@@ -65251,40 +66442,10 @@
       "url": "audio/generated/b63d2b6dd8a4ee1aa57267dd.wav"
     },
     {
-      "text": "sagalanme",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "porc-épic",
-      "url": "audio/generated/4ffb0ed019f1c528edf9f02d.wav"
-    },
-    {
-      "text": "sagalle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "impôt, taxe",
-      "url": "audio/generated/10ed075e489a454dce6dcb1b.wav"
-    },
-    {
-      "text": "Sagallibaganda",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "tributaire",
-      "url": "audio/generated/ca9e60b01d8a719fdbe60444.wav"
-    },
-    {
       "text": "Sagallu kun do i me tanani kitene kan xanne kanma?",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Les impôts et autres sont collectés sous quelles conditions?",
       "url": "audio/generated/c740460134c41ed5b785d8b6.wav"
-    },
-    {
-      "text": "sagande",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "défrichage",
-      "url": "audio/generated/fbd6ee153ab8e3e8f929f652.wav"
-    },
-    {
-      "text": "sagandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "défricher",
-      "url": "audio/generated/06a358bc7b646534a0462026.wav"
     },
     {
       "text": "sagarame",
@@ -65293,28 +66454,10 @@
       "url": "audio/generated/32968f325ae461b2bc11d293.wav"
     },
     {
-      "text": "sagaɲanŋe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mollet des pattes de l'éléphant",
-      "url": "audio/generated/2ca4d51ea8b8d15fde2da992.wav"
-    },
-    {
       "text": "sage",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7e5d4325a44714fc86a9b698.wav"
-    },
-    {
-      "text": "sagiifa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bordeur",
-      "url": "audio/generated/4ebc4fe8ee10ca37756cd6af.wav"
-    },
-    {
-      "text": "sago",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "désir, souhait, choix",
-      "url": "audio/generated/a07ce972a6f7c3821cec9ec8.wav"
     },
     {
       "text": "sahaaba",
@@ -65329,30 +66472,6 @@
       "url": "audio/generated/a85b88d91216364bf16c5f57.wav"
     },
     {
-      "text": "sahaba",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "meilleure solution, succès, amélioration, raison, coïncidence",
-      "url": "audio/generated/b584b6ca75bc2c86f27c105e.wav"
-    },
-    {
-      "text": "sahabantaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "fidélité",
-      "url": "audio/generated/3866c2e2356bb20bc464cb4c.wav"
-    },
-    {
-      "text": "sahante",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "fidèle, juste",
-      "url": "audio/generated/4e9afc42cb959778512f9418.wav"
-    },
-    {
-      "text": "sahe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "moringa",
-      "url": "audio/generated/9b2fa237b33f42b70aab470f.wav"
-    },
-    {
       "text": "Sahelin ni kaawayen jamaanen ya yi",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le Sahel est une zone de sécheresse",
@@ -65363,12 +66482,6 @@
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/7f069eaf6e1d144d3c47d30b.wav"
-    },
-    {
-      "text": "sahinte",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "mouillé",
-      "url": "audio/generated/6a5c67f9cd3b1a0141502bab.wav"
     },
     {
       "text": "sakha",
@@ -65383,28 +66496,10 @@
       "url": "audio/generated/4be340554a4077c494c4933b.wav"
     },
     {
-      "text": "Sakkaati",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Surtout",
-      "url": "audio/generated/232d3e4e9ce76f377562b99f.wav"
-    },
-    {
-      "text": "sakke",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "sculpteur, menuisier, artisan",
-      "url": "audio/generated/48ad5f818f06bba6c2fdf01b.wav"
-    },
-    {
       "text": "sakkite",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/ec3cb813811e44c4a4edc5c0.wav"
-    },
-    {
-      "text": "sakkoosi",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Sac",
-      "url": "audio/generated/cdcd97b912e5c863b04ae7f7.wav"
     },
     {
       "text": "sako",
@@ -65413,70 +66508,10 @@
       "url": "audio/generated/ef5d3e67d6155e58cc7ae2b3.wav"
     },
     {
-      "text": "sala",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pirogue à voile",
-      "url": "audio/generated/d3cb0b473dc5daeacd5b4bf5.wav"
-    },
-    {
-      "text": "Salaamu aleykum",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Paix sur toi (toute la journée)",
-      "url": "audio/generated/10a8eeccacf3a0fc105986b4.wav"
-    },
-    {
-      "text": "salali",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "parole rituelle, formule magique",
-      "url": "audio/generated/cf6ebe430b46910b1aecafc9.wav"
-    },
-    {
-      "text": "salanqu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "rincer",
-      "url": "audio/generated/e189ed4e9f96c590eeef209f.wav"
-    },
-    {
-      "text": "salaqe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "glissant, gluant, visqueux",
-      "url": "audio/generated/9988a28a318908d074f3dea0.wav"
-    },
-    {
       "text": "salaqqe",
       "source": "data/source/audio-lot-28-queue.csv",
       "francais": "lisse",
       "url": "audio/generated/d65cd24d11d33ba5269bf531.wav"
-    },
-    {
-      "text": "salati",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "salade",
-      "url": "audio/generated/e7a228e3178db6ba7d58e5bf.wav"
-    },
-    {
-      "text": "salaxo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être lisse, visqueux, glissant",
-      "url": "audio/generated/f2e59aa02c8f4c149f9f153e.wav"
-    },
-    {
-      "text": "salaxondi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire lisse, raboter",
-      "url": "audio/generated/0008332b9613a635e195685a.wav"
-    },
-    {
-      "text": "salle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "prière / fête, cérémonie",
-      "url": "audio/generated/16dda1bdc995a95cf9231d00.wav"
-    },
-    {
-      "text": "salli",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "prier / célébrer",
-      "url": "audio/generated/8150f80ee4b9c6f90a72a621.wav"
     },
     {
       "text": "salli / sallu",
@@ -65491,52 +66526,16 @@
       "url": "audio/generated/a76f3d13704ef616b3b5167c.wav"
     },
     {
-      "text": "sallinbeelo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "jarre pour faire les ablutions avant la prière",
-      "url": "audio/generated/eadb02314087ed43e925b902.wav"
-    },
-    {
       "text": "sallinde",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/124506684b08c567619166e7.wav"
     },
     {
-      "text": "sallindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "circoncire / diriger la prière",
-      "url": "audio/generated/36873a1c40663c000d3721ba.wav"
-    },
-    {
       "text": "sallixero",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/4651d5a00ca893675064ba90.wav"
-    },
-    {
-      "text": "salluma",
-      "source": "data/candidates/document-2026-12-18.csv",
-      "francais": "Champ individuel/personnel (cultivé par un cadet)",
-      "url": "audio/generated/9e1b93d1066a4f7a960734a2.wav"
-    },
-    {
-      "text": "sallumaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mendiant",
-      "url": "audio/generated/a862308b8671d688d5a0be7c.wav"
-    },
-    {
-      "text": "sallume",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mendier, demander l'aumône",
-      "url": "audio/generated/5c00144be2c50e4ba98fece0.wav"
-    },
-    {
-      "text": "saluma",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "champ des cadets",
-      "url": "audio/generated/1fc6adb3436bf30b0ac4b63c.wav"
     },
     {
       "text": "salumante",
@@ -65551,64 +66550,10 @@
       "url": "audio/generated/63a279fed69c2decb95b35fb.wav"
     },
     {
-      "text": "sama",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "paître",
-      "url": "audio/generated/4ae0b8d730c641ee770936a4.wav"
-    },
-    {
-      "text": "samaama",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "paludisme / fin de l'hivernage",
-      "url": "audio/generated/636f3e87845a16ac59b0df11.wav"
-    },
-    {
-      "text": "samaari",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "manger",
-      "url": "audio/generated/9f5a0da070ba1664f68b7abd.wav"
-    },
-    {
-      "text": "samande",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "pâture des troupeaux sur les champs après les récoltes",
-      "url": "audio/generated/8933cf743f40d95d76c2a6dd.wav"
-    },
-    {
-      "text": "samandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire paître",
-      "url": "audio/generated/1ff166914736cc3179975755.wav"
-    },
-    {
-      "text": "samaqe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "serpent",
-      "url": "audio/generated/e1bbc205b696413eaa0c7505.wav"
-    },
-    {
-      "text": "samaqqe",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "serpent",
-      "url": "audio/generated/ca4da510a05ea8d83832dc52.wav"
-    },
-    {
-      "text": "samari",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se restaurer",
-      "url": "audio/generated/b74905c46812ee1494a535cf.wav"
-    },
-    {
       "text": "Samariya",
       "source": "data/reports/audit-l-y-mots-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/5c9e3ec060498e8970c0161d.wav"
-    },
-    {
-      "text": "samaxata",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "violent, grossier",
-      "url": "audio/generated/6f98f1a9778618d9c2295a70.wav"
     },
     {
       "text": "Samaxe",
@@ -65617,70 +66562,16 @@
       "url": "audio/generated/1049e09df2c9c8cd745aaf19.wav"
     },
     {
-      "text": "Sambamirané",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "araignée",
-      "url": "audio/generated/796c4a085be69768bf24e3c0.wav"
-    },
-    {
       "text": "sambe",
       "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "palmier doum, *Hyphaene thebaica*",
       "url": "audio/generated/8e096a327559244b0ad7df8e.wav"
     },
     {
-      "text": "same",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lit, couchette",
-      "url": "audio/generated/0967115f2813a3541eaef77d.wav"
-    },
-    {
-      "text": "samu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se tromper, s'égarer",
-      "url": "audio/generated/4ff862ef606408fe969c18d1.wav"
-    },
-    {
-      "text": "samundi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire tromper",
-      "url": "audio/generated/0b7d3ca016e0f3d2bd8d59bd.wav"
-    },
-    {
-      "text": "samuntaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "ignorance",
-      "url": "audio/generated/865e3c37b433f413799338e3.wav"
-    },
-    {
-      "text": "sana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "les restes qui collent dans la marmite",
-      "url": "audio/generated/7b50943dab3f7f92f4120ca9.wav"
-    },
-    {
       "text": "Sanba da ke kitaabe xara daaru",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Samba a lu ce livre hier",
       "url": "audio/generated/3410904ac54c57246f18eabe.wav"
-    },
-    {
-      "text": "sanbalaqe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "père de l'arrière-grand-père",
-      "url": "audio/generated/4d0ea8d781ec0670ffc1a47f.wav"
-    },
-    {
-      "text": "sanbameraana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "araignée",
-      "url": "audio/generated/7e39f234a5e5ab6c5afb190e.wav"
-    },
-    {
-      "text": "sanbameranjala",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "toile d'araignée",
-      "url": "audio/generated/e01b386d7a4b609ff683f1e7.wav"
     },
     {
       "text": "Sanbamiraana",
@@ -65695,64 +66586,16 @@
       "url": "audio/generated/a367f55d197567330b1f4030.wav"
     },
     {
-      "text": "sanbanjiibone",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "ombrette",
-      "url": "audio/generated/fbdeb409911e292d4ff44e20.wav"
-    },
-    {
-      "text": "sanbatunnane",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "variété de canard sauvage plongeon",
-      "url": "audio/generated/657e5136bccd0ea97e5a8e59.wav"
-    },
-    {
-      "text": "sanbaxa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "civière mortuaire",
-      "url": "audio/generated/3e11b91da39228a875721a08.wav"
-    },
-    {
-      "text": "sanbe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "variété d'arbre assez dur dont l'écorce sert à faire des cordes",
-      "url": "audio/generated/ab10a00ec5ca1a6a9a3c9b98.wav"
-    },
-    {
       "text": "Sanben nan misa, xa a nta xosono",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Le sanbe (bois) est mince, mais il ne se casse pas",
       "url": "audio/generated/aa64d8b1e24b508cb4e01a2c.wav"
     },
     {
-      "text": "sanburi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "zébu de couleur pie noir, assez méchant",
-      "url": "audio/generated/419cc4e32542ce71b5bdcf87.wav"
-    },
-    {
-      "text": "sanda",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "mode, époque",
-      "url": "audio/generated/cfb0684ac6e310b7e0b16c0c.wav"
-    },
-    {
-      "text": "sanga",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "jouer",
-      "url": "audio/generated/494687cc184b70f384187f21.wav"
-    },
-    {
       "text": "sangallonde",
       "source": "data/candidates/document-2026-12-18.csv",
       "francais": "Clôturer les champs",
       "url": "audio/generated/4fd30cb6d90d476aade2143e.wav"
-    },
-    {
-      "text": "Sangallé",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Enclos",
-      "url": "audio/generated/e40e4bedd21cd197e40394fa.wav"
     },
     {
       "text": "sanganbuure",
@@ -65767,22 +66610,10 @@
       "url": "audio/generated/8b88d2ed60a1e22895bf1d5d.wav"
     },
     {
-      "text": "Sangantianga",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "gai",
-      "url": "audio/generated/f86a908ec122641d305e37ef.wav"
-    },
-    {
       "text": "sangume",
       "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "oseille / plante appelée sorrel dans la source",
       "url": "audio/generated/2de4248bace86ed7b53c485e.wav"
-    },
-    {
-      "text": "Sangumme",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Oseille, chanvre",
-      "url": "audio/generated/8d8c89f1d197717726529fef.wav"
     },
     {
       "text": "sangunme",
@@ -65791,34 +66622,16 @@
       "url": "audio/generated/cd6281aa2b7851a1a72f4439.wav"
     },
     {
-      "text": "sanjaane",
-      "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
-      "francais": "saison des récoltes",
-      "url": "audio/generated/27a962b4d4b84f15869f1858.wav"
-    },
-    {
       "text": "Sanka",
       "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "*Hepsetus odoe*",
       "url": "audio/generated/f07ed8c6761d8a712301a8d7.wav"
     },
     {
-      "text": "Sanke",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Moustiquaire",
-      "url": "audio/generated/b5706d74f99f6c4fa3a42983.wav"
-    },
-    {
       "text": "Sanko",
       "source": "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv",
       "francais": "nom de poisson, taxonomie possiblement OCR",
       "url": "audio/generated/2d11812ceee2b7f90f287e61.wav"
-    },
-    {
-      "text": "Sanpa",
-      "source": "data/candidates/reconciliation-soninkara-212-2026-12-27.csv",
-      "francais": "Paume, claque; gifler",
-      "url": "audio/generated/124e3f5c5c7f8ea0e7f94b64.wav"
     },
     {
       "text": "Sanpa ke ŋooɲi",
@@ -65839,142 +66652,16 @@
       "url": "audio/generated/cd5c30127c8cebb55212e478.wav"
     },
     {
-      "text": "Saota",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "herminette",
-      "url": "audio/generated/9e6f98fc787c2b0dfb07af91.wav"
-    },
-    {
-      "text": "sapa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "groupe, rangée, génération, bande armée, troupeau (de chameau)",
-      "url": "audio/generated/0b287bc211c65221a3ba83f2.wav"
-    },
-    {
-      "text": "sapi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "crépir / s'attraper, s'accrocher à la lutte / embrasser",
-      "url": "audio/generated/46f843559b7015efb3cc6f83.wav"
-    },
-    {
-      "text": "sapindaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "crépissure",
-      "url": "audio/generated/165a2b9ea881bca2f423c8f9.wav"
-    },
-    {
-      "text": "sapinde",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "crépissage",
-      "url": "audio/generated/c05b5e98526a5c1f36a57d94.wav"
-    },
-    {
-      "text": "sapindi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "faire crépir / avoir des enfants à intervalles rapprochés",
-      "url": "audio/generated/51c8f92f24a9bd54399cf6cf.wav"
-    },
-    {
-      "text": "sapinroxe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "un individu sans valeur",
-      "url": "audio/generated/a3a5e33c7acc0fddde1b9889.wav"
-    },
-    {
-      "text": "sappe",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "sel",
-      "url": "audio/generated/1b300effed7dc31b1f8b04cf.wav"
-    },
-    {
-      "text": "Sappiroyé",
-      "source": "data/source/audio-lot-28-queue.csv",
-      "francais": "saler",
-      "url": "audio/generated/95b6794b8ff733c615593dde.wav"
-    },
-    {
-      "text": "saqalenmaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "relations sexuelles",
-      "url": "audio/generated/42dc6f3aeaed0813198a2216.wav"
-    },
-    {
-      "text": "saqallenmaaxu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "union charnelle des époux / consommer le mariage",
-      "url": "audio/generated/744431d48a65896e0e5cf393.wav"
-    },
-    {
-      "text": "sarafate",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "variété de courge",
-      "url": "audio/generated/a88ef9c842a59a42967c7752.wav"
-    },
-    {
-      "text": "sarafuta",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "frôler",
-      "url": "audio/generated/08d2e23ee2dc1919ab253efe.wav"
-    },
-    {
       "text": "sarahate",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/2b611ed63d8dd6d10f4e9fc6.wav"
     },
     {
-      "text": "saralle",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "trembler",
-      "url": "audio/generated/97acbf6e35c3fc46b0f77eb7.wav"
-    },
-    {
-      "text": "Saralo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "Sierra Leone",
-      "url": "audio/generated/d993f1629bef326247e00d6a.wav"
-    },
-    {
       "text": "Saran do Haaja ma gemu siri",
       "source": "data/candidates/dictionnaire-l-y-expressions-importables-2026-10-25.csv",
       "francais": "Sarah et Haja ne se sont bien entendues",
       "url": "audio/generated/fc042262d706a63b55c8b69e.wav"
-    },
-    {
-      "text": "saranbaane",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "frère ou soeur de même père ou même mère",
-      "url": "audio/generated/984c8b42d3756ccb9dd3ec35.wav"
-    },
-    {
-      "text": "sarandi",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "dérailler, tromper",
-      "url": "audio/generated/8f39b2ac6784e10ef7b33535.wav"
-    },
-    {
-      "text": "sarati",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "se mettre d'accord, faire un accord, convenir / condition, délai",
-      "url": "audio/generated/b2341a82ed7c6a4a97aa501a.wav"
-    },
-    {
-      "text": "sareti",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "charrette",
-      "url": "audio/generated/4df706ef5b051067d75111f9.wav"
-    },
-    {
-      "text": "sari",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "charrue / labourer à la charrue",
-      "url": "audio/generated/4475e5594fdc5c2a65efccd2.wav"
-    },
-    {
-      "text": "sariya",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "la loi",
-      "url": "audio/generated/9aa2d0b6885f664bbe6130cb.wav"
     },
     {
       "text": "Sariyan wa fayaanan ɲangini",
@@ -65989,78 +66676,6 @@
       "url": "audio/generated/c417c39f1f1c196fde35dc05.wav"
     },
     {
-      "text": "Sassé yite",
-      "source": "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv",
-      "francais": "arbre épineux",
-      "url": "audio/generated/1602513ad36418ffd0824550.wav"
-    },
-    {
-      "text": "satasatta",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "être très agité",
-      "url": "audio/generated/e8098120e3b7610bcd810b42.wav"
-    },
-    {
-      "text": "sawa",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "cheval au poil semblable à celui du chameau",
-      "url": "audio/generated/c6afc084dc45355bfff5ccb5.wav"
-    },
-    {
-      "text": "sawaane",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "la fille qui porte le repas aux circoncis",
-      "url": "audio/generated/2ba2312058f1103d8fa0c0ff.wav"
-    },
-    {
-      "text": "sawaaxe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "bijoutier",
-      "url": "audio/generated/cf0e5527b06fb37f234e7451.wav"
-    },
-    {
-      "text": "sawu",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "garder, conserver",
-      "url": "audio/generated/0746b3ce34611e0fa3635c83.wav"
-    },
-    {
-      "text": "sawundaana",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "celui qui conserve/garde, gardian",
-      "url": "audio/generated/bfca0a4cad589090d45674aa.wav"
-    },
-    {
-      "text": "sawunde",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "conservation, action de garder",
-      "url": "audio/generated/030e2b6fefbeabefa1bcb7c7.wav"
-    },
-    {
-      "text": "sawundira",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "lieu de conservation",
-      "url": "audio/generated/be45922acfc3ecc12e55e78b.wav"
-    },
-    {
-      "text": "sawura",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "forme",
-      "url": "audio/generated/db6c95ad4ba4bfb81d2a51b6.wav"
-    },
-    {
-      "text": "sawuta",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "binette, petite daba pour semer",
-      "url": "audio/generated/dc0f22162ec37a71fc248c07.wav"
-    },
-    {
-      "text": "saxabanxotte",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "cote",
-      "url": "audio/generated/cf016dc4c87aa03e9d0405d6.wav"
-    },
-    {
       "text": "saxabanŋe",
       "source": "data/candidates/lot-referent-2026-12-18.csv",
       "francais": "côte",
@@ -66073,28 +66688,10 @@
       "url": "audio/generated/ba35c3159a05661e587e8f29.wav"
     },
     {
-      "text": "saxamo",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "hésiter à prendre une décision / être pudique / pudeur, discrétion",
-      "url": "audio/generated/437d7721d5a69cc30724059e.wav"
-    },
-    {
       "text": "saxamu",
       "source": "data/reports/comparaison-dictionnaire-l-y-2026-10-25.csv",
       "francais": "",
       "url": "audio/generated/d4d5858878afc23789a94169.wav"
-    },
-    {
-      "text": "saxamuye",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "l'hésitation",
-      "url": "audio/generated/a1dc1a887f0b6ad94921b875.wav"
-    },
-    {
-      "text": "saxanbanŋe",
-      "source": "data/candidates/dictionnaire-l-y-mots-importables-2026-10-25.csv",
-      "francais": "flanc, côte, côté",
-      "url": "audio/generated/511523f385fba72a3d4c8ab4.wav"
     },
     {
       "text": "saxanjinme",
