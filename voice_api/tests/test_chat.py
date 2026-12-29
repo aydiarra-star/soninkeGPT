@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
-from main import app
+from main import app, validated_remote_answer
 
 
 class ChatEndpointTests(unittest.TestCase):
@@ -399,6 +399,82 @@ class ChatEndpointTests(unittest.TestCase):
             response.json()["answer"],
             "I don't yet have the validated linguistic elements needed to construct this sentence.",
         )
+
+
+class RemoteGuardHardeningTests(unittest.TestCase):
+    """Phase 2.1 — deterministic guard against free remote Soninke generation."""
+
+    CONTEXT = (
+        "Phrase attestée : N wa maro ke yigene | Français : Je mange le riz\n"
+        "Soninké: Xa wouy Diom | Français : bonjour\n"
+        "Mot: Nawari | Français : merci"
+    )
+    REFUSAL_FR = (
+        "Je ne dispose pas encore des éléments linguistiques validés "
+        "nécessaires pour construire cette phrase."
+    )
+    REFUSAL_EN = (
+        "I don't yet have the validated linguistic elements needed "
+        "to construct this sentence."
+    )
+
+    def test_unquoted_fabricated_sentence_is_rejected(self):
+        self.assertEqual(
+            validated_remote_answer("Foobar baziri ketum.", self.CONTEXT, "fr"),
+            self.REFUSAL_FR,
+        )
+
+    def test_markerless_quoted_fabrication_is_rejected(self):
+        answer = "La traduction serait « zorblax ketum pla » selon le contexte."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_uppercase_eng_fabrication_is_rejected(self):
+        answer = "On écrit « Ŋa foobar baziri » dans le corpus."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_cyrillic_confusable_of_attested_form_is_rejected(self):
+        # Cyrillic Х (U+0425) looks like Latin X but must never validate a form.
+        answer = "On salue par « \u0425a wouy Diom »."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_substring_acceptance_is_forbidden(self):
+        self.assertEqual(
+            validated_remote_answer("{{pair:Nawarix|Merci}}", self.CONTEXT, "fr"),
+            self.REFUSAL_FR,
+        )
+        attested = "{{pair:Nawari|Merci}}"
+        self.assertEqual(validated_remote_answer(attested, self.CONTEXT, "fr"), attested)
+
+    def test_attested_pair_and_case_variant_are_accepted(self):
+        attested = "{{pair:N wa maro ke yigene|Je mange le riz}}"
+        self.assertEqual(validated_remote_answer(attested, self.CONTEXT, "fr"), attested)
+        upper = "{{pair:N WA MARO KE YIGENE|riz}}"
+        self.assertEqual(validated_remote_answer(upper, self.CONTEXT, "fr"), upper)
+
+    def test_token_salad_of_attested_words_is_rejected(self):
+        answer = "On trouve « maro yige koota » dans une phrase."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_legitimate_french_answers_are_accepted(self):
+        for answer in (
+            "Le corpus distingue les variantes régionales car les formes peuvent différer selon les régions et les traditions orales.",
+            "L'utilisateur demande « je mange du poisson » avec une question courte.",
+            "On salue par « Xa wouy Diom » quand on arrive.",
+            "On remercie en disant « Nawari ».",
+            "The corpus distinguishes regional variants because forms may differ across regions.",
+        ):
+            self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), answer)
+
+    def test_unquoted_fabrication_uses_english_refusal(self):
+        self.assertEqual(
+            validated_remote_answer("Foobar baziri ketum.", self.CONTEXT, "en"),
+            self.REFUSAL_EN,
+        )
+
+    def test_empty_context_rejects_any_soninke_but_keeps_french(self):
+        self.assertEqual(validated_remote_answer("{{pair:N wa maro|riz}}", "", "fr"), self.REFUSAL_FR)
+        french = "Réponse entièrement en français, sans forme soninkée."
+        self.assertEqual(validated_remote_answer(french, "", "fr"), french)
 
 
 class VoiceEndpointTests(unittest.TestCase):
