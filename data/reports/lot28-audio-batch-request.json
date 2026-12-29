@@ -1,0 +1,15 @@
+{
+  "lot": 28,
+  "requested_count": 800,
+  "source": "data/source/lexique-soninke-fr-base.csv",
+  "queue": "data/source/audio-lot-28-queue.csv",
+  "validated_count": 300,
+  "lexical_review_pending_count": 500,
+  "generated_with": "k2-fsa/OmniVoice",
+  "device": "cpu",
+  "batch_size": 200,
+  "resume_strategy": "each completed batch is committed to this dedicated branch before the review artifact is published",
+  "merge_policy": "human_audio_validation_required",
+  "created_at": "2026-12-29",
+  "note": "Resume only missing lot 28 audio files; preserve existing validated audio and keep lexical review status separate from pronunciation validation."
+}
