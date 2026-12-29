@@ -11,7 +11,7 @@ STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIO
 
 # (n, francais, soninke, region, definition, source, statut, variantes_csv, note_non_resolu)
 ROWS = [
-(1,"Poule","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","selinyeere; selinyelle","selinyeere = poule qui n'a pas encore pondu ; selinyelle = œuf de poule. ɲangaɲanga = poule d'eau (sens distinct, exclu du principal)."),
+(1,"Poule","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","selinyeere; selinyelle","selinyeere = poule qui n'a pas encore pondu ; selinyelle = œuf de poule. ñangañanga = poule d'eau (sens distinct, exclu du principal)."),
 (2,"Coq","ganma","Gajaaga / Bakel","Coq, oiseau mâle.","Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307","ATTESTÉ DOCUMENTAIREMENT","selinganma","dikidiki = marcher comme un coq (verbe, sens distinct)."),
 (3,"Poussin","","","","","NON RÉSOLU","","Pas de forme spécifique ; selinŋe = poule/poulet générique (pas le petit)."),
 (4,"Poule pondeuse","","","","","NON RÉSOLU","","Pas de forme spécifique."),
@@ -27,13 +27,13 @@ ROWS = [
 (14,"Dindon","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (15,"Dinde","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (16,"Perdrix","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(17,"Caille","jaxanŋoɲa","Gajaaga / Bakel","Caille.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(17,"Caille","jaxanŋoña","Gajaaga / Bakel","Caille.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
 (18,"Tourterelle","boore","non précisé","Tourterelle, pigeon.","Dictionnaire soninké.docx","CANDIDAT À VÉRIFIER","jaajinboore; janjinboore; madixanxurusi; xuduxudu; Boorinxulle","jaajinboore = tourterelle domestique ; madixanxurusi = tourterelle (validé référent) ; Boorinxulle = tourterelle (régional)."),
 (19,"Pigeon sauvage","","","","","NON RÉSOLU","","Pas de forme spécifique ; boore = tourterelle/pigeon générique."),
 (20,"Pigeon domestique","baxubaxu","non précisé","Pigeon.","Dictionnaire soninké.docx","CANDIDAT À VÉRIFIER","boore; makkaboore; Boore","makkaboore = pigeon variété (validé référent) ; biri = pigeon de Guinée ; Boore = pigeon (régional)."),
 (21,"Faisan","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (22,"Francolin","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(23,"Outarde","jaxaŋooɲe","Gajaaga / Bakel","Outarde.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
+(23,"Outarde","jaxaŋooñe","Gajaaga / Bakel","Outarde.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","",""),
 (24,"Autruche","firige","non précisé","Autruche.","Dictionnaire soninké.docx; Source lexicale régionale · RES-0238","CANDIDAT À VÉRIFIER","",""),
 (25,"Coucou","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (26,"Huppe fasciée","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -51,7 +51,7 @@ ROWS = [
 (38,"Milan","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (39,"Balbuzard pêcheur","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (40,"Chouette","","","","","NON RÉSOLU","","Pas de forme trouvée."),
-(41,"Hibou","gurugute","Gajaaga / Bakel","Hibou.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","suxunɲanjaare; gurugutte","suxunɲanjaare = hibou (externe) ; gurugutte = hibou (régional)."),
+(41,"Hibou","gurugute","Gajaaga / Bakel","Hibou.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","suxunñanjaare; gurugutte","suxunñanjaare = hibou (externe) ; gurugutte = hibou (régional)."),
 (42,"Effraie","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (43,"Busard","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (44,"Faucon crécerelle","","","","","NON RÉSOLU","","Pas de forme spécifique."),

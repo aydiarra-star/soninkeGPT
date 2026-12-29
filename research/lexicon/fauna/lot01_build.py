@@ -105,7 +105,7 @@ ROWS = [
 (90,"Garder un troupeau","nagaani","Gajaaga / Bakel","Garder les troupeaux (voir notion 86).","Dictionnaire soninké SIL/IPS L–Y","ATTESTÉ DOCUMENTAIREMENT","",""),
 (91,"Patte","ta","Gajaaga / Bakel","Pied / patte.","CNRS — transcription tonale · RES-0179","DÉJÀ PRÉSENT DANS LE CORPUS","kíttè (main/patte)",""),
 (92,"Sabot","kopobe","Gajaaga / Bakel","Sabot.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","kolobe, korobinse",""),
-(93,"Museau","ɲuuɲu","Gajaaga / Bakel","Mufle, museau.","Dictionnaire soninké SIL/IPS L–Y; glossaire_communautaire_web","ATTESTÉ DOCUMENTAIREMENT","Ñuuñu",""),
+(93,"Museau","ñuuñu","Gajaaga / Bakel","Mufle, museau.","Dictionnaire soninké SIL/IPS L–Y; glossaire_communautaire_web","ATTESTÉ DOCUMENTAIREMENT","Ñuuñu",""),
 (94,"Queue","qoqqe","non précisé","Queue d'un animal.","CNRS lexique des noms; Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","xoqe",""),
 (95,"Crinière","jigijikke","Gajaaga / Bakel","Crinière.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","saafo",""),
 (96,"Peau animale","","","","","NON RÉSOLU","","Pas de forme spécifique."),
