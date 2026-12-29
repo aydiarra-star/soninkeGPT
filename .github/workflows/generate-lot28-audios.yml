@@ -1,0 +1,208 @@
+name: Générer le lot audio Soninké 28 — reprise sauvegardée
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - "data/reports/lot28-audio-batch-request.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: soninkegpt-lot28-resumable
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer la branche de reprise
+        uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-resumable-2026-12-29
+          fetch-depth: 0
+
+      - name: Mémoriser main et les validations antérieures
+        run: |
+          git fetch origin main
+          echo "LOT28_BASE_SHA=$(git rev-parse origin/main)" >> "$GITHUB_ENV"
+          cp data/voice-memory.json /tmp/voice-memory-before.json
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Vérifier la file et les éventuels fichiers déjà générés
+        run: |
+          python - <<'PY'
+          import csv, json, unicodedata, wave
+          from pathlib import Path
+          def key(s):
+              return " ".join(unicodedata.normalize("NFC", str(s or "")).lower().split())
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          assert len(q)==800, f"800 lignes attendues, trouvé {len(q)}"
+          assert len({key(r["soninke"]) for r in q})==800, "Formes dupliquées"
+          assert sum(r["validation_status"]=="valide_par_referent" for r in q)==300
+          assert sum(r["validation_status"]=="audio_generation_authorized_lexical_review_pending" for r in q)==500
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          indexed={key(x.get("text","")):x for x in mem.get("audio",[])}
+          for row in q:
+              item=indexed.get(key(row["soninke"]))
+              if item is None:
+                  continue
+              assert item.get("kind")=="voice_clone_unreviewed", f"Audio préexistant non autorisé pour {row['soninke']}"
+              assert item.get("generation_queue")=="data/source/audio-lot-28-queue.csv", f"Provenance inattendue pour {row['soninke']}"
+              p=Path(item.get("url",""))
+              assert p.is_file(), f"Fichier déjà indexé absent: {p}"
+              with wave.open(str(p),"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0 and w.getcomptype()=="NONE"
+                  assert w.readframes(w.getnframes()), f"WAV vide: {p}"
+          print(f"File vérifiée: 800 formes distinctes; {sum(key(r['soninke']) in indexed for r in q)} fichiers du lot déjà sauvegardés.")
+          PY
+
+      - name: Vérifier les références vocales authentiques
+        run: |
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav","audio/snk-00258.wav"):
+              with wave.open(p,"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0 and w.getcomptype()=="NONE"
+                  assert w.readframes(w.getnframes())
+              print("Référence WAV valide:",p)
+          PY
+
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+
+      - name: Générer au maximum 200 nouveaux WAV
+        run: python scripts/generate_voice.py --generate --device cpu --limit 200 --validated-queue data/source/audio-lot-28-queue.csv
+
+      - name: Contrôler le progrès et protéger les audios validés
+        run: |
+          python - <<'PY'
+          import csv, json, unicodedata, wave
+          from pathlib import Path
+          def key(s):
+              return " ".join(unicodedata.normalize("NFC", str(s or "")).lower().split())
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          indexed={key(x.get("text","")):x for x in mem.get("audio",[])}
+          ready=[]
+          for row in q:
+              item=indexed.get(key(row["soninke"]))
+              if not item or item.get("kind")!="voice_clone_unreviewed" or item.get("generation_queue")!="data/source/audio-lot-28-queue.csv":
+                  continue
+              p=Path(item.get("url",""))
+              assert p.is_file(), f"WAV absent: {p}"
+              with wave.open(str(p),"rb") as w:
+                  assert w.getnframes()>0 and w.getframerate()>0 and w.getcomptype()=="NONE"
+                  assert w.readframes(w.getnframes()), f"WAV vide: {p}"
+              ready.append(row["soninke"])
+          assert ready, "Aucun nouveau fichier du lot 28 n'a été sauvegardé."
+          before=json.loads(Path("/tmp/voice-memory-before.json").read_text(encoding="utf-8"))
+          after={(x.get("text"),x.get("url")):x for x in mem.get("audio",[])}
+          fields=("kind","linguistic_validation","pronunciation_validation","validation_prononciation","translation_validation","validation_batch","validation_date","validated_by")
+          for old in before.get("audio",[]):
+              if old.get("kind")!="voice_clone_validated":
+                  continue
+              new=after.get((old.get("text"),old.get("url")))
+              assert new is not None, f"Audio validé disparu: {old.get('text')}"
+              for field in fields:
+                  if field in old:
+                      assert new.get(field)==old[field], f"Validation modifiée: {old.get('text')} / {field}"
+          print(f"Progression sauvegardable: {len(ready)}/800 audios du lot 28.")
+          PY
+          if git diff --name-status "$LOT28_BASE_SHA" -- audio/ | grep -Ev '^A[[:space:]]'; then
+            echo "::error::Un audio existant a été modifié ou supprimé."
+            exit 1
+          fi
+          git diff --exit-code "$LOT28_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
+
+      - name: Sauvegarder le lot généré dans la branche pour permettre la reprise
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          find audio/generated -maxdepth 1 -type f -name '*.wav' ! -name 'reference.wav' -print0 | xargs -0 -r git add --
+          git add -- data/voice-memory.json
+          if [ -f data/voice-generation-errors.csv ]; then git add -- data/voice-generation-errors.csv; fi
+          if git diff --cached --quiet; then
+            echo "Aucun nouveau fichier à sauvegarder."
+          else
+            git commit -m "Sauvegarder la progression audio du lot 28"
+            git push origin HEAD:audio-review/lot28-resumable-2026-12-29
+          fi
+
+      - name: Préparer le paquet d'écoute cumulatif
+        run: |
+          python - <<'PY'
+          import csv, json, shutil, unicodedata
+          from pathlib import Path
+          def key(s):
+              return " ".join(unicodedata.normalize("NFC", str(s or "")).casefold().split())
+          q=list(csv.DictReader(Path("data/source/audio-lot-28-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          mem=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          by_text={key(x.get("text","")):x for x in mem.get("audio",[])}
+          out=Path("review-bundle")
+          (out/"audio/generated").mkdir(parents=True,exist_ok=True)
+          shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
+          shutil.copy2("data/source/audio-lot-28-queue.csv",out/"audio-lot-28-queue.csv")
+          copied=0
+          for row in q:
+              item=by_text.get(key(row["soninke"]))
+              if not item or item.get("kind")!="voice_clone_unreviewed" or item.get("generation_queue")!="data/source/audio-lot-28-queue.csv":
+                  continue
+              src=Path(item.get("url",""))
+              if src.is_file():
+                  dest=out/src
+                  dest.parent.mkdir(parents=True,exist_ok=True)
+                  shutil.copy2(src,dest)
+                  copied+=1
+          if Path("data/voice-generation-errors.csv").exists():
+              shutil.copy2("data/voice-generation-errors.csv",out/"voice-generation-errors.csv")
+          (out/"README.txt").write_text(
+              f"Lot 28 — paquet cumulatif de revue humaine\nAudios WAV copiés et indexés: {copied}/800\n"
+              "300 formes étaient validées linguistiquement dans la file initiale; 500 restent à vérifier lexicalement.\n"
+              "Tous les clones générés restent non validés en prononciation jusqu'à écoute et confirmation explicites.\n"
+              "Aucun audio n'est fusionné automatiquement dans main.\n",encoding="utf-8")
+          print(f"Paquet cumulatif: {copied}/800 audios WAV.")
+          if copied==800:
+              print("LOT28_COMPLETE=1")
+          PY
+
+      - name: Publier le paquet d'écoute
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot28-progress-${{ github.run_number }}
+          path: review-bundle/
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Proposer les audios en PR sans fusion automatique
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot28-generated-800
+          base: main
+          delete-branch: false
+          title: "Revue humaine — lot audio 28 — 800 mots"
+          body: |
+            Lot 28: jusqu'à 800 formes lexicales.
+            300 formes étaient validées linguistiquement; 500 restent à vérifier lexicalement.
+            Les clones générés restent non validés en prononciation jusqu'à écoute et confirmation explicites.
+            Les audios validés antérieurs et le lexique source sont protégés.
+            Aucun audio n'est fusionné automatiquement dans main.
+          commit-message: "Préparer les audios du lot 28 pour écoute"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
