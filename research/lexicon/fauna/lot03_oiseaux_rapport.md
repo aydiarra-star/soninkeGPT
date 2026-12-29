@@ -2,7 +2,7 @@
 ## Rapport d'extraction, de recherche et d'audit (document de travail)
 
 **Date :** 2026-12-29
-**Branche :** `arena/d2af9ce4-soninkegpt` (depuis `main` `37c2ed1`)
+**Branche :** `research/fauna-lots-01-02-03` (depuis `main` `1bbcfbf`)
 **Statut :** document de base pour audit linguistique humain — **non prêt pour intégration** dans SoninkeGPT
 
 ---
@@ -25,6 +25,8 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
    (`janba`/`karadige` = vautour/épervier/martin-pêcheur) ; repérage des homonymes (ex. `kanpe` = aile ;
    `sopi` = picorer/piquer serpent ; `jonbo` = crête/fleur de maïs) ; exclusion des glosses zoologiques hors-sens.
 3. **Attribution d'un statut** parmi les six valeurs autorisées.
+
+3. **Normalisation orthographique (audit 2) :** les formes utilisant **ɲ** ont été converties en **ñ** (phonème palatal nasal identique, norme sénégalaise privilégiée) ; **ŋ** (eng) est conservé. Les homonymes et distinctions de sens sont préservés, aucune variante n'a été fusionnée.
 
 ## 3. Statuts autorisés (contrôle fermé)
 
@@ -60,7 +62,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 - **A. Oiseaux domestiques (1–15) :** `selinŋe` (poule/poulet), `ganma` (coq, attestée), `kengele` (pintade, attestée),
   `Wandalle` (canard, attestée), `boore` (tourterelle/pigeon), `baxubaxu` (pigeon).
   Vacants : poussin, poule pondeuse/couveuse, pintadeau, caneton, oie, oison, dindon, dinde.
-- **B. Oiseaux sauvages terrestres (16–30) :** `jaxanŋoɲa` (caille, attestée), `jaxaŋooɲe` (outarde, attestée),
+- **B. Oiseaux sauvages terrestres (16–30) :** `jaxanŋoña` (caille, attestée), `jaxaŋooñe` (outarde, attestée),
   `Kanjanbare` (calao, corpus), `firige` (autruche, candidat).
   Polysémie rapace : `karadige`/`janba` (vautour/épervier/martin-pêcheur, candidat).
   Vacants : perdrix, faisan, francolin, coucou, huppe fasciée, guêpier, rollier, aigle pêcheur.

@@ -114,6 +114,8 @@ ROWS = [
 ]
 
 def wcsv(path, header, rows):
+    if "/data/" in path or path.startswith("data/"):
+        raise SystemExit(f"Garde-fou : refus d'ecrire dans le lexique officiel (data/) : {path}")
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL)
         wr.writerow(header)

@@ -118,6 +118,8 @@ ROWS = [
 STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
 
 def wcsv(path, header, rows):
+    if "/data/" in path or path.startswith("data/"):
+        raise SystemExit(f"Garde-fou : refus d'ecrire dans le lexique officiel (data/) : {path}")
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL)
         wr.writerow(header)

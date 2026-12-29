@@ -2,7 +2,7 @@
 ## Rapport d'extraction, de recherche et d'audit (document de travail)
 
 **Date :** 2026-12-29
-**Branche :** `arena/d2af9ce4-soninkegpt` (depuis `main` `37c2ed1`)
+**Branche :** `research/fauna-lots-01-02-03` (depuis `main` `1bbcfbf`)
 **Statut :** document de base pour audit linguistique humain — **non prêt pour intégration** dans SoninkeGPT
 
 ---
@@ -29,6 +29,8 @@ fichiers de travail neufs.
    publication scientifique Halaoui 2002). Aucune recherche répétée inutile.
 4. **Attribution d'un statut** parmi les six valeurs autorisées, en distinguant attestation documentaire,
    candidat à vérifier, variété régionale, à confirmer au Gajaaga, non résolu, déjà présent dans le corpus.
+
+3. **Normalisation orthographique (audit 2) :** les formes utilisant **ɲ** ont été converties en **ñ** (phonème palatal nasal identique, norme sénégalaise privilégiée) ; **ŋ** (eng) est conservé. Les homonymes et distinctions de sens sont préservés, aucune variante n'a été fusionnée.
 
 ## 3. Statuts autorisés (contrôle fermé)
 
@@ -76,7 +78,7 @@ Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fi
   Vacants : fourrage, foin, herbe fraîche, son de céréales, aliment pour animaux, abreuvoir, étable, bergerie.
 - **Pratiques d'élevage (83–90) :** `nagaana` (berger), `xamu` (traire), `nagaani` (paître/garder). Vacants : éleveur,
   nourrir les animaux ; `bori` (attacher) et `saare` (mise bas) sont des glossaire-level — à confirmer au Gajaaga.
-- **Parties/pathologies (91–100) :** `ta` (patte), `kopobe` (sabot), `ɲuuɲu` (museau), `qoqqe` (queue), `jigijikke` (crinière),
+- **Parties/pathologies (91–100) :** `ta` (patte), `kopobe` (sabot), `ñuuñu` (museau), `qoqqe` (queue), `jigijikke` (crinière),
   `benne` (corne), `konbe` (mamelle). Vacants : peau animale, maladie animale, parasite animal.
 
 ## 6. Sources utilisées

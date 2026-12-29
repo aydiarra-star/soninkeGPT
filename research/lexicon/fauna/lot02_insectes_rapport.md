@@ -2,7 +2,7 @@
 ## Rapport d'extraction, de recherche et d'audit (document de travail)
 
 **Date :** 2026-12-29
-**Branche :** `arena/d2af9ce4-soninkegpt` (depuis `main` `37c2ed1`)
+**Branche :** `research/fauna-lots-01-02-03` (depuis `main` `1bbcfbf`)
 **Statut :** document de base pour audit linguistique humain — **non prêt pour intégration** dans SoninkeGPT
 
 ---
@@ -26,6 +26,8 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
    repérage des homonymes (ex. `xuude` = ver/chenille vs. `dugunoxo` = ver de terre ; `bosi/sugi` = sucer vs. insecte suceur).
 3. **Attribution d'un statut** parmi les six valeurs autorisées, en distinguant attestation documentaire,
    candidat à vérifier, variété régionale, à confirmer au Gajaaga, non résolu, déjà présent dans le corpus.
+
+3. **Normalisation orthographique (audit 2) :** les formes utilisant **ɲ** ont été converties en **ñ** (phonème palatal nasal identique, norme sénégalaise privilégiée) ; **ŋ** (eng) est conservé. Les homonymes et distinctions de sens sont préservés, aucune variante n'a été fusionnée.
 
 ## 3. Statuts autorisés (contrôle fermé)
 
@@ -62,15 +64,15 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
   attestée), `jaame` (guêpe/frelon, attestée), `buure` (criquet/sauterelle, candidat), `deebune` (fourmi volante, candidat).
   Vacants : mouche domestique, mouche bleue, moucheron, abeille sauvage, bourdon, libellule, demoiselle, cigale,
   locuste, termite ailé.
-- **B. Insectes rampants (21–40) :** `Boroxonille` (fourmi, corpus), `denŋeɲe` (fourmi rouge, candidat),
-  `xingiɲe` (fourmi magnan, candidat), `xaase` (termite, candidat), `Suturan-fuune` (cafard, corpus),
+- **B. Insectes rampants (21–40) :** `Boroxonille` (fourmi, corpus), `denŋeñe` (fourmi rouge, candidat),
+  `xingiñe` (fourmi magnan, candidat), `xaase` (termite, candidat), `Suturan-fuune` (cafard, corpus),
   `Xiñinxiña` (punaise de lit, corpus), `duune` (pou, attestée), `fette` (morpion, candidat),
   `kanmenlenme` (scarabée, attestée), `danme` (puce, candidat).
   Vacants : blatte, grillon, criquet terrestre, perce-oreille, coléoptère, bousier, charançon, coccinelle.
 - **C. Arachnides (41–50) :** `Sanbamiraana` (araignée, corpus ; historique Faidherbe), `sanbameranjala` (toile d'araignée,
-  candidat), `ɲanto` (scorpion, attestée). Vacants : scorpion noir/jaune, tique, acarien.
-- **D. Vers et myriapodes (51–60) :** `dugunoxo` (ver de terre, attestée), `ɲantonsi` (mille-pattes, attestée),
-  `tuŋuɲiɲe` (iule, candidat), `quudo` (larve, candidat). Vacants : ver intestinal, ver parasite, cent-pattes,
+  candidat), `ñanto` (scorpion, attestée). Vacants : scorpion noir/jaune, tique, acarien.
+- **D. Vers et myriapodes (51–60) :** `dugunoxo` (ver de terre, attestée), `ñantonsi` (mille-pattes, attestée),
+  `tuŋuñiñe` (iule, candidat), `quudo` (larve, candidat). Vacants : ver intestinal, ver parasite, cent-pattes,
   asticot, chenille processionnaire.
 - **E. Mollusques et aquatiques (61–70) :** `Tanbaxodoone` (escargot, attestée), `xaafura` (moule/coquille, candidat).
   Vacants : limacine, coquille d'escargot, œuf d'escargot, palourde, petite crevette, larve de moustique, têtard, petit crustacé.
@@ -78,7 +80,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
   bois, être humain) ou des verbes (sucer), pas des noms d'insectes nuisibles.
 - **G. Morphologie (81–90) :** `kanpe` (aile, candidat — glosse oiseau), `ta` (patte, corpus), `yelle` (œuf, candidat).
   Vacants : antenne, aiguillon, dard, mandibule, carapace, chrysalide, mue d'insecte.
-- **H. Comportements (91–100) :** `bunu` (piquer, candidat), `xiɲi` (mordre, candidat), `neenu` (ramper, attestée),
+- **H. Comportements (91–100) :** `bunu` (piquer, candidat), `xiñi` (mordre, candidat), `neenu` (ramper, attestée),
   `kanpindi` (voler, candidat — glosse oiseau), `sonundi` (tisser, attestée).
   Vacants : bourdonner, fourmiller, essaimer, se transformer en adulte, infestation.
 
@@ -101,7 +103,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 ## 8. Fiches de variantes et non résolus
 
 - **`lot02_insectes_variantes.csv`** — 24 lignes : formes alternatives/orthographiques (ex. `Suwaane/Siyane/siyánŋè` pour mouche ;
-  `bununbuna/bunanbuna` pour guêpe ; `tuŋuɲiɲe/Tugunuuñe` pour mille-pattes). **Non fusionnées** — à valider séparément.
+  `bununbuna/bunanbuna` pour guêpe ; `tuŋuñiñe/Tugunuuñe` pour mille-pattes). **Non fusionnées** — à valider séparément.
 - **`lot02_insectes_non_resolus.csv`** — 57 lignes : notions sans forme, avec piste d'élicitation et, le cas échéant,
   mention des faux positifs écartés.
 
