@@ -456,6 +456,7 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(sentenceRecall.includes("plusieurs formulations possibles"),
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
+  await evaluate('ensureAudioMetadataLoaded()');
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
@@ -646,8 +647,9 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
 
   // ── Composition lexicale de secours : garder l'ordre, les répétitions et signaler les mots absents ──
   const lexicalFallback = evaluate("composeLexicalPhraseFallback('je mange le riz chaque jour')");
-  assert(lexicalFallback && lexicalFallback.sentence, 'Une phrase multi-mots doit être composée avec les mots disponibles');
-  assert(/n|maro|yige|koota/i.test(lexicalFallback.sentence), `Les mots disponibles doivent être réutilisés : ${lexicalFallback.sentence}`);
+  assert.equal(lexicalFallback.sentence, '', 'Aucune phrase soninkée ne doit être assemblée par juxtaposition lexicale');
+  assert.equal(lexicalFallback.diagnosticOnly, true, 'Le fallback lexical ne doit produire qu’un diagnostic interne');
+  assert(lexicalFallback.mapped.some(item => /maro|yige/i.test(item.snk)), 'Les correspondances trouvées doivent rester disponibles séparément');
   const repeatedFallback = evaluate("composeLexicalPhraseFallback('je mange le riz et je mange')");
   assert(repeatedFallback && repeatedFallback.mapped.filter(x => {
     const token = String(x.token || '').toLocaleLowerCase('fr');
@@ -658,23 +660,25 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(partialFallback && partialFallback.missingFrench.includes('zorbax'),
     'Les mots sans correspondance doivent être signalés sans bloquer toute la composition');
   const fallbackReply = evaluate("fallbackComposedPhrase('je mange le riz chaque jour')");
-  assert(/Essai de composition — brouillon lexical non validé/i.test(fallbackReply),
-    'Quand la grammaire est incertaine, la réponse doit tout de même montrer un essai de composition explicitement non validé');
-  assert(fallbackReply.includes(lexicalFallback.sentence),
-    'Le meilleur essai lexical disponible doit être visible, sans être présenté comme une phrase correcte');
-  assert(/ordre français ne prouve pas l'ordre grammatical soninké/i.test(fallbackReply),
-    'Le brouillon doit avertir explicitement que l’ordre français ne valide pas la syntaxe soninkée');
+  assert(fallbackReply.startsWith('Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.'),
+    'Sans construction justifiée, la réponse doit refuser explicitement avec le message contractuel');
+  assert(!/Essai de composition — brouillon lexical/i.test(fallbackReply),
+    'Aucun brouillon assemblé ne doit être présenté, même à titre indicatif');
+  assert(/Correspondances lexicales trouvées/.test(fallbackReply) && /ne constituent pas une phrase soninkée composée/.test(fallbackReply),
+    'Les correspondances doivent être présentées séparément, sans phrase composée');
   assert(!/\{\{pair:/i.test(fallbackReply),
-    'Un brouillon non validé ne doit pas être balisé comme une phrase prononçable/validée');
-  assert(/Mots et expressions associés/i.test(fallbackReply),
-    'Les correspondances lexicales et leurs statuts doivent rester visibles');
+    'Aucune forme assemblée ne doit être balisée comme phrase prononçable/validée');
+  assert.equal(evaluate('state.lastLinguisticTrace.status'), 'INDISPONIBLE',
+    'Le refus doit être tracé avec le statut INDISPONIBLE');
 
   // Une structure française avec « être » ne doit plus interrompre l'essai lexical.
   const copulaDraft = evaluate("grammarAnswer('je suis à Dakar')");
   assert(/structure française avec « être »/i.test(copulaDraft),
     'La limite grammaticale de la copule doit être explicitée');
-  assert(!/La phrase n'est pas composée : la structure avec la copule/i.test(copulaDraft),
-    'Une copule non documentée ne doit plus bloquer toute tentative de brouillon lexical');
+  assert(copulaDraft.startsWith('Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.'),
+    'La copule non documentée doit conduire au refus contractuel, sans brouillon');
+  assert(!/\{\{pair:/i.test(copulaDraft),
+    'Aucune phrase copule assemblée ne doit être présentée');
 
   // ── Composition grammaticale : Sujet + Auxiliaire + Objet + Verbe (corpus attesté) ──
   // Inaccompli transitif : S + wa + O + V(-na/-ne/-ni)
@@ -694,6 +698,8 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   const corpusHit = evaluate("generateResponse('Traduis « tu as mangé le riz » en soninké')");
   assert(/\{\{pair:anké n'di maro n'yiga\|/.test(corpusHit) && /Phrase attestée dans le corpus/.test(corpusHit),
     `La phrase attestée du corpus doit primer, obtenu : ${corpusHit.slice(0, 240)}`);
+  assert.equal(evaluate('state.lastLinguisticTrace.status'), 'INDISPONIBLE',
+    'L’exemple candidat du corpus ne doit pas être tracé comme VALIDÉ');
   // Négation de l'inaccompli : nta + verbe inaccompli
   const neg = evaluate("generateResponse('Traduis « nous ne travaillons pas aujourd\\'hui » en soninké')");
   assert(/\{\{pair:O nta golini lenki\|/.test(neg), `Négation inaccompli attendue, obtenu : ${neg.slice(0, 200)}`);
@@ -705,19 +711,20 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(/sans correspondance lexicale|éléments sans correspondance|poisson/i.test(missing),
     `Le mot manquant doit être signalé sans l’inventer, obtenu : ${missing.slice(0, 240)}`);
   const missingLexical = evaluate("composeLexicalPhraseFallback('je mange du poisson avec le chat')");
-  assert(missingLexical && !missing.includes("{{pair:" + missingLexical.sentence + "|"),
-    'Le fallback ne doit pas afficher l’assemblage lexical complet comme phrase soninkée');
+  assert.equal(missingLexical.sentence, '', 'Le diagnostic lexical ne doit contenir aucune phrase assemblée');
+  assert(missing.includes('Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.'),
+    'La phrase non construisible doit recevoir le refus contractuel');
   assert(!/phrase composée automatiquement/i.test(missing),
     'Un fallback lexical incertain ne doit pas être présenté comme une phrase composée');
   // Si les mots existent, la composition doit aboutir même quand un complément
   // lexical est encore candidat/externe à vérifier (ex. « prière »).
   const prayer = evaluate("generateResponse('Traduis « je vais à la prière » en soninké')");
-  assert(/Phrase soninké composée à partir du lexique/.test(prayer) && /\{\{pair:/.test(prayer),
-    `Les mots disponibles doivent être transformés en phrase indicative, obtenu : ${prayer.slice(0, 360)}`);
-  assert(!/Correspondances lexicales trouvées — phrase non composée/.test(prayer),
-    'Une entrée lexicale disponible ne doit pas provoquer un arrêt au stade des correspondances');
-  assert(/daga/i.test(prayer) && /ɲaagaye|naagaye/i.test(prayer),
-    `La phrase doit réutiliser le verbe « daga » et le complément lexical de prière, obtenu : ${prayer.slice(0, 360)}`);
+  assert(/\{\{pair:N wa dagana ɲaagaye\|/.test(prayer) && /Statut : PROPOSITION/.test(prayer),
+    `La composition justifiée doit être présentée comme PROPOSITION, obtenu : ${prayer.slice(0, 360)}`);
+  assert.equal(evaluate('state.lastLinguisticTrace.status'), 'PROPOSITION',
+    'La composition à partir de règles validées doit être tracée comme PROPOSITION');
+  assert(evaluate('state.lastLinguisticTrace.ruleIds').includes('ongoing-variants'),
+    'La trace doit citer la règle grammaticale utilisée');
 
   // Une glose française pouvant correspondre à plusieurs formes soninkées ne doit jamais
   // être résolue silencieusement en choisissant la première ligne du lexique.

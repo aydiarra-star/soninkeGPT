@@ -25,7 +25,12 @@ class AudioVisibilityTests(unittest.TestCase):
         self.assertIn('Date.parse(a.validation_date || a.date_validation_prononciation || "")', app)
         self.assertIn('Date.parse(b.validation_date || b.date_validation_prononciation || "")', app)
         self.assertIn("if (!key) continue;", app)
-        self.assertIn("if (!state.audioList.some((audio) => audio.url === info.url)) state.audioList.push(info);", app)
+        # Dédoublonnage O(1) par Set (Phase 2) : même sémantique que l'ancien
+        # .some() quadratique — une URL déjà présente n'est jamais ré-ajoutée,
+        # et chaque URL ajoutée est immédiatement enregistrée dans le Set.
+        self.assertIn("const audioUrlSet = new Set(state.audioList.map((audio) => audio.url));", app)
+        self.assertIn("if (!audioUrlSet.has(info.url)) { audioUrlSet.add(info.url); state.audioList.push(info); }", app)
+        self.assertNotIn("if (!state.audioList.some((audio) => audio.url === info.url)) state.audioList.push(info);", app)
         self.assertIn("app.js?v=20261228-mobile-ui-unblock-1", index)
         self.assertIn("data/voice-memory.json?v=20261227-audio-recency-1", app)
 

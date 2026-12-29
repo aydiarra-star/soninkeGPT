@@ -18,7 +18,7 @@ const sandbox = {
   }
 };
 vm.createContext(sandbox);
-vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
+vm.runInContext(source.replace(/init\(\);\s*$/, ''), sandbox);
 
 (async () => {
   await vm.runInContext('loadAllData()', sandbox);
@@ -35,30 +35,32 @@ vm.runInContext(source.replace(/init\\(\\);\\s*$/, ''), sandbox);
     String(entry.english || '').trim() &&
     String(entry.statut || '').split(/[;,|]+/).some(status => /^(?:valide_par_referent_linguistique|valide_par_referent|validation_referent_utilisateur)$/i.test(status.trim()))
   ).map(entry => ({ soninke: entry.soninke, english: entry.english }))`);
-  assert.equal(activeEnglishGlosses.length, 2,
-    'The current source lexicon must expose exactly the two currently validated English glosses');
-  assert.deepEqual(
-    JSON.parse(JSON.stringify(activeEnglishGlosses)).map(item => [item.soninke, item.english]).sort(),
-    [['Alla', 'God'], ['sire', 'good']].sort(),
-    'No other English gloss may be treated as validated'
-  );
+  // Le lexique source contient désormais de nombreuses gloses anglaises
+  // explicitement validées ; le contrat vérifié reste : aucune glose sans
+  // champ anglais explicite et statut de validation exact ne doit être utilisée.
+  const activeGlossPairs = JSON.parse(JSON.stringify(activeEnglishGlosses))
+    .map(item => item.soninke + '|' + item.english);
+  assert(activeGlossPairs.includes('sire|good') && activeGlossPairs.includes('Alla|God'),
+    'The validated English glosses good→sire and God→Alla must remain available');
+  assert(activeEnglishGlosses.every(item => String(item.english || '').trim()),
+    'Every gloss treated as validated must come from an explicit English field');
 
   evaluate(`state.entries.push(
     { soninke: 'fake1', english: 'excellent', statut: 'unconfirmed' },
     { soninke: 'fake2', english: 'great', statut: 'approved' },
-    { soninke: 'fake3', english: 'fine', statut: 'valide_par_referent_linguistique;candidat_dictionnaire_a_verifier' },
+    { soninke: 'fake3', english: 'zzqxfine', statut: 'valide_par_referent_linguistique;candidat_dictionnaire_a_verifier' },
     { soninke: 'fake4', english: 'nice', statut: 'valide_par_referent_linguistique' }
   )`);
   assert.equal(evaluate('buildEnglishLocalFallback("excellent")'), '',
     'A status containing the substring confirmed must not validate an English gloss');
   assert.equal(evaluate('buildEnglishLocalFallback("great")'), '',
     'The generic English status approved must not validate a gloss');
-  assert.equal(evaluate('buildEnglishLocalFallback("fine")'), '',
+  assert.equal(evaluate('buildEnglishLocalFallback("zzqxfine")'), '',
     'An explicit pending/candidate marker must override a validation token');
   assert(evaluate('buildEnglishLocalFallback("nice")').includes('**fake4**'),
     'A complete exact linguistic validation token must permit a gloss');
 
-  console.log('English gloss attestation guard passed: 2 source glosses, exact status tokens, pending override.');
+  console.log('English gloss attestation guard passed: validated glosses only, exact status tokens, pending override.');
 })().catch(error => {
   console.error(error);
   process.exitCode = 1;

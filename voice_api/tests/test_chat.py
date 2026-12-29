@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
-from main import app
+from main import app, validated_remote_answer
 
 
 class ChatEndpointTests(unittest.TestCase):
@@ -317,6 +317,164 @@ class ChatEndpointTests(unittest.TestCase):
             json={"message": "Test", "response_language": "wo"},
         )
         self.assertEqual(response.status_code, 422)
+
+    def test_translation_mode_prompt_forbids_free_soninke_composition(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response()
+        ) as urlopen:
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange le riz » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Soninké: maro | Français: riz | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        body = json.loads(urlopen.call_args.args[0].data.decode("utf-8"))
+        prompt = body["messages"][0]["content"]
+        self.assertIn(
+            "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.",
+            prompt,
+        )
+        self.assertNotIn("OBLIGATION D'ESSAI", prompt)
+        self.assertNotIn("brouillon lexical", prompt)
+        self.assertNotIn("tente néanmoins une composition", prompt)
+        self.assertNotIn("tente tout de même une composition", prompt)
+
+    def test_remote_pair_form_absent_from_corpus_context_is_rejected(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response("{{pair:N wa foobar baz|Je mange quelque chose}}"),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Soninké: maro | Français: riz | Statut: validé",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        payload = response.json()
+        self.assertEqual(
+            payload["answer"],
+            "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase.",
+        )
+        self.assertTrue(payload["degraded"])
+
+    def test_remote_pair_form_present_in_corpus_context_is_accepted(self):
+        attested = "{{pair:N wa maro ke yigene|Je mange le riz}}"
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response(attested),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Traduis « je mange le riz » en soninké",
+                    "mode": "translation_vocabulary",
+                    "corpus_context": "Phrase attestée : N wa maro ke yigene | Français : Je mange le riz",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()["answer"], attested)
+
+    def test_remote_pair_form_absent_from_context_uses_english_refusal(self):
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen",
+            return_value=self.groq_response("{{pair:Xa zzz foobar|something fabricated}}"),
+        ):
+            response = self.client.post(
+                "/api/chat",
+                json={
+                    "message": "Translate 'something' into Soninke",
+                    "mode": "translation_vocabulary",
+                    "response_language": "en",
+                    "corpus_context": "Soninke: maro | French: rice",
+                },
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.json()["answer"],
+            "I don't yet have the validated linguistic elements needed to construct this sentence.",
+        )
+
+
+class RemoteGuardHardeningTests(unittest.TestCase):
+    """Phase 2.1 — deterministic guard against free remote Soninke generation."""
+
+    CONTEXT = (
+        "Phrase attestée : N wa maro ke yigene | Français : Je mange le riz\n"
+        "Soninké: Xa wouy Diom | Français : bonjour\n"
+        "Mot: Nawari | Français : merci"
+    )
+    REFUSAL_FR = (
+        "Je ne dispose pas encore des éléments linguistiques validés "
+        "nécessaires pour construire cette phrase."
+    )
+    REFUSAL_EN = (
+        "I don't yet have the validated linguistic elements needed "
+        "to construct this sentence."
+    )
+
+    def test_unquoted_fabricated_sentence_is_rejected(self):
+        self.assertEqual(
+            validated_remote_answer("Foobar baziri ketum.", self.CONTEXT, "fr"),
+            self.REFUSAL_FR,
+        )
+
+    def test_markerless_quoted_fabrication_is_rejected(self):
+        answer = "La traduction serait « zorblax ketum pla » selon le contexte."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_uppercase_eng_fabrication_is_rejected(self):
+        answer = "On écrit « Ŋa foobar baziri » dans le corpus."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_cyrillic_confusable_of_attested_form_is_rejected(self):
+        # Cyrillic Х (U+0425) looks like Latin X but must never validate a form.
+        answer = "On salue par « \u0425a wouy Diom »."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_substring_acceptance_is_forbidden(self):
+        self.assertEqual(
+            validated_remote_answer("{{pair:Nawarix|Merci}}", self.CONTEXT, "fr"),
+            self.REFUSAL_FR,
+        )
+        attested = "{{pair:Nawari|Merci}}"
+        self.assertEqual(validated_remote_answer(attested, self.CONTEXT, "fr"), attested)
+
+    def test_attested_pair_and_case_variant_are_accepted(self):
+        attested = "{{pair:N wa maro ke yigene|Je mange le riz}}"
+        self.assertEqual(validated_remote_answer(attested, self.CONTEXT, "fr"), attested)
+        upper = "{{pair:N WA MARO KE YIGENE|riz}}"
+        self.assertEqual(validated_remote_answer(upper, self.CONTEXT, "fr"), upper)
+
+    def test_token_salad_of_attested_words_is_rejected(self):
+        answer = "On trouve « maro yige koota » dans une phrase."
+        self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), self.REFUSAL_FR)
+
+    def test_legitimate_french_answers_are_accepted(self):
+        for answer in (
+            "Le corpus distingue les variantes régionales car les formes peuvent différer selon les régions et les traditions orales.",
+            "L'utilisateur demande « je mange du poisson » avec une question courte.",
+            "On salue par « Xa wouy Diom » quand on arrive.",
+            "On remercie en disant « Nawari ».",
+            "The corpus distinguishes regional variants because forms may differ across regions.",
+        ):
+            self.assertEqual(validated_remote_answer(answer, self.CONTEXT, "fr"), answer)
+
+    def test_unquoted_fabrication_uses_english_refusal(self):
+        self.assertEqual(
+            validated_remote_answer("Foobar baziri ketum.", self.CONTEXT, "en"),
+            self.REFUSAL_EN,
+        )
+
+    def test_empty_context_rejects_any_soninke_but_keeps_french(self):
+        self.assertEqual(validated_remote_answer("{{pair:N wa maro|riz}}", "", "fr"), self.REFUSAL_FR)
+        french = "Réponse entièrement en français, sans forme soninkée."
+        self.assertEqual(validated_remote_answer(french, "", "fr"), french)
 
 
 class VoiceEndpointTests(unittest.TestCase):

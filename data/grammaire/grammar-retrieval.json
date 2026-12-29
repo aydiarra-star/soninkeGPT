@@ -1,5 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
+  "generated_from": "data/grammaire/soninke.yaml",
+  "generator": "scripts/build_grammar_retrieval.py",
   "rules": [
     {
       "id": "pronoun-series",
@@ -25,7 +27,12 @@
         "Série diminutive : n (1sg), an (2sg), a (3sg), o (1pl), xa (2pl), i (3pl).",
         "Les pronoms diminutifs ne prennent jamais la particule."
       ],
-      "examples": []
+      "examples": [],
+      "status": "validated",
+      "provenance": "soninke.yaml#pronoms ; data/source/pronoms-personnels-valides-2026-10-25.csv",
+      "source_keys": [
+        "pronoms"
+      ]
     },
     {
       "id": "subject-particles",
@@ -49,6 +56,11 @@
         "anke m'fayi rini daga",
         "anke l'rini daga",
         "ŋ'wori"
+      ],
+      "status": "partially_validated",
+      "provenance": "soninke.yaml#particules (initiales n, p, l explicitement a_confirmer)",
+      "source_keys": [
+        "particules"
       ]
     },
     {
@@ -72,6 +84,12 @@
         "a yi terene",
         "anke n'yi terene",
         "ma-ma yi taxunu"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.en_cours et temps.en_cours_objet (exemples confirmés)",
+      "source_keys": [
+        "en_cours",
+        "en_cours_objet"
       ]
     },
     {
@@ -97,6 +115,15 @@
         "a fayi safandini",
         "nke fayi maro yigane",
         "anke m'fayi dagana watia"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.en_cours_wa, en_cours_objet_wa, en_cours_fayi, en_cours_objet_fayi, progressive_watia",
+      "source_keys": [
+        "en_cours_wa",
+        "en_cours_objet_wa",
+        "en_cours_fayi",
+        "en_cours_objet_fayi",
+        "progressive_watia"
       ]
     },
     {
@@ -114,7 +141,12 @@
         "Le futur proche est indiqué par le marqueur yi rini placé avant le verbe.",
         "Le fichier grammatical distingue ce futur proche du futur lointain, qui utilise rini seul."
       ],
-      "examples": []
+      "examples": [],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.future (yi rini)",
+      "source_keys": [
+        "future"
+      ]
     },
     {
       "id": "future-distant",
@@ -133,6 +165,11 @@
       "examples": [
         "nke rini daga",
         "anke l'rini daga"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.future_lointain ; classes.regulier confirmé 2026-09-25",
+      "source_keys": [
+        "future_lointain"
       ]
     },
     {
@@ -176,6 +213,12 @@
         "Xa da maro yiga",
         "I da maro yiga",
         "ake n'di maro n'yiga"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.past_object et temps.past_object_da (paradigme diminutif confirmé par le référent)",
+      "source_keys": [
+        "past_object",
+        "past_object_da"
       ]
     },
     {
@@ -201,6 +244,14 @@
         "ke kitabe wutu",
         "maxa daga",
         "xa guiri"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.imperatif, imperatif_objet, imperatif_negatif, imperatif_pluriel ; classes.regulier (confirmé)",
+      "source_keys": [
+        "imperatif",
+        "imperatif_objet",
+        "imperatif_negatif",
+        "imperatif_pluriel"
       ]
     },
     {
@@ -236,6 +287,14 @@
         "maxa daga",
         "anke n'ti rini daga",
         "anke n'taxa rini daga"
+      ],
+      "status": "partially_validated",
+      "provenance": "soninke.yaml#temps.past_negative, future_negative, future_negative_ntaxa ; limite : past_negative diminutifs « généralement (retenu pour le moment) » dans classes.regulier",
+      "source_keys": [
+        "past_negative",
+        "future_negative",
+        "future_negative_ntaxa",
+        "imperatif_negatif"
       ]
     },
     {
@@ -265,6 +324,12 @@
         "a na yige",
         "anke na n'sefe",
         "a na maro n'yiga"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.demande et demande_objet ; classes.regulier (douze pronoms validés 2026-09-25)",
+      "source_keys": [
+        "demande",
+        "demande_objet"
       ]
     },
     {
@@ -292,6 +357,57 @@
       ],
       "examples": [
         "nke fayi rini daga"
+      ],
+      "status": "validated",
+      "provenance": "soninke.yaml#temps.imminent ; classes.regulier (douze pronoms validés 2026-09-25)",
+      "source_keys": [
+        "imminent"
+      ]
+    },
+    {
+      "id": "past-intransitive",
+      "title": "Passé intransitif",
+      "terms": [
+        "passé intransitif",
+        "accompli intransitif",
+        "sans objet"
+      ],
+      "facts": [
+        "Construction accomplie sans objet : marqueur null dans soninke.yaml (temps.past) ; la particule éventuelle suit la règle des pronoms concernés.",
+        "Exemples attestés dans le corpus : « N daga » ; « Aké n'daga sakha lenki ».",
+        "La particule n'est pas ajoutée pour les initiales n, p et l, dont la forme exacte reste à confirmer."
+      ],
+      "examples": [
+        "N daga",
+        "Aké n'daga sakha lenki"
+      ],
+      "status": "partially_validated",
+      "provenance": "soninke.yaml#temps.past ; exemples préexistants SNK-GRM du lexique (app.js, avant Phase 2)",
+      "source_keys": [
+        "past"
+      ]
+    },
+    {
+      "id": "imperfective-form",
+      "title": "Forme inaccomplie (gérondif)",
+      "terms": [
+        "gérondif",
+        "gerondif",
+        "forme inaccomplie"
+      ],
+      "facts": [
+        "Les classes de conjugaison de soninke.yaml utilisent la forme {gerondif} ou {gerondif_objet} attestée pour chaque verbe.",
+        "Aucun suffixe n'est ajouté automatiquement par SoninkeGPT : sans forme inaccomplie attestée dans le lexique, la construction est refusée."
+      ],
+      "examples": [
+        "dagana",
+        "yigene",
+        "rini"
+      ],
+      "status": "documented",
+      "provenance": "soninke.yaml#classes.regulier (forme {gerondif}) ; entrées verbe_gerondif du lexique central",
+      "source_keys": [
+        "classes.regulier.conjugaison.en_cours"
       ]
     }
   ]

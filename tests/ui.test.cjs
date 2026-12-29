@@ -50,7 +50,7 @@ assert(responseLanguage && responseLanguage.includes('value="fr"') && responseLa
   'Le sélecteur doit proposer le français et l’anglais');
 assert(js.includes('soninkegpt_response_language'), 'La préférence linguistique doit être persistée');
 assert(js.includes('response_language: responseLanguage'), 'La langue doit être transmise à l’API');
-assert(js.includes('&& responseLanguage !== "en"'), 'Le mode anglais doit traiter aussi les requêtes courtes');
+assert(js.includes('if (responseLanguage === "en")'), 'Le mode anglais doit traiter aussi les requêtes courtes');
 assert(html.includes('src="ui-language.js'), 'Le module de langue de l’interface doit être chargé');
 
 // 1. Page d'accueil épurée (#welcome-screen)
@@ -388,7 +388,7 @@ assert(soninkePronounPhrase.context.includes('Soninké: A'),
   "Le pronom court A doit rester recherchable dans une séquence contenant une autre forme soninkée connue");
 assert(soninkePronounPhrase.context.includes('Soninké: xari'),
   "La recherche d’une séquence soninkée doit conserver l’autre forme connue");
-assert.match(js, /sources:\s*sources\.slice\(0,\s*10\)/,
+assert.match(js, /sources:\s*\[[^\]]*\]\.slice\(0,\s*10\)/,
   "Le navigateur doit respecter la limite de 10 références acceptée par l’API");
 
 // Fermeture globale : l'état accessible de l'Académie doit suivre la fermeture visuelle.

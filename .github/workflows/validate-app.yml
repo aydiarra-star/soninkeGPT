@@ -315,6 +315,8 @@ jobs:
           node tests/grammar-query-guardrails.test.cjs
           node tests/referent-confirmed-temporal-pairs.test.cjs
           node tests/public-response-privacy.test.cjs
+          node tests/linguistic-contract.test.cjs
+          node tests/phase21-hardening.test.cjs
           node tests/ui.test.cjs
           node tests/ui-language.test.cjs
           node tests/i18n-catalog.test.cjs

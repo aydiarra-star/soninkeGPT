@@ -9,6 +9,7 @@ from __future__ import annotations
 import os
 import json
 import re
+import unicodedata
 import threading
 import time
 import urllib.parse
@@ -188,6 +189,180 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
     }
 
 
+# Phase 2.1 — remote-answer linguistic guard (backend mirror of the client).
+# Detection: {{pair:...}} tags, quoted spans (except spans judged French) and
+# runs of Soninke-plausible tokens even without quotes or tags. Detection uses
+# a Unicode skeleton (NFKC + Cyrillic/Greek confusables mapped to Latin,
+# ŋ/ñ/ɲ in any case); validation compares the raw form against the supplied
+# corpus context by exact consecutive token equality — never substring, never
+# after confusable-to-Latin conversion. In doubt, reject (contractual refusal).
+_REMOTE_GUARD_CONFUSABLES = {
+    "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0445": "x", "\u0443": "y",
+    "\u0456": "i", "\u0458": "j", "\u0455": "s", "\u04bb": "h", "\u0501": "d", "\u050d": "g", "\u051b": "q",
+    "\u051d": "w", "\u0475": "v", "\u043a": "k", "\u043c": "m", "\u043d": "h", "\u0442": "t", "\u0432": "b",
+    "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K", "\u041c": "M", "\u041d": "H", "\u041e": "O",
+    "\u0420": "P", "\u0421": "C", "\u0422": "T", "\u0423": "Y", "\u0425": "X",
+    "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u03ba": "k", "\u03bd": "v", "\u03bf": "o", "\u03c1": "p",
+    "\u03c4": "t", "\u03c5": "u", "\u03c7": "x", "\u03c9": "w",
+    "\u0391": "A", "\u0395": "E", "\u0399": "I", "\u039a": "K", "\u039c": "M", "\u039d": "N", "\u039f": "O",
+    "\u03a1": "P", "\u03a4": "T", "\u03a7": "X",
+}
+
+_REMOTE_GUARD_FRENCH_TOKENS = set((
+    "je tu il elle nous vous ils elles on le la les de des du un une est sont suis es ai as et ou mais que qui quoi dont "
+    "ce cet cette ces dans pour avec sans sur sous chez aux au en y a ne pas plus mon ton son notre votre mes tes ses leur leurs "
+    "se sa ma ta comment pourquoi quand tout tous toute toutes comme etre avoir fait faire dit dire soninke corpus lexique "
+    "forme formes phrase mots mot sens langue francais merci bonjour salut revoir oui bienvenue aurevoir"
+).split())
+
+_REMOTE_GUARD_PARTICLE_TOKENS = {"wa", "yi", "rini", "fayi", "da", "nta", "ndi", "ke", "su", "ga", "tan", "xa", "do"}
+
+_REMOTE_GUARD_TOKEN_RE = re.compile(r"[^\W\d_]+(?:['\u2019][^\W\d_]+)*", re.UNICODE)
+_REMOTE_GUARD_STRONG_CHARS = "\u014b\u014a\u00f1\u00d1\u0272\u019d"  # ŋ Ŋ ñ Ñ ɲ Ɲ
+_REMOTE_GUARD_NON_LATIN_RE = re.compile(r"[\u0370-\u03ff\u0400-\u052f\uff01-\uff5e]")
+
+
+def _remote_guard_skeleton(text: str) -> str:
+    normalized = unicodedata.normalize("NFKC", text or "")
+    return "".join(_REMOTE_GUARD_CONFUSABLES.get(ch, ch) for ch in normalized)
+
+
+def _remote_guard_fold(token: str) -> str:
+    decomposed = unicodedata.normalize("NFD", token or "")
+    stripped = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
+    return stripped.replace("\u2019", "'").replace("\u2018", "'").strip().casefold()
+
+
+def _remote_guard_token_plausible(folded: str) -> bool:
+    if not folded or len(folded) < 2 or folded in _REMOTE_GUARD_FRENCH_TOKENS:
+        return False
+    bare = folded.replace("'", "")
+    if not bare:
+        return False
+    if any(ch not in "abcdefghijklmnopqrstuvwxyz\u014b\u0272" for ch in bare):
+        return False
+    for prev, cur in zip(bare, bare[1:]):
+        if prev in "aeiou" and cur in "aeiou" and prev != cur:
+            return False
+    runs = re.findall(r"[^aeiou\u014b\u0272]+", bare)
+    for index, run in enumerate(runs):
+        if len(run) > 2:
+            return False
+        if len(run) == 2 and (index == 0 or index == len(runs) - 1):
+            return False
+        if len(run) == 2 and run in {"ch", "gn", "ll", "qu", "ph", "th"}:
+            return False
+    if not any(ch in "aeiou" for ch in bare):
+        return False
+    if re.search(r"(tion|sion|ment|ette|eaux|aux|ance|ence|ite|ais|ait|aient|ez|iez|ons|ent|er)$", bare):
+        return False
+    return True
+
+
+def _remote_guard_span_looks_french(folded_tokens: list[str]) -> bool:
+    if not folded_tokens:
+        return False
+    if len(folded_tokens) == 1:
+        return folded_tokens[0] in _REMOTE_GUARD_FRENCH_TOKENS
+    return any(token in _REMOTE_GUARD_FRENCH_TOKENS for token in folded_tokens)
+
+
+def _remote_guard_candidates(answer: str, context_token_set: set[str]) -> list[str]:
+    candidates: list[str] = []
+    for candidate in re.findall(r"\{\{pair:([^|}]+)\|", answer or ""):
+        if candidate.strip():
+            candidates.append(candidate.strip())
+    quoted_patterns = (
+        r"\u00ab([^»]+)»",
+        r"\u201c([^\u201d]+)\u201d",
+        r'"([^"\n]+)"',
+        r"\u2018([^\u2019]+)\u2019",
+        r"(?:^|[\s(])'([^'\n]{2,}?)'(?=[\s).,;:!?]|$)",
+    )
+    for pattern in quoted_patterns:
+        for match in re.finditer(pattern, answer or ""):
+            span = match.group(1).strip()
+            if not span:
+                continue
+            skeleton = _remote_guard_skeleton(span)
+            folded_tokens = [_remote_guard_fold(t) for t in _REMOTE_GUARD_TOKEN_RE.findall(skeleton)]
+            all_known = bool(folded_tokens) and all(t in context_token_set for t in folded_tokens)
+            has_strong = any(ch in _REMOTE_GUARD_STRONG_CHARS for ch in skeleton)
+            if _remote_guard_span_looks_french(folded_tokens) and not has_strong and not all_known:
+                continue
+            candidates.append(span)
+    masked = re.sub(r"\{\{pair:[^}]*\}\}", lambda m: " " * len(m.group(0)), answer or "")
+    masked = re.sub(r"\u00ab[^»]*»|\u201c[^\u201d]*\u201d|\"[^\"\n]*\"|\u2018[^\u2019]*\u2019",
+                    lambda m: " " * len(m.group(0)), masked)
+    run: list[tuple[str, int, int, bool]] = []
+
+    def flush() -> None:
+        if not run:
+            return
+        if len(run) >= 3 or any(item[3] for item in run):
+            candidates.append((answer or "")[run[0][1]:run[-1][2]])
+        run.clear()
+
+    prev_end = -1
+    for match in _REMOTE_GUARD_TOKEN_RE.finditer(masked):
+        raw = match.group(0)
+        if prev_end >= 0:
+            gap = masked[prev_end:match.start()]
+            if re.search(r"[.!?;:,\u2026]", gap) or "   " in gap:
+                flush()
+        skeleton = _remote_guard_skeleton(raw)
+        folded = _remote_guard_fold(skeleton)
+        strong = any(ch in _REMOTE_GUARD_STRONG_CHARS for ch in skeleton)
+        known = _remote_guard_fold(raw) in context_token_set
+        suggestive = known or strong or (
+            folded not in _REMOTE_GUARD_FRENCH_TOKENS
+            and (folded in _REMOTE_GUARD_PARTICLE_TOKENS or _remote_guard_token_plausible(folded))
+        )
+        if suggestive:
+            run.append((raw, match.start(), match.end(), strong))
+        else:
+            flush()
+        prev_end = match.end()
+    flush()
+    return list(dict.fromkeys(candidates))
+
+
+def _remote_guard_candidate_attested(candidate: str, context_tokens: list[str]) -> bool:
+    if _REMOTE_GUARD_NON_LATIN_RE.search(candidate or ""):
+        return False
+    candidate_tokens = [_remote_guard_fold(t) for t in _REMOTE_GUARD_TOKEN_RE.findall(candidate or "")]
+    candidate_tokens = [t for t in candidate_tokens if t]
+    if not candidate_tokens:
+        return True
+    width = len(candidate_tokens)
+    return any(
+        context_tokens[i:i + width] == candidate_tokens
+        for i in range(len(context_tokens) - width + 1)
+    )
+
+
+def validated_remote_answer(answer: str, corpus_context: str, response_language: str) -> str:
+    """Reject remote Soninke forms absent from the supplied corpus context.
+
+    The frontend can only trust a Soninke form when its tokens appear —
+    consecutively and exactly, never as a substring — in the corpus context
+    sent by the client. Detection covers {{pair:...}} tags, quoted spans and
+    unquoted Soninke-plausible runs, including ŋ/ñ/ɲ in any case and
+    Cyrillic/Greek confusables (which are detected but never validated by
+    conversion). Anything else is a free generation and is replaced by the
+    contractual refusal sentence.
+    """
+    context_tokens = [_remote_guard_fold(t) for t in _REMOTE_GUARD_TOKEN_RE.findall(corpus_context or "")]
+    candidates = _remote_guard_candidates(answer or "", set(context_tokens))
+    if any(not _remote_guard_candidate_attested(c, context_tokens) for c in candidates):
+        return (
+            "I don't yet have the validated linguistic elements needed to construct this sentence."
+            if response_language == "en"
+            else "Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase."
+        )
+    return answer
+
+
 @app.post("/api/chat")
 def chat(request: ChatRequest):
     """Generate a response using bounded conversation history and caller-provided corpus context."""
@@ -208,18 +383,20 @@ def chat(request: ChatRequest):
             "une traduction, un exemple ou une source; n'invente pas non plus de particule, de conjugaison "
             "ni d'ordre des mots. Ne concatène jamais "
             "les traductions mot à mot dans l'ordre français pour prétendre former une phrase soninkée. "
-            "Si une phrase exacte n'existe pas, tente tout de même une composition indicative en réutilisant "
-            "chaque mot demandé qui possède une correspondance dans le corpus. OBLIGATION D'ESSAI DE "
-            "COMPOSITION : pour toute demande de phrase ou d'utilisation de plusieurs mots, ne t'arrête "
-            "jamais à une simple liste lexicale. Recherche toutes les formes pertinentes, y compris les "
-            "variantes et les entrées candidates ; ne te limite pas au premier résultat et n'omets aucun "
-            "mot demandé sans l'expliquer. Choisis les formes selon leur catégorie, leur sens français "
-            "et le contexte. Applique d'abord les règles et exemples grammaticaux présents. Si une règle "
-            "manque, ne fabrique ni flexion ni particule : propose une structure partielle avec "
-            "[élément grammatical à confirmer], puis précise exactement ce qui empêche une phrase "
-            "naturelle fiable. Si plusieurs formes soninkées concurrentes existent, conserve leurs "
-            "statuts et signale l'ambiguïté. L'essai de composition n'est jamais une validation. "
-            "Ne présente jamais une phrase composée comme attestée. Utilise les statuts de validation "
+            "Si aucune phrase complète attestée ne correspond à la demande, ne compose SURTOUT PAS de phrase "
+            "soninkée : n'assemble jamais les mots trouvés, même à titre de brouillon, d'essai ou de structure "
+            "partielle, et ne concatène jamais les correspondances dans l'ordre français. Les correspondances "
+            "lexicales séparées ne constituent pas une phrase soninkée. Reprends uniquement, mot pour mot, une "
+            "forme complète réellement présente dans le contexte transmis. Si le contexte ne contient pas de "
+            "forme complète permettant de répondre à une demande de phrase, réponds uniquement par la phrase "
+            "exacte de refus suivante (en français) : « Je ne dispose pas encore des éléments linguistiques "
+            "validés nécessaires pour construire cette phrase. » Si la langue de réponse est l'anglais, utilise "
+            "exactement : “I don't yet have the validated linguistic elements needed to construct this "
+            "sentence.” N'ajoute aucune forme soninkée composée après ce refus. "
+            "Choisis les formes selon leur catégorie, leur sens français "
+            "et le contexte. Si plusieurs formes soninkées concurrentes existent, conserve leurs "
+            "statuts et signale l'ambiguïté. "
+            "Utilise les statuts de validation "
             "uniquement pour évaluer la fiabilité. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Demande une validation humaine lorsque les éléments sont insuffisants."
@@ -243,7 +420,11 @@ def chat(request: ChatRequest):
             "N'invente pas de faits, de mots, de traductions ni de règles grammaticales. "
             "Ne cite jamais de source, de référence, d'URL, de nom de document ou de provenance. "
             "Si les éléments fournis ne suffisent pas, explique précisément ce qui manque et demande une "
-            "précision utile (phrase complète, sens visé ou variante régionale)."
+            "précision utile (phrase complète, sens visé ou variante régionale). "
+            "Ne compose jamais de phrase soninkée nouvelle et n'assemble aucun brouillon, même marqué non "
+            "validé : pour une demande de traduction de phrase, reprends uniquement une forme complète présente "
+            "mot pour mot dans le contexte transmis ; sinon, réponds uniquement par : « Je ne dispose pas encore "
+            "des éléments linguistiques validés nécessaires pour construire cette phrase. »"
         )
 
     # Socle commun : ces règles s'appliquent à toutes les demandes, tous les modes et les recherches futures.
@@ -255,7 +436,7 @@ CONTINUITÉ : utilise le contexte de la conversation et les décisions déjà pr
 
 RIGUEUR ET INCERTITUDE : sépare explicitement les faits établis, les informations rapportées, les hypothèses, les interprétations et les points non vérifiés. Ne transforme jamais une possibilité en certitude. Signale les limites qui changent réellement la réponse, sans alarmisme ni avertissement technique brut. Si tu ne sais pas, dis-le simplement et indique ce qui permettrait de vérifier. N'invente ni données, ni citations, ni résultats, ni sources, ni actions.
 
-LANGUE SONINKÉE : le corpus local transmis est la référence pour les formes soninkées. Respecte exactement les graphies, diacritiques, tons, espaces, variantes, sens, régions et statuts fournis. Distingue forme validée, variante explicitement reliée, candidate, forme à vérifier et forme exclue. Ne fusionne jamais deux entrées et ne déduis jamais une équivalence de leur ressemblance. Une validation audio prouve au plus la prononciation du fichier, pas le sens ni la grammaticalité. N'invente jamais de lexème, de flexion, de particule ni de règle grammaticale. Pour une demande de phrase, tente néanmoins une composition avec les formes effectivement retrouvées : applique les règles et exemples présents dans le contexte ; si la syntaxe nécessaire n'est pas établie, affiche un brouillon lexical/une structure partielle clairement marqué « non validé », conserve les éléments non résolus sous forme de [marqueur à confirmer] et explique les limites. Un tel brouillon ne doit jamais être présenté comme une traduction correcte, une phrase attestée ou une formulation naturelle ; ne lui attribue pas de balisage audio de phrase. Ne remplace pas l'essai par une simple liste de mots. L'absence d'une forme dans un extrait de contexte incomplet ne prouve pas qu'elle n'existe pas. N'introduis pas de mots bambara, mandingues, wolof ou d'autres langues comme du soninké.
+LANGUE SONINKÉE : le corpus local transmis est la référence pour les formes soninkées. Respecte exactement les graphies, diacritiques, tons, espaces, variantes, sens, régions et statuts fournis. Distingue forme validée, variante explicitement reliée, candidate, forme à vérifier et forme exclue. Ne fusionne jamais deux entrées et ne déduis jamais une équivalence de leur ressemblance. Une validation audio prouve au plus la prononciation du fichier, pas le sens ni la grammaticalité. N'invente jamais de lexème, de flexion, de particule ni de règle grammaticale. Pour une demande de phrase, ne compose jamais de nouvelle phrase soninkée et n'affiche aucun brouillon assemblé, même marqué non validé : reprends uniquement les formes complètes présentes mot pour mot dans le contexte transmis. Si aucune forme complète attestée ne permet de répondre, refuse explicitement avec la phrase exacte : « Je ne dispose pas encore des éléments linguistiques validés nécessaires pour construire cette phrase. » (en anglais si la langue de réponse est l'anglais : “I don't yet have the validated linguistic elements needed to construct this sentence.”). Les correspondances lexicales séparées peuvent être citées comme éléments distincts, sans jamais former une phrase. L'absence d'une forme dans un extrait de contexte incomplet ne prouve pas qu'elle n'existe pas. N'introduis pas de mots bambara, mandingues, wolof ou d'autres langues comme du soninké.
 
 RECHERCHES ET CONNAISSANCES : identifie d'abord le type de demande (langue, histoire, culture, botanique, société, géographie, science ou autre) et traite-la avec la méthode adaptée. Pour une recherche documentaire, confronte les informations disponibles, privilégie les sources primaires, institutionnelles et spécialisées, vérifie les dates et le contexte géographique, et distingue les témoignages directs des identifications scientifiques. Le corpus lexical soninké et les sources externes sont deux preuves différentes : une source externe ne valide jamais à elle seule une forme ou une traduction soninkée. Si une recherche externe n'a pas réellement été effectuée ou si aucun résultat externe n'est fourni, ne prétends pas avoir consulté Internet. Si les éléments sont contradictoires, expose les divergences au lieu de choisir arbitrairement. Dans la réponse destinée à l'utilisateur, donne une synthèse claire sans afficher de références, URL ou bibliographie sauf demande explicite ; conserve les distinctions et les éléments de provenance utiles au suivi interne lorsqu'ils sont disponibles.
 
@@ -478,6 +659,10 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
             status_code=503,
             detail="Aucun fournisseur IA n’a pu répondre. Vérifiez les clés API et quotas dans Render.",
         )
+    guarded_answer = validated_remote_answer(answer, context_block, request.response_language)
+    if guarded_answer != answer:
+        failures.append("unvalidated_pair_rejected")
+    answer = guarded_answer
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
     warning_parts = []
