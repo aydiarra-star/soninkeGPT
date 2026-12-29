@@ -2376,6 +2376,14 @@ function parseFrenchStructure(text) {
     complementEntry: null,
     timeWord: null,
     timeEntry: null,
+    // Phase 2.1 : mot français et définitude ayant servi à choisir chaque
+    // entrée, pour détecter les ambiguïtés non départagées avant composition.
+    subjectWord: null,
+    subjectDefinite: false,
+    verbLemmaForm: null,
+    objectDefinite: false,
+    adjectiveWord: null,
+    placeDefinite: false,
     negation: false,
     tense: "imperfective",
     interrogative: /[?]\s*$/.test(String(text).trim()) || /^(?:est-ce que|qu'est-ce que)\b/i.test(normalizeWord(text)),
@@ -2413,6 +2421,8 @@ function parseFrenchStructure(text) {
         const entry = bestSoninkeEntry(lookupTerm(lexicalPiece), "nom|syntagme|lexeme|partie_du_corps", { definite, directKey: lexicalPiece, strictContent: true });
         if (entry) {
           g.subjectEntry = entry;
+          g.subjectWord = lexicalPiece;
+          g.subjectDefinite = definite;
           work = work.slice(work.indexOf(piece) + piece.length).trim();
           break;
         }
@@ -2489,7 +2499,8 @@ function parseFrenchStructure(text) {
     const placeM = flat.match(/(?:^|\s)(?:au|aux|a la|a l'|a|dans|chez|en|sur)\s+(.+)$/i);
     if (placeM && placeM[1] && hasFrenchNounGuess(placeM[1])) {
       g.placeWord = stripLeadingArticle(placeM[1]);
-      const found = lookupFrenchNounPhrase(g.placeWord.split(/\s+/), 2, { definite: /(?:au|aux|a\s+la|a\s+l')/i.test(placeM[0]) });
+      g.placeDefinite = /(?:au|aux|a\s+la|a\s+l')/i.test(placeM[0]);
+      const found = lookupFrenchNounPhrase(g.placeWord.split(/\s+/), 2, { definite: g.placeDefinite });
       if (found) {
         g.placeEntry = found.entry;
       } else {
@@ -2516,6 +2527,7 @@ function parseFrenchStructure(text) {
       verbIndex = i;
       g.verbWord = tok;
       g.verbEntry = found.entry;
+      g.verbLemmaForm = found.form;
       break;
     }
   }
@@ -2539,6 +2551,7 @@ function parseFrenchStructure(text) {
       detCount++;
     }
     const afterNoDet = after.slice(detCount);
+    g.objectDefinite = definite;
     if (!g.objectEntry && afterNoDet.length && !FR_TIME_LIST.includes(afterNoDet.join(" "))) {
       const found = lookupFrenchNounPhrase(afterNoDet, 2, { definite });
       if (found && !/^(pas|plus|jamais)$/i.test(afterNoDet[0])) {
@@ -2550,6 +2563,7 @@ function parseFrenchStructure(text) {
           const adjEntry = bestSoninkeEntry(lookupTerm(adjToken), "adjectif|quantitatif|quantificateur|adverbe", { directKey: adjToken, strictContent: true });
           if (adjEntry && /adjectif|quantit|adverbe/i.test(adjEntry.categorie || "")) {
             g.adjectiveEntry = adjEntry;
+            g.adjectiveWord = adjToken;
             consumed++;
           }
         }
@@ -2574,6 +2588,71 @@ function parseFrenchStructure(text) {
   if (/futur lointain|plus tard(?:\s+que|\b)/i.test(original) && g.tense === "future") g.tense = "futureFar";
 
   return g;
+}
+
+// Phase 2.1 — ambiguïtés lexicales non départagées : si le mot français d'un
+// slot a pour glose complète identique plusieurs formes soninkées distinctes
+// (catégorie du slot), la composition est interdite. Seuls des départages
+// fiables lèvent l'ambiguïté : forme définie confirmée par le référent
+// (« maro ke »), statut validé contre candidats en attente, ou gérondif
+// attesté lorsqu'une forme inaccomplie est requise. Une ambiguïté n'est
+// jamais transformée en validation : les correspondances restent séparées.
+function ambiguousSlotForms(slotWord, categoryRe, opts = {}) {
+  const word = String(slotWord || "").trim();
+  if (!word) return [];
+  const lk = lookupTerm(word);
+  let pool = [...(lk.exact || []), ...(lk.starts || [])].filter((e) => e && !isExcludedForm(e.soninke));
+  if (opts.requireVerb) {
+    pool = pool.filter((e) => /verbe/i.test(e.categorie || "") && !/verbe_gerondif|nom_d_action/i.test(e.categorie || ""));
+  } else if (categoryRe) {
+    const catRegex = new RegExp(categoryRe, "i");
+    pool = pool.filter((e) => catRegex.test(e.categorie || "") || !String(e.categorie || "").trim());
+  }
+  const key = normalizeWord(word);
+  // Seules les entrées dont la glose complète est exactement le mot du slot
+  // (chaque sens, article retiré, vaut le mot) sont indépartageables entre
+  // elles : « poisson » recouvre cinq formes validées de glose identique.
+  // Une glose multi-sens (« sortir, partir ») distingue les entrées et relève
+  // du choix scoré du parseur, comme pour les constructions attestées.
+  // Un sens à article défini (« le lait ») n'est candidat que pour un slot
+  // défini (« du lait » ne se départage pas par la forme définie).
+  let candidates = pool.filter((e) => {
+    const senses = String(e.francais || "").split(/[;/,]/).map((s) => normalizeWord(s)).filter(Boolean);
+    return senses.length > 0 && senses.every((sense) => {
+      const definiteSense = /^(?:le|la|les)\s/.test(sense) || sense.startsWith("l'");
+      if (definiteSense && !opts.definite) return false;
+      return sense.replace(/^(?:le|la|les|un|une|l'|du|des|de la|de l')\s*/, "") === key;
+    });
+  });
+  if (!candidates.length) return [];
+  if (opts.definite) {
+    const definiteForms = candidates.filter((e) => /\s+ke$/i.test(String(e.soninke || "").trim()) && /referent/i.test(String(e.statut || "")));
+    if (definiteForms.length) candidates = definiteForms;
+  }
+  const validated = candidates.filter((e) => !isEntryPending(e));
+  if (validated.length) candidates = validated;
+  if (opts.needsGerund) {
+    const withGerund = candidates.filter((e) => imperfectiveEntryOf(String(e.soninke || "").trim()));
+    if (withGerund.length) candidates = withGerund;
+  }
+  const forms = [...new Map(candidates.map((e) => [normalizeLexicalKey(e.soninke), String(e.soninke).trim()])).values()];
+  return forms.length > 1 ? forms : [];
+}
+
+function findAmbiguousCompositionSlots(g, needsImperfective) {
+  const slots = [];
+  const check = (slot, word, categoryRe, opts) => {
+    const forms = ambiguousSlotForms(word, categoryRe, opts);
+    if (forms.length > 1) slots.push({ slot, word: String(word), forms });
+  };
+  if (g.subjectEntry && g.subjectWord) check("sujet", g.subjectWord, "nom|syntagme|lexeme|partie_du_corps", { definite: g.subjectDefinite });
+  if (g.verbEntry) check("verbe", g.verbLemmaForm || g.verbWord, "", { requireVerb: true, needsGerund: needsImperfective });
+  if (g.objectEntry && g.objectWord) check("objet", stripLeadingArticle(g.objectWord), "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { definite: g.objectDefinite });
+  if (g.adjectiveEntry && g.adjectiveWord) check("adjectif", g.adjectiveWord, "adjectif|quantitatif|quantificateur|adverbe", {});
+  if (g.placeEntry && g.placeWord) check("lieu", g.placeWord, "nom|syntagme|lexeme|partie_du_corps|expression|numéral|nombre", { definite: g.placeDefinite });
+  if (g.complementEntry && g.complementWord) check("complément", g.complementWord, "adverbe|expression|nom|deictique", {});
+  if (g.timeEntry && g.timeWord) check("temps", g.timeWord, "adverbe|expression|nom", {});
+  return slots;
 }
 
 // ── Composition de la phrase soninké selon les règles du référent ──
@@ -2645,6 +2724,10 @@ function composeSoninkeTranslation(g) {
   }
 
   const needsImperfective = ruleKey === "imperfective" || ruleKey === "imperfectiveNeg" || ruleKey === "futureNearNeg";
+  const ambiguousSlots = findAmbiguousCompositionSlots(g, needsImperfective);
+  for (const item of ambiguousSlots) {
+    notes.push(`Ambiguïté non départagée pour « ${item.word} » (${item.slot}) : plusieurs formes soninkées correspondent au même sens (« ${item.forms.join(" », « ")} ») ; aucune n'est choisie automatiquement.`);
+  }
   const primaryRuleId = ruleKey === "past"
     ? (transitive ? "past-object" : "past-intransitive")
     : GRAMMAR_GENERATION_RULES[ruleKey] || "ongoing-variants";
@@ -2719,8 +2802,8 @@ function composeSoninkeTranslation(g) {
   const ruleAllowed = grammarRuleAllowsGeneration(primaryRuleId);
   if (!ruleAllowed) notes.push(`La règle grammaticale ${primaryRuleId} n'est pas validée pour autoriser une génération fiable.`);
   if (particleUnconfirmed) notes.push("La particule devant une initiale n/p/l n'est pas confirmée dans la source grammaticale.");
-  const eligible = ruleAllowed && !missing.length && !unresolvedRequiredSlot && !particleUnconfirmed;
-  return { sentence, ruleKey, notes, structure, entryIds: [...new Set(slotEntryIds)], ruleIds: [...new Set(ruleIds)], missingTokens: missing, reviewForms, eligible, unresolvedRequiredSlot, particleUnconfirmed };
+  const eligible = ruleAllowed && !missing.length && !unresolvedRequiredSlot && !particleUnconfirmed && !ambiguousSlots.length;
+  return { sentence, ruleKey, notes, structure, entryIds: [...new Set(slotEntryIds)], ruleIds: [...new Set(ruleIds)], missingTokens: missing, reviewForms, eligible, unresolvedRequiredSlot, particleUnconfirmed, ambiguousSlots };
 }
 
 // ── Segments audio disponibles dans une phrase (notification d'écoute partielle) ──
