@@ -516,6 +516,7 @@ function academyMockElement(id = '') {
 const academyElements = new Map();
 const academyDocument = {
   readyState: 'complete',
+  body: { style: {} },
   querySelector(selector) {
     if (!academyElements.has(selector)) academyElements.set(selector, academyMockElement(selector.replace(/^#/, '')));
     return academyElements.get(selector);
