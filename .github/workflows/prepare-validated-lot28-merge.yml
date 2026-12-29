@@ -1,0 +1,79 @@
+name: Préparer la fusion des 200 audios validés du lot 28
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - ".github/workflows/prepare-validated-lot28-merge.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-resumable-2026-12-29
+          fetch-depth: 0
+          lfs: true
+
+      - name: Préparer une branche propre basée sur main et intégrer uniquement les 200 WAV validés
+        shell: bash
+        run: |
+          set -euo pipefail
+          RECOVERY="audio-review/lot28-resumable-2026-12-29"
+          TARGET="audio-review/lot28-200-valides-2026-12-29"
+          git fetch origin main "$RECOVERY"
+          git checkout -B "$TARGET" origin/main
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+
+          recovery = "origin/audio-review/lot28-resumable-2026-12-29"
+          raw = subprocess.check_output(["git","show",f"{recovery}:data/voice-memory.json"], text=True)
+          recovered = json.loads(raw)
+          main_path = Path("data/voice-memory.json")
+          main = json.loads(main_path.read_text(encoding="utf-8"))
+          lot = [x for x in recovered.get("audio",[]) if x.get("generation_queue") == "data/source/audio-lot-28-queue.csv"]
+          assert len(lot) == 200, f"200 entrées attendues, trouvé {len(lot)}"
+          main_urls = {x.get("url") for x in main.get("audio",[])}
+          assert all(x.get("url") not in main_urls for x in lot), "Un WAV du lot est déjà indexé dans main"
+          paths = [x["url"] for x in lot]
+          assert len(set(paths)) == 200 and all(p.startswith("audio/generated/") and p.endswith(".wav") for p in paths)
+          subprocess.run(["git","checkout",recovery,"--",*paths], check=True)
+          old_validated = [x for x in main.get("audio",[]) if x.get("kind") == "voice_clone_validated"]
+          fields = ("kind","validation_prononciation","date_validation_prononciation","validation_prononciation_source","pronunciation_validation","validation_date","validated_by")
+          for item in lot:
+              entry = dict(item)
+              entry.update({
+                  "kind": "voice_clone_validated",
+                  "validation_prononciation": "validee_par_referent_linguistique",
+                  "date_validation_prononciation": "2026-12-29",
+                  "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute et validation des 301 WAV du paquet d’audios générés, le 2026-12-29",
+                  "pronunciation_validation": "validated_by_linguistic_referent",
+                  "validation_date": "2026-12-29",
+                  "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
+              })
+              main.setdefault("audio",[]).append(entry)
+          assert len([x for x in main["audio"] if x.get("kind") == "voice_clone_validated"]) == len(old_validated) + 200
+          main_path.write_text(json.dumps(main, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Ajout préparé: {len(paths)} WAV; validations antérieures préservées: {len(old_validated)}")
+          PY
+          git add -- data/voice-memory.json
+          python - <<'PY'
+          import subprocess
+          names=subprocess.check_output(["git","diff","--cached","--name-only"],text=True).splitlines()
+          audio=[x for x in names if x.startswith("audio/generated/") and x.endswith(".wav")]
+          other=[x for x in names if x!="data/voice-memory.json" and x not in audio]
+          assert len(audio)==200, f"200 WAV attendus, {len(audio)} staged"
+          assert not other, f"Fichiers inattendus: {other}"
+          print(f"Contrôle diff: {len(audio)} WAV + manifeste uniquement.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Valider après écoute les 200 audios du lot 28"
+          git push origin "HEAD:$TARGET"
