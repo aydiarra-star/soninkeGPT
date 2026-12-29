@@ -664,7 +664,8 @@
     enhance();
   }
 
-  document.addEventListener("DOMContentLoaded", observeLessons, { once: true });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observeLessons, { once: true });
+  else observeLessons();
   document.addEventListener("click", event => {
     if (event.target.closest("[data-curriculum-lesson]")) {
       // L'écouteur de l'Académie met d'abord à jour le détail pendant la phase

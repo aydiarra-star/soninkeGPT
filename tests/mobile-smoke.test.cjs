@@ -34,6 +34,93 @@ const assert = require("node:assert/strict");
     await page.emulateMedia({ media: "screen" });
     await withTimeout(page.goto("http://127.0.0.1:4173/", { waitUntil: "commit", timeout: 15000 }), 18000, "page navigation");
     console.log("mobile-smoke: navigation committed");
+    console.log("mobile-smoke: waiting for DOMContentLoaded");
+    try {
+      await withTimeout(page.waitForLoadState("domcontentloaded"), 15000, `${engineName} DOMContentLoaded`);
+      console.log("mobile-smoke: DOMContentLoaded");
+    } catch (error) {
+      const diagnostics = await Promise.race([
+        page.evaluate(() => ({
+          readyState: document.readyState,
+          title: document.title,
+          inputPresent: Boolean(document.querySelector("#message-input")),
+          menuPresent: Boolean(document.querySelector("#menu-btn")),
+          activeScripts: [...document.scripts].map(script => ({ src: script.src, defer: script.defer, async: script.async })),
+          resources: performance.getEntriesByType("resource").map(entry => ({ name: entry.name, duration: Math.round(entry.duration) })).slice(-35),
+        })),
+        new Promise(resolve => setTimeout(() => resolve({ diagnosticsTimedOut: true }), 4000)),
+      ]);
+      try { await Promise.race([page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }), new Promise(resolve => setTimeout(resolve, 4000))]); } catch {}
+      console.error(`${engineName} DOMContentLoaded diagnostics:`, JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests, error: error.message }, null, 2));
+      throw error;
+    }
+
+    // Probe the real interaction window before the asynchronous corpus finishes.
+    // These are the exact controls reported as unresponsive on iPhone Safari.
+    const earlyInput = page.locator("#message-input");
+    try {
+      await earlyInput.waitFor({ state: "visible", timeout: 10000 });
+    } catch (error) {
+      const diagnostics = await Promise.race([
+        page.evaluate(() => {
+          const describe = node => {
+            if (!node) return null;
+            const style = getComputedStyle(node);
+            const rect = node.getBoundingClientRect();
+            return {
+              tag: node.tagName, id: node.id, className: String(node.className || ""),
+              display: style.display, visibility: style.visibility, opacity: style.opacity,
+              position: style.position, rect: { x: rect.x, y: rect.y, width: rect.width, height: rect.height },
+            };
+          };
+          return {
+            readyState: document.readyState,
+            title: document.title,
+            body: describe(document.body),
+            app: describe(document.querySelector("#app")),
+            input: describe(document.querySelector("#message-input")),
+            inputArea: describe(document.querySelector("#input-area")),
+            menu: describe(document.querySelector("#menu-btn")),
+            corpusStatus: document.querySelector("#corpus-status")?.textContent,
+            scripts: [...document.scripts].map(script => ({ src: script.src, ready: script.readyState || null })),
+            resources: performance.getEntriesByType("resource").map(entry => entry.name).slice(-40),
+          };
+        }),
+        new Promise(resolve => setTimeout(() => resolve({ diagnosticsTimedOut: true }), 4000)),
+      ]);
+      try { await Promise.race([page.screenshot({ path: "mobile-smoke-failure.png", fullPage: true }), new Promise(resolve => setTimeout(resolve, 4000))]); } catch {}
+      console.error(`${engineName} composer visibility diagnostics:`, JSON.stringify({ diagnostics, pageErrors, consoleErrors, failedRequests, error: error.message }, null, 2));
+      throw error;
+    }
+    await page.evaluate(() => {
+      window.__mobileTapMetrics = {};
+      document.querySelector("#message-input").addEventListener("focus", () => {
+        window.__mobileTapMetrics.composerFocusAt = performance.now();
+      }, { once: true });
+      document.querySelector("#menu-btn").addEventListener("click", () => {
+        window.__mobileTapMetrics.menuClickAt = performance.now();
+      }, { once: true, capture: true });
+    });
+    const inputTapStartedAt = Date.now();
+    const inputPageStartedAt = await page.evaluate(() => performance.now());
+    await earlyInput.tap({ timeout: 10000 });
+    const inputTapMs = Date.now() - inputTapStartedAt;
+    const inputEventMs = await page.evaluate(start => window.__mobileTapMetrics.composerFocusAt - start, inputPageStartedAt);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "message-input",
+      "The composer must receive focus before the full corpus has finished loading");
+    assert(inputEventMs < 1500, "The composer must receive focus promptly during startup (took " + Math.round(inputEventMs) + "ms)");
+
+    const menuTapStartedAt = Date.now();
+    const menuPageStartedAt = await page.evaluate(() => performance.now());
+    await page.locator("#menu-btn").tap({ timeout: 10000 });
+    const menuTapMs = Date.now() - menuTapStartedAt;
+    const menuEventMs = await page.evaluate(start => window.__mobileTapMetrics.menuClickAt - start, menuPageStartedAt);
+    assert.equal(await page.locator("#sidebar").evaluate(el => el.classList.contains("open")), true,
+      "The mobile menu must open before the full corpus has finished loading");
+    assert(menuEventMs < 1500, "The hamburger must respond promptly during startup (took " + Math.round(menuEventMs) + "ms)");
+    await page.locator("#sidebar-close").tap();
+    console.log("mobile-smoke: early composer event " + Math.round(inputEventMs) + "ms (tap " + inputTapMs + "ms), menu event " + Math.round(menuEventMs) + "ms (tap " + menuTapMs + "ms)");
+
     // The full reference corpus is fetched asynchronously. Wait for its status
     // to leave the loading state before measuring tap responsiveness.
     console.log("mobile-smoke: waiting for corpus status");
@@ -64,6 +151,13 @@ const assert = require("node:assert/strict");
       throw error;
     }
     console.log("mobile-smoke: corpus status check complete");
+
+    const eagerSecondaryScripts = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name)
+      .filter(name => /\/(?:academy-level-registry|academy|academy-practice|an-dutu(?:-[^/]+)?)\.js(?:\?|$)/.test(name)));
+    assert.deepEqual(eagerSecondaryScripts, [],
+      "Academy and An Dutu scripts must not be downloaded during initial chat startup");
+
     const input = page.locator("#message-input");
     try {
       await input.waitFor({ state: "visible", timeout: 10000 });
@@ -290,9 +384,21 @@ const assert = require("node:assert/strict");
     assert.equal(await languageSelect.inputValue(), "fr", "The sidebar selector must switch back to French");
 
     await page.locator("#academy-btn").tap();
+    await page.waitForFunction(() => document.querySelector("#academy-modal")?.classList.contains("visible"), null, { timeout: 10000 });
+    await page.waitForFunction(() => window.SoninkeAcademyCore && window.SoninkeAcademyPractice, null, { timeout: 10000 });
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), true);
+    const academyScriptsLoaded = await page.evaluate(() => performance.getEntriesByType("resource")
+      .map(entry => entry.name).filter(name => /\/(?:academy-level-registry|academy|academy-practice)\.js(?:\?|$)/.test(name)));
+    assert.equal(academyScriptsLoaded.length, 3, "The three Academy dependencies must load only after opening the Academy");
     await page.locator("#academy-close").tap();
     assert.equal(await page.locator("#academy-modal").evaluate(el => el.classList.contains("visible")), false);
+
+    await page.locator("#menu-btn").tap();
+    await page.locator("#an-dutu-btn").tap();
+    await page.waitForFunction(() => document.querySelector("#an-dutu-modal")?.classList.contains("visible"), null, { timeout: 10000 });
+    await page.waitForFunction(() => window.SoninkeAnDutu && typeof window.SoninkeAnDutu.init === "function", null, { timeout: 10000 });
+    await page.locator("#an-dutu-close").tap();
+    assert.equal(await page.locator("#an-dutu-modal").evaluate(el => el.classList.contains("visible")), false);
 
     for (const [button, modal, close] of [
       ["#sidebar-voice-btn", "#voice-modal", "#voice-modal-close"],

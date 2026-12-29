@@ -9,6 +9,7 @@ on:
     paths:
       - ".github/workflows/validate-app.yml"
       - "app.js"
+      - "feature-loader.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -44,6 +45,7 @@ on:
       - "styles.css"
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
+      - "tests/academy.browser.test.cjs"
       - "tests/academy.browser.test.cjs"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
@@ -190,6 +192,7 @@ on:
       - "data/review/lot27-english-gloss-map.json"
       - "data/reports/lot27-lexicon-integration-audit.json"
       - "app.js"
+      - "feature-loader.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
       - "i18n-catalog.js"
@@ -262,6 +265,7 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app.js
+          node --check feature-loader.js
           node --check ui-language.js
           node --check tests/ui-language.test.cjs
           node --check i18n-catalog.js
@@ -386,8 +390,7 @@ jobs:
           test -s index.html
           grep -q 'src="app.js' index.html
           grep -q 'src="voice-config.js' index.html
-          grep -q 'src="academy-level-registry.js' index.html
-          grep -q 'src="academy.js' index.html
+          grep -q 'src="feature-loader.js' index.html
           grep -q 'id="academy-btn"' index.html
           git diff --check
       - name: Run real mobile browser interaction smoke tests
