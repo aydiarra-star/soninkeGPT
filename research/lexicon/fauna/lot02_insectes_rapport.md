@@ -36,6 +36,12 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
    - **suppression des variantes strictement redondantes** (formes identiques à la forme principale, indépendantes de la casse) — les variantes régionales/tonales distinctes sont conservées, aucun homonyme fusionné ;
    - sortie CSV en LF, byte-identique à la regénération ;
    - les **accents préexistants** sur les formes (`senè`, `bènne`, `siyánŋè`) sont **conservés** — ce sont des graphies documentées, non des marques tonales introduites par l'audit.
+
+5. **Audit des validations linguistiques (audit 4) :** les entrées portant la mention **« validation référent — lot 27 »** ont été réexaminées.
+   - La mention « lot 27 » correspond à une **validation du référent datée 2026-12-27**, enregistrée dans `data/source/lexique-soninke-fr-base.csv` avec le statut `source_externe_a_verifier;valide_par_referent` (ou `candidat_dictionnaire_a_verifier;valide_par_referent`).
+   - **Distinction validation audio / linguistique :** le statut `valide_par_referent` (sans suffixe `_linguistique`) ne constitue **pas** une validation linguistique explicite — il peut recouvrir une validation audio. Seul le statut `valide_par_referent_linguistique` atteste une validation linguistique précise.
+   - **Aucune source documentaire précise** (dictionnaire ou lexique citant explicitement la forme avec attestation ferme) ne justifiait le statut **ATTESTÉ DOCUMENTAIREMENT** pour ces entrées. Elles ont été **rétrogradées en CANDIDAT À VÉRIFIER** (LOT 1 : N°39 sinfare, N°44 muusine, N°49 makkaboore, N°83 nagaana, N°86 nagaani ; LOT 2 : N°1 moxaane, N°46 ñanto, N°55 ñantonsi, N°93 neenu ; LOT 3 : N°66 legano, N°77 kanpe, N°91 kanpi).
+   - **Accents préexistants** (`senè`, `bènne`, `siyánŋè`, etc.) : provenance vérifiée (Halaoui 2002 ; CNRS transcription tonale ; Taine-Cheikh source régionale). **Conservés en l'état**, ni supprimés ni modifiés arbitrairement — ils sont des graphies documentées, non des marques tonales introduites par l'audit.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -51,12 +57,12 @@ une région, une définition, une source et un statut de fiabilité. **Aucun fic
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **5** |
-| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
-| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **23** |
+| Formes attestées (ATTESTÉ DOCUMENTAIREMENT) | **8** |
+| Nouvelles formes candidates (CANDIDAT À VÉRIFIER) | **27** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **3** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **0** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **17** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **8** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **13** |
 | Notions non résolues (NON RÉSOLU) | **57** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.
@@ -67,7 +73,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
 
 ## 5. Distribution par bloc de notions
 
-- **A. Insectes volants (1–20) :** `moxaane` (moustique, attestée), `siyanŋe` (mouche, candidat), `tulle` (abeille,
+- **A. Insectes volants (1–20) :** `moxaane` (moustique, candidat), `siyanŋe` (mouche, candidat), `tulle` (abeille,
   attestée), `jaame` (guêpe/frelon, attestée), `buure` (criquet/sauterelle, candidat), `deebune` (fourmi volante, candidat).
   Vacants : mouche domestique, mouche bleue, moucheron, abeille sauvage, bourdon, libellule, demoiselle, cigale,
   locuste, termite ailé.
@@ -77,8 +83,8 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
   `kanmenlenme` (scarabée, attestée), `danme` (puce, candidat).
   Vacants : blatte, grillon, criquet terrestre, perce-oreille, coléoptère, bousier, charançon, coccinelle.
 - **C. Arachnides (41–50) :** `Sanbamiraana` (araignée, corpus ; historique Faidherbe), `sanbameranjala` (toile d'araignée,
-  candidat), `ñanto` (scorpion, attestée). Vacants : scorpion noir/jaune, tique, acarien.
-- **D. Vers et myriapodes (51–60) :** `dugunoxo` (ver de terre, attestée), `ñantonsi` (mille-pattes, attestée),
+  candidat), `ñanto` (scorpion, candidat). Vacants : scorpion noir/jaune, tique, acarien.
+- **D. Vers et myriapodes (51–60) :** `dugunoxo` (ver de terre, attestée), `ñantonsi` (mille-pattes, candidat),
   `tuŋuñiñe` (iule, candidat), `quudo` (larve, candidat). Vacants : ver intestinal, ver parasite, cent-pattes,
   asticot, chenille processionnaire.
 - **E. Mollusques et aquatiques (61–70) :** `Tanbaxodoone` (escargot, attestée), `xaafura` (moule/coquille, candidat).
@@ -87,7 +93,7 @@ comme telles et ne sont pas présentées comme Gajaaga sans preuve.
   bois, être humain) ou des verbes (sucer), pas des noms d'insectes nuisibles.
 - **G. Morphologie (81–90) :** `kanpe` (aile, candidat — glosse oiseau), `ta` (patte, corpus), `yelle` (œuf, candidat).
   Vacants : antenne, aiguillon, dard, mandibule, carapace, chrysalide, mue d'insecte.
-- **H. Comportements (91–100) :** `bunu` (piquer, candidat), `xiñi` (mordre, candidat), `neenu` (ramper, attestée),
+- **H. Comportements (91–100) :** `bunu` (piquer, candidat), `xiñi` (mordre, candidat), `neenu` (ramper, candidat),
   `kanpindi` (voler, candidat — glosse oiseau), `sonundi` (tisser, attestée).
   Vacants : bourdonner, fourmiller, essaimer, se transformer en adulte, infestation.
 

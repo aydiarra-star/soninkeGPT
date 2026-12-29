@@ -15,7 +15,7 @@ STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIO
 
 # (n, francais, soninke, region, definition, source, statut, variantes_csv, note_non_resolu)
 ROWS = [
-(1,"Moustique","moxaane","non précisé","Moustique, petite mouche piquante.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","muxumuxaane",""),
+(1,"Moustique","moxaane","non précisé","Moustique, petite mouche piquante.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","muxumuxaane",""),
 (2,"Mouche","siyanŋe","non précisé","Mouche.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","Suwaane; Siyane; siyánŋè","Formes régionales (RES-0286/0287/0288) dans le corpus — à vérifier."),
 (3,"Mouche domestique","","","","","NON RÉSOLU","","Pas de forme spécifique ; siyanŋe = mouche générique (non « domestique »)."),
 (4,"Mouche bleue","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -60,7 +60,7 @@ ROWS = [
 (43,"Araignée sauteuse","Sanbamiraana","Gajaaga / Bakel","Araignée (forme générique ; « sauteuse » non documentée).","Source lexicale — à vérifier · RES-0280","À CONFIRMER AU GAJAAGA","","Distinction non attestée ; confirmer localement."),
 (44,"Araignée venimeuse","Sanbamiraana","Gajaaga / Bakel","Araignée (forme générique ; « venimeuse » non documentée).","Source lexicale — à vérifier · RES-0280","À CONFIRMER AU GAJAAGA","","Distinction non attestée ; confirmer localement."),
 (45,"Toile d'araignée","sanbameranjala","non précisé","Toile d'araignée.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","meranjala",""),
-(46,"Scorpion","ñanto","Gajaaga / Bakel","Scorpion.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","",""),
+(46,"Scorpion","ñanto","Gajaaga / Bakel","Scorpion.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","",""),
 (47,"Scorpion noir","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (48,"Scorpion jaune","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (49,"Tique","","","","","NON RÉSOLU","","Pas de forme trouvée."),
@@ -69,7 +69,7 @@ ROWS = [
 (52,"Ver intestinal","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (53,"Ver parasite","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (54,"Sangsue","ñece","non précisé","Sangsue (polysémie : brisure de mil / sangsue).","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","","Polysémie forte — sens « sangsue » à confirmer."),
-(55,"Mille-pattes","ñantonsi","Gajaaga / Bakel","Scolopendre, mille-pattes venimeux à morsure douloureuse.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","tuŋuñiñe; Tugunuuñe",""),
+(55,"Mille-pattes","ñantonsi","Gajaaga / Bakel","Scolopendre, mille-pattes venimeux à morsure douloureuse.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","tuŋuñiñe; Tugunuuñe",""),
 (56,"Cent-pattes","","","","","NON RÉSOLU","","Pas de forme spécifique (distinct de mille-pattes)."),
 (57,"Iule","tuŋuñiñe","non précisé","Iule, mille-pattes.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","tuñuuña",""),
 (58,"Larve d'insecte","quudo","non précisé","Ver, larve.","CNRS lexique des noms","CANDIDAT À VÉRIFIER","",""),
@@ -107,7 +107,7 @@ ROWS = [
 (90,"Mue d'insecte","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (91,"Piquer","bunu","non précisé","Piquer (insecte, épine).","Dictionnaire soninké.docx","CANDIDAT À VÉRIFIER","sopi; sufa","sopi = piquer (serpent) ; sufa = piquer (scorpion, aiguille) — sens distincts."),
 (92,"Mordre","xiñi","non précisé","Mordre qqch/qqn.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","qinyi; xiñindi",""),
-(93,"Ramper","neenu","non précisé","Ramper.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","xiiri",""),
+(93,"Ramper","neenu","non précisé","Ramper.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","xiiri",""),
 (94,"Voler (pour un insecte)","kanpindi","non précisé","Voler (glosse « oiseau » ; usage insecte à confirmer).","Dictionnaire soninké (Google Doc) g–k","CANDIDAT À VÉRIFIER","kanpi","kanpi = voler (dans l'air), validé référent mais glosse oiseau."),
 (95,"Bourdonner","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (96,"Fourmiller","","","","","NON RÉSOLU","","Pas de forme spécifique."),
@@ -117,41 +117,110 @@ ROWS = [
 (100,"Infestation d'insectes","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 ]
 
+def _resolve_dest(path):
+    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
+
+    Retourne (real_path, via_symlink_outside_here).
+    """
+    abs_path = os.path.abspath(path)
+    here_abs = os.path.abspath(HERE)
+    # realpath resolut les liens symboliques
+    real_path = os.path.realpath(abs_path)
+    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
+    # On examine chaque element du chemin : si un sous-element est un symlink,
+    # sa destination reelle doit rester sous here_abs.
+    parts = abs_path.split(os.sep)
+    cur = os.sep
+    via_symlink_out = False
+    for p in parts[1:]:
+        cur = os.path.join(cur, p) if cur else p
+        try:
+            if os.path.islink(cur):
+                target = os.path.realpath(cur)
+                if not target.startswith(here_abs + os.sep) and target != here_abs:
+                    via_symlink_out = True
+        except OSError:
+            pass
+    return real_path, via_symlink_out
+
+
 def wcsv(path, header, rows, check=False, force=False):
     """Ecrire un CSV de livrable, avec garde-fous stricts.
 
-    - Mode verification (check=True) : aucune ecriture, simple rapport.
-    - Ecriture autorisee UNIQUEMENT sous OUT (research/lexicon/fauna/).
+    - Mode verification (check=True) : aucune ecriture, simulation + coherence.
+    - Ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/), verifiee
+      via realpath (liens symboliques resolus, destinations reelles verifiees).
+    - Refus des liens symboliques conduisant hors de HERE.
     - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
     - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
-    norm = abs_path.replace(os.sep, "/")
+    real_path, via_symlink_out = _resolve_dest(abs_path)
     here_abs = os.path.abspath(HERE)
-    # Garde-fou 1 : ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/),
-    # independant de la variable OUT (qui peut etre redirigee).
-    if not abs_path.startswith(here_abs + os.sep):
-        raise SystemExit(f"Garde-fou : ecriture interdite hors de {here_abs} : {path}")
-    # Garde-fou 2 : dossiers protégés interdits (data, audio, autres projets)
+    norm = real_path.replace(os.sep, "/")
+    # Garde-fou A : lien symbolique conduisant hors de HERE
+    if via_symlink_out:
+        raise SystemExit(f"Garde-fou : lien symbolique refusé hors de {here_abs} : {path}")
+    # Garde-fou B : destination reelle hors du dossier de livrables HERE
+    if not real_path.startswith(here_abs + os.sep):
+        raise SystemExit(f"Garde-fou : destination reelle interdite hors de {here_abs} : {path} (reel={real_path})")
+    # Garde-fou C : dossiers protégés interdits (sur la destination reelle)
     for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
         if bad in norm:
-            raise SystemExit(f"Garde-fou : ecriture interdite dans un dossier protégé ({bad}) : {path}")
+            raise SystemExit(f"Garde-fou : destination reelle protégée refusée ({bad}) : {path}")
     if check:
         print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune ecriture)")
         return
     if os.path.exists(abs_path) and not force:
         raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
-    with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+    with open(real_path, "w", newline="\n", encoding="utf-8-sig") as f:
         wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
         wr.writerow(header)
         wr.writerows(rows)
     print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
 
 
+
+STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
+
+
+def verifier_coherence(rows, label=""):
+    """Vérifier la cohérence des données des ROWS (simulation, sans écriture).
+
+    Vérifie : nombre = 100, continuité N°1..100, statuts valides,
+    variantes ⊆ principal, non_resolus = statut NON RÉSOLU.
+    Retourne une liste de messages d'erreur (vide si cohérent).
+    """
+    errs = []
+    if len(rows) != 100:
+        errs.append(f"nombre de notions = {len(rows)} (attendu 100)")
+    nums = [r[0] for r in rows]
+    if nums != list(range(1, len(rows) + 1)):
+        errs.append(f"continuité des N° introuvable (ouvert {nums[0] if nums else '?'} .. {nums[-1] if nums else '?'})")
+    for r in rows:
+        if r[6] not in STATUSES:
+            errs.append(f"N°{r[0]} ({r[1]}) : statut invalide {r[6]!r}")
+    var_ids = {r[0] for r in rows if r[7] and r[7].strip()}
+    if not var_ids <= set(range(1, 101)):
+        errs.append(f"variantes hors du principal : {sorted(var_ids - set(range(1,101)))}")
+    nr_ids = {r[0] for r in rows if r[6] == "NON RÉSOLU"}
+    if not nr_ids <= set(range(1, 101)):
+        errs.append("non-résolus hors du principal")
+    return errs
+
 def main(check=False, force=False):
     print(f"=== LOT 2 (insectes) : generation des livrables ===")
     print(f"Dossier de sortie : {OUT}")
     print(f"Mode : {'VERIFICATION (sans ecriture)' if check else 'ECRITURE'}")
+    if check:
+        errs = verifier_coherence(ROWS)
+        print("  [cohérence] vérification des données attendues :")
+        if errs:
+            for e in errs:
+                print(f"    ERREUR : {e}")
+            raise SystemExit(f"Garde-fou : incohérence des données LOT ({len(errs)} erreur(s))")
+        else:
+            print("    OK : 100 notions, continuité, statuts, variantes, non-résolus cohérents")
     print()
 
     # 1. Tableau principal

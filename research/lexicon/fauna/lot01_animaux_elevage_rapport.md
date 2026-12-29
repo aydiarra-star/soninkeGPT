@@ -39,6 +39,12 @@ fichiers de travail neufs.
    - **suppression des variantes strictement redondantes** (formes identiques à la forme principale, indépendantes de la casse) — les variantes régionales/tonales distinctes sont conservées, aucun homonyme fusionné ;
    - sortie CSV en LF, byte-identique à la regénération ;
    - les **accents préexistants** sur les formes (`senè`, `bènne`, `siyánŋè`) sont **conservés** — ce sont des graphies documentées, non des marques tonales introduites par l'audit.
+
+5. **Audit des validations linguistiques (audit 4) :** les entrées portant la mention **« validation référent — lot 27 »** ont été réexaminées.
+   - La mention « lot 27 » correspond à une **validation du référent datée 2026-12-27**, enregistrée dans `data/source/lexique-soninke-fr-base.csv` avec le statut `source_externe_a_verifier;valide_par_referent` (ou `candidat_dictionnaire_a_verifier;valide_par_referent`).
+   - **Distinction validation audio / linguistique :** le statut `valide_par_referent` (sans suffixe `_linguistique`) ne constitue **pas** une validation linguistique explicite — il peut recouvrir une validation audio. Seul le statut `valide_par_referent_linguistique` atteste une validation linguistique précise.
+   - **Aucune source documentaire précise** (dictionnaire ou lexique citant explicitement la forme avec attestation ferme) ne justifiait le statut **ATTESTÉ DOCUMENTAIREMENT** pour ces entrées. Elles ont été **rétrogradées en CANDIDAT À VÉRIFIER** (LOT 1 : N°39 sinfare, N°44 muusine, N°49 makkaboore, N°83 nagaana, N°86 nagaani ; LOT 2 : N°1 moxaane, N°46 ñanto, N°55 ñantonsi, N°93 neenu ; LOT 3 : N°66 legano, N°77 kanpe, N°91 kanpi).
+   - **Accents préexistants** (`senè`, `bènne`, `siyánŋè`, etc.) : provenance vérifiée (Halaoui 2002 ; CNRS transcription tonale ; Taine-Cheikh source régionale). **Conservés en l'état**, ni supprimés ni modifiés arbitrairement — ils sont des graphies documentées, non des marques tonales introduites par l'audit.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -54,12 +60,12 @@ fichiers de travail neufs.
 |---|---|
 | Nombre de notions examinées | **100** |
 | Correspondances existantes (DÉJÀ PRÉSENT DANS LE CORPUS) | **19** |
-| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **17** |
-| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **13** |
+| Formes documentées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
+| Nouveaux candidats (CANDIDAT À VÉRIFIER) | **18** |
 | Formes à confirmer au Gajaaga (À CONFIRMER AU GAJAAGA) | **3** |
 | Variantes régionales (VARIANTE RÉGIONALE) | **1** |
-| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **17** |
-| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **36** |
+| Formes localement confirmées (ATTESTÉ DOCUMENTAIREMENT) | **12** |
+| Formes documentées au total (ATTESTÉ + DÉJÀ PRÉSENT) | **31** |
 | Notions non résolues (NON RÉSOLU) | **47** |
 
 Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fichiers sont mutuellement cohérents.

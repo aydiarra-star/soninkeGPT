@@ -219,13 +219,34 @@ if __name__ == "__main__":
     ap.add_argument("--check", action="store_true", help="Mode verification : aucune ecriture, diagnostic uniquement")
     a = ap.parse_args()
     if a.check:
-        # Diagnostic : verifier l'accessibilite des sources sans lancer l'extraction lourde
-        for name, p in [("BASE_LEX", BASE_LEX), ("FAUNE_REG", FAUNE_REG), ("ATT_REG", ATT_REG)]:
+        # Vérification de la structure et de la lisibilité des sources (pas juste l'existence)
+        print("=== VÉRIFICATION DES SOURCES (structure + lisibilité, aucune écriture) ===")
+        all_ok = True
+        for name, p, expect_cols in [
+            ("BASE_LEX", BASE_LEX, ["id","soninke","francais","statut"]),
+            ("FAUNE_REG", FAUNE_REG, ["candidate_id","soninke","francais","statut"]),
+            ("ATT_REG", ATT_REG, ["candidate_id","soninke","francais","statut"]),
+        ]:
             try:
-                ok = os.path.exists(p)
-                print(f"  [check] {name}: {'OK' if ok else 'INACCESSIBLE'} -> {p}")
+                if not os.path.exists(p):
+                    print(f"  [{name}] INACCESSIBLE : {p}")
+                    all_ok = False
+                    continue
+                with open(p, newline="", encoding="utf-8") as fh:
+                    reader = csv.DictReader(fh, delimiter=";")
+                    cols = reader.fieldnames or []
+                    n = sum(1 for _ in reader)
+                missing = [c for c in expect_cols if c not in cols]
+                if missing:
+                    print(f"  [{name}] STRUCTURE INCOMPLÈTE : colonnes manquantes {missing} -> {p}")
+                    all_ok = False
+                else:
+                    print(f"  [{name}] OK : {n} lignes, colonnes attendues présentes -> {p}")
             except Exception as e:
-                print(f"  [check] {name}: ERREUR {e}")
-        print("  Mode verification : aucune ecriture effectuee.")
+                print(f"  [{name}] LISIBLE : ERREUR {e} -> {p}")
+                all_ok = False
+        if not all_ok:
+            raise SystemExit("Garde-fou : sources non vérifiables (structure/lisibilité)")
+        print("  Mode vérification : toutes les sources sont structurées et lisibles. Aucune écriture.")
     else:
         main()

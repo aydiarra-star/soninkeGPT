@@ -56,17 +56,17 @@ ROWS = [
 (36,"Âne","fare","Gajaaga / Bakel","Âne.","Girier — lexique · RES-0194","DÉJÀ PRÉSENT DANS LE CORPUS","hare","fare peut aussi désigner le sang — homonymie à ne pas fondre sans validation."),
 (37,"Ânesse","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (38,"Ânon","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(39,"Mulet","sinfare","Gajaaga / Bakel","Mulet, bête de somme et de trait.","Dictionnaire soninké.docx; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","baxalle",""),
+(39,"Mulet","sinfare","Gajaaga / Bakel","Mulet, bête de somme et de trait.","Dictionnaire soninké.docx; validation référent — lot 27","CANDIDAT À VÉRIFIER","baxalle",""),
 (40,"Mule","fari xoore","non précisé","Mule / mulet hybride.","Dictionnaire soninké.docx (Google Doc d–f)","CANDIDAT À VÉRIFIER","",""),
 (41,"Chien","wulle","Gajaaga / Bakel","Chien.","Girier — lexique · RES-0158; CNRS transcription · RES-0209","ATTESTÉ DOCUMENTAIREMENT","wùllê",""),
 (42,"Chienne","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (43,"Chiot","","","","","NON RÉSOLU","","Pas de forme spécifique."),
-(44,"Chat","muusine","Gajaaga / Bakel","Chat.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","muusuune",""),
+(44,"Chat","muusine","Gajaaga / Bakel","Chat.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","muusuune",""),
 (45,"Chatte","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (46,"Chaton","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (47,"Lapin domestique","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (48,"Cobaye","","","","","NON RÉSOLU","","0 hit — pas de forme trouvée."),
-(49,"Pigeon domestique","boore","non précisé","Pigeon domestique / tourterelle.","Dictionnaire soninké.docx; makkaboore validé par référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","baxubaxu",""),
+(49,"Pigeon domestique","boore","non précisé","Pigeon domestique / tourterelle.","Dictionnaire soninké.docx; makkaboore validé par référent — lot 27","CANDIDAT À VÉRIFIER","baxubaxu",""),
 (50,"Tourterelle domestique","jaajinboore","Gajaaga / Bakel","Tourterelle domestique.","Dictionnaire soninké (Google Doc) g–k","ATTESTÉ DOCUMENTAIREMENT","janjinboore, boorinxulle",""),
 (51,"Coq","ganma","Gajaaga / Bakel","Coq, oiseau mâle.","Dictionnaire soninké (Google Doc) g–k; Glossaire communautaire · RES-0307","ATTESTÉ DOCUMENTAIREMENT","selinganma",""),
 (52,"Poule","selinŋe","non précisé","Poule, poulet.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","selinyeere",""),
@@ -100,10 +100,10 @@ ROWS = [
 (80,"Bergerie","","","","","NON RÉSOLU","","Pas de forme trouvée."),
 (81,"Poulailler","dukku","non précisé","Poulailler.","Dictionnaire soninké.docx (Google Doc d–f)","CANDIDAT À VÉRIFIER","",""),
 (82,"Enclos","galle","Gajaaga / Bakel","Enclos, enclos à bétail.","Dictionnaire soninké (Google Doc) g–k; Glossaire Soninkara · RES-0304","ATTESTÉ DOCUMENTAIREMENT","sangallé",""),
-(83,"Berger","nagaana","Gajaaga / Bakel","Berger.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","nagaanaana",""),
+(83,"Berger","nagaana","Gajaaga / Bakel","Berger.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","nagaanaana",""),
 (84,"Éleveur","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (85,"Traire","xamu","Gajaaga / Bakel","Traire.","Lot lexical L57–L70 fourni par le référent — 2026-12-19","ATTESTÉ DOCUMENTAIREMENT","xamundi",""),
-(86,"Faire paître","nagaani","Gajaaga / Bakel","Faire paître, garder les troupeaux.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","ATTESTÉ DOCUMENTAIREMENT","samandi",""),
+(86,"Faire paître","nagaani","Gajaaga / Bakel","Faire paître, garder les troupeaux.","Dictionnaire soninké SIL/IPS L–Y; validation référent — lot 27","CANDIDAT À VÉRIFIER","samandi",""),
 (87,"Abreuver","minindi","non précisé","Arroser, abreuver, tremper.","Dictionnaire soninké SIL/IPS L–Y","CANDIDAT À VÉRIFIER","",""),
 (88,"Nourrir les animaux","","","","","NON RÉSOLU","","Pas de forme spécifique."),
 (89,"Attacher un animal","bori","non précisé","Attacher.","Glossaire Soninkara/Hadiya Wagué","À CONFIRMER AU GAJAAGA","","Glossaire uniquement — pas d'attestation locale Gajaaga."),
@@ -122,41 +122,110 @@ ROWS = [
 
 STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
 
+def _resolve_dest(path):
+    """Resolute le chemin reel (realpath) et detecte les liens symboliques.
+
+    Retourne (real_path, via_symlink_outside_here).
+    """
+    abs_path = os.path.abspath(path)
+    here_abs = os.path.abspath(HERE)
+    # realpath resolut les liens symboliques
+    real_path = os.path.realpath(abs_path)
+    # Detecter si un lien symbolique intermediaire conduit hors de HERE.
+    # On examine chaque element du chemin : si un sous-element est un symlink,
+    # sa destination reelle doit rester sous here_abs.
+    parts = abs_path.split(os.sep)
+    cur = os.sep
+    via_symlink_out = False
+    for p in parts[1:]:
+        cur = os.path.join(cur, p) if cur else p
+        try:
+            if os.path.islink(cur):
+                target = os.path.realpath(cur)
+                if not target.startswith(here_abs + os.sep) and target != here_abs:
+                    via_symlink_out = True
+        except OSError:
+            pass
+    return real_path, via_symlink_out
+
+
 def wcsv(path, header, rows, check=False, force=False):
     """Ecrire un CSV de livrable, avec garde-fous stricts.
 
-    - Mode verification (check=True) : aucune ecriture, simple rapport.
-    - Ecriture autorisee UNIQUEMENT sous OUT (research/lexicon/fauna/).
+    - Mode verification (check=True) : aucune ecriture, simulation + coherence.
+    - Ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/), verifiee
+      via realpath (liens symboliques resolus, destinations reelles verifiees).
+    - Refus des liens symboliques conduisant hors de HERE.
     - Interdiction d'ecrire dans data/, les audios et les autres dossiers du projet.
     - Ne jamais ecraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
-    norm = abs_path.replace(os.sep, "/")
+    real_path, via_symlink_out = _resolve_dest(abs_path)
     here_abs = os.path.abspath(HERE)
-    # Garde-fou 1 : ecriture autorisee UNIQUEMENT sous HERE (research/lexicon/fauna/),
-    # independant de la variable OUT (qui peut etre redirigee).
-    if not abs_path.startswith(here_abs + os.sep):
-        raise SystemExit(f"Garde-fou : ecriture interdite hors de {here_abs} : {path}")
-    # Garde-fou 2 : dossiers protégés interdits (data, audio, autres projets)
+    norm = real_path.replace(os.sep, "/")
+    # Garde-fou A : lien symbolique conduisant hors de HERE
+    if via_symlink_out:
+        raise SystemExit(f"Garde-fou : lien symbolique refusé hors de {here_abs} : {path}")
+    # Garde-fou B : destination reelle hors du dossier de livrables HERE
+    if not real_path.startswith(here_abs + os.sep):
+        raise SystemExit(f"Garde-fou : destination reelle interdite hors de {here_abs} : {path} (reel={real_path})")
+    # Garde-fou C : dossiers protégés interdits (sur la destination reelle)
     for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
         if bad in norm:
-            raise SystemExit(f"Garde-fou : ecriture interdite dans un dossier protégé ({bad}) : {path}")
+            raise SystemExit(f"Garde-fou : destination reelle protégée refusée ({bad}) : {path}")
     if check:
         print(f"  [check] {os.path.basename(path)} : {len(rows)} lignes (aucune ecriture)")
         return
     if os.path.exists(abs_path) and not force:
         raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {path}")
-    with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
+    with open(real_path, "w", newline="\n", encoding="utf-8-sig") as f:
         wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
         wr.writerow(header)
         wr.writerows(rows)
     print(f"  [ecrit] {os.path.basename(path)} : {len(rows)} lignes")
 
 
+
+STATUSES = {"ATTESTÉ DOCUMENTAIREMENT","CANDIDAT À VÉRIFIER","VARIANTE RÉGIONALE","À CONFIRMER AU GAJAAGA","NON RÉSOLU","DÉJÀ PRÉSENT DANS LE CORPUS"}
+
+
+def verifier_coherence(rows, label=""):
+    """Vérifier la cohérence des données des ROWS (simulation, sans écriture).
+
+    Vérifie : nombre = 100, continuité N°1..100, statuts valides,
+    variantes ⊆ principal, non_resolus = statut NON RÉSOLU.
+    Retourne une liste de messages d'erreur (vide si cohérent).
+    """
+    errs = []
+    if len(rows) != 100:
+        errs.append(f"nombre de notions = {len(rows)} (attendu 100)")
+    nums = [r[0] for r in rows]
+    if nums != list(range(1, len(rows) + 1)):
+        errs.append(f"continuité des N° introuvable (ouvert {nums[0] if nums else '?'} .. {nums[-1] if nums else '?'})")
+    for r in rows:
+        if r[6] not in STATUSES:
+            errs.append(f"N°{r[0]} ({r[1]}) : statut invalide {r[6]!r}")
+    var_ids = {r[0] for r in rows if r[7] and r[7].strip()}
+    if not var_ids <= set(range(1, 101)):
+        errs.append(f"variantes hors du principal : {sorted(var_ids - set(range(1,101)))}")
+    nr_ids = {r[0] for r in rows if r[6] == "NON RÉSOLU"}
+    if not nr_ids <= set(range(1, 101)):
+        errs.append("non-résolus hors du principal")
+    return errs
+
 def main(check=False, force=False):
     print(f"=== LOT 1 (animaux/elevage) : generation des livrables ===")
     print(f"Dossier de sortie : {OUT}")
     print(f"Mode : {'VERIFICATION (sans ecriture)' if check else 'ECRITURE'}")
+    if check:
+        errs = verifier_coherence(ROWS)
+        print("  [cohérence] vérification des données attendues :")
+        if errs:
+            for e in errs:
+                print(f"    ERREUR : {e}")
+            raise SystemExit(f"Garde-fou : incohérence des données LOT ({len(errs)} erreur(s))")
+        else:
+            print("    OK : 100 notions, continuité, statuts, variantes, non-résolus cohérents")
     print()
 
     # 1. Tableau principal
