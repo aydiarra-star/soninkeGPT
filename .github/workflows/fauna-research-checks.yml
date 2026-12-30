@@ -1,0 +1,54 @@
+name: Fauna research archive checks
+
+on:
+  pull_request:
+    paths:
+      - "research/lexicon/fauna/**"
+      - ".github/workflows/fauna-research-checks.yml"
+  push:
+    branches:
+      - research/fauna-lots-01-02-03
+    paths:
+      - "research/lexicon/fauna/**"
+      - ".github/workflows/fauna-research-checks.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile research scripts
+        run: |
+          python -m py_compile research/lexicon/fauna/lot01_build.py
+          python -m py_compile research/lexicon/fauna/lot02_build.py
+          python -m py_compile research/lexicon/fauna/lot03_build.py
+          python -m py_compile research/lexicon/fauna/verifier_rapports.py
+          python -m py_compile research/lexicon/fauna/test_regression_rapports.py
+          python -m py_compile research/lexicon/fauna/test_secure_writes.py
+      - name: Check generated CSV consistency
+        working-directory: research/lexicon/fauna
+        run: |
+          python lot01_build.py --check
+          python lot02_build.py --check
+          python lot03_build.py --check
+      - name: Check reports against CSVs
+        working-directory: research/lexicon/fauna
+        run: python verifier_rapports.py
+      - name: Test report verifier regressions
+        working-directory: research/lexicon/fauna
+        run: python test_regression_rapports.py
+      - name: Test secure writes
+        working-directory: research/lexicon/fauna
+        run: python test_secure_writes.py
+      - name: Check whitespace errors
+        run: git diff --check origin/main...HEAD
