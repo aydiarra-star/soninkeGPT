@@ -1,0 +1,44 @@
+name: Normalize metadata for 199 listened lot 28 audios
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - ".github/workflows/normalize-lot28-listened-audio.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  normalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-199-audios-valides-2026-12-30
+          fetch-depth: 0
+      - name: Apply canonical validated-audio metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("data/voice-memory.json")
+          data=json.loads(p.read_text(encoding="utf-8"))
+          items=[x for x in data.get("audio",[]) if x.get("generation_queue")=="data/source/audio-lot-28-queue.csv" and x.get("date_validation_prononciation")=="2026-12-30"]
+          assert len(items)==199, f"199 expected, found {len(items)}"
+          for x in items:
+              x["validation_prononciation"]="validee_par_referent_linguistique"
+              x["pronunciation_validation"]="validated_by_linguistic_referent"
+              x["validation_date"]="2026-12-30"
+              x["validated_by"]="référent linguistique du projet (confirmation explicite de l’utilisateur après écoute)"
+          p.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print("Canonical metadata normalized for exactly 199 audio entries.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/voice-memory.json
+          git commit -m "Normalize canonical validation metadata for lot 28 audios"
+          git push origin HEAD
