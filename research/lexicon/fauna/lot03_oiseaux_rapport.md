@@ -45,7 +45,7 @@ comportements). Pour chaque notion : terme soninké, variantes, région, défini
 6. **Réexamen des ATTESTÉ DOCUMENTAIREMENT (audit 5 → audit 6) :** chaque entrée encore classée ATTESTÉ DOCUMENTAIREMENT a été auditée, puis réexaminée en audit 6.
    - **Distinction stricte** : attestation documentaire externe (dictionnaire, CNRS, Girier, Faidherbe) ≠ validation linguistique du référent ≠ validation audio ≠ présence dans le lexique.
    - **Audit 5 (historique, supersédé) :** 5 entrées rétrogradées (source = validation référent / liste référent) : LOT 1 N°85 xamu ; LOT 2 N°6 tulle, N°51 dugunoxo, N°61 Tanbaxodoone ; LOT 3 N°92 suge.
-   - **Audit 6 (état final) :** les 27 ATTESTÉ conservés par l'audit 5 ont été réexaminés à l'aune des critères renforcés : **référence bibliographique complète + page/numéro d'entrée/emplacement consultable + région/parler documenté**. Une référence vague (`Dictionnaire soninké (Google Doc), sections g–k`), une source `à vérifier`, une validation référent, ou une absence du lexique **ne constitue pas une attestation documentaire**. **27 entrées rétrogradées en CANDIDAT À VÉRIFIER** ; **1 seule entrée conserve ATTESTÉ DOCUMENTAIREMENT** : LOT 3 N°52 `Dibongué` (Faidherbe, *Langues sénégalaises*, 1887, p. 141, archive.org, domaine public, région Sénégal documentée). Détail dans `ATTESTATIONS-EXAMEN.md`.
+   - **Audit 6 (historique, supersédé par l’audit 7) :** les 27 ATTESTÉ conservés par l'audit 5 ont été réexaminés à l'aune des critères renforcés : **référence bibliographique complète + page/numéro d'entrée/emplacement consultable + région/parler documenté**. Une référence vague (`Dictionnaire soninké (Google Doc), sections g–k`), une source `à vérifier`, une validation référent, ou une absence du lexique **ne constitue pas une attestation documentaire**. **27 entrées rétrogradées en CANDIDAT À VÉRIFIER** ; **1 seule entrée conserve ATTESTÉ DOCUMENTAIREMENT** : LOT 3 N°52 `Dibongué` (Faidherbe, *Langues sénégalaises*, 1887, p. 141, archive.org, domaine public, région Sénégal documentée). Détail dans `ATTESTATIONS-EXAMEN.md`.
 ## 3. Statuts autorisés (contrôle fermé)
 
 - `ATTESTÉ DOCUMENTAIREMENT`
@@ -96,7 +96,7 @@ Les 100 notions sont continues (1→100), sans doublon artificiel. Les quatre fi
 
 ## État final et historique des audits
 
-**État final (audit 7, commit `6093d47`+) :** les statuts des CSV `lot0X_*_100.csv`
+**État final (audit 7, commit `d968e42`) :** les statuts des CSV `lot0X_*_100.csv`
 sont les **seuls valables**. Ils sont reconcilés avec les comptes et les
 distributions de la section 4 et 5. À l'état final : **0 entrée ATTESTÉ
 DOCUMENTAIREMENT** dans les 3 lots (la seule entrée conservée par l'audit 6,
@@ -129,7 +129,7 @@ contrôle que l'état final correspond exactement aux CSV.
 ## 9. Recommandations pour l'audit
 
 1. **Polysémies rapaces à ne pas fondre :** `janba` et `karadige` couvrent vautour/épervier/martin-pêcheur.
-   Les trois notions (30, 34, 36) portent la même forme polysémique en **CANDIDAT À VÉRIFIER** (36 vautour en ATTESTÉ
+   Les trois notions (30, 34, 36) portent la même forme polysémique en **CANDIDAT À VÉRIFIER** (36 vautour en CANDIDAT À VÉRIFIER
    car le sens vautour est explicite dans le dictionnaire). Les distinctions spécifiques restent à éliciter.
 2. **Faux positifs documentés :** `Leelaane` (notion 84 Plumage) = oiseau au plumage noir — exclu ;
    `xaafura` (notions 63/88) = moule/coquille d'huître — exclu pour coquille d'œuf ; `kanjanbare` (notions 27/78)
