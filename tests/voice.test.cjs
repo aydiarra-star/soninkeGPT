@@ -50,6 +50,23 @@ evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xanya'), {url:'audio/xanya-v
 assert.equal(evaluate("findAudioInfo('xaɲa')"), null);
 assert.equal(evaluate("findAudioInfo('xanya')"), null);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
+
+// Chaque paire de réponse expose son propre audio, mot par mot.
+const wordPairHtml = evaluate("renderSoninkePair('daga', 'aller', 'mot')");
+assert(wordPairHtml.includes('data-audio-word="daga"'), 'Une paire lexicale doit exposer le bouton audio du mot');
+assert(!/data-audio-word="daga"[\s\S]*?disabled/.test(wordPairHtml), 'Un mot avec audio de référence doit avoir un bouton actif');
+
+// Une phrase attestée peut utiliser son enregistrement complet ou être assemblée
+// à partir de tous ses mots enregistrés, jamais à partir d'une couverture partielle.
+evaluate("PHRASEBOOK.push({fr:'aller travailler',snk:'daga goli',alt:[],note:'phrase attestée de test'})");
+const fullPhrasePairHtml = evaluate("renderSoninkePair('daga goli', 'aller travailler', 'phrase')");
+assert(fullPhrasePairHtml.includes('data-audio-word="daga goli"'), 'Une phrase attestée doit exposer son bouton audio');
+assert(!/data-audio-word="daga goli"[\s\S]*?disabled/.test(fullPhrasePairHtml), 'Une phrase intégralement couverte doit avoir un bouton actif');
+
+evaluate("PHRASEBOOK.push({fr:'aller inconnu',snk:'daga zorbax',alt:[],note:'phrase attestée de test'})");
+const incompletePhrasePairHtml = evaluate("renderSoninkePair('daga zorbax', 'aller inconnu', 'phrase')");
+assert(incompletePhrasePairHtml.includes('data-audio-word="daga zorbax"'), 'Une phrase sans couverture audio doit garder une indication audio');
+assert(/data-audio-word="daga zorbax"[\s\S]*?disabled/.test(incompletePhrasePairHtml), 'Une phrase incomplète doit avoir un bouton désactivé');
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);
 assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu goli').length"), 2,
