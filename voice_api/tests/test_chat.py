@@ -22,10 +22,10 @@ class ChatEndpointTests(unittest.TestCase):
 
     def test_public_answer_sanitizer_removes_urls_citations_and_reference_sections(self):
         answer = (
-            "Voici le fait principal.\\n"
-            "Selon Girier (1996, p. 266), cette forme est attestée.\\n"
-            "La page est ici https://example.org/article.\\n\\n"
-            "Sources:\\n- Girier, Parlons soninké, 1996."
+            "Voici le fait principal.\n"
+            "Selon Girier (1996, p. 266), cette forme est attestée.\n"
+            "La page est ici https://example.org/article.\n\n"
+            "Sources:\n- Girier, Parlons soninké, 1996."
         )
         cleaned = sanitize_public_answer(answer)
         self.assertIn("Voici le fait principal.", cleaned)
@@ -40,8 +40,8 @@ class ChatEndpointTests(unittest.TestCase):
 
     def test_chat_endpoint_filters_provider_generated_source_leaks(self):
         leaked = (
-            "La réponse est simple.\\n\\n"
-            "Selon Girier (1996, p. 266), cette forme est attestée.\\n"
+            "La réponse est simple.\n\n"
+            "Selon Girier (1996, p. 266), cette forme est attestée.\n"
             "Pour approfondir : https://example.org/soninke"
         )
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
@@ -114,7 +114,7 @@ class ChatEndpointTests(unittest.TestCase):
                     "message": "Quel jour sommes-nous aujourd'hui et quelle heure est-il ?",
                     "mode": "general",
                     "temporal_context": temporal,
-                    "corpus_context": "Soninké: lenki | Français: aujourd'hui | Statut: validé\\nSoninké: koota | Français: jour | Statut: validé",
+                    "corpus_context": "Soninké: lenki | Français: aujourd'hui | Statut: validé\nSoninké: koota | Français: jour | Statut: validé",
                 },
             )
         self.assertEqual(response.status_code, 200)
