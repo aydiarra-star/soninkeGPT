@@ -1,0 +1,56 @@
+name: Validate listened lot 28 audio PR
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - ".github/workflows/validate-listened-lot28-pr.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the exact PR branch
+        uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-199-audios-valides-2026-12-30
+          fetch-depth: 0
+          lfs: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run audio association and safeguard tests
+        run: node tests/voice.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run voice-memory multisense tests
+        run: python tests/test_generate_voice_multisense.py
+      - name: Verify the exact 199 audio-only validations
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          base=json.loads(subprocess.check_output(["git","show","origin/main:data/voice-memory.json"],text=True))
+          current=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
+          base_urls={x.get("url") for x in base.get("audio",[])}
+          lot=[x for x in current.get("audio",[]) if x.get("generation_queue")=="data/source/audio-lot-28-queue.csv"]
+          fresh=[x for x in lot if x.get("url") not in base_urls]
+          assert len(lot)==399, f"lot 28 total expected 399, got {len(lot)}"
+          assert len(fresh)==199, f"new lot 28 audio expected 199, got {len(fresh)}"
+          for x in fresh:
+              assert x.get("kind")=="voice_clone_validated"
+              assert x.get("validation_prononciation")=="validee_par_referent_linguistique"
+              assert x.get("pronunciation_validation")=="validated_by_linguistic_referent"
+              assert x.get("validation_date")=="2026-12-30"
+              assert x.get("url") and Path(x["url"]).is_file(), f"missing WAV: {x.get('url')}"
+          assert sum(x.get("kind")=="voice_clone_validated" for x in current["audio"]) == sum(x.get("kind")=="voice_clone_validated" for x in base["audio"])+199
+          print("OK: 199 new listened WAVs, canonical validation metadata, all files present; previous validations preserved.")
+          PY
