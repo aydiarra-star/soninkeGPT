@@ -1,8 +1,10 @@
 # LOT 3 — Matrice de corrections documentaires (Girier, 1996)
 
-**Date de consolidation :** 2026-12-30  
-**Branche :** `research/fauna-lots-01-02-03`  
-**Source principale :** Christian Girier, *Parlons soninké* (1996), vocabulaire français–Tumuj(a), pp. 266–267 ; autres entrées citées ci-dessous selon les références déjà consignées dans le rapport du lot 3.  
+**Date de consolidation :** 2026-12-30
+
+**Branche :** `research/fauna-lots-01-02-03`
+
+**Source principale :** Christian Girier, *Parlons soninké* (1996), vocabulaire français–Tumuj(a), pp. 266–267 ; autres entrées citées ci-dessous selon les références déjà consignées dans le rapport du lot 3.
 **Statut :** document de comparaison documentaire ; aucune validation automatique au Gajaaga et aucune intégration au lexique officiel.
 
 ## Règle de lecture
