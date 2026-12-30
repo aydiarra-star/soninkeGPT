@@ -184,7 +184,7 @@ def _open_dest_secure(abs_path, header, rows, force):
     has_dir_fd = (
         hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW")
         and hasattr(os, "O_CLOEXEC")
-        and os.open in supported and os.stat in supported and os.replace in supported
+        and os.open in supported and os.stat in supported and os.rename in supported
     )
     if not has_dir_fd:
         # Repli portable : limite TOCTOU connue, aucune garantie atomique.
@@ -262,7 +262,7 @@ def _open_dest_secure(abs_path, header, rows, force):
             wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
             wr.writerow(header)
             wr.writerows(rows)
-        os.replace(temp_name, base, src_dir_fd=cur_fd, dst_dir_fd=cur_fd)
+        os.rename(temp_name, base, src_dir_fd=cur_fd, dst_dir_fd=cur_fd)
         temp_name = None
     except SystemExit:
         raise
