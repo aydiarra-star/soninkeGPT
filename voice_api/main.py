@@ -371,8 +371,8 @@ _PUBLIC_SOURCE_PATTERNS = (
     re.compile(r"\((?:[^()]{1,100}\b(?:19|20)\d{2}[a-z]?(?:,\s*(?:p{1,2}\.?|pp\.?)\s*\d+[^()]*)?)\)"),
 )
 _PUBLIC_SOURCE_CUE_RE = re.compile(
-    r"\b(?:sources?|références?|bibliographie|bibliography|citations?|"
-    r"selon|d['’]après|as cited by|according to|source:|référence\s*:|"
+    r"références?|bibliographie|bibliography|citations?|"
+    r"selon|d['’]après|as cited by|according to|sources?\s*:|référence\s*:|"
     r"consulté le|consulted on|retrieved from|voir aussi|see also)\b",
     re.IGNORECASE,
 )
