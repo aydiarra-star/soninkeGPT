@@ -22,7 +22,8 @@ class ChatEndpointTests(unittest.TestCase):
 
     def test_public_answer_sanitizer_removes_urls_citations_and_reference_sections(self):
         answer = (
-            "Voici le fait principal. Selon Girier (1996, p. 266), cette forme est attestée. "
+            "Voici le fait principal.\\n"
+            "Selon Girier (1996, p. 266), cette forme est attestée.\\n"
             "La page est ici https://example.org/article.\\n\\n"
             "Sources:\\n- Girier, Parlons soninké, 1996."
         )
