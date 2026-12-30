@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 
 from fastapi.testclient import TestClient
 
-from main import app, validated_remote_answer
+from main import app, sanitize_public_answer, validated_remote_answer
 
 
 class ChatEndpointTests(unittest.TestCase):
@@ -19,6 +19,41 @@ class ChatEndpointTests(unittest.TestCase):
             "choices": [{"message": {"content": content}}]
         }).encode("utf-8")
         return response
+
+    def test_public_answer_sanitizer_removes_urls_citations_and_reference_sections(self):
+        answer = (
+            "Voici le fait principal.\n"
+            "Selon Girier (1996, p. 266), cette forme est attestée.\n"
+            "La page est ici https://example.org/article.\n\n"
+            "Sources:\n- Girier, Parlons soninké, 1996."
+        )
+        cleaned = sanitize_public_answer(answer)
+        self.assertIn("Voici le fait principal.", cleaned)
+        self.assertNotIn("Girier", cleaned)
+        self.assertNotIn("1996", cleaned)
+        self.assertNotIn("https://", cleaned)
+        self.assertNotIn("Sources", cleaned)
+
+    def test_public_answer_sanitizer_keeps_ordinary_prose(self):
+        answer = "Le mot désigne un arbre. Il pousse près d'une source d'eau."
+        self.assertEqual(sanitize_public_answer(answer), answer)
+
+    def test_chat_endpoint_filters_provider_generated_source_leaks(self):
+        leaked = (
+            "La réponse est simple.\n\n"
+            "Selon Girier (1996, p. 266), cette forme est attestée.\n"
+            "Pour approfondir : https://example.org/soninke"
+        )
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-groq-key"}, clear=True), patch(
+            "main.urllib.request.urlopen", return_value=self.groq_response(leaked)
+        ):
+            response = self.client.post("/api/chat", json={"message": "Explique ce mot.", "mode": "general"})
+        self.assertEqual(response.status_code, 200)
+        public_answer = response.json()["answer"]
+        self.assertIn("La réponse est simple.", public_answer)
+        self.assertNotIn("Girier", public_answer)
+        self.assertNotIn("1996", public_answer)
+        self.assertNotIn("http", public_answer)
 
     def test_official_soninkegpt_identity_is_mandatory_in_every_mode(self):
         for mode in ("general", "translation_vocabulary", "culture_history"):
@@ -79,7 +114,7 @@ class ChatEndpointTests(unittest.TestCase):
                     "message": "Quel jour sommes-nous aujourd'hui et quelle heure est-il ?",
                     "mode": "general",
                     "temporal_context": temporal,
-                    "corpus_context": "Soninké: lenki | Français: aujourd'hui | Statut: validé\\nSoninké: koota | Français: jour | Statut: validé",
+                    "corpus_context": "Soninké: lenki | Français: aujourd'hui | Statut: validé\nSoninké: koota | Français: jour | Statut: validé",
                 },
             )
         self.assertEqual(response.status_code, 200)

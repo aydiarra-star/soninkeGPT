@@ -363,6 +363,68 @@ def validated_remote_answer(answer: str, corpus_context: str, response_language:
     return answer
 
 
+_PUBLIC_SOURCE_PATTERNS = (
+    re.compile(r"https?://\S+|www\.\S+", re.IGNORECASE),
+    re.compile(r"\b(?:doi\s*:\s*|10\.\d{4,9}/\S+)", re.IGNORECASE),
+    re.compile(r"\bISBN(?:-1[03])?\s*[:#]?\s*[\dX-]{8,}\b", re.IGNORECASE),
+    re.compile(r"\[(?:\d{1,3}|[A-Z][A-Za-z0-9_-]{1,20})\]"),
+    re.compile(r"\((?:[^()]{1,100}\b(?:19|20)\d{2}[a-z]?(?:,\s*(?:p{1,2}\.?|pp\.?)\s*\d+[^()]*)?)\)"),
+)
+_PUBLIC_SOURCE_CUE_RE = re.compile(
+    r"(?:références?|bibliographie|bibliography|citations?|"
+    r"selon|d['’]après|as cited by|according to|sources?\s*:|référence\s*:|"
+    r"consulté le|consulted on|retrieved from|voir aussi|see also)\b",
+    re.IGNORECASE,
+)
+_PUBLIC_SOURCE_HEADING_RE = re.compile(
+    r"^\s{0,3}(?:#{1,6}\s*)?(?:sources?|références?|bibliographie|bibliography)\s*:?\s*$",
+    re.IGNORECASE,
+)
+
+
+def sanitize_public_answer(answer: str, response_language: str = "fr") -> str:
+    """Remove documentary provenance/citations from user-visible model text."""
+    text = str(answer or "").strip()
+    if not text:
+        return text
+
+    # Drop reference sections and any paragraph explicitly presenting provenance.
+    kept_paragraphs = []
+    in_reference_section = False
+    for paragraph in re.split(r"\n\s*\n", text):
+        lines = paragraph.splitlines()
+        kept_lines = []
+        for line in lines:
+            if _PUBLIC_SOURCE_HEADING_RE.match(line):
+                in_reference_section = True
+                continue
+            if in_reference_section:
+                continue
+            if _PUBLIC_SOURCE_CUE_RE.search(line):
+                continue
+            if any(pattern.search(line) for pattern in _PUBLIC_SOURCE_PATTERNS):
+                # Citation-bearing lines are removed as a whole to avoid dangling titles/authors.
+                continue
+            kept_lines.append(line)
+        if kept_lines:
+            kept_paragraphs.append("\n".join(kept_lines))
+
+    cleaned = "\n\n".join(kept_paragraphs).strip()
+    # Remove residual markdown links and bare citation tokens that may be embedded in prose.
+    cleaned = re.sub(r"\[([^\]]+)\]\((?:https?://|www\.)[^)]+\)", r"\1", cleaned, flags=re.IGNORECASE)
+    for pattern in _PUBLIC_SOURCE_PATTERNS:
+        cleaned = pattern.sub("", cleaned)
+    cleaned = re.sub(r"[ \t]{2,}", " ", cleaned)
+    cleaned = re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+    if not cleaned:
+        return (
+            "I can explain the subject, but I can’t display documentary references."
+            if response_language == "en"
+            else "Je peux expliquer le sujet, mais je ne peux pas afficher de références documentaires."
+        )
+    return cleaned
+
+
 @app.post("/api/chat")
 def chat(request: ChatRequest):
     """Generate a response using bounded conversation history and caller-provided corpus context."""
@@ -662,7 +724,7 @@ PRÉSENTATION : réponds dans la langue choisie par l'utilisateur ou le réglage
     guarded_answer = validated_remote_answer(answer, context_block, request.response_language)
     if guarded_answer != answer:
         failures.append("unvalidated_pair_rejected")
-    answer = guarded_answer
+    answer = sanitize_public_answer(guarded_answer, request.response_language)
     if request.web_search and not web_sources and not search_warning: search_warning = "Aucune vérification externe n'a abouti ; les faits doivent rester présentés avec prudence."
 
     warning_parts = []
