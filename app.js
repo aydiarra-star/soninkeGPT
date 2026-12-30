@@ -6278,12 +6278,13 @@ async function ensureAudioMetadataLoaded() {
   if (state.audioDataReady) return state.audioDataReady;
   const audioStartedAt = Date.now();
   state.audioDataReady = (async () => {
-    const [manifestCsv, auditCsv, voiceMemoryPayload, unmappedAudioPayload, culturalAudioPayload] = await Promise.all([
+    const [manifestCsv, auditCsv, voiceMemoryPayload, unmappedAudioPayload, culturalAudioPayload, recoveredAudioPayload] = await Promise.all([
       fetchTextSafe(MANIFEST_URL),
       fetchTextSafe(AUDIO_AUDIT_URL),
       fetchJsonSafe(VOICE_MEMORY_URL),
       fetchJsonSafe("data/unmapped-audio.json"),
       fetchJsonSafe("data/cultural-audio.json"),
+      fetchJsonSafe("data/voice-memory-recovered-2026-10-25.json"),
     ]);
   // 7. Indexation complète des 576 enregistrements WAV du référent
   if (manifestCsv && auditCsv) {
@@ -6362,11 +6363,18 @@ async function ensureAudioMetadataLoaded() {
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
   try {
-    const memory = voiceMemoryPayload;
-    if (memory) {
+    const memory = voiceMemoryPayload || {};
+    const recoveredAudioItems = Array.isArray(recoveredAudioPayload?.audio) ? recoveredAudioPayload.audio : [];
+    if (memory || recoveredAudioItems.length) {
       const audioUrlSet = new Set(state.audioList.map((audio) => audio.url));
       let voiceMemoryItemCount = 0;
-      for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
+      // Les lots validés archivés séparément complètent le manifeste principal
+      // sans le réécrire ni écraser les enregistrements déjà conservés.
+      const allVoiceMemoryItems = [
+        ...(Array.isArray(memory.audio) ? memory.audio : []),
+        ...recoveredAudioItems,
+      ];
+      for (const item of allVoiceMemoryItems) {
         if ((++voiceMemoryItemCount % 1500) === 0) await yieldToUi();
         if (!item || !item.text || !item.url) continue;
         const key = normalizeAudioKey(item.text);
