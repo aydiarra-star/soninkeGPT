@@ -31,6 +31,25 @@ state.audioByWord.set(normalizeAudioKey('daga'), {url:'audio/daga.wav'});
 state.audioByWord.set(normalizeAudioKey('goli'), {url:'audio/goli.wav'});
 `, sandbox);
 const evaluate = text => vm.runInContext(text, sandbox);
+
+// Les 87 WAV validés du lot du 25 octobre sont indexés depuis un sidecar
+// sans réécrire le manifeste historique de 4 Mo ni modifier les audios existants.
+const recoveredAudio = JSON.parse(fs.readFileSync('data/voice-memory-recovered-2026-10-25.json', 'utf8'));
+const baseVoiceMemory = JSON.parse(fs.readFileSync('data/voice-memory.json', 'utf8'));
+assert.equal(recoveredAudio.audio.length, 87, 'Le sidecar doit contenir exactement les 87 WAV validés manquants');
+assert.equal(new Set(recoveredAudio.audio.map(item => item.url)).size, 87, 'Les 87 chemins audio doivent être uniques');
+assert(recoveredAudio.audio.every(item => fs.existsSync(item.url)), 'Chaque WAV réindexé doit exister dans main');
+assert(recoveredAudio.audio.every(item => item.kind === 'voice_clone_validated' &&
+  item.validation_date === '2026-10-25' &&
+  item.pronunciation_validation === 'validated_by_linguistic_referent'),
+  'Chaque enregistrement réindexé doit conserver la validation de prononciation du 25 octobre');
+assert(recoveredAudio.audio.every(item =>
+  item.translation_status === 'repris_du_lexique_source_a_preserver' &&
+  !Object.prototype.hasOwnProperty.call(item, 'lexical_status') &&
+  !Object.prototype.hasOwnProperty.call(item, 'traduction_statut')),
+  'La validation audio ne doit pas promouvoir les traductions ni les statuts lexicaux');
+assert(recoveredAudio.audio.every(item => !baseVoiceMemory.audio.some(base => base.url === item.url)),
+  'Le sidecar ne doit pas dupliquer une URL déjà présente dans le manifeste principal');
 // Identité orthographique stricte : ñ/ɲ, casse et Unicode NFC.
 assert.notEqual(evaluate("normalizeWord('xaña')"), evaluate("normalizeWord('xaɲa')"),
   'La recherche lexicale ne doit pas fusionner ñ et ɲ');
@@ -50,6 +69,23 @@ evaluate("registerAudioOrtho(normalizeSoninkeOrtho('xanya'), {url:'audio/xanya-v
 assert.equal(evaluate("findAudioInfo('xaɲa')"), null);
 assert.equal(evaluate("findAudioInfo('xanya')"), null);
 assert.equal(evaluate("buildSoninkePhraseSegments('daga goli').length"), 2);
+
+// Chaque paire de réponse expose son propre audio, mot par mot.
+const wordPairHtml = evaluate("renderSoninkePair('daga', 'aller', 'mot')");
+assert(wordPairHtml.includes('data-audio-word="daga"'), 'Une paire lexicale doit exposer le bouton audio du mot');
+assert(!/data-audio-word="daga"[\s\S]*?disabled/.test(wordPairHtml), 'Un mot avec audio de référence doit avoir un bouton actif');
+
+// Une phrase attestée peut utiliser son enregistrement complet ou être assemblée
+// à partir de tous ses mots enregistrés, jamais à partir d'une couverture partielle.
+evaluate("PHRASEBOOK.push({fr:'aller travailler',snk:'daga goli',alt:[],note:'phrase attestée de test'})");
+const fullPhrasePairHtml = evaluate("renderSoninkePair('daga goli', 'aller travailler', 'phrase')");
+assert(fullPhrasePairHtml.includes('data-audio-word="daga goli"'), 'Une phrase attestée doit exposer son bouton audio');
+assert(!/data-audio-word="daga goli"[\s\S]*?disabled/.test(fullPhrasePairHtml), 'Une phrase intégralement couverte doit avoir un bouton actif');
+
+evaluate("PHRASEBOOK.push({fr:'aller inconnu',snk:'daga zorbax',alt:[],note:'phrase attestée de test'})");
+const incompletePhrasePairHtml = evaluate("renderSoninkePair('daga zorbax', 'aller inconnu', 'phrase')");
+assert(incompletePhrasePairHtml.includes('data-audio-word="daga zorbax"'), 'Une phrase sans couverture audio doit garder une indication audio');
+assert(/data-audio-word="daga zorbax"[\s\S]*?disabled/.test(incompletePhrasePairHtml), 'Une phrase incomplète doit avoir un bouton désactivé');
 assert.equal(evaluate("buildSoninkePhraseSegments('daga inconnu').length"), 0);
 assert.equal(evaluate("buildSoninkePhraseSegments('').length"), 0);
 assert.equal(evaluate("buildAvailableAudioSegments('daga inconnu goli').length"), 2,
@@ -77,19 +113,21 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(evaluate("soninkeForms('Le mot « daga » signifie partir.').includes('daga')"),
     "Un mot cité doit rester disponible pour la lecture groupée");
   const markedAudioHtml = evaluate("renderMarkdown('{{pair:daga|partir|mot}}')");
-  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 0,
-    "Une carte balisée ne doit pas ajouter de commande audio individuelle");
+  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 1,
+    "Une carte balisée doit exposer le bouton audio de sa forme");
   assert.equal(evaluate("soninkeForms('{{pair:daga|partir|mot}}').length"), 1,
     "Une forme balisée doit rester disponible pour la commande unique");
 
   const wordCardHtml = evaluate("renderSoninkePair('daga', 'partir', 'mot')");
   assert(!wordCardHtml.includes('class="response-audio-player"'),
-    "Une carte de mot ne doit plus afficher son propre lecteur audio");
-  assert(!wordCardHtml.includes('data-audio-word='),
-    "Une carte ne doit pas ajouter de bouton audio individuel");
+    "Une carte de mot utilise un bouton audio compact, pas un lecteur encombrant");
+  assert(wordCardHtml.includes('data-audio-word="daga"'),
+    "Une carte de mot doit exposer son propre bouton audio");
   const phraseCardHtml = evaluate("renderSoninkePair('daga goli', 'travailler en partant', 'phrase')");
   assert(!phraseCardHtml.includes('class="response-audio-player"'),
-    "Une phrase sans WAV dédié ne doit pas afficher un lecteur audio individuel");
+    "Une phrase utilise un bouton compact, pas un lecteur encombrant");
+  assert(phraseCardHtml.includes('data-audio-word="daga goli"'),
+    "Une phrase attestée et intégralement couverte doit exposer son bouton audio");
 
   // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
   const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
@@ -457,6 +495,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
   await evaluate('ensureAudioMetadataLoaded()');
+  assert.equal(evaluate("findAudioInfo('biyaade').url"), 'audio/generated/cee7cea09cda9330428fe61d.wav',
+    'Le WAV cloné validé du lot du 25 octobre doit devenir l’audio de référence par défaut');
+  assert.equal(evaluate("findAudioInfo('biyaade').kind"), 'voice_clone_validated',
+    'La sélection par défaut doit préférer le clone vocal explicitement validé');
+  assert(evaluate("state.audioList.some(item => item.url === 'audio/lots/lot-100-2026-10-24/001_biyaade.wav')"),
+    'L’ancien enregistrement doit rester conservé dans la liste audio');
+  assert(evaluate("state.audioList.some(item => item.url === 'audio/generated/cee7cea09cda9330428fe61d.wav')"),
+    'Le nouveau WAV validé doit être visible dans le Lexique Audio');
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);

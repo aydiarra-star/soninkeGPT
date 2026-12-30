@@ -4144,6 +4144,25 @@ const ICONS = {
 };
 
 // Bloc SONINKÉ ↓ TRADUCTION FRANÇAISE
+function canPlaySoninkePairAudio(form, type) {
+  const text = String(form || "").trim();
+  if (!text) return false;
+  if (findAudioInfo(text)) return true;
+  if (text.split(/\s+/).length === 1) return false;
+
+  // Une phrase ne peut être assemblée que si elle est attestée comme phrase
+  // complète et que chaque segment possède un enregistrement de référence.
+  const key = normalizeWord(text);
+  const approvedPhrase = PHRASEBOOK.some((p) =>
+    !/à confirmer|à rechercher|à produire|à valider/i.test(String(p.note || "")) &&
+    [p.snk, ...(p.alt || [])].some((candidate) => normalizeWord(candidate) === key)
+  ) || state.samples.some((sample) =>
+    normalizeWord(sample.soninke) === key && !isSamplePending(sample)
+  );
+  return approvedPhrase && buildSoninkePhraseSegments(text).length > 0;
+}
+
+// Bloc SONINKÉ ↓ TRADUCTION FRANÇAISE
 function renderSoninkePair(rawSnk, rawFr, rawType) {
   const snk = String(rawSnk || "").trim();
   const fr = String(rawFr || "").trim();
@@ -4158,23 +4177,28 @@ function renderSoninkePair(rawSnk, rawFr, rawType) {
   const fav = isFavorite(snk, fr);
   const safeSnk = esc(snk);
   const safeFr = esc(fr);
-  return `<div class="soninke-pair" data-snk="${safeSnk}" data-fr="${safeFr}">
-  <div class="pair-snk-row">
-    <div class="pair-snk-block">
-      <span class="pair-lang is-target">Soninké</span>
-      <span class="pair-snk" lang="snk">${safeSnk}</span>
-    </div>
-    <button type="button" class="fav-toggle${fav ? " is-favorite" : ""}" data-fav-snk="${safeSnk}" data-fav-fr="${safeFr}" data-fav-type="${type}" aria-pressed="${fav ? "true" : "false"}" aria-label="${fav ? "Retirer des favoris" : "Ajouter aux favoris"}: ${safeSnk}">${fav ? ICONS.starFilled : ICONS.star}</button>
-  </div>
-  <div class="pair-arrow" aria-hidden="true">↓</div>
-  <span class="pair-lang">Français</span>
-  <div class="pair-fr">${safeFr}</div>
-  <div class="pair-foot"><span class="pair-badge ${att.cls}">${att.label}</span></div>
-</div>`;
+  const hasAudio = canPlaySoninkePairAudio(snk, type);
+  const audioButton = '<button type="button" class="audio-play-btn audio-inline-btn' +
+    (hasAudio ? '' : ' audio-unavailable') + '" data-audio-word="' + safeSnk +
+    '" title="' + (hasAudio ? 'Écouter cette forme avec la voix de référence' : 'Audio de référence indisponible pour cette forme') +
+    '" aria-label="Écouter ' + safeSnk + '"' + (hasAudio ? '' : ' disabled') + '>' + ICONS.speaker + '</button>';
+  return '<div class="soninke-pair" data-snk="' + safeSnk + '" data-fr="' + safeFr + '">' +
+    '<div class="pair-snk-row">' +
+      '<div class="pair-snk-block"><span class="pair-lang is-target">Soninké</span>' +
+      '<span class="pair-snk" lang="snk">' + safeSnk + '</span></div>' +
+      audioButton +
+      '<button type="button" class="fav-toggle' + (fav ? ' is-favorite' : '') +
+      '" data-fav-snk="' + safeSnk + '" data-fav-fr="' + safeFr + '" data-fav-type="' + type +
+      '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' +
+      (fav ? 'Retirer des favoris' : 'Ajouter aux favoris') + ': ' + safeSnk + '">' +
+      (fav ? ICONS.starFilled : ICONS.star) + '</button>' +
+    '</div><div class="pair-arrow" aria-hidden="true">↓</div>' +
+    '<span class="pair-lang">Français</span><div class="pair-fr">' + safeFr + '</div>' +
+    '<div class="pair-foot"><span class="pair-badge ' + att.cls + '">' + att.label + '</span></div></div>';
 }
 
-// Les réponses gardent une seule commande d'écoute globale dans la barre d'actions.
-// Les formes restent en texte dans les cartes : aucun bouton audio répété mot par mot.
+// Les réponses proposent une écoute au niveau de chaque paire mot/phrase.
+// Le bouton général reste disponible pour écouter toutes les formes successivement.
 function decorateInlineSoninkeAudio(sourceText) {
   return { text: String(sourceText || ""), buttons: [] };
 }
@@ -6254,12 +6278,13 @@ async function ensureAudioMetadataLoaded() {
   if (state.audioDataReady) return state.audioDataReady;
   const audioStartedAt = Date.now();
   state.audioDataReady = (async () => {
-    const [manifestCsv, auditCsv, voiceMemoryPayload, unmappedAudioPayload, culturalAudioPayload] = await Promise.all([
+    const [manifestCsv, auditCsv, voiceMemoryPayload, unmappedAudioPayload, culturalAudioPayload, recoveredAudioPayload] = await Promise.all([
       fetchTextSafe(MANIFEST_URL),
       fetchTextSafe(AUDIO_AUDIT_URL),
       fetchJsonSafe(VOICE_MEMORY_URL),
       fetchJsonSafe("data/unmapped-audio.json"),
       fetchJsonSafe("data/cultural-audio.json"),
+      fetchJsonSafe("data/voice-memory-recovered-2026-10-25.json"),
     ]);
   // 7. Indexation complète des 576 enregistrements WAV du référent
   if (manifestCsv && auditCsv) {
@@ -6338,11 +6363,18 @@ async function ensureAudioMetadataLoaded() {
   // 8. Audios générés : dès qu'un WAV est présent dans le manifeste de mémoire,
   // il est intégré à l'index de lecture et à la liste Lexique & Audios.
   try {
-    const memory = voiceMemoryPayload;
-    if (memory) {
+    const memory = voiceMemoryPayload || {};
+    const recoveredAudioItems = Array.isArray(recoveredAudioPayload?.audio) ? recoveredAudioPayload.audio : [];
+    if (memory || recoveredAudioItems.length) {
       const audioUrlSet = new Set(state.audioList.map((audio) => audio.url));
       let voiceMemoryItemCount = 0;
-      for (const item of (Array.isArray(memory.audio) ? memory.audio : [])) {
+      // Les lots validés archivés séparément complètent le manifeste principal
+      // sans le réécrire ni écraser les enregistrements déjà conservés.
+      const allVoiceMemoryItems = [
+        ...(Array.isArray(memory.audio) ? memory.audio : []),
+        ...recoveredAudioItems,
+      ];
+      for (const item of allVoiceMemoryItems) {
         if ((++voiceMemoryItemCount % 1500) === 0) await yieldToUi();
         if (!item || !item.text || !item.url) continue;
         const key = normalizeAudioKey(item.text);
@@ -6417,6 +6449,9 @@ async function ensureAudioMetadataLoaded() {
   state.audioMetadataLoaded = true;
     await buildAttestationIndexesChunked();
     updateCorpusStatus();
+    // Les réponses déjà affichées avant le chargement différé reçoivent leurs
+    // boutons audio actifs dès que l'index de référence est prêt.
+    if (state.activeConversationId) renderMessages();
     console.info("[SoninkeGPT startup] audio metadata ready", state.audioByWord.size, Math.round(Date.now() - audioStartedAt), "ms");
   })();
   return state.audioDataReady;

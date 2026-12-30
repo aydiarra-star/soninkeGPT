@@ -1132,6 +1132,12 @@ svg { display: block; flex-shrink: 0; }
   padding: 2px;
   margin: 0 2px;
   vertical-align: middle;
+  flex: 0 0 25px;
+}
+
+.audio-play-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
 }
 
 .audio-inline-btn svg { width: 14px; height: 14px; }

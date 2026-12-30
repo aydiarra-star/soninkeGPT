@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - audio-inline-pairs-2026-12-30
       - ui/lesson-cards-identity-corpus-guard-2026-12-26
       - fix/progressive-soninke-lessons-2026-12-27
     paths:
@@ -47,6 +48,7 @@ on:
       - "tests/academy-practice.test.cjs"
       - "tests/academy.browser.test.cjs"
       - "tests/academy.browser.test.cjs"
+      - "data/voice-memory-recovered-2026-10-25.json"
       - "tests/voice.test.cjs"
       - "tests/public-response-privacy.test.cjs"
       - "tests/voice.test.cjs"
@@ -220,6 +222,7 @@ on:
       - "tests/academy.test.cjs"
       - "tests/academy-practice.test.cjs"
       - "tests/voice.test.cjs"
+      - "data/voice-memory-recovered-2026-10-25.json"
       - "tests/grammar-context.test.cjs"
       - "tests/grammar-query-guardrails.test.cjs"
       - "tests/referent-confirmed-temporal-pairs.test.cjs"
@@ -396,7 +399,8 @@ jobs:
           grep -q 'id="academy-btn"' index.html
           git diff --check
       - name: Run real mobile browser interaction smoke tests
-        timeout-minutes: 15
+        # WebKit's Linux dependency installation can take longer than 15 minutes on a cold runner.
+        timeout-minutes: 30
         run: |
           npm install --no-save playwright@1.57.0
           if command -v google-chrome >/dev/null 2>&1; then
