@@ -58,7 +58,7 @@ Chaque source utilisée pour soutenir une affirmation importante reçoit un iden
 - licence, droits, restrictions et état de vérification ;
 - affirmation soutenue, limites et contradictions.
 
-Chaque donnée structurée conserve aussi son identifiant, sa forme exacte, son sens, sa région, ses variantes, sa provenance, son statut et ses notes. Les références internes ne sont pas affichées dans l'interface publique sauf demande explicite.
+Chaque donnée structurée conserve aussi son identifiant, sa forme exacte, son sens, sa région, ses variantes, sa provenance, son statut et ses notes. Les sources, références, URL, noms de documents, identifiants documentaires, citations, bibliographies et éléments de provenance restent strictement internes : ils ne sont jamais affichés, transmis ni révélés aux utilisateurs, même sur demande.
 
 ## 5. Intégration sans perte
 

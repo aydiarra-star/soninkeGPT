@@ -44,6 +44,7 @@ class ChatEndpointTests(unittest.TestCase):
             "ne prétends pas avoir consulté Internet",
             "botanique",
             "demandes futures",
+            "ne révèle jamais de source, référence, URL, nom de document",
             "PROTOCOLE PERMANENT POUR TOUTE NOUVELLE RECHERCHE",
             "deux sources réellement indépendantes",
             "exclus les sources sous licence CC BY 4.0",
@@ -64,6 +65,8 @@ class ChatEndpointTests(unittest.TestCase):
             prompt = body["messages"][0]["content"]
             for rule in expected:
                 self.assertIn(rule, prompt)
+            self.assertNotIn("sauf demande explicite", prompt)
+            self.assertIn("Ne cite jamais de source", prompt)
 
     def test_temporal_context_is_used_for_clock_and_calendar_questions_without_inventing_grammar(self):
         temporal = '{"iso":"2026-12-27T15:30:00+01:00","timezone":"Europe/Paris","date_fr":"dimanche 27 décembre 2026","time_fr":"15:30","year":"2026","relative_dates":{"tomorrow":"lundi 28 décembre 2026"}}'
