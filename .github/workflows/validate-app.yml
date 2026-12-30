@@ -399,7 +399,8 @@ jobs:
           grep -q 'id="academy-btn"' index.html
           git diff --check
       - name: Run real mobile browser interaction smoke tests
-        timeout-minutes: 15
+        # WebKit's Linux dependency installation can take longer than 15 minutes on a cold runner.
+        timeout-minutes: 30
         run: |
           npm install --no-save playwright@1.57.0
           if command -v google-chrome >/dev/null 2>&1; then
