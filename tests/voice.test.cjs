@@ -94,19 +94,21 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
   assert(evaluate("soninkeForms('Le mot « daga » signifie partir.').includes('daga')"),
     "Un mot cité doit rester disponible pour la lecture groupée");
   const markedAudioHtml = evaluate("renderMarkdown('{{pair:daga|partir|mot}}')");
-  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 0,
-    "Une carte balisée ne doit pas ajouter de commande audio individuelle");
+  assert.equal((markedAudioHtml.match(/data-audio-word=/g) || []).length, 1,
+    "Une carte balisée doit exposer le bouton audio de sa forme");
   assert.equal(evaluate("soninkeForms('{{pair:daga|partir|mot}}').length"), 1,
     "Une forme balisée doit rester disponible pour la commande unique");
 
   const wordCardHtml = evaluate("renderSoninkePair('daga', 'partir', 'mot')");
   assert(!wordCardHtml.includes('class="response-audio-player"'),
-    "Une carte de mot ne doit plus afficher son propre lecteur audio");
-  assert(!wordCardHtml.includes('data-audio-word='),
-    "Une carte ne doit pas ajouter de bouton audio individuel");
+    "Une carte de mot utilise un bouton audio compact, pas un lecteur encombrant");
+  assert(wordCardHtml.includes('data-audio-word="daga"'),
+    "Une carte de mot doit exposer son propre bouton audio");
   const phraseCardHtml = evaluate("renderSoninkePair('daga goli', 'travailler en partant', 'phrase')");
   assert(!phraseCardHtml.includes('class="response-audio-player"'),
-    "Une phrase sans WAV dédié ne doit pas afficher un lecteur audio individuel");
+    "Une phrase utilise un bouton compact, pas un lecteur encombrant");
+  assert(phraseCardHtml.includes('data-audio-word="daga goli"'),
+    "Une phrase attestée et intégralement couverte doit exposer son bouton audio");
 
   // Les leçons et l'identité utilisent un rendu pédagogique sans Markdown brut.
   const lessonHtml = evaluate("renderMarkdown('## Leçon 1 : Exprimer son intention\\n\\n🇸🇳 N ga moula na Soninkanxannen xara\\n🔊 Écouter la prononciation\\n🇫🇷 Je veux apprendre la langue soninké.\\n\\n## 📖 Comprendre la phrase\\nExplication contrôlée.\\n\\n## 🎯 S’entraîner\\nRépète la phrase.')");
