@@ -1,0 +1,87 @@
+name: Préparer les 199 audios du lot 28 validés après écoute
+
+on:
+  push:
+    branches:
+      - audio-review/lot28-resumable-2026-12-29
+    paths:
+      - ".github/workflows/prepare-validated-lot28-listen-199.yml"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: audio-review/lot28-resumable-2026-12-29
+          fetch-depth: 0
+          lfs: true
+
+      - name: Construire une branche propre depuis main avec uniquement les 199 audios écoutés
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RECOVERY="origin/audio-review/lot28-resumable-2026-12-29"
+          TARGET="audio-review/lot28-199-audios-valides-2026-12-30"
+          git fetch origin main audio-review/lot28-resumable-2026-12-29
+          git checkout -B "$TARGET" origin/main
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+
+          recovery = "origin/audio-review/lot28-resumable-2026-12-29"
+          recovered = json.loads(subprocess.check_output(
+              ["git", "show", f"{recovery}:data/voice-memory.json"], text=True))
+          main_path = Path("data/voice-memory.json")
+          main = json.loads(main_path.read_text(encoding="utf-8"))
+          queue = "data/source/audio-lot-28-queue.csv"
+          lot = [x for x in recovered.get("audio", []) if x.get("generation_queue") == queue]
+          main_urls = {x.get("url") for x in main.get("audio", [])}
+          fresh = [x for x in lot if x.get("url") not in main_urls]
+          assert len(lot) == 399, f"399 entrées cumulatives attendues, trouvé {len(lot)}"
+          assert len(fresh) == 199, f"199 nouveaux audios attendus, trouvé {len(fresh)}"
+          paths = [x.get("url") for x in fresh]
+          assert len(set(paths)) == 199, "Chemins audio dupliqués"
+          assert all(p and p.startswith("audio/generated/") and p.endswith(".wav") for p in paths)
+          subprocess.run(["git", "checkout", recovery, "--", *paths], check=True)
+          previous_validated = sum(x.get("kind") == "voice_clone_validated" for x in main.get("audio", []))
+          for item in fresh:
+              entry = dict(item)
+              entry.update({
+                  "kind": "voice_clone_validated",
+                  "validation_prononciation": "validee_par_referent_apres_ecoute",
+                  "date_validation_prononciation": "2026-12-30",
+                  "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute du ZIP des 199 audios du lot 28, le 2026-12-30. Validation de la prononciation audio uniquement; le statut lexical reste inchangé.",
+                  "pronunciation_validation": "validated_by_linguistic_referent_after_listening",
+                  "validation_date": "2026-12-30",
+                  "validated_by": "référent linguistique du projet (feu vert explicite après écoute)"
+              })
+              main.setdefault("audio", []).append(entry)
+          new_validated = sum(x.get("kind") == "voice_clone_validated" for x in main.get("audio", []))
+          assert new_validated == previous_validated + 199
+          main_path.write_text(json.dumps(main, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Ajout préparé: 199 WAV; validations antérieures préservées: {previous_validated}")
+          print("Statuts lexicaux copiés sans modification.")
+          PY
+          git add -- data/voice-memory.json
+          python - <<'PY'
+          import subprocess
+          names = subprocess.check_output(["git", "diff", "--cached", "--name-only"], text=True).splitlines()
+          audio = [x for x in names if x.startswith("audio/generated/") and x.endswith(".wav")]
+          other = [x for x in names if x != "data/voice-memory.json" and x not in audio]
+          assert len(audio) == 199, f"199 WAV attendus, {len(audio)} staged"
+          assert not other, f"Fichiers inattendus: {other}"
+          assert len(names) == 200, f"200 fichiers au total attendus, {len(names)}"
+          print("Diff contrôlé: 199 WAV + data/voice-memory.json uniquement.")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Valider après écoute les 199 audios du lot 28"
+          git push origin "HEAD:$TARGET"
+          gh pr create --base main --head "$TARGET" --title "Valider après écoute les 199 audios du lot 28" --body "Validation explicite reçue le 30 décembre 2026 après écoute du ZIP des 199 audios. Cette PR ajoute uniquement 199 WAV et leurs 199 entrées dans data/voice-memory.json. Les statuts lexicaux sont conservés sans changement; aucune entrée lexicale n'est nouvellement validée. Les audios déjà validés restent intacts. Contrôles de diff intégrés au workflow: exactement 199 WAV + manifeste."
