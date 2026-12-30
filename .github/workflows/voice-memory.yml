@@ -1,0 +1,163 @@
+name: Build authentic voice memory
+concurrency:
+  group: soninkegpt-voice-generation
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branche contenant la file audio validée à générer"
+        required: true
+        default: "audio-next/validated-l57-l70"
+        type: string
+      batch_limit:
+        description: "Nombre maximal de nouveaux WAV à produire"
+        required: true
+        default: "100"
+        type: choice
+        options:
+          - "20"
+          - "50"
+          - "100"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/candidates/**/*.csv"
+      - "data/source/reports/**/*.csv"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Récupérer la file validée sans remplacer la mémoire principale
+        env:
+          SOURCE_REF: ${{ inputs.source_ref || github.ref_name }}
+        run: |
+          set -euo pipefail
+          git fetch origin "$SOURCE_REF"
+          mkdir -p data/candidates
+          git show "FETCH_HEAD:data/candidates/lot-l57-l70-2026-12-19.csv" > data/candidates/lot-l57-l70-2026-12-19.csv
+          test -s data/candidates/lot-l57-l70-2026-12-19.csv
+      - name: Auditer la file validée avant toute génération
+        run: |
+          python -m py_compile scripts/generate_voice.py scripts/validate_l57_l70_audio_queue.py
+          python -m unittest discover -s tests -p "test_l57_l70_audio_queue.py"
+          python -m unittest discover -s tests -p "test_generate_voice_noop.py"
+          python scripts/validate_l57_l70_audio_queue.py
+
+      - name: Cache Hugging Face model files
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: omnivoice-hf-${{ runner.os }}-k2-fsa-OmniVoice-v1
+
+      - name: Installer OmniVoice et les dépendances audio
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install soundfile numpy
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+
+      - name: Générer les mots manquants avec les références vocales authentiques
+        run: python scripts/generate_voice.py --generate --device cpu --limit ${{ inputs.batch_limit || '100' }} --validated-queue data/candidates/lot-l57-l70-2026-12-19.csv
+
+      - name: Exclure la copie temporaire de la référence vocale
+        if: always()
+        run: rm -f audio/generated/reference.wav
+
+      - name: Vérifier les fichiers audio générés
+        if: always()
+        run: |
+          python - <<'PY'
+          import wave, glob, sys
+          files = sorted(p for p in glob.glob("audio/generated/*.wav") if not p.endswith("/reference.wav"))
+          good, bad = 0, []
+          for path in files:
+              try:
+                  with wave.open(path, "rb") as wav:
+                      if wav.getnframes() < 1 or wav.getframerate() < 1 or wav.getnchannels() < 1:
+                          raise ValueError("WAV vide ou paramètres audio invalides")
+                  good += 1
+              except Exception as exc:
+                  bad.append(f"{path}: {exc}")
+          print(f"WAV candidats vérifiés: {len(files)}; techniquement lisibles: {good}; erreurs: {len(bad)}")
+          for item in bad:
+              print("ERREUR:", item)
+          if bad:
+              sys.exit(1)
+          PY
+
+      - name: Préparer le lot pour validation humaine
+        if: always()
+        run: |
+          mkdir -p review-bundle/audio/generated
+          # Inclure uniquement les WAV créés ou modifiés pendant cette exécution.
+          # Ne pas empaqueter les milliers d'enregistrements historiques déjà présents.
+          mapfile -t changed_audio < <(git ls-files --others --modified --exclude-standard -- audio/generated/*.wav)
+          printf '%s\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
+          for path in "${changed_audio[@]}"; do
+            [ -n "$path" ] || continue
+            mkdir -p "review-bundle/$(dirname "$path")"
+            cp "$path" "review-bundle/$path"
+          done
+          [ ! -f data/voice-memory.json ] || cp data/voice-memory.json review-bundle/
+          if [ -f data/voice-generation-errors.csv ]; then
+            cp data/voice-generation-errors.csv review-bundle/
+          else
+            printf 'status,detail\n' > review-bundle/voice-generation-errors.csv
+            printf 'info,"Aucun fichier data/voice-generation-errors.csv produit par le script pour cette exécution"\n' >> review-bundle/voice-generation-errors.csv
+          fi
+
+      - name: Publier le lot comme artefact de validation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot-${{ inputs.batch_limit || '100' }}-pour-validation
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Créer une branche de revue sans fusionner dans main
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/omnivoice-${{ github.run_number }}
+          base: main
+          delete-branch: false
+          title: "Revue humaine des audios Soninké — lot ${{ inputs.batch_limit || '100' }}"
+          body: |
+            Lot généré automatiquement avec les références vocales du projet.
+            Les fichiers restent proposés dans cette branche/PR : aucune fusion automatique dans main.
+            Écouter chaque audio et confirmer la prononciation avant toute fusion.
+          commit-message: "Préparer le lot audio OmniVoice pour validation humaine"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+
+      - name: Envoyer les fichiers vers Google Drive si les secrets sont configurés
+        if: always()
+        env:
+          GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON }}
+          GOOGLE_DRIVE_REVIEW_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_REVIEW_FOLDER_ID }}
+        run: |
+          if [ -z "$GOOGLE_DRIVE_SERVICE_ACCOUNT_JSON" ] || [ -z "$GOOGLE_DRIVE_REVIEW_FOLDER_ID" ]; then
+            echo "::warning::Google Drive non configuré. Le lot reste disponible dans les artefacts GitHub Actions."
+            exit 0
+          fi
+          python -m pip install google-api-python-client google-auth
+          python scripts/upload_review_to_drive.py

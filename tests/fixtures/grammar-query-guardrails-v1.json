@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "description": "Banc de non-régression du rappel grammatical : les requêtes positives doivent retrouver les règles indexées et les formulations générales ne doivent pas déclencher de faux positifs.",
+  "cases": [
+    {
+      "id": "pronouns-explicit",
+      "query": "Explique les pronoms personnels",
+      "includes": [
+        "Séries de pronoms personnels"
+      ],
+      "excludes": [
+        "Particules liées au sujet"
+      ]
+    },
+    {
+      "id": "pronouns-list",
+      "query": "Comment dire je, tu et il en soninké ?",
+      "includes": [
+        "Séries de pronoms personnels"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "subject-particles",
+      "query": "Comment fonctionne la particule avant le verbe ?",
+      "includes": [
+        "Particules liées au sujet"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "ongoing-action",
+      "query": "Comment exprimer une action en cours ?",
+      "includes": [
+        "Action en cours avec yi"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "ongoing-variants",
+      "query": "Quelle est la variante progressive avec fayi ?",
+      "includes": [
+        "Variantes de l'action en cours"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "near-future",
+      "query": "Comment former le futur proche ?",
+      "includes": [
+        "Futur proche"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "distant-future",
+      "query": "Explique le futur lointain",
+      "includes": [
+        "Futur lointain"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "past-object",
+      "query": "Comment exprimer le passé avec un objet ?",
+      "includes": [
+        "Passé avec objet"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "imperative",
+      "query": "Comment faire un impératif négatif au pluriel ?",
+      "includes": [
+        "Impératif"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "weather-not-grammar",
+      "query": "Quel temps fait-il aujourd'hui ?",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "present-tense",
+      "query": "Comment conjuguer au présent en soninké ?",
+      "includes": [
+        "Action en cours avec yi"
+      ],
+      "excludes": []
+    },
+    {
+      "id": "present-adjective-not-grammar",
+      "query": "Je suis présent à la réunion.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "learning-not-grammar",
+      "query": "Je veux apprendre la langue soninké",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "casual-past-not-grammar",
+      "query": "Il est venu hier.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "greeting-not-grammar",
+      "query": "bonjour",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "ordinary-course-not-grammar",
+      "query": "Le cours commence à neuf heures.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    },
+    {
+      "id": "ordinary-person-not-grammar",
+      "query": "Cette personne arrive demain.",
+      "includes": [],
+      "excludes": [
+        "RÈGLE GRAMMATICALE INDEXÉE"
+      ]
+    }
+  ]
+}

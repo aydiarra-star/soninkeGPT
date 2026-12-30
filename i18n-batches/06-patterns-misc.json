@@ -1,0 +1,380 @@
+{
+  "modules": {
+    "common": {
+      "Aucun favori pour le moment.": "No favourites yet.",
+      "Enregistrez vos proverbes, histoires, phrases et traductions ci-dessus ou via l'étoile à côté de chaque forme soninké.": "Save your proverbs, stories, sentences and translations above, or with the star next to each Soninke form.",
+      "Aucun favori enregistré dans cette catégorie.": "No favourite saved in this category.",
+      "Confirmé par la revue locale": "Confirmed by the local review",
+      "Confirmé par une validation lexicale": "Confirmed by lexical validation",
+      "Confirmé par une validation humaine": "Confirmed by human validation",
+      "Confirmé par une validation historique": "Confirmed by historical validation",
+      "Hier": "Yesterday",
+      "7 derniers jours": "Last 7 days",
+      "30 derniers jours": "Last 30 days",
+      "Plus ancien": "Older",
+      "Exporter une sauvegarde chiffrée": "Export an encrypted backup",
+      "Exporter les médias chiffrés": "Export the encrypted media",
+      "Exporter les médias (TAR non chiffré)": "Export the media (unencrypted TAR)",
+      "Audio à vérifier": "Audio to verify",
+      "Audio à venir": "Audio coming soon",
+      "Audio non disponible": "Audio unavailable",
+      "Sans enregistrement": "No recording",
+      "Marquer comme étudiée": "Mark as studied",
+      "Unité étudiée ✓": "Unit studied ✓",
+      "À arbitrer": "To arbitrate",
+      "Écouter avec la voix de référence": "Listen with the reference voice",
+      "Niveau Débutant activé.": "Beginner level enabled.",
+      "Niveau Intermédiaire activé.": "Intermediate level enabled.",
+      "Niveau Avancé activé.": "Advanced level enabled.",
+      "Traductions complètes, phrases courtes et écoute guidée. Écoutez chaque forme, puis répétez-la à voix haute.": "Full translations, short sentences and guided listening. Listen to each form, then repeat it aloud.",
+      "Traductions, variantes et exemples du corpus. Comparez les variantes et repérez les formes du quotidien.": "Translations, variants and corpus examples. Compare the variants and spot everyday forms.",
+      "Formes attestées, variantes, notes et exemples. Travaillez les variantes et les formes fléchies du corpus.": "Attested forms, variants, notes and examples. Work on the corpus variants and inflected forms."
+    }
+  },
+  "patterns": [
+    {
+      "re": "^Ajouter (.+) aux favoris$",
+      "en": "Add $1 to favorites"
+    },
+    {
+      "re": "^Retirer (.+) des favoris$",
+      "en": "Remove $1 from favorites"
+    },
+    {
+      "re": "^Ajouter aux favoris: (.+)$",
+      "en": "Add to favorites: $1"
+    },
+    {
+      "re": "^Retirer des favoris: (.+)$",
+      "en": "Remove from favorites: $1"
+    },
+    {
+      "re": "^Écouter « (.+) » avec la voix de référence$",
+      "en": "Listen to “$1” with the reference voice"
+    },
+    {
+      "re": "^Voix de référence : (.+), (\\d+) enregistrements sources, (\\d+) formes indexées\\. Aucune voix de synthèse du navigateur n'est utilisée\\.$",
+      "en": "Reference voice: $1, $2 source recordings, $3 indexed forms. No browser synthesis voice is used."
+    },
+    {
+      "re": "^(.+) · attesté$",
+      "en": "$1 · attested"
+    },
+    {
+      "re": "^(.+) · attestée$",
+      "en": "$1 · attested"
+    },
+    {
+      "re": "^(\\d+) entrées · (\\d+) audios de référence$",
+      "en": "$1 entries · $2 reference audios"
+    },
+    {
+      "re": "^(\\d+) entrées$",
+      "en": "$1 entries"
+    },
+    {
+      "re": "^Classe : (.+)$",
+      "en": "Class: $1"
+    },
+    {
+      "re": "^Affichage de (\\d+) fiche\\(s\\) sur (\\d+) résultat\\(s\\), parmi (\\d+) collisions conservées\\. Ces gloses restent à arbitrer et ne sont pas des traductions validées\\.$",
+      "en": "Showing $1 record(s) of $2 result(s), among $3 kept collisions. These glosses remain to be arbitrated and are not validated translations."
+    },
+    {
+      "re": "^À arbitrer \\((\\d+)\\)$",
+      "en": "To arbitrate ($1)"
+    },
+    {
+      "re": "^(\\d+) / (\\d+) formes apprises$",
+      "en": "$1 / $2 forms learned"
+    },
+    {
+      "re": "^Leçon (\\d+) / (\\d+)$",
+      "en": "Lesson $1 / $2"
+    },
+    {
+      "re": "^(.+) · Écouter$",
+      "en": "$1 · Listen"
+    },
+    {
+      "re": "^(\\d+) / (\\d+) thèmes explorés$",
+      "en": "$1 / $2 topics explored"
+    },
+    {
+      "re": "^Voix de référence · « (.+) » — (.+)$",
+      "en": "Reference voice · “$1” — $2"
+    },
+    {
+      "re": "^Formes du corpus associées à cette leçon \\((\\d+)\\)$",
+      "en": "Corpus forms linked to this lesson ($1)"
+    },
+    {
+      "re": "^Progression personnelle : (\\d+) / (\\d+) unités étudiées \\((\\d+) %\\)\\. Ce suivi ne vaut pas validation linguistique ni examen réussi\\.$",
+      "en": "Personal progress: $1 / $2 units studied ($3%). This tracking is not linguistic validation nor a passed exam."
+    },
+    {
+      "re": "^(\\d+) forme\\(s\\) du corpus validé actuellement disponible\\(s\\) dans cette catégorie\\. Ce nombre ne signifie pas que toutes les leçons du niveau sont prêtes\\.$",
+      "en": "$1 validated corpus form(s) currently available in this category. This number does not mean that all the level's lessons are ready."
+    },
+    {
+      "re": "^Votre progression : (\\d+) séance\\(s\\) · dernier résultat (\\d+)% · meilleur résultat (\\d+)%\\.$",
+      "en": "Your progress: $1 session(s) · last result $2% · best result $3%."
+    },
+    {
+      "re": "^Séance terminée : (\\d+) bonne\\(s\\) réponse\\(s\\) sur (\\d+) \\((\\d+)%\\)\\. Résultat enregistré sur cet appareil\\.$",
+      "en": "Session complete: $1 correct answer(s) out of $2 ($3%). Result saved on this device."
+    },
+    {
+      "re": "^Séance terminée : (\\d+) bonne\\(s\\) réponse\\(s\\) sur (\\d+) \\((\\d+)%\\)\\. Enregistrement indisponible sur cet appareil\\.$",
+      "en": "Session complete: $1 correct answer(s) out of $2 ($3%). Saving unavailable on this device."
+    },
+    {
+      "re": "^(\\d+) leçon\\(s\\) maîtrisée\\(s\\) sur (\\d+) avec du contenu disponible · (\\d+) déjà évaluée\\(s\\)\\.$",
+      "en": "$1 lesson(s) mastered out of $2 with available content · $3 already assessed."
+    },
+    {
+      "re": "^Une leçon est comptée comme maîtrisée à partir de (\\d+)% au meilleur résultat\\. Les leçons sans contenu disponible ne sont pas comptées\\.$",
+      "en": "A lesson counts as mastered from $1% best score. Lessons without available content are not counted."
+    },
+    {
+      "re": "^Question (\\d+) / (\\d+)$",
+      "en": "Question $1 / $2"
+    },
+    {
+      "re": "^Réponse attendue : (.+)$",
+      "en": "Expected answer: $1"
+    },
+    {
+      "re": "^Dans la fiche de l’alphabet, quel graphème est illustré par « (.+) » \\?$",
+      "en": "In the alphabet card, which grapheme is illustrated by “$1”?"
+    },
+    {
+      "re": "^Quelle forme principale correspond à (.+) \\?$",
+      "en": "Which main form corresponds to $1?"
+    },
+    {
+      "re": "^À quelle valeur correspond la forme « (.+) » \\?$",
+      "en": "What value does the form “$1” correspond to?"
+    },
+    {
+      "re": "^Que signifie la forme « (.+) » \\?$",
+      "en": "What does the form “$1” mean?"
+    },
+    {
+      "re": "^Quelle forme correspond à « (.+) » \\?$",
+      "en": "Which form corresponds to “$1”?"
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Étape réussie\\. La suivante est maintenant accessible\\. Progression enregistrée sur cet appareil\\.$",
+      "en": "Result: $1 / $2 ($3%). Stage passed. The next one is now available. Progress saved on this device."
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Étape réussie\\. La suivante est maintenant accessible\\. Enregistrement local indisponible\\.$",
+      "en": "Result: $1 / $2 ($3%). Stage passed. The next one is now available. Local saving unavailable."
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\. Progression enregistrée sur cet appareil\\.$",
+      "en": "Result: $1 / $2 ($3%). The pass mark is $4%. Review and try this stage again. Progress saved on this device."
+    },
+    {
+      "re": "^Résultat : (\\d+) / (\\d+) \\((\\d+) %\\)\\. Le seuil est de (\\d+) %\\. Révisez puis recommencez cette étape\\. Enregistrement local indisponible\\.$",
+      "en": "Result: $1 / $2 ($3%). The pass mark is $4%. Review and try this stage again. Local saving unavailable."
+    },
+    {
+      "re": "^Commencer : Étape 1 — Alphabet et graphèmes$",
+      "en": "Start: Stage 1 — Alphabet and graphemes"
+    },
+    {
+      "re": "^Commencer : Étape 2 — Numération$",
+      "en": "Start: Stage 2 — Counting"
+    },
+    {
+      "re": "^Commencer : Étape 3 — Bilan du niveau Débutant$",
+      "en": "Start: Stage 3 — Beginner level review"
+    },
+    {
+      "re": "^Commencer : Évaluation lexicale — Élémentaire$",
+      "en": "Start: Lexical assessment — Elementary"
+    },
+    {
+      "re": "^Commencer : Évaluation lexicale — Intermédiaire$",
+      "en": "Start: Lexical assessment — Intermediate"
+    },
+    {
+      "re": "^Commencer : Évaluation lexicale — Avancé$",
+      "en": "Start: Lexical assessment — Advanced"
+    },
+    {
+      "re": "^Commencer : Évaluation lexicale — Maîtrise$",
+      "en": "Start: Lexical assessment — Mastery"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 1 — Alphabet and graphemes — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — pas encore évaluée$",
+      "en": "Stage 1 — Alphabet and graphemes — not yet assessed"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 1 — Alphabet and graphemes — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 1 — Alphabet et graphèmes — meilleur résultat (\\d+) %$",
+      "en": "Stage 1 — Alphabet and graphemes — best score $1%"
+    },
+    {
+      "re": "^Étape 2 — Numération — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 2 — Counting — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 2 — Numération — pas encore évaluée$",
+      "en": "Stage 2 — Counting — not yet assessed"
+    },
+    {
+      "re": "^Étape 2 — Numération — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 2 — Counting — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 2 — Numération — meilleur résultat (\\d+) %$",
+      "en": "Stage 2 — Counting — best score $1%"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — pas encore évaluée · étape verrouillée$",
+      "en": "Stage 3 — Beginner level review — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — pas encore évaluée$",
+      "en": "Stage 3 — Beginner level review — not yet assessed"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Stage 3 — Beginner level review — best score $1% · stage locked"
+    },
+    {
+      "re": "^Étape 3 — Bilan du niveau Débutant — meilleur résultat (\\d+) %$",
+      "en": "Stage 3 — Beginner level review — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Elementary — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — pas encore évaluée$",
+      "en": "Lexical assessment — Elementary — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Elementary — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Élémentaire — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Elementary — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Intermediate — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — pas encore évaluée$",
+      "en": "Lexical assessment — Intermediate — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Intermediate — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Intermédiaire — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Intermediate — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Advanced — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — pas encore évaluée$",
+      "en": "Lexical assessment — Advanced — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Advanced — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Avancé — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Advanced — best score $1%"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — pas encore évaluée · étape verrouillée$",
+      "en": "Lexical assessment — Mastery — not yet assessed · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — pas encore évaluée$",
+      "en": "Lexical assessment — Mastery — not yet assessed"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — meilleur résultat (\\d+) % · étape verrouillée$",
+      "en": "Lexical assessment — Mastery — best score $1% · stage locked"
+    },
+    {
+      "re": "^Évaluation lexicale — Maîtrise — meilleur résultat (\\d+) %$",
+      "en": "Lexical assessment — Mastery — best score $1%"
+    },
+    {
+      "re": "^Afficher les (\\d+) enregistrements suivants$",
+      "en": "Show the next $1 recordings"
+    },
+    {
+      "re": "^Encore (\\d+) enregistrement\\(s\\) à afficher$",
+      "en": "$1 recording(s) left to show"
+    },
+    {
+      "re": "^(\\d+) formes disponibles$",
+      "en": "$1 forms available"
+    },
+    {
+      "re": "^Parcours débutant — (\\d+) leçons$",
+      "en": "Beginner pathway — $1 lessons"
+    },
+    {
+      "re": "^(\\d+) fiche\\(s\\) affichée\\(s\\) sur (\\d+)\\. Recherche et filtres effectués sur cet appareil\\.$",
+      "en": "$1 card(s) displayed of $2. Search and filters run on this device."
+    },
+    {
+      "re": "^Que signifie « (.+) » \\?$",
+      "en": "What does “$1” mean?"
+    },
+    {
+      "re": "^Traduisez en français : « (.+) »$",
+      "en": "Translate into French: “$1”"
+    },
+    {
+      "re": "^Écrivez en soninké : « (.+) »$",
+      "en": "Write in Soninke: “$1”"
+    },
+    {
+      "re": "^Reconstituez l’expression attestée : « (.+) »$",
+      "en": "Rebuild the attested expression: “$1”"
+    },
+    {
+      "re": "^(.+) · Audio à vérifier$",
+      "en": "$1 · Audio to verify"
+    },
+    {
+      "re": "^(.+) · Sans enregistrement$",
+      "en": "$1 · No recording"
+    },
+    {
+      "re": "^(.+) · Écouter les segments$",
+      "en": "$1 · Listen to the segments"
+    },
+    {
+      "re": "^(.+) · Segments partiels$",
+      "en": "$1 · Partial segments"
+    },
+    {
+      "re": "^Écouter (.+)$",
+      "en": "Listen to $1"
+    }
+  ]
+}

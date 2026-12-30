@@ -1,0 +1,100 @@
+name: Générer le lot audio Soninké 24 — 200 mots
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot24-audio-batch-request.json"
+  workflow_dispatch:
+
+concurrency:
+  group: soninkegpt-lot24-audio
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - name: Récupérer main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Mémoriser la version de main
+        run: echo "SONINKE_AUDIO_BASE_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier les références vocales authentiques
+        run: |
+          test -s audio/snk-00054.wav
+          test -s audio/snk-00258.wav
+          python - <<'PY'
+          import wave
+          for p in ("audio/snk-00054.wav", "audio/snk-00258.wav"):
+              with wave.open(p, "rb") as w:
+                  assert w.getnframes() > 0 and w.getframerate() > 0
+          PY
+      - name: Valider la file de 200 mots avant génération
+        run: python scripts/validate_lot24_audio_queue.py
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy soundfile
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+          python -m pip install torch
+      - name: Indexer sans remplacer les audios existants
+        run: python scripts/generate_voice.py
+      - name: Générer exclusivement les 200 mots approuvés
+        run: python scripts/generate_voice.py --generate --device cpu --limit 200 --validated-queue data/source/audio-lot-24-validated-queue.csv
+      - name: Vérifier les 200 WAV et leur statut non validé
+        run: python scripts/validate_lot24_audio_queue.py --post-generation
+      - name: Supprimer la référence vocale temporaire
+        if: always()
+        run: rm -f audio/generated/reference.wav
+      - name: Préparer l'artefact de revue
+        if: always()
+        run: |
+          mkdir -p review-bundle/audio/generated
+          if [ -f data/voice-memory.json ]; then cp data/voice-memory.json review-bundle/; fi
+          find audio/generated -maxdepth 1 -type f -name '*.wav' ! -name 'reference.wav' -exec cp {} review-bundle/audio/generated/ \;
+          if [ -f data/voice-generation-errors.csv ]; then cp data/voice-generation-errors.csv review-bundle/; fi
+      - name: Publier l'artefact pour écoute humaine
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot24-200-audios-review
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Refuser un lot basé sur une version obsolète de main
+        if: success()
+        run: |
+          git fetch origin main
+          CURRENT_MAIN="$(git rev-parse origin/main)"
+          if [ "$CURRENT_MAIN" != "$SONINKE_AUDIO_BASE_SHA" ]; then
+            echo "::error::main a avancé pendant la génération; aucun lot ne sera proposé."
+            exit 1
+          fi
+      - name: Proposer les audios dans une PR sans fusion automatique
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot24-200-${{ github.run_number }}
+          base: main
+          delete-branch: false
+          title: "Revue humaine — lot audio 24 — 200 mots"
+          body: |
+            Lot 24: 200 formes explicitement validées lexicalement par le référent et sans audio exact préexistant au contrôle.
+            Les 200 clones doivent rester voice_clone_unreviewed jusqu'à écoute et confirmation explicites de l'utilisateur.
+            Les 200 traductions anglaises restent à contrôler avant toute intégration lexicale.
+            Aucun audio n'est fusionné automatiquement dans main.
+          commit-message: "Préparer les 200 audios du lot 24 pour écoute"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json

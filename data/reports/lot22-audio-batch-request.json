@@ -1,0 +1,10 @@
+{
+  "request": "generate_next_audio_batch",
+  "source_batch": "audio-lot-22",
+  "batch_limit": 200,
+  "queue": "data/source/audio-lot-22-validated-queue.csv",
+  "validation_rule": "only_explicitly_validated_by_referent",
+  "requested_at": "2026-12-24",
+  "requested_by": "user",
+  "request_id": "audio-lot-22"
+}

@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/aydiarra-star/soninkeGPT/blob/main/data/candidates/lexical-registry-schema-2026-12-24.json",
+  "title": "SoninkeGPT lexical candidate registry",
+  "description": "Schema for review-only lexical candidates. Passing this schema never authorizes production use.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "registry_id",
+    "entries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "registry_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "candidate_id",
+          "form",
+          "part_of_speech",
+          "variety",
+          "meaning_fr",
+          "meaning_en",
+          "meaning_status",
+          "validation_status",
+          "rights_status",
+          "production_eligible",
+          "evidence"
+        ],
+        "properties": {
+          "candidate_id": {
+            "type": "string",
+            "pattern": "^(N|V)-[0-9]{2,3}$"
+          },
+          "form": {
+            "type": "string",
+            "minLength": 1
+          },
+          "variants": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "part_of_speech": {
+            "enum": [
+              "noun",
+              "verb",
+              "adjective",
+              "adverb",
+              "particle",
+              "expression",
+              "proverb",
+              "riddle",
+              "unknown"
+            ]
+          },
+          "variety": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning_fr": {
+            "type": "string"
+          },
+          "meaning_en": {
+            "type": "string"
+          },
+          "meaning_status": {
+            "enum": [
+              "unverified",
+              "working_definition",
+              "source_attested",
+              "independently_corroborated",
+              "speaker_validated",
+              "user_validated"
+            ]
+          },
+          "grammar_notes": {
+            "type": "string"
+          },
+          "transitivity": {
+            "enum": [
+              "transitive",
+              "intransitive",
+              "ambitransitive",
+              "not_applicable",
+              "unknown"
+            ]
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "soninke",
+                "fr",
+                "en",
+                "example_status"
+              ],
+              "properties": {
+                "soninke": {
+                  "type": "string"
+                },
+                "fr": {
+                  "type": "string"
+                },
+                "en": {
+                  "type": "string"
+                },
+                "example_status": {
+                  "enum": [
+                    "proposed",
+                    "speaker_validated",
+                    "user_validated"
+                  ]
+                }
+              }
+            }
+          },
+          "audio_status": {
+            "enum": [
+              "not_requested",
+              "not_created",
+              "generated_unverified",
+              "technical_check_passed",
+              "user_listening_pending",
+              "user_validated"
+            ]
+          },
+          "validation_status": {
+            "enum": [
+              "candidate",
+              "needs_speaker_review",
+              "user_validated",
+              "speaker_validated",
+              "rejected"
+            ]
+          },
+          "rights_status": {
+            "enum": [
+              "unknown",
+              "noncommercial_only",
+              "attribution_required",
+              "permission_requested",
+              "written_commercial_permission",
+              "public_domain_verified",
+              "cc0_verified",
+              "commercially_compatible_verified"
+            ]
+          },
+          "source_records": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "license",
+                "use_decision"
+              ],
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "license": {
+                  "type": "string"
+                },
+                "use_decision": {
+                  "enum": [
+                    "research_only",
+                    "exclude_from_commercial_corpus",
+                    "commercial_use_with_conditions",
+                    "commercial_use_cleared",
+                    "pending_review"
+                  ]
+                },
+                "attribution_requirements": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "evidence_type",
+                "note"
+              ],
+              "properties": {
+                "evidence_type": {
+                  "enum": [
+                    "user_confirmation",
+                    "speaker_recording",
+                    "independent_dictionary",
+                    "grammar_publication",
+                    "corpus_attestation",
+                    "original_elicitation",
+                    "other"
+                  ]
+                },
+                "note": {
+                  "type": "string"
+                },
+                "source_id": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "collision_status": {
+            "enum": [
+              "not_checked",
+              "no_collision",
+              "possible_collision",
+              "confirmed_duplicate",
+              "homonym_candidate"
+            ]
+          },
+          "production_eligible": {
+            "const": false
+          },
+          "production_gate": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "meaning_confirmed",
+                "variety_confirmed",
+                "grammar_checked",
+                "example_validated",
+                "collision_check_passed",
+                "rights_cleared",
+                "audio_validated_if_required",
+                "regression_tests_passed"
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,9 @@
+{
+  "lot": 25,
+  "batch_limit": 200,
+  "queue": "data/source/audio-lot-25-validated-queue.csv",
+  "based_on_main": "26332dfedd9de4ef82113d7b5475859f109b959e",
+  "requested_at": "2026-12-26",
+  "policy": "Only referent-validated lexical entries with French glosses and no indexed or pre-existing exact audio. Generated audio remains unreviewed until explicit human listening validation.",
+  "note": "La mémoire vocale a été resynchronisée sur le main courant avant toute génération."
+}

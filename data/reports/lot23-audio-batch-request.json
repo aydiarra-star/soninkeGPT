@@ -1,0 +1,11 @@
+{
+  "request": "generate_single_missing_audio_for_human_review",
+  "source_batch": "audio-lot-23",
+  "batch_limit": 1,
+  "queue": "data/source/audio-lot-23-single-audio-queue.csv",
+  "target": "ra",
+  "validation_rule": "audio_remains_unreviewed_until_user_listens_and_confirms",
+  "requested_at": "2026-12-25",
+  "requested_by": "user",
+  "request_id": "audio-lot-23-ra"
+}

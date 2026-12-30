@@ -1,0 +1,377 @@
+{
+  "version": 1,
+  "language": "soninke",
+  "created": "2026-12-22",
+  "policy": "Exact source wording only. Generated audio is not linguistic or pronunciation validation. Riddle texts remain documentary candidates.",
+  "items": [
+    {
+      "id": "proverb-01",
+      "category": "proverb",
+      "text": "Sege tunguro na ñiiñe maxansefe",
+      "french": "Monter sur la termitière et médire de la terre",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-02",
+      "category": "proverb",
+      "text": "Na Alla toxo kanmu, Jeriniten lenmen n'ta sokkinxayen yigana",
+      "french": "Tant que Dieu demeurera au ciel, le lionceau ne mangera pas d’herbe.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-03",
+      "category": "proverb",
+      "text": "Ñogome suguu naxa",
+      "french": "Un dromadaire parmi les chèvres",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-04",
+      "category": "proverb",
+      "text": "Maxa an kitte ro yitten do i koromen naxa",
+      "french": "Ne mets pas le doigt entre l’arbre et l’écorce",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-05",
+      "category": "proverb",
+      "text": "Kine gana yinbe ro angha, an ni bakka a da minne ?",
+      "french": "Si le crocodile te met le feu, comment te vengeras-tu ?",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-06",
+      "category": "proverb",
+      "text": "Angha na kori an maa ya an na an maama ya sugunu",
+      "french": "À défaut de pouvoir téter ta mère, tu t’adresseras à ta grand-mère.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-07",
+      "category": "proverb",
+      "text": "Toron ti dullunte yi",
+      "french": "Ventre affamé n’a pas d’oreilles.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-08",
+      "category": "proverb",
+      "text": "Maxa an kittidun ñexen wara ti an taadun ñexe",
+      "french": "Ne lâche pas ce que tu tiens en main pour ce que tu as sous le pied.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-09",
+      "category": "proverb",
+      "text": "Fare ga na an' danpu, an'xa ga na a danpu : xa su ña faru",
+      "french": "Si un âne te donne une ruade et que tu la lui rends, vous devenez tous deux des ânes.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-10",
+      "category": "proverb",
+      "text": "Gurudan ga dalla wo dalla jin noxo, a ra nta ñaana kine.",
+      "french": "Un bout de bois a beau séjourner dans l’eau, il ne deviendra jamais caïman.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-11",
+      "category": "proverb",
+      "text": "Furen ŋa na muxu i waxarindaano ŋa, a do mexe ña telle laaxara ya.",
+      "french": "Quand un cadavre se cache de ceux qui devaient lui faire le bain mortuaire, il partira souillé dans l’autre monde.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-12",
+      "category": "proverb",
+      "text": "Lemine nta mareene mukkunin ri koota.",
+      "french": "Ce n’est pas en présence des étrangers qu’il faut éduquer l’enfant.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-13",
+      "category": "proverb",
+      "text": "Ke ken ni Faatuma dag'an maa xiri.",
+      "french": "C’est Fatouma qui va appeler ta mère.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-14",
+      "category": "proverb",
+      "text": "An faaba ga da doroke xob'an da, duruxoto an jiiba muuru aya.",
+      "french": "Si ton père t’achète un boubou, il faut chercher une poche pour ton boubou.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-15",
+      "category": "proverb",
+      "text": "Lenme ni kitaabe ya, a facari daana n'i maa ya yi.",
+      "french": "L’enfant est un livre ; son explication vient de sa mère.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-16",
+      "category": "proverb",
+      "text": "Dullinte nta sange tu.",
+      "french": "Un affamé ne connaît pas la plaisanterie.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-17",
+      "category": "proverb",
+      "text": "Yaxarin xoritinte nt'i kiina banna walla.",
+      "french": "Une femme pressée ne voit pas la richesse de son mari.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-18",
+      "category": "proverb",
+      "text": "Ko xa do jeegi fo ni gajaaga lella dinmun ŋa?",
+      "french": "Avec qui Djégui partage-t-il le tam-tam le soir de Gadiaga ?",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-19",
+      "category": "proverb",
+      "text": "An yirankanpe nga da taaxe tox'an da, an xa na sikke tox'a da.",
+      "french": "Si quelqu’un te laisse un point de respect, il faut le lui rendre.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-20",
+      "category": "proverb",
+      "text": "Taa wa kille, tancinte wa kille, koota baane m'i ga gemu kille ndi.",
+      "french": "Un pied sur le chemin, un serpent sur le chemin : un jour ils se rencontreront.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-21",
+      "category": "proverb",
+      "text": "Kitte be ga kuyen kinni, ken yan fasu ke be ga kuyen gemundini.",
+      "french": "La main qui donne vaut mieux que celle qui reçoit.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-22",
+      "category": "proverb",
+      "text": "Sere wa gulla n giriran tu, x'an t'a xenura tu.",
+      "french": "On sait d’où viennent les pierres, mais on ne sait pas où elles s’en vont.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-23",
+      "category": "proverb",
+      "text": "Tuŋa nta danbe tu, x'a wa lensire tu.",
+      "french": "L’exil ne connaît pas de patronyme, mais il connaît un patriote.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-24",
+      "category": "proverb",
+      "text": "Kanme kutini n'i falle toxu nigije nya maxa.",
+      "french": "Après la pluie, le beau temps.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-25",
+      "category": "proverb",
+      "text": "Yugusire toxo n'a tee nya tangana.",
+      "french": "Un héros : il suffit de son nom pour garder son champ.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-26",
+      "category": "proverb",
+      "text": "Lenme ga n'i maa xasen wari, a tini baaba d'i xaalisi bonondi ya.",
+      "french": "Si un enfant a vu sa mère veiller, il dit que son père a gâté son argent.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-27",
+      "category": "proverb",
+      "text": "Xana ndo xanaare nta baana.",
+      "french": "Un ami n’est pas comme un ennemi.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-28",
+      "category": "proverb",
+      "text": "Wurudu naa nsu binne ya ni.",
+      "french": "Toutes les vaches de la nuit sont noires.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-29",
+      "category": "proverb",
+      "text": "Lenki renmu ya ni xunbene xirisun wa.",
+      "french": "Les enfants d’aujourd’hui sont les sages de demain.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-30",
+      "category": "proverb",
+      "text": "Mukke nga d'i jaatigi fenta, a daga koota yan tinto.",
+      "french": "Si un hôte gifle son maître, son retour est proche.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-31",
+      "category": "proverb",
+      "text": "Xaaxon ga na siro, mullen xa sirono ya.",
+      "french": "Si l’hivernage est bon, la saison fraîche sera bonne.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-32",
+      "category": "proverb",
+      "text": "Xaaxon ga na siro, nigijen xa sirono ya.",
+      "french": "Si l’hivernage est bon, la rosée sera bonne.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-33",
+      "category": "proverb",
+      "text": "Ba saqe di xallen kitta saqen ya.",
+      "french": "Le Grand Oisif a eu sa part sur son lit.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-34",
+      "category": "proverb",
+      "text": "Ma damu jarinten walla, a wo niana, xa ma demu a toxo n'mukku ke ni hassi daxu ya.",
+      "french": "Je n’ai jamais vu le lion, c’est possible ; mais n’en avoir jamais entendu parler relève de la jalousie.",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-35",
+      "category": "proverb",
+      "text": "Nakaton fili yaani me tarana.",
+      "french": "Seules deux vaches grasses se lèchent mutuellement (= qui se ressemblent s’assemblent).",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "proverb-36",
+      "category": "proverb",
+      "text": "Ucce gabe an na menenŋen futon kita.",
+      "french": "Il faut beaucoup de temps pour obtenir du couscous de menenŋe (sésame).",
+      "source_id": "lot-proverbes-salutations-lexique-k-2026-12-22.json",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "expression-01",
+      "category": "expression",
+      "text": "Soninke renme an xanne safa",
+      "source_id": "user-approved-transmission-2026-12-22",
+      "french": "",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "expression-02",
+      "category": "expression",
+      "text": "gelli a wuyiye gunne ke",
+      "source_id": "user-approved-transmission-2026-12-22",
+      "french": "",
+      "source_status": "validated_by_corpus_owner",
+      "audio_status": "generated_unreviewed"
+    },
+    {
+      "id": "DOC18-0473",
+      "category": "riddle",
+      "text": "Yittitin gabe wa jiilagen na, na dari baane ga na yere jin di, a su bure. Ken ni mani yi ?",
+      "french": "Les sourcils de l'œil (yaaxayintun)",
+      "source_id": "SNK-LEX-6048",
+      "source_status": "candidat_document_a_verifier",
+      "audio_status": "candidate_audio_unreviewed"
+    },
+    {
+      "id": "DOC18-0474",
+      "category": "riddle",
+      "text": "Gunbulen tuurinten da fanŋen kara. Ken wure ni mani yi ?",
+      "french": "Un fusil (marafan)",
+      "source_id": "SNK-LEX-6049",
+      "source_status": "candidat_document_a_verifier",
+      "audio_status": "candidate_audio_unreviewed"
+    },
+    {
+      "id": "DOC18-0486",
+      "category": "riddle",
+      "text": "N d'in sin wurundi n'a wurundi, n ma a taabatten wari. Ken wure ni mani yi ?",
+      "french": "Une sueur (futten)",
+      "source_id": "DOC18-MISSING-DEVINETTE-03",
+      "source_status": "candidat_document_a_verifier",
+      "audio_status": "candidate_audio_unreviewed"
+    }
+  ]
+}

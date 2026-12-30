@@ -1,0 +1,152 @@
+name: Importer le lot audio 19 validé humainement
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare-validated-lot:
+    if: github.event.pull_request.head.ref == 'run/import-lot19-on-pr'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Download exact source artifact for lot 19
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download 50832693178 --repo "${GITHUB_REPOSITORY}" --name "soninkegpt-next-audios-review" --dir /tmp/lot19
+
+      - name: Import exactly the 199 user-approved WAV files
+        run: |
+          python - <<'PY'
+          import json, shutil, wave
+          from pathlib import Path
+
+          root = Path.cwd()
+          bundle = Path('/tmp/lot19')
+          source_path = bundle / 'voice-memory.json'
+          target_path = root / 'data/voice-memory.json'
+          if not source_path.is_file():
+              raise SystemExit('Arrêt : voice-memory.json absent de l’artefact source.')
+          source = json.loads(source_path.read_text(encoding='utf-8'))
+          target = json.loads(target_path.read_text(encoding='utf-8'))
+          source_audio = source.get('audio', [])
+          target_audio = target.get('audio', [])
+          if len(target_audio) != 2532 or len(source_audio) != 2731:
+              raise SystemExit(f'Arrêt : tailles de mémoire inattendues (main={len(target_audio)}, artefact={len(source_audio)}).')
+          current_by_url = {str(x.get('url', '')): x for x in target_audio if x.get('url')}
+          batch = [
+              x for x in source_audio
+              if str(x.get('url', '')) not in current_by_url
+              and x.get('kind') == 'voice_clone_unreviewed'
+          ]
+          if len(batch) != 199:
+              raise SystemExit(f'Arrêt : 199 nouveaux chemins audio attendus, trouvé {len(batch)}.')
+          if len(batch) != 199:
+              raise SystemExit(f'Arrêt : 199 entrées attendues dans le lot, trouvé {len(batch)}.')
+          if any(x.get('kind') != 'voice_clone_unreviewed' for x in batch):
+              raise SystemExit('Arrêt : le lot contient une entrée qui n’est pas un audio généré non revu.')
+          if any(str(x.get('text', '')).strip().casefold() == 'hari' for x in batch):
+              raise SystemExit('Arrêt : « hari » ne doit pas être importé, sa génération a échoué.')
+          urls = [str(x.get('url', '')) for x in batch]
+          if len(set(urls)) != 199 or any(not u.startswith('audio/generated/') for u in urls):
+              raise SystemExit('Arrêt : chemins audio manquants, dupliqués ou inattendus.')
+          current_urls = {str(x.get('url', '')) for x in target_audio}
+          if current_urls.intersection(urls):
+              raise SystemExit('Arrêt : un ou plusieurs fichiers du lot sont déjà présents dans main.')
+          generated_dir = root / 'audio/generated'
+          copied = 0
+          words = []
+          for item in batch:
+              url = item['url']
+              src = bundle / url
+              dst = root / url
+              if not src.is_file():
+                  raise SystemExit(f'Audio manquant dans l’artefact : {url}')
+              with wave.open(str(src), 'rb') as wav:
+                  if wav.getnframes() < 1 or wav.getframerate() < 1 or wav.getnchannels() < 1:
+                      raise SystemExit(f'WAV invalide ou vide : {url}')
+                  if wav.getcomptype() != 'NONE':
+                      raise SystemExit(f'WAV compressé non pris en charge : {url}')
+                  if not wav.readframes(wav.getnframes()):
+                      raise SystemExit(f'WAV sans données audio : {url}')
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(src, dst)
+              validated = dict(item)
+              validated.update({
+                  'kind': 'voice_clone_validated',
+                  'pronunciation_validation': 'validated_by_linguistic_referent',
+                  'validation_prononciation': 'validee_par_referent_linguistique',
+                  'validation_batch': 'audio-lot-19',
+                  'validation_date': '2026-12-23',
+                  'validated_by': 'référent linguistique SoninkeGPT (confirmation explicite de l’utilisateur)',
+              })
+              target_audio.append(validated)
+              words.append(str(item.get('text', '')).strip())
+              copied += 1
+          target_path.write_text(json.dumps(target, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+          record_path = root / 'data/voice-validation-lots.json'
+          records = json.loads(record_path.read_text(encoding='utf-8')) if record_path.exists() else []
+          records = [r for r in records if r.get('source_workflow_run') != 50832693178]
+          records.append({
+              'batch': 'Lot audio #19 — 199 prononciations validées par l’utilisateur',
+              'source_workflow_run': 50832693178,
+              'artifact_id': 17464494075,
+              'pronunciation_status': 'validated_by_linguistic_referent',
+              'validation_basis': 'Confirmation explicite de l’utilisateur le 23 décembre 2026 : « Je valide les audios »',
+              'technical_status': '199 WAV vérifiés à l’import : lisibilité, frames, fréquence, canaux et données audio',
+              'publication_status': 'prepared_for_pull_request',
+              'file_count': copied,
+              'word_count': len(set(words)),
+              'words': sorted(set(words), key=str.casefold),
+              'excluded_failed_generation': ['hari'],
+              'note': 'La validation porte sur la prononciation et non sur la traduction ou la validation lexicale des entrées.',
+          })
+          record_path.write_text(json.dumps(records, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(f'OK : {copied} nouveaux WAV contrôlés et copiés ; {len(set(words))} textes distincts ; « hari » exclu.')
+          PY
+
+      - name: Validate manifest and all 199 imported WAV files
+        run: |
+          python - <<'PY'
+          import json, wave
+          from pathlib import Path
+          memory = json.loads(Path('data/voice-memory.json').read_text(encoding='utf-8'))
+          items = [x for x in memory['audio'] if x.get('validation_batch') == 'audio-lot-19']
+          if len(items) != 199:
+              raise SystemExit(f'199 entrées attendues, trouvé {len(items)}')
+          for item in items:
+              if item.get('kind') != 'voice_clone_validated':
+                  raise SystemExit(f'Statut invalide : {item.get("text")}')
+              for key in ('pronunciation_validation', 'validation_prononciation', 'validation_date', 'validated_by'):
+                  if not item.get(key):
+                      raise SystemExit(f'Métadonnée manquante {key}: {item.get("text")}')
+              with wave.open(str(Path(item['url'])), 'rb') as wav:
+                  if wav.getnframes() < 1 or not wav.readframes(wav.getnframes()):
+                      raise SystemExit(f'Audio vide : {item["url"]}')
+          print('Validation lot 19 OK : 199 entrées, 199 WAV lisibles, prononciations validées.')
+          PY
+
+      - name: Préparer une branche d’intégration soumise à la CI
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          REVIEW_BRANCH="audio-review/lot19-199-validated-${GITHUB_RUN_NUMBER}"
+          git checkout -b "$REVIEW_BRANCH"
+          git add -- audio/generated data/voice-memory.json data/voice-validation-lots.json
+          git diff --cached --check
+          git commit -m "Intégrer les 199 audios validés du lot 19"
+          git push origin "HEAD:$REVIEW_BRANCH"

@@ -1,0 +1,189 @@
+name: Integrer les audios validés du lot 27
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - integration/lot27-audio-validation-2026-12-28
+    paths:
+      - .github/workflows/integrate-lot27-validated-audio.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  restore-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: integration/lot27-audio-validation-2026-12-28
+
+      - name: Récupérer le paquet d'écoute validé
+        uses: actions/download-artifact@v4
+        with:
+          name: soninkegpt-lot27-800-audios-a-ecouter
+          path: /tmp/lot27-artifact
+          repository: ${{ github.repository }}
+          run-id: 52228364269
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Restaurer les WAV validés et mettre à jour le manifeste
+        shell: bash
+        run: |
+          python - <<'PY'
+          import csv, hashlib, json, shutil, wave
+          from pathlib import Path
+
+          root = Path("/tmp/lot27-artifact")
+          progress_path = root / "lot27-audio-generation-progress.csv"
+          manifest_path = root / "manifest-ecoute-lot27.csv"
+          memory_path = Path("data/voice-memory.json")
+          assert progress_path.is_file(), "Manifeste de génération absent"
+          assert manifest_path.is_file(), "Manifeste d'écoute absent"
+          assert memory_path.is_file(), "Mémoire vocale du dépôt absente"
+
+          with progress_path.open(encoding="utf-8-sig", newline="") as f:
+              progress = list(csv.DictReader(f, delimiter=";"))
+          with manifest_path.open(encoding="utf-8-sig", newline="") as f:
+              manifest = list(csv.DictReader(f, delimiter=";"))
+
+          assert len(progress) == 765, f"765 lignes attendues, trouvé {len(progress)}"
+          assert len(manifest) == 800, f"800 candidats attendus, trouvé {len(manifest)}"
+          paths = [r["wav_path"] for r in progress]
+          unique_paths = sorted(set(paths))
+          assert len(unique_paths) == 764, f"764 WAV distincts attendus, trouvé {len(unique_paths)}"
+          duplicates = {p for p in paths if paths.count(p) > 1}
+          assert len(duplicates) == 1, f"Une seule référence audio partagée attendue, trouvé {duplicates}"
+          duplicate_path = next(iter(duplicates))
+          duplicate_rows = [r for r in progress if r["wav_path"] == duplicate_path]
+          assert {(r["candidate_id"], r["soninke"], r["francais"]) for r in duplicate_rows} == {
+              ("LOT27-CAND-0031", "ñambi", "igname"),
+              ("LOT27-CAND-0032", "ñambi", "manioc"),
+          }, f"Partage de ñambi inattendu: {duplicate_rows}"
+
+          destination = Path("audio/generated")
+          destination.mkdir(parents=True, exist_ok=True)
+          for row in progress:
+              rel = Path(row["wav_path"])
+              assert rel.parts[:2] == ("audio", "generated"), f"Chemin inattendu: {rel}"
+              source = root / rel
+              assert source.is_file(), f"WAV absent: {source}"
+              data = source.read_bytes()
+              actual = hashlib.sha256(data).hexdigest()
+              assert actual == row["sha256"], f"SHA-256 incorrect: {rel}"
+              with wave.open(str(source), "rb") as wav:
+                  raw = wav.readframes(wav.getnframes())
+                  assert wav.getnframes() > 0 and wav.getframerate() > 0
+                  assert wav.getcomptype() == "NONE" and raw and any(raw), f"WAV vide/invalide: {rel}"
+              target = Path(str(rel))
+              if target.exists():
+                  assert hashlib.sha256(target.read_bytes()).hexdigest() == actual, f"Refus d'écraser un audio différent: {target}"
+              else:
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(source, target)
+
+          with memory_path.open(encoding="utf-8") as f:
+              memory = json.load(f)
+          audio = memory.setdefault("audio", [])
+          existing_urls = {item.get("url") for item in audio}
+          added = 0
+          for row in progress:
+              url = row["wav_path"]
+              if url in existing_urls:
+                  matching = [x for x in audio if x.get("url") == url]
+                  assert all(x.get("text") == row["soninke"] for x in matching), f"URL déjà utilisée pour une autre forme: {url}"
+                  if not any(x.get("text") == row["soninke"] and x.get("francais") == row["francais"] for x in matching):
+                      audio.append({
+                          "text": row["soninke"], "source": "data/source/audio-lot-27-validated-queue.csv",
+                          "francais": row["francais"], "url": url, "kind": "voice_clone_validated",
+                          "validation_prononciation": "validee_par_referent_linguistique",
+                          "date_validation_prononciation": "2026-12-28",
+                          "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute du paquet de 764 WAV distincts du lot 27, le 2026-12-28",
+                          "pronunciation_validation": "validated_by_linguistic_referent",
+                          "validation_date": "2026-12-28",
+                          "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
+                      })
+                      added += 1
+              else:
+                  audio.append({
+                      "text": row["soninke"], "source": "data/source/audio-lot-27-validated-queue.csv",
+                      "francais": row["francais"], "url": url, "kind": "voice_clone_validated",
+                      "validation_prononciation": "validee_par_referent_linguistique",
+                      "date_validation_prononciation": "2026-12-28",
+                      "validation_prononciation_source": "Confirmation explicite de l’utilisateur après écoute du paquet de 764 WAV distincts du lot 27, le 2026-12-28",
+                      "pronunciation_validation": "validated_by_linguistic_referent",
+                      "validation_date": "2026-12-28",
+                      "validated_by": "référent linguistique du projet (confirmation explicite de l’utilisateur)"
+                  })
+                  existing_urls.add(url)
+                  added += 1
+
+          # Marquer uniquement les 765 références écoutées; conserver Maro et les 34 absents.
+          progress_by_id = {r["candidate_id"]: r for r in progress}
+          for row in manifest:
+              item = progress_by_id.get(row["candidate_id"])
+              if item:
+                  assert row["wav_path"] == item["wav_path"]
+                  row["validation_humaine"] = "validee_par_referent"
+                  row["source_validation"] = "Confirmation explicite de l’utilisateur après écoute, 2026-12-28"
+              elif row["candidate_id"] == "LOT27-CAND-0404":
+                  assert row["soninke"] == "Maro" and row["controle_technique"] == "audio_authentique_existant"
+                  row["source_validation"] = "Audio historique conservé; aucun clone généré"
+              else:
+                  row["source_validation"] = "Audio absent du paquet; validation non attribuée"
+
+          assert sum(1 for r in manifest if r["validation_humaine"] == "validee_par_referent") == 765
+          assert sum(1 for r in manifest if r["controle_technique"] == "absent") == 34
+          assert sum(1 for r in manifest if r["soninke"] == "Maro" and r["controle_technique"] == "audio_authentique_existant") == 1
+
+          memory_path.write_text(json.dumps(memory, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          out_manifest = Path("data/reports/manifest-ecoute-lot27.csv")
+          out_manifest.parent.mkdir(parents=True, exist_ok=True)
+          with out_manifest.open("w", encoding="utf-8-sig", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=list(manifest[0].keys()), delimiter=";", lineterminator="\n")
+              writer.writeheader()
+              writer.writerows(manifest)
+
+          report = {
+              "lot": 27, "date_validation": "2026-12-28",
+              "source_workflow_run_id": 52228364269,
+              "source_artifact_id": 18044851292,
+              "source_artifact_sha256": "dd7fa9d291dced4c15bf0f3f81b37137c283e357e6562504f9b91b0e826387f8",
+              "candidate_rows_with_generated_audio": 765,
+              "distinct_wav_files_validated": 764,
+              "missing_audio_candidates": 34,
+              "preexisting_audio_preserved": ["Maro"],
+              "shared_audio_reference": {
+                  "path": duplicate_path, "word": "ñambi",
+                  "candidate_ids": ["LOT27-CAND-0031", "LOT27-CAND-0032"],
+                  "glosses": ["igname", "manioc"]
+              },
+              "user_confirmation": "L’utilisateur confirme après écoute que les 764 WAV distincts correspondent à sa voix authentique et les valide explicitement.",
+              "new_memory_records_added": added,
+              "lexical_source_csv_modified": False,
+              "automatic_lexical_merge": False
+          }
+          Path("data/reports/lot27-audio-validation-2026-12-28.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"VALIDATION OK: 764 WAV distincts, 765 références candidates, 34 absents, Maro conservé; {added} entrées mémoire ajoutées.")
+          PY
+
+      - name: Vérifier les changements
+        run: |
+          git diff --check
+          python -m json.tool data/voice-memory.json > /dev/null
+          python -m json.tool data/reports/lot27-audio-validation-2026-12-28.json > /dev/null
+          test "$(find audio/generated -maxdepth 1 -type f -name '*.wav' | wc -l)" -ge 764
+          git status --short
+
+      - name: Enregistrer les audios validés sur la branche de revue
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/generated/*.wav data/voice-memory.json data/reports/manifest-ecoute-lot27.csv data/reports/lot27-audio-validation-2026-12-28.json
+          git diff --cached --check
+          git commit -m "Intégrer les 764 audios validés du lot 27"
+          git push origin HEAD:integration/lot27-audio-validation-2026-12-28

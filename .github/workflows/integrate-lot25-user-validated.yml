@@ -1,0 +1,116 @@
+name: Integrer les 200 audios validés du lot 25
+on:
+  pull_request:
+    paths:
+      - "scripts/integrate_lot25_user_validated.py"
+      - ".github/workflows/integrate-lot25-user-validated.yml"
+  push:
+    branches: [main]
+    paths:
+      - "data/reports/lot25-audio-integration-request.json"
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: soninkegpt-lot25-user-validated-integration
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@v4
+      - name: Download exact preserved lot-25 artifact (no regeneration)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17913259941/zip" \
+            --output /tmp/lot25-artifact.zip
+          unzip -t /tmp/lot25-artifact.zip >/dev/null
+          test -s /tmp/lot25-artifact.zip
+      - name: Run full non-destructive integration validation in an isolated checkout
+        run: |
+          python -m py_compile scripts/integrate_lot25_user_validated.py
+          python scripts/integrate_lot25_user_validated.py --artifact /tmp/lot25-artifact.zip --repo-root .
+          python - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("data/reports/lot25-integration-report.json").read_text())
+          assert report["integrated_or_already_integrated"] == 200
+          assert report["newly_added"] + report["upgraded_from_unreviewed"] + report["already_present_identically"] == 200
+          assert len(report["files"]) == 200
+          assert len({x["sha256"] for x in report["files"]}) == 200
+          assert report["lexicon_modified"] is False
+          print("Lot 25: 200/200 WAVs technically valid, unique and accounted for.")
+          PY
+  integrate:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download exact preserved lot-25 artifact (no regeneration)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl --fail --location --silent --show-error \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${GITHUB_REPOSITORY}/actions/artifacts/17913259941/zip" \
+            --output /tmp/lot25-artifact.zip
+          unzip -t /tmp/lot25-artifact.zip >/dev/null
+          test -s /tmp/lot25-artifact.zip
+      - name: Integrate only the 200 user-validated WAVs
+        run: |
+          python -m py_compile scripts/integrate_lot25_user_validated.py
+          python scripts/integrate_lot25_user_validated.py --artifact /tmp/lot25-artifact.zip --repo-root .
+      - name: Verify the exact non-destructive change set
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          report = json.loads(pathlib.Path("data/reports/lot25-integration-report.json").read_text())
+          assert report["integrated_or_already_integrated"] == 200
+          assert report["newly_added"] + report["upgraded_from_unreviewed"] + report["already_present_identically"] == 200
+          assert len(report["files"]) == 200
+          assert len({x["sha256"] for x in report["files"]}) == 200
+          assert report["lexicon_modified"] is False
+          print("Lot 25 integration report: 200/200 WAVs accounted for.")
+          PY
+      - name: Create review PR; never merge automatically
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot25-200-user-validated
+          base: main
+          delete-branch: false
+          title: "Intégrer les 200 audios validés — lot 25"
+          body: |
+            ## Lot 25 — intégration après validation explicite
+
+            - 200 WAV récupérés depuis l’artefact du run 51935786991 (artefact 17913259941).
+            - Les 200 prononciations ont été écoutées et explicitement validées par l’utilisateur.
+            - Chaque fichier est contrôlé (WAV lisible, non vide et non silencieux), sans régénération.
+            - Le manifeste audio est mis à jour de manière non destructive.
+            - Aucun audio existant n’est écrasé.
+            - Aucun lexique ni aucune glose anglaise ne sont modifiés.
+
+            Cette PR attend les contrôles CI avant fusion.
+          commit-message: "Integrate 200 user-validated lot 25 audio files"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
+            data/reports/lot25-integration-report.json

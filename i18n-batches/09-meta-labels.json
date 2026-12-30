@@ -1,0 +1,44 @@
+{
+  "modules": {
+    "common": {
+      "Attesté · référent": "Attested · referent",
+      "Attesté · corpus": "Attested · corpus",
+      "Composé · lexique attesté": "Composed · attested lexicon",
+      "Voix de référence": "Reference voice",
+      "Non attesté dans le corpus": "Not attested in the corpus",
+      "Forme écartée · non soninké": "Form discarded · not Soninke",
+      "WAV conservé · mot à identifier": "WAV kept · word to identify",
+      "Prononciation validée · texte à vérifier": "Pronunciation validated · text to check",
+      "Prononciation validée par l'utilisateur": "Pronunciation validated by the user",
+      "Prononciation validée par le référent": "Pronunciation validated by the referent",
+      "Audio généré · prononciation à valider": "Generated audio · pronunciation to validate",
+      "Enregistrement de référence": "Reference recording",
+      "Action : Comparer les nuances et exemples ; fusion uniquement si équivalence démontrée.": "Action: Compare the nuances and examples; merge only if equivalence is demonstrated.",
+      "Action : Comparer les contextes et les sources avant toute fusion.": "Action: Compare the contexts and sources before any merge.",
+      "Action : Distinguer les sens de l'entrée existante et rechercher une homonymie éventuelle.": "Action: Distinguish the senses of the existing entry and look for possible homonymy.",
+      "Action : Contrôler le repère temporel, la variante locale et le contexte saisonnier.": "Action: Check the temporal marker, the local variant and the seasonal context.",
+      "Action : Vérifier la fonction syntaxique et l'exemple complet ; ne pas assimiler à un sens lexical voisin.": "Action: Check the syntactic function and the complete example; do not merge with a neighbouring lexical sense.",
+      "Action : Maintenir le statut incertain et rechercher une attestation indépendante.": "Action: Keep the uncertain status and look for an independent attestation.",
+      "Action : Conserver séparément les sens explicitement distingués.": "Action: Keep the explicitly distinguished senses separate.",
+      "Risque : moyen": "Risk: medium",
+      "Risque : élevé": "Risk: high",
+      "Progression des apprentissages": "Learning progress",
+      "Forme de référence": "Reference form",
+      "Variantes relevées": "Recorded variants",
+      "Cette leçon s’appuie sur la fiche « 1. Alphabet soninké » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.": "This lesson builds on the card “1. Soninke alphabet” shown above. Study it, then practise with the corpus forms where available.",
+      "Cette leçon s’appuie sur la fiche « 2. Se présenter : prénom » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.": "This lesson builds on the card “2. Introduce yourself: first name” shown above. Study it, then practise with the corpus forms where available.",
+      "Cette leçon s’appuie sur la fiche « 3. Les pronoms sujets » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.": "This lesson builds on the card “3. Subject pronouns” shown above. Study it, then practise with the corpus forms where available.",
+      "Cette leçon s’appuie sur la fiche « 4. Compter et comprendre les nombres » présentée plus haut. Étudiez-la, puis entraînez-vous avec les formes du corpus lorsqu’elles sont disponibles.": "This lesson builds on the card “4. Count and understand numbers” shown above. Study it, then practise with the corpus forms where available."
+    }
+  },
+  "patterns": [
+    {
+      "re": "^Entrée actuelle : (.+)$",
+      "en": "Current entry: $1"
+    },
+    {
+      "re": "^Affichage de (\\d+) enregistrement\\(s\\) sur (\\d+) correspondant\\(s\\)\\. Tous les audios restent accessibles par la recherche\\.$",
+      "en": "Showing $1 recording(s) of $2 matching result(s). All audio stays accessible through search."
+    }
+  ]
+}

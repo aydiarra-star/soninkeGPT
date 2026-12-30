@@ -1,0 +1,51 @@
+name: Validate lexical registry scaffold
+
+on:
+  push:
+    branches:
+      - "work/**"
+    paths:
+      - "data/candidates/lexical-registry-schema-2026-12-24.json"
+      - "data/candidates/lexical-registry-template-2026-12-24.csv"
+      - "data/reports/registry-47-status-2026-12-24.md"
+      - "data/reports/lexical-source-rights-audit-2026-12-24.md"
+      - "data/candidates/elicitation-intake-template-2026-12-24.csv"
+      - "data/candidates/elicitation-tracking-47-2026-12-24.md"
+      - "docs/linguistics/elicitation-kit-47-candidates-2026-12-24.md"
+      - "scripts/validate_lexical_registry_scaffold.py"
+      - ".github/workflows/validate-lexical-registry.yml"
+  pull_request:
+    paths:
+      - "data/candidates/lexical-registry-schema-2026-12-24.json"
+      - "data/candidates/lexical-registry-template-2026-12-24.csv"
+      - "data/reports/registry-47-status-2026-12-24.md"
+      - "data/candidates/elicitation-intake-template-2026-12-24.csv"
+      - "data/candidates/elicitation-tracking-47-2026-12-24.md"
+      - "docs/linguistics/elicitation-kit-47-candidates-2026-12-24.md"
+      - "scripts/validate_lexical_registry_scaffold.py"
+      - ".github/workflows/validate-lexical-registry.yml"
+      - "data/source/lexique-soninke-fr-base.csv"
+      - "data/candidates/attestations-referent-2026-12-24.csv"
+      - "data/source/reports/attestation-referentielle-gacce-2026-12-24.md"
+      - "tests/test_validated_lexicon_reintegration.py"
+      - "tests/test_referent_attestations.py"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-registry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate registry schema and commercial-rights gate
+        run: python scripts/validate_lexical_registry_scaffold.py
+      - name: Check quarantine and referent attestations
+        run: |
+          python -m unittest discover -s tests -p "test_validated_lexicon_reintegration.py"
+          python -m unittest discover -s tests -p "test_referent_attestations.py"
+      - name: Check whitespace
+        run: git diff --check
