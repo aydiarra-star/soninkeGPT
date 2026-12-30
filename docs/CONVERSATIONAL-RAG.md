@@ -59,7 +59,7 @@ Exemple de requête :
 }
 ```
 
-Le frontend de cette branche remplit `corpus_context` depuis les résultats locaux calculés à partir des entrées, expressions et exemples réellement chargés. Le contexte est tronqué à une taille bornée. Les champs `sources` sont des métadonnées des résultats récupérés ; l'interface n'affiche pas encore une liste de références consultables. Les transmettre ne remplace pas une évaluation de la qualité de récupération.
+Le frontend de cette branche remplit `corpus_context` depuis les résultats locaux calculés à partir des entrées, expressions et exemples réellement chargés. Le contexte est tronqué à une taille bornée. Les champs `sources` sont des métadonnées internes des résultats récupérés. Ils ne doivent jamais être rendus dans l'interface, inclus dans les réponses, ni révélés aux utilisateurs, même sur demande. Le backend peut les conserver pour l'audit interne ; la réponse publique ne contient ni références, ni URL, ni citations.
 
 Réponse : `answer`, `mode`, `sources`, `corpus_context_used`, `degraded` et `warning`.
 
@@ -67,7 +67,7 @@ Réponse : `answer`, `mode`, `sources`, `corpus_context_used`, `degraded` et `wa
 
 1. Ajouter un sélecteur de mode accessible et explicite, si souhaité, en complément de la détection heuristique.
 2. Améliorer la récupération locale au-delà du recouvrement lexical et mesurer la pertinence sur des questions de test.
-3. Afficher les sources et statuts retournés par le backend, sans modifier les fonctions vocales ni les favoris.
+3. Conserver les métadonnées de provenance uniquement en interne ; ne jamais afficher de sources, références, URL, citations ou bibliographies. Les statuts utiles peuvent être présentés sans révéler leur provenance.
 4. Tester l'intégration frontend avec une API déployée, y compris le repli local lorsque le service est indisponible.
 5. N'ajouter Supabase/pgvector ou une recherche externe qu'après configuration explicite, vérification des licences et tests de repli.
 6. Tester les trois modes, les champs invalides, les erreurs du fournisseur et l'absence de clé API.
