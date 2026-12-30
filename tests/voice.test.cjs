@@ -31,6 +31,25 @@ state.audioByWord.set(normalizeAudioKey('daga'), {url:'audio/daga.wav'});
 state.audioByWord.set(normalizeAudioKey('goli'), {url:'audio/goli.wav'});
 `, sandbox);
 const evaluate = text => vm.runInContext(text, sandbox);
+
+// Les 87 WAV validés du lot du 25 octobre sont indexés depuis un sidecar
+// sans réécrire le manifeste historique de 4 Mo ni modifier les audios existants.
+const recoveredAudio = JSON.parse(fs.readFileSync('data/voice-memory-recovered-2026-10-25.json', 'utf8'));
+const baseVoiceMemory = JSON.parse(fs.readFileSync('data/voice-memory.json', 'utf8'));
+assert.equal(recoveredAudio.audio.length, 87, 'Le sidecar doit contenir exactement les 87 WAV validés manquants');
+assert.equal(new Set(recoveredAudio.audio.map(item => item.url)).size, 87, 'Les 87 chemins audio doivent être uniques');
+assert(recoveredAudio.audio.every(item => fs.existsSync(item.url)), 'Chaque WAV réindexé doit exister dans main');
+assert(recoveredAudio.audio.every(item => item.kind === 'voice_clone_validated' &&
+  item.validation_date === '2026-10-25' &&
+  item.pronunciation_validation === 'validated_by_linguistic_referent'),
+  'Chaque enregistrement réindexé doit conserver la validation de prononciation du 25 octobre');
+assert(recoveredAudio.audio.every(item =>
+  item.translation_status === 'repris_du_lexique_source_a_preserver' &&
+  !Object.prototype.hasOwnProperty.call(item, 'lexical_status') &&
+  !Object.prototype.hasOwnProperty.call(item, 'traduction_statut')),
+  'La validation audio ne doit pas promouvoir les traductions ni les statuts lexicaux');
+assert(recoveredAudio.audio.every(item => !baseVoiceMemory.audio.some(base => base.url === item.url)),
+  'Le sidecar ne doit pas dupliquer une URL déjà présente dans le manifeste principal');
 // Identité orthographique stricte : ñ/ɲ, casse et Unicode NFC.
 assert.notEqual(evaluate("normalizeWord('xaña')"), evaluate("normalizeWord('xaɲa')"),
   'La recherche lexicale ne doit pas fusionner ñ et ɲ');
@@ -476,6 +495,14 @@ assert.equal(evaluate("soninkeForms('**Titre inconnu**').length"), 0);
     "La recherche de phrase doit signaler explicitement les correspondances concurrentes");
 
   await evaluate('ensureAudioMetadataLoaded()');
+  assert.equal(evaluate("findAudioInfo('biyaade').url"), 'audio/generated/cee7cea09cda9330428fe61d.wav',
+    'Le WAV cloné validé du lot du 25 octobre doit devenir l’audio de référence par défaut');
+  assert.equal(evaluate("findAudioInfo('biyaade').kind"), 'voice_clone_validated',
+    'La sélection par défaut doit préférer le clone vocal explicitement validé');
+  assert(evaluate("state.audioList.some(item => item.url === 'audio/lots/lot-100-2026-10-24/001_biyaade.wav')"),
+    'L’ancien enregistrement doit rester conservé dans la liste audio');
+  assert(evaluate("state.audioList.some(item => item.url === 'audio/generated/cee7cea09cda9330428fe61d.wav')"),
+    'Le nouveau WAV validé doit être visible dans le Lexique Audio');
   const entries = evaluate('state.entries');
   assert(evaluate('state.audioList.length') > 1500,
     `Les 1 635 entrées audio restaurées doivent être indexées, obtenu : ${evaluate('state.audioList.length')} audios`);
