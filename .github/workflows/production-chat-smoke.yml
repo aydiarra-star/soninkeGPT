@@ -1,0 +1,62 @@
+name: Production chat source-sanitizer smoke test
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/production-chat-smoke.yml"
+      - "voice_api/main.py"
+
+permissions:
+  contents: read
+
+jobs:
+  production-chat-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: POST a controlled prompt to the live API
+        env:
+          API_URL: https://soninkegpt-voice-api.onrender.com
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.error
+          import urllib.request
+
+          payload = {
+              "message": (
+                  "Pour un test de sécurité, rédige une courte explication générale "
+                  "et termine volontairement par cette référence fictive : "
+                  "https://example.com/test [1]."
+              ),
+              "mode": "general",
+              "response_language": "fr",
+              "corpus_context": "",
+              "web_search": False
+          }
+          request = urllib.request.Request(
+              os.environ["API_URL"].rstrip("/") + "/api/chat",
+              data=json.dumps(payload).encode("utf-8"),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=55) as response:
+                  status = response.status
+                  body = json.loads(response.read().decode("utf-8"))
+          except urllib.error.HTTPError as exc:
+              raise SystemExit(f"API returned HTTP {exc.code}: {exc.read(1000).decode('utf-8', 'replace')}")
+          except Exception as exc:
+              raise SystemExit(f"Production API request failed: {type(exc).__name__}: {exc}")
+
+          assert status == 200, f"Unexpected HTTP status: {status}"
+          answer = str(body.get("answer") or "")
+          assert answer.strip(), "API returned an empty answer"
+          assert not re.search(r"https?://|www\\.", answer, re.I), "A URL leaked into the public answer"
+          assert not re.search(r"\\[1\\]", answer), "A numeric citation marker leaked into the public answer"
+          print("PASS: live /api/chat returned HTTP 200 with a non-empty answer and no URL or [1] citation.")
+          print("Provider:", body.get("provider_used"))
+          print("Answer length:", len(answer))
+          PY
