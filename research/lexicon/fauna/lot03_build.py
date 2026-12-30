@@ -472,7 +472,7 @@ def main(check=False, force=False):
     print(f"NON RÉSOLU : {nonresolu}")
     print(f"Nouveaux candidats (CANDIDAT + À CONFIRMER) : {new_candidats}")
     print(f"Formes documentees (ATTESTÉ + DÉJÀ PRÉSENT) : {attested + present}")
-    print(f"Formes localement confirmees (ATTESTÉ) : {attested}")
+    print(f"Formes attestées documentairement (ATTESTÉ) : {attested}")
 
 
 if __name__ == "__main__":
