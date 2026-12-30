@@ -3,6 +3,7 @@ on:
   push:
     branches:
       - review/lot27-candidates-800-2026-12-27
+      - fix/lot27-audio-checkpoint-main-2026-12-28
     paths:
       - "data/reports/lot27-audio-batch-request.json"
   workflow_dispatch:
@@ -92,36 +93,60 @@ jobs:
             exit 1
           fi
           git diff --exit-code "$LOT27_BASE_SHA" -- data/source/lexique-soninke-fr-base.csv
-      - name: Préparer le paquet d'écoute
+      - name: Préparer le paquet d'écoute, y compris les générations partielles
         if: always()
         run: |
           python - <<'PY'
-          import csv, json, shutil
+          import csv, hashlib, json, shutil, wave
           from pathlib import Path
-          root=Path(".")
           queue=list(csv.DictReader(Path("data/source/audio-lot-27-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
           memory=json.loads(Path("data/voice-memory.json").read_text(encoding="utf-8"))
           out=Path("review-bundle")
           (out/"audio/generated").mkdir(parents=True,exist_ok=True)
           shutil.copy2("data/voice-memory.json",out/"voice-memory.json")
           shutil.copy2("data/source/audio-lot-27-validated-queue.csv",out/"audio-lot-27-validated-queue.csv")
-          copied=set()
-          for item in memory.get("audio",[]):
-              if item.get("kind") != "voice_clone_unreviewed" or item.get("generation_queue") != "data/source/audio-lot-27-validated-queue.csv":
-                  continue
-              src=root/item["url"]
-              if src.is_file():
-                  dest=out/item["url"]
-                  dest.parent.mkdir(parents=True,exist_ok=True)
-                  shutil.copy2(src,dest)
-                  copied.add(item["url"])
+          copied={}
+          manifest=[]
+          for item in queue:
+              word=item.get("soninke","").strip()
+              digest=hashlib.sha256(word.encode("utf-8")).hexdigest()[:24]
+              source=Path("audio/generated")/(digest+".wav")
+              relative=""
+              valid=False
+              if source.is_file():
+                  try:
+                      with wave.open(str(source),"rb") as wav:
+                          raw=wav.readframes(wav.getnframes())
+                          valid=(wav.getnframes()>0 and wav.getframerate()>0
+                                 and wav.getcomptype()=="NONE" and bool(raw) and any(raw))
+                  except (wave.Error,OSError,EOFError):
+                      valid=False
+              if valid:
+                  dest=out/"audio/generated"/source.name
+                  if source.name not in copied:
+                      shutil.copy2(source,dest)
+                      copied[source.name]=source
+                  relative="audio/generated/"+source.name
+              manifest.append({
+                  "candidate_id":item.get("candidate_id",""),
+                  "soninke":word,
+                  "francais":item.get("francais",""),
+                  "source":item.get("source",""),
+                  "audio_file":relative,
+                  "audio_status":"generated_unreviewed" if relative else "not_generated_or_invalid"
+              })
+          with (out/"manifest-ecoute.csv").open("w",encoding="utf-8-sig",newline="") as handle:
+              writer=csv.DictWriter(handle,fieldnames=list(manifest[0]),delimiter=";")
+              writer.writeheader()
+              writer.writerows(manifest)
           (out/"README.txt").write_text(
-              f"Lot 27 — paquet de revue humaine\n"
-              f"Fichiers audio générés copiés: {len(copied)}\n"
-              "Ces clones restent non validés. Écouter chaque fichier et confirmer explicitement avant toute fusion.\n"
+              "Lot 27 — paquet de revue humaine\n"
+              f"Fichiers WAV valides copiés: {len(copied)}\n"
+              f"Lignes de candidats conservées: {len(manifest)}\n"
+              "Tous les clones restent NON VALIDÉS. Écouter chaque fichier et confirmer explicitement avant toute fusion.\n"
               "Maro conserve son audio enregistré préexistant; les deux sens de ñambi restent deux lignes lexicales.\n",
               encoding="utf-8")
-          print(f"Audios prêts pour écoute: {len(copied)}")
+          print(f"Audios valides prêts pour écoute: {len(copied)} / 798 attendus.")
           PY
       - name: Publier le paquet d'écoute même en cas d'échec partiel
         if: always()
@@ -131,12 +156,40 @@ jobs:
           path: review-bundle/
           if-no-files-found: warn
           retention-days: 30
+      - name: Sauvegarder les WAV du lot comme point de reprise
+        if: always()
+        run: |
+          python - <<'PY'
+          import csv, hashlib, subprocess
+          from pathlib import Path
+          queue=list(csv.DictReader(Path("data/source/audio-lot-27-validated-queue.csv").open(encoding="utf-8-sig"),delimiter=";"))
+          files=[]
+          for row in queue:
+              word=row.get("soninke","").strip()
+              if not word:
+                  continue
+              digest=hashlib.sha256(word.encode("utf-8")).hexdigest()[:24]
+              path=Path("audio/generated")/(digest+".wav")
+              if path.is_file():
+                  files.append(str(path))
+          if files:
+              subprocess.run(["git","add","--",*sorted(set(files))],check=True)
+              print(f"{len(set(files))} WAV de reprise ajoutés à l'index Git.")
+          else:
+              print("Aucun WAV partiel à sauvegarder.")
+          PY
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Point de reprise des WAV non validés du lot 27"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
       - name: Enregistrer les 798 audios non validés dans la branche de revue
         if: success()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add audio/generated/*.wav data/voice-memory.json
-          git diff --cached --quiet && { echo "Aucun nouveau fichier à enregistrer."; exit 1; }
-          git commit -m "Préparer les audios non validés du lot 27"
+          git add data/voice-memory.json
+          git diff --cached --quiet && { echo "Aucun nouveau manifeste à enregistrer."; exit 1; }
+          git commit -m "Enregistrer le manifeste des audios non validés du lot 27"
           git push origin "HEAD:$GITHUB_REF_NAME"
