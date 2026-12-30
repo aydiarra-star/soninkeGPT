@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Generation des livrables LOT LOT 1 : animaux domestiques et elevation - 100 notions.
 # Fichiers de travail uniquement ; aucun fichier de corpus n'est modifie.
-import csv, os, argparse, errno
+import csv, os, argparse, errno, stat
 from collections import Counter
 
 # Chemins relatifs robustes, calcules depuis ce fichier (research/lexicon/fauna/).
@@ -156,115 +156,130 @@ def _resolve_dest(path):
 
 
 def _open_dest_secure(abs_path, header, rows, force):
-    """Ouvrir la destination pour écriture, parcours TOCTOU-protégé (audit 7).
+    """Écriture sous HERE avec parcours sans symlink et remplacement atomique.
 
-    Démarche (Unix/Linux avec dir_fd — protection TOCTOU **démontrée**) :
-      1. Ouvrir le répertoire de départ **HERE** (descripteur de confiance) avec
-         O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC : HERE lui-même ne peut pas être un
-         symlink échappant.
-      2. **Parcourir chaque composant** du chemin relatif à partir de ce dir_fd,
-         composant par composant :
-           - pour chaque répertoire intermédiaire : openat(dir_fd, composant,
-             O_DIRECTORY|O_NOFOLLOW|O_CLOEXEC). O_NOFOLLOW refuse si le composant
-             est un symlink ; O_DIRECTORY refuse si ce n'est pas un répertoire.
-           - chaque nouveau dir_fd remplace le précédent (descendance sécurisée).
-      3. Pour le **dernier composant** (le fichier final) :
-           - force=False : O_CREAT|O_EXCL (sans O_TRUNC) — création exclusive ;
-             refuse d'écraser un fichier existant (échec EEXIST).
-           - force=True  : traitement explicite de l'écrasement : si le fichier
-             existe déjà (openat O_RDONLY testé via dir_fd), on exige qu'il ne soit
-             pas un symlink, puis on ouvre O_CREAT|O_TRUNC|O_WRONLY|O_NOFOLLOW.
-             Si le fichier est un symlink, refus (O_NOFOLLOW bloque l'ouverture).
-         L'ouverture du fichier final est **relative au dir_fd** du répertoire
-         parent : aucune ré-ouverture du chemin par son nom, donc aucune course
-         TOCTOU sur les composants déjà vérifiés.
+    Sur POSIX, chaque composant de HERE puis du parent de destination est ouvert
+    relativement à un descripteur avec O_DIRECTORY|O_NOFOLLOW. Cela bloque les
+    symlinks présents au moment de chaque ouverture.
 
-    Si dir_fd/O_DIRECTORY/O_NOFOLLOW ne sont pas disponibles (plateformes
-    limitées), repli portable **documenté comme NON atomique** : vérification
-    realpath + islink avant open(), avec **limite TOCTOU explicitement signalée**
-    et **aucune garantie d'atomicité** prétendue sur ces plateformes.
+    force=False utilise O_CREAT|O_EXCL : aucun fichier existant n'est tronqué.
+    force=True écrit dans un fichier temporaire exclusif puis fait un replace
+    relatif au répertoire parent. Le remplacement ne suit pas un symlink final
+    et ne tronque pas un inode partagé par hardlink.
+
+    LIMITE : les descripteurs ancrent les répertoires ouverts, mais POSIX ne
+    garantit pas qu'un acteur concurrent ne déplacera/renommera pas un
+    répertoire déjà ouvert hors de HERE. Aucune protection absolue contre un
+    processus hostile ayant les droits de renommage n'est revendiquée.
+    Le repli portable est moins fort et explicitement non atomique.
     """
-    parent = os.path.dirname(abs_path)
+    parent = os.path.dirname(os.path.abspath(abs_path))
     base = os.path.basename(abs_path)
     here_abs = os.path.abspath(HERE)
-    norm = os.path.realpath(abs_path).replace(os.sep, "/")
-
-    # Garde-fou : répertoire parent réel doit être HERE lui-même ou un sous-dossier de HERE
     real_parent = os.path.realpath(parent)
     if not (real_parent == here_abs or real_parent.startswith(here_abs + os.sep)):
         raise SystemExit(f"Garde-fou : destination réelle interdite hors de {here_abs} : {abs_path}")
+    norm = os.path.realpath(abs_path).replace(os.sep, "/")
     for bad in ("/data/", "data/source", "data/candidates", "/audio", "/audios", "/.git"):
         if bad in norm:
-            raise SystemExit(f"Garde-fou : destination réelle protégée refusée ({bad}) : {abs_path}")
+            raise SystemExit(f"Garde-fou : destination protégée refusée ({bad}) : {abs_path}")
 
-    has_dir_fd = (hasattr(os, "open") and hasattr(os, "O_DIRECTORY")
-                   and hasattr(os, "O_NOFOLLOW") and hasattr(os, "O_CLOEXEC"))
+    dir_flags = os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC
+    supported = getattr(os, "supports_dir_fd", set())
+    has_dir_fd = (
+        hasattr(os, "O_DIRECTORY") and hasattr(os, "O_NOFOLLOW")
+        and hasattr(os, "O_CLOEXEC")
+        and os.open in supported and os.stat in supported and os.replace in supported
+    )
     if not has_dir_fd:
-        # Repli portable NON atomique — limite TOCTOU explicitement documentée,
-        # aucune garantie d'atomicité prétendue.
-        if os.path.exists(abs_path) and not force:
-            raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans autorisation (--force) : {abs_path}")
+        # Repli portable : limite TOCTOU connue, aucune garantie atomique.
         if os.path.islink(abs_path):
-            raise SystemExit(f"Garde-fou : lien symbolique refusé sur la destination (sans dir_fd) : {abs_path}")
+            raise SystemExit(f"Garde-fou : lien symbolique refusé : {abs_path}")
+        if os.path.exists(abs_path) and not force:
+            raise SystemExit(f"Garde-fou : fichier existant sans --force : {abs_path}")
         with open(abs_path, "w", newline="\n", encoding="utf-8-sig") as f:
             wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
             wr.writerow(header)
             wr.writerows(rows)
         return
 
-    # --- Ouverture sécurisée : départ de HERE (dir_fd de confiance) ---
+    fds = []
+    temp_name = None
+    cur_fd = None
     try:
-        root_fd = os.open(here_abs, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC)
-    except OSError as e:
-        raise SystemExit(f"Garde-fou : ouverture du répertoire de départ refusée ({e}) : {here_abs}")
-    fds = [root_fd]  # pile des descripteurs ouverts (fermeture unique à la fin)
-    try:
-        # Chemin relatif à HERE : le parent doit être sous HERE.
-        rel = os.path.relpath(parent, here_abs)
-        parts = rel.split(os.sep) if rel != "." else []
-        cur_fd = root_fd
-        # Parcourir chaque composant intermédiaire avec O_DIRECTORY|O_NOFOLLOW.
-        try:
-            for comp in parts:
-                new_fd = os.open(comp, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=cur_fd)
-                fds.append(new_fd)
-                cur_fd = new_fd
-        except OSError as e:
-            raise SystemExit(f"Garde-fou : parcours répertoire intermédiaire refusé ({e}) : {'/'.join(parts)}")
-        # Dernier composant : création exclusive (force=False) ou écrasement contrôlé (force=True).
-        try:
-            if force:
-                # Écrasement explicite : vérifier que le fichier n'est pas un symlink,
-                # puis ouvrir O_CREAT|O_TRUNC|O_NOFOLLOW. O_NOFOLLOW bloque si symlink.
-                try:
-                    test_fd = os.open(base, os.O_RDONLY | os.O_NOFOLLOW | os.O_CLOEXEC, dir_fd=cur_fd)
-                    os.close(test_fd)
-                except FileNotFoundError:
-                    pass  # fichier absent : création propre
-                except OSError as e:
-                    raise SystemExit(f"Garde-fou : écrasement refusé ({e}) : {base}")
-                flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW | os.O_CLOEXEC
-            else:
-                # force=False : création exclusive, sans O_TRUNC. Échec si existe.
-                flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
+        # Ancrer HERE depuis / et refuser les symlinks sur tous ses composants.
+        cur_fd = os.open(os.sep, dir_flags)
+        fds.append(cur_fd)
+        for comp in (p for p in here_abs.split(os.sep) if p):
+            nxt = os.open(comp, dir_flags, dir_fd=cur_fd)
+            fds.append(nxt)
+            cur_fd = nxt
+        here_fd = cur_fd
+
+        rel_parent = os.path.relpath(parent, here_abs)
+        parts = [] if rel_parent == "." else rel_parent.split(os.sep)
+        cur_fd = here_fd
+        for comp in parts:
+            if comp in ("", ".", ".."):
+                raise SystemExit(f"Garde-fou : composant de chemin interdit : {comp!r}")
+            nxt = os.open(comp, dir_flags, dir_fd=cur_fd)
+            fds.append(nxt)
+            cur_fd = nxt
+
+        if not force:
+            flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC
             try:
                 fd = os.open(base, flags, 0o644, dir_fd=cur_fd)
             except OSError as e:
-                if not force and e.errno == errno.EEXIST:
-                    raise SystemExit(f"Garde-fou : refus d'écraser le fichier existant sans --force : {base}")
-                raise SystemExit(f"Garde-fou : ouverture destination refusée ({e}) : {base}")
-            try:
-                with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
-                    wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
-                    wr.writerow(header)
-                    wr.writerows(rows)
-            except Exception:
-                os.close(fd)
+                if e.errno == errno.EEXIST:
+                    raise SystemExit(f"Garde-fou : refus d'écraser sans --force : {base}")
                 raise
-        finally:
+            with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
+                wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+                wr.writerow(header)
+                wr.writerows(rows)
+            return
+
+        # force=True : remplacer le nom final, sans tronquer l'ancien inode.
+        try:
+            existing = os.stat(base, dir_fd=cur_fd, follow_symlinks=False)
+            if stat.S_ISLNK(existing.st_mode):
+                raise SystemExit(f"Garde-fou : lien symbolique final refusé : {base}")
+        except FileNotFoundError:
             pass
+
+        fd = None
+        for attempt in range(100):
+            candidate = f".{base}.tmp-{os.getpid()}-{attempt}"
+            try:
+                fd = os.open(candidate,
+                    os.O_WRONLY | os.O_CREAT | os.O_EXCL | os.O_NOFOLLOW | os.O_CLOEXEC,
+                    0o644, dir_fd=cur_fd)
+                temp_name = candidate
+                break
+            except OSError as e:
+                if e.errno != errno.EEXIST:
+                    raise
+        if fd is None:
+            raise SystemExit(f"Garde-fou : impossible de créer un fichier temporaire pour {base}")
+
+        with os.fdopen(fd, "w", newline="\n", encoding="utf-8-sig") as f:
+            wr = csv.writer(f, delimiter=";", quoting=csv.QUOTE_MINIMAL, lineterminator="\n")
+            wr.writerow(header)
+            wr.writerows(rows)
+        os.replace(temp_name, base, src_dir_fd=cur_fd, dst_dir_fd=cur_fd)
+        temp_name = None
+    except SystemExit:
+        raise
+    except OSError as e:
+        raise SystemExit(f"Garde-fou : écriture sécurisée refusée ({e}) : {abs_path}")
     finally:
-        for fd in fds:
+        if temp_name is not None and cur_fd is not None:
+            try:
+                os.unlink(temp_name, dir_fd=cur_fd)
+            except OSError:
+                pass
+        for fd in reversed(fds):
             try:
                 os.close(fd)
             except OSError:
@@ -280,11 +295,10 @@ def wcsv(path, header, rows, check=False, force=False):
     - Refus des liens symboliques conduisant hors de HERE (y compris répertoires
       intermédiaires).
     - Interdiction d'écrire dans data/, les audios et les autres dossiers du projet.
-    - Ouverture TOCTOU-protégée (audit 7) : départ d'un descripteur de répertoire
-      de confiance (HERE), parcours **chaque composant** avec dir_fd/O_DIRECTORY/
-      O_NOFOLLOW ; pour force=False, O_CREAT|O_EXCL sans O_TRUNC (création
-      exclusive) ; pour force=True, écrasement explicite (O_CREAT|O_TRUNC après
-      vérification O_NOFOLLOW du fichier existant).
+    - Parcours POSIX ancré sur des descripteurs et refus des symlinks à chaque
+      ouverture ; force=False utilise O_EXCL ; force=True remplace atomiquement
+      via un fichier temporaire. Limite documentée : un acteur concurrent ayant
+      les droits peut déplacer un répertoire déjà ouvert hors de HERE.
     - Ne jamais écraser un fichier existant sans autorisation explicite (force=True).
     """
     abs_path = os.path.abspath(path)
