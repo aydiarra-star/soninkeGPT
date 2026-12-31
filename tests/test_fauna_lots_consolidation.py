@@ -64,7 +64,7 @@ class FaunaConsolidationTests(unittest.TestCase):
 
     def test_overlap_warnings_are_preserved(self):
         for phrase in (
-            "Recoupe le lot 02",
+            "Recoupe largement le lot 02",
             "Recoupe les lots 01 et 02",
             "Recoupe le lot 07",
             "Recoupe le lot 01",
