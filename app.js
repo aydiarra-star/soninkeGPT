@@ -5773,7 +5773,7 @@ function openSettingsPanel() {
   }
 }
 
-function openCommunityContributionPanel() {
+function openCommunityContributionPanel(context = {}) {
   closeAllModals();
   closeSidebar();
   const modal = $("#community-contribution-modal");
@@ -5781,9 +5781,38 @@ function openCommunityContributionPanel() {
   modal.classList.add("visible");
   modal.setAttribute("aria-hidden", "false");
   syncCommunityContributionLanguage();
+  const typeOptions = {
+    word:"Mot", expression:"Expression", sentence:"Phrase", proverb:"Proverbe",
+    riddle:"Devinette", correction:"Correction", artist:"Artiste",
+    history:"Histoire", culture:"Culture", place:"Lieu", archive:"Archive", other:"Autre"
+  };
+  const typeField = $("#community-contribution-type");
+  if (typeField && context.type && typeOptions[context.type]) typeField.value = typeOptions[context.type];
+  const subjectField = $("#community-contribution-subject");
+  if (subjectField && context.subject) subjectField.value = String(context.subject).slice(0, 240);
+  const dossierField = $("#community-contribution-related-dossier");
+  if (dossierField) dossierField.value = String(context.relatedDossier || context.subject || "").slice(0, 240);
+  syncCommunityContributionFields();
   syncNavActiveState();
-  const field = $("#community-contribution-form-value");
+  const field = context.subject ? subjectField : ($("#community-contribution-form-value"));
   if (field) field.focus();
+}
+
+window.SoninkeGPTOpenCommunityContribution = openCommunityContributionPanel;
+
+function syncCommunityContributionFields() {
+  const type = $("#community-contribution-type")?.value || "Mot";
+  const lexical = ["Mot", "Expression", "Phrase", "Proverbe", "Devinette", "Correction"].includes(type);
+  const linguisticFields = $("#community-contribution-linguistic-fields");
+  const memoryFields = $("#community-contribution-memory-fields");
+  if (linguisticFields) linguisticFields.hidden = !lexical;
+  if (memoryFields) memoryFields.hidden = lexical;
+  const formValue = $("#community-contribution-form-value");
+  const subject = $("#community-contribution-subject");
+  const details = $("#community-contribution-content");
+  if (formValue) formValue.required = lexical;
+  if (subject) subject.required = !lexical;
+  if (details) details.required = !lexical;
 }
 
 function syncCommunityContributionLanguage() {
@@ -7324,39 +7353,51 @@ function initEvents() {
   window.SoninkeI18n?.subscribe?.(syncCommunityContributionLanguage);
   const contributionClose = $("#community-contribution-close");
   if (contributionClose) contributionClose.addEventListener("click", closeAllModals);
+  const contributionTypeField = $("#community-contribution-type");
+  if (contributionTypeField) contributionTypeField.addEventListener("change", syncCommunityContributionFields);
+  syncCommunityContributionFields();
   const contributionForm = $("#community-contribution-form");
   if (contributionForm) {
     contributionForm.addEventListener("submit", async (event) => {
       event.preventDefault();
       const getValue = (id) => String($(id)?.value || "").trim();
+      const selectedType = getValue("#community-contribution-type");
+      const lexical = ["Mot", "Expression", "Phrase", "Proverbe", "Devinette", "Correction"].includes(selectedType);
       const formValue = getValue("#community-contribution-form-value");
-      if (!formValue) {
+      const subject = getValue("#community-contribution-subject");
+      const details = getValue("#community-contribution-content");
+      if (lexical && !formValue) {
         $("#community-contribution-form-value")?.focus();
+        return;
+      }
+      if (!lexical && (!subject || !details)) {
+        (!subject ? $("#community-contribution-subject") : $("#community-contribution-content"))?.focus();
         return;
       }
       const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
       const typeMap = {
-        Mot: "word",
-        Expression: "expression",
-        Phrase: "sentence",
-        Proverbe: "proverb",
-        Devinette: "riddle",
-        Correction: "correction",
+        Mot: "word", Expression: "expression", Phrase: "sentence", Proverbe: "proverb",
+        Devinette: "riddle", Correction: "correction", Artiste: "artist",
+        Histoire: "history", Culture: "culture", Lieu: "place", Archive: "archive", Autre: "other",
       };
       const contribution = {
-        contribution_type: typeMap[getValue("#community-contribution-type")] || "word",
-        soninke_form: formValue,
+        contribution_type: typeMap[selectedType] || "word",
+        soninke_form: formValue || null,
         meaning: getValue("#community-contribution-meaning"),
         example: getValue("#community-contribution-example"),
         region: getValue("#community-contribution-region"),
         notes: getValue("#community-contribution-notes"),
+        subject,
+        content: details,
+        source_details: getValue("#community-contribution-source"),
+        related_dossier: getValue("#community-contribution-related-dossier"),
         submitted_language: language,
         website: getValue("#community-contribution-website"),
       };
       const status = $("#community-contribution-status");
       const submitButton = contributionForm.querySelector('button[type="submit"]');
       if (submitButton) submitButton.disabled = true;
-      if (status) status.textContent = language === "en" ? "Sending your suggestion securely…" : "Envoi sécurisé de votre proposition…";
+      if (status) status.textContent = language === "en" ? "Sending your contribution securely…" : "Envoi sécurisé de votre contribution…";
       try {
         const apiBase = String(window.SONINKEGPT_API_BASE || "").replace(/\/+$/, "");
         if (!apiBase) throw new Error("API unavailable");
@@ -7372,29 +7413,26 @@ function initEvents() {
           status.textContent = result.status === "duplicate"
             ? (language === "en"
               ? "Received and flagged as a possible duplicate. A reviewer must check it. It has not been added to the official corpus."
-              : "Proposition reçue et signalée comme doublon possible. Un référent doit la vérifier. Elle n'est pas ajoutée au corpus officiel.")
+              : "Contribution reçue et signalée comme doublon possible. Un référent doit la vérifier. Elle n'est pas ajoutée au corpus officiel.")
             : (language === "en"
-              ? "Suggestion received and queued for human review. It is not validated and has not been added to the official corpus or audio."
-              : "Proposition reçue et mise en attente de vérification humaine. Elle n'est pas validée et n'est ajoutée ni au corpus officiel ni aux audios.");
+              ? "Contribution received and queued for human review. It is not validated and has not been added to the official corpus or audio."
+              : "Contribution reçue et mise en attente de vérification humaine. Elle n'est pas validée et n'est ajoutée ni au corpus officiel ni aux audios.");
         }
         contributionForm.reset();
+        syncCommunityContributionFields();
       } catch (error) {
         const fields = language === "en" ? [
-          ["Type", getValue("#community-contribution-type")],
-          ["Suggested Soninke form", formValue],
-          ["Meaning / translation", getValue("#community-contribution-meaning")],
-          ["Example / context", getValue("#community-contribution-example")],
-          ["Region / variant", getValue("#community-contribution-region")],
-          ["Additional notes", getValue("#community-contribution-notes")],
+          ["Type", selectedType], ["Subject", subject], ["Information / testimony", details],
+          ["Suggested Soninke form", formValue], ["Meaning / translation", getValue("#community-contribution-meaning")],
+          ["Example / context", getValue("#community-contribution-example")], ["Source", getValue("#community-contribution-source")],
+          ["Region", getValue("#community-contribution-region")], ["Additional notes", getValue("#community-contribution-notes")],
         ] : [
-          ["Type", getValue("#community-contribution-type")],
-          ["Forme soninkée proposée", formValue],
-          ["Sens / traduction", getValue("#community-contribution-meaning")],
-          ["Exemple / contexte", getValue("#community-contribution-example")],
-          ["Région / variante", getValue("#community-contribution-region")],
-          ["Précisions", getValue("#community-contribution-notes")],
+          ["Type", selectedType], ["Sujet", subject], ["Information / témoignage", details],
+          ["Forme soninkée proposée", formValue], ["Sens / traduction", getValue("#community-contribution-meaning")],
+          ["Exemple / contexte", getValue("#community-contribution-example")], ["Source", getValue("#community-contribution-source")],
+          ["Région", getValue("#community-contribution-region")], ["Précisions", getValue("#community-contribution-notes")],
         ];
-        const draft = (language === "en" ? "SONINKEGPT COMMUNITY LANGUAGE SUGGESTION\n" : "PROPOSITION LINGUISTIQUE SONINKEGPT\n") +
+        const draft = (language === "en" ? "SONINKEGPT COMMUNITY CONTRIBUTION\n" : "CONTRIBUTION COMMUNAUTAIRE SONINKEGPT\n") +
           fields.filter(([, value]) => value).map(([label, value]) => label + " : " + value).join("\n") +
           (language === "en"
             ? "\n\nStatus: local draft only; not submitted, not validated, and not added to the corpus."
@@ -7402,8 +7440,8 @@ function initEvents() {
         const copied = await copyToClipboard(draft);
         if (status) status.textContent = copied
           ? (language === "en"
-            ? "The server could not be reached. Your suggestion was copied as a local draft only; it was not submitted."
-            : "Le serveur est inaccessible. Votre proposition a seulement été copiée comme brouillon local ; elle n'a pas été transmise.")
+            ? "The server could not be reached. Your contribution was copied as a local draft only; it was not submitted."
+            : "Le serveur est inaccessible. Votre contribution a seulement été copiée comme brouillon local ; elle n'a pas été transmise.")
           : (language === "en"
             ? "The server could not be reached and copying failed. Nothing was submitted; your form remains available."
             : "Le serveur est inaccessible et la copie a échoué. Rien n'a été transmis ; votre formulaire est conservé.");
