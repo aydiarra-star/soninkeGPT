@@ -1,0 +1,33 @@
+name: Validate fauna lots consolidation index
+
+on:
+  pull_request:
+    paths:
+      - "docs/CONSOLIDATION-LOTS-LEXICAUX-FAUNE-01-10.md"
+      - "tests/test_fauna_lots_consolidation.py"
+      - ".github/workflows/fauna-lots-consolidation.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/CONSOLIDATION-LOTS-LEXICAUX-FAUNE-01-10.md"
+      - "tests/test_fauna_lots_consolidation.py"
+      - ".github/workflows/fauna-lots-consolidation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-index:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate consolidation and existing archives
+        run: python -m unittest discover -s tests -p "test_fauna_lots_consolidation.py" -v
+      - name: Check whitespace
+        run: git diff --check
