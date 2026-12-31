@@ -196,6 +196,8 @@ on:
       - "data/review/lot27-english-gloss-map.json"
       - "data/reports/lot27-lexicon-integration-audit.json"
       - "app.js"
+      - "data/candidates/fauna-lots-04-10-review-2026-12-31.csv"
+      - "tests/fauna-review-registry.test.cjs"
       - "feature-loader.js"
       - "ui-language.js"
       - "tests/ui-language.test.cjs"
@@ -352,6 +354,8 @@ jobs:
         run: node tests/research-lexical-register-import.test.cjs
       - name: Validate full integration into the central lexical register
         run: node tests/central-lexicon-research-integration.test.cjs
+      - name: Validate searchable fauna lots 04–10 review registry
+        run: node tests/fauna-review-registry.test.cjs
       - name: Validate fish and Tooxe referent corrections
         run: node tests/fish-tooxe-referent-validation.test.cjs
       - name: Validate central KANMU-JI integration
