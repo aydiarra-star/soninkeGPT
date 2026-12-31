@@ -30,6 +30,20 @@ CREATE TABLE IF NOT EXISTS community.community_contributions (
     reviewed_at timestamptz NULL
 );
 
+-- Extend the existing queue to accept cultural and historical documentation.
+-- Existing rows are preserved; only the allowed contribution types change.
+ALTER TABLE community.community_contributions
+    DROP CONSTRAINT IF EXISTS community_contributions_contribution_type_check;
+ALTER TABLE community.community_contributions
+    ADD CONSTRAINT community_contributions_contribution_type_check
+    CHECK (contribution_type IN (
+        'word', 'expression', 'sentence', 'proverb', 'riddle', 'correction',
+        'artist', 'history', 'culture', 'place', 'archive', 'other'
+    ));
+
+CREATE INDEX IF NOT EXISTS community_contributions_type_form_lookup_idx
+    ON community.community_contributions (contribution_type, lower(soninke_form));
+
 CREATE INDEX IF NOT EXISTS community_contributions_status_created_idx
     ON community.community_contributions (status, created_at DESC);
 
