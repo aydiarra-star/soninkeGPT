@@ -806,8 +806,8 @@
       const contributeButton=event.target.closest("[data-an-dutu-contribute]");
       if(contributeButton){
         const article=getArticle(contributeButton.dataset.anDutuContribute);
-        if(article && typeof root.SoninkeGPTOpenCommunityContribution==="function"){
-          root.SoninkeGPTOpenCommunityContribution({
+        if(article && typeof globalThis.SoninkeGPTOpenCommunityContribution==="function"){
+          globalThis.SoninkeGPTOpenCommunityContribution({
             type:contributeButton.dataset.anDutuContributionType || "history",
             subject:article.title,
             relatedDossier:"An Dutu / "+article.id
