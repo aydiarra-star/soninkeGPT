@@ -105,7 +105,8 @@
     if (!filtered.length) return '<p class="setting-info">Aucun thème ne correspond à cette recherche.</p>';
     return filtered.map(article=>{
       const done=read.has(article.id), paragraphs=article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("");
-      return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
+      const contributionType=article.category==="histoire"?"Histoire / événement":(article.category==="culture"||article.category==="memoire"?"Culture / tradition":"Autre information");
+      return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button><button type="button" class="an-dutu-read" data-an-dutu-contribute="${escapeHtml(article.id)}" data-an-dutu-title="${escapeHtml(article.title)}" data-an-dutu-type="${escapeHtml(contributionType)}">Compléter ce dossier</button></article>`;
     }).join("");
   }
 
@@ -797,6 +798,12 @@
       activeCategory=button.dataset.anDutuCategory;render();
     });
     articlesNode.addEventListener("click",event=>{
+      const contributeButton=event.target.closest("[data-an-dutu-contribute]");
+      if(contributeButton){
+        const opener=doc.defaultView&&doc.defaultView.openCommunityContributionFor;
+        if(typeof opener==="function") opener(contributeButton.dataset.anDutuTitle,contributeButton.dataset.anDutuType,"Informations complémentaires pour le dossier An Dutu : "+contributeButton.dataset.anDutuTitle);
+        return;
+      }
       const button=event.target.closest("[data-an-dutu-read]");if(!button)return;
       const id=button.dataset.anDutuRead;
       readIds=readIds.includes(id)?readIds.filter(value=>value!==id):[...readIds,id];
