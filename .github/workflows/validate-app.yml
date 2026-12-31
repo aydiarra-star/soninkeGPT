@@ -101,6 +101,8 @@ on:
       - "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv"
       - "tests/ethnobotany-attestation-import.test.cjs"
       - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
+      - "data/candidates/fauna-lots-04-10-review-2026-12-31.csv"
+      - "tests/fauna-review-registry.test.cjs"
       - "docs/PROTOCOLE-PERMANENT-RECHERCHE.md"
       - "tests/research-lexical-register-import.test.cjs"
       - "tests/central-lexicon-research-integration.test.cjs"
@@ -303,6 +305,7 @@ jobs:
           node --check tests/ethnobotany-attestation-import.test.cjs
           node --check tests/research-lexical-register-import.test.cjs
           node --check tests/central-lexicon-research-integration.test.cjs
+          node --check tests/fauna-review-registry.test.cjs
           node --check tests/fish-tooxe-referent-validation.test.cjs
           node --check tests/lexical-followup-audit.test.cjs
       - name: Install Node.js dependencies (jsdom for i18n tests)
