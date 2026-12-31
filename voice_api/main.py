@@ -87,7 +87,7 @@ class ChatRequest(BaseModel):
 
 
 class CommunityContributionRequest(BaseModel):
-    contribution_type: Literal["word", "expression", "sentence", "proverb", "riddle", "correction"]
+    contribution_type: Literal["word", "expression", "sentence", "proverb", "riddle", "correction", "artist", "history", "culture", "place", "archive", "other"]
     soninke_form: str = Field(min_length=1, max_length=240)
     meaning: str = Field(default="", max_length=1000)
     example: str = Field(default="", max_length=1200)
@@ -144,12 +144,13 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
                     """
                     SELECT id
                     FROM community.community_contributions
-                    WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
+                    WHERE contribution_type = %s
+                      AND lower(btrim(soninke_form)) = lower(btrim(%s))
                       AND status <> 'rejected'
                     ORDER BY created_at DESC
                     LIMIT 1
                     """,
-                    (soninke_form,),
+                    (request.contribution_type, soninke_form),
                 )
                 duplicate = cursor.fetchone()
                 status = "duplicate" if duplicate else "pending"
