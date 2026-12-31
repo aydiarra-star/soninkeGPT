@@ -13,6 +13,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
+AUDIO_GENERATION_ALLOWED_STATUSES = {
+    "valide_par_referent",
+    "valide_par_referent_linguistique",
+    "validated_by_referent",
+    # Audio may be prepared for listening while lexical review remains pending.
+    # This status never means that the lexical entry is linguistically validated.
+    "audio_generation_authorized_lexical_review_pending",
+}
+
+
+def audio_generation_authorized(status: str) -> bool:
+    return str(status or "").strip().casefold() in AUDIO_GENERATION_ALLOWED_STATUSES
+
 
 def rows(path):
     text = path.read_text(encoding="utf-8-sig")
@@ -269,7 +282,7 @@ def build(generate=False, limit=20, device="auto", validated_queue=None):
             word = next((row.get(column, "").strip() for column in
                          ("soninke", "text", "lemme_corrige", "lemme")
                          if row.get(column, "").strip()), "")
-            if word and status in {"valide_par_referent", "valide_par_referent_linguistique", "validated_by_referent"}:
+            if word and audio_generation_authorized(status):
                 approved.add(key(word))
         if not approved:
             raise RuntimeError(f"Aucune forme explicitement validée dans {validated_queue} ; génération annulée.")
@@ -436,11 +449,7 @@ def apply_validated_queue_provenance(memory, queue_path):
              if row.get(column, "").strip()),
             "",
         )
-        if word and status in {
-            "valide_par_referent",
-            "valide_par_referent_linguistique",
-            "validated_by_referent",
-        }:
+        if word and audio_generation_authorized(status):
             approved[key(word)] = row
 
     for item in memory.get("audio", []):
@@ -457,6 +466,12 @@ def apply_validated_queue_provenance(memory, queue_path):
             str(queue_path.relative_to(ROOT))
             if queue_path.is_relative_to(ROOT) else str(queue_path)
         )
+        item["queue_authorization_status"] = row.get(
+            "validation_status", row.get("statut", "")
+        ).strip()
+        lexical_status = row.get("lexical_status", row.get("statut_lexical_source", "")).strip()
+        if lexical_status:
+            item["lexical_status"] = lexical_status
     return memory
 
 
