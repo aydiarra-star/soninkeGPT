@@ -87,12 +87,20 @@ class ChatRequest(BaseModel):
 
 
 class CommunityContributionRequest(BaseModel):
-    contribution_type: Literal["word", "expression", "sentence", "proverb", "riddle", "correction"]
-    soninke_form: str = Field(min_length=1, max_length=240)
+    contribution_type: Literal[
+        "word", "expression", "sentence", "proverb", "riddle", "correction",
+        "artist", "history", "culture", "place", "archive", "other",
+    ]
+    # Lexical submissions require a Soninke form; cultural submissions may omit it.
+    soninke_form: str | None = Field(default=None, max_length=240)
     meaning: str = Field(default="", max_length=1000)
     example: str = Field(default="", max_length=1200)
     region: str = Field(default="", max_length=160)
     notes: str = Field(default="", max_length=1000)
+    subject: str = Field(default="", max_length=240)
+    content: str = Field(default="", max_length=5000)
+    source_details: str = Field(default="", max_length=1500)
+    related_dossier: str = Field(default="", max_length=240)
     submitted_language: Literal["fr", "en"] = "fr"
     # Honeypot: real visitors leave this hidden field empty.
     website: str = Field(default="", max_length=200)
@@ -133,37 +141,57 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
     if not database_url:
         raise HTTPException(status_code=503, detail="La file de contributions n'est pas encore configurée.")
 
-    soninke_form = request.soninke_form.strip()
-    if not soninke_form:
-        raise HTTPException(status_code=422, detail="La forme soninkée est obligatoire.")
+    soninke_form = (request.soninke_form or "").strip()
+    subject = request.subject.strip()
+    contribution_content = request.content.strip()
+    lexical_types = {"word", "expression", "sentence", "proverb", "riddle", "correction"}
+    if request.contribution_type in lexical_types and not soninke_form:
+        raise HTTPException(status_code=422, detail="La forme soninkée est obligatoire pour une contribution linguistique.")
+    if request.contribution_type not in lexical_types and (not subject or not contribution_content):
+        raise HTTPException(status_code=422, detail="Le sujet et les informations à transmettre sont obligatoires.")
 
     try:
         with psycopg.connect(database_url, connect_timeout=5) as connection:
             with connection.cursor() as cursor:
-                cursor.execute(
-                    """
-                    SELECT id
-                    FROM community.community_contributions
-                    WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
-                      AND status <> 'rejected'
-                    ORDER BY created_at DESC
-                    LIMIT 1
-                    """,
-                    (soninke_form,),
-                )
+                if soninke_form:
+                    cursor.execute(
+                        """
+                        SELECT id
+                        FROM community.community_contributions
+                        WHERE lower(btrim(soninke_form)) = lower(btrim(%s))
+                          AND status <> 'rejected'
+                        ORDER BY created_at DESC
+                        LIMIT 1
+                        """,
+                        (soninke_form,),
+                    )
+                else:
+                    cursor.execute(
+                        """
+                        SELECT id
+                        FROM community.community_contributions
+                        WHERE contribution_type = %s
+                          AND lower(btrim(subject)) = lower(btrim(%s))
+                          AND status <> 'rejected'
+                        ORDER BY created_at DESC
+                        LIMIT 1
+                        """,
+                        (request.contribution_type, subject),
+                    )
                 duplicate = cursor.fetchone()
                 status = "duplicate" if duplicate else "pending"
                 cursor.execute(
                     """
                     INSERT INTO community.community_contributions (
                         contribution_type, soninke_form, meaning, example,
-                        region, notes, submitted_language, status, duplicate_of
+                        region, notes, submitted_language, status, duplicate_of,
+                        subject, content, source_details, related_dossier
                     )
-                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
                     """,
                     (
                         request.contribution_type,
-                        soninke_form,
+                        soninke_form or None,
                         request.meaning.strip(),
                         request.example.strip(),
                         request.region.strip(),
@@ -171,6 +199,10 @@ def submit_community_contribution(request: CommunityContributionRequest, http_re
                         request.submitted_language,
                         status,
                         duplicate[0] if duplicate else None,
+                        subject,
+                        contribution_content,
+                        request.source_details.strip(),
+                        request.related_dossier.strip(),
                     ),
                 )
     except psycopg.Error as exc:
