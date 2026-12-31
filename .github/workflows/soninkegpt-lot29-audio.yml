@@ -1,0 +1,97 @@
+name: SoninkeGPT — génération audio lot 29 (800 formes)
+on:
+  push:
+    branches:
+      - audio-launch/lot29-800
+    paths:
+      - "data/candidates/lot29-800-2026-12-31.csv"
+      - "scripts/validate_lot29_audio_queue.py"
+      - "scripts/generate_voice.py"
+      - ".github/workflows/soninkegpt-lot29-audio.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: soninkegpt-lot29-800
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Vérifier les autorisations et les 800 formes
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/generate_voice.py scripts/validate_lot29_audio_queue.py
+          python -m unittest discover -s tests -p "test_generate_voice_queue_authorization.py"
+          python scripts/validate_lot29_audio_queue.py
+      - name: Cache OmniVoice
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface/hub
+          key: omnivoice-hf-${{ runner.os }}-k2-fsa-OmniVoice-lot29
+      - name: Installer OmniVoice
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install soundfile numpy
+          python -m pip install omnivoice || python -m pip install git+https://github.com/k2-fsa/OmniVoice.git
+      - name: Générer les 800 formes autorisées sans toucher aux audios existants
+        run: |
+          python scripts/generate_voice.py --generate --device cpu --limit 800 --validated-queue data/candidates/lot29-800-2026-12-31.csv
+      - name: Retirer la référence temporaire
+        if: always()
+        run: rm -f audio/generated/reference.wav
+      - name: Contrôler les WAV générés et préparer l'artefact
+        if: always()
+        run: |
+          set -euo pipefail
+          mkdir -p review-bundle/audio/generated
+          mapfile -t changed_audio < <(git ls-files --others --modified --exclude-standard -- audio/generated/*.wav)
+          printf '%s\n' "${changed_audio[@]}" > review-bundle/generated-audio-files.txt
+          for path in "${changed_audio[@]}"; do
+            [ -n "$path" ] || continue
+            python - "$path" <<'PY'
+          import sys, wave
+          p=sys.argv[1]
+          with wave.open(p, "rb") as w:
+              if w.getnframes()<1 or w.getframerate()<1 or w.getnchannels()<1:
+                  raise SystemExit(f"WAV invalide: {p}")
+          PY
+            mkdir -p "review-bundle/$(dirname "$path")"
+            cp "$path" "review-bundle/$path"
+          done
+          [ ! -f data/voice-memory.json ] || cp data/voice-memory.json review-bundle/
+          [ ! -f data/voice-generation-errors.csv ] || cp data/voice-generation-errors.csv review-bundle/
+          echo "WAV nouveaux/modifiés: ${#changed_audio[@]}"
+      - name: Publier l'artefact à écouter
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: soninkegpt-lot29-800-pour-validation
+          path: review-bundle/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Ouvrir une PR de revue sans fusion automatique
+        if: success()
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: audio-review/lot29-800-run-${{ github.run_number }}
+          base: main
+          delete-branch: false
+          title: "Revue humaine des 800 audios Soninké — lot 29"
+          body: |
+            Lot 29 : 800 formes distinctes sans audio existant au contrôle initial.
+            117 formes avec statut validé par référent ; 683 audios préparés alors que leur statut lexical reste explicitement à vérifier.
+            Les nouveaux audios restent non validés jusqu'à écoute humaine. Aucun remplacement d'audio existant et aucune fusion automatique.
+          commit-message: "Préparer les 800 audios du lot 29 pour écoute humaine"
+          add-paths: |
+            audio/generated/*.wav
+            data/voice-memory.json
