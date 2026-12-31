@@ -77,6 +77,6 @@
     "an-dutu-media-archive.js?v=20261221-an-dutu-archive-1",
     "an-dutu-backup-crypto.js?v=20261221-an-dutu-crypto-1",
     "an-dutu-review.js?v=20261221-an-dutu-review-1",
-    "an-dutu.js?v=20261222-an-dutu-restore-2"
+    "an-dutu.js?v=20261231-community-memory-1"
   ]);
 })();

@@ -2623,6 +2623,7 @@ svg { display: block; flex-shrink: 0; }
 .an-dutu-article .an-dutu-status { display:inline-flex; margin-bottom:8px; padding:4px 8px; border-radius:999px; background:var(--surface-soft); color:var(--text-muted); font-size:11px; font-weight:650; }
 .an-dutu-article.is-read { border-color:var(--primary); }
 .an-dutu-read { min-height:40px; margin-top:6px; padding:8px 12px; border:1px solid var(--line); border-radius:var(--radius-sm); font-size:12px; font-weight:650; }
+.an-dutu-contribute { min-height:40px; margin:6px 8px 0 0; padding:8px 12px; border:1px solid var(--primary); border-radius:var(--radius-sm); background:var(--surface-soft); color:var(--text); font-size:12px; font-weight:650; }
 .an-dutu-editorial { padding:12px; border-left:3px solid var(--primary); background:var(--surface-soft); color:var(--text-muted); font-size:12px; line-height:1.6; }
 @media (max-width:600px) {
 .an-dutu-progress { grid-template-columns:1fr; }

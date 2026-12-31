@@ -68,6 +68,11 @@
       "Les communautés soninkées vivent aujourd'hui dans plusieurs pays d'Afrique de l'Ouest et dans de nombreuses diasporas. Les liens familiaux, les associations, les échanges, les langues et les pratiques culturelles relient des personnes installées dans des contextes très différents.",
       "La culture soninkée n'est pas figée dans le passé. Les familles réinventent les façons de transmettre la langue, les récits, les coiffures, la cuisine, la musique et les solidarités, au village comme dans les grandes villes et à l'étranger.",
       "An Dutu donnera aussi une place aux jeunes, aux femmes, aux chercheurs, aux artistes, aux associations et aux personnes qui font vivre cette culture aujourd'hui."
+    ]},
+    { id:"diadie-sira-gambere", category:"culture", contributionPrompt:true, title:"Diadié Sira et la transmission du Gambéré", status:"Maître cité dans des biographies ; parcours à documenter", paragraphs:[
+      "Les biographies de Ganda Fadiga indiquent qu'il a appris le Gambéré auprès de Diadié Sira et que ce maître avait également enseigné à son père, Demba Fadiga. Ces éléments attestent une relation de transmission musicale, mais ne constituent pas encore une biographie complète de Diadié Sira.",
+      "Nous recherchons des informations fiables sur son nom complet, son village, son époque, sa famille, ses propres maîtres, ses autres élèves, son répertoire et les musiciens avec lesquels il a travaillé.",
+      "Une autre publication mentionne un Diadié Sira Traoré à Waoundé. Aucun élément disponible ne permet actuellement d'établir s'il s'agit de la même personne. Les deux identités ne doivent donc pas être confondues."
     ]}
   ];
   function normalizeSearch(value) {
@@ -105,7 +110,9 @@
     if (!filtered.length) return '<p class="setting-info">Aucun thème ne correspond à cette recherche.</p>';
     return filtered.map(article=>{
       const done=read.has(article.id), paragraphs=article.paragraphs.map(p=>`<p>${escapeHtml(p)}</p>`).join("");
-      return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
+      const contributionType=article.category==="culture"?"culture":article.category==="aujourdhui"?"other":"history";
+      const contributionPrompt=article.contributionPrompt?`<button type="button" class="an-dutu-contribute" data-an-dutu-contribute="${escapeHtml(article.id)}" data-an-dutu-contribution-type="${contributionType}">Vous avez des informations à ajouter ? Contribuer</button>`:"";
+      return `<article class="an-dutu-article${done?" is-read":""}"><span class="an-dutu-status">${escapeHtml(article.status)}</span><h4>${escapeHtml(article.title)}</h4>${paragraphs}${contributionPrompt}<button type="button" class="an-dutu-read" data-an-dutu-read="${escapeHtml(article.id)}" aria-pressed="${done}">${done?"Thème exploré ✓":"Marquer comme exploré"}</button></article>`;
     }).join("");
   }
 
@@ -797,6 +804,18 @@
       activeCategory=button.dataset.anDutuCategory;render();
     });
     articlesNode.addEventListener("click",event=>{
+      const contributeButton=event.target.closest("[data-an-dutu-contribute]");
+      if(contributeButton){
+        const article=getArticle(contributeButton.dataset.anDutuContribute);
+        if(article && typeof globalThis.SoninkeGPTOpenCommunityContribution==="function"){
+          globalThis.SoninkeGPTOpenCommunityContribution({
+            type:contributeButton.dataset.anDutuContributionType || "history",
+            subject:article.title,
+            relatedDossier:"An Dutu / "+article.id
+          });
+        }
+        return;
+      }
       const button=event.target.closest("[data-an-dutu-read]");if(!button)return;
       const id=button.dataset.anDutuRead;
       readIds=readIds.includes(id)?readIds.filter(value=>value!==id):[...readIds,id];

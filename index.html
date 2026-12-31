@@ -6,14 +6,14 @@
   <meta name="theme-color" content="#FAF6E9">
   <meta name="description" content="SoninkeGPT, l'assistant vocal de la langue soninké : traduction, prononciation authentique, apprentissage et préservation du soninké.">
   <title>SoninkeGPT — L'assistant vocal de la langue soninké</title>
-  <link rel="stylesheet" href="styles.css?v=20261226-community-contributions-1">
+  <link rel="stylesheet" href="styles.css?v=20261231-community-memory-1">
   <link rel="preconnect" href="https://soninkegpt-voice-api.onrender.com" crossorigin>
-  <link rel="preload" href="app.js?v=20261228-mobile-ui-unblock-1" as="script">
+  <link rel="preload" href="app.js?v=20261231-community-memory-1" as="script">
   <script src="i18n-catalog.js?v=20261224-i18n-1" defer></script>
   <script src="ui-language.js?v=20261224-i18n-1" defer></script>
   <script src="voice-config.js?v=20261024-voice-api" defer></script>
   <script src="app.js?v=20261228-mobile-ui-unblock-1" defer></script>
-  <script src="feature-loader.js?v=20261228-lazy-secondary-1" defer></script>
+  <script src="feature-loader.js?v=20261231-community-memory-1" defer></script>
 </head>
 <body>
 <div class="app-shell" id="app">
@@ -533,8 +533,8 @@
   <div class="modal modal-wide community-contribution-modal" role="dialog" aria-modal="true" aria-labelledby="community-contribution-title" tabindex="-1">
     <div class="modal-header">
       <div>
-        <h3 id="community-contribution-title" data-community-fr="Contribution linguistique communautaire" data-community-en="Community language contributions">Contribution linguistique communautaire</h3>
-        <p class="setting-info" data-community-fr="Proposez un mot, une expression ou un élément de tradition orale." data-community-en="Suggest a word, expression, or item of oral tradition.">Proposez un mot, une expression ou un élément de tradition orale.</p>
+        <h3 id="community-contribution-title" data-community-fr="Contribution linguistique communautaire" data-community-en="Community contributions">Contribution linguistique communautaire</h3>
+        <p class="setting-info" data-community-fr="Proposez un mot ou partagez des informations sur une personne, une histoire, une tradition ou un lieu." data-community-en="Suggest a word or share information about a person, history, tradition, or place.">Proposez un mot ou partagez des informations sur une personne, une histoire, une tradition ou un lieu.</p>
       </div>
       <button type="button" class="modal-close" id="community-contribution-close" aria-label="Fermer" data-community-aria-fr="Fermer" data-community-aria-en="Close">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6L6 18M6 6l12 12"/></svg>
@@ -542,11 +542,12 @@
     </div>
     <div class="modal-body community-contribution-body">
       <div class="community-contribution-notice" role="note">
-        <strong data-community-fr="Une proposition n'est pas une validation." data-community-en="A suggestion is not a validation.">Une proposition n'est pas une validation.</strong>
-        <p data-community-fr="Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés." data-community-en="Every contribution must be compared with the corpus, checked for meaning, spelling, grammar, context and variants, then approved by a language reviewer before integration. Nothing is added automatically to the corpus or to validated audio.">Chaque contribution devra être comparée au corpus, contrôlée (sens, orthographe, grammaire, contexte et variantes), puis validée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus ni aux audios validés.</p>
+        <strong data-community-fr="Une contribution est une proposition, pas une validation." data-community-en="A contribution is a suggestion, not a validation.">Une contribution est une proposition, pas une validation.</strong>
+        <p data-community-fr="Vous pouvez contribuer à la langue, à l'histoire, à la culture et à la mémoire soninkées. Chaque information est examinée par un référent avant toute intégration. Ne transmettez pas de données personnelles sensibles ni de documents sans autorisation. Rien n'est ajouté automatiquement au corpus officiel ni aux audios validés." data-community-en="You can contribute to the Soninke language, history, culture, and collective memory. Every submission is reviewed before integration. Do not send sensitive personal data or documents you are not authorized to share. Nothing is automatically added to the official corpus or validated audio.">Vous pouvez contribuer à la langue, à l'histoire, à la culture et à la mémoire soninkées. Chaque information est examinée par un référent avant toute intégration. Rien n'est ajouté automatiquement au corpus officiel ni aux audios validés.</p>
       </div>
       <form id="community-contribution-form" class="community-contribution-form">
         <input id="community-contribution-website" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px" maxlength="200">
+        <input id="community-contribution-related-dossier" name="related_dossier" type="hidden" value="">
         <label for="community-contribution-type" data-community-fr="Type de contribution" data-community-en="Contribution type">Type de contribution</label>
         <select id="community-contribution-type" required>
           <option value="Mot" data-community-fr="Mot" data-community-en="Word">Mot</option>
@@ -555,19 +556,35 @@
           <option value="Proverbe" data-community-fr="Proverbe" data-community-en="Proverb">Proverbe</option>
           <option value="Devinette" data-community-fr="Devinette" data-community-en="Riddle">Devinette</option>
           <option value="Correction" data-community-fr="Correction / variante" data-community-en="Correction / variant">Correction / variante</option>
+          <option value="Artiste" data-community-fr="Artiste ou personnalité" data-community-en="Artist or notable person">Artiste ou personnalité</option>
+          <option value="Histoire" data-community-fr="Histoire ou événement" data-community-en="History or event">Histoire ou événement</option>
+          <option value="Culture" data-community-fr="Culture ou tradition" data-community-en="Culture or tradition">Culture ou tradition</option>
+          <option value="Lieu" data-community-fr="Village ou région" data-community-en="Village or region">Village ou région</option>
+          <option value="Archive" data-community-fr="Archive ou document" data-community-en="Archive or document">Archive ou document</option>
+          <option value="Autre" data-community-fr="Autre information utile" data-community-en="Other useful information">Autre information utile</option>
         </select>
-        <label for="community-contribution-form-value" data-community-fr="Forme soninkée proposée" data-community-en="Suggested Soninke form">Forme soninkée proposée</label>
-        <input id="community-contribution-form-value" name="soninke" maxlength="240" required autocomplete="off" placeholder="Écrivez la forme en soninké" data-community-placeholder-fr="Écrivez la forme en soninké" data-community-placeholder-en="Enter the Soninke form">
-        <label for="community-contribution-meaning" data-community-fr="Sens ou traduction proposée" data-community-en="Suggested meaning or translation">Sens ou traduction proposée</label>
-        <textarea id="community-contribution-meaning" name="meaning" maxlength="1000" rows="3" placeholder="En français ou en anglais" data-community-placeholder-fr="En français ou en anglais" data-community-placeholder-en="In French or English"></textarea>
-        <label for="community-contribution-example" data-community-fr="Exemple d'utilisation et contexte" data-community-en="Usage example and context">Exemple d'utilisation et contexte</label>
-        <textarea id="community-contribution-example" name="example" maxlength="1200" rows="3" placeholder="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-fr="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-en="In which sentence or situation is this form used?"></textarea>
-        <label for="community-contribution-region" data-community-fr="Région / variante (facultatif)" data-community-en="Region / variant (optional)">Région / variante (facultatif)</label>
-        <input id="community-contribution-region" name="region" maxlength="160" autocomplete="off" placeholder="Village, région ou pays si connu" data-community-placeholder-fr="Village, région ou pays si connu" data-community-placeholder-en="Village, region or country, if known">
-        <label for="community-contribution-notes" data-community-fr="Précisions (facultatif)" data-community-en="Additional notes (optional)">Précisions (facultatif)</label>
-        <textarea id="community-contribution-notes" name="notes" maxlength="1000" rows="2" placeholder="Prononciation, variante, remarque grammaticale…" data-community-placeholder-fr="Prononciation, variante, remarque grammaticale…" data-community-placeholder-en="Pronunciation, variant, grammatical note…"></textarea>
-        <button type="submit" class="btn-primary" data-community-fr="Envoyer ma proposition" data-community-en="Submit my suggestion">Envoyer ma proposition</button>
-        <p id="community-contribution-status" class="setting-info" aria-live="polite" data-community-fr="Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios." data-community-en="Your suggestion will be sent to the community review queue. It will not be added automatically to the corpus or audio.">Votre proposition sera transmise à la file communautaire pour vérification humaine. Elle ne sera pas ajoutée automatiquement au corpus ni aux audios.</p>
+        <div id="community-contribution-linguistic-fields">
+          <label for="community-contribution-form-value" data-community-fr="Forme soninkée proposée" data-community-en="Suggested Soninke form">Forme soninkée proposée</label>
+          <input id="community-contribution-form-value" name="soninke" maxlength="240" autocomplete="off" placeholder="Écrivez la forme en soninké" data-community-placeholder-fr="Écrivez la forme en soninké" data-community-placeholder-en="Enter the Soninke form">
+          <label for="community-contribution-meaning" data-community-fr="Sens ou traduction proposée" data-community-en="Suggested meaning or translation">Sens ou traduction proposée</label>
+          <textarea id="community-contribution-meaning" name="meaning" maxlength="1000" rows="3" placeholder="En français ou en anglais" data-community-placeholder-fr="En français ou en anglais" data-community-placeholder-en="In French or English"></textarea>
+          <label for="community-contribution-example" data-community-fr="Exemple d'utilisation et contexte" data-community-en="Usage example and context">Exemple d'utilisation et contexte</label>
+          <textarea id="community-contribution-example" name="example" maxlength="1200" rows="3" placeholder="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-fr="Dans quelle phrase ou situation cette forme est-elle utilisée ?" data-community-placeholder-en="In which sentence or situation is this form used?"></textarea>
+        </div>
+        <div id="community-contribution-memory-fields" hidden>
+          <label for="community-contribution-subject" data-community-fr="Sujet ou personne concernée" data-community-en="Subject or person concerned">Sujet ou personne concernée</label>
+          <input id="community-contribution-subject" name="subject" maxlength="240" autocomplete="off" placeholder="Ex. : Diadié Sira" data-community-placeholder-fr="Ex. : Diadié Sira" data-community-placeholder-en="E.g. Diadié Sira">
+          <label for="community-contribution-content" data-community-fr="Informations, récit ou témoignage" data-community-en="Information, account, or testimony">Informations, récit ou témoignage</label>
+          <textarea id="community-contribution-content" name="content" maxlength="5000" rows="5" placeholder="Décrivez ce que vous connaissez, en précisant si possible comment vous le savez." data-community-placeholder-fr="Décrivez ce que vous connaissez, en précisant si possible comment vous le savez." data-community-placeholder-en="Describe what you know and, if possible, how you know it."></textarea>
+          <label for="community-contribution-source" data-community-fr="Source ou origine de l'information (facultatif)" data-community-en="Source or origin of information (optional)">Source ou origine de l'information (facultatif)</label>
+          <textarea id="community-contribution-source" name="source_details" maxlength="1500" rows="2" placeholder="Témoignage familial, ancien, livre, article, document…" data-community-placeholder-fr="Témoignage familial, ancien, livre, article, document…" data-community-placeholder-en="Family testimony, elder, book, article, document…"></textarea>
+        </div>
+        <label for="community-contribution-region" data-community-fr="Village, région ou pays (facultatif)" data-community-en="Village, region, or country (optional)">Village, région ou pays (facultatif)</label>
+        <input id="community-contribution-region" name="region" maxlength="160" autocomplete="off" placeholder="Si connu" data-community-placeholder-fr="Si connu" data-community-placeholder-en="If known">
+        <label for="community-contribution-notes" data-community-fr="Précisions complémentaires (facultatif)" data-community-en="Additional details (optional)">Précisions complémentaires (facultatif)</label>
+        <textarea id="community-contribution-notes" name="notes" maxlength="1000" rows="2" placeholder="Autres détails utiles…" data-community-placeholder-fr="Autres détails utiles…" data-community-placeholder-en="Other useful details…"></textarea>
+        <button type="submit" class="btn-primary" data-community-fr="Envoyer ma contribution" data-community-en="Submit my contribution">Envoyer ma contribution</button>
+        <p id="community-contribution-status" class="setting-info" aria-live="polite" data-community-fr="Votre contribution sera transmise à la file communautaire pour vérification humaine." data-community-en="Your contribution will be sent to the community queue for human review.">Votre contribution sera transmise à la file communautaire pour vérification humaine.</p>
       </form>
     </div>
   </div>
