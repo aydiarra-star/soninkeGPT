@@ -31,7 +31,7 @@ class AudioVisibilityTests(unittest.TestCase):
         self.assertIn("const audioUrlSet = new Set(state.audioList.map((audio) => audio.url));", app)
         self.assertIn("if (!audioUrlSet.has(info.url)) { audioUrlSet.add(info.url); state.audioList.push(info); }", app)
         self.assertNotIn("if (!state.audioList.some((audio) => audio.url === info.url)) state.audioList.push(info);", app)
-        self.assertIn("app.js?v=20261228-mobile-ui-unblock-1", index)
+        self.assertIn("app.js?v=20261231-community-contributions-2", index)
         self.assertIn("data/voice-memory.json?v=20261227-audio-recency-1", app)
 
 
