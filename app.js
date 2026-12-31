@@ -5773,7 +5773,7 @@ function openSettingsPanel() {
   }
 }
 
-function openCommunityContributionPanel() {
+function openCommunityContributionPanel(options = {}) {
   closeAllModals();
   closeSidebar();
   const modal = $("#community-contribution-modal");
@@ -5783,8 +5783,28 @@ function openCommunityContributionPanel() {
   syncCommunityContributionLanguage();
   syncNavActiveState();
   const field = $("#community-contribution-form-value");
+  const subject = String(options.subject || "").trim().slice(0, 240);
+  const context = String(options.context || "").trim().slice(0, 1200);
+  const type = String(options.type || "").trim();
+  const typeField = $("#community-contribution-type");
+  if (typeField && type && Array.from(typeField.options).some((option) => option.value === type)) typeField.value = type;
+  if (subject) {
+    if (field) field.value = subject;
+    const meaningField = $("#community-contribution-meaning");
+    const exampleField = $("#community-contribution-example");
+    const regionField = $("#community-contribution-region");
+    const notesField = $("#community-contribution-notes");
+    if (meaningField) meaningField.value = "";
+    if (exampleField) exampleField.value = context;
+    if (regionField) regionField.value = "";
+    if (notesField) notesField.value = "";
+  }
   if (field) field.focus();
 }
+
+// Shared entry point for incomplete An Dutu records and other app sections.
+window.openCommunityContributionFor = (subject, type = "", context = "") =>
+  openCommunityContributionPanel({ subject, type, context });
 
 function syncCommunityContributionLanguage() {
   const language = window.SoninkeI18n?.getLanguage?.() === "en" ? "en" : "fr";
@@ -7342,6 +7362,12 @@ function initEvents() {
         Proverbe: "proverb",
         Devinette: "riddle",
         Correction: "correction",
+        "Artiste / personnalité": "artist",
+        "Histoire / événement": "history",
+        "Culture / tradition": "culture",
+        "Village / lieu": "place",
+        "Archive / document": "archive",
+        "Autre information": "other",
       };
       const contribution = {
         contribution_type: typeMap[getValue("#community-contribution-type")] || "word",

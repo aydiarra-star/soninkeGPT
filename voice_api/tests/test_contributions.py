@@ -67,6 +67,41 @@ class CommunityContributionTests(unittest.TestCase):
         self.assertEqual(insert_params[7], "duplicate")
         self.assertEqual(insert_params[8], "existing-id")
 
+    def test_artist_biography_can_be_submitted_for_human_review(self):
+        connection, cursor = self.database_mock()
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
+            "main.psycopg.connect", return_value=connection
+        ):
+            response = self.client.post(
+                "/api/contributions",
+                json=self.payload(
+                    contribution_type="artist",
+                    soninke_form="Diadié Sira",
+                    meaning="Informations biographiques et parcours musical.",
+                    example="Témoignage familial à recouper.",
+                    region="Région de Kayes",
+                ),
+            )
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(response.json()["status"], "pending")
+        self.assertTrue(response.json()["human_review_required"])
+        self.assertFalse(response.json()["added_to_corpus"])
+        insert_params = cursor.execute.call_args_list[1].args[1]
+        self.assertEqual(insert_params[0], "artist")
+        self.assertEqual(insert_params[1], "Diadié Sira")
+
+    def test_duplicate_detection_is_scoped_to_contribution_type(self):
+        connection, cursor = self.database_mock()
+        with patch.dict("os.environ", {"SONINKEGPT_CONTRIBUTIONS_DATABASE_URL": "postgresql://test"}, clear=True), patch(
+            "main.psycopg.connect", return_value=connection
+        ):
+            response = self.client.post(
+                "/api/contributions",
+                json=self.payload(contribution_type="history", soninke_form="Diadié Sira"),
+            )
+        self.assertEqual(response.status_code, 202)
+        self.assertEqual(response.json()["status"], "pending")
+        self.assertEqual(cursor.execute.call_args_list[0].args[1], ("history", "Diadié Sira"))
     def test_rate_limit_blocks_sixth_submission_from_same_client(self):
         connection, cursor = self.database_mock()
         cursor.fetchone.return_value = None
