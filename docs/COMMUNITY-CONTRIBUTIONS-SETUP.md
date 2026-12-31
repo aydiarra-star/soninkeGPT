@@ -34,3 +34,19 @@ The dedicated `SONINKEGPT_CONTRIBUTIONS_DATABASE_URL` variable is saved on the R
 - No contribution endpoint reads, updates, or deletes validated audio.
 - The API enforces field-size and type constraints, has a honeypot, and applies a small per-process rate limit (5 submissions per client per 15 minutes by default).
 - The in-memory rate limit resets when the Render process restarts; it is a lightweight abuse barrier, not a substitute for a distributed WAF or persistent limiter.
+
+
+## Extended contribution scope
+
+The existing form and review queue also accept non-lexical information that helps document and develop Soninke language and heritage:
+
+- `artist`: artist/personality biographies, teachers, students and musical careers;
+- `history`: historical events, oral accounts and timelines;
+- `culture`: traditions, ceremonies, music, dances and cultural practices;
+- `place`: villages, regions and local history;
+- `archive`: documents, references and archive descriptions;
+- `other`: other useful information.
+
+For these categories, the existing required `soninke_form` field is used as the subject/name (for example, an artist's name or a village), while `meaning`, `example`, `region` and `notes` carry the testimony and context. This preserves the existing database shape and existing word/expression submissions. Duplicate detection is scoped by contribution type so that a lexical item and a biographical record with the same text do not incorrectly collide.
+
+Before deploying the API code, apply the updated idempotent migration `voice_api/migrations/001_community_contributions.sql` to the existing Neon community schema. The migration only extends the allowed type values and adds a lookup index; it preserves existing submissions and never changes the official corpus or validated audio.
