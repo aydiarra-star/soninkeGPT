@@ -45,6 +45,7 @@ d'interface.
 - [JI — Eau, hydrologie et terres du fleuve](docs/GROUPES-LEXICAUX-KANMU-JI.md#ji--eau-hydrologie-et-terres-du-fleuve)
 - [Végétation, agriculture, faune, poissons, pêche et encens](docs/GROUPES-LEXICAUX-ETHNOBOTANIQUE-FAUNE-PECHE-ENCENS.md)
 - [Champs, arbres, végétation, fruits, légumes, poissons et animaux — inventaire de recherche sans omission](docs/GROUPE-LEXICAL-ARBRES-CHAMPS.md)
+- [Index consolidé des lots faune 01–10, élevage, chasse, pêche et agriculture](docs/CONSOLIDATION-LOTS-LEXICAUX-FAUNE-01-10.md)
 
 Ces groupes conservent les recherches et les formes candidates séparément du lexique validé. Ils ne sont pas chargés dans les réponses de production avant validation du référent.
 
