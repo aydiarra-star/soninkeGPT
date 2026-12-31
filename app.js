@@ -5788,8 +5788,17 @@ function openCommunityContributionPanel(options = {}) {
   const type = String(options.type || "").trim();
   const typeField = $("#community-contribution-type");
   if (typeField && type && Array.from(typeField.options).some((option) => option.value === type)) typeField.value = type;
-  if (field && subject) field.value = subject;
-  if (context) { const exampleField = $("#community-contribution-example"); if (exampleField) exampleField.value = context; }
+  if (subject) {
+    if (field) field.value = subject;
+    const meaningField = $("#community-contribution-meaning");
+    const exampleField = $("#community-contribution-example");
+    const regionField = $("#community-contribution-region");
+    const notesField = $("#community-contribution-notes");
+    if (meaningField) meaningField.value = "";
+    if (exampleField) exampleField.value = context;
+    if (regionField) regionField.value = "";
+    if (notesField) notesField.value = "";
+  }
   if (field) field.focus();
 }
 
