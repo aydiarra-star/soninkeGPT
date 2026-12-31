@@ -13,7 +13,8 @@ class FaunaConsolidationTests(unittest.TestCase):
         cls.document = DOC.read_text(encoding="utf-8")
 
     def test_all_ten_lots_are_indexed(self):
-        for number in range(1, 11):
+        self.assertIn("Lots 01–03", self.document)
+        for number in range(4, 11):
             self.assertIn(f"Lot {number:02d}", self.document)
 
     def test_existing_lots_01_to_03_remain_referenced(self):
