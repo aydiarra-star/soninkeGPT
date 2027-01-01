@@ -27,6 +27,7 @@ const LOT18_CANDIDATES_URL = "data/candidates/lot-referent-2026-12-18.csv";
 const ETHNO_ATTESTATIONS_URL = "data/candidates/attestations-referent-ethnobotanique-faune-peche-2026-12-27.csv";
 const RESEARCH_LEXICAL_URL = "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv";
 const FAUNA_REVIEW_URL = "data/candidates/fauna-lots-04-10-review-2026-12-31.csv";
+const FAUNA_COLLISION_CANDIDATES_URL = "data/candidates/fauna-semantic-collision-candidates-2027-01-01.csv";
 const HEAD_FACE_URL = "data/source/head-face-audio-recording-queue.csv";
 const SAMPLES_URL = "data/source/soninke-samples.jsonl";
 const FICHE_VAL_1_URL = "data/source/reports/fiche-validation-referent-soninke.csv";
@@ -72,6 +73,7 @@ const state = {
   ethnoAttestationRecords: [],
   researchLexicalRecords: [],
   faunaReviewRecords: [],
+  faunaCollisionCandidateRecords: [],
   attestationIndexes: null,
   audioList: [],
   audioByWord: new Map(),
@@ -6519,6 +6521,7 @@ async function loadAllData() {
     ethnoAttestationsCsv,
     researchLexicalCsv,
     faunaReviewCsv,
+    faunaCollisionCandidatesCsv,
     headFaceCsv,
     samplesJsonl,
     fiche1Csv,
@@ -6543,6 +6546,7 @@ async function loadAllData() {
     fetchTextSafe(ETHNO_ATTESTATIONS_URL),
     fetchTextSafe(RESEARCH_LEXICAL_URL),
     fetchTextSafe(FAUNA_REVIEW_URL),
+    fetchTextSafe(FAUNA_COLLISION_CANDIDATES_URL),
     fetchTextSafe(HEAD_FACE_URL),
     fetchTextSafe(SAMPLES_URL),
     fetchTextSafe(FICHE_VAL_1_URL),
@@ -6569,6 +6573,7 @@ async function loadAllData() {
   state.ethnoAttestationRecords = parseCSV(ethnoAttestationsCsv, ";");
   state.researchLexicalRecords = parseCSV(researchLexicalCsv, ";");
   state.faunaReviewRecords = parseCSV(faunaReviewCsv, ";");
+  state.faunaCollisionCandidateRecords = parseCSV(faunaCollisionCandidatesCsv, ";");
 
   const seenHeadwords = new Set();
   const seenVariants = new Set();
@@ -6875,8 +6880,9 @@ async function loadAllData() {
 
   // 1 quater bis. Attestations directes du référent — ethnobotanique, pêche et savoir-faire.
   // Les formes sont recherchables ; les homonymes et sens multiples restent séparés.
-  // Aucun audio ni exemple de phrase n'est créé par cet import.
-  for (const row of [...state.ethnoAttestationRecords, ...state.researchLexicalRecords, ...state.faunaReviewRecords]) {
+  // Aucun audio ni exemple de phrase n'est créé par cet import. Les six sens
+  // issus de collisions sémantiques restent des candidats distincts et recherchables.
+  for (const row of [...state.ethnoAttestationRecords, ...state.researchLexicalRecords, ...state.faunaReviewRecords, ...state.faunaCollisionCandidateRecords]) {
     const soninke = String(row.soninke || "").trim();
     const francais = String(row.francais || "").trim();
     if (!soninke || !francais) continue;

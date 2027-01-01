@@ -1,0 +1,7 @@
+candidate_id;source_candidate_id;soninke;francais;english;categorie;source;statut;variantes;notes
+FAUNA-COLL-0007;FAUNA-0007;Xiñinxiña;punaise;stink bug;insecte;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Sens candidat plus large que « punaise de lit » , déterminer s’il s’agit du même insecte ou d’une catégorie plus large.
+FAUNA-COLL-0021;FAUNA-0021;Yaage;miel;honey;nom;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Sens candidat distinct du sens central « honte » , vérifier la source et la variété.
+FAUNA-COLL-0066;FAUNA-0066;Jabaane;céphalophe;duiker;mammifère;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Identification animale candidate distincte de « rongeur / parasite » , espèce et variété à vérifier.
+FAUNA-COLL-0067;FAUNA-0067;Boloone;céphalophe à crinière;bay duiker (tentative);mammifère;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Équivalence taxonomique non établie avec « petite biche grise à crinière » , conserver séparément en attente d’identification.
+FAUNA-COLL-0068;FAUNA-0068;Siine;biche (espèce à préciser);doe (species unspecified);mammifère;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Sens animal candidat distinct du sens central « année » , espèce et variété à vérifier.
+FAUNA-COLL-0109;FAUNA-0109;Faare;âne;donkey;nom;Audit sémantique faune lots 04–10 — 2027-01-01;a_verifier;;Sens animal candidat distinct du sens central « messager, envoyé, prophète / message » , vérifier la source et la variété.
