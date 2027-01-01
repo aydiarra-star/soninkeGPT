@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - audit/fauna-homonym-collisions-2027-01-01
+      - feat/fauna-semantic-collision-candidates-2027-01-01
       - audio-inline-pairs-2026-12-30
       - ui/lesson-cards-identity-corpus-guard-2026-12-26
       - fix/progressive-soninke-lessons-2026-12-27
@@ -104,6 +105,7 @@ on:
       - "data/candidates/recherche-lexicale-vegetation-faune-hydrologie-peche-2026-12-27.csv"
       - "data/candidates/fauna-lots-04-10-review-2026-12-31.csv"
       - "data/reports/fauna-lots-04-10-semantic-collision-review-2027-01-01.csv"
+      - "data/candidates/fauna-semantic-collision-candidates-2027-01-01.csv"
       - "tests/fauna-review-registry.test.cjs"
       - "docs/PROTOCOLE-PERMANENT-RECHERCHE.md"
       - "tests/research-lexical-register-import.test.cjs"
@@ -200,6 +202,7 @@ on:
       - "app.js"
       - "data/candidates/fauna-lots-04-10-review-2026-12-31.csv"
       - "data/reports/fauna-lots-04-10-semantic-collision-review-2027-01-01.csv"
+      - "data/candidates/fauna-semantic-collision-candidates-2027-01-01.csv"
       - "tests/fauna-review-registry.test.cjs"
       - "feature-loader.js"
       - "ui-language.js"
