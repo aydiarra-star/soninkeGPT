@@ -64,10 +64,10 @@ for (const id of ['FAUNA-0007', 'FAUNA-0021', 'FAUNA-0066', 'FAUNA-0067', 'FAUNA
 const collisionCandidates = parseCSV(fs.readFileSync('data/candidates/fauna-semantic-collision-candidates-2027-01-01.csv', 'utf8'));
 assert.equal(collisionCandidates.length, 6, 'All six semantic collision senses must be searchable as separate review candidates');
 assert.equal(new Set(collisionCandidates.map(row => row.candidate_id)).size, 6, 'Collision candidate IDs must be unique');
-assert(collisionCandidates.every(row => /^FAUNA-COLL-\\d{4}$/.test(row.candidate_id)), 'Collision candidates need stable, separate IDs');
+assert(collisionCandidates.every(row => /^FAUNA-COLL-\d{4}$/.test(row.candidate_id)), 'Collision candidates need stable, separate IDs');
 assert(collisionCandidates.every(row => row.source_candidate_id && row.soninke && row.francais && row.english), 'Each collision candidate must retain its source ID, form and French/English glosses');
 assert(collisionCandidates.every(row => row.statut === 'a_verifier'), 'Collision senses must remain review-only');
-assert(collisionCandidates.every(row => !/https?:\\/\\//i.test(row.source + row.notes)), 'Internal provenance must not expose public source URLs');
+assert(collisionCandidates.every(row => !/https?:\/\//i.test(row.source + row.notes)), 'Internal provenance must not expose public source URLs');
 for (const sourceId of ['FAUNA-0007', 'FAUNA-0021', 'FAUNA-0066', 'FAUNA-0067', 'FAUNA-0068', 'FAUNA-0109']) {
   assert(collisionCandidates.some(row => row.source_candidate_id === sourceId), 'A semantic collision must have a separate searchable candidate: ' + sourceId);
 }
