@@ -1,0 +1,7 @@
+candidate_id;candidate_form;candidate_meaning_fr;central_ids;central_forms;central_meanings_fr;issue;decision
+FAUNA-0007;Xiñinxiña;punaise;SNK-RES-0285;Xiñinxiña;punaise de lit;The candidate gloss is broader than the central gloss; confirm whether it denotes the same insect or a broader category.;manual_semantic_review_required
+FAUNA-0021;Yaage;miel;SNK-LEX-0700;yaage;honte;Same normalized form, clearly different meanings in the current reconciliation; preserve as a possible homonym and verify dialect/source.;manual_semantic_review_required
+FAUNA-0066;Jabaane;céphalophe;SNK-LEX-2657;jabaane;rongeur / parasite;Candidate animal identification does not match the central gloss; do not suppress either sense based on spelling alone.;manual_semantic_review_required
+FAUNA-0067;Boloone;céphalophe à crinière;SNK-LEX-0544;boloone;petite biche grise à crinière;Animal category/species equivalence is not established by the glosses; keep distinct pending taxonomic and lexical review.;manual_semantic_review_required
+FAUNA-0068;Siine;biche (espèce à préciser);SNK-RES-0627;Siine;année;Same form, unrelated glosses in the current records; preserve as a possible homonym and verify dialect/source.;manual_semantic_review_required
+FAUNA-0109;Faare;âne;SNK-LEX-1884;faare;messager, envoyé, prophète / message;Candidate donkey meaning is not represented by the matched central gloss; do not discard it as a duplicate.;manual_semantic_review_required
