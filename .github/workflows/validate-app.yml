@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - audit/fauna-homonym-collisions-2027-01-01
       - audio-inline-pairs-2026-12-30
       - ui/lesson-cards-identity-corpus-guard-2026-12-26
       - fix/progressive-soninke-lessons-2026-12-27
