@@ -55,7 +55,11 @@ assert.equal(reconciliation.filter(row => row.decision === 'new_review_candidate
 const semanticCollisions = parseCSV(fs.readFileSync('data/reports/fauna-lots-04-10-semantic-collision-review-2027-01-01.csv', 'utf8'));
 assert.equal(semanticCollisions.length, 6, 'All six form-only semantic collisions must remain documented');
 assert.equal(new Set(semanticCollisions.map(row => row.candidate_id)).size, 6, 'Collision candidate IDs must be unique');
-assert(semanticCollisions.every(row => row.decision === 'manual_semantic_review_required'), 'A form match must never silently resolve a semantic collision');
+assert(semanticCollisions.some(row => row.candidate_id === 'FAUNA-0021' && row.central_forms === 'yagou' && /User-confirmed distinction/.test(row.issue)), 'Yaage honey must be distinguished from the referent-confirmed yagou shame form');
+const centralLexicon = fs.readFileSync('data/source/lexique-soninke-fr-base.csv', 'utf8');
+assert(centralLexicon.includes('"SNK-LEX-0700";"yagou";"honte";'), 'The central shame headword must use the referent-confirmed form yagou');
+assert.equal(semanticCollisions.filter(row => row.decision === 'manual_semantic_review_required').length, 5, 'The five unresolved fauna cases must remain in manual semantic review');
+assert.equal(semanticCollisions.filter(row => row.decision === 'corrected_form_distinction_pending_source_audit').length, 1, 'Only the referent-corrected Yaage/yagou case may use the corrected-form decision');
 for (const id of ['FAUNA-0007', 'FAUNA-0021', 'FAUNA-0066', 'FAUNA-0067', 'FAUNA-0068', 'FAUNA-0109']) {
   assert(semanticCollisions.some(row => row.candidate_id === id), 'Expected semantic collision is missing: ' + id);
 }
