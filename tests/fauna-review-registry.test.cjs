@@ -51,4 +51,13 @@ const reconciliation = parseCSV(fs.readFileSync('data/reports/fauna-lots-04-10-c
 assert.equal(reconciliation.length, 117, 'All 117 studied forms must remain represented in the reconciliation report');
 assert.equal(reconciliation.filter(row => row.decision === 'already_in_central_registry_do_not_reimport').length, 90, 'The 90 existing headwords must be referenced rather than duplicated');
 assert.equal(reconciliation.filter(row => row.decision === 'new_review_candidate_only').length, 27, 'The 27 new headwords must be queued for review');
+
+const semanticCollisions = parseCSV(fs.readFileSync('data/reports/fauna-lots-04-10-semantic-collision-review-2027-01-01.csv', 'utf8'));
+assert.equal(semanticCollisions.length, 6, 'All six form-only semantic collisions must remain documented');
+assert.equal(new Set(semanticCollisions.map(row => row.candidate_id)).size, 6, 'Collision candidate IDs must be unique');
+assert(semanticCollisions.every(row => row.decision === 'manual_semantic_review_required'), 'A form match must never silently resolve a semantic collision');
+for (const id of ['FAUNA-0007', 'FAUNA-0021', 'FAUNA-0066', 'FAUNA-0067', 'FAUNA-0068', 'FAUNA-0109']) {
+  assert(semanticCollisions.some(row => row.candidate_id === id), 'Expected semantic collision is missing: ' + id);
+}
+
 console.log('Fauna review registry passed: ' + rows.length + ' new searchable candidates; 90 existing forms reconciled without duplicate import.');
